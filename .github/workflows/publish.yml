@@ -39,7 +39,7 @@ jobs:
           CHROME_BIN: google-chrome
         run: |
           python3 -m http.server 8750 --bind 127.0.0.1 --directory "$RUNNER_TEMP/moon-pages" > "$RUNNER_TEMP/moon-http.log" 2>&1 &
-          node tools/check_browser.mjs http://127.0.0.1:8750/moon-twin/
+          node tools/smoke_browser.mjs http://127.0.0.1:8750/moon-twin/
       - name: Upload the tested Pages site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

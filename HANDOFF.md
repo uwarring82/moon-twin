@@ -21,7 +21,7 @@ node --test tools/check_*.mjs
 python3 -B tools/check_fair.py
 python3 -B tours/build_transcripts.py --check
 python3 -B tools/check_publication.py
-node tools/check_browser.mjs http://127.0.0.1:8000/
+node tools/smoke_browser.mjs http://127.0.0.1:8000/
 python3 -B moon.py field 7.5 301.33
 python3 -B moon.py weather --minutes 30 --outgas-flux 0 --shower-factor 1
 ```
