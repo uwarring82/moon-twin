@@ -1,20 +1,27 @@
 # Moon Twin handoff · 11 December 2026
 
-The atlas, command-line queries and science data are on `main`. The last implementation commit is [526d5b9](https://github.com/uwarring82/moon-twin/commit/526d5b97ff40c7b059743eca9109096a408b6dfc). Open [atlas.html](atlas.html) from a checkout. Surface weather and the magnetic map work offline. The embedded NASA Eyes viewer needs internet access.
+[Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
+
+The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s descent structure appears at reconstructed touchdown. Each film has a UTC cue sheet, a reproducible camera path and timed captions. [Tour scripts](tours/scripts.md) · [Review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
 
 | Available now | Where to resume |
 | --- | --- |
 | Global and Apollo 11 terrain, Solar System geometry, and mission and surface-event catalogues | [Project index](README.md) · [Terrain](docs/terrain.md) · [Solar System inputs](docs/solar-system.md) · [Moonshots provenance](docs/missions.md) |
 | Two-hour replay of argon release from regolith, meteoroid impact ejecta and a fictional orbiting fragment | [Weather model and assumptions](docs/lunar-weather.md) · [Implementation](lunar_weather.py) |
 | Crustal field map at 30 km altitude, a near-Moon ARTEMIS field time series and ephemeris, and a LADEE argon pass | [Electromagnetic research](docs/electromagnetism.md) · [Data URLs, units and checksums](data/environment/observations.json) |
-| Scientific sources and WebUI GPT research history | [73 source records](data/sources.tsv) · [Research record](docs/research.md) |
+| Scientific sources and WebUI GPT research history | [Source catalogue](data/sources.tsv) · [Simulation assumptions and verification](docs/assumptions.html) · [Research record](docs/research.md) |
 
 ## Reproduce the checked state
 
-Run from the repository root with Python 3.9 or newer. All 12 offline checks passed on 11 December. Browser checks also covered the weather controls at desktop and mobile widths.
+Run from the repository root. Science and FAIR checks use Python 3.9+ and Node.js. The film check also uses ffprobe. The browser check uses Chrome and Node.js 22+ against the running site. Pull requests run these checks and verified pushes to main deploy the site.
 
 ```sh
 python3 -B tools/check.py
+node --test tools/check_*.mjs
+python3 -B tools/check_fair.py
+python3 -B tours/build_transcripts.py --check
+python3 -B tools/check_publication.py
+node tools/check_browser.mjs http://127.0.0.1:8000/
 python3 -B moon.py field 7.5 301.33
 python3 -B moon.py weather --minutes 30 --outgas-flux 0 --shower-factor 1
 ```

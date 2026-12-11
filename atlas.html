@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <link rel="icon" href="data:,">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="explorer/observation.css">
+  <link rel="stylesheet" href="explorer/atlas.css">
   <title>Moon Twin · Solar System atlas</title>
   <style>
     :root { color-scheme: dark; font-family: "Inter", system-ui, sans-serif; background: #101519; color: #edf2f2; }
@@ -41,22 +45,39 @@
   <main>
     <header>
       <h1>Moon Twin</h1>
+      <a href="index.html">Visitor guide &amp; films</a>
+      <a id="open-surface" href="surface.html">Explore Tranquility Base in 3D →</a>
       <a href="#weather">Surface weather ↓</a>
       <a href="#magnetism">Magnetic field ↓</a>
       <a href="https://trek.nasa.gov/moon/">Explore the surface in Moon Trek ↗</a>
     </header>
-    <nav aria-label="Atlas scenes">
-      <h2>NASA’s Eyes</h2>
-      <a href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon" target="eyes" aria-current="true">Earth’s Moon</a>
-      <a href="https://eyes.nasa.gov/apps/solar-system/#/home" target="eyes">Solar System</a>
-    </nav>
-    <iframe name="eyes" title="NASA’s Eyes on the Solar System" allow="accelerometer; fullscreen"
-      allowfullscreen src="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon"></iframe>
-    <footer>
-      <a id="open-scene" href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon">Open scene on NASA’s site ↗</a>
-      <a href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_1?rate=1&amp;time=2022-12-05T12:40:08.518+00:00">Artemis I flyby on NASA’s site ↗</a>
-      <a href="https://science.nasa.gov/eyes/museums/">Viewer and scene credits · NASA/JPL</a>
-    </footer>
+    <section id="sky" aria-labelledby="sky-heading">
+      <h2 id="sky-heading">Solar System atlas</h2>
+      <nav aria-label="Atlas scenes">
+        <a id="local-sky-tab" href="#sky" aria-current="true">Sky at Tranquility Base</a>
+        <a data-route="earth/moons/moon" href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon" target="eyes">Moon in NASA’s Eyes ↗</a>
+        <a data-route="home" href="https://eyes.nasa.gov/apps/solar-system/#/home" target="eyes">Solar System in Eyes ↗</a>
+      </nav>
+      <div id="atlas-grid">
+        <div class="atlas-display">
+          <div id="local-chart">
+            <div class="chart-heading"><div><strong>Tranquility Base</strong><small>Geometric sky · horizon at rim</small></div><time id="chart-time"></time></div>
+            <canvas id="sky-chart" aria-label="Sky chart showing body directions at Tranquility Base. Use the sky target selector to select a body."></canvas>
+            <div class="chart-footer"><span id="chart-status"></span><a id="sight-link" href="surface.html">View from the surface →</a></div>
+          </div>
+          <iframe hidden name="eyes" title="NASA’s Eyes on the Solar System" allow="accelerometer; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="atlas-controls" id="atlas-settings" hidden>
+          <h3>Sky &amp; time</h3><div class="observation" id="observation"></div>
+        </div>
+      </div>
+      <p id="file-guide" hidden>For the local sky chart and time controls, start the server from the Moon Twin folder with <code>python3 -m http.server 8000 --bind 127.0.0.1</code> and open <a href="http://127.0.0.1:8000/atlas.html">the local atlas</a>.</p>
+      <footer>
+        <a id="open-scene" href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon">Open scene on NASA’s site ↗</a>
+        <a href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_1?rate=1&amp;time=2022-12-05T12:40:08.518+00:00">Artemis I flyby on NASA’s site ↗</a>
+        <a href="https://science.nasa.gov/eyes/museums/">Viewer and scene credits · NASA/JPL</a>
+      </footer>
+    </section>
     <section id="weather" class="weather" aria-labelledby="weather-heading">
       <h2 id="weather-heading">Surface weather</h2>
       <p>Follow two hours above a patch of regolith. Warming releases stored argon. An illustrative meteoroid shower produces ejecta from minute 20 through minute 30. A fictional fragment orbits independently at 100 km.</p>
@@ -79,7 +100,7 @@
         <div><dt>Fragment orbital phase</dt><dd id="orbit-phase">—</dd></div>
       </dl>
       <noscript>Enable JavaScript for the replay, or use the weather command in the project README.</noscript>
-      <p>These are model scenarios with illustrative rates. <a href="docs/lunar-weather.md">Model, assumptions and LADEE observations</a></p>
+      <p>These are model scenarios with illustrative rates. <a href="docs/lunar-weather.md">Model and LADEE observations</a> · <a href="docs/assumptions.html">Simulation assumptions and verification</a> · <a id="soil-link" href="surface.html?soil=1">Inspect the ground at the atlas UTC time →</a></p>
     </section>
     <section id="magnetism" class="magnetism" aria-labelledby="magnetic-heading">
       <h2 id="magnetic-heading">Crustal magnetic field</h2>
@@ -92,20 +113,21 @@
     </section>
   </main>
   <script>
-    const scenes = document.querySelectorAll('a[target="eyes"]');
-    for (const scene of scenes) {
-      scene.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const previous = document.querySelector('iframe');
-        const next = previous.cloneNode(false);
-        next.src = scene.href;
-        previous.replaceWith(next);
-        for (const item of scenes) item.removeAttribute('aria-current');
-        scene.setAttribute('aria-current', 'true');
-        document.querySelector('#open-scene').href = scene.href;
-      });
-    }
+    if(location.protocol==='file:') {
+      document.querySelector('#local-sky-tab').hidden=true;
+      document.querySelector('#local-chart').hidden=true;
+      document.querySelector('#file-guide').hidden=false;
+      const frame=document.querySelector('iframe');
+      frame.hidden=false; frame.src=document.querySelector('[data-route]').href;
+      for(const link of document.querySelectorAll('[data-route]')) link.onclick=()=>{
+        document.querySelector('#open-scene').href=link.href;
+        for(const other of document.querySelectorAll('[data-route]')) other.removeAttribute('aria-current');
+        link.setAttribute('aria-current','true');
+      };
+      document.querySelector('[data-route]').setAttribute('aria-current','true');
+    } else import('./explorer/atlas.js').catch(error=>{
+      document.querySelector('#chart-status').textContent='Could not load the local sky. '+error.message;
+    });
   </script>
   <script src="data/environment/weather-demo.js"></script>
   <script src="weather-ui.js"></script>

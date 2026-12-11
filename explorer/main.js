@@ -1,0 +1,312 @@
+import {observe, observationURL, utcStamp} from './observation.js';
+import {loadTerrain} from './terrain.js';
+import {makeMap} from './map.js';
+
+const $ = selector => document.querySelector(selector);
+const canvas = $('#space'), panel = $('#panel'), stage = $('#stage');
+const guide = $('#guide'), skyDialog = $('#sky-dialog');
+const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+const rad = Math.PI / 180;
+const eye = 1.65;
+const locations = {
+  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,1.40], mode: 'walk'},
+  crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
+  regional: {x: 350, z: 710, height: 620, target: [0,20,0], mode: 'fly'},
+};
+let view = {zoom:1, mode: 'walk', heading: 0, pitch: 0, x: 0, z: 0, height: eye};
+let observation, gaugeDate, tracking=false;
+let eaglePresent;
+let selected, dirty = true, hudDue = true;
+const held = new Set();
+const moves = new Set(['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp',
+  'ArrowDown','KeyE','KeyQ','ShiftLeft','ShiftRight']);
+function showPanel(open) {
+  panel.classList.toggle('open', open);
+  $('#panel-open').setAttribute('aria-expanded', open);
+  if (open) panel.querySelector('button').focus();
+  dirty = hudDue = true;
+}
+$('#panel-open').onclick = () => showPanel(true);
+$('#panel-close').onclick = () => { showPanel(false); canvas.focus(); };
+$('#guide-open').onclick = () => { held.clear(); guide.showModal(); };
+$('#guide-close').onclick = () => guide.close();
+guide.addEventListener('click', event => { if (event.target === guide) {
+  const box = guide.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) guide.close();
+}});
+const fullscreen = $('#fullscreen');
+if (!document.documentElement.requestFullscreen) fullscreen.hidden = true;
+fullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { fullscreen.hidden = true; }
+};
+
+const terrain = await loadTerrain();
+const {makeScene}=await import('./scene.js');
+const scene = await makeScene(canvas, terrain);
+const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
+const stride=makeStride();
+const updateSoil=makeSoilPanel(terrain,scene.gravity);
+const drawMap = makeMap($('#map'), terrain, scene, (x,z) => {
+  stride.reset();
+  setPosition(x, z, true);
+  leaveViewpoint();
+  showPanel(false);
+  canvas.focus({preventScroll: true});
+});
+
+function besideLander(x,z) {
+  if (!eaglePresent) return true;
+  if (Math.hypot(x, z) < 2.85) return false;
+  return [[-4.22,0],[4.22,0],[0,-4.22],[0,4.22]].every(([px,pz]) => Math.hypot(x-px,z-pz) > .62);
+}
+function updateLander(present) {
+  if (present === eaglePresent) return;
+  eaglePresent = present;
+  const label = present ? 'Eagle descent stage' : 'Future Eagle landing site';
+  document.querySelector('[data-site="eagle"] span').textContent = label;
+  if (selected === 'eagle') $('#scene-name').textContent = label;
+  if (present && !besideLander(view.x, view.z)) setPosition(view.x, view.z, true);
+  dirty = hudDue = true;
+}
+function setPosition(x,z,jump=false) {
+  x = clamp(x, terrain.x[0]+1, terrain.x.at(-1)-1);
+  z = clamp(z, terrain.z[0]+1, terrain.z.at(-1)-1);
+  if (view.height < 4.5 && !besideLander(x,z)) {
+    if (!jump) return;
+    z = 5.8;
+  }
+  view.x = x; view.z = z;
+  dirty = true;
+}
+function selectMode(mode, resetHeight) {
+  stride.reset();
+  view.mode = mode;
+  $('#scuff').disabled=mode!=='walk';
+  $('#scuff').textContent=mode==='walk'?'Scuff soil':'Walk to scuff';
+  if (mode === 'walk') view.height = eye;
+  else if (resetHeight) view.height = Math.max(6,view.height);
+  setPosition(view.x, view.z, true);
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+  $('.height-pad').hidden = mode !== 'fly';
+  dirty = hudDue = true;
+}
+function chooseSite(key) {
+  const site = locations[key];
+  selected = key;
+  tracking=false; setZoom(false);
+  view.x = site.x; view.z = site.z; view.height = site.height;
+  selectMode(site.mode, false);
+  const [x,z,above] = site.target;
+  view.heading = Math.atan2(x-view.x, view.z-z);
+  view.pitch = Math.atan2(terrain.ground(x,z)+above-terrain.ground(view.x,view.z)-view.height,
+    Math.hypot(x-view.x,z-view.z));
+  for (const b of document.querySelectorAll('[data-site]')) b.setAttribute('aria-pressed', b.dataset.site === key);
+  $('#scene-name').textContent = document.querySelector(`[data-site="${key}"] span`).textContent;
+  held.clear();
+  showPanel(false);
+}
+function leaveViewpoint() {
+  if (selected) document.querySelector(`[data-site="${selected}"]`).setAttribute('aria-pressed', 'false');
+  selected = null;
+}
+for (const b of document.querySelectorAll('[data-site]')) b.onclick = () => {
+  chooseSite(b.dataset.site); canvas.focus({preventScroll:true});
+};
+for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => {
+  if (b.dataset.mode !== view.mode) { leaveViewpoint(); selectMode(b.dataset.mode,true); }
+  canvas.focus({preventScroll:true});
+};
+function setZoom(on) {
+  view.zoom=on?6:1;
+  const button=$('#zoom');
+  button.setAttribute('aria-pressed',String(on));
+  button.textContent=view.zoom+'×';
+  button.title=on?'Return to 1× view':'Switch to 6× magnification';
+  dirty=true;
+}
+$('#zoom').onclick=()=>{ setZoom(view.zoom===1); canvas.focus({preventScroll:true}); };
+$('#sky-open').onclick=()=>{ held.clear(); skyDialog.showModal(); };
+$('#sky-close').onclick=()=>skyDialog.close();
+function pointAtTarget() {
+  const body=observation.sky.bodies[observation.target];
+  if(body.altitude+body.radius/rad<0) { tracking=false; return; }
+  tracking=true;
+  view.heading=body.azimuth*rad; view.pitch=body.altitude*rad;
+  leaveViewpoint(); dirty=true;
+}
+function watch() {
+  pointAtTarget(); skyDialog.close(); showPanel(false);
+  canvas.focus({preventScroll:true});
+}
+$('#sight').onclick=$('#watch-sky').onclick=watch;
+
+let drag;
+canvas.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || drag) return;
+  canvas.focus({preventScroll:true});
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  tracking=false;
+  view.heading += (event.clientX-drag.x)*.004/view.zoom;
+  view.pitch = clamp(view.pitch - (event.clientY-drag.y)*.004/view.zoom, -1.54, 1.54);
+  drag.x = event.clientX; drag.y = event.clientY;
+  dirty = true;
+});
+canvas.addEventListener('lostpointercapture', () => { drag = null; });
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && panel.classList.contains('open')) { showPanel(false); $('#panel-open').focus(); }
+  if (guide.open || skyDialog.open || event.altKey || event.metaKey || event.ctrlKey || !moves.has(event.code) ||
+      ![document.body, canvas].includes(document.activeElement)) return;
+  event.preventDefault(); held.add(event.code);
+});
+window.addEventListener('keyup', event => held.delete(event.code));
+window.addEventListener('blur', () => held.clear());
+document.addEventListener('visibilitychange', () => held.clear());
+for (const b of document.querySelectorAll('[data-key]')) {
+  b.addEventListener('pointerdown', event => {
+    event.preventDefault(); b.setPointerCapture(event.pointerId); held.add(b.dataset.key);
+  });
+  b.addEventListener('lostpointercapture', () => held.delete(b.dataset.key));
+  b.addEventListener('click', event => {
+    if (event.detail === 0) { held.add(b.dataset.key); advance(.2); held.delete(b.dataset.key); }
+  });
+}
+
+function stamp(x,z,heading,side,scuff=false) {
+  if(!besideLander(x,z)) return;
+  const mark=scene.tracks.stamp(x,z,heading,side,scuff);
+  $('#footfall').hidden=false;
+  $('#foot-depth').textContent=(mark.depth*1000).toFixed(1)+' mm';
+  $('#foot-compression').textContent=Math.round(mark.voidLossM3*1e6)+' cm³';
+  $('#foot-moved').textContent=Math.round(mark.displacedKg*1000)+' g';
+  const count=scene.tracks.count;
+  $('#print-count').textContent=count+(count===1?' print':' prints');
+}
+$('#scuff').onclick=()=>{
+  if(view.mode!=='walk') return;
+  const forwardX=Math.sin(view.heading), forwardZ=-Math.cos(view.heading);
+  // Pull the toe back if the descent stage cuts across the reach.
+  let x=view.x,z=view.z;
+  for(const reach of [.86,.55,.25,0]) {
+    x=view.x+reach*forwardX; z=view.z+reach*forwardZ;
+    if(besideLander(x,z)) break;
+  }
+  stamp(x,z,view.heading,1,true);
+  tracking=false; leaveViewpoint(); setZoom(false);
+  const elevation=Math.atan2(terrain.ground(x,z)-terrain.ground(view.x,view.z)-eye,Math.hypot(x-view.x,z-view.z));
+  const box=canvas.getBoundingClientRect(), instrument=$('#soil-panel').getBoundingClientRect();
+  const centre=box.left+box.width/2;
+  const fraction=centre>instrument.left && centre<instrument.right ?
+    clamp((instrument.bottom-box.top)/box.height+.12,.5,.80) : .5;
+  const tanHalfFov=Math.tan(51*rad/2)/Math.min(1,box.width/box.height);
+  view.pitch=clamp(elevation+Math.atan((2*fraction-1)*tanHalfFov),-1.54,1.54);
+  dirty=hudDue=true; canvas.focus({preventScroll:true});
+};
+
+function advance(dt) {
+  const key = code => Number(held.has(code));
+  const fwd = key('KeyW')-key('KeyS'), right = key('KeyD')-key('KeyA');
+  const turn = key('ArrowRight')-key('ArrowLeft'), tilt = key('ArrowUp')-key('ArrowDown');
+  const climb = view.mode === 'fly' ? key('KeyE')-key('KeyQ') : 0;
+  if (!fwd && !right && !turn && !tilt && !climb) return;
+  const fast = key('ShiftLeft') || key('ShiftRight');
+  const speed = view.mode === 'walk' ? 1.8 : Math.max(9, view.height*.85);
+  const step = dt * speed * (fast ? 4 : 1) / Math.max(1, Math.hypot(fwd,right));
+  if(turn || tilt) tracking=false;
+  view.heading += turn*dt*1.35/view.zoom;
+  view.pitch = clamp(view.pitch+tilt*dt/view.zoom, -1.54,1.54);
+  if (fwd || right || climb) {
+    leaveViewpoint();
+    const minHeight = besideLander(view.x,view.z) ? eye : 4.5;
+    view.height = clamp(view.height+climb*step, minHeight, 1800);
+    const dx = (Math.sin(view.heading)*fwd+Math.cos(view.heading)*right)*step;
+    const dz = (-Math.cos(view.heading)*fwd+Math.sin(view.heading)*right)*step;
+    const startX=view.x, startZ=view.z;
+    setPosition(startX+dx, startZ+dz);
+    if(view.mode==='walk') stride.walk(startX,startZ,view.x,view.z,view.heading,stamp);
+  }
+  dirty = true;
+}
+
+const ticks = $('#ticks');
+for (let i=0; i<17; i++) ticks.appendChild(Object.assign(document.createElement('i'), {className:'tick'}));
+function updateHud() {
+  const bearing = ((view.heading/rad)%360+360)%360;
+  const direction = ['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8];
+  $('#heading').textContent = direction + '  ' + String(Math.round(bearing)%360).padStart(3,'0') + '°';
+  Array.from(ticks.children).forEach((tick,i) => {
+    const n = Math.floor(bearing/5) + i - 8;
+    tick.style.left = (50 + (n*5-bearing)*1.5) + '%';
+    tick.classList.toggle('major', n%3 === 0);
+  });
+  const metres = n => (Math.abs(n)<.05 ? 0 : n).toFixed(1) + ' m';
+  $('#east').textContent = metres(view.x); $('#north').textContent = metres(-view.z);
+  $('#height').textContent = view.height === eye ? '1.65 m' : metres(view.height);
+  if (!selected) {
+    const inner = Math.max(Math.abs(view.x),Math.abs(view.z)) <= terrain.half;
+    const edge = Math.min(view.x-terrain.x[0], terrain.x.at(-1)-view.x, view.z-terrain.z[0], terrain.z.at(-1)-view.z);
+    $('#scene-name').textContent = tracking ? observation.target + (observation.target==='Sun' && observation.sky.solarFraction<1 ? ' · '+((1-observation.sky.solarFraction)*100).toFixed(1)+'% eclipsed':'') : edge < 3 ? 'Survey boundary' : inner ? 'Landing-site survey' : 'Regional survey';
+  }
+  drawMap(view);
+}
+function resize() {
+  scene.resize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight));
+  dirty = hudDue = true;
+}
+new ResizeObserver(resize).observe(stage);
+new ResizeObserver(() => { dirty = hudDue = true; }).observe($('#map'));
+chooseSite('eagle');
+const aimOnEntry=new URLSearchParams(location.search).has('target');
+const clock=observe($('#observation'),(state,kind)=>{
+  observation=state; gaugeDate=state.date;
+  updateLander(state.sky.eaglePresent);
+  const {Sun}=state.sky.bodies;
+  $('#sky-time').textContent=utcStamp(state.date);
+  const covered=1-state.sky.solarFraction;
+  $('#sun-value').textContent='Sun '+Sun.altitude.toFixed(1)+'°'+(covered>0?' · '+(100*covered).toFixed(1)+'% eclipsed':'');
+  $('#sight').textContent='Look at '+state.target;
+  const target=state.sky.bodies[state.target];
+  $('#sight').disabled=$('#watch-sky').disabled=target.altitude+target.radius/rad<0;
+  if(tracking || ['target','aim','replay'].includes(kind)) pointAtTarget();
+  if(kind==='replay') watch();
+  for(const a of document.querySelectorAll('a[href^="atlas.html"], .atlas-link')) a.href=observationURL('atlas.html',state);
+  dirty=hudDue=true;
+},{frameDriven:true});
+if(aimOnEntry) pointAtTarget();
+resize();
+let previous, lastHud = -Infinity, hudPending = true, lost = false;
+function frame(now) {
+  if (lost) return;
+  const elapsed=(now-(previous ?? now))/1000;
+  if(clock.advanceFrame(now)) {
+    updateLander(observation.sky.eaglePresent);
+    if(tracking) pointAtTarget();
+    dirty=true;
+  }
+  if(scene.adapt(observation.sky,elapsed)) dirty=true;
+  if(scene.tracks.tick(elapsed)) dirty=true;
+  advance(Math.min(.08,elapsed));
+  updateSoil(view,gaugeDate,now);
+  previous = now;
+  if (dirty) {
+    scene.draw(view, observation.sky);
+    dirty = false; hudPending = true;
+  }
+  if (hudPending && (hudDue || now-lastHud > 75)) {
+    updateHud(); lastHud = now; hudDue = hudPending = false;
+  }
+  requestAnimationFrame(frame);
+}
+canvas.addEventListener('webglcontextlost', () => {
+  lost = true;
+  $('#status').textContent = 'Graphics context lost. Reload the page to restart the explorer.';
+  $('#status').hidden = false;
+});
+frame(performance.now());
+$('#status').hidden = true;

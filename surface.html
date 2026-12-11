@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ed">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="explorer/observation.css">
+  <title>Tranquility Base · Moon Twin</title>
+  <link rel="stylesheet" href="explorer/surface.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="index.html"><i class="moon-mark" aria-hidden="true"></i>Moon Twin</a>
+    <span class="product">Surface explorer</span>
+    <button class="guide-button" id="sky-open">Sky &amp; time</button>
+    <button class="guide-button" id="guide-open"><span class="info-icon" aria-hidden="true">i</span> Field guide</button>
+  </header>
+  <main>
+    <aside id="panel" aria-label="Site and scene controls">
+      <div class="site-intro">
+        <p class="eyebrow"><span class="orange-dot"></span>Apollo 11 landing site</p>
+        <h1>Tranquility Base</h1>
+        <p class="place">Mare Tranquillitatis</p>
+        <p class="coordinates">0.67416° N &nbsp; / &nbsp; 23.47314° E</p>
+      </div>
+      <section class="viewpoints">
+        <h2>Viewpoints</h2>
+        <div class="choices" role="group" aria-label="Viewpoints">
+          <button data-site="eagle" aria-pressed="true"><span>Eagle descent stage</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+          <button data-site="crater" aria-pressed="false"><span>Crater rim</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+          <button data-site="regional" aria-pressed="false"><span>Regional overlook</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <section class="light-section">
+        <h2>Observing time</h2>
+        <p id="sky-time"></p><p id="sun-value"></p>
+        <p class="gauge-location">Modeled at the surface · <a href="docs/assumptions.html#thermal" target="_blank" rel="noopener">Sources &amp; limits ↗</a></p>
+        <dl class="site-gauges">
+          <div><dt id="pressure-label">Argon-40 pressure</dt><dd id="pressure-value">—</dd>
+            <dd class="scale"><meter id="pressure-meter" aria-labelledby="pressure-label" min="0" max="12" value="0" title="Argon partial pressure, 0 to 12 picopascals"></meter></dd></div>
+          <div><dt id="temperature-label">Soil temperature</dt><dd id="temperature-value">—</dd>
+            <dd class="scale"><meter id="temperature-meter" aria-labelledby="temperature-label" min="80" max="420" value="80" title="Soil temperature, 80 to 420 kelvin"></meter></dd></div>
+          <div><dt id="sunlight-label">Absorbed sunlight</dt><dd id="sunlight-value">—</dd>
+            <dd class="scale"><meter id="sunlight-meter" aria-labelledby="sunlight-label" min="0" max="1300" value="0" title="Absorbed sunlight, 0 to 1,300 watts per square metre"></meter></dd></div>
+        </dl>
+        <button id="sight" class="sky-action">Look at Earth</button>
+      </section>
+      <section class="map-section">
+        <div class="section-line"><h2>Survey map</h2><span class="small-mono" id="map-scale">512 m</span></div>
+        <div class="map-box">
+          <canvas id="map" width="300" height="160" tabindex="0" role="button" aria-label="Survey map. Click to move. Press Enter to return beside Eagle."></canvas>
+          <span class="map-north" aria-hidden="true">↑ N</span>
+          <span class="map-bar" id="map-bar" aria-hidden="true">100 m</span>
+        </div>
+      </section>
+      <button class="mobile-close" id="panel-close">Return to scene</button>
+      <a class="atlas-link" href="atlas.html"><span aria-hidden="true">←</span> Back to atlas</a>
+    </aside>
+    <section class="viewer" aria-label="Interactive lunar surface">
+      <div class="stage" id="stage">
+        <canvas id="space" tabindex="0" aria-label="Lunar surface. Drag to look, use W A S D to move or arrow keys to turn."></canvas>
+        <div class="top-tools">
+          <div class="modes" role="group" aria-label="Travel mode">
+            <button data-mode="walk" aria-pressed="true">Walk</button>
+            <button data-mode="fly" aria-pressed="false">Fly</button>
+          </div>
+          <div class="compass" aria-label="Camera heading"><div id="heading">—</div><div class="tape"><div id="ticks"></div></div></div>
+          <div class="view-tools">
+            <button id="panel-open" aria-expanded="false" aria-controls="panel">Site controls</button>
+            <button id="zoom" aria-label="Six-times magnification" aria-pressed="false" title="Switch to 6× magnification">1×</button>
+            <button id="fullscreen" class="expand" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <details id="soil-panel" class="soil-panel">
+          <summary>Soil &amp; exosphere</summary>
+          <div class="soil-instrument">
+            <p class="patch-label">Modeled ground beneath you</p>
+            <dl>
+              <div><dt>Soil temperature</dt><dd id="soil-temp">—</dd></div>
+              <div><dt>Absorbed sunlight</dt><dd id="soil-flux">—</dd></div>
+              <div><dt>Argon stay on grain</dt><dd id="soil-residence">—</dd></div>
+              <div><dt>Argon-40 tracer in gas</dt><dd id="soil-gas">—</dd></div>
+            </dl>
+            <figure><figcaption>Temperature · past 6 h <span id="soil-trend"></span></figcaption>
+              <canvas id="soil-chart" role="img" width="424" height="70" aria-label="Modeled soil temperature over the past six hours"></canvas>
+            </figure>
+            <div class="soil-actions"><button id="scuff">Scuff soil</button><span id="print-count">0 prints</span></div>
+            <div id="footfall" hidden><p class="patch-label">Last footfall · modeled</p>
+              <dl><div><dt>Deepest tread</dt><dd id="foot-depth"></dd></div>
+                <div><dt>Pore volume lost</dt><dd id="foot-compression"></dd></div>
+                <div><dt>Soil redistributed</dt><dd id="foot-moved"></dd></div></dl>
+            </div>
+            <a class="soil-evidence" href="docs/assumptions.html#footprints" target="_blank" rel="noopener">Footprint evidence &amp; assumptions ↗</a>
+          </div>
+        </details>
+        <div class="scene-caption" aria-hidden="true"><i></i><span id="scene-name">Eagle descent stage</span></div>
+        <div class="direction-pad" role="group" aria-label="Move">
+          <button data-key="KeyW" aria-label="Move forward">↑</button><button data-key="KeyA" aria-label="Move left">←</button><button data-key="KeyS" aria-label="Move back">↓</button><button data-key="KeyD" aria-label="Move right">→</button>
+        </div>
+        <div class="height-pad" role="group" aria-label="Flight height" hidden>
+          <button data-key="KeyE" aria-label="Fly higher">+</button><button data-key="KeyQ" aria-label="Fly lower">−</button>
+        </div>
+        <div id="status" role="status">Loading the landing site…</div>
+      </div>
+      <div class="readouts" aria-label="Camera position">
+        <div><span>East of Eagle</span><output id="east">—</output></div>
+        <div><span>North of Eagle</span><output id="north">—</output></div>
+        <div><span>Above ground</span><output id="height">—</output></div>
+        <div class="nav-hint"><b class="desktop-hint">WASD</b><span class="desktop-hint">move</span><b>Drag</b><span>look</span></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="sky-dialog" aria-labelledby="sky-title">
+    <div class="guide-heading"><h2 id="sky-title">Sky &amp; time</h2><button id="sky-close" aria-label="Close sky controls">×</button></div>
+    <div class="observation" id="observation"></div>
+    <button class="sky-action" id="watch-sky">View selected target</button>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-heading"><h2 id="guide-title">Field guide</h2><button id="guide-close" aria-label="Close field guide">×</button></div>
+    <h3>Getting around</h3>
+    <p>Drag the scene to look around. Move with WASD, turn or tilt with the arrow keys, and hold Shift to travel faster. On a touchscreen, use the arrows to move. Select a viewpoint to return to its starting position.</p>
+    <p>Walk keeps your eye 1.65 m above the surface. In Fly mode, use E and Q or the + and − buttons to change height. The survey map lets you jump to a position.</p>
+    <h3>Soil &amp; exosphere</h3>
+    <p>Walk to leave bootprints or use Scuff soil to look down and kick grains forward. The tread compresses the soil and pushes loose material to the sides and toe. Kicked grains deposit soil where they land. Returning to a spot restores its marks for this page session. Grains fly and land in walking time.</p>
+    <p>The gauges beside Observing time sample the ground beneath you in Walk and Fly. The pressure gauge gives the estimated argon-40 partial pressure for an assumed inventory of 10¹⁴ atoms/m². A picopascal (pPa) is one trillionth of a pascal. The UTC clock drives heating, cooling and exchange of an illustrative argon-40 tracer between soil and gas. Replay an eclipse with the instrument open to watch the ground respond. The Moon’s sparse exosphere is optically transparent here.</p>
+    <h3>What you’re seeing</h3>
+    <p>The 512 m landing-site survey uses LROC stereo elevations every 2 m and an orbital photograph at 0.5 m per pixel. The outer 10 km uses SLDEM2015 elevations every 62.5 m and a 5 m LROC orbital mosaic. The surface joins the two surveys across a 150 m band.</p>
+    <p>The descent stage is a reconstruction from a NASA model. The fine soil texture repeats a close-up Apollo 11 photograph. Scattered rocks and their locations are illustrative. Sky &amp; time sets the observing epoch in UTC. Select a body to aim the camera, and use the magnification button to switch between 1× and 6×. Eclipse replay opens at your chosen magnification. Screen exposure adjusts more slowly as the scene darkens, and stars emerge gradually. During eclipse replay, Earth covers the solar disk and its shadow darkens the scene.</p>
+    <p class="guide-sources"><a href="docs/assumptions.html" target="_blank" rel="noopener">Simulation assumptions and verification ↗</a> · <a href="docs/terrain.md#local-3d-explorer">Terrain and image credits ↗</a> · <a href="docs/solar-system.md#the-sky-from-tranquility-base">Sky model and credits ↗</a> · <a href="docs/lunar-weather.md#soil-and-exosphere-in-the-explorer">Soil and exosphere model ↗</a></p>
+  </dialog>
+  <script>
+    const loadStatus = document.getElementById('status');
+    if (location.protocol === 'file:') {
+      loadStatus.textContent = 'Start the local server from the Moon Twin folder with python3 -m http.server 8000 --bind 127.0.0.1, then visit ';
+      const link = document.createElement('a');
+      link.href = 'http://127.0.0.1:8000/surface.html';
+      link.textContent = 'the local explorer';
+      loadStatus.append(link, '.');
+    } else {
+      import('./explorer/main.js').catch(error => {
+        console.error(error);
+        loadStatus.textContent = 'The scene could not start. Check that WebGL 2 is enabled and reload this page. ' + error.message;
+        loadStatus.hidden = false;
+      });
+    }
+  </script>
+  <noscript>Enable JavaScript to explore the lunar terrain.</noscript>
+</body>
+</html>

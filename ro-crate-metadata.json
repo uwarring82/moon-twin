@@ -1,0 +1,59 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+      "about": {"@id": "./"}
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Moon Twin",
+      "description": "A Tranquility Base simulator with lunar terrain, time-dependent sky geometry, regolith and environmental models. Its evidence register links physical assumptions to published observations, limitations and checks.",
+      "datePublished": "2026-12-11",
+      "identifier": "https://github.com/uwarring82/moon-twin",
+      "url": "https://github.com/uwarring82/moon-twin",
+      "creator": {"@id": "#contributors"},
+      "keywords": ["Moon", "Apollo 11", "lunar regolith", "lunar exosphere", "lunar topography", "ephemerides"],
+      "inLanguage": "en",
+      "license": {"@id": "docs/reuse.html"},
+      "hasPart": [
+        {"@id": "surface.html"}, {"@id": "CITATION.cff"}, {"@id": "data/sources.tsv"},
+        {"@id": "docs/assumptions.html"}, {"@id": "docs/research.md"}, {"@id": "docs/reuse.html"},
+        {"@id": "data/asset-provenance.tsv"}, {"@id": "data/terrain/grids.json"},
+        {"@id": "data/environment/observations.json"}, {"@id": "data/environment/solar-system.json"},
+        {"@id": "docs/missions.md"}, {"@id": "tours/cues.json"}, {"@id": "tools/check_fair.py"},
+        {"@id": "tours/review.md"},
+        {"@id": "tours/first-steps.mp4"}, {"@id": "tours/first-steps.vtt"}, {"@id": "tours/first-steps.html"},
+        {"@id": "tours/eclipse.mp4"}, {"@id": "tours/eclipse.vtt"}, {"@id": "tours/eclipse.html"},
+        {"@id": "tours/fieldwork.mp4"}, {"@id": "tours/fieldwork.vtt"}, {"@id": "tours/fieldwork.html"}
+      ]
+    },
+    {"@id": "#contributors", "@type": "Organization", "name": "Moon Twin contributors"},
+    {"@id": "surface.html", "@type": ["File", "SoftwareApplication"], "name": "Tranquility Base surface explorer", "encodingFormat": "text/html", "codeRepository": "https://github.com/uwarring82/moon-twin"},
+    {"@id": "CITATION.cff", "@type": "File", "name": "Software citation", "encodingFormat": "application/yaml"},
+    {"@id": "data/sources.tsv", "@type": "File", "name": "Scientific source catalogue", "encodingFormat": "text/tab-separated-values"},
+    {"@id": "docs/assumptions.html", "@type": "File", "name": "Scientific assumptions, implementation, observational comparisons and tests", "encodingFormat": "text/html"},
+    {"@id": "docs/research.md", "@type": "File", "name": "Curated research and verification log", "encodingFormat": "text/markdown"},
+    {"@id": "docs/reuse.html", "@type": ["File", "CreativeWork"], "name": "Evidence, credits and component-specific reuse conditions", "encodingFormat": "text/html"},
+    {"@id": "data/asset-provenance.tsv", "@type": "File", "name": "Asset provenance, modifications, rights and SHA-256 checksums", "encodingFormat": "text/tab-separated-values"},
+    {"@id": "data/terrain/grids.json", "@type": "File", "name": "Terrain products, datum, grid registration, provenance and checksums", "encodingFormat": "application/json"},
+    {"@id": "data/environment/observations.json", "@type": "File", "name": "Instrument products, original requests, interpretations and checksums", "encodingFormat": "application/json"},
+    {"@id": "data/environment/solar-system.json", "@type": "File", "name": "JPL Horizons geometric barycentric ICRF vectors and original requests at JD 2460748.7916666665 TDB", "encodingFormat": "application/json"},
+    {"@id": "docs/missions.md", "@type": "File", "name": "Mission extracts, historical dossiers and reproduction instructions", "encodingFormat": "text/markdown"},
+    {"@id": "tours/cues.json", "@type": "File", "name": "Tour scene timings, visitor classes, narration and scientific context", "encodingFormat": "application/json"},
+    {"@id": "tours/review.md", "@type": "File", "name": "Scientific and audience review record for the narrated tours", "encodingFormat": "text/markdown"},
+    {"@id": "tools/check_fair.py", "@type": ["File", "SoftwareSourceCode"], "name": "Offline FAIR metadata and file integrity check", "encodingFormat": "text/x-python"},
+    {"@id": "tours/first-steps.mp4", "@type": ["File", "VideoObject"], "name": "A place to put your foot", "encodingFormat": "video/mp4", "duration": "PT30S", "caption": {"@id": "tours/first-steps.vtt"}, "audience": "First-time visitors"},
+    {"@id": "tours/first-steps.vtt", "@type": "File", "name": "A place to put your foot English captions", "encodingFormat": "text/vtt"},
+    {"@id": "tours/first-steps.html", "@type": "File", "name": "A place to put your foot transcript", "encodingFormat": "text/html"},
+    {"@id": "tours/eclipse.mp4", "@type": ["File", "VideoObject"], "name": "When Earth hides the Sun", "encodingFormat": "video/mp4", "duration": "PT100S", "caption": {"@id": "tours/eclipse.vtt"}, "audience": "Families and curious students"},
+    {"@id": "tours/eclipse.vtt", "@type": "File", "name": "When Earth hides the Sun English captions", "encodingFormat": "text/vtt"},
+    {"@id": "tours/eclipse.html", "@type": "File", "name": "When Earth hides the Sun transcript", "encodingFormat": "text/html"},
+    {"@id": "tours/fieldwork.mp4", "@type": ["File", "VideoObject"], "name": "Reading Tranquility Base", "encodingFormat": "video/mp4", "duration": "PT300S", "caption": {"@id": "tours/fieldwork.vtt"}, "audience": "Advanced visitors and student researchers"},
+    {"@id": "tours/fieldwork.vtt", "@type": "File", "name": "Reading Tranquility Base English captions", "encodingFormat": "text/vtt"},
+    {"@id": "tours/fieldwork.html", "@type": "File", "name": "Reading Tranquility Base transcript", "encodingFormat": "text/html"}
+  ]
+}

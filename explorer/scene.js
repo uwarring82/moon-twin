@@ -1,0 +1,300 @@
+import {adaptGain,visibilityForGain} from './vision.mjs';
+import {makeSky} from './sky.js';
+import * as T from './vendor/three.module.min.js';
+
+const asset = name => new URL('./assets/' + name, import.meta.url).href;
+
+function makeSurface(terrain, ortho, regional, soil) {
+  const {x, z, heights, half} = terrain;
+  const vertices = new Float32Array(heights.length * 3);
+  const normals = terrain.normals;
+  const uvs = new Float32Array(2 * heights.length);
+  const indices = new Uint32Array(6 * (x.length - 1) * (z.length - 1));
+  let n = 0;
+  for (let j = 0; j < z.length; j++) {
+    for (let i = 0; i < x.length; i++) {
+      const k = j * x.length + i;
+      vertices.set([x[i], heights[k], z[j]], k*3);
+      uvs.set([x[i]/.88, -z[j]/.71], k*2);
+      if (i === x.length - 1 || j === z.length - 1) continue;
+      const south = k + x.length;
+      indices.set([k, south, k+1, k+1, south, south+1], n);
+      n += 6;
+    }
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(vertices, 3));
+  geo.setIndex(new T.BufferAttribute(indices, 1));
+  geo.setAttribute('normal', new T.BufferAttribute(normals, 3));
+  geo.setAttribute('uv', new T.BufferAttribute(uvs, 2));
+  soil.wrapS = soil.wrapT = T.MirroredRepeatWrapping;
+  const mat = new T.MeshStandardMaterial({roughness: 1, bumpMap: soil, bumpScale: .008});
+  mat.onBeforeCompile = shader => {
+    shader.uniforms.aerial = {value: ortho};
+    shader.uniforms.regional = {value: regional};
+    shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
+    shader.uniforms.regionSpan = {value: x.at(-1)-x[0]};
+    shader.uniforms.soil = {value: soil};
+    shader.uniforms.surveyHalf = {value: half};
+    shader.vertexShader = 'varying vec2 siteXZ;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\n siteXZ = position.xz;');
+    shader.fragmentShader = `
+      varying vec2 siteXZ;
+      uniform sampler2D aerial, regional, soil;
+      uniform vec2 regionCentre;
+      uniform float regionSpan;
+      uniform float surveyHalf;
+    ` + shader.fragmentShader.replace('#include <map_fragment>', `
+      // The north-up image is flipped on upload. North is negative scene Z.
+      vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
+      float edge = surveyHalf - max(abs(siteXZ.x), abs(siteXZ.y));
+      float photographic = texture2D(aerial, uv).r;
+      float broad = texture2D(soil, siteXZ / 27.1).r;
+      float flecks = texture2D(soil, siteXZ / 1.37 + .31).r;
+      float grains = texture2D(soil, siteXZ / vec2(.066, .053)).r;
+      vec2 wideUV = (siteXZ - regionCentre) * vec2(1., -1.) / regionSpan + .5;
+      // The regional browse mosaic is independently contrast-stretched. Match its median
+      // to the close image while retaining its mapped surface markings.
+      float wide = .29 + .37*(texture2D(regional, wideUV).r - .27);
+      float grey = mix(wide, photographic, smoothstep(0., 24., edge));
+      diffuseColor.rgb = vec3(1.015, 1., .974) * grey *
+        (.24 + .62*broad + .80*flecks + .70*grains);
+    `);
+  };
+  const mesh = new T.Mesh(geo, mat);
+  mesh.receiveShadow = mesh.castShadow = true;
+  return mesh;
+}
+
+function addRocks(scene, terrain, soil) {
+  let seed = 19690720;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const transform = new T.Object3D(), tint = new T.Color();
+  const material = new T.MeshStandardMaterial({roughness: 1, map: soil, bumpMap: soil, bumpScale: .0018});
+  for (let shape = 0; shape < 4; shape++) {
+    const geo = new T.IcosahedronGeometry(1, 1);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const r = .94 + .24 * Math.sin(x*(5+shape) + 4*y - 7*z);
+      pos.setXYZ(i, r*x + .18*y, r*y, r*z);
+    }
+    const radial = geo.attributes.normal.clone();
+    geo.computeVertexNormals();
+    const normal = new T.Vector3(), rounded = new T.Vector3();
+    for (let i=0; i<pos.count; i++) {
+      normal.fromBufferAttribute(geo.attributes.normal,i)
+        .lerp(rounded.fromBufferAttribute(radial,i), .65).normalize();
+      geo.attributes.normal.setXYZ(i,normal.x,normal.y,normal.z);
+    }
+    const mesh = new T.InstancedMesh(geo, material, 1100);
+    for (let i = 0; i < mesh.count; i++) {
+      const reach = i < 500 ? 33 : terrain.half;
+      const x = (2*random()-1)*reach, z = (2*random()-1)*reach;
+      const r = .012 + (reach < 40 ? .14 : .34)*random()**3;
+      transform.scale.set(r*(1+.8*random()), r*(.4+.5*random()), r);
+      transform.rotation.set(.5*random(), 2*Math.PI*random(), .4*random());
+      transform.position.set(x, terrain.ground(x,z) - r*.15, z);
+      transform.updateMatrix();
+      mesh.setMatrixAt(i, transform.matrix);
+      const g = .26 + .41*random();
+      mesh.setColorAt(i, tint.setRGB(g, g*.986, g*.964));
+    }
+    mesh.receiveShadow = mesh.castShadow = true;
+    scene.add(mesh);
+  }
+}
+
+// The GLB has a bare separation plane. These blanket edges, deck beams and
+// deployed equipment table follow the dimensions of the source reconstruction.
+function exposedDeck(foil) {
+  const group = new T.Group(), block = new T.BoxGeometry();
+  const metal = (color, roughness) => new T.MeshStandardMaterial({color, roughness, metalness: .28});
+  const black = metal(0x403b33, .85), frame = metal(0x918572, .56), gold = metal(0xaa804a, .55);
+  black.bumpMap = gold.bumpMap = foil;
+  black.bumpScale = .018; gold.bumpScale = .025;
+  function fit(parent, material, x,y,z, width,height,depth) {
+    const mesh = new T.Mesh(block, material);
+    mesh.position.set(x,y,z); mesh.scale.set(width,height,depth);
+    mesh.castShadow = mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+  for (let i=0; i<8; i++) {
+    const side = new T.Group();
+    side.rotation.y = Math.PI*i/4;
+    group.add(side);
+    fit(side, black, 0,3.21,2.218, 1.82,.38,.032);
+    fit(side, frame, 0,3.41,2.218, 1.85,.032,.055);
+    fit(side, gold, 0,3.02,2.22, 1.82,.027,.04);
+    for (const x of [-.88,0,.88]) fit(side, frame, x,3.21,2.239, .018,.38,.012);
+  }
+  const cap = new T.Mesh(new T.CylinderGeometry(2.40,2.40,.035,8,1,false,Math.PI/8), black);
+  cap.position.y = 3.40; cap.castShadow = cap.receiveShadow = true; group.add(cap);
+  for (const offset of [-.84,.84]) {
+    fit(group, frame, offset,3.46,0,.068,.084,4.2);
+    fit(group, frame, 0,3.46,offset,4.2,.084,.068);
+  }
+  const bay = new T.Group(); bay.rotation.y = -Math.PI/4; group.add(bay);
+  fit(bay, black,0,2.08,2.24,1.34,1.10,.06);
+  fit(bay, frame,0,1.54,2.71,1.4,.07,.94);
+  for (const x of [-.66,.66]) {
+    fit(bay, gold,x,2.08,2.28,.045,1.15,.06);
+    fit(bay, frame,x,2.08,2.70,.022,1.37,.022).rotation.x = -.62;
+    fit(bay, frame,x,1.58,2.72,.035,.075,.94);
+  }
+  return group;
+}
+
+function seatEagle(model, terrain, foil) {
+  model.scale.setScalar(1.46);
+  model.rotation.y = -Math.PI/2;
+  model.position.y = terrain.ground(0, 0) - .145;
+  foil.wrapS = foil.wrapT = T.RepeatWrapping;
+  model.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    mesh.receiveShadow = mesh.castShadow = true;
+    const blanket = /^blinn(1|9)SG/.test(mesh.material.name);
+    if (blanket && mesh.geometry.index) mesh.geometry = mesh.geometry.toNonIndexed();
+    const {position} = mesh.geometry.attributes;
+    if (blanket) {
+      // Project each triangle in its own plane. Choosing a UV plane separately
+      // at each shared vertex would stretch the foil across the octagonal body.
+      const uv = [], a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+      for (let i=0; i<position.count; i+=3) {
+        a.fromBufferAttribute(position,i);
+        b.fromBufferAttribute(position,i+1).sub(a);
+        c.fromBufferAttribute(position,i+2).sub(a);
+        const n = b.cross(c).normalize();
+        for (let k=i; k<i+3; k++) {
+          const x = position.getX(k), y = position.getY(k), z = position.getZ(k);
+          if (Math.abs(n.y) > .75) uv.push(x*1.6,z*1.6);
+          else uv.push((Math.abs(n.x)>Math.abs(n.z) ? z : x)*1.6, y*1.6);
+        }
+      }
+      mesh.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+      mesh.material.bumpMap = foil;
+      mesh.material.bumpScale = .028;
+      mesh.material.color.setHex(mesh.material.name.startsWith('blinn1SG') ? 0xe1b26c : 0xa9713e);
+      mesh.material.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+          #include <map_fragment>
+          diffuseColor.rgb *= .78 + .38 * texture2D(bumpMap, vBumpMapUv).r;
+        `);
+      };
+      mesh.material.metalness = .26;
+      mesh.material.roughness = .55;
+    }
+    for (let i=0; i<position.count; i++) {
+      const east = -1.46*position.getZ(i), south = 1.46*position.getX(i);
+      const weight = T.MathUtils.smoothstep(Math.max(Math.abs(east), Math.abs(south)), 2.45, 3.65);
+      position.setY(i, position.getY(i) + weight*(terrain.ground(east,south) - terrain.ground(0,0))/1.46);
+    }
+    mesh.geometry.computeBoundingSphere();
+    mesh.geometry.computeBoundingBox();
+  });
+}
+
+export async function makeScene(canvas, terrain) {
+  const renderer = new T.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  const scene = new T.Scene();
+  renderer.autoClear = false;
+  renderer.setClearColor(0x010102);
+  const camera = new T.PerspectiveCamera(51, 1, .075, 16000);
+  camera.rotation.order = 'YXZ';
+  const loader = new T.TextureLoader();
+  // Keep cold-start asset batches within the local Python server's connection backlog.
+  const [ortho, regional, soil]=await Promise.all([
+    loader.loadAsync(asset('tranquility.webp')), loader.loadAsync(asset('apollo11-region.webp')),
+    loader.loadAsync(asset('apollo11-regolith.webp')),
+  ]);
+  const {GLTFLoader}=await import('./vendor/GLTFLoader-r170.mjs');
+  const [foil,eagle]=await Promise.all([loader.loadAsync(asset('eagle-foil.png')),
+    new GLTFLoader().loadAsync(asset('eagle-descent.glb'))]);
+  const drawSky=await makeSky(loader);
+  ortho.colorSpace = T.SRGBColorSpace;
+  ortho.anisotropy = regional.anisotropy = soil.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const surface=makeSurface(terrain, ortho, regional, soil);
+  scene.add(surface);
+  const [{addTracks},body]=await Promise.all([import('./tracks.js'),
+    new T.FileLoader().setResponseType('json').loadAsync(new URL('../data/body.json',import.meta.url).href)]);
+  const tracks=addTracks(scene,terrain,surface,body.parameters.surface_gravity.value);
+  addRocks(scene, terrain, soil);
+  seatEagle(eagle.scene, terrain, foil);
+  const lander = new T.Group();
+  lander.add(eagle.scene, exposedDeck(foil));
+  scene.add(lander);
+  const bounce = new T.HemisphereLight(0xbdb9ad,0xb4aaaa);
+  const secondary = new T.DirectionalLight();
+  scene.add(bounce,secondary,secondary.target);
+  const sun = new T.DirectionalLight(0xfffaf0, 2.5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(Math.min(2048, renderer.capabilities.maxTextureSize));
+  sun.shadow.bias = -.00012;
+  sun.shadow.normalBias = .018;
+  scene.add(sun, sun.target);
+  const eclipseTint=new T.Color(0xff5934);
+  const shadowCenter = new T.Vector2(Infinity, Infinity);
+  let gain,lastRay,lastSpan,lastEarthKey;
+  function adapt(sky,elapsed) {
+    const next=adaptGain(gain,sky.gain,elapsed);
+    const changed=next!==gain;
+    gain=next;
+    return changed;
+  }
+  function draw(view, sky) {
+    const landerChanged = lander.visible !== sky.eaglePresent;
+    lander.visible = sky.eaglePresent;
+    const ground = terrain.ground(view.x, view.z);
+    const span = Math.max(34, view.height * 2);
+    const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
+    const earthKey=terrestrial>solar;
+    const {Sun,Earth}=sky.bodies;
+    const ray=(earthKey?Earth:Sun).direction;
+    sun.intensity=2.5*Math.max(solar,terrestrial);
+    secondary.intensity=2.5*Math.min(solar,terrestrial);
+    bounce.intensity=.22*(solar*Math.max(0,Sun.direction[1])+terrestrial*Math.max(0,Earth.direction[1]));
+    sun.color.setHex(earthKey ? 0xc6d8ff : 0xfffaf0);
+    secondary.color.setHex(earthKey ? 0xfffaf0 : 0xc6d8ff);
+    const earthColor=earthKey?sun.color:secondary.color;
+    earthColor.lerp(eclipseTint,sky.refracted/Math.max(1e-14,sky.earthlight+sky.refracted));
+    // Keep the depth map while the shadow direction moves less than ~0.08 degrees.
+    const soilChanged=tracks.prepare(view);
+    const refresh = landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
+      Math.hypot(view.x-shadowCenter.x,view.z-shadowCenter.y)>span*.25 ||
+      Math.hypot(ray[0]-lastRay[0],ray[1]-lastRay[1],ray[2]-lastRay[2])>.0014;
+    if(refresh) {
+      shadowCenter.set(view.x, view.z);
+      lastRay=ray; lastSpan=span; lastEarthKey=earthKey;
+      const distance = 2*span + 120;
+      sun.target.position.set(view.x, ground, view.z);
+      secondary.target.position.copy(sun.target.position);
+      sun.position.fromArray((earthKey ? Earth : Sun).direction).multiplyScalar(distance).add(sun.target.position);
+      secondary.position.fromArray((earthKey ? Sun : Earth).direction).multiplyScalar(distance).add(secondary.target.position);
+      Object.assign(sun.shadow.camera, {left: -span, right: span, top: span, bottom: -span,
+        near: 1, far: distance*2});
+      sun.shadow.camera.updateProjectionMatrix();
+
+    }
+    camera.position.set(view.x, ground + view.height, view.z);
+    camera.rotation.set(view.pitch, -view.heading, 0, 'YXZ');
+    if (camera.zoom !== view.zoom) { camera.zoom=view.zoom; camera.updateProjectionMatrix(); }
+    renderer.clear();
+    drawSky(renderer,camera,sky,view.height,visibilityForGain(gain));
+    renderer.clearDepth();
+    renderer.shadowMap.needsUpdate = refresh;
+    renderer.render(scene, camera);
+  }
+  function resize(w,h) {
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    // Keep the full landing gear in frame in portrait orientation.
+    camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
+    camera.updateProjectionMatrix();
+  }
+  return {draw, adapt, resize, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+}

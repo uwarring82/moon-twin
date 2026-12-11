@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A place to put your foot · Moon Twin</title><link rel="icon" href="data:,"><link rel="stylesheet" href="transcript.css"></head><body><main>
+<nav><a href="../index.html">Moon Twin</a> / Guided tours</nav>
+<header><p>First-time visitors · 30 seconds</p><h1>A place to put your foot</h1></header>
+<video id="player" controls playsinline preload="metadata" poster="first-steps.webp" aria-label="A place to put your foot">
+  <source src="first-steps.mp4" type="video/mp4"><track default kind="captions" src="first-steps.vtt" srclang="en" label="English">
+  <a href="first-steps.mp4">Download the film</a>.</video>
+<h2>Narration</h2><ol class="cues"><li id="cue-0"><a class="time" data-start="0" href="first-steps.mp4#t=0" aria-label="Play from 00:00">00:00–00:10</a>
+          <div><p>Welcome to the Sea of Tranquility. From up here, the Moon seems almost smooth. Come closer.</p><small>1969-07-21 18:00:00 UTC · held</small></div></li><li id="cue-10"><a class="time" data-start="10" href="first-steps.mp4#t=10" aria-label="Play from 00:10">00:10–00:20</a>
+          <div><p>Those spindly legs belong to Eagle. Its crew left the Moon, but this part stayed behind.</p><small>1969-07-21 18:00:00 UTC · held</small></div></li><li id="cue-20"><a class="time" data-start="20" href="first-steps.mp4#t=20" aria-label="Play from 00:20">00:20–00:30</a>
+          <div><p>Our virtual boot leaves a fresh print. Imagine stepping into that loose dust. What would you notice underfoot?</p><small>1969-07-21 18:00:00 UTC · held</small></div></li></ol>
+<h2>Evidence behind this tour</h2><ul class="sources"><li>NASA/GSFC/Arizona State University stereo pairs constrain the close topography. The grid used by the explorer has 2 m posts. <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC NAC Apollo 11 digital terrain model</a></li><li>The local and regional grids have 2 m and 62.5 m sample spacing. Sub-grid features and unrecorded conditions in 1969 require interpretation. <a href="../data/terrain/grids.json">Delivered terrain grids, registration and spacing</a></li><li>Landing on 20 July and ascent on 21 July 1969 bracket the two historical views. The lander reconstruction displays the descent stage. <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">Apollo by the Numbers, Apollo 11 event timeline</a></li><li>Michael D. Carbajal’s model supplies the basis for the descent-stage derivative. The small-scale surface and illumination are reconstructed. <a href="https://science.nasa.gov/3d-resources/apollo-lunar-module/">NASA 3D Resources, Apollo Lunar Module</a></li><li>Buzz Aldrin’s before and after sequence documents his boot experiment. The tour shows a new simulated contact. <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/PV-ApAn-40-5877-78.html">Apollo 11 boot penetration experiment, AS11-40-5877–78</a></li><li>Apollo observations constrain impression depths and recognizable tread. The model chooses the split between pore collapse, rim and ejected material. The register links the report, implementation and mass-balance check. <a href="../docs/assumptions.html#footprints">Assumptions register, bootprints and dust</a></li></ul>
+<footer><p>English narration by Moon Twin project with Codex. Edition 1.0, <time>2026-12-11</time>.</p>
+<p><a href="../surface.html">Explore the landing site</a> · <a href="../docs/assumptions.html">Assumptions register</a> · <a href="cues.json">Cue data</a> · <a href="../docs/reuse.html">Credits and reuse</a></p></footer>
+</main><script>
+const player = document.getElementById('player');
+for (const link of document.querySelectorAll('[data-start]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    player.currentTime = Number(link.dataset.start);
+    player.play().catch(() => player.focus());
+  });
+}
+</script></body></html>

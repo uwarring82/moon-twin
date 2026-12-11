@@ -1,0 +1,17 @@
+[hidden] { display:none !important; }
+#sky { margin-top:1.55rem; }
+#sky nav { align-items:center; gap:5px; font-size:.9rem; }
+#atlas-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(255px,310px); gap:1px; border:1px solid #485052; background:#485052; border-radius:5px; overflow:hidden; }
+#atlas-grid:has(#atlas-settings[hidden]) { grid-template-columns:minmax(0,1fr); }
+.atlas-display { min-width:0; background:#080d10; }
+#atlas-grid iframe { width:100%; height:100%; min-height:480px; border:0; }
+#local-chart { height:100%; padding:16px 21px; display:flex; flex-direction:column; }
+.chart-heading,.chart-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.chart-heading strong { display:block; font-size:1.05rem; }
+.chart-heading small,.chart-heading time,.chart-footer { font:12px/1.5 ui-monospace,monospace; color:#b4c5bd; }
+#sky-chart { display:block; width:100%; flex:1; min-height:350px; height:clamp(350px,49vh,540px); cursor:crosshair; }
+.chart-footer a { padding:5px 0; font:600 14px system-ui,sans-serif; }
+.atlas-controls { background:#192022; padding:16px 20px; }
+.atlas-controls h3 { margin:0 0 12px; font-size:1rem; }
+#sky .observation select { background:#202a2a; }
+@media(max-width:750px) { #atlas-grid { grid-template-columns:minmax(0,1fr); } #sky-chart {min-height:290px;height:340px;} #local-chart {padding:12px;} #atlas-grid iframe {min-height:350px;} }

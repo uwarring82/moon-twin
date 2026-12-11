@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Walk through an orbital survey of the Apollo 11 landing site, replay an eclipse from the Moon and follow three narrated tours.">
+  <title>Moon Twin · Explore Tranquility Base</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="#tours">Guided tours</a><a href="#science">Science</a><a href="atlas.html">Atlas ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="heading">
+      <div class="intro">
+        <p class="location">Mare Tranquillitatis</p>
+        <h1 id="heading">Tranquility<br>Base</h1>
+        <p class="lede">Stand where Eagle landed. Walk across surveyed lunar terrain, change the observing time, and watch Earth pass in front of the Sun.</p>
+        <a class="launch" href="surface.html">Enter the simulation <span aria-hidden="true">↗</span></a>
+        <p class="hint">WebGL 2 · Keyboard, mouse or touch</p>
+      </div>
+      <figure class="frame"><img src="tours/tranquility-base.webp" alt="Sunlight catches the gold foil on Eagle’s reconstructed descent stage. Its four landing pads rest on grey lunar soil." fetchpriority="high">
+        <figcaption><span>Apollo 11 landing site</span><span>0.67416° N &nbsp; 23.47314° E</span></figcaption>
+      </figure>
+    </section>
+    <section id="tours" class="section" aria-labelledby="tour-heading">
+      <h2 id="tour-heading">Guided tours</h2>
+      <p class="summary">Three journeys through the simulation, with English narration, captions and time-coded transcripts. <a href="https://github.com/uwarring82/moon-twin/blob/main/tours/review.md">Read the editorial and science review record</a>.</p>
+      <div class="films">
+        <article>
+          <video controls playsinline preload="metadata" poster="tours/first-steps.webp" aria-label="A place to put your foot"><source src="tours/first-steps.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="tours/first-steps.vtt"></video>
+          <p class="film-meta">30 seconds · First-time visitors</p>
+          <h3>A place to put your foot</h3>
+          <p>Come down from the regional overlook, find Eagle, and see what one boot does to the soil.</p>
+          <a href="tours/first-steps.html">Read the transcript</a>
+        </article>
+        <article>
+          <video controls playsinline preload="metadata" poster="tours/eclipse.webp" aria-label="When Earth hides the Sun"><source src="tours/eclipse.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="tours/eclipse.vtt"></video>
+          <p class="film-meta">100 seconds · Families &amp; students</p>
+          <h3>When Earth hides the Sun</h3>
+          <p>Follow the eclipse of 14 March 2025 from the Moon, from first contact to returning daylight.</p>
+          <a href="tours/eclipse.html">Read the transcript</a>
+        </article>
+        <article>
+          <video controls playsinline preload="metadata" poster="tours/fieldwork.webp" aria-label="Reading Tranquility Base"><source src="tours/fieldwork.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="tours/fieldwork.vtt"></video>
+          <p class="film-meta">300 seconds · Student researchers</p>
+          <h3>Reading Tranquility Base</h3>
+          <p>Trace the evidence behind the terrain, touchdown, bootprints, temperature and eclipse geometry.</p>
+          <a href="tours/fieldwork.html">Read the transcript</a>
+        </article>
+      </div>
+    </section>
+    <section class="section science" id="science" aria-labelledby="science-heading">
+      <div><h2 id="science-heading">Inside the science</h2>
+        <p class="summary">Lunar Reconnaissance Orbiter surveys set the ground elevations. The descent stage is reconstructed, soil responds to a modeled load, and the sky follows the observing clock.</p>
+      </div>
+      <ul class="resources">
+        <li><a href="surface.html?time=1969-07-20T20:17:30Z&amp;rate=1">Witness Eagle’s touchdown boundary <span>↗</span></a></li>
+        <li><a href="surface.html?time=2025-03-14T06:58:51Z&amp;target=Sun">Stand inside the March 2025 eclipse <span>↗</span></a></li>
+        <li><a href="docs/assumptions.html">Check measurements and model assumptions <span>↗</span></a></li>
+        <li><a href="docs/reuse.html">Sources, credits and reuse terms <span>↗</span></a></li>
+        <li><a href="https://github.com/uwarring82/moon-twin">Repository and local setup <span>↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><span>Moon Twin</span><a href="CITATION.cff">Cite the project</a><a href="ro-crate-metadata.json">Research metadata</a></footer>
+</body>
+</html>

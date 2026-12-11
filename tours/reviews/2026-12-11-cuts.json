@@ -1,0 +1,341 @@
+{
+  "method": "At 24 fps decode first and last frame of every cue. Read the film scene title in the top-left using Tesseract. Normalize punctuation, whitespace and capitalization. Repeated titles across adjacent shots share an intentional scene.",
+  "checks": [
+    {
+      "tour": "first-steps",
+      "frame": 0,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "first-steps",
+      "frame": 239,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "first-steps",
+      "frame": 240,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "first-steps",
+      "frame": 479,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "first-steps",
+      "frame": 480,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "first-steps",
+      "frame": 719,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 0,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 359,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 360,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 839,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 840,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 1319,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 1320,
+      "expected": "Crater rim",
+      "observed": "Crater rim",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 1679,
+      "expected": "Crater rim",
+      "observed": "Crater rim",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 1680,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 2087,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 2088,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "eclipse",
+      "frame": 2399,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 0,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 479,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 480,
+      "expected": "Landing coordinates",
+      "observed": "Landing coordinates",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 959,
+      "expected": "Landing coordinates",
+      "observed": "Landing coordinates",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 960,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 1439,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 1440,
+      "expected": "Crater rim",
+      "observed": "Crater rim",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 1919,
+      "expected": "Crater rim",
+      "observed": "Crater rim",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 1920,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 2399,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 2400,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 2879,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 2880,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 3359,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 3360,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 3839,
+      "expected": "Regolith close-up",
+      "observed": "Regolith close-up",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 3840,
+      "expected": "Earth",
+      "observed": "Earth",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 4319,
+      "expected": "Earth",
+      "observed": "Earth",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 4320,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 4799,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 4800,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 5279,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 5280,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 5759,
+      "expected": "Eagle descent stage",
+      "observed": "Eagle descent stage",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 5760,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 6239,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 6240,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 6719,
+      "expected": "Sun tracking",
+      "observed": "Sun tracking",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 6720,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    },
+    {
+      "tour": "fieldwork",
+      "frame": 7199,
+      "expected": "Regional survey",
+      "observed": "Regional survey",
+      "match": true
+    }
+  ]
+}

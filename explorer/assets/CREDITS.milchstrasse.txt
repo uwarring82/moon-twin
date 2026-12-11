@@ -1,0 +1,37 @@
+Milchstraße am Nachthimmel
+
+Quelle
+NASA/Goddard Space Flight Center Scientific Visualization Studio, „Deep Star Maps 2020“
+(SVS 4851, Ernie Wright). Ebene „Milky Way background“ in Himmelskoordinaten,
+ICRF/J2000, Plattkarte, 4096 × 2048, OpenEXR mit Halbgleitkommazahlen in linearem Licht.
+https://svs.gsfc.nasa.gov/4851
+https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/milkyway_2020_4k.exr
+SHA-256 2eb802d6e68d170b410f766c7fec07f7518619f6b6708fdc81e9302d93e74fdb, abgerufen am 10.12.2026.
+Die Karten beruhen auf Gaia DR2, Hipparcos-2 und Tycho-2, ergänzt um den Yale Bright Star
+Catalog, UCAC3 und XHIP. Die Milchstraßen-Ebene ist die Sternkarte ohne die Sterne aus
+Hipparcos und Tycho (bis etwa 11,5 mag): Sie zeigt das Licht der schwächeren Sterne, die
+Dunkelwolken, die Magellanschen Wolken und die Kugelsternhaufen. Die Sterne zeichnet die Seite
+selbst als Punkte (XHIP bis 5,4 mag, siehe mondstation.txt); keiner erscheint doppelt.
+
+Nennung und Nutzungsbedingungen
+Credit: NASA/Goddard Space Flight Center Scientific Visualization Studio.
+Gaia DR2: ESA/Gaia/DPAC.
+Inhalte des SVS sind gemeinfrei, soweit nicht anders vermerkt (https://svs.gsfc.nasa.gov/help/).
+Die Gaia-Daten stehen unter CC BY-NC 3.0 IGO
+(https://www.cosmos.esa.int/web/gaia-users/license,
+https://creativecommons.org/licenses/by-nc/3.0/igo/). Diese Seite ist ein privates,
+nicht kommerzielles Geschenk. NASA und ESA unterstützen diese Seite nicht.
+
+Bearbeitung (scripts/build_space_gift_milkyway.py)
+Gedreht auf 0h am linken Rand, Rektaszension nach rechts steigend, Norden oben. Wo das Band hell
+ist, um 0,09° geglättet, wo nur vereinzelte schwache Sterne bleiben, über 1,4°, damit der leere
+Himmel nicht rauscht. Der schwache Dunst, der den Himmel mehr als 30° abseits der galaktischen
+Ebene erfüllt (sein Median), ist mit weichem Übergang abgezogen: Dort ist er schwächer als das
+Zodiakallicht, und der Nachthimmel der Seite bleibt schwarz. Helligkeit relativ zur großen
+Sagittarius-Sternwolke, gestaucht wie bei den Sternpunkten (Faktor 1,7 je Größenklasse statt
+2,512), Gaia-Farben mit 60 % Sättigung, als WebP gespeichert.
+
+Auf der Seite erscheint die Milchstraße wie die Sterne nur, wenn Auge oder Kamera an die Nacht
+angepasst sind, und erst etwas später als diese (lunar-light.mjs). Bei Sonnenlicht, auf dem
+Hasselblad-Film und bei starker Vergrößerung im Teleskop bleibt sie unsichtbar. Das Goldvisier
+dämpft sie wie die Sterne.

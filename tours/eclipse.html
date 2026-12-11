@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Earth hides the Sun · Moon Twin</title><link rel="icon" href="data:,"><link rel="stylesheet" href="transcript.css"></head><body><main>
+<nav><a href="../index.html">Moon Twin</a> / Guided tours</nav>
+<header><p>Families and curious students · 100 seconds</p><h1>When Earth hides the Sun</h1></header>
+<video id="player" controls playsinline preload="metadata" poster="eclipse.webp" aria-label="When Earth hides the Sun">
+  <source src="eclipse.mp4" type="video/mp4"><track default kind="captions" src="eclipse.vtt" srclang="en" label="English">
+  <a href="eclipse.mp4">Download the film</a>.</video>
+<h2>Narration</h2><ol class="cues"><li id="cue-0"><a class="time" data-start="0" href="eclipse.mp4#t=0" aria-label="Play from 00:00">00:00–00:15</a>
+          <div><p>Stand beside Eagle and imagine looking up. It is March fourteenth, twenty twenty-five. Earth is about to pass in front of the Sun.</p><small>2025-03-14 04:38:00 → 04:40:00 UTC</small></div></li><li id="cue-15"><a class="time" data-start="15" href="eclipse.mp4#t=15" aria-label="Play from 00:15">00:15–00:35</a>
+          <div><p>Look for a bite in the edge of the Sun. Earth is moving across its bright face. We have sped up the clock so you can watch hours pass in seconds.</p><small>2025-03-14 04:40:00 → 05:55:30 UTC</small></div></li><li id="cue-35"><a class="time" data-start="35" href="eclipse.mp4#t=35" aria-label="Play from 00:35">00:35–00:55</a>
+          <div><p>Earth covers the whole face of the Sun. From here on the Moon, that’s a solar eclipse. A friend on Earth could watch the Moon passing through Earth’s shadow.</p><small>2025-03-14 05:57:00 → 07:10:00 UTC</small></div></li><li id="cue-55"><a class="time" data-start="55" href="eclipse.mp4#t=55" aria-label="Play from 00:55">00:55–01:10</a>
+          <div><p>Down here at the crater, direct sunlight has gone. The soil still holds some of the heat it gained earlier, so it cools gradually.</p><small>2025-03-14 07:10:00 → 07:15:00 UTC</small></div></li><li id="cue-70"><a class="time" data-start="70" href="eclipse.mp4#t=70" aria-label="Play from 01:10">01:10–01:27</a>
+          <div><p>Look up again. A sliver of sunlight slips past Earth and widens. Watch how long the curved edge of Earth stays visible against the Sun.</p><small>2025-03-14 08:23:00 → 09:37:00 UTC</small></div></li><li id="cue-87"><a class="time" data-start="87" href="eclipse.mp4#t=87" aria-label="Play from 01:27">01:27–01:40</a>
+          <div><p>Sunlight reaches Eagle again. Imagine drawing this eclipse for a friend back home. Where would you put Earth to cast a shadow on the Moon?</p><small>2025-03-14 09:39:00 → 09:42:00 UTC</small></div></li></ol>
+<h2>Evidence behind this tour</h2><ul class="sources"><li>Landing on 20 July and ascent on 21 July 1969 bracket the two historical views. The lander reconstruction displays the descent stage. <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">Apollo by the Numbers, Apollo 11 event timeline</a></li><li>Earth-based observers photographed the lunar eclipse. Contact times for a surface observer on the Moon depend on the observer’s location. <a href="https://www.nasa.gov/image-article/blood-moon-lunar-eclipse/">NASA Glenn, 14 March 2025 eclipse photographed from Ohio</a></li><li>The test uses the observer at Tranquility Base, angular diameters and directions from independent Horizons series. Contact times in the narration are approximate geometric predictions for this site. <a href="../tools/check_sky.mjs">JPL Horizons comparisons at Eagle and their regression test</a></li><li>One-minute apparent azimuth, elevation and angular diameter for Earth. Repeat with COMMAND=10 for the Sun. These two series permit an independent circular-disk comparison. <a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&amp;COMMAND=399&amp;CENTER=%27coord%40301%27&amp;COORD_TYPE=GEODETIC&amp;SITE_COORD=%2723.47314%2C0.67416%2C0%27&amp;EPHEM_TYPE=OBSERVER&amp;QUANTITIES=%274%2C13%27&amp;START_TIME=%272025-03-14+04%3A00%27&amp;STOP_TIME=%272025-03-14+10%3A00%27&amp;STEP_SIZE=%271+m%27&amp;ANG_FORMAT=DEG&amp;CSV_FORMAT=YES&amp;EXTRA_PREC=YES&amp;OBJ_DATA=NO">JPL Horizons, Earth as seen from Eagle on 14 March 2025</a></li><li>The renderer computes the area of overlap of two apparent disks. Residual lighting and adaptation are display choices. <a href="../docs/assumptions.html#eclipses">Assumptions register, eclipse appearance and contacts</a></li><li>The one-layer scenario balances absorbed sunlight, thermal emission and heat exchange with a deep reservoir. Its output is a model estimate for an exposed patch. <a href="../docs/assumptions.html#thermal">Assumptions register, soil temperature and absorbed sunlight</a></li><li>Diviner observations constrain thermal behaviour across the lunar day. They do not measure the simulated patch during this eclipse. <a href="https://doi.org/10.1029/2011JE003987">Vasavada et al., lunar equatorial temperatures from Diviner</a></li></ul>
+<footer><p>English narration by Moon Twin project with Codex. Edition 1.0, <time>2026-12-11</time>.</p>
+<p><a href="../surface.html">Explore the landing site</a> · <a href="../docs/assumptions.html">Assumptions register</a> · <a href="cues.json">Cue data</a> · <a href="../docs/reuse.html">Credits and reuse</a></p></footer>
+</main><script>
+const player = document.getElementById('player');
+for (const link of document.querySelectorAll('[data-start]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    player.currentTime = Number(link.dataset.start);
+    player.play().catch(() => player.focus());
+  });
+}
+</script></body></html>

@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f3ed;
+  --ink: #23231f;
+  --muted: #585952;
+  --line: #c9c8bd;
+  --accent: #c55221;
+  font: 16px/1.5 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover { text-decoration: underline }
+a:focus-visible, video:focus-visible { outline: 3px solid #a84217; outline-offset: 4px }
+.skip { position: absolute; z-index: 3; left: 1rem; top: -5rem; background: white; padding: .5rem 1rem }
+.skip:focus { top: .5rem }
+.mast, main, footer { width: min(94%, 1490px); margin-inline: auto }
+.mast { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--ink) }
+.brand { display: inline-flex; gap: .55rem; align-items: center; font-weight: 720; font-size: 1.24rem; letter-spacing: -.05em; text-decoration: none }
+.moon { width: 1.45rem; height: 1.45rem; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--ink); box-shadow: inset -.48rem .08rem 0 var(--paper); transform: rotate(17deg) }
+nav { display: flex; gap: clamp(.85rem, 3vw, 2.4rem); font-size: .92rem }
+nav a { text-decoration: none }
+.hero { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.45fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; padding: clamp(1.8rem, 4.5vw, 5rem) 0 }
+.intro { padding-left: clamp(0rem, 1.3vw, 1.4rem) }
+.location, .film-meta { letter-spacing: .09em; text-transform: uppercase; font: 600 .73rem/1.5 "IBM Plex Mono", ui-monospace, monospace }
+.location { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.1rem }
+.location::before { content: ''; width: 1.65rem; height: 3px; background: var(--accent) }
+h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.055em; font-weight: 550 }
+h1 { font-size: clamp(3.1rem, 6.7vw, 7.5rem) }
+.lede { max-width: 34ch; margin: 1.3rem 0 1.65rem; font-size: clamp(1rem, 1.3vw, 1.32rem); line-height: 1.47 }
+.launch { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.8rem; padding: .78rem 1.25rem; background: var(--ink); color: white; text-decoration: none; font-weight: 600; border-radius: 2px }
+.launch:hover { background: #403c31 }
+.launch span { color: #ffb389 }
+.hint { color: var(--muted); font-size: .79rem; margin: .55rem 0 0 }
+.frame { margin: 0; background: #11110f; min-width: 0; color: #ebe8de }
+.frame img { display: block; width: 100%; aspect-ratio: 1.58; object-fit: cover }
+figcaption { border-top: 1px solid #414039; padding: .65rem 1rem; display: flex; justify-content: space-between; gap: .5rem; font: .72rem/1.45 ui-monospace, monospace }
+.section { border-top: 1px solid var(--ink); padding: clamp(2.2rem,4vw,4.2rem) 0 }
+h2 { font-size: clamp(2rem,4vw,3.8rem) }
+.summary { color: var(--muted); max-width: 59ch; margin: .7rem 0 1.65rem; font-size: 1.05rem }
+.films { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.1rem,2.4vw,2.5rem) }
+video { display: block; background: #100f0e; width: 100%; aspect-ratio: 16 / 9 }
+.film-meta { color: #845033; margin: 1.05rem 0 .45rem }
+h3 { font-size: clamp(1.45rem,2vw,2.1rem); line-height: 1.1 }
+article p:not(.film-meta) { max-width: 45ch; margin: .6rem 0; color: var(--muted) }
+article a { font-size: .92rem }
+.science { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw }
+.resources { list-style: none; margin: 0; padding: 0 }
+.resources a { border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: .7rem 0; text-decoration: none; gap: 1rem }
+.resources a:hover { color: #903910 }
+.resources span { color: var(--accent) }
+footer { border-top: 1px solid var(--ink); padding: 1rem 0 1.6rem; display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem; color: var(--muted); font-size: .86rem }
+footer span { font-weight: 650; color: var(--ink); margin-right: auto }
+@media (max-width: 760px) {
+  .mast, main, footer { width: 90% }
+  .hero { grid-template-columns: 1fr; gap: 1.4rem }
+  .intro { padding: 0 }
+  h1 { font-size: clamp(3.7rem,12.5vw,5.3rem) }
+  .frame img { aspect-ratio: 16 / 9 }
+  .films, .science { grid-template-columns: 1fr; gap: 1.9rem }
+  .science { gap: .4rem }
+  .lede { max-width: 42ch }
+  .brand { font-size: 1.07rem }
+  nav { font-size: .86rem }
+}
+@media (max-width: 370px) { .mast { flex-wrap: wrap; gap: .7rem } figcaption { flex-wrap: wrap } }

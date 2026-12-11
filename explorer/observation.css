@@ -1,0 +1,18 @@
+.observation { display:grid; gap:12px; font: 14px/1.45 "Inter",system-ui,sans-serif; }
+.observation label { display:grid; gap:4px; font-weight:550; }
+.observation select, .observation input, .observation button, .sky-action {
+  border:1px solid #83857b; border-radius:4px; background:transparent; color:inherit;
+  padding:6px 9px; font:inherit; min-width:0; max-width:100%;
+}
+.observation select option { color:CanvasText; background:Canvas; }
+.observation button, .sky-action { cursor:pointer; }
+.observation button:hover, .sky-action:hover { border-color:currentColor; }
+.observation output { font:12px/1.5 ui-monospace,monospace; }
+.observation .clock-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.observation fieldset { margin:2px 0 0; padding:10px 0 0; border:0; border-top:1px solid #81847970; }
+.observation legend { font-weight:620; padding-right:8px; }
+.observation [data-event]:not(:empty) { margin:9px 0; }
+.observation [data-event] dl { display:grid; grid-template-columns:1fr; gap:2px; margin:4px 0; }
+.observation [data-event] dl div { display:flex; justify-content:space-between; gap:8px; border:0; padding:0; }
+.observation [data-event] dt,.observation [data-event] dd { color:inherit; font-size:12px; margin:0; }
+.observation [data-event] dd { font-variant-numeric:tabular-nums; }

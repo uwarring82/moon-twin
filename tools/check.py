@@ -1,6 +1,8 @@
 """Check offline source references, binary integrity and reference calculations."""
 import csv
 from datetime import date
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 import gzip
 import hashlib
 import json
@@ -22,6 +24,22 @@ def records(path, delimiter=","):
         return list(csv.DictReader(stream, delimiter=delimiter))
 
 
+class PageLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.targets = []
+
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        if "id" in attributes:
+            self.ids.append(attributes["id"])
+        link_attr = {"a": "href", "img": "src"}.get(tag)
+        target = attributes.get(link_attr)
+        if target:
+            self.targets.append(urlsplit(target))
+
+
 class FoundationChecks(unittest.TestCase):
     def test_science_sources(self):
         rows = records("data/sources.tsv", "\t")
@@ -34,6 +52,27 @@ class FoundationChecks(unittest.TestCase):
             self.assertIn(entry["source"], ids)
             self.assertTrue(entry["scope"] and entry["unit"])
         self.assertTrue({g["source"] for g in moon.GRIDS.values()} <= ids)
+
+    def test_verification_register_links(self):
+        register = ROOT / "docs/assumptions.html"
+        page = PageLinks()
+        page.feed(register.read_text(encoding="utf-8"))
+        self.assertEqual(len(page.ids), len(set(page.ids)))
+        for ref in page.targets:
+            if ref.scheme:
+                self.assertEqual(ref.scheme, "https")
+            elif ref.path:
+                self.assertTrue((register.parent / ref.path).is_file(), ref.path)
+            elif ref.fragment:
+                self.assertIn(ref.fragment, page.ids)
+        for entry in ("surface.html", "atlas.html"):
+            links = PageLinks()
+            links.feed((ROOT / entry).read_text(encoding="utf-8"))
+            refs = [ref for ref in links.targets if ref.path == "docs/assumptions.html"]
+            self.assertTrue(refs, entry)
+            for ref in refs:
+                if ref.fragment:
+                    self.assertIn(ref.fragment, page.ids)
 
     def test_raster_hashes_and_sizes(self):
         meta = json.loads((moon.DATA / "terrain/grids.json").read_text())
