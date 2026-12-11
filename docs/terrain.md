@@ -1,0 +1,19 @@
+# Terrain, units and vertical references
+
+The same place has three useful representations in this repository. A global query gives a radius from the Moon’s centre. The close Apollo 11 survey gives height relative to Eagle. The regional grid preserves the vertical adjustment used for the surrounding landscape in Classic Space. The binary files, dimensions, source URLs and SHA-256 digests are recorded together. [Grid metadata](../data/terrain/grids.json)
+
+| Grid | Coverage and spacing | Encoding and registration | Vertical reference |
+| --- | --- | --- | --- |
+| Global LOLA LDEM_4 V3.0 | Entire Moon, 0.25° pixels, about 7.58 km at the equator | 1440 × 720, signed 16-bit little-endian, 0.5 m/count. Row 0 points north. Pixel (0,0) is centred at 89.875° N, 0.125° E. | Add scaled heights to the 1,737,400 m reference radius. The product label supplies the convention. |
+| Eagle stereo survey | 512 × 512 m around Apollo 11, 2 m posts | 257 × 257, signed 16-bit little-endian, 0.01 m/count. Row 0 points north. | Zero is the central Eagle sample. Quantization in centimetres describes storage precision. |
+| Regional SLDEM2015 | 10 × 10 km around a station 8 m east and 8 m south of Eagle, 62.5 m posts | 161 × 161, signed 16-bit little-endian, 0.1 m/count. Row 0 points north. | The original builder subtracted the SLDEM station height, then shifted the grid by −4.17 m to match the local edge in station-relative coordinates. The station sample is −4.2 m after quantization. |
+
+All command-line distances use metres. The global reader bilinearly interpolates pixel-centred samples, wraps longitude and extends the nearest latitude row to its respective pole. At a pole the reported sample follows the requested meridian. The two local readers use east and north offsets from Eagle and reject points outside their footprints. A coarse global sample at Eagle is about −1,922 m relative to the reference sphere. It is an areal terrain estimate at kilometre scale. Adding it to every close-survey height would introduce an unmeasured vertical tie. [Original PDS label](../data/terrain/ldem_4.lbl) · [LROC stereo product and confidence map](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
+
+## Provenance and reuse
+
+- The global grid and its original detached label are unmodified NASA PDS products. The LOLA team generated the grid from LRO altimetry and describes possible band-edge artifacts. [PDS LOLA archive](https://pds-geosciences.wustl.edu/missions/lro/lola.htm)
+- The two Apollo 11 subsets are byte-identical to the files at Classic Space commit `370938b44f4b8826c98857ea555013b22a6167f3`. The close survey derives from NASA/GSFC/Arizona State University LROC stereo. The outer grid derives from LOLA and the JAXA Kaguya Terrain Camera. Its upstream builder gives the exact tile, sampling, axis ordering, datum adjustment and quantization. [Close survey credits](https://github.com/uwarring82/classic-space-geschenk/blob/370938b44f4b8826c98857ea555013b22a6167f3/site/licenses/mondstation.txt) · [Regional build recipe](https://github.com/uwarring82/classic-space-geschenk/blob/370938b44f4b8826c98857ea555013b22a6167f3/tools/build-moon-assets.py)
+- The scientific scene uses metres and seconds. The source exhibition’s toy-scale motion and time stretch are part of its presentation. Here central gravity has magnitude GM/r² and escape speed is √(2GM/r). These are spherical point-mass approximations. A GRAIL gravity calculation needs that solution’s coefficients, normalization, body frame and reference radius. [DE440 GM](https://ssd.jpl.nasa.gov/astro_par.html) · [GRAIL field](https://pgda.gsfc.nasa.gov/products/50)
+
+When adding a terrain product, include the pixel registration, horizontal frame, vertical datum, valid-data mask and footprint. Retain the product’s credit and usage terms with every downstream export.

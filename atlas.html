@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon Twin · Solar System atlas</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Inter", system-ui, sans-serif; background: #101519; color: #edf2f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; margin: auto; padding: clamp(16px, 3vw, 46px); }
+    header, nav, footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
+    header { justify-content: space-between; border-bottom: 1px solid #485052; padding-bottom: 1rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 4rem); letter-spacing: -.05em; margin: 0; font-weight: 600; }
+    a { color: #c6e7dc; text-underline-offset: .24em; }
+    h2 { font-size: 1rem; margin: 0; }
+    nav { padding: 1rem 0; }
+    nav a { display: inline-block; padding: .5rem .75rem; border-radius: .25rem; }
+    nav a[aria-current] { background: #d3ebe2; color: #14251e; text-decoration: none; }
+    iframe { display: block; width: 100%; height: clamp(420px, 68vh, 880px); border: 1px solid #485052; background: #070a0d; }
+    footer { justify-content: space-between; margin-top: 1rem; font-size: .9rem; }
+    :focus-visible { outline: 3px solid #f8c677; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Moon Twin</h1>
+      <a href="https://trek.nasa.gov/moon/">Explore the surface in Moon Trek ↗</a>
+    </header>
+    <nav aria-label="Atlas scenes">
+      <h2>NASA’s Eyes</h2>
+      <a href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon" target="eyes" aria-current="true">Earth’s Moon</a>
+      <a href="https://eyes.nasa.gov/apps/solar-system/#/home" target="eyes">Solar System</a>
+    </nav>
+    <iframe name="eyes" title="NASA’s Eyes on the Solar System" allow="accelerometer; fullscreen"
+      allowfullscreen src="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon"></iframe>
+    <footer>
+      <a id="open-scene" href="https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon">Open scene on NASA’s site ↗</a>
+      <a href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_1?rate=1&amp;time=2022-12-05T12:40:08.518+00:00">Artemis I flyby on NASA’s site ↗</a>
+      <a href="https://science.nasa.gov/eyes/museums/">Viewer and scene credits · NASA/JPL</a>
+    </footer>
+  </main>
+  <script>
+    const scenes = document.querySelectorAll('a[target="eyes"]');
+    for (const scene of scenes) {
+      scene.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const previous = document.querySelector('iframe');
+        const next = previous.cloneNode(false);
+        next.src = scene.href;
+        previous.replaceWith(next);
+        for (const item of scenes) item.removeAttribute('aria-current');
+        scene.setAttribute('aria-current', 'true');
+        document.querySelector('#open-scene').href = scene.href;
+      });
+    }
+  </script>
+</body>
+</html>

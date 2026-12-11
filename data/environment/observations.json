@@ -1,0 +1,16 @@
+{
+  "solar-wind.json": {
+    "source_id": "omni",
+    "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=OMNI_HRO_1MIN&parameters=Time%2CBX_GSE%2CBY_GSE%2CBZ_GSE%2Cflow_speed%2Cproton_density&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+    "retrieved": "2026-12-11",
+    "sha256": "7d8e7d67ec64417f235f5c7e56b13147f0ab52ee7b5b6abae542def0d5469e74",
+    "interpretation": "Propagated to the terrestrial bow-shock nose. GSE field vectors, UTC timestamps, units and fill values in the response."
+  },
+  "irradiance-2025-03.csv": {
+    "source_id": "tsi",
+    "url": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv?time%3E%3D2025-03-01&time%3C2025-04-01",
+    "retrieved": "2026-12-11",
+    "sha256": "a5b95d9d5b38bb138450fdf7e94a19cc43092bbd22d67b50ee51f17e3be03a6c",
+    "interpretation": "Daily TSIS-1 TIM means. Rows with zero irradiance and all-zero uncertainty fields are unusable. Preserve source values and mask these rows when modelling illumination."
+  }
+}

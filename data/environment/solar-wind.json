@@ -1,0 +1,53 @@
+{
+"HAPI": "2.0",
+"status": {"code": 1200, "message": "OK"},
+"format": "json",
+"parameters": [
+{
+"name": "Time",
+"type": "isotime",
+"units": "UTC",
+"length":24,
+"fill": null
+},
+{
+"name": "BX_GSE",
+"type": "double",
+"units": "nT",
+"fill": "9999.99",
+"description": "Bx (nT), GSE"
+},
+{
+"name": "BY_GSE",
+"type": "double",
+"units": "nT",
+"fill": "9999.99",
+"description": "By (nT), GSE"
+},
+{
+"name": "BZ_GSE",
+"type": "double",
+"units": "nT",
+"fill": "9999.99",
+"description": "Bz (nT), GSE"
+},
+{
+"name": "flow_speed",
+"type": "double",
+"units": "km/s",
+"fill": "99999.9",
+"description": "Flow Speed (km/s), GSE"
+},
+{
+"name": "proton_density",
+"type": "double",
+"units": "n/cc",
+"fill": "999.99",
+"description": "Proton density (n/cc) (last currently-available OMNI plasma data Nov 11, 2026)"
+}
+],
+"data":[
+["2025-03-14T06:58:00.000Z",4.68,-5.26,2.66,507.5,5.19],
+["2025-03-14T06:59:00.000Z",5.24,-4.75,2.88,518.7,5.46]
+]
+}

@@ -1,0 +1,108 @@
+{
+  "target": "Earth’s Moon",
+  "naif_id": 301,
+  "parameters": {
+    "mean_radius": {
+      "value": 1737400,
+      "unit": "m",
+      "uncertainty": 100,
+      "source": "body-jpl",
+      "scope": "Volumetric mean."
+    },
+    "gm": {
+      "value": 4902800118000,
+      "unit": "m3/s2",
+      "source": "gm-de440",
+      "scope": "DE440 lunar GM."
+    },
+    "mass": {
+      "value": 7.346e+22,
+      "unit": "kg",
+      "source": "moon-facts",
+      "scope": "Rounded bulk mass."
+    },
+    "mean_density": {
+      "value": 3344,
+      "unit": "kg/m3",
+      "uncertainty": 1,
+      "source": "body-jpl",
+      "scope": "Whole-body mean."
+    },
+    "surface_gravity": {
+      "value": 1.62,
+      "unit": "m/s2",
+      "source": "moon-facts",
+      "scope": "Rounded surface reference."
+    },
+    "bond_albedo": {
+      "value": 0.11,
+      "unit": "1",
+      "source": "moon-facts",
+      "scope": "Whole-body Bond albedo; terrain reflectance varies spatially."
+    },
+    "orbit_semimajor_axis": {
+      "value": 384400000,
+      "unit": "m",
+      "source": "moon-facts",
+      "scope": "Mean Earth–Moon orbit."
+    },
+    "sidereal_orbit_period": {
+      "value": 27.3217,
+      "unit": "d",
+      "source": "moon-facts",
+      "scope": "Mean orbital period relative to the stars."
+    },
+    "synodic_period": {
+      "value": 29.53,
+      "unit": "d",
+      "source": "moon-facts",
+      "scope": "Mean phase cycle relative to the Sun."
+    }
+  },
+  "constraints": [
+    {
+      "quantity": "Regolith bulk density",
+      "value": 1500,
+      "uncertainty": 50,
+      "unit": "kg/m3",
+      "scope": "Typical depth average over the upper 0.15 m in the Apollo-era compilation, Table 9.4.",
+      "source": "soil-properties"
+    },
+    {
+      "quantity": "Regolith bulk density",
+      "value": 1660,
+      "uncertainty": 50,
+      "unit": "kg/m3",
+      "scope": "Typical depth average over the upper 0.60 m in the same compilation.",
+      "source": "soil-properties"
+    },
+    {
+      "quantity": "Mean crustal thickness",
+      "range": [
+        34000,
+        43000
+      ],
+      "unit": "m",
+      "scope": "Range across GRAIL inversions with Apollo seismic constraints.",
+      "source": "crust"
+    },
+    {
+      "quantity": "Water ice mass fraction",
+      "value": 0.056,
+      "uncertainty": 0.029,
+      "unit": "kg/kg",
+      "scope": "LCROSS Cabeus ejecta inference at the impact site on 2009-10-09.",
+      "source": "lcross"
+    },
+    {
+      "quantity": "Sunrise argon-40 surface number density",
+      "range": [
+        20000000000,
+        100000000000
+      ],
+      "unit": "m^-3",
+      "scope": "LADEE NMS inferred surface densities at sunrise, range across observations.",
+      "source": "argon"
+    }
+  ]
+}

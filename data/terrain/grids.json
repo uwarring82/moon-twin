@@ -1,0 +1,55 @@
+{
+  "encoding": "signed 16-bit integers, little-endian, row-major from north-west",
+  "grids": {
+    "global": {
+      "file": "ldem_4.img",
+      "sha256": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476",
+      "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+      "source": "lola",
+      "width": 1440,
+      "height": 720,
+      "metres_per_dn": 0.5,
+      "samples_per_degree": 4,
+      "reference_radius_m": 1737400,
+      "frame": "DE421 Mean Earth/Polar Axis",
+      "registration": "pixel centres, first at 89.875 N, 0.125 E"
+    },
+    "eagle": {
+      "file": "apollo11-relief.i16",
+      "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+      "url": "https://github.com/uwarring82/classic-space-geschenk/blob/370938b44f4b8826c98857ea555013b22a6167f3/site/images/tranquility-heights.bin",
+      "source": "nac-a11",
+      "width": 257,
+      "height": 257,
+      "metres_per_dn": 0.01,
+      "spacing_m": 2,
+      "center_east_north_from_eagle_m": [
+        0,
+        0
+      ],
+      "datum": "Height relative to the Eagle centre sample.",
+      "registration": "grid posts, inclusive edges"
+    },
+    "regional": {
+      "file": "apollo11-regional.i16",
+      "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+      "url": "https://github.com/uwarring82/classic-space-geschenk/blob/370938b44f4b8826c98857ea555013b22a6167f3/site/images/tranquility-far.bin",
+      "source": "sldem",
+      "width": 161,
+      "height": 161,
+      "metres_per_dn": 0.1,
+      "spacing_m": 62.5,
+      "center_east_north_from_eagle_m": [
+        8,
+        -8
+      ],
+      "datum": "Relative to the regional grid's pre-shift station height, then shifted -4.17 m to match the edge of the close survey in the station-relative system.",
+      "registration": "grid posts, inclusive edges"
+    }
+  },
+  "label": {
+    "file": "ldem_4.lbl",
+    "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+    "sha256": "b5a197b4d417e3b5e0e84f8fe15f9a1d2203b8eb5d7213236c0ffbc86e940cc6"
+  }
+}
