@@ -4,6 +4,8 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 ![Measured global lunar relief from LOLA beside the LROC stereo terrain at Tranquility Base. The white cross marks Eagle.](docs/terrain.png)
 
+[Project handoff · 11 December 2026](HANDOFF.md)
+
 ## Explore
 
 | To explore | Start here |
