@@ -1,0 +1,26 @@
+{
+"HAPI": "2.0",
+"status": {"code": 1200, "message": "OK"},
+"format": "json",
+"parameters": [
+{
+"name": "Time",
+"type": "isotime",
+"units": "UTC",
+"length":24,
+"fill": null
+},
+{
+"name": "XYZ_GSE",
+"type": "double",
+"units": "RE",
+"fill": "-1.0E31",
+"description": "XYZ in GSE coordinates (time-series)",
+"size": [3]
+}
+],
+"data":[
+["2025-03-14T06:58:00.000Z",[-62.22,2.71,0.53]],
+["2025-03-14T06:59:00.000Z",[-62.22,2.70,0.53]]
+]
+}

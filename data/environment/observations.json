@@ -12,5 +12,48 @@
     "retrieved": "2026-12-11",
     "sha256": "a5b95d9d5b38bb138450fdf7e94a19cc43092bbd22d67b50ee51f17e3be03a6c",
     "interpretation": "Daily TSIS-1 TIM means. Rows with zero irradiance and all-zero uncertainty fields are unusable. Preserve source values and mask these rows when modelling illumination."
+  },
+  "nms_ar_36077_20131122_081916.csv": {
+    "source_id": "ladee-nms",
+    "url": "https://atmos.nmsu.edu/PDS/data/PDS4/LADEE/nms_bundle/data_derived/2013-11/nms_ar_36077_20131122_081916.csv",
+    "retrieved": "2026-12-11",
+    "sha256": "8ec598bbc4be56945985c6c0659718279b6bb4fab0a287e3060fd01c131e2a42",
+    "interpretation": "Unaltered PDS product or companion label. Ar abundance and STD in particles per cubic centimetre at the spacecraft, LMST in hours. Missing constant -999.0."
+  },
+  "nms_ar_36077_20131122_081916.xml": {
+    "source_id": "ladee-nms",
+    "url": "https://atmos.nmsu.edu/PDS/data/PDS4/LADEE/nms_bundle/data_derived/2013-11/nms_ar_36077_20131122_081916.xml",
+    "retrieved": "2026-12-11",
+    "sha256": "2acb9064e6243c56fe813f1b1f37f12f7a5db771ccc8dbb818922dc282e98cd5",
+    "interpretation": "Unaltered PDS product or companion label. Ar abundance and STD in particles per cubic centimetre at the spacecraft, LMST in hours. Missing constant -999.0."
+  },
+  "artemis-p1-field.json": {
+    "source_id": "artemis-plasma",
+    "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_L2_FGM%400&parameters=Time%2Cthb_fgm_fgs_quality%2Cthb_fgs_btotalQ%2Cthb_fgs_gseQ&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+    "retrieved": "2026-12-11",
+    "sha256": "18d54e8f3489bfe334fe0232ea586ea6e6064cd051c14bef0fe89d513ba8762e",
+    "interpretation": "ARTEMIS P1 / THEMIS-B. UTC, Earth-centred GSE. Field vectors in nT with quality flags, or spacecraft ephemeris in Earth radii (RE). Native cadences differ."
+  },
+  "artemis-p1-position.json": {
+    "source_id": "artemis-plasma",
+    "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_OR_SSC&parameters=Time%2CXYZ_GSE&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+    "retrieved": "2026-12-11",
+    "sha256": "e753e88b0466ad9abc067f3f98e4dac7243fbc8d89dfd35c80195cda2bfa882d",
+    "interpretation": "ARTEMIS P1 / THEMIS-B. UTC, Earth-centred GSE. Field vectors in nT with quality flags, or spacecraft ephemeris in Earth radii (RE). Native cadences differ."
+  },
+  "crust-30km.tab.gz": {
+    "source_id": "crust-field",
+    "url": "https://pds-ppi.igpp.ucla.edu/data/lunar_crust_magnetic.field_map/data/Bm_30km_65S65N_0E360E.tab",
+    "retrieved": "2026-12-11",
+    "sha256": "d44cfe4b574685b999aad979a93f2e49ffaf90e809353d4dbfc405360a056bc1",
+    "interpretation": "Lossless gzip of the complete PDS table. Uncompressed header and rows preserved, longitude-major order. Zero magnitude marks missing data.",
+    "uncompressed_sha256": "9eeba2fe2482dfaadf6455c5908fae4412a883fd34fac42adc5cec9c169d7577"
+  },
+  "crust-30km.xml": {
+    "source_id": "crust-field",
+    "url": "https://pds-ppi.igpp.ucla.edu/data/lunar_crust_magnetic.field_map/data/Bm_30km_65S65N_0E360E.xml",
+    "retrieved": "2026-12-11",
+    "sha256": "7a14efc6750271316022c819f56b37e7a07ed335385af5859a70e2fca4a922da",
+    "interpretation": "Original PDS4 label for the table. The original source filenames appear in the label."
   }
 }

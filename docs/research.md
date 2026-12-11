@@ -20,3 +20,9 @@ Six sequential WebUI GPT jobs contributed to the source collection. The catalogu
 - Checked source links on the collection date. Some journal publishers rejected automated HTTP checks on DOI landing pages. Their bibliographic records and scientific claims were cross-checked through agency archives, indexed abstracts or the publisher’s indexed text. Large external products remain linked at their providers.
 
 [Offline checks](../tools/check.py) · [Source catalogue](../data/sources.tsv) · [Scientific coverage](science.md)
+
+## Surface weather and electromagnetic follow-up
+
+Five additional Open WebUI GPT reviews covered exosphere and outgassing, impact ejecta and artificial debris, weather priorities, crustal fields and induction, and charging, dust and radio. Primary instrument products and published studies support the resulting guides. The orbital field sampler preserves the PDS mask and original vector components. The gas experiment distinguishes an external supply from thermal release of previously stored argon. The dust experiment follows the measured impact mechanism. The LADEE terminator search supplies an observational limit for a possible future electrostatic scenario.
+
+[Surface weather](lunar-weather.md) · [Electromagnetic evidence and models](electromagnetism.md) · [Observation provenance](../data/environment/observations.json)

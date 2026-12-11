@@ -19,6 +19,21 @@
     nav a[aria-current] { background: #d3ebe2; color: #14251e; text-decoration: none; }
     iframe { display: block; width: 100%; height: clamp(420px, 68vh, 880px); border: 1px solid #485052; background: #070a0d; }
     footer { justify-content: space-between; margin-top: 1rem; font-size: .9rem; }
+    .weather, .magnetism { border-top: 1px solid #485052; margin-top: 2rem; padding: 1.6rem 0; }
+    section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 550; letter-spacing: -.025em; }
+    section p { line-height: 1.55; max-width: 76ch; }
+    .chart-panel { margin: 1.25rem 0; border: 1px solid #425451; border-radius: .45rem; padding: 1rem; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    select { font: inherit; background: #1e2b2c; color: inherit; border: 1px solid #72807e; padding: .3rem; }
+    input[type=range] { width: min(250px, 42vw); accent-color: #b7e5d7; }
+    canvas { width: 100%; height: 190px; display: block; }
+    .legend { color: #b7cac4; font-size: .9rem; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .8rem; }
+    dl div { border-left: 2px solid #546c64; padding-left: .7rem; }
+    dt { color: #b7cac4; font-size: .86rem; }
+    dd { font-variant-numeric: tabular-nums; margin: .25rem 0; }
+    figure img { max-width: 100%; height: auto; }
+    .magnetism figure { max-width: 850px; margin: 1.4rem 0; }
     :focus-visible { outline: 3px solid #f8c677; outline-offset: 3px; }
   </style>
 </head>
@@ -26,6 +41,8 @@
   <main>
     <header>
       <h1>Moon Twin</h1>
+      <a href="#weather">Surface weather ↓</a>
+      <a href="#magnetism">Magnetic field ↓</a>
       <a href="https://trek.nasa.gov/moon/">Explore the surface in Moon Trek ↗</a>
     </header>
     <nav aria-label="Atlas scenes">
@@ -40,6 +57,39 @@
       <a href="https://eyes.nasa.gov/apps/solar-system/#/sc_artemis_1?rate=1&amp;time=2022-12-05T12:40:08.518+00:00">Artemis I flyby on NASA’s site ↗</a>
       <a href="https://science.nasa.gov/eyes/museums/">Viewer and scene credits · NASA/JPL</a>
     </footer>
+    <section id="weather" class="weather" aria-labelledby="weather-heading">
+      <h2 id="weather-heading">Surface weather</h2>
+      <p>Follow two hours above a patch of regolith. Warming releases stored argon. An illustrative meteoroid shower produces ejecta from minute 20 through minute 30. A fictional fragment orbits independently at 100 km.</p>
+      <div class="controls">
+        <label for="profile">Soil scenario</label>
+        <select id="profile"><option value="warm">Warming soil</option><option value="cold">Cold control</option></select>
+        <label for="minute">Elapsed time</label>
+        <input id="minute" type="range" min="0" max="120" value="30" step="1">
+        <output for="minute" id="elapsed">30 min</output>
+      </div>
+      <figure class="chart-panel">
+        <figcaption>Argon gas column (10¹⁴ atoms/m²) over elapsed minutes</figcaption>
+        <canvas id="argon-chart" role="img" aria-label="Warming releases a pulse of argon. Cold soil retains more argon on grains. The readouts give the selected values."></canvas>
+        <span class="legend">Solid green · warming soil &nbsp; / &nbsp; Dashed amber · cold control</span>
+      </figure>
+      <dl>
+        <div><dt>Soil temperature</dt><dd id="soil-temp">—</dd></div>
+        <div><dt>Argon gas column</dt><dd id="gas-column">—</dd></div>
+        <div><dt>Airborne impact ejecta</dt><dd id="aloft-grains">—</dd></div>
+        <div><dt>Fragment orbital phase</dt><dd id="orbit-phase">—</dd></div>
+      </dl>
+      <noscript>Enable JavaScript for the replay, or use the weather command in the project README.</noscript>
+      <p>These are model scenarios with illustrative rates. <a href="docs/lunar-weather.md">Model, assumptions and LADEE observations</a></p>
+    </section>
+    <section id="magnetism" class="magnetism" aria-labelledby="magnetic-heading">
+      <h2 id="magnetic-heading">Crustal magnetic field</h2>
+      <p>Lunar Prospector and Kaguya mapped magnetic regions fixed in the crust. This map shows their inferred field strength at 30 km altitude, from 65° south to 65° north. Grey marks cells without reliable data.</p>
+      <figure>
+        <img src="docs/crust-field.png" width="1305" height="681" alt="Lunar crustal field magnitude in nanoteslas by latitude and longitude, including concentrated anomalies in the southern far side and at Reiner Gamma.">
+        <figcaption>The marked cells show 7.54 nT near Reiner Gamma and 1.08 nT above the Apollo 11 region.</figcaption>
+      </figure>
+      <p><a href="docs/electromagnetism.md">Charging, plasma weather, radio and induction</a> · <a href="https://doi.org/10.1029/2020JE006667">Map by Hood and colleagues</a></p>
+    </section>
   </main>
   <script>
     const scenes = document.querySelectorAll('a[target="eyes"]');
@@ -57,5 +107,7 @@
       });
     }
   </script>
+  <script src="data/environment/weather-demo.js"></script>
+  <script src="weather-ui.js"></script>
 </body>
 </html>
