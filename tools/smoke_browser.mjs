@@ -94,9 +94,26 @@ async function checkReadingPage(name, heading) {
     }
     if (process.env.MOON_SCREENSHOT_DIR) {
       const {cssContentSize: size}=await command('Page.getLayoutMetrics');
-      const shot=await command('Page.captureScreenshot',{captureBeyondViewport:true,
-        clip:{x:0,y:0,width:Math.ceil(size.width),height:Math.ceil(size.height),scale:1}});
-      await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'-'+view+'.png'),Buffer.from(shot.data,'base64'));
+      // The software compositor can repeat content after 8192 rows in a tall
+      // full-page capture. Use ordinary viewport captures for longer documents.
+      if (size.height>8192) {
+        const tiles=[];
+        for (let top=0;top<size.height;top+=height) {
+          await run(`scrollTo(0,${top}); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))`);
+          const scrollY=await run('scrollY');
+          const shot=await command('Page.captureScreenshot',{captureBeyondViewport:false});
+          const file=name+'-'+view+'-part-'+String(tiles.length+1).padStart(2,'0')+'.png';
+          await writeFile(join(process.env.MOON_SCREENSHOT_DIR,file),Buffer.from(shot.data,'base64'));
+          tiles.push({file,scroll_y_css_px:scrollY,viewport_width:width,viewport_height:height});
+        }
+        await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'-'+view+'.json'),
+          JSON.stringify({document_height_css_px:size.height,tiles},null,2)+'\n');
+        await run('scrollTo(0,0); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
+      } else {
+        const shot=await command('Page.captureScreenshot',{captureBeyondViewport:true,
+          clip:{x:0,y:0,width:Math.ceil(size.width),height:Math.ceil(size.height),scale:1}});
+        await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'-'+view+'.png'),Buffer.from(shot.data,'base64'));
+      }
     }
   }
 }

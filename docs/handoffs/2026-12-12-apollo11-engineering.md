@@ -118,6 +118,22 @@ sources; provenance and caption qualifications raised in review were corrected.
 The branch workflow records the subsequent full regression/browser result and
 the main-branch workflow records publication.
 
+## Browser evidence capture correction
+
+The first branch run passed 55 Python and 99 Node tests plus all browser checks.
+Visual review found that its 10,117-pixel mobile full-page PNG repeated its top
+content starting exactly at row 8192; corresponding pixels matched exactly.
+The static HTML contains one page header and one H1. This was a screenshot
+capture failure, not evidence that the site duplicated its content.
+
+The reading-page harness now captures documents taller than 8192 pixels in
+ordinary viewport tiles and records each tile's actual scroll offset in a JSON
+index. The final tile may overlap its predecessor because the browser clamps
+scrolling at the page end; offsets make that explicit. Shorter page captures
+retain their existing format. Review the final branch workflow artifacts when
+checking the complete mobile guide; the superseded full-page PNG is unsuitable
+as evidence below its capture limit.
+
 ## Recommended next bounded task
 
 Start with the LRRR assembly. Map proposed parameters to the verified source
