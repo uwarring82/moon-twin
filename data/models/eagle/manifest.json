@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Eagle landed vehicle: native NASA model and offline browser derivative",
+  "evidence_type": "source-backed approximate visualization; not surveyed Eagle geometry",
+  "source": {
+    "id": "nasa-apollo-lunar-module",
+    "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
+    "download_url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/apollo-lunar-module/Apollo%20Lunar%20Module.glb",
+    "credit": "NASA/Michael D. Carbajal",
+    "retrieved_utc": "2026-12-12T13:34:20Z",
+    "page_last_updated": "2025-06-09",
+    "rights": "NASA media guidance; third-party credits and restrictions remain applicable",
+    "rights_reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "native": {
+    "path": "data/models/eagle/apollo-lunar-module-original.glb",
+    "sha256": "379101dfcee399267addf771709107c35e826b0b9e5233272f123e4c8a585c4e",
+    "size_bytes": 716840,
+    "triangles": 97588,
+    "primitives": 157,
+    "bounds_model_units": {
+      "min": [
+        -3.2145049571990967,
+        0.10263100266456604,
+        -3.21567702293396
+      ],
+      "max": [
+        3.2128899097442627,
+        5.115423202514648,
+        3.2110629081726074
+      ]
+    }
+  },
+  "derivative": {
+    "path": "explorer/assets/eagle-landed.glb",
+    "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+    "size_bytes": 3344368,
+    "triangles": 97588,
+    "primitives": 14,
+    "bounds_model_units": {
+      "min": [
+        -3.2145049571990967,
+        0.10263100266456604,
+        -3.21567702293396
+      ],
+      "max": [
+        3.2128899097442627,
+        5.115423202514648,
+        3.2109334468841553
+      ]
+    }
+  },
+  "transformation": {
+    "code": "tools/prepare_eagle_model.py",
+    "sha256": "8c1e559e56fdd7500927f8da1d11fb11245566b9b6ff36dc53a7247ec0954a75",
+    "command": "python3 tools/prepare_eagle_model.py",
+    "verification_command": "python3 tools/prepare_eagle_model.py --check",
+    "dependencies": {
+      "DracoPy": "2.2.0",
+      "NumPy": "2.3.5"
+    },
+    "method": "Decode the native Draco primitives, retain all 97,588 triangles and original material definitions and embedded image bytes, concatenate equal material/attribute groups into 14 primitives, and remove verified single-key identity animations. Do not simplify or rescale the stored geometry.",
+    "coordinate_frame": "Native model axes, Y up. Source has no explicit surveyed Eagle pose or scale validation."
+  },
+  "display_registration": {
+    "implementation": "explorer/eagle-model.mjs",
+    "scale": 1.46,
+    "yaw_radians": -1.5707963267948966,
+    "centre_ground_offset_m": -0.145,
+    "local_axes": "scene X east, Y up, Z south; east=-1.46*model_Z, south=1.46*model_X",
+    "scope": "Inherited scale and yaw of the existing descent reconstruction; no new observation-based pose fit. Centre is the Eagle station. Ground-fitting changes only lower outer structure of the complete model, fading from full weight at model Y=2.1 to zero at Y=2.4; outside radius uses the inherited 2.45 to 3.65 m Chebyshev-distance smoothstep. Upper hardware stays rigid.",
+    "uncertainty_m": null,
+    "uncertainty_note": "No formal mesh, scale, attitude or site-registration uncertainty published for this visualization. Source bounds and decoded quantization do not establish physical accuracy."
+  },
+  "state": {
+    "selection": "explorer/eagle-model.mjs",
+    "intervals": "data/missions/artifacts.json",
+    "landed": "Complete source-model vehicle from touchdown through the adopted ascent-ignition proxy, end-exclusive.",
+    "after_ascent": "Existing simplified descent-stage derivative with existing approximate exposed deck.",
+    "before_touchdown": "Neither vehicle is rendered.",
+    "limitation": "Static nominal configuration; detailed MESA and antenna deployment, hatch state, landing tilt, flight dynamics, ascent trajectory, pad-clearance delay and subsequent hardware condition remain unresolved."
+  },
+  "verification": [
+    "tools/check_eagle_model.mjs",
+    "tools/smoke_browser.mjs"
+  ]
+}

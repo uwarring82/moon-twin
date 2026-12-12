@@ -4,7 +4,7 @@
   "time_scale": "UTC",
   "time_convention": "NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.",
   "interval_semantics": "start-inclusive, end-exclusive; null means unbounded",
-  "scope": "Apollo 11 surface-state skeleton. Object presence and scene geometry are distinct. No current instrument-condition claim is made.",
+  "scope": "Apollo 11 surface-state reconstruction. NASA vehicle geometry and LROC mapped instrument positions are distinct evidence; exact deployment times, surveyed attitude and current condition remain unresolved.",
   "sources": [
     {
       "id": "a11-touchdown",
@@ -25,6 +25,11 @@
       "id": "apollo-sites",
       "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
       "locator": "Apollo 11 lunar module position"
+    },
+    {
+      "id": "lroc-apollo11-spatiotemporal",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+      "locator": "APOLLO_11_EQUIPMENT records 4 (LRRR) and 6 (PSEP); retained native projection and LM-relative coordinates in data/sites/apollo11/site.json."
     }
   ],
   "events": [
@@ -85,7 +90,7 @@
           "apollo-sites"
         ]
       },
-      "rendering": "Approximate descent-stage model at the reference station; deployed equipment and condition are not fully dated.",
+      "rendering": "Complete NASA lunar-module model while landed; existing descent-stage derivative after ascent. Scale and terrain seating are approximate; hardware condition is not resolved.",
       "states": [
         {
           "valid_from": null,
@@ -126,7 +131,7 @@
       "name": "Eagle ascent stage",
       "position": null,
       "position_missing_reason": "Attached to the descent stage during the landed interval; no separate surveyed pose or ascent trajectory is imported.",
-      "rendering": "Not modeled; its historical presence must be disclosed during the landed interval.",
+      "rendering": "Complete NASA lunar-module geometry is shown while attached, using the existing scale and pose convention. Mission-specific configuration, surveyed attitude and an ascent trajectory are unresolved.",
       "states": [
         {
           "valid_from": null,
@@ -165,9 +170,23 @@
       "id": "apollo11-psep",
       "mission_id": "apollo-11",
       "name": "Passive Seismic Experiment Package",
-      "position": null,
-      "position_missing_reason": "No registered instrument position imported.",
-      "rendering": "Catalogued only; no invented placement.",
+      "position": {
+        "local_east_m": 0.675,
+        "local_north_m": -28.123,
+        "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
+        "height_m": null,
+        "uncertainty_m": null,
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; reference marker height comes from the existing terrain.",
+        "source_ids": [
+          "lroc-apollo11-spatiotemporal"
+        ],
+        "mapped_feature": {
+          "path": "data/sites/apollo11/site.json",
+          "id": "psep",
+          "source_record_number": 6
+        }
+      },
+      "rendering": "Source-backed mapped location, optionally annotated by a cyan reference marker; instrument geometry, attitude and operating condition are not reconstructed. Reference visibility does not assert deployment at the selected UTC.",
       "states": [
         {
           "valid_from": null,
@@ -205,9 +224,23 @@
       "id": "apollo11-lrrr",
       "mission_id": "apollo-11",
       "name": "Laser Ranging Retroreflector",
-      "position": null,
-      "position_missing_reason": "No registered instrument position imported.",
-      "rendering": "Catalogued only; no invented placement.",
+      "position": {
+        "local_east_m": -1.606,
+        "local_north_m": -21.36,
+        "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
+        "height_m": null,
+        "uncertainty_m": null,
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; reference marker height comes from the existing terrain.",
+        "source_ids": [
+          "lroc-apollo11-spatiotemporal"
+        ],
+        "mapped_feature": {
+          "path": "data/sites/apollo11/site.json",
+          "id": "lrrr",
+          "source_record_number": 4
+        }
+      },
+      "rendering": "Source-backed mapped location, optionally annotated by a cyan reference marker; instrument geometry, attitude and operating condition are not reconstructed. Reference visibility does not assert deployment at the selected UTC.",
       "states": [
         {
           "valid_from": null,
@@ -268,6 +301,15 @@
       "observation_time": null,
       "missing_reason": "Interactive modeled disturbances, not observed astronaut tracks.",
       "temporal_role": "Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim."
+    },
+    {
+      "id": "apollo11-mapped-eva",
+      "source_ids": [
+        "lroc-apollo11-spatiotemporal"
+      ],
+      "observation_time": null,
+      "missing_reason": "Composite reconstructed EVA map; no single observing instant. Native GET strings retained without a continuous tracking claim.",
+      "temporal_role": "Whole-EVA spatial reference with equipment, traverse segments and photograph stations. Reference markers are annotations, separate from historical object presence."
     }
   ]
 }

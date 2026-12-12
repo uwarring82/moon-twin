@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0.0",
+  "title": "LROC Apollo 11 mapped site inputs",
+  "source_url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+  "source_updated_date": "2025-08-21",
+  "retrieved_at_utc": "2026-12-12T13:28:51Z",
+  "citation": "Gonzales, N.R., Henriksen, M.R., Wagner, R.V., and Robinson, M.S. (2019). Apollo 11: Where They Were When — A New Spatiotemporal EVA Map. 50th Lunar and Planetary Science Conference, abstract 3089.",
+  "citation_url": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
+  "credit": "NASA/GSFC/LROC; mapping by N.R. Gonzales, M.R. Henriksen, R.V. Wagner and M.S. Robinson (Arizona State University).",
+  "native_crs_wkt": "PROJCS[\"Equirectangular_Moon\",GEOGCS[\"GCS_Moon\",DATUM[\"D_Moon\",SPHEROID[\"Moon_localRadius\",1737400.0,0.0]],PRIMEM[\"Reference_Meridian\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Equidistant_Cylindrical\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",180.0],PARAMETER[\"Standard_Parallel_1\",1.0],UNIT[\"Meter\",1.0]]",
+  "source_basemap_product": "NAC_DTM_APOLLO11_M150361817_50CM.TIF",
+  "source_basemap_url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150361817_50CM",
+  "scene_basemap_product": "NAC_DTM_APOLLO11_M150368601_50CM",
+  "scene_station": {
+    "latitude_deg": 0.67416,
+    "longitude_east_deg": 23.47314,
+    "frame": "Published planetocentric DE421 Mean Earth/Polar Axis coordinates; tie to rendering approximation unvalidated.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
+  },
+  "normalization_script": "../../../tools/import_apollo11_site.py",
+  "output_file": "site.json",
+  "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+  "rights_url": "https://lroc.im-ldi.com/about/terms",
+  "files": [
+    {
+      "raw_path": "raw/APOLLO_11.ZIP",
+      "sha256": "b1f63da2a1764cb17d99c73206f3448a7cb8d36d70323563a80c200ec852f767",
+      "bytes": 116096,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms"
+    },
+    {
+      "raw_path": "raw/APOLLO_11_EQUIPMENT.PRJ",
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7",
+      "bytes": 367,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11_EQUIPMENT.PRJ",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11_EQUIPMENT_README.TXT",
+      "sha256": "521275e6a2186b6b57c9cde42c8471fece561b156504441dabd2f54a36773de3",
+      "bytes": 560,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11_EQUIPMENT_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11_STATIONS_README.TXT",
+      "sha256": "67c95a8c310a4a6cbfa9322b82e518fc79f7022e62b6c2cb95ea4c1efe87df87",
+      "bytes": 498,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11_STATIONS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_CDR_PATHS_README.TXT",
+      "sha256": "eead297df56a3f00ac80780e6f8b22bcf3765c663a264ba328c7dd8a728793bf",
+      "bytes": 727,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_CDR_PATHS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_CDR_PTS_README.TXT",
+      "sha256": "113719a9afbfe03d4547ee9db12d98255ab767dfeed11d6ca2853791ec40a8d0",
+      "bytes": 880,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_CDR_PTS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_LMP_PATHS_README.TXT",
+      "sha256": "62bab13bd36a05db8fbfc937bb6055b003e57d40ea111c4ae9c7dc1a0aed9600",
+      "bytes": 733,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_LMP_PATHS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_LMP_PTS_README.TXT",
+      "sha256": "e30e8760fe106d206d249f69706b066e602d6804b29457ec2e6ad5a32596fc14",
+      "bytes": 886,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_LMP_PTS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_HBLADS_README.TXT",
+      "sha256": "cc5d2708024148ba34c2305a6f5f44aedac3988ec3d9f035aa762a7d87815be9",
+      "bytes": 1192,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_HBLADS_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    },
+    {
+      "raw_path": "raw/APOLLO_11-1_ALSCC_README.TXT",
+      "sha256": "2dc5e6fc8a7a38ccdce6bf1686288bd263c3d55bc6962f61587f80d31e6bebbb",
+      "bytes": 1208,
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+      "retrieved_at_utc": "2026-12-12T13:28:51Z",
+      "frame": "Equirectangular Moon; source PRJ preserved, lunar radius 1737400 m, standard parallel 1 deg N, central meridian 180 deg E",
+      "units": {
+        "horizontal": "m"
+      },
+      "rights_note": "Public-domain NASA PDS-delivered LROC products under LROC terms; source authors request citation of Gonzales et al. (2019), LPSC 50, #3089.",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "archive_member": "APOLLO_11-1_ALSCC_README.TXT",
+      "extraction_note": "Exact named member copied from the retained native ZIP; no separate remote-file request is implied."
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "APOLLO_11-1_ALSCC.DBF",
+      "bytes": 27888,
+      "sha256": "582ebfaff634eba1786f2a94fc3ab862a0db75bca6a3250a04861bb01aae858a"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS.DBF",
+      "bytes": 2651,
+      "sha256": "d8516f87d98e18b38f6ee3316c8c6fc63921c04d97528869cc8cf7d602cf282e"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS.DBF",
+      "bytes": 122614,
+      "sha256": "615db47d6be9c4556a8036ccf364b5db6e28060e075fbe4cf6e2a32cce08a538"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS.DBF",
+      "bytes": 104638,
+      "sha256": "99c86fa788842fffa7e91e5b6f8719da98298ab47aea0f37af27d4b98a562b0a"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS.DBF",
+      "bytes": 2464,
+      "sha256": "dab4282be086b1ece945810da0162bc45c2e7f06849549fd8547281fb0808a22"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS.DBF",
+      "bytes": 113791,
+      "sha256": "3049d50aa901161813858a162eb363722a38a82212b7e3e1d410568c4c533d43"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS.DBF",
+      "bytes": 7374,
+      "sha256": "71cb1b5ee5af089178f875234f9b38e977af0161463edb247d079b44ab68e1c3"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES.DBF",
+      "bytes": 83871,
+      "sha256": "e464927a612340f113f6afbb3536001f08bd882380daf1e6f2695f82136ee933"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT.DBF",
+      "bytes": 4170,
+      "sha256": "f08a8a29597492c827c422c1d1f1beb1b0a17ff18f1e6abe470c2f381d0058b7"
+    },
+    {
+      "name": "APOLLO_11_STATIONS.DBF",
+      "bytes": 607,
+      "sha256": "6bcd5e291df09aa05b6a79881dab9b225839e525d0e23b81bbc6814f823db8de"
+    },
+    {
+      "name": "APOLLO_11-1_ALSCC.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11_STATIONS.PRJ",
+      "bytes": 367,
+      "sha256": "5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7"
+    },
+    {
+      "name": "APOLLO_11-1_ALSCC.SHP",
+      "bytes": 604,
+      "sha256": "a09b16d30405f32185b76787f2af135ade3d5d6da870d8a109b231a7abc8dd7f"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS.SHP",
+      "bytes": 23564,
+      "sha256": "2dbb8cb85e1d5414f12c0d205294156169bcf8c74c2b91f98b4ac5b25b0d86e8"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS.SHP",
+      "bytes": 6708,
+      "sha256": "55b350ba5b134386e478d5b753f71da033292aa183a5336c6791e1eefaa146a6"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS.SHP",
+      "bytes": 2004,
+      "sha256": "ba53d921adba2c8b6346c1731b386b2fb8af05f7a99b737295d07460355fcf21"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS.SHP",
+      "bytes": 19604,
+      "sha256": "86125a01b475ca0d76ad1602b6e4781fc65262645a8ab72ed2794e00b5f9d8eb"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS.SHP",
+      "bytes": 6232,
+      "sha256": "eb3d24723e9085349e770ac0a664db7efc002232f0a31f0a3001b2115063d090"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS.SHP",
+      "bytes": 900,
+      "sha256": "0ef93a1221e1f55288d7b1f3660a96c4e0c18cea1e81afb5d7289a9e356f2122"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES.SHP",
+      "bytes": 1416,
+      "sha256": "509e71f80583c92775688a750181949813b6fd873b9ec9a46aee144ad3b545b4"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT.SHP",
+      "bytes": 324,
+      "sha256": "b5527467355319a83703a41a44aac1b1129f1d035f8436bfc50df1228d3d9b4d"
+    },
+    {
+      "name": "APOLLO_11_STATIONS.SHP",
+      "bytes": 128,
+      "sha256": "35f389c5adcab93a88409e52b14a2068bbef822539004731094863f3a411a3bc"
+    },
+    {
+      "name": "APOLLO_11-1_ALSCC.SHP.XML",
+      "bytes": 15314,
+      "sha256": "4afb2fa2d9dc899ef1201a9be28d74d78dcd5bdee792f953970b911bece62d77"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS.SHP.XML",
+      "bytes": 6873,
+      "sha256": "cadf692e0c3260f96401418882d1188daa12b2c303735e3e7b60d4c45fb687c9"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS.SHP.XML",
+      "bytes": 12464,
+      "sha256": "5ef0f3d5e935f2ade1b94015b04d46bacce3dcd20e3c8838451c5eb4f5f38b9f"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS.SHP.XML",
+      "bytes": 13765,
+      "sha256": "e5528fd49b271b40a485fb229fb9f8850fd03783e1e3679bb637d0032c42799f"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS.SHP.XML",
+      "bytes": 6885,
+      "sha256": "23bae565051a615c83a905672c3126f83563c6297c53de7289bd7519a3f28243"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS.SHP.XML",
+      "bytes": 12812,
+      "sha256": "cfe86b402fa387707e7f5490cde448f5c3726ac349e8e4d2d0e6e44e959410a1"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS.SHP.XML",
+      "bytes": 23287,
+      "sha256": "253430bfdacbd582d350b12050c40979ec577d8e4700ee925336cafe9c4e1f1c"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES.SHP.XML",
+      "bytes": 15041,
+      "sha256": "aa17fa88ef4d22602f7bb396295a8a5f8b360456e61de292347ca921498f0dca"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT.SHP.XML",
+      "bytes": 8455,
+      "sha256": "5a33d267962173153a43b2b3d40ef70491ee9a0edf4d4b89b5d8f1c1765b4174"
+    },
+    {
+      "name": "APOLLO_11_STATIONS.SHP.XML",
+      "bytes": 6276,
+      "sha256": "0fd5173cf4d51ccfcf90982114209ab88b3de6153f49485a9c5e96b7f97044a6"
+    },
+    {
+      "name": "APOLLO_11-1_ALSCC.SHX",
+      "bytes": 244,
+      "sha256": "c9c145ac70f9af59ae66fe3a5445a4ccd963e033789a328c38ecca05168cbb3c"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS.SHX",
+      "bytes": 1980,
+      "sha256": "9d16c204f012f689fecab1caad0f6b454783d4733b575e41ef9928f1e5d9488e"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS.SHX",
+      "bytes": 1988,
+      "sha256": "9a980817c65d269310ce883143f56e23ba38cf7cbb181cc359ac4b863913dd23"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS.SHX",
+      "bytes": 644,
+      "sha256": "862bb2fac6708b6b2dfcff5020c34a42039877a32ca7ebdfbcbfcd34fd5f8c2f"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS.SHX",
+      "bytes": 1844,
+      "sha256": "83479a1868fc14947a09287a1e9879a56d0cbc332172bded431ca8c7b83a35bc"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS.SHX",
+      "bytes": 1852,
+      "sha256": "f50833712dc67855304d69cc0bf04f829302793f1d82fcc3dd0d804c0f1f935f"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS.SHX",
+      "bytes": 132,
+      "sha256": "de0fd6223ffaf18fb2ae089fb5f3b825bb2c9d6023f9f832044a5509cdd05e5d"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES.SHX",
+      "bytes": 476,
+      "sha256": "9f6e6154a56321eb7fe391c51bb1850f7826da3291224a7661d3b357eab9fc4e"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT.SHX",
+      "bytes": 164,
+      "sha256": "83d7e2f9b8593ae85291c66c0b74c7754297549c490f4bc382653f6b89af5856"
+    },
+    {
+      "name": "APOLLO_11_STATIONS.SHX",
+      "bytes": 108,
+      "sha256": "1d6c5622135af241548b2ed2e352d5c7c28be854a125ecd635d048050ae6f5b6"
+    },
+    {
+      "name": "APOLLO_11-1_ALSCC_README.TXT",
+      "bytes": 1208,
+      "sha256": "2dc5e6fc8a7a38ccdce6bf1686288bd263c3d55bc6962f61587f80d31e6bebbb"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PATHS_README.TXT",
+      "bytes": 727,
+      "sha256": "eead297df56a3f00ac80780e6f8b22bcf3765c663a264ba328c7dd8a728793bf"
+    },
+    {
+      "name": "APOLLO_11-1_CDR_PTS_README.TXT",
+      "bytes": 880,
+      "sha256": "113719a9afbfe03d4547ee9db12d98255ab767dfeed11d6ca2853791ec40a8d0"
+    },
+    {
+      "name": "APOLLO_11-1_DETAILED_TRANSCRIPT_README.TXT",
+      "bytes": 1972,
+      "sha256": "fff7e114749e9b93e13c42d7059121662b19a8c40854d70d8d7cdfaa79a9bf7d"
+    },
+    {
+      "name": "APOLLO_11-1_HBLADS_README.TXT",
+      "bytes": 1192,
+      "sha256": "cc5d2708024148ba34c2305a6f5f44aedac3988ec3d9f035aa762a7d87815be9"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PATHS_README.TXT",
+      "bytes": 733,
+      "sha256": "62bab13bd36a05db8fbfc937bb6055b003e57d40ea111c4ae9c7dc1a0aed9600"
+    },
+    {
+      "name": "APOLLO_11-1_LMP_PTS_README.TXT",
+      "bytes": 886,
+      "sha256": "e30e8760fe106d206d249f69706b066e602d6804b29457ec2e6ad5a32596fc14"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLE_GROUPS_README.TXT",
+      "bytes": 1663,
+      "sha256": "d9a6565b9a5ccc8c71ebdc361501973dd14f6aef3f7cb512fdf2cf029d80451c"
+    },
+    {
+      "name": "APOLLO_11-1_SAMPLES_README.TXT",
+      "bytes": 1981,
+      "sha256": "54ea4647741ecdcc3e35006fdba202f9fe8a734f59577bdc38962f9e5e644b4e"
+    },
+    {
+      "name": "APOLLO_11_EQUIPMENT_README.TXT",
+      "bytes": 560,
+      "sha256": "521275e6a2186b6b57c9cde42c8471fece561b156504441dabd2f54a36773de3"
+    },
+    {
+      "name": "APOLLO_11_STATIONS_README.TXT",
+      "bytes": 498,
+      "sha256": "67c95a8c310a4a6cbfa9322b82e518fc79f7022e62b6c2cb95ea4c1efe87df87"
+    },
+    {
+      "name": "APOLLO_11-1_DETAILED_TRANSCRIPT.CSV",
+      "bytes": 114588,
+      "sha256": "23a6035ddcd5e45b31a0da58029ca5fee5bd8e03a89a651179175b8dba10f6da"
+    }
+  ],
+  "transform": {
+    "code": "tools/import_apollo11_site.py",
+    "sha256": "c273fb056d88d13796d1598c2369dc8a02ab7bd66b1d54ec4cec26785aa7b18e",
+    "method": "Read retained native shapefiles, preserve source coordinates and original attributes, subtract source LM and convert north to negative scene Z; no observation uncertainty or terrain registration is inferred."
+  },
+  "normalized_product": {
+    "path": "data/sites/apollo11/site.json",
+    "sha256": "6051942c7ce7093221761a7933e0c612318d59a1220ab7e9628e0bf9db3e45c8",
+    "frame": "Lunar equirectangular projected offsets relative to source LM; source LM translated to scene origin. Absolute registration unvalidated.",
+    "units": {
+      "horizontal": "m"
+    },
+    "source_ids": [
+      "lroc-apollo11-spatiotemporal"
+    ]
+  }
+}

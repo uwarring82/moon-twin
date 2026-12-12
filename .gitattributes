@@ -11,6 +11,9 @@ data/environment/solar-wind.json -text
 data/validation/horizons-2025-03-14-*.json -text
 # Preserve immutable benchmark snapshots, native line endings and producer bytes.
 benchmarks/fixtures/** -text
+# Native Apollo 11 evidence keeps provider bytes, including CRLF source README files.
+data/sites/apollo11/raw/** -text
+data/models/eagle/*.glb -text
 # The unchanged IERS response contains trailing spaces and tabs.
 benchmarks/fixtures/time/*/UTC-TAI.history whitespace=-blank-at-eol
 # The optional upstream revision is the final tab-separated field.

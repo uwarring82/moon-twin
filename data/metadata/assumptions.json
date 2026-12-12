@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "a3512aa9247e5bf6f76ea38eefbdd007e934336e4502af76bc28216168507409"
+    "sha256": "a9e9fb9af67eda0f286df8d9f3018e0393ccf208377438ff38d0d928c6169e41"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "ed6a9484539c48136ab7b0567efea65730b757968be1f97690fccfca8723ed61"
+      "sha256": "daa4571ea609d51d8ba1572d1f56295207425223c2ee0512371c5bb493b6745b"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "fd4cc1c1e14760634c1419e844f19f9cbe4bb91b44a80419d2b0f2b9fe9f4def"
+      "sha256": "e080aef0f9a4e194fba509c84d90b1ab1ce6bfd23397274bec713ba030a89bbd"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -1482,9 +1482,106 @@
       "title": "Camera, lighting and appearance",
       "entries": [
         {
+          "title": "Complete landed vehicle · source-backed visualization",
+          "paragraphs": [
+            "The complete NASA/Michael D. Carbajal lunar-module model is retained unchanged as a native GLB. Offline decoding preserves all 97,588 source triangles, materials and embedded image bytes, batching them into 14 primitives without simplification. Both complete and descent models retain scale 1.46, yaw −π/2 rad and a centre offset of −0.145 m relative to sampled terrain. The lower outer structure is fitted over the inherited 2.45–3.65 m horizontal band; on the complete vehicle this adjustment fades to zero between native model Y = 2.1 and 2.4, leaving upper hardware rigid. Decoded height is about 7.32 m from the lowest to highest source vertex after scaling; this is a mesh dimension, not a measured Eagle height. Surveyed attitude, formal dimensional uncertainty, antenna/MESA configuration, hatch state and flight dynamics remain unresolved. Navigation uses conservative display clearances of 8 m while landed and 4.5 m afterward; these are not vehicle dimensions. Original NASA model and credit · Native and derivative hashes, dimensions and transformation · Display registration · Geometry preservation and boundary checks · Rendered transition and rewind checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
+              "label": "Original NASA model and credit"
+            },
+            {
+              "href": "../data/models/eagle/manifest.json",
+              "label": "Native and derivative hashes, dimensions and transformation",
+              "path": "data/models/eagle/manifest.json"
+            },
+            {
+              "href": "../explorer/eagle-model.mjs",
+              "label": "Display registration",
+              "path": "explorer/eagle-model.mjs"
+            },
+            {
+              "href": "../tools/check_eagle_model.mjs",
+              "label": "Geometry preservation and boundary checks",
+              "path": "tools/check_eagle_model.mjs"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "Rendered transition and rewind checks",
+              "path": "tools/smoke_browser.mjs"
+            }
+          ],
+          "id": "optics:ea4ba3ab2661",
+          "source_ids": [
+            "nasa-apollo-lunar-module"
+          ],
+          "repository_links": [
+            "data/models/eagle/manifest.json",
+            "explorer/eagle-model.mjs",
+            "tools/check_eagle_model.mjs",
+            "tools/smoke_browser.mjs"
+          ]
+        },
+        {
+          "title": "Apollo 11 mapping · source positions and a single LM anchor",
+          "paragraphs": [
+            "The retained LROC mapping supplies eight equipment points, 453 separate route segments with 1,100 vertices, and 86 photograph stations. Its PRJ specifies a lunar sphere of radius 1,737,400 m, equirectangular standard parallel 1° N and central meridian 180° E. Subtracting the source LM projected coordinate gives local east/north metres; scene Z is minus north. The source LM differs from the published scene station by about +0.492 m east and +0.044 m north (0.494 m in total). Aligning the two LM anchors is a declared display translation, not a positional error bound or validated rotation/global-frame tie. The mapping uses orthophoto M150361817; the existing scene image uses M150368601. Their common DTM does not independently establish a zero-residual tie. No per-feature covariance or elevation is supplied. Millimetre JSON quantization and 0.1 m text display are storage/presentation choices. Reference cursors are terrain-draped annotations with a 0.65–0.72 m ring and 1.9 m top marker centre; they have no physical collision or shadow and do not infer equipment dimensions. The full-EVA routes, source GET strings and photo groups are preserved without continuous tracking, exact deployment, camera-pose or present-condition claims. LROC mapping product · Gonzales et al. mapping method · Native archive, PRJ and source README files · Normalized positions and attributes · Reproducible importer · Projection, source preservation and missing-data checks · Interactive reference plan"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+              "label": "LROC mapping product"
+            },
+            {
+              "href": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
+              "label": "Gonzales et al. mapping method"
+            },
+            {
+              "href": "../data/sites/apollo11/manifest.json",
+              "label": "Native archive, PRJ and source README files",
+              "path": "data/sites/apollo11/manifest.json"
+            },
+            {
+              "href": "../data/sites/apollo11/site.json",
+              "label": "Normalized positions and attributes",
+              "path": "data/sites/apollo11/site.json"
+            },
+            {
+              "href": "../tools/import_apollo11_site.py",
+              "label": "Reproducible importer",
+              "path": "tools/import_apollo11_site.py"
+            },
+            {
+              "href": "../tools/check_apollo11_site.py",
+              "label": "Projection, source preservation and missing-data checks",
+              "path": "tools/check_apollo11_site.py"
+            },
+            {
+              "href": "apollo11-site.html",
+              "label": "Interactive reference plan",
+              "path": "docs/apollo11-site.html"
+            }
+          ],
+          "id": "optics:664ab8c4e212",
+          "source_ids": [
+            "lroc-apollo11-spatiotemporal",
+            "url-8593f6f7563ded0ec463"
+          ],
+          "repository_links": [
+            "data/sites/apollo11/manifest.json",
+            "data/sites/apollo11/site.json",
+            "tools/import_apollo11_site.py",
+            "tools/check_apollo11_site.py",
+            "docs/apollo11-site.html"
+          ]
+        },
+        {
           "title": "Surface imagery and objects · observations and reconstructions",
           "paragraphs": [
-            "Local texture uses the 0.5 m/pixel Apollo 11 orthophoto, regional mosaic and a repeating 66 × 53 mm crop of Apollo stereo photograph AS11-45-6700. Orbital images retain illumination from acquisition. Extra texture scales, bump/roughness and colour mixing are display choices. Eagle uses a simplified NASA geometry derivative with fitted legs, foil, deck and equipment table. Four sets of 1,100 seeded rocks illustrate the terrain. Their shapes and positions lack a survey identification. LROC orthophoto · Apollo stereo image roll · NASA Lunar Module model · Rendering parameters and material recipes"
+            "Local texture uses the 0.5 m/pixel Apollo 11 orthophoto, regional mosaic and a repeating 66 × 53 mm crop of Apollo stereo photograph AS11-45-6700. Orbital images retain illumination from acquisition. Extra texture scales, bump/roughness and colour mixing are display choices. Eagle uses the complete NASA geometry while landed and the earlier simplified descent derivative after ascent, with approximate ground fitting and material treatment; the exposed deck is a display reconstruction. Four sets of 1,100 seeded rocks illustrate the terrain. Their shapes and positions lack a survey identification. LROC orthophoto · Apollo stereo image roll · NASA Lunar Module model · Rendering parameters and material recipes"
           ],
           "parameters": [],
           "links": [
@@ -1508,7 +1605,7 @@
           ],
           "id": "optics:c1beeafc9af9",
           "source_ids": [
-            "url-30823dbe32ded272baa9",
+            "nasa-apollo-lunar-module",
             "url-6c687e0921388ee80fc1",
             "url-d392ed050537837b234d"
           ],
@@ -1611,6 +1708,63 @@
       ],
       "links": [
         {
+          "href": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
+          "label": "Original NASA model and credit"
+        },
+        {
+          "href": "../data/models/eagle/manifest.json",
+          "label": "Native and derivative hashes, dimensions and transformation",
+          "path": "data/models/eagle/manifest.json"
+        },
+        {
+          "href": "../explorer/eagle-model.mjs",
+          "label": "Display registration",
+          "path": "explorer/eagle-model.mjs"
+        },
+        {
+          "href": "../tools/check_eagle_model.mjs",
+          "label": "Geometry preservation and boundary checks",
+          "path": "tools/check_eagle_model.mjs"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "Rendered transition and rewind checks",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+          "label": "LROC mapping product"
+        },
+        {
+          "href": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
+          "label": "Gonzales et al. mapping method"
+        },
+        {
+          "href": "../data/sites/apollo11/manifest.json",
+          "label": "Native archive, PRJ and source README files",
+          "path": "data/sites/apollo11/manifest.json"
+        },
+        {
+          "href": "../data/sites/apollo11/site.json",
+          "label": "Normalized positions and attributes",
+          "path": "data/sites/apollo11/site.json"
+        },
+        {
+          "href": "../tools/import_apollo11_site.py",
+          "label": "Reproducible importer",
+          "path": "tools/import_apollo11_site.py"
+        },
+        {
+          "href": "../tools/check_apollo11_site.py",
+          "label": "Projection, source preservation and missing-data checks",
+          "path": "tools/check_apollo11_site.py"
+        },
+        {
+          "href": "apollo11-site.html",
+          "label": "Interactive reference plan",
+          "path": "docs/apollo11-site.html"
+        },
+        {
           "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
           "label": "LROC orthophoto"
         },
@@ -1672,11 +1826,13 @@
       ],
       "location": "docs/assumptions.html#optics",
       "source_ids": [
+        "lroc-apollo11-spatiotemporal",
+        "nasa-apollo-lunar-module",
         "url-0656584a649d8f09cad2",
         "url-214aa49e1fac8ff8f24a",
-        "url-30823dbe32ded272baa9",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
+        "url-8593f6f7563ded0ec463",
         "url-d392ed050537837b234d"
       ]
     },
@@ -1687,7 +1843,7 @@
         {
           "title": "Artifact state and sandbox · source-linked intervals",
           "paragraphs": [
-            "State intervals are start-inclusive and end-exclusive. Ascent engine ignition is adopted at 1969-07-21 17:54:00.790 UTC (GET 124:22:00.79), as a departure proxy with no resolved pad-clearance delay. The ascent stage is historically attached between touchdown and this boundary; the current viewer lacks that geometry and reports the limitation. Exposed deck details are hidden during the landed interval. PSEP and LRRR deployment is unresolved within the reported EVA interval, 02:39:33–05:11:13 UTC on 21 July, and their positions remain unknown. Reported digits do not imply an uncertainty estimate. Visitor footprints, their altered collision surface and dust are active only in Sandbox; their interaction clock pauses outside it and is independent of historical UTC. NASA chronology · Mission report table 3-I · Artifact states and uncertainty · Resolver · Boundary and unknown-state checks"
+            "State intervals are start-inclusive and end-exclusive. Ascent engine ignition is adopted at 1969-07-21 17:54:00.790 UTC (GET 124:22:00.79), as a departure proxy with no resolved pad-clearance delay. The complete NASA lunar-module geometry is shown between touchdown and this boundary. The earlier descent-stage reconstruction and exposed deck replace it after ascent; rewind restores the complete vehicle. PSEP and LRRR deployment is unresolved within the reported EVA interval, 02:39:33–05:11:13 UTC on 21 July, while their mapped positions are now imported from LROC with positional covariance unknown. Reported digits do not imply an uncertainty estimate. Visitor footprints, their altered collision surface and dust are active only in Sandbox; their interaction clock pauses outside it and is independent of historical UTC. NASA chronology · Mission report table 3-I · Artifact states and uncertainty · Resolver · Boundary and unknown-state checks"
           ],
           "parameters": [],
           "links": [
@@ -1729,7 +1885,7 @@
         {
           "title": "Eagle on the surface · historical event",
           "paragraphs": [
-            "The Apollo 11 postflight reconstruction dates touchdown to 20 July 1969 at 20:17:39.9 GMT, mission elapsed time 102:45:39.9. The explorer uses that instant on its UTC clock for the descent stage, shadow and collision geometry. Time travel in either direction crosses the same boundary. The reconstructed deck represents the surviving lower stage. During the crew’s surface stay an ascent stage was attached. The orbital survey used for the ground and map was acquired decades later. NASA trajectory reconstruction, table 7.1 · Mission chronology · Event threshold · Boundary test"
+            "The Apollo 11 postflight reconstruction dates touchdown to 20 July 1969 at 20:17:39.9 GMT, mission elapsed time 102:45:39.9. The explorer uses that instant on its UTC clock for the complete landed vehicle, shadow and collision geometry. Time travel in either direction crosses the same boundary. The reconstructed deck represents the surviving lower stage. During the crew’s surface stay an ascent stage was attached. The orbital survey used for the ground and map was acquired decades later. NASA trajectory reconstruction, table 7.1 · Mission chronology · Event threshold · Boundary test"
           ],
           "parameters": [],
           "links": [

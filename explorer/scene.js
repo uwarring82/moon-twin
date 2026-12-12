@@ -1,5 +1,7 @@
 import {adaptGain,visibilityForGain} from './vision.mjs';
 import {makeSky} from './sky.js';
+import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
+import {makeSiteMarker} from './site-marker.js';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -153,10 +155,11 @@ function exposedDeck(foil) {
   return group;
 }
 
-function seatEagle(model, terrain, foil) {
-  model.scale.setScalar(1.46);
-  model.rotation.y = -Math.PI/2;
-  model.position.y = terrain.ground(0, 0) - .145;
+function seatEagle(model, terrain, foil, complete=false) {
+  const pose=EAGLE_PLACEMENT;
+  model.scale.setScalar(pose.scale);
+  model.rotation.y = pose.yawRadians;
+  model.position.y = terrain.ground(0, 0) + pose.centreGroundOffsetM;
   foil.wrapS = foil.wrapT = T.RepeatWrapping;
   model.traverse(mesh => {
     if (!mesh.isMesh) return;
@@ -193,9 +196,12 @@ function seatEagle(model, terrain, foil) {
       mesh.material.roughness = .55;
     }
     for (let i=0; i<position.count; i++) {
-      const east = -1.46*position.getZ(i), south = 1.46*position.getX(i);
-      const weight = T.MathUtils.smoothstep(Math.max(Math.abs(east), Math.abs(south)), 2.45, 3.65);
-      position.setY(i, position.getY(i) + weight*(terrain.ground(east,south) - terrain.ground(0,0))/1.46);
+      const east = -pose.scale*position.getZ(i), south = pose.scale*position.getX(i);
+      // The complete model's upper hardware stays rigid. Fit only its lower
+      // outer landing structure, tapering to zero at the source deck height.
+      const lower = complete ? 1-T.MathUtils.smoothstep(position.getY(i),pose.fullModelFitFadeStart,pose.fullModelFitFadeEnd) : 1;
+      const weight = lower*T.MathUtils.smoothstep(Math.max(Math.abs(east), Math.abs(south)), pose.outerFitStartM, pose.outerFitEndM);
+      position.setY(i, position.getY(i) + weight*(terrain.ground(east,south) - terrain.ground(0,0))/pose.scale);
     }
     mesh.geometry.computeBoundingSphere();
     mesh.geometry.computeBoundingBox();
@@ -220,8 +226,9 @@ export async function makeScene(canvas, terrain) {
     loader.loadAsync(asset('apollo11-regolith.webp')),
   ]);
   const {GLTFLoader}=await import('./vendor/GLTFLoader-r170.mjs');
-  const [foil,eagle]=await Promise.all([loader.loadAsync(asset('eagle-foil.png')),
-    new GLTFLoader().loadAsync(asset('eagle-descent.glb'))]);
+  const [foil,eagle,completeEagle]=await Promise.all([loader.loadAsync(asset('eagle-foil.png')),
+    new GLTFLoader().loadAsync(asset('eagle-descent.glb')),
+    new GLTFLoader().loadAsync(asset('eagle-landed.glb'))]);
   const drawSky=await makeSky(loader);
   ortho.colorSpace = T.SRGBColorSpace;
   ortho.anisotropy = regional.anisotropy = soil.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -232,10 +239,14 @@ export async function makeScene(canvas, terrain) {
   const tracks=addTracks(scene,terrain,surface,body.parameters.surface_gravity.value);
   addRocks(scene, terrain, soil);
   seatEagle(eagle.scene, terrain, foil);
+  seatEagle(completeEagle.scene, terrain, foil, true);
   const lander = new T.Group();
+  lander.name='eagle-descent';
+  completeEagle.scene.name='eagle-landed';
   const deck=exposedDeck(foil);
   lander.add(eagle.scene, deck);
-  scene.add(lander);
+  scene.add(lander,completeEagle.scene);
+  const setMarker=makeSiteMarker(scene,terrain);
   const bounce = new T.HemisphereLight(0xbdb9ad,0xb4aaaa);
   const secondary = new T.DirectionalLight();
   scene.add(bounce,secondary,secondary.target);
@@ -248,6 +259,11 @@ export async function makeScene(canvas, terrain) {
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
   let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false;
+  function setReferencePoint(point) {
+    setMarker(point);
+    canvas.dataset.referenceFeature=point?.id || '';
+    evidenceChanged=true;
+  }
   function setEvidence({experiment=false,orbitalImagery=true}={}) {
     tracks.setEnabled(experiment);
     surface.material.userData.imageryEnabled.value=orbitalImagery;
@@ -260,10 +276,11 @@ export async function makeScene(canvas, terrain) {
     return changed;
   }
   function draw(view, sky) {
-    const showDeck=sky.eagleState?.phase!=='landed';
-    const landerChanged = lander.visible !== sky.eaglePresent || deck.visible!==showDeck;
-    lander.visible = sky.eaglePresent;
-    deck.visible=showDeck;
+    const geometry=eagleGeometryFor(sky.eagleState);
+    const landerChanged=canvas.dataset.eagleGeometry!==geometry;
+    canvas.dataset.eagleGeometry=geometry;
+    lander.visible=geometry==='descent';
+    completeEagle.scene.visible=geometry==='landed';
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
     const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
@@ -312,5 +329,5 @@ export async function makeScene(canvas, terrain) {
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, setEvidence, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setEvidence, setReferencePoint, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

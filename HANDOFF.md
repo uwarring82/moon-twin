@@ -2,6 +2,12 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Apollo 11 reconstruction: complete vehicle and mapped site
+
+The [Apollo 11 site plan](docs/apollo11-site.html) now imports eight equipment points, 453 route segments and 86 photograph stations from a pinned LROC archive. Every location can open a cyan reference cursor in the explorer. The plan is a whole-EVA spatial reference; equipment state and unknown deployment times are resolved separately. PSEP/LRRR mapped positions now appear in the artifact registry, with positional uncertainty still unknown.
+
+The complete NASA lunar-module model is rendered during the landed interval, replacing the former missing ascent geometry; the earlier descent derivative remains after ascent. Native model bytes, an offline decoder, material/image preservation checks and the inherited display-registration choices are retained. Read the [reconstruction handoff](docs/handoffs/2026-12-12-apollo11-reconstruction.md) for reproduction, verification and the next photographic registration work.
+
 ## Visitor introduction and Apollo 11 entry
 
 The welcome page now explains the project’s evidence layers, observing modes and comparison process. Two rendered web guides provide deeper reading: [How Moon Twin works](docs/model-guide.html) and [Begin at Tranquility Base](docs/apollo11.html). Their technical sections open on demand, with routes into the existing assumptions, source records and research code. The main entry is explicitly after ascent at `1969-07-21T18:00:00Z`, matching the available descent-stage geometry. The [visitor-page handoff](docs/handoffs/2026-12-12-welcome-and-apollo11.md) records the scope, browser coverage and proposed reconstruction sequence.
@@ -42,6 +48,8 @@ Run from the repository root. Science and FAIR checks use Python 3.9+ and Node.j
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py
+python3 -B tools/import_apollo11_site.py --check
+python3 -B tools/check_apollo11_site.py
 python3 -B tools/fetch_observations.py --check
 node --test tools/check_*.mjs
 python3 -B tools/check_fair.py

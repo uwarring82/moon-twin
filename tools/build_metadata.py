@@ -39,7 +39,8 @@ def media_type(path):
     # research machines and would make identical source bytes export differently.
     if Path(path).name.startswith("LICENSE") or Path(path).name in {".gitignore", ".gitattributes"}:
         return "text/plain"
-    return MIME.get(Path(path).suffix, "application/octet-stream")
+    return {".zip": "application/zip", ".prj": "text/plain", ".glb": "model/gltf-binary"}.get(
+        Path(path).suffix.lower(), MIME.get(Path(path).suffix.lower(), "application/octet-stream"))
 
 
 def encoded(value):
@@ -435,6 +436,41 @@ def assumption_export(url_ids, catalogue):
     return document
 
 
+def apollo_product_metadata(record, path, url_ids):
+    """Keep the explicit native -> import/decoder -> scene product evidence chain."""
+    site_manifest = "data/sites/apollo11/manifest.json"
+    model_manifest = "data/models/eagle/manifest.json"
+    if path.startswith("data/sites/apollo11/"):
+        manifest = read_json(site_manifest)
+        record["source_ids"].extend(source_ids_for(manifest["source_url"], url_ids))
+        record["coordinate_frame"] = manifest["normalized_product"]["frame"] if path.endswith("/site.json") else manifest["native_crs_wkt"]
+        record["retrieved"] = manifest["retrieved_at_utc"]
+        record["rights"] = {"terms": manifest["rights_note"], "reference": manifest["rights_url"], "scope": "retained PDS mapping and attributed derivative"}
+        record["units"] = [{"quantity": "horizontal_position", "unit": "m"}]
+        record["metadata_gaps"]["observation_time"] = "Composite EVA reconstruction; no single observing instant. Native GET strings remain in site.json and the archived records."
+        basis = [site_manifest]
+        if path.endswith("/site.json"):
+            basis += ["data/sites/apollo11/raw/APOLLO_11.ZIP", manifest["transform"]["code"]]
+        record["native_metadata"].append({"path": site_manifest, "pointer": "/registration-lineage", "is_based_on": [p for p in basis if p != path],
+            "note": "Single-LM translation preserves mapped offsets; absolute alignment and positional covariance are unvalidated."})
+    if path.startswith("data/models/eagle/") or path == "explorer/assets/eagle-landed.glb":
+        manifest = read_json(model_manifest)
+        source = manifest["source"]
+        record["source_ids"].extend(source_ids_for(source["url"], url_ids))
+        record["coordinate_frame"] = manifest["transformation"]["coordinate_frame"]
+        record["retrieved"] = source["retrieved_utc"]
+        record["rights"] = {"terms": source["rights"], "reference": source["rights_reference"], "scope": "NASA model and attributed browser derivative"}
+        record["metadata_gaps"]["observation_time"] = "Nominal visualization model, not an instrument observation or surveyed Eagle pose."
+        basis = [model_manifest]
+        if path == manifest["derivative"]["path"]:
+            basis += [manifest["native"]["path"], manifest["transformation"]["code"]]
+            record["native_metadata"].append({"path": model_manifest, "pointer": "/transformation", "record": manifest["transformation"]})
+        record["native_metadata"].append({"path": model_manifest, "pointer": "/model-lineage", "is_based_on": [p for p in basis if p != path]})
+    if path == "data/missions/artifacts.json":
+        record["native_metadata"].append({"path": path, "pointer": "/mapped-positions", "is_based_on": ["data/sites/apollo11/site.json", site_manifest],
+            "note": "PSEP and LRRR positions inherit the mapped LM translation; deployment intervals remain independently unresolved within the EVA."})
+
+
 def inventory_export(paths, url_ids, catalogue, assets):
     aliases = {row["id"]: url_ids[normalize_url(row["url"])] for row in catalogue}
     asset_map = {row["path"]: row for row in assets}
@@ -552,6 +588,7 @@ def inventory_export(paths, url_ids, catalogue, assets):
                 match = re.search(r"\(([^()]+)\)$", column)
                 if match:
                     record["units"].append({"quantity": column[:match.start()].strip(), "unit": match.group(1), "status": "verbatim column label"})
+        apollo_product_metadata(record, path, url_ids)
         record["source_ids"] = sorted(set(record["source_ids"]))
         for key in ("coordinate_frame", "observation_time", "retrieved", "rights"):
             if record[key] is None and key not in record["metadata_gaps"]:
