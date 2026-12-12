@@ -2,7 +2,7 @@
 // Node 22+, Chrome and a running static server are sufficient.
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -49,10 +49,55 @@ async function run(expression) {
 }
 async function visit(path) {
   const url = new URL(path, base);
+  const previous = await run('performance.timeOrigin');
   await command('Page.navigate', {url:url.href});
-  await until(() => run(`location.pathname === ${JSON.stringify(url.pathname)} && document.readyState !== 'loading'`), url.pathname);
+  await pageReady(url, previous);
 }
-const metrics = (width,height) => command('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile:false});
+async function pageReady(url, previous) {
+  await until(() => run(`location.pathname === ${JSON.stringify(url.pathname)} &&
+    performance.timeOrigin !== ${previous} && document.readyState === 'complete'`), url.pathname);
+}
+async function followLink(selector, path) {
+  const previous = await run('performance.timeOrigin');
+  await run(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  await pageReady(new URL(path, base), previous);
+}
+async function metrics(width,height,mobile=false) {
+  await command('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile});
+  await command('Emulation.setTouchEmulationEnabled', {enabled:mobile});
+}
+async function checkReadingPage(name, heading) {
+  assert.equal(await run("document.querySelector('main h1')?.textContent"),heading);
+  await run(`(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(image => image.decode()));
+  })()`);
+  // Human reading paths must not silently open unrendered Markdown on Pages.
+  assert(await run(`[...document.querySelectorAll('main a, header a')].every(a =>
+    a.origin !== location.origin || !a.pathname.endsWith('.md'))`), name+' links to raw Markdown');
+  for (const [view,width,height,mobile] of [['desktop',1280,900,false],['mobile',390,844,true]]) {
+    await metrics(width,height,mobile);
+    await run('scrollTo(0,0); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
+    assert(await run('document.documentElement.scrollWidth <= innerWidth'),name+' '+view+' overflows');
+    assert(await run(`(() => {
+      const links=[...document.querySelectorAll('header nav a')];
+      const rects=links.map(a=>a.getBoundingClientRect());
+      return links.length>0 && rects.every(r=>r.width>0 && r.height>0 && r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight)
+        && rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top));
+    })()`),name+' '+view+' navigation is clipped or overlapping');
+    if (await run("!!document.querySelector('details.technical')")) {
+      await run("document.querySelector('details.technical summary').click()");
+      assert(await run("document.querySelector('details.technical').open"),name+' technical detail must open');
+      await run("document.querySelector('details.technical summary').click()");
+    }
+    if (process.env.MOON_SCREENSHOT_DIR) {
+      const {cssContentSize: size}=await command('Page.getLayoutMetrics');
+      const shot=await command('Page.captureScreenshot',{captureBeyondViewport:true,
+        clip:{x:0,y:0,width:Math.ceil(size.width),height:Math.ceil(size.height),scale:1}});
+      await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'-'+view+'.png'),Buffer.from(shot.data,'base64'));
+    }
+  }
+}
 async function setTime(utc) {
   await run(`{ const input = document.querySelector('[data-date]'); input.value = ${JSON.stringify(utc)};
     input.dispatchEvent(new Event('change')); }`);
@@ -99,6 +144,7 @@ try {
     }
   };
   await Promise.all(['Runtime.enable','Page.enable','Network.enable'].map(method => command(method)));
+  if (process.env.MOON_SCREENSHOT_DIR) await mkdir(process.env.MOON_SCREENSHOT_DIR,{recursive:true});
   await metrics(1280,800);
   await visit('');
   await until(() => run(`document.querySelector('.frame img')?.naturalWidth > 0 &&
@@ -107,8 +153,12 @@ try {
     const shot = await command('Page.captureScreenshot');
     await writeFile(process.env.MOON_SITE_SCREENSHOT,Buffer.from(shot.data,'base64'));
   }
-  await metrics(390,844);
-  assert(await run('document.documentElement.scrollWidth <= innerWidth'), 'mobile page overflows');
+  await checkReadingPage('home','The Moon,layer by layer.');
+  await followLink('header nav a[href="docs/model-guide.html"]','docs/model-guide.html');
+  await checkReadingPage('model-guide','How Moon Twin works');
+  await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
+  await checkReadingPage('apollo11','Begin at Tranquility Base');
+  await followLink('header nav a[href="../index.html"]','index.html');
   await metrics(1040,700);
   await visit('tours/eclipse.html');
   await until(() => run("document.querySelector('video')?.readyState >= 1"), 'eclipse player');
@@ -206,7 +256,7 @@ try {
   await visit(atlas);
   await until(() => run("!!document.querySelector('#atlas-settings:not([hidden])')"), 'sky atlas');
   assert.deepEqual(errors, []);
-  console.log('Verified films, mobile layout, WebGL history/rewind, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
+  console.log('Verified welcome and guides, desktop/mobile navigation and disclosures, films, WebGL history/rewind, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
 } finally {
   socket?.close();
   if (chrome.exitCode === null) {

@@ -37,19 +37,20 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/moon-pages/moon-twin"
           git archive HEAD | tar -xf - --directory="$RUNNER_TEMP/moon-pages/moon-twin" --exclude=.github --exclude=.gitignore --exclude=.gitattributes
-      - name: Visit the site and cross touchdown in Chromium
+      - name: Visit the guides and cross touchdown in Chromium
         env:
           CHROME_BIN: google-chrome
-          MOON_EXPLORER_SCREENSHOT: ${{ runner.temp }}/moon-explorer.png
+          MOON_SCREENSHOT_DIR: ${{ runner.temp }}/moon-browser
+          MOON_EXPLORER_SCREENSHOT: ${{ runner.temp }}/moon-browser/explorer.png
         run: |
           python3 -m http.server 8750 --bind 127.0.0.1 --directory "$RUNNER_TEMP/moon-pages" > "$RUNNER_TEMP/moon-http.log" 2>&1 &
           node tools/smoke_browser.mjs http://127.0.0.1:8750/moon-twin/
-      - name: Retain the tested explorer view
+      - name: Retain the tested pages and explorer
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: explorer-browser-check
-          path: ${{ runner.temp }}/moon-explorer.png
+          name: browser-check
+          path: ${{ runner.temp }}/moon-browser/
           retention-days: 7
           if-no-files-found: warn
       - name: Upload the tested Pages site

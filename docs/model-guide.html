@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Follow Moon Twin from lunar measurements and mission records to physical models, dated observations and reproducible comparisons.">
+  <title>How Moon Twin works · Scientific guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Welcome</a>
+      <a href="apollo11.html">Apollo 11</a>
+      <a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore</a>
+      <a href="../atlas.html">Atlas</a>
+    </nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="../index.html">Moon Twin</a> / Scientific guide</p>
+      <p class="kicker">Measurements, models and comparisons</p>
+      <h1>How Moon Twin works</h1>
+      <p class="lede">A virtual Moon becomes scientifically useful when you can follow a scene back to its evidence, understand the calculation, and examine where it disagrees with a reference.</p>
+      <p>Moon Twin begins with a working landscape around Apollo 11. Spacecraft surveys shape the ground, mission records constrain historical state, and physical models describe the sky and selected surface processes. Their reliability differs. This guide explains what each layer contributes and how to inspect it.</p>
+    </div>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Guide chapters">
+        <h2>In this guide</h2>
+        <ol>
+          <li><a href="#evidence">Follow the evidence</a></li>
+          <li><a href="#terrain">Surveyed ground</a></li>
+          <li><a href="#history">Historical state</a></li>
+          <li><a href="#sky">Sky, time and eclipses</a></li>
+          <li><a href="#soil">Soil, heat and argon</a></li>
+          <li><a href="#observations">Dated observations</a></li>
+          <li><a href="#comparisons">Comparisons and uncertainty</a></li>
+          <li><a href="#reproduce">Reproduce a result</a></li>
+        </ol>
+      </nav>
+      <div class="chapters">
+        <section class="chapter" id="evidence">
+          <h2>1. Follow the evidence</h2>
+          <p>Several kinds of knowledge meet in the same scene. A plausible appearance alone cannot tell you which one you are seeing. The <a href="assumptions.html">assumptions register</a> gives each model choice its value, source, scope and applicable check.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Evidence type</th><th scope="col">Example in Moon Twin</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Measured</th><td>Spacecraft observations underlying terrain surveys, and magnetic-field samples taken at a spacecraft.</td></tr>
+                <tr><th scope="row">Reconstructed</th><td>Eagle’s descent-stage geometry and historical event intervals assembled from source records.</td></tr>
+                <tr><th scope="row">Computed</th><td>Sun and Earth directions at a selected time; JPL reference predictions are calculations too.</td></tr>
+                <tr><th scope="row">Illustrative</th><td>Uncalibrated surface temperatures, visitor bootprints, generated rocks and display brightness.</td></tr>
+                <tr><th scope="row">Unknown</th><td>Unregistered instrument positions, missing measurement uncertainties and unresolved physical accuracy.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="technical">
+            <summary>What travels with an input?</summary>
+            <p>The retained records identify the source, product, acquisition time, units, coordinate system and processing where available. File checksums identify the exact bytes. Missing information remains explicit. A checksum verifies identity; it cannot establish that an observation or model is physically correct. <a href="reuse.html">Evidence and credits</a> · <a href="../data/metadata/inventory.json">Input inventory — machine-readable JSON</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="terrain">
+          <h2>2. Surveyed ground</h2>
+          <p>The close landscape covers a 512-metre-wide square around Eagle with elevation samples every 2 metres. A surrounding 10-kilometre survey supplies the regional terrain. The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights. <a href="assumptions.html#terrain">Terrain assumptions</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC stereo survey</a>.</p>
+          <p>The walking surface follows the terrain mesh. Fine grain texture, scattered rocks and their positions include illustrative detail. In historical replay, later orbital photographs are an optional reference overlay: they cannot show how the site looked before landing. <a href="assumptions.html#optics">Appearance and reconstruction</a>.</p>
+          <details class="technical">
+            <summary>Height references and survey boundaries</summary>
+            <p>Global LOLA heights refer to a sphere of radius 1,737.4 kilometres. The close survey uses its Eagle sample as zero; the regional grid carries a documented vertical adjustment. Those references must remain distinct. Blending the local and regional meshes does not establish registration accuracy. Source overlap and independent control points still need quantitative comparison. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md">Detailed terrain methods</a> · <a href="../data/terrain/grids.json">Grid records — machine-readable JSON</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="history">
+          <h2>3. Historical state</h2>
+          <p>The scene clock determines which historical state is supported. Eagle’s descent stage appears at the adopted touchdown instant, 20 July 1969 at 20:17:39.9 UTC. Its ascent transition uses the reported engine ignition the following day. Rewinding crosses the same boundaries. <a href="assumptions.html#touchdown">Touchdown evidence</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">NASA chronology</a>.</p>
+          <p>During the landed interval the ascent stage was attached, but its geometry is currently missing. Instrument records also retain unresolved deployment times and positions. The site therefore combines documented events with incomplete reconstruction. The <a href="apollo11.html">Apollo 11 guide</a> connects this history to places and activities in the explorer.</p>
+          <details class="technical">
+            <summary>Intervals, uncertainty and visitor activity</summary>
+            <p>State intervals include their start and exclude their end. Ascent engine ignition is a departure proxy, with no resolved pad-clearance delay. Reported digits are not timing error bars. Visitor footprints and dust run on interaction time in Sandbox; they are not astronaut tracks or events at the displayed historical date. <a href="assumptions.html#time">Clock conventions</a> · <a href="../data/missions/artifacts.json">Artifact states — machine-readable JSON</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="sky">
+          <h2>4. Sky, time and eclipses</h2>
+          <p>Changing UTC changes the calculated directions of the Sun, Earth and planets, and the direction of their light. From the Moon, Earth passing across the Sun produces a solar eclipse. <a href="../surface.html?mode=replay&amp;time=2025-03-14T06:58:51Z&amp;target=Sun">Explore the 14 March 2025 event</a> or use the <a href="../atlas.html">sky atlas</a>.</p>
+          <p>Geometric contact times describe the meeting of apparent circular discs. Terrain can separately obstruct the view. Moon Twin accounts for overlapping Earth and terrain masks when estimating the visible solar area. Eclipse colour, atmospheric glow and screen adaptation remain illustrative. <a href="assumptions.html#eclipses">Eclipse geometry and limitations</a> · <a href="assumptions.html#optics">Visual appearance</a>.</p>
+          <details class="technical">
+            <summary>Observer, clocks and reference conventions</summary>
+            <p>The production sky uses Astronomy Engine and a fixed Eagle reference observer. Terrain, light and sky share its tangent frame. The archived Horizons reference uses a high-precision mean-Earth lunar frame; matching frame and observer corrections remains unfinished. UTC, Terrestrial Time (TT) and Barycentric Dynamical Time (TDB) require distinct conversions. The benchmark’s isolated clock experiment changes some discrepancies favourably and others unfavourably, so it has not become a production correction. <a href="assumptions.html#sky">Sky model and time evidence</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="soil">
+          <h2>5. Soil, heat and argon</h2>
+          <p>Sunlight heats a modeled patch, thermal emission cools it, and an approximate subsurface reservoir exchanges heat with it. Slopes, terrain-horizon shadows and eclipses change the input. Rendered lander and rock shadows are omitted from this thermal calculation. The temperature gauge illustrates this response; it has no demonstrated accuracy against Diviner measurements. A valid comparison must account for the instrument’s observed area, viewing conditions and spectral channel. <a href="assumptions.html#thermal">Thermal model and open calibration</a>.</p>
+          <p>The argon model follows atoms between soil grains and gas. Its gauge reports an equivalent vertical momentum flux under a stationary-column assumption. LADEE measured number density along a spacecraft trajectory, a different quantity that requires a transport calculation before comparison. Sandbox bootprints similarly illustrate loading, redistribution and ballistic grains. <a href="assumptions.html#exosphere">Argon evidence</a> · <a href="assumptions.html#footprints">Bootprints and dust</a>.</p>
+          <details class="technical">
+            <summary>Model choices and numerical checks</summary>
+            <p>The thermal model uses one surface heat capacity and a fixed 240 K reservoir. The argon scale assumes 10¹⁴ available atoms per square metre and uses <var>p</var> = <var>fNmg</var>, with airborne fraction <var>f</var>. These choices remain uncalibrated. Conservation, timestep refinement and reproducible rewind test the implementation; they do not supply a surface-temperature or pressure error bar. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md">Validation methods and numerical results</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="observations">
+          <h2>6. Dated observations</h2>
+          <p>The observing mode determines which measurements belong beside the scene. The displayed spacecraft, measurement time, quality and age matter as much as the value. <a href="assumptions.html#observations">Observation selection and provenance</a>.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Mode</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="../surface.html?mode=now">Now</a></th><td>Current UTC with public NOAA upstream solar-wind observations when available; ageing and unavailable data remain visible.</td></tr>
+                <tr><th scope="row"><a href="../surface.html?mode=replay&amp;time=2025-03-14T06:58:51Z&amp;target=Sun">Historical replay</a></th><td>A selected date, with archived ARTEMIS P1 measurements only inside their retained two-minute interval on 14 March 2025.</td></tr>
+                <tr><th scope="row"><a href="../surface.html?mode=sandbox&amp;soil=1">Sandbox experiment</a></th><td>Visitor-generated footprints and dust, without a claim of contemporaneous spacecraft observations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="scope-note"><p><strong>Location matters.</strong> These observations were made at spacecraft. They provide environmental context; they neither measure local conditions at Eagle nor calibrate the surface gauges.</p></aside>
+          <details class="technical">
+            <summary>Freshness, gaps and replay</summary>
+            <p>A new download cannot make an old measurement fresh. Flagged or missing samples remain unavailable, and a failed refresh preserves the last good capture with its increasing age. No upstream-to-Moon propagation is applied. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md">Products and failure policy</a> · <a href="../data/environment/replay-artemis.json">Archived replay — machine-readable JSON</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="comparisons">
+          <h2>7. Comparisons and uncertainty</h2>
+          <p>The Lunar Model Observatory makes model differences inspectable. At the <strong>12 December 2026 checkpoint</strong>, it compared 30 Sun/Earth quantities at five epochs and four eclipse contacts: <strong>34 primary comparisons, one site and one eclipse</strong>. All met their stated criteria. <a href="https://github.com/uwarring82/moon-twin/blob/main/benchmarks/results/2026-12-12-combined.md">Dated results and interpretation</a>.</p>
+          <p>The references are archived NASA/JPL Horizons calculations. Related JPL ancestry and unresolved frame differences limit what agreement means. Reference and model uncertainties, including their covariance, remain unknown; the residuals do not establish a complete physical error budget.</p>
+          <p>The feedback process is to preserve a baseline, identify a discrepancy, isolate a possible cause, test a candidate correction, and review its effects across cases. Further physical validation needs measurements of the same quantity and observations reserved for testing, separate from those used to tune a model. <a href="assumptions.html#verification">Verification principles</a>.</p>
+          <details class="technical">
+            <summary>Acceptance thresholds and numerical sensitivities</summary>
+            <p>The production eclipse check requires agreement within 5 seconds for four contacts in the archived event. Benchmark B002 preserves its historical 60-second primary criterion and separately reports the 5-second claim. The sampled peak has a 60-second production criterion. None is a statistical uncertainty. Sampling and root-refinement diagnostics describe numerical sensitivity; unknown physical terms cannot be replaced by zero or combined into invented error bars. <a href="assumptions.html#eclipses">Criteria and source links</a> · <a href="../data/validation/plan.json">Validation plan — machine-readable JSON</a>.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="reproduce">
+          <h2>8. Reproduce a result</h2>
+          <p>Start with the dated result, follow its inputs and assumptions, and retain the code revision used. Frozen raw responses, acquisition records and processing hashes allow another reader to repeat the comparison offline. Component-specific credits and reuse terms travel with those materials. <a href="reuse.html">Sources, citation and reuse</a>.</p>
+          <details class="technical">
+            <summary>Research entry points</summary>
+            <p>The <a href="https://github.com/uwarring82/moon-twin/blob/main/benchmarks/README.md">benchmark protocol</a> provides reproduction commands and explains missing results. The <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md">FAIR evidence guide</a> describes the shared catalogue. The <a href="../benchmarks/results/2026-12-12-combined.json">checkpoint report</a>, <a href="../data/metadata/sources.json">source index</a> and <a href="../ro-crate-metadata.json">research metadata</a> are machine-readable JSON. Cite a specific revision; DOI registration remains deferred.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>Moon Twin</span><a href="../index.html">Welcome</a><a href="assumptions.html">Assumptions and checks</a><a href="reuse.html">Sources and reuse</a></footer>
+</body>
+</html>

@@ -2,6 +2,10 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Visitor introduction and Apollo 11 entry
+
+The welcome page now explains the project’s evidence layers, observing modes and comparison process. Two rendered web guides provide deeper reading: [How Moon Twin works](docs/model-guide.html) and [Begin at Tranquility Base](docs/apollo11.html). Their technical sections open on demand, with routes into the existing assumptions, source records and research code. The main entry is explicitly after ascent at `1969-07-21T18:00:00Z`, matching the available descent-stage geometry. The [visitor-page handoff](docs/handoffs/2026-12-12-welcome-and-apollo11.md) records the scope, browser coverage and proposed reconstruction sequence.
+
 ## Combined scientific foundation
 
 The combined checkout includes the FAIR/observation contribution from [PR #3](https://github.com/uwarring82/moon-twin/pull/3) and the model-observatory contribution from [PR #2](https://github.com/uwarring82/moon-twin/pull/2). Their original commits, native captures and scientific records are preserved. Start with the [combined integration handoff](docs/handoffs/2026-12-12-combined-science-integration.md) for integration decisions, verification and the next work. The wider scientific roadmap remains in [issue #1](https://github.com/uwarring82/moon-twin/issues/1).

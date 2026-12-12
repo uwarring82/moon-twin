@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "beafeb7b5bbb1cad33b329b7babad4c31436492cd5d24e4fc32ea6b23dfb593b"
+      "sha256": "fd4cc1c1e14760634c1419e844f19f9cbe4bb91b44a80419d2b0f2b9fe9f4def"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -833,7 +833,7 @@
           "label": "Case and conventions"
         },
         {
-          "href": "../benchmarks/results/2026-12-12-baseline.md",
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/benchmarks/results/2026-12-12-baseline.md",
           "label": "Residuals, clock experiment and open calibration questions"
         },
         {
@@ -854,6 +854,7 @@
         "url-52c364ad29fff141a286",
         "url-674200ede58b65cd955b",
         "url-c4c4f091278d19ab017b",
+        "url-d25be394cc7f6e2a99e1",
         "url-f43ee8d31281f038a1c9",
         "url-ff10f82b67e85a432501"
       ]
@@ -902,9 +903,8 @@
               "path": "tools/horizons_reference.mjs"
             },
             {
-              "href": "scientific-validation.md",
-              "label": "Residuals and applicability",
-              "path": "docs/scientific-validation.md"
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md",
+              "label": "Residuals and applicability"
             },
             {
               "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
@@ -922,13 +922,13 @@
           ],
           "id": "eclipses:445ef4461745",
           "source_ids": [
+            "url-80d9f9b384434fae6b65",
             "url-c24df4e940fffea377e3",
             "url-c6b78f6b403c93b2b7d4"
           ],
           "repository_links": [
             "data/validation/horizons-eclipse.json",
             "tools/horizons_reference.mjs",
-            "docs/scientific-validation.md",
             "tools/check_sky.mjs"
           ]
         },
@@ -1044,9 +1044,8 @@
           "path": "tools/horizons_reference.mjs"
         },
         {
-          "href": "scientific-validation.md",
-          "label": "Residuals and applicability",
-          "path": "docs/scientific-validation.md"
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md",
+          "label": "Residuals and applicability"
         },
         {
           "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
@@ -1114,6 +1113,7 @@
       "location": "docs/assumptions.html#eclipses",
       "source_ids": [
         "url-73b462ee0e84346d1b32",
+        "url-80d9f9b384434fae6b65",
         "url-c24df4e940fffea377e3",
         "url-c6b78f6b403c93b2b7d4"
       ]
@@ -1524,9 +1524,8 @@
           "parameters": [],
           "links": [
             {
-              "href": "terrain.md",
-              "label": "Product identities and acquisition context",
-              "path": "docs/terrain.md"
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
+              "label": "Product identities and acquisition context"
             },
             {
               "href": "../explorer/scene.js",
@@ -1540,9 +1539,10 @@
             }
           ],
           "id": "optics:fa6339eed4a1",
-          "source_ids": [],
+          "source_ids": [
+            "url-60c3e5fb9bc58bc5e0b3"
+          ],
           "repository_links": [
-            "docs/terrain.md",
             "explorer/scene.js",
             "tools/smoke_browser.mjs"
           ]
@@ -1628,9 +1628,8 @@
           "path": "explorer/scene.js"
         },
         {
-          "href": "terrain.md",
-          "label": "Product identities and acquisition context",
-          "path": "docs/terrain.md"
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
+          "label": "Product identities and acquisition context"
         },
         {
           "href": "../explorer/scene.js",
@@ -1676,6 +1675,7 @@
         "url-0656584a649d8f09cad2",
         "url-214aa49e1fac8ff8f24a",
         "url-30823dbe32ded272baa9",
+        "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
         "url-d392ed050537837b234d"
       ]
@@ -2185,14 +2185,12 @@
           "parameters": [],
           "links": [
             {
-              "href": "fair.md",
-              "label": "Metadata contract and release gates",
-              "path": "docs/fair.md"
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
+              "label": "Metadata contract and release gates"
             },
             {
-              "href": "observation-streams.md",
-              "label": "Products and retention",
-              "path": "docs/observation-streams.md"
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
+              "label": "Products and retention"
             },
             {
               "href": "../data/metadata/sources.json",
@@ -2206,10 +2204,11 @@
             }
           ],
           "id": "observations:4b02c767fdd7",
-          "source_ids": [],
+          "source_ids": [
+            "url-113bc0464a83245e6854",
+            "url-bb7a0e15b7c7d2b82ab9"
+          ],
           "repository_links": [
-            "docs/fair.md",
-            "docs/observation-streams.md",
             "data/metadata/sources.json",
             "data/metadata/assumptions.json"
           ]
@@ -2246,14 +2245,12 @@
           "path": "tools/check_observations.mjs"
         },
         {
-          "href": "fair.md",
-          "label": "Metadata contract and release gates",
-          "path": "docs/fair.md"
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
+          "label": "Metadata contract and release gates"
         },
         {
-          "href": "observation-streams.md",
-          "label": "Products and retention",
-          "path": "docs/observation-streams.md"
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
+          "label": "Products and retention"
         },
         {
           "href": "../data/metadata/sources.json",
@@ -2268,7 +2265,9 @@
       ],
       "location": "docs/assumptions.html#observations",
       "source_ids": [
-        "noaa-swpc-rtsw"
+        "noaa-swpc-rtsw",
+        "url-113bc0464a83245e6854",
+        "url-bb7a0e15b7c7d2b82ab9"
       ]
     },
     {
@@ -2293,12 +2292,14 @@
           "label": "Source catalogue"
         },
         {
-          "href": "research.md",
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "label": "Research record"
         }
       ],
       "location": "docs/assumptions.html#verification",
-      "source_ids": []
+      "source_ids": [
+        "url-832b4be65fb6b4aec5df"
+      ]
     }
   ],
   "body_parameters": [
