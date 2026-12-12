@@ -107,6 +107,14 @@
       "sha256": "b6786ebe531c2c257f5f02129e63fbd876fa6cf9877d1e78d42c08bc6d53652b"
     },
     {
+      "path": "benchmarks/results/2026-12-12-combined.json",
+      "sha256": "7e930bca83445255bca63daf1faab0e5a28127509cc8c77eba7372d4e8f4758c"
+    },
+    {
+      "path": "benchmarks/results/2026-12-12-combined.md",
+      "sha256": "f35d68888306b32397e4172ac7e7de14dfb558670e68c9cf16fb05e07d19b234"
+    },
+    {
       "path": "data/asset-provenance.tsv",
       "sha256": "52b130a65f86782b0d0073cc75fc1575eeb96bbe454d9a8db4f46fafbf4f18b7"
     },
@@ -2079,6 +2087,100 @@
         "url-43cd2b0c74ae84c5c2f2",
         "url-674200ede58b65cd955b",
         "url-ff10f82b67e85a432501"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-12-combined.json",
+      "path": "benchmarks/results/2026-12-12-combined.json",
+      "sha256": "7e930bca83445255bca63daf1faab0e5a28127509cc8c77eba7372d4e8f4758c",
+      "size_bytes": 98708,
+      "media_type": "application/json",
+      "source_ids": [
+        "horizons",
+        "url-31e225e896104ad78d47",
+        "url-3340dba2a781361cfc26",
+        "url-674200ede58b65cd955b",
+        "url-80d40e68ae7147f5f74e",
+        "url-a7427749399f472134c5",
+        "url-b8c4b88fb8dd687ed20f",
+        "url-fd9bb882091f718f695c"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/results/2026-12-12-combined.json",
+          "pointer": "/sha256",
+          "is_based_on": [
+            "benchmarks/fixtures/horizons/v1/manifest.json",
+            "benchmarks/fixtures/time/v1/manifest.json"
+          ],
+          "record": {
+            "source_commit": "cdb27c1e306052b4b72067045f195a36a8aeb985",
+            "dirty": false,
+            "generated_at_utc": "2026-12-12T12:29:05.652Z",
+            "input_hashes": {
+              "benchmarks/fixtures/horizons/v1/manifest.json": "b1b620c0a157826355fa007c37e4586b19733236b247c00b0302af2cb81e0c0b",
+              "benchmarks/fixtures/horizons/v1/acquisition-script.py": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+              "benchmarks/fixtures/horizons/v1/query-spec.json": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+              "benchmarks/fixtures/horizons/v1/points-sun.json": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+              "benchmarks/fixtures/horizons/v1/points-earth.json": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+              "benchmarks/fixtures/horizons/v1/eclipse-sun.json": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+              "benchmarks/fixtures/horizons/v1/eclipse-earth.json": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+              "benchmarks/references.json": "a32508e1e75d6290e0f989e0fb46b242d27b51ebb67a447a8f0bac576e572321",
+              "benchmarks/run.mjs": "8af261695c56f6ad6f8bbaf9f891479cda3cc48dbc0340b4c18856d2753f84de",
+              "benchmarks/horizons.mjs": "0bbf3ae85ec42d7725362956363317efda78194c1cab7e21e3e0fe8af4184348",
+              "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+              "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+              "benchmarks/clock.mjs": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346",
+              "benchmarks/fixtures/time/v1/manifest.json": "c3f422328a252b1fd559e9ccce0a77b36ce75570b3d4a088a007687fa507b6f8",
+              "benchmarks/fixtures/time/v1/UTC-TAI.history": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+              "explorer/ephemeris.mjs": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+              "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+              "explorer/history.mjs": "962e4ed0db979720d07ea62ed877a014c4b9889ba2a2b2bbfb808fb2394bbe2f",
+              "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+              "benchmarks/cases/B001.json": "9158dac9d09ff56e227c7beee9416c6b33c9cd53709bfc07c72a4db5bed5453c",
+              "benchmarks/cases/B002.json": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667"
+            },
+            "comparison_kind": "model_intercomparison",
+            "hash_scope": "Historical executed-source hashes at source_commit, not assertions about today's source files."
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-12-combined.md",
+      "path": "benchmarks/results/2026-12-12-combined.md",
+      "sha256": "f35d68888306b32397e4172ac7e7de14dfb558670e68c9cf16fb05e07d19b234",
+      "size_bytes": 4961,
+      "media_type": "text/markdown",
+      "source_ids": [
+        "url-62afb99273b09fc2f835",
+        "url-c323931584dfc9311322",
+        "url-fc4f3b60cb9cbb571340"
       ],
       "native_metadata": [],
       "units": [],

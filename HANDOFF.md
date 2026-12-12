@@ -6,7 +6,7 @@
 
 The combined checkout includes the FAIR/observation contribution from [PR #3](https://github.com/uwarring82/moon-twin/pull/3) and the model-observatory contribution from [PR #2](https://github.com/uwarring82/moon-twin/pull/2). Their original commits, native captures and scientific records are preserved. Start with the [combined integration handoff](docs/handoffs/2026-12-12-combined-science-integration.md) for integration decisions, verification and the next work. The wider scientific roadmap remains in [issue #1](https://github.com/uwarring82/moon-twin/issues/1).
 
-The earlier handoffs are historical records of each separate workstream:
+The [combined benchmark report](benchmarks/results/2026-12-12-combined.md) records the clean executed source and verification. The earlier handoffs are historical records of each separate workstream:
 
 - [Scientific review, FAIR provenance and observations](docs/handoffs/2026-12-12-science-fair-observations.md).
 - [Lunar Model Observatory](benchmarks/HANDOFF.md).

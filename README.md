@@ -59,7 +59,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |
 | Source observations and reproducible evidence | [Stream catalogue](data/environment/streams.json) · [Normalized historical replay](data/environment/replay-artemis.json) · [FAIR source index](data/metadata/sources.json) |
-| Model comparisons and simulation error budget | [Lunar Model Observatory](benchmarks/README.md) · [First reproducible JPL comparison](benchmarks/results/2026-12-12-baseline.md) |
+| Model comparisons and simulation error budget | [Lunar Model Observatory](benchmarks/README.md) · [Combined-source comparison](benchmarks/results/2026-12-12-combined.md) · [Original baseline](benchmarks/results/2026-12-12-baseline.md) |
 
 ## Use the data
 

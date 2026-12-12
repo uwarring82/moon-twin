@@ -1,6 +1,6 @@
 # Lunar Model Observatory — design record v0.2 (2026-12-12)
 
-Status: two executable cases with archived JPL responses, measured numerical sensitivities and an isolated clock experiment. Moon Twin remains the simulation; the observatory is its assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison. [First results and interpretation](results/2026-12-12-baseline.md)
+Status: two executable cases with archived JPL responses, measured numerical sensitivities and an isolated clock experiment. Moon Twin remains the simulation; the observatory is its assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison. [First results and interpretation](results/2026-12-12-baseline.md) · [Combined-source checkpoint](results/2026-12-12-combined.md)
 
 [Original session handoff — completed work, exact checkpoints and next steps](HANDOFF.md). The combined checkout includes the FAIR/observation contribution from [PR #3](https://github.com/uwarring82/moon-twin/pull/3). The original handoffs and baseline are retained as historical evidence; see the [project handoff](../HANDOFF.md) for the combined state.
 

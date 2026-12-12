@@ -58,6 +58,21 @@ The model-observatory's isolated clock experiment remains diagnostic. Native
 benchmark fixtures are exempt from Git line-ending conversion. The original
 author identity, explicit missing metadata and deferred DOI decision survive.
 
+## Verified source checkpoint
+
+The clean executed source is [`cdb27c1e306052b4b72067045f195a36a8aeb985`](https://github.com/uwarring82/moon-twin/commit/cdb27c1e306052b4b72067045f195a36a8aeb985).
+The [combined result](../../benchmarks/results/2026-12-12-combined.md) and
+[JSON report](../../benchmarks/results/2026-12-12-combined.json) record 34 passing
+primary comparisons with unchanged actual values/residuals/statuses, 21 hashed
+inputs, and six explicitly indeterminate future-clock point comparisons.
+The original baseline is preserved separately.
+
+Local verification passed **103 tests**: 13 foundation Python, 20 observation
+Python, 8 metadata Python and 62 Node tests. Native replay, FAIR integrity,
+film/transcript checks and exact staged-archive verification passed. Browser
+verification is provided by GitHub Actions because the local Chromium launcher
+has no installed binary; the integration must pass that gate before merge.
+
 ## Verification and reproduction
 
 Run the combined suite from the repository root with Python 3.9+ and Node 24:
