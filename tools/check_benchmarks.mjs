@@ -8,7 +8,7 @@ import {run,validateCaseCriteria} from '../benchmarks/run.mjs';
 import {loadHorizonsSnapshot} from '../benchmarks/horizons.mjs';
 import {readEclipseReference} from './horizons_reference.mjs';
 
-const report=run();
+const report=run({caseIds:['B001','B002']});
 const [points,contacts]=report.cases;
 
 test('frozen JPL snapshot covers 30 point quantities and four contacts without fitting',()=>{

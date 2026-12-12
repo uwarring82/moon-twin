@@ -1,6 +1,6 @@
 # Lunar Model Observatory — design record v0.2 (2026-12-12)
 
-Status: two executable cases with archived JPL responses, measured numerical sensitivities and an isolated clock experiment. Moon Twin remains the simulation; the observatory is its assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison. [First results and interpretation](results/2026-12-12-baseline.md) · [Combined-source checkpoint](results/2026-12-12-combined.md)
+Status: two executable model intercomparisons with archived JPL responses, plus one conditional photographic diagnostic (B008). Measured numerical sensitivities and an isolated clock experiment remain separate from image evidence. Moon Twin remains the simulation; the observatory is its assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison. [First results and interpretation](results/2026-12-12-baseline.md) · [Combined-source checkpoint](results/2026-12-12-combined.md)
 
 [Original session handoff — completed work, exact checkpoints and next steps](HANDOFF.md). The combined checkout includes the FAIR/observation contribution from [PR #3](https://github.com/uwarring82/moon-twin/pull/3). The original handoffs and baseline are retained as historical evidence; see the [project handoff](../HANDOFF.md) for the combined state.
 
@@ -32,6 +32,7 @@ Methodological reference: [NASA-STD-7009B](https://standards.nasa.gov/standard/n
 | B005 | Near-Moon field and plasma time series | ARTEMIS | Coordinate with ingestion; position/time match and held-out interval |
 | B006 | Argon number density along spacecraft track | LADEE NMS | Transport and observation operator required |
 | B007 | Shadow edges and duration at polar sites | DUST, LROC, CNES if accessible | Exact terrain and illumination conventions required |
+| B008 | Apollo 11 reflector aperture-centre layout | NASA JSC AS11-40-5952, retained native scan | Executable conditional planar diagnostic; 16 prospective checks, missingness explicit, accuracy indeterminate |
 
 Registry candidates are not verified executable adapters. When an interface is unavailable, document access limitations or use published cases with exact provenance. Do not invent reference outputs.
 
@@ -42,6 +43,7 @@ Use Node 24 (the CI runtime). The benchmark itself is offline and changes no pro
 ```sh
 node benchmarks/run.mjs > /tmp/moon-benchmark.json
 node benchmarks/run.mjs --case B002
+node benchmarks/run.mjs --case B008  # expected exit 2: physical accuracy indeterminate
 node --test tools/check_benchmark*.mjs tools/check_horizons.mjs tools/check_model_contacts.mjs
 ```
 
@@ -76,6 +78,12 @@ Requests are serial, with a timeout and bounded retries. The command stages all 
 The clock intervention uses [frozen IERS UTC–TAI history](fixtures/time/v1/manifest.json), TT−TAI = 32.184 s and the historical 1968–1971 UTC drift. It is local to the benchmark and preserves the reference convention through Astronomy Engine's `AddDays` light-travel calculations. Its applicability ends on 12 December 2026; no future leap seconds are invented. The [clock module](clock.mjs) does not correct UT1, lunar frame differences, observer-dependent aberration, gravitational deflection or limb physics. Horizons quantity 30 is TDB−UTC, which is not identical to TT−UTC.
 
 The first experiment shows mixed improvement under this clock substitution. That result is retained rather than tuning other parameters to force agreement. A future production correction should separately align time standards, lunar frame and apparent-position conventions, then run all disclosed regressions plus a newly frozen validation set.
+
+## Apollo 11 photographic diagnostic
+
+[Interactive comparison](../docs/apollo11-photographic.html) · [Protocol and pre-result amendment](../docs/apollo11-photographic-protocol.md) · [B008 case](cases/B008.json) · [Retained result](results/2026-12-12-apollo11-photo.json). The production model remains at its documented baseline. Three visible panel corners and one separate aperture centre register the uncalibrated photograph; sixteen fixed check IDs are excluded from that fit. Missing points stay missing. Pixel residuals do not establish absolute size, deployed attitude or independent physical accuracy.
+
+The default suite now includes B008 and therefore returns **exit code 2**, even when both legacy model-regression cases pass. `tools/check_benchmarks.mjs` explicitly requests B001/B002 to preserve their original 34-comparison contract. `tools/check_photographic.mjs` separately checks numerical construction, source integrity, production-geometry extraction and scientific-status semantics. A passing software gate never turns B008 into a photographic accuracy pass.
 
 ## Interface for the live-data workstream
 

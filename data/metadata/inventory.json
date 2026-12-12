@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "5f59f3ee76a2075de9c0a2a7df4023ca4a43bae7a20b5fbffb048f0c94fd64ac"
+    "sha256": "634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630"
   },
   "inputs": [
     {
@@ -59,6 +59,38 @@
       "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667"
     },
     {
+      "path": "benchmarks/cases/B008.json",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
+      "sha256": "e59eee6e8d10c3e35f63cff64eb43b800ca90bb38bd76074c2ebbe27b21f06ba"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+      "sha256": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+      "sha256": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json",
+      "sha256": "60f8383505329b237fc597b1a68a40f3dd158b2e9db82a251638aeb4dd3be484"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG",
+      "sha256": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG",
+      "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf",
+      "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87"
+    },
+    {
       "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
       "sha256": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d"
     },
@@ -96,7 +128,11 @@
     },
     {
       "path": "benchmarks/references.json",
-      "sha256": "a32508e1e75d6290e0f989e0fb46b242d27b51ebb67a447a8f0bac576e572321"
+      "sha256": "1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396"
+    },
+    {
+      "path": "benchmarks/results/2026-12-12-apollo11-photo.md",
+      "sha256": "7f6dc392f0cdc438f6bed83a90ced788f36cd324e4e114d6bd2c06c19fdc1a93"
     },
     {
       "path": "benchmarks/results/2026-12-12-baseline.json",
@@ -280,7 +316,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "9dd27c21d2a67b94d637bd72339bdbaad25629594897f9ed9c85eb35e4ff33cc"
+      "sha256": "45e9b2ce2767a1c47039a077f7367d42062d70331554b91a7a2bb26adb9aa074"
     },
     {
       "path": "data/terrain/apollo11-regional.i16",
@@ -316,7 +352,7 @@
     },
     {
       "path": "data/validation/plan.json",
-      "sha256": "168a163857764f118693864c158a634211c23fb370923e3b42860f933a7b2de2"
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a"
     },
     {
       "path": "docs/apollo11-boot-observation.webp",
@@ -1155,6 +1191,1049 @@
         "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred."
+      }
+    },
+    {
+      "id": "benchmarks/cases/B008.json",
+      "path": "benchmarks/cases/B008.json",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "size_bytes": 10555,
+      "media_type": "application/json",
+      "source_ids": [],
+      "native_metadata": [
+        {
+          "path": "benchmarks/cases/B008.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "0.2.0",
+            "case_id": "B008",
+            "title": "Apollo 11 reflector array: fixed-layout photographic diagnostic",
+            "reference_id": "apollo11-photographs",
+            "comparison_kind": "observational_planar_diagnostic",
+            "adapter": "observational-planar-diagnostic",
+            "manifest": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+            "annotations": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+            "source_image_id": "AS11-40-5952",
+            "source_image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+            "protocol": "docs/apollo11-photographic-protocol.md",
+            "production_model": {
+              "baseline_commit": "b8a71a3fdabc292376560871d6e0a5e8ec5c7f44",
+              "artifact_id": "apollo11-lrrr",
+              "feature_id": "lrrr",
+              "parameters_changed": false,
+              "sha256": {
+                "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+                "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e"
+              },
+              "geometry_operator": "Extract the actual production reflector InstancedMesh aperture centres, transform them into the array-panel frame, then use u=x/panel_width_m+0.5 and v=z/panel_depth_m+0.5. Retain the local y coordinate and aperture-plane offset explicitly; the homography flattens these points onto one plane."
+            },
+            "pixel_convention": {
+              "unit": "px",
+              "origin": "centre of upper-left source-image pixel is (0,0)",
+              "x_direction": "right",
+              "y_direction": "down",
+              "image_size_px": [
+                4400,
+                4600
+              ],
+              "reference_transform": "none; all picks refer to unchanged full-resolution source bytes"
+            },
+            "calibration_controls": [
+              {
+                "id": "panel-u1-v0",
+                "model_uv": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "id": "panel-u1-v1",
+                "model_uv": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": "panel-u0-v1",
+                "model_uv": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": "r4-c2",
+                "model_feature_id": "r4-c2",
+                "row": 4,
+                "column": 2
+              }
+            ],
+            "calibration": {
+              "fitted_parameters": "one eight-degree-of-freedom planar homography",
+              "expected_count": 4,
+              "role": "Fit only: three directly localizable outer-panel corners and one aperture centre excluded from the check set. Four nondegenerate controls determine the homography; their near-zero residual is not validation.",
+              "corner_label_convention": "u/v labels define the declared scan-corner order, not lunar north, yaw or a calibrated camera attitude",
+              "forbidden_adjustments": [
+                "production aperture pitch",
+                "array margins",
+                "panel aspect ratio",
+                "individual cube positions",
+                "per-feature image warping",
+                "lens distortion fitted from check features"
+              ],
+              "missing_policy": "All four revision-2 controls are required. The unusable original panel corner remains missing and never enters the fit. Missing, invalid or rank-deficient selected calibration produces no numerical comparison.",
+              "feature_coordinate_resolution": "A control with model_feature_id obtains model_uv from the actual production aperture instance, never from a separately hard-coded grid formula."
+            },
+            "check_features": [
+              {
+                "id": "r0-c0",
+                "row": 0,
+                "column": 0
+              },
+              {
+                "id": "r0-c4",
+                "row": 0,
+                "column": 4
+              },
+              {
+                "id": "r0-c5",
+                "row": 0,
+                "column": 5
+              },
+              {
+                "id": "r0-c9",
+                "row": 0,
+                "column": 9
+              },
+              {
+                "id": "r4-c0",
+                "row": 4,
+                "column": 0
+              },
+              {
+                "id": "r4-c4",
+                "row": 4,
+                "column": 4
+              },
+              {
+                "id": "r4-c5",
+                "row": 4,
+                "column": 5
+              },
+              {
+                "id": "r4-c9",
+                "row": 4,
+                "column": 9
+              },
+              {
+                "id": "r5-c0",
+                "row": 5,
+                "column": 0
+              },
+              {
+                "id": "r5-c4",
+                "row": 5,
+                "column": 4
+              },
+              {
+                "id": "r5-c5",
+                "row": 5,
+                "column": 5
+              },
+              {
+                "id": "r5-c9",
+                "row": 5,
+                "column": 9
+              },
+              {
+                "id": "r9-c0",
+                "row": 9,
+                "column": 0
+              },
+              {
+                "id": "r9-c4",
+                "row": 9,
+                "column": 4
+              },
+              {
+                "id": "r9-c5",
+                "row": 9,
+                "column": 5
+              },
+              {
+                "id": "r9-c9",
+                "row": 9,
+                "column": 9
+              }
+            ],
+            "check_selection": {
+              "expected_count": 16,
+              "indexing": "zero-based production array row and column; row increases with model v and column with model u",
+              "rationale": "Outer rows/columns and both sides of the central spacing boundary sample margins and possible nonuniform row/column spacing.",
+              "role": "same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs",
+              "missing_policy": "Retain an unpickable selected feature with image_px:null and an explicit missing_reason. Do not replace it or omit its expected-count contribution.",
+              "measurement_order": "Freeze this selection before numerical evaluation. Pick image positions without a model overlay or projected grid. Preserve original picks if a later documented revision is needed."
+            },
+            "residuals": {
+              "sign": "predicted source pixel minus manually annotated source pixel",
+              "components": [
+                "dx_px",
+                "dy_px"
+              ],
+              "summaries": [
+                "mean signed x/y residual",
+                "RMS Euclidean residual",
+                "maximum Euclidean residual"
+              ],
+              "normalization": "normalization_length_px is the arithmetic mean of the two projected unit-panel diagonal lengths. RMS and maximum panel fractions divide their pixel residuals by that length; this is image-size normalization, not physical length uncertainty.",
+              "calibration_and_checks": "Report separate summaries and counts; do not pool fitted controls with check centres."
+            },
+            "criteria": {
+              "tolerance_px": null,
+              "physical_accuracy_status": "indeterminate",
+              "execution_criteria": [
+                "source and production hashes match",
+                "declared feature roles and indices are preserved",
+                "calibration is finite and nondegenerate",
+                "every selected check has either a finite residual or an explicit missing reason",
+                "uncertainty and independence limitations are retained"
+              ],
+              "note": "Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals."
+            },
+            "uncertainty": {
+              "manual_pick_standard_uncertainty_px": null,
+              "film_scan_and_lens_standard_uncertainty_px": null,
+              "feature_covariance": null,
+              "homography_parameter_covariance": null,
+              "plane_approximation_standard_uncertainty_px": null,
+              "combined_standard_uncertainty_px": null,
+              "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared control calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
+            },
+            "independence": {
+              "selection": "Prospective feature-role freeze within this repository before the first numerical result; manual, nonblind source inspection occurred. This is not a registered blind study.",
+              "geometry": "Production geometry and its source manifest are frozen at the recorded baseline. That prevents tuning this increment to its check residuals but does not establish independence from historical source imagery or earlier qualitative design decisions.",
+              "same_photo_checks": "All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.",
+              "reserved_images": [
+                {
+                  "id": "AS11-40-5950",
+                  "role": "not used by this homography or its diagnostic residuals",
+                  "independence": "Not certified independent of the wider Moon Twin model: the published Apollo 11 photogrammetric analysis that supplies other equipment dimensions used mission imagery including this view."
+                }
+              ]
+            },
+            "scope_limits": [
+              "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
+              "The aperture calibration control, check centres and outline corners may not be exactly coplanar. Flattening affects both calibration and checking; retained production height offsets and unmodeled projection effects remain part of the unexplained residual.",
+              "Registration is conditional on the modeled r4-c2 aperture centre. Its own layout error can be absorbed by the homography and alter every check prediction. Its zero residual cannot validate that centre, the array pitch or the common-plane approximation.",
+              "Manual apparent aperture centres can differ from projections of physical three-dimensional centres under oblique viewing and finite aperture depth.",
+              "No photometric, retroreflection, shadow, timing, operation or present-condition validation is performed.",
+              "After publication these image features are disclosed development evidence; later tuning must retain this result and reserve different evaluation evidence before fitting."
+            ],
+            "protocol_revision": "2",
+            "protocol_amendment": {
+              "previous_freeze_commit": "1281088885e2f9f480b6147d712f618d7753c6db",
+              "before_any_numerical_evaluation": true,
+              "reason": "Source visibility review found panel-u0-v0 unmeasurable as a direct corner pick. Replace that calibration role with the visible aperture r4-c2, which was not among the sixteen check features. Retain the unusable corner as missing; do not infer a measured coordinate.",
+              "unchanged": [
+                "production geometry and hashes",
+                "main source image",
+                "sixteen check-feature identities",
+                "absence of a physical accuracy threshold"
+              ],
+              "scope_change": "Registration now conditions on three visible outline corners and one modeled aperture centre. The homography may absorb layout discrepancy at that aperture control; the resulting check residuals are conditional same-image diagnostics."
+            },
+            "unusable_calibration_features": [
+              {
+                "id": "panel-u0-v0",
+                "model_uv": [
+                  0,
+                  0
+                ],
+                "image_px": null,
+                "missing_reason": "Far/top outer-panel corner is not directly localizable in the retained scan; shadow and adjoining hardware obscure a defensible corner intersection."
+              }
+            ]
+          },
+          "is_based_on": [
+            "benchmarks/fixtures/apollo11-photographs/v1/manifest.json"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "quantity": "reprojection_residual",
+          "unit": "px"
+        },
+        {
+          "quantity": "residual_per_projected_panel_diagonal",
+          "unit": "1"
+        }
+      ],
+      "coordinate_frame": "Native retained image pixels, origin at upper-left pixel centre, x right and y down.",
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "observation_time": "Exact frame exposure time unavailable; retrieval and run times are not observing epochs.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
+      "sha256": "e59eee6e8d10c3e35f63cff64eb43b800ca90bb38bd76074c2ebbe27b21f06ba",
+      "size_bytes": 3732,
+      "media_type": "text/markdown",
+      "source_ids": [
+        "a11-jsc-image-terms",
+        "a11-photography-index",
+        "url-8db117a822a5c45d2121"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+      "sha256": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856",
+      "size_bytes": 8125,
+      "media_type": "application/json",
+      "source_ids": [
+        "a11-photo-5952-jsc"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "annotation_id": "apollo11-lrrr-manual-v1",
+            "created": "2026-12-12",
+            "image_id": "AS11-40-5952",
+            "image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+            "image_width_px": 4400,
+            "image_height_px": 4600,
+            "source_ids": [
+              "a11-photo-5952-jsc"
+            ],
+            "protocol_checkpoint": {
+              "revision": "2",
+              "commit": "0ef5c03b8dd4604888a7908ee862e5d2db1818a3",
+              "case_sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+              "protocol_sha256": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222"
+            },
+            "pixel_convention": {
+              "origin": "centre of upper-left native pixel is (0,0)",
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "px",
+              "recorded_increment_px": 1,
+              "increment_is_standard_uncertainty": false
+            },
+            "annotation_method": {
+              "author": "ChatGPT-assisted visual annotation for Moon Twin; no claim of human metrological measurement.",
+              "method": "Visually count near-edge row9 and trace the visible aperture sequences to rows5 and4. Estimate upper aperture/rim ellipse centres in source-only crops without predicted grid, fit or residual overlay. Three dark-face corners read separately.",
+              "display_transform": {
+                "grayscale": "arithmetic mean of decoded RGB channel values",
+                "black_level_8bit": 40,
+                "white_level_8bit": 85,
+                "mapping": "linear, clipped outside the interval",
+                "interpolation": "nearest during detailed inspection",
+                "geometry_transform": "native pixel coordinates; crop for display only",
+                "source_bytes_changed": false
+              },
+              "review": "Second source-only reading and root visual review. Rough near-row coordinates were shared before the second reading, so this is not blinded or statistically independent repeated annotation.",
+              "before_first_numeric_result": true,
+              "uncertainty": "Single retained subjective annotation set. Blur, rims, glints, aperture depth and correspondence ambiguity are unquantified; no statistical picking sigma or covariance."
+            },
+            "feature_convention": {
+              "row9": "near/front edge",
+              "row0": "far edge, selected centres not confidently measurable",
+              "column0": "left side of panel in displayed scan",
+              "column9": "right side of panel in displayed scan",
+              "corner_order": "u0v0 far/top; u1v0 right; u1v1 near/bottom; u0v1 left. The absent far corner is not inferred as an observation.",
+              "roles": "Only the checkpointed B008 case assigns calibration/check roles."
+            },
+            "points": [
+              {
+                "id": "panel-u0-v0",
+                "image_px": null,
+                "picking_uncertainty_px": null,
+                "missing_reason": "Far/top panel corner does not form a clean observed intersection; hardware, background and low contrast merge there."
+              },
+              {
+                "id": "panel-u1-v0",
+                "image_px": [
+                  2343,
+                  1686
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+              },
+              {
+                "id": "panel-u1-v1",
+                "image_px": [
+                  1912,
+                  2014
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+              },
+              {
+                "id": "panel-u0-v1",
+                "image_px": [
+                  1628,
+                  1908
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+              },
+              {
+                "id": "r4-c2",
+                "image_px": [
+                  1928,
+                  1749
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r0-c0",
+                "image_px": null,
+                "picking_uncertainty_px": null,
+                "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+              },
+              {
+                "id": "r0-c4",
+                "image_px": null,
+                "picking_uncertainty_px": null,
+                "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+              },
+              {
+                "id": "r0-c5",
+                "image_px": null,
+                "picking_uncertainty_px": null,
+                "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+              },
+              {
+                "id": "r0-c9",
+                "image_px": null,
+                "picking_uncertainty_px": null,
+                "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+              },
+              {
+                "id": "r4-c0",
+                "image_px": [
+                  1874,
+                  1730
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r4-c4",
+                "image_px": [
+                  1988,
+                  1765
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r4-c5",
+                "image_px": [
+                  2018,
+                  1775
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r4-c9",
+                "image_px": [
+                  2147,
+                  1809
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r5-c0",
+                "image_px": [
+                  1833,
+                  1759
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r5-c4",
+                "image_px": [
+                  1950,
+                  1794
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r5-c5",
+                "image_px": [
+                  1978,
+                  1803
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r5-c9",
+                "image_px": [
+                  2105,
+                  1840
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r9-c0",
+                "image_px": [
+                  1663,
+                  1887
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r9-c4",
+                "image_px": [
+                  1779,
+                  1928
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r9-c5",
+                "image_px": [
+                  1809,
+                  1938
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              },
+              {
+                "id": "r9-c9",
+                "image_px": [
+                  1934,
+                  1984
+                ],
+                "picking_uncertainty_px": null,
+                "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+              }
+            ]
+          },
+          "is_based_on": [
+            "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+            "benchmarks/cases/B008.json",
+            "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "quantity": "manually_annotated_image_position",
+          "unit": "px"
+        }
+      ],
+      "coordinate_frame": "Native retained image pixels, origin at upper-left pixel centre, x right and y down.",
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "observation_time": "Annotation creation time is not the lunar exposure time; the latter remains unknown.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+      "sha256": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0",
+      "size_bytes": 12400,
+      "media_type": "application/json",
+      "source_ids": [
+        "a11-equipment-photogrammetry",
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer",
+        "a11-jsc-image-terms",
+        "a11-photo-5950-jsc",
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
+        "url-ad9c303e29d0087ce944",
+        "url-e472dbf9592115f9654b",
+        "url-e92609346e349667d19d"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json",
+      "sha256": "60f8383505329b237fc597b1a68a40f3dd158b2e9db82a251638aeb4dd3be484",
+      "size_bytes": 2043,
+      "media_type": "application/json",
+      "source_ids": [],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG",
+      "sha256": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+      "size_bytes": 2338336,
+      "media_type": "image/jpeg",
+      "source_ids": [
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer",
+        "a11-jsc-image-terms",
+        "a11-photo-5950-jsc",
+        "a11-photography-index",
+        "url-e472dbf9592115f9654b"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/images/1",
+          "record": {
+            "id": "AS11-40-5950",
+            "path": "raw/AS11-40-5950.JPG",
+            "sha256": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+            "bytes": 2338336,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5950.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
+            "source_ids": [
+              "a11-photo-5950-jsc",
+              "a11-photography-index",
+              "a11-hasselblad-manufacturer",
+              "a11-hasselblad-1969-media",
+              "a11-jsc-image-terms"
+            ],
+            "benchmark_role": "reserved-context-image",
+            "retrieved_on": "2026-12-12",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:12:18 GMT",
+              "etag": "\"095f14b1cc41:0\""
+            },
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5950,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "reservation": {
+              "feature_measurements_added_by_source_import": false,
+              "intended_use": "Reserved for a later contextual comparison; excluded from current fit, feature annotations, tuning and diagnostic residuals.",
+              "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+            }
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "fixture_id": "apollo11-photographs-v1",
+            "pixel_coordinates": {
+              "origin": "centre of the upper-left decoded pixel",
+              "origin_xy_px": [
+                0,
+                0
+              ],
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "pixel",
+              "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+              "limits": "Pixel centres span x=0..4399 and y=0..4599. File hashes identify the scan to which any annotation applies."
+            },
+            "shared_evidence_warning": "AS11-40-5950 is reserved from this new numerical fit, not proven independent of the full Moon Twin. Existing PSEP dimensions derive from Pustynski and Jones photogrammetry, which uses this image family; the LROC mapping can share Apollo imagery. No general absolute-accuracy or independent-model-validation claim follows from a same-frame diagnostic or this reservation."
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/images/1",
+          "record": {
+            "width_px": 4400,
+            "height_px": 4600,
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5950,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "benchmark_role": "reserved-context-image"
+          },
+          "is_based_on": [
+            "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+            "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "quantity": "image_position",
+          "unit": "px"
+        }
+      ],
+      "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+      "observation_time": null,
+      "retrieved": "2026-12-12",
+      "rights": {
+        "terms": "NASA US Government imagery; public use permitted subject to NASA identification and non-endorsement conditions",
+        "reference": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+        "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "scope": "retained NASA image bytes"
+      },
+      "metadata_gaps": {
+        "observation_time": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG",
+      "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+      "size_bytes": 2432444,
+      "media_type": "image/jpeg",
+      "source_ids": [
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer",
+        "a11-jsc-image-terms",
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
+        "url-ad9c303e29d0087ce944"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/images/0",
+          "record": {
+            "id": "AS11-40-5952",
+            "path": "raw/AS11-40-5952.JPG",
+            "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+            "bytes": 2432444,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5952.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+            "source_ids": [
+              "a11-photo-5952-jsc",
+              "a11-photography-index",
+              "a11-hasselblad-manufacturer",
+              "a11-hasselblad-1969-media",
+              "a11-jsc-image-terms"
+            ],
+            "benchmark_role": "planar-case-image",
+            "retrieved_on": "2026-12-12",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:12:44 GMT",
+              "etag": "\"0de8e23b1cc41:0\""
+            },
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5952,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "reservation": {
+              "feature_measurements_added_by_source_import": false,
+              "intended_use": "One-frame panel projection diagnostic; feature and fit/check policy lives outside the raw fixture.",
+              "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+            }
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "fixture_id": "apollo11-photographs-v1",
+            "pixel_coordinates": {
+              "origin": "centre of the upper-left decoded pixel",
+              "origin_xy_px": [
+                0,
+                0
+              ],
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "pixel",
+              "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+              "limits": "Pixel centres span x=0..4399 and y=0..4599. File hashes identify the scan to which any annotation applies."
+            },
+            "shared_evidence_warning": "AS11-40-5950 is reserved from this new numerical fit, not proven independent of the full Moon Twin. Existing PSEP dimensions derive from Pustynski and Jones photogrammetry, which uses this image family; the LROC mapping can share Apollo imagery. No general absolute-accuracy or independent-model-validation claim follows from a same-frame diagnostic or this reservation."
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/images/0",
+          "record": {
+            "width_px": 4400,
+            "height_px": 4600,
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5952,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "benchmark_role": "planar-case-image"
+          },
+          "is_based_on": [
+            "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+            "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "quantity": "image_position",
+          "unit": "px"
+        }
+      ],
+      "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+      "observation_time": null,
+      "retrieved": "2026-12-12",
+      "rights": {
+        "terms": "NASA US Government imagery; public use permitted subject to NASA identification and non-endorsement conditions",
+        "reference": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+        "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "scope": "retained NASA image bytes"
+      },
+      "metadata_gaps": {
+        "observation_time": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf",
+      "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf",
+      "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+      "size_bytes": 3802414,
+      "media_type": "application/pdf",
+      "source_ids": [
+        "a11-photography-index",
+        "url-e92609346e349667d19d"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/documents/0",
+          "record": {
+            "id": "NASA-TM-X-64350",
+            "path": "raw/NASA-TM-X-64350.pdf",
+            "bytes": 3802414,
+            "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+            "media_type": "application/pdf",
+            "source_id": "a11-photography-index",
+            "source_url": "https://ntrs.nasa.gov/api/citations/19700025193/downloads/19700025193.pdf",
+            "retrieved_on": "2026-12-12",
+            "transform_applied_by_moon_twin": "none",
+            "use": "Primary camera/film/frame-index metadata; a small manual transcription is retained at metadata/frame-index-rows.json."
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "fixture_id": "apollo11-photographs-v1",
+            "pixel_coordinates": {
+              "origin": "centre of the upper-left decoded pixel",
+              "origin_xy_px": [
+                0,
+                0
+              ],
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "pixel",
+              "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+              "limits": "Pixel centres span x=0..4399 and y=0..4599. File hashes identify the scan to which any annotation applies."
+            },
+            "shared_evidence_warning": "AS11-40-5950 is reserved from this new numerical fit, not proven independent of the full Moon Twin. Existing PSEP dimensions derive from Pustynski and Jones photogrammetry, which uses this image family; the LROC mapping can share Apollo imagery. No general absolute-accuracy or independent-model-validation claim follows from a same-frame diagnostic or this reservation."
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": "2026-12-12",
+      "rights": {
+        "terms": "NTRS identifies this as a US Government work, public use permitted.",
+        "reference": "https://ntrs.nasa.gov/citations/19700025193",
+        "scope": "retained NASA frame-index document"
+      },
+      "metadata_gaps": {
+        "coordinate_frame": "Source document; no image-plane or lunar coordinate frame assigned.",
+        "observation_time": "Historical frame index, not a single exposure. Publication and source locators are retained in the manifest.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
       }
     },
     {
@@ -2050,10 +3129,11 @@
     {
       "id": "benchmarks/references.json",
       "path": "benchmarks/references.json",
-      "sha256": "a32508e1e75d6290e0f989e0fb46b242d27b51ebb67a447a8f0bac576e572321",
-      "size_bytes": 5804,
+      "sha256": "1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396",
+      "size_bytes": 6745,
       "media_type": "application/json",
       "source_ids": [
+        "a11-photo-5952-jsc",
         "artemis-plasma",
         "diviner",
         "horizons",
@@ -2082,6 +3162,28 @@
         "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-12-apollo11-photo.md",
+      "path": "benchmarks/results/2026-12-12-apollo11-photo.md",
+      "sha256": "7f6dc392f0cdc438f6bed83a90ced788f36cd324e4e114d6bd2c06c19fdc1a93",
+      "size_bytes": 3496,
+      "media_type": "text/markdown",
+      "source_ids": [],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
       }
     },
     {
@@ -5373,15 +6475,21 @@
     {
       "id": "data/sources.tsv",
       "path": "data/sources.tsv",
-      "sha256": "9dd27c21d2a67b94d637bd72339bdbaad25629594897f9ed9c85eb35e4ff33cc",
-      "size_bytes": 28812,
+      "sha256": "45e9b2ce2767a1c47039a077f7367d42062d70331554b91a7a2bb26adb9aa074",
+      "size_bytes": 32434,
       "media_type": "text/tab-separated-values",
       "source_ids": [
         "a11-chronology",
         "a11-equipment-photogrammetry",
         "a11-flag-history",
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer",
+        "a11-jsc-image-terms",
         "a11-lrrr-design",
         "a11-lrrr-grid",
+        "a11-photo-5950-jsc",
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
         "a11-predeparture-photography",
         "a11-psep-history",
         "a11-psep-qualification",
@@ -5448,6 +6556,7 @@
         "noaa-rtsw-change",
         "noaa-swpc-rtsw",
         "omni",
+        "opencv-planar-homography",
         "origin-nasa",
         "oxygen",
         "pickup",
@@ -5884,8 +6993,8 @@
     {
       "id": "data/validation/plan.json",
       "path": "data/validation/plan.json",
-      "sha256": "168a163857764f118693864c158a634211c23fb370923e3b42860f933a7b2de2",
-      "size_bytes": 12164,
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "size_bytes": 16010,
       "media_type": "application/json",
       "source_ids": [],
       "native_metadata": [],

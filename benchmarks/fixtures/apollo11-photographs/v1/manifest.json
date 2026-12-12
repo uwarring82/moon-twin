@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "apollo11-photographs-v1",
+  "title": "Apollo 11 primary photographic evidence: LRRR close-up and reserved contextual view",
+  "created": "2026-12-12",
+  "provenance_status": "exact-source-bytes-retained",
+  "pixel_coordinates": {
+    "origin": "centre of the upper-left decoded pixel",
+    "origin_xy_px": [
+      0,
+      0
+    ],
+    "x_positive": "right",
+    "y_positive": "down",
+    "unit": "pixel",
+    "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+    "limits": "Pixel centres span x=0..4399 and y=0..4599. File hashes identify the scan to which any annotation applies."
+  },
+  "rights": {
+    "status": "NASA US Government imagery; public use permitted subject to NASA identification and non-endorsement conditions",
+    "terms_url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+    "required_credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "photo_ids_required": true,
+    "note": "No independent ownership or exclusive license over NASA photographs is claimed. Repository code licensing does not replace source-image terms."
+  },
+  "shared_evidence_warning": "AS11-40-5950 is reserved from this new numerical fit, not proven independent of the full Moon Twin. Existing PSEP dimensions derive from Pustynski and Jones photogrammetry, which uses this image family; the LROC mapping can share Apollo imagery. No general absolute-accuracy or independent-model-validation claim follows from a same-frame diagnostic or this reservation.",
+  "sources": [
+    {
+      "id": "a11-photo-5952-jsc",
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+      "title": "NASA JSC Gateway: AS11-40-5952",
+      "locator": "4400 by 4600 pixels; unannotated, uncropped high-resolution download",
+      "publisher": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit"
+    },
+    {
+      "id": "a11-photo-5950-jsc",
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
+      "title": "NASA JSC Gateway: AS11-40-5950",
+      "locator": "4400 by 4600 pixels; unannotated, uncropped high-resolution download",
+      "publisher": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit"
+    },
+    {
+      "id": "a11-photography-index",
+      "url": "https://ntrs.nasa.gov/citations/19700025193",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19700025193/downloads/19700025193.pdf",
+      "title": "Apollo 11 photography: 70-mm, 16-mm, and 35-mm frame index",
+      "report_id": "NASA-TM-X-64350 / NSSDC-70-02",
+      "publisher": "Mapping Sciences Laboratory, NASA Manned Spacecraft Center; NSSDC",
+      "publication_month": "1970-02",
+      "locator": "Magazine S description, printed p.57/PDF p.63; frame rows 5950 and 5952, printed p.66/PDF p.72, sheet 8 of 9",
+      "rights": "NTRS identifies this as a US Government work, public use permitted."
+    },
+    {
+      "id": "a11-hasselblad-manufacturer",
+      "url": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
+      "title": "Hasselblad in space",
+      "publisher": "Hasselblad",
+      "locator": "Hasselblad on the Moon: Data Camera with reseau plate and Zeiss Biogon 60 mm f/5.6 lens",
+      "scope": "Camera/lens model context; lens f-number is a design designation, not an exposure setting."
+    },
+    {
+      "id": "a11-hasselblad-1969-media",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+      "title": "Apollo-11 Hasselblad Cameras",
+      "author": "Phill Parker, from Viktor Hasselblad media material supplied in 1969",
+      "publisher": "Apollo Lunar Surface Journal, hosted by NASA",
+      "locator": "Data Camera differences (1) and (2): reseau pitch, quoted calibration tolerance and Biogon lens",
+      "scope": "Historical instrument description. The quoted plate tolerance is not the accuracy of this scan or scene reconstruction."
+    },
+    {
+      "id": "a11-jsc-image-terms",
+      "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+      "title": "NASA JSC Gateway FAQ",
+      "locator": "Conditions of use of astronaut photographs; attribution and reproduction rules",
+      "scope": "NASA-hosted government imagery may be reproduced when not otherwise copyrighted; source credit is retained."
+    },
+    {
+      "id": "a11-upstream-photogrammetry",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+      "title": "Photogrammetric Analysis of Apollo 11 Imagery",
+      "author": "Vladislav Pustynski and Eric M. Jones",
+      "locator": "Section 2 describes the 116-frame analysis and mentions 5950/5952; section 4.1 provides PSEP dimensions already used by Moon Twin",
+      "scope": "Shared evidence ancestry. These frames are not certified independent of upstream site mapping or production-model priors."
+    }
+  ],
+  "images": [
+    {
+      "id": "AS11-40-5952",
+      "path": "raw/AS11-40-5952.JPG",
+      "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+      "bytes": 2432444,
+      "media_type": "image/jpeg",
+      "width_px": 4400,
+      "height_px": 4600,
+      "color_mode": "RGB",
+      "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5952.JPG",
+      "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+      "source_ids": [
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
+        "a11-hasselblad-manufacturer",
+        "a11-hasselblad-1969-media",
+        "a11-jsc-image-terms"
+      ],
+      "benchmark_role": "planar-case-image",
+      "retrieved_on": "2026-12-12",
+      "source_http_headers": {
+        "content_type": "image/jpeg",
+        "last_modified": "Tue, 06 Apr 2004 19:12:44 GMT",
+        "etag": "\"0de8e23b1cc41:0\""
+      },
+      "acquisition": {
+        "mission": "Apollo 11",
+        "film_roll": "40",
+        "magazine": "S",
+        "frame": 5952,
+        "exposure_epoch_utc": null,
+        "exposure_time_uncertainty_s": null,
+        "scan_creation_epoch_utc": null,
+        "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+      },
+      "camera": {
+        "model": "Hasselblad 500EL Data Camera",
+        "lens": "Zeiss Biogon 60 mm f/5.6",
+        "nominal_focal_length_mm": 60,
+        "exposure_f_number": null,
+        "exposure_duration_s": null,
+        "focus_distance_m": null,
+        "camera_serial_number": null,
+        "film": "Kodak SO 168 color film; 70 mm camera format",
+        "camera_calibration": null,
+        "principal_point_px": null,
+        "distortion_coefficients": null,
+        "camera_pose": null,
+        "reseau_pitch_mm": 10,
+        "reseau_historical_plate_tolerance_mm": 0.002,
+        "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+      },
+      "scan": {
+        "catalog_annotated": false,
+        "catalog_cropped": false,
+        "transform_applied_by_moon_twin": "none",
+        "embedded_exif": false,
+        "radiometric_calibration": null,
+        "geometric_rectification": null,
+        "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+      },
+      "reservation": {
+        "feature_measurements_added_by_source_import": false,
+        "intended_use": "One-frame panel projection diagnostic; feature and fit/check policy lives outside the raw fixture.",
+        "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+      }
+    },
+    {
+      "id": "AS11-40-5950",
+      "path": "raw/AS11-40-5950.JPG",
+      "sha256": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+      "bytes": 2338336,
+      "media_type": "image/jpeg",
+      "width_px": 4400,
+      "height_px": 4600,
+      "color_mode": "RGB",
+      "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5950.JPG",
+      "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
+      "source_ids": [
+        "a11-photo-5950-jsc",
+        "a11-photography-index",
+        "a11-hasselblad-manufacturer",
+        "a11-hasselblad-1969-media",
+        "a11-jsc-image-terms"
+      ],
+      "benchmark_role": "reserved-context-image",
+      "retrieved_on": "2026-12-12",
+      "source_http_headers": {
+        "content_type": "image/jpeg",
+        "last_modified": "Tue, 06 Apr 2004 19:12:18 GMT",
+        "etag": "\"095f14b1cc41:0\""
+      },
+      "acquisition": {
+        "mission": "Apollo 11",
+        "film_roll": "40",
+        "magazine": "S",
+        "frame": 5950,
+        "exposure_epoch_utc": null,
+        "exposure_time_uncertainty_s": null,
+        "scan_creation_epoch_utc": null,
+        "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+      },
+      "camera": {
+        "model": "Hasselblad 500EL Data Camera",
+        "lens": "Zeiss Biogon 60 mm f/5.6",
+        "nominal_focal_length_mm": 60,
+        "exposure_f_number": null,
+        "exposure_duration_s": null,
+        "focus_distance_m": null,
+        "camera_serial_number": null,
+        "film": "Kodak SO 168 color film; 70 mm camera format",
+        "camera_calibration": null,
+        "principal_point_px": null,
+        "distortion_coefficients": null,
+        "camera_pose": null,
+        "reseau_pitch_mm": 10,
+        "reseau_historical_plate_tolerance_mm": 0.002,
+        "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+      },
+      "scan": {
+        "catalog_annotated": false,
+        "catalog_cropped": false,
+        "transform_applied_by_moon_twin": "none",
+        "embedded_exif": false,
+        "radiometric_calibration": null,
+        "geometric_rectification": null,
+        "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+      },
+      "reservation": {
+        "feature_measurements_added_by_source_import": false,
+        "intended_use": "Reserved for a later contextual comparison; excluded from current fit, feature annotations, tuning and diagnostic residuals.",
+        "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "NASA-TM-X-64350",
+      "path": "raw/NASA-TM-X-64350.pdf",
+      "bytes": 3802414,
+      "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+      "media_type": "application/pdf",
+      "source_id": "a11-photography-index",
+      "source_url": "https://ntrs.nasa.gov/api/citations/19700025193/downloads/19700025193.pdf",
+      "retrieved_on": "2026-12-12",
+      "transform_applied_by_moon_twin": "none",
+      "use": "Primary camera/film/frame-index metadata; a small manual transcription is retained at metadata/frame-index-rows.json."
+    }
+  ],
+  "metadata_transcriptions": [
+    {
+      "path": "metadata/frame-index-rows.json",
+      "source_document_id": "NASA-TM-X-64350",
+      "locator": "Printed p.66, PDF p.72, Magazine S sheet 8 of 9",
+      "method": "Manual transcription, with ditto marks expanded and empty cells kept null."
+    }
+  ]
+}

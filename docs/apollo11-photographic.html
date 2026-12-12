@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Inspect the Apollo 11 laser-reflector reconstruction against a retained NASA photograph: declared controls, separate check features, pixel residuals and reproducible evidence.">
+  <title>Photographic comparison · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../explorer/photographic.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="apollo11.html">Apollo 11 guide</a><a href="apollo11-equipment.html">Equipment</a><a href="../surface.html?mode=replay&amp;time=1969-07-21T06:00:00Z&amp;feature=lrrr">Explore</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Photographic comparison</p>
+      <p class="kicker">An observation and a reproducible question</p>
+      <h1>Checking the reflector against a photograph</h1>
+      <p class="lede">Do the model’s cube centres occupy the same relative positions as the visible array in Apollo 11 photograph AS11-40-5952?</p>
+      <p>This first comparison aligns the existing model with three visible panel corners and one cube centre, then measures separate check features. The geometry is fixed at the preceding reconstruction. Every marked observation, missing feature and computed residual can be inspected below.</p>
+    </div>
+    <section class="photo-workbench" aria-labelledby="comparison-title" data-photo-status="loading">
+      <div class="photo-heading"><div><p class="kicker">Case B008 · Source pixels</p><h2 id="comparison-title">Inspect the comparison</h2></div><span class="photo-badge">Physical accuracy: indeterminate</span></div>
+      <p id="photo-load-state" role="status">Loading the retained result and photograph…</p>
+      <noscript><p>The interactive overlay requires JavaScript. The <a href="../benchmarks/results/2026-12-12-apollo11-photo.json">complete numerical report</a>, <a href="../benchmarks/fixtures/apollo11-photographs/v1/annotations.json">manual annotations</a> and <a href="../benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG">original scan</a> remain directly readable.</p></noscript>
+      <div class="photo-metrics" id="photo-metrics" aria-label="Measured check residuals"></div>
+      <fieldset class="photo-controls"><legend>Image and overlay</legend>
+        <label><input id="photo-contrast" type="checkbox" checked> Increase image contrast</label>
+        <label><input id="photo-observed" type="checkbox" checked> Observed centres</label>
+        <label><input id="photo-predicted" type="checkbox" checked> Model centres</label>
+        <label><input id="photo-residuals" type="checkbox" checked> Residual lines</label>
+        <label><input id="photo-grid" type="checkbox"> All 100 model centres</label>
+        <button id="photo-full" type="button" aria-pressed="false">Show full photograph</button>
+      </fieldset>
+      <figure class="photo-figure">
+        <svg id="photo-overlay" viewBox="1550 1500 870 600" role="img" aria-labelledby="photo-svg-title photo-svg-desc">
+          <title id="photo-svg-title">Apollo 11 reflector: observed and predicted image positions</title>
+          <desc id="photo-svg-desc">NASA photograph with calibration squares, observed check circles, model crosses and residual lines. The text table below contains the same check values.</desc>
+          <defs><filter id="photo-inspection-contrast" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3333333333 .3333333333 .3333333333 0 0 .3333333333 .3333333333 .3333333333 0 0 .3333333333 .3333333333 .3333333333 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="5.6666666667" intercept="-.8888888889"/><feFuncG type="linear" slope="5.6666666667" intercept="-.8888888889"/><feFuncB type="linear" slope="5.6666666667" intercept="-.8888888889"/></feComponentTransfer></filter></defs>
+          <image id="photo-scan" x="-.5" y="-.5" width="4400" height="4600" filter="url(#photo-inspection-contrast)" href="../benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG"/>
+          <g id="photo-grid-points" class="photo-grid-points" hidden></g>
+          <g id="photo-residual-lines" class="photo-residual-lines"></g>
+          <g id="photo-model-points" class="photo-model-points"></g>
+          <g id="photo-observed-points" class="photo-observed-points"></g>
+          <g id="photo-control-points" class="photo-control-points"></g>
+          <g id="photo-selected" class="photo-selected"></g>
+        </svg>
+        <figcaption><span class="photo-key photo-key-control">Squares: alignment controls</span> · <span class="photo-key photo-key-observation">Circles: manual observations</span> · <span class="photo-key photo-key-model">Crosses: model predictions</span>. Lines connect a measured centre to its prediction at their actual separation; no residual magnification. Native pixels: x right, y down, upper-left centre (0, 0). The display crop does not change those coordinates.</figcaption>
+      </figure>
+      <div class="photo-selection"><label for="photo-feature">Inspect a selected feature</label><select id="photo-feature"><option value="">All check features</option></select><p id="photo-feature-detail" aria-live="polite">Select a feature to inspect its recorded coordinates and visibility.</p></div>
+      <p class="photo-caption">AS11-40-5952 · Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. <a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&amp;mission=AS11&amp;roll=40">NASA catalogue</a> · <a href="../benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG">Unchanged 4400 × 4600 scan</a>.</p>
+      <details class="technical"><summary>Display contrast and manual picking</summary><p>The optional contrast view takes the arithmetic mean of the JPEG’s decoded red, green and blue values and maps levels 40–85 out of 255 linearly to black–white, clipping outside that interval. This was the display aid for manual picking. The source bytes and pixel positions stay unchanged; the image is not radiometrically calibrated. Integer pixel coordinates record manual estimates, not one-pixel standard uncertainties. No projected model grid was shown during picking.</p></details>
+    </section>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Comparison chapters"><h2>In this comparison</h2><ol><li><a href="#method">What was fitted</a></li><li><a href="#residuals">Check residuals</a></li><li><a href="#limits">What this establishes</a></li><li><a href="#reproduce">Reproduce the result</a></li></ol></nav>
+      <div class="chapters">
+        <section class="chapter" id="method"><h2>1. A fixed model, a declared alignment</h2>
+          <p>The numerical adapter extracts aperture centres from the same Three.js geometry constructor used in the lunar explorer. It maps the panel’s local coordinates into this photograph with one planar projective transformation, or homography. This accommodates the uncalibrated perspective.</p>
+          <p>The first procedure proposed four panel corners. Source inspection showed that the far corner was obscured. A recorded amendment, made before any residual calculation, uses the three visible corners and cube <code>r4-c2</code> as its four controls. That extra cube is excluded from all check summaries. The alignment is therefore conditional on one modeled internal position, and can absorb some layout discrepancy at that control. The missing far corner is retained as missing.</p>
+          <p>The 16 check IDs were fixed beforehand: rows 0, 4, 5 and 9 crossed with columns 0, 4, 5 and 9. Rows run from the far edge toward the near edge; columns run across the panel toward its right edge in the displayed scan. An ambiguous point stays missing. The panel dimensions, cube pitch, margins and individual model positions were not adjusted to these measurements.</p>
+          <p>Four nondegenerate controls determine the eight projective parameters. Their nearly zero residual is expected by construction. Only the separate check centres contribute to the displayed check RMS. See the <a href="https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html">projective geometry background</a>, <a href="../benchmarks/cases/B008.json">case definition</a> and <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-photographic-protocol.md">full protocol and amendment</a>.</p>
+        </section>
+        <section class="chapter" id="residuals"><h2>2. Every check, including missing observations</h2>
+          <p>Residuals are prediction minus manual observation in native source pixels. The radial RMS is the square root of the mean squared two-dimensional distance across measured checks. The normalized value divides that RMS by the mean projected panel diagonal; it is a display-size comparison, not a metre-scale uncertainty.</p>
+          <div class="table-scroll"><table class="site-evidence photo-table"><thead><tr><th scope="col">Feature</th><th scope="col">Observed x, y / px</th><th scope="col">Δx, Δy / px</th><th scope="col">Distance / px</th></tr></thead><tbody id="photo-residual-table"></tbody></table></div>
+          <p id="photo-coverage-note"></p>
+        </section>
+        <section class="chapter" id="limits"><h2>3. A diagnostic with explicit limits</h2>
+          <p>This comparison makes the reconstruction testable against real image features. It does not yet establish its absolute dimensions, lunar position, deployed tilt, camera pose or full three-dimensional accuracy. The homography absorbs panel scale, aspect ratio and perspective. Aperture centres stand above the modeled panel face, so flattening their height is an approximation affecting both the alignment and the checks.</p>
+          <p>Manual picking, film and lens distortion, scanning geometry, perspective shifts of apparent aperture centres and shared calibration errors remain unquantified. All check features come from the same photograph and share these effects. They were excluded from fitting, but they are not independent validation photographs. No physical acceptance threshold or standard uncertainty is assigned; the scientific accuracy status remains <strong>indeterminate</strong>.</p>
+          <p>The retained NASA <a href="https://ntrs.nasa.gov/citations/19700025193">photography index</a> identifies the 60 mm lens and SO 168 colour film. It supplies no calibrated image pose or exact frame exposure time here. AS11-40-5950 is retained for a later comparison and unused by this fit; it is not certified independent of earlier Apollo photogrammetry already used elsewhere in Moon Twin.</p>
+          <p>A subsequent geometry revision must preserve this baseline and state its hypothesis before tuning. These disclosed points then become development evidence. Additional views, calibrated camera information and repeated annotations are needed to separate a model-layout discrepancy from image and picking effects.</p>
+        </section>
+        <section class="chapter" id="reproduce"><h2>4. Follow the evidence and rerun it</h2>
+          <p>The archive retains original JPEG and PDF bytes, their SHA-256 hashes, source URLs, the frame-index transcription, manual pixel coordinates, prospective role definitions and the production baseline. The report identifies the exact executed source revision and hashes. Numerical and integrity checks test the calculation separately from the scientific accuracy claim.</p>
+          <pre class="photo-command"><code>node benchmarks/run.mjs --case B008
+node --test tools/check_photographic.mjs</code></pre>
+          <p>The comparison command prints JSON and returns exit code 2 because physical accuracy is indeterminate. The numerical test command must pass; a malformed fixture or altered input hash is an error. All retained inputs can be read offline.</p>
+          <ul class="scenario-list"><li><a href="../benchmarks/results/2026-12-12-apollo11-photo.json">Complete machine-readable result</a></li><li><a href="../benchmarks/fixtures/apollo11-photographs/v1/annotations.json">Observed pixels and visibility notes</a></li><li><a href="../benchmarks/fixtures/apollo11-photographs/v1/manifest.json">Raw sources, rights, metadata and checksums</a></li><li><a href="../benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf#page=72">Original NASA frame index, PDF page 72</a></li><li><a href="../benchmarks/results/2026-12-12-apollo11-photo-svd.json">Independent numerical cross-check</a></li><li><a href="assumptions.html#apollo11-photographic">Assumptions and implementation links</a></li></ul>
+          <p id="photo-provenance"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>Moon Twin</span><a href="apollo11-equipment.html">Equipment guide</a><a href="apollo11-site.html">Site plan</a><a href="reuse.html">Sources and reuse</a></footer>
+  <script type="module" src="../explorer/photographic.js"></script>
+</body>
+</html>

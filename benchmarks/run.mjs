@@ -8,12 +8,13 @@ import {loadHorizonsSnapshot} from './horizons.mjs';
 import {evaluate, signedResidual, summarize, angularSeparationDeg, eclipseContacts} from './metrics.mjs';
 import {refineContacts} from './model-contacts.mjs';
 import {clockDiagnostic, skyWithReferenceClock, CLOCK_PROVENANCE_PATHS, clockProvenance} from './clock.mjs';
+import {runPhotographicCase} from './photographic-case.mjs';
 export {evaluate, signedResidual};
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root));
 const hash = p => createHash('sha256').update(read(p)).digest('hex');
-const CASE_IDS = ['B001', 'B002'];
+const CASE_IDS = ['B001', 'B002', 'B008'];
 const registryPath = 'benchmarks/references.json';
 const casePath = id => `benchmarks/cases/${id}.json`;
 const countsOf = rows => Object.fromEntries(['pass','fail','indeterminate'].map(s=>[s,rows.filter(r=>r.status===s).length]));
@@ -52,6 +53,10 @@ export function validateCaseCriteria(fixture) {
   } else if (fixture.case_id==='B002') {
     requireCondition([fixture.tolerance_s,fixture.published_claim_s].every(n=>Number.isFinite(n) && n>=0), 'invalid contact tolerance');
     requireCondition(fixture.sample_seconds===30 && JSON.stringify(fixture.subsample_factors)==='[2,4]', 'unsupported contact sampling protocol');
+  } else if (fixture.case_id==='B008') {
+    requireCondition(fixture.comparison_kind==='observational_planar_diagnostic' &&
+      fixture.criteria?.tolerance_px===null && fixture.criteria.physical_accuracy_status==='indeterminate',
+      'photographic diagnostic cannot assign a physical acceptance tolerance');
   } else throw new Error('unknown benchmark case');
 }
 
@@ -169,6 +174,14 @@ export function run({caseIds=CASE_IDS}={}) {
   for (const id of caseIds) {
     const path=casePath(id), fixture=JSON.parse(read(path)); paths.push(path);
     requireCondition(fixture.case_id===id, 'case ID mismatch');
+    if (id==='B008') {
+      validateCaseCriteria(fixture);
+      requireCondition(registry.references.some(r=>r.id===fixture.reference_id), 'unregistered photographic reference');
+      const result=runPhotographicCase(fixture);
+      cases.push(result);
+      Object.assign(sha256,result.sha256);
+      continue;
+    }
     if (!snapshots.has(fixture.manifest)) snapshots.set(fixture.manifest,loadHorizonsSnapshot(fixture.manifest));
     const snapshot=snapshots.get(fixture.manifest);
     checkCase(fixture,snapshot,registry);
@@ -183,22 +196,28 @@ export function run({caseIds=CASE_IDS}={}) {
   } catch { /* A source archive is still identified by its file hashes. */ }
   sha256={...sha256,...Object.fromEntries(paths.map(p=>[p,hash(p)]))};
   const counts=countsOf(cases.flatMap(c=>c.results));
-  return {schema_version:'0.2.0',suite_id:'lunar-model-observatory',comparison_kind:'model_intercomparison',
+  const photographic=cases.filter(c=>c.case_id==='B008'),hasComputed=cases.some(c=>c.comparison_kind==='model_intercomparison');
+  return {schema_version:'0.2.0',suite_id:'lunar-model-observatory',comparison_kind:photographic.length?(hasComputed?'mixed_diagnostics':'observational_planar_diagnostic'):'model_intercomparison',
     generated_at_utc:new Date().toISOString(),commit,dirty,node:process.version,
-    production_model:{ephemeris_library:'Astronomy Engine 2.1.19',observer:'Eagle',parameters_changed:false},
-    counts,status:statusOf(counts),uncertainty_status:'unquantified',observational_validation:'not_assessed',
-    coverage:{implemented_cases:caseIds,compared_institutions:['NASA/JPL'],sites:1,
+    production_model:{...(hasComputed?{ephemeris_library:'Astronomy Engine 2.1.19',observer:'Eagle'}:{}),
+      ...(photographic.length?{equipment:'Production Apollo 11 LRRR geometry, fixed baseline'}:{}),parameters_changed:false},
+    counts,status:statusOf(counts),uncertainty_status:'unquantified',observational_validation:photographic.length?'conditional_same_image_diagnostic_accuracy_indeterminate':'not_assessed',
+    coverage:{implemented_cases:caseIds,compared_institutions:[...(hasComputed?['NASA/JPL']:[]),...(photographic.length?['NASA/JSC']:[])],sites:1,
       sky_epochs:cases.filter(c=>c.case_id==='B001').reduce((n,c)=>n+c.epochs.length,0),
       eclipse_events:cases.filter(c=>c.case_id==='B002').length,
-      note:'Selected cases use Horizons; other registry entries are candidates, not completed comparisons.'},
-    references:[...snapshots.values()].map(s=>({manifest:s.manifest,query_spec:s.querySpec})),clock_provenance:clockProvenance,
+      photographic_frames:photographic.length,
+      photographic_check_features:photographic.reduce((n,c)=>n+c.checks.expected_count,0),
+      photographic_measured_features:photographic.reduce((n,c)=>n+c.checks.measured_count,0),
+      note:'B001/B002 compare computed Horizons references. B008 is a conditional same-image diagnostic with unknown physical accuracy. Other registry entries remain candidates.'},
+    references:[...[...snapshots.values()].map(s=>({manifest:s.manifest,query_spec:s.querySpec})),
+      ...photographic.map(c=>({manifest:c.manifest,source_image_id:c.source_image_id,kind:c.comparison_kind}))],clock_provenance:clockProvenance,
     sha256,cases};
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   try {
     const args=process.argv.slice(2);
-    requireCondition(args.length===0 || args.length===2 && args[0]==='--case', 'usage: node benchmarks/run.mjs [--case B001|B002]');
+    requireCondition(args.length===0 || args.length===2 && args[0]==='--case', 'usage: node benchmarks/run.mjs [--case B001|B002|B008]');
     const result=run(args.length?{caseIds:[args[1]]}:{});
     console.log(JSON.stringify(result,null,2));
     process.exitCode=result.status==='pass'?0:result.status==='fail'?1:2;

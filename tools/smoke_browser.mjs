@@ -181,6 +181,65 @@ try {
   await checkReadingPage('apollo11','Begin at Tranquility Base');
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
+  await followLink('a[href="apollo11-photographic.html"]','docs/apollo11-photographic.html');
+  await until(() => run("document.querySelector('.photo-workbench')?.dataset.photoStatus==='ready' && window.__photoBenchmark?.caseId==='B008'"), 'retained photographic diagnostic');
+  const photo=await run(`(async()=>{
+    const suite=await (await fetch('../benchmarks/results/2026-12-12-apollo11-photo.json')).json();
+    const result=suite.cases.find(row=>row.case_id==='B008');
+    const image=new Image();image.src=new URL(document.querySelector('#photo-scan').getAttribute('href'),location.href);await image.decode();
+    return {caseId:result.case_id,measured:result.checks.measured_count,expected:result.checks.expected_count,
+      missing:result.checks.missing_ids,rms:result.checks.rms_px,physicalStatus:result.status,sourceHash:result.source_image.sha256,
+      controls:result.calibration.rows.length,measuredIds:result.checks.rows.filter(row=>row.status==='measured').map(row=>row.id),
+      imageSize:[image.naturalWidth,image.naturalHeight]};
+  })()`);
+  const {controls:photoControlCount,measuredIds:photoMeasuredIds,imageSize:photoImageSize,...photoState}=photo;
+  assert.deepEqual(await run('window.__photoBenchmark'),photoState,'the page must display the retained diagnostic, not refit it');
+  assert.equal(photo.physicalStatus,'indeterminate');
+  assert.equal(photo.expected,16);
+  assert(photo.measured>0 && photo.measured<=photo.expected);
+  assert(Number.isFinite(photo.rms));
+  assert.equal(photo.missing.length,photo.expected-photo.measured);
+  assert.equal(photoControlCount,4);
+  assert.deepEqual(photoImageSize,[4400,4600]);
+  assert.equal(photo.sourceHash,'db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e');
+  assert.equal(await run("document.querySelectorAll('#photo-control-points rect').length"),4);
+  assert.equal(await run("document.querySelectorAll('#photo-observed-points circle').length"),photo.measured);
+  assert.equal(await run("document.querySelectorAll('#photo-model-points path').length"),16);
+  assert.equal(await run("document.querySelectorAll('#photo-residual-lines line').length"),photo.measured);
+  assert.equal(await run("document.querySelectorAll('#photo-grid-points circle').length"),100);
+  assert.equal(await run("document.querySelector('#photo-residual-table').children.length"),16);
+  assert(await run("document.querySelector('.photo-badge').textContent.toLowerCase().includes('indeterminate')"));
+  assert(await run(`document.querySelector('#photo-metrics').textContent.includes(${JSON.stringify(photo.rms.toFixed(2)+' px')})`));
+  await checkReadingPage('apollo11-photographic','Checking the reflector against a photograph');
+  for(const [control,layer] of [['#photo-observed','#photo-observed-points'],['#photo-predicted','#photo-model-points'],
+    ['#photo-residuals','#photo-residual-lines'],['#photo-grid','#photo-grid-points']]) {
+    const original=await run(`document.querySelector(${JSON.stringify(control)}).checked`);
+    for(const expected of [!original,original]) {
+      await run(`document.querySelector(${JSON.stringify(control)}).click()`);
+      assert.equal(await run(`getComputedStyle(document.querySelector(${JSON.stringify(layer)})).display!=='none'`),expected,
+        control+' controls its visible photographic overlay');
+    }
+  }
+  for(const expected of [false,true]) {
+    await run("document.querySelector('#photo-contrast').click()");
+    assert.equal(await run("document.querySelector('#photo-scan').hasAttribute('filter')"),expected);
+  }
+  const photoDetailView=await run("document.querySelector('#photo-overlay').getAttribute('viewBox')");
+  await run("document.querySelector('#photo-full').click()");
+  assert.deepEqual(await run("document.querySelector('#photo-overlay').getAttribute('viewBox').split(' ').map(Number)"),[-.5,-.5,4400,4600]);
+  await run("document.querySelector('#photo-full').click()");
+  assert.equal(await run("document.querySelector('#photo-full').getAttribute('aria-pressed')"),'false');
+  assert.equal(await run("document.querySelector('#photo-overlay').getAttribute('viewBox')"),photoDetailView);
+  await run(`{const select=document.querySelector('#photo-feature');select.value=${JSON.stringify(photoMeasuredIds[0])};select.dispatchEvent(new Event('change'));}`);
+  assert.equal(await run("document.querySelectorAll('#photo-selected circle').length"),1);
+  assert(await run(`document.querySelector('#photo-feature-detail').textContent.includes(${JSON.stringify(photoMeasuredIds[0]+': observed')})`));
+  if(photo.missing.length) {
+    await run(`{const select=document.querySelector('#photo-feature');select.value=${JSON.stringify(photo.missing[0])};select.dispatchEvent(new Event('change'));}`);
+    assert(await run("document.querySelector('#photo-feature-detail').textContent.includes('missing observation')"),
+      'a model projection of an unmeasured feature must not become an observed image point');
+  }
+  await run("{const select=document.querySelector('#photo-feature');select.value='';select.dispatchEvent(new Event('change'));}");
+  assert.equal(await run("document.querySelectorAll('#photo-selected circle').length"),0);
   await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
   await followLink('a[href="apollo11-site.html"]','docs/apollo11-site.html');
   await until(() => run("document.querySelector('#equipment-rows')?.children.length===8 && !document.querySelector('.plan-workspace').hidden"), 'mapped Apollo 11 plan');

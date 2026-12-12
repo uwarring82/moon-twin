@@ -20,6 +20,7 @@ class MetadataIntegrationTests(unittest.TestCase):
         cls.records = {row["path"]: row for row in cls.inventory["records"]}
         cls.graph = {row["@id"]: row for row in json.loads(cls.generated["ro-crate-metadata.json"])["@graph"]}
         cls.horizons = "benchmarks/fixtures/horizons/v1/"
+        cls.photographs = "benchmarks/fixtures/apollo11-photographs/v1/"
 
     def test_apollo_mapping_and_mesh_keep_native_transformation_lineage(self):
         plan = "data/sites/apollo11/site.json"
@@ -107,6 +108,91 @@ class MetadataIntegrationTests(unittest.TestCase):
         for entity in self.graph.values():
             for reference in entity.get("isBasedOn", []):
                 self.assertIn(reference["@id"], self.graph)
+
+    def test_native_apollo_photographs_keep_dimensions_rights_and_unknown_exposure(self):
+        manifest_path = self.photographs + "manifest.json"
+        manifest = metadata.read_json(manifest_path)
+        photo_source_ids = {"a11-photo-5950-jsc", "a11-photo-5952-jsc"}
+        for native in manifest["images"]:
+            path = self.photographs + native["path"]
+            with self.subTest(path=path):
+                row = self.records[path]
+                self.assertEqual(row["sha256"], native["sha256"])
+                self.assertEqual(row["size_bytes"], native["bytes"])
+                self.assertEqual(row["media_type"], "image/jpeg")
+                self.assertEqual(self.graph[path]["encodingFormat"], "image/jpeg")
+                self.assertTrue(set(native["source_ids"]) <= set(row["source_ids"]))
+                self.assertEqual(photo_source_ids & set(row["source_ids"]),
+                                 photo_source_ids & set(native["source_ids"]))
+                self.assertEqual(row["retrieved"], native["retrieved_on"])
+                self.assertIsNone(row["observation_time"])
+                self.assertEqual(row["metadata_gaps"]["observation_time"], native["acquisition"]["missing_reason"])
+                self.assertEqual(row["coordinate_frame"], manifest["pixel_coordinates"]["coordinate_frame"])
+                self.assertEqual(row["units"], [{"quantity": "image_position", "unit": "px"}])
+                self.assertEqual(row["rights"]["terms"], manifest["rights"]["status"])
+                self.assertEqual(row["rights"]["reference"], manifest["rights"]["terms_url"])
+                self.assertEqual(row["rights"]["credit"], manifest["rights"]["required_credit"])
+                self.assertEqual(self.graph[path]["usageInfo"], row["rights"]["terms"])
+                self.assertEqual(self.graph[path]["license"]["@id"], row["rights"]["reference"])
+                retained = next(d["record"] for d in row["native_metadata"]
+                                if d.get("record", {}).get("id") == native["id"])
+                self.assertEqual(retained, native)
+                self.assertEqual((retained["width_px"], retained["height_px"]), (4400, 4600))
+                for key in ("exposure_epoch_utc", "exposure_time_uncertainty_s", "scan_creation_epoch_utc"):
+                    self.assertIsNone(retained["acquisition"][key])
+                for key in ("camera_calibration", "principal_point_px", "distortion_coefficients", "camera_pose"):
+                    self.assertIsNone(retained["camera"][key])
+                self.assertEqual(retained["scan"]["transform_applied_by_moon_twin"], "none")
+                self.assertTrue({manifest_path, self.photographs + "metadata/frame-index-rows.json"} <=
+                                {v["@id"] for v in self.graph[path]["isBasedOn"]})
+        document = manifest["documents"][0]
+        document_path = self.photographs + document["path"]
+        self.assertEqual(self.records[document_path]["media_type"], "application/pdf")
+        self.assertEqual(self.graph[document_path]["encodingFormat"], "application/pdf")
+        self.assertIn(document["source_id"], self.records[document_path]["source_ids"])
+        self.assertFalse(photo_source_ids & set(self.records[document_path]["source_ids"]))
+        self.assertIsNone(self.records[document_path]["observation_time"])
+
+    def test_photographic_case_and_annotations_preserve_pixel_units_roles_and_lineage(self):
+        case_path = "benchmarks/cases/B008.json"
+        annotation_path = self.photographs + "annotations.json"
+        case = metadata.read_json(case_path)
+        annotations = metadata.read_json(annotation_path)
+        for path, content in ((case_path, case), (annotation_path, annotations)):
+            retained = next(d["record"] for d in self.records[path]["native_metadata"]
+                            if d["path"] == path and d.get("pointer") == "/")
+            self.assertEqual(retained, content)
+            self.assertIsNone(self.records[path]["observation_time"])
+            self.assertTrue(self.records[path]["metadata_gaps"]["observation_time"])
+        self.assertEqual({(v["quantity"], v["unit"]) for v in self.records[case_path]["units"]},
+                         {("reprojection_residual", "px"), ("residual_per_projected_panel_diagonal", "1")})
+        self.assertEqual(self.records[annotation_path]["units"],
+                         [{"quantity": "manually_annotated_image_position", "unit": "px"}])
+        self.assertEqual(self.records[case_path]["coordinate_frame"], self.records[annotation_path]["coordinate_frame"])
+        self.assertIn(case["manifest"], {v["@id"] for v in self.graph[case_path]["isBasedOn"]})
+        self.assertTrue({case_path, case["manifest"], self.photographs + "raw/AS11-40-5952.JPG"} <=
+                        {v["@id"] for v in self.graph[annotation_path]["isBasedOn"]})
+        self.assertIsNone(case["criteria"]["tolerance_px"])
+        self.assertEqual(case["criteria"]["physical_accuracy_status"], "indeterminate")
+        self.assertEqual(annotations["protocol_checkpoint"]["revision"], case["protocol_revision"])
+        self.assertTrue(all(point["picking_uncertainty_px"] is None for point in annotations["points"]))
+        self.assertTrue(any(point["image_px"] is None for point in annotations["points"]))
+
+    def test_photographic_result_preserves_executed_hashes_as_historical_provenance(self):
+        path = "benchmarks/results/2026-12-12-apollo11-photo.json"
+        if path not in self.records:
+            self.skipTest("Photographic report has not yet been retained.")
+        report = metadata.read_json(path)
+        history = next(d["record"] for d in self.records[path]["native_metadata"] if d.get("pointer") == "/sha256")
+        self.assertEqual(history["source_commit"], report["commit"])
+        self.assertEqual(history["dirty"], report["dirty"])
+        self.assertEqual(history["generated_at_utc"], report["generated_at_utc"])
+        self.assertEqual(history["input_hashes"], report["sha256"])
+        self.assertEqual(history["comparison_kind"], report["comparison_kind"])
+        self.assertTrue({"benchmarks/cases/B008.json", self.photographs + "annotations.json"} <= report["sha256"].keys())
+        self.assertIn(self.photographs + "manifest.json", {v["@id"] for v in self.graph[path]["isBasedOn"]})
+        declarations = metadata.manifest_records(metadata.files())
+        self.assertFalse(any(d["path"] == path for rows in declarations.values() for d in rows))
 
     def test_noaa_compressed_and_original_checksums_and_coverage_survive(self):
         manifest_path = "data/environment/live/manifest.json"
