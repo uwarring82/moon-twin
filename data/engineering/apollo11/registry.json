@@ -923,6 +923,47 @@
       "reviewed_on": "2026-12-12"
     },
     {
+      "id": "science-psep-photogrammetry",
+      "title": "Photogrammetric Analysis of Apollo 11 Imagery — PSEP comparison",
+      "originator": "Vladislav Pustynski and Eric M. Jones; NASA Apollo Lunar Surface Journal hosting",
+      "document_number": null,
+      "date": "2013-12-16",
+      "record_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+      "download_url": null,
+      "kind": "photogrammetric_analysis_and_qualification_unit_comparison",
+      "applicability": {
+        "status": "flight_and_qualification_contexts_distinguished",
+        "statement": "Section 4.1 compares lunar image reconstruction with measurements of a NASM qualification unit."
+      },
+      "inspection": {
+        "status": "relevant_html_section_inspected",
+        "locators": [
+          {
+            "id": "psep-lunar-versus-qualification",
+            "pdf_page": null,
+            "printed_page": "Section 4.1, comparison table and following paragraph",
+            "figure": null,
+            "role": "hardware_context_and_angle_comparison",
+            "note": "Flight: 30 degrees from vertical; qualification unit: 20 degrees. Refurbishment mechanism remains hypothetical."
+          }
+        ],
+        "pdf_page_numbering": "not_applicable_html",
+        "scope": "Section 4.1 text and table inspected; linked museum drawing not retrieved."
+      },
+      "scan": null,
+      "rights": {
+        "status": "copyrighted",
+        "statement": "Page identifies copyright 2010 Pustynski and Jones, all rights reserved. Linked only.",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+      },
+      "limitations": [
+        "Photogrammetric inference, not direct lunar metrology.",
+        "Shared ancestry with existing model inputs; not independent validation."
+      ],
+      "source_id": "a11-equipment-photogrammetry",
+      "reviewed_on": "2026-12-12"
+    },
+    {
       "id": "science-unt-lrrr2345724",
       "title": "Leveling Leg Assembly",
       "originator": "D. Nowah; Bendix Corporation, Aerospace Systems Division; LPI Library/UNT archive",
@@ -1949,7 +1990,7 @@
       ],
       "status": "candidate_not_applied",
       "uncertainty": null,
-      "limitation": "Contemporary preflight nominal angle; secondary ALSJ/NASM caption discrepancy remains unresolved. Not a measurement of final lunar deployment.",
+      "limitation": "Preflight nominal specification; the qualification-unit comparison is classified separately. Not a measurement of final lunar deployment.",
       "adopted_in_production": false,
       "converted_si": null
     },
@@ -2018,7 +2059,7 @@
     {
       "id": "science-psep-heater-envelope",
       "artifact": "Apollo 11 PSEP",
-      "quantity": "isotope_heater_nominal_body_size",
+      "quantity": "isotope_heater_nominal_overall_height_and_body_diameter",
       "original": {
         "value": {
           "height": 3.2,
@@ -2034,7 +2075,7 @@
       ],
       "status": "candidate_not_applied",
       "uncertainty": null,
-      "limitation": "Sectioned body dimensions; mounting-flange envelope not established.",
+      "limitation": "Figure A-3 height (3.2 inches) includes the aluminum base plate; diameter (3.0 inches) describes only the cylindrical body. Base-plate width is not established; these are not dimensions of a single cylinder.",
       "adopted_in_production": false,
       "converted_si": {
         "value": {
@@ -2200,16 +2241,20 @@
       "id": "science-solar-angle-discrepancy",
       "artifact": "Apollo 11 PSEP",
       "quantity": "solar_panel_angle",
-      "status": "unresolved",
+      "status": "resolved_context_difference",
       "source_evidence": [
         {
           "document_id": "science-easep-mt01",
           "locator_id": "manual-solar-angle"
+        },
+        {
+          "document_id": "science-psep-photogrammetry",
+          "locator_id": "psep-lunar-versus-qualification"
         }
       ],
-      "statement": "Bendix manual specifies 60 degrees from horizontal. A NASA ALSJ/NASM caption encountered during research says 20 degrees from vertical; the linked annotated museum drawing was not successfully retrieved or visually verified.",
+      "statement": "The Bendix 60-degree horizontal nominal angle agrees with the lunar reconstruction. The 20-degree vertical value concerns different qualification hardware, with some non-original parts.",
       "other_reference_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html",
-      "consequence": "Retain the contemporary nominal specification and the unresolved secondary discrepancy; do not tune production geometry or benchmark from either image."
+      "consequence": "Preserve hardware context. The qualification unit's alteration history remains unresolved; no production geometry changes here."
     },
     {
       "id": "science-training-vs-flight",
@@ -2386,11 +2431,12 @@
         "science-easep-mt01",
         "science-thermal-d6738",
         "science-easep-crew",
-        "science-apollo11-sp214"
+        "science-apollo11-sp214",
+        "science-psep-photogrammetry"
       ],
       "disposition_evidence": "Deployed Apollo 11 hardware; already represented in mission registry.",
       "coverage": "partial: central-station, sensor/shroud and solar-panel specifications; variant and contact geometry incomplete",
-      "next_work": "Keep six individual panels distinct from two deployed wings; reconcile qualification/training hardware and angle-caption discrepancy.",
+      "next_work": "Keep six panels distinct from two wings; preserve flight, qualification and training contexts; establish hinge and contact geometry.",
       "new_geometry_in_this_increment": false
     },
     {

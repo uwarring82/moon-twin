@@ -11,7 +11,7 @@ No source in this increment changes a mesh, historical state or B008 result.
 
 ## Scope and fields
 
-The initial register contains 20 document/archive records, 24 candidate
+The initial register contains 21 document/archive records, 24 candidate
 constraints, 11 questions or classification safeguards, and 13 artifact families.
 The constraints include an explicit unknown aperture pitch and a flown-accessory
 filter; they are not 24 adopted dimensions. Thirteen acquired PDF scans have
@@ -53,6 +53,22 @@ The record for the NARA finding aid has an inspected page locator but no retaine
 byte hash. Purdue's LM-5 handbook is a **catalog-only lead**; its contents were not
 inspected. The 1970 UNT leveling-leg sheet is a **cataloged variant lead** with
 unresolved Apollo 11 applicability, not an accepted source of flight dimensions.
+
+## Validate the register
+
+From the repository root, run:
+
+```sh
+node --test tools/check_engineering.mjs
+```
+
+The [retained audit](../../../tools/check_engineering.mjs) checks identifiers,
+evidence links, source aliases, PDF page bounds, scan declarations, SI conversions
+and candidate status. Mutation tests verify rejection of broken records. It runs
+in the existing publication workflow and makes no network requests. It does not
+verify the remote PDF bytes or certify the interpretation of a source. Historical
+baseline hashes remain declarations of the earlier state; the audit does not
+require future production geometry to keep those bytes.
 
 ## Adopting a constraint later
 

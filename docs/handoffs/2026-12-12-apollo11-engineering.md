@@ -9,7 +9,7 @@
 ## What this increment completes
 
 The archive survey establishes an actionable source base for detailed Apollo 11
-modeling: 20 document/archive entries, 24 candidate constraints, 11 questions and
+modeling: 21 document/archive entries, 24 candidate constraints, 11 questions and
 classification safeguards, and 13 artifact families. Thirteen inspected PDF
 scans have byte counts, SHA-256 digests and page counts. Selected relevant pages
 were rendered and visually inspected; OCR alone was not used to accept drawing
@@ -56,10 +56,11 @@ aid's E.215 and E.216 descriptions must not be conflated.
    revision and measurement definition; investigate rounding or different
    boundaries as hypotheses, not explanations already established.
 3. **PSEP variants:** the manual specifies six panels, two groups of three,
-   nominally 60° from horizontal. The conflicting 20°-from-vertical statement
-   occurs in an ALSJ caption attributed to NASM; the linked annotated museum
-   drawing was not successfully retrieved. Training-unit photos and a non-flight
-   antenna pin are explicitly labeled in the inspected sources.
+   nominally 60° from horizontal. The [photogrammetric comparison, §4.1](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html),
+   distinguishes flown and qualification hardware; the earlier angle discrepancy
+   is now classified by context. Training-unit photos and a non-flight antenna
+   pin remain explicitly labeled. The heater's 3.2-inch height includes its base
+   plate; the 3-inch diameter describes the cylindrical body only.
 4. **Disposition:** the 16 mm DAC and documented accessories returned with
    Armstrong. The stowage list separates offloaded PLSS from OPS retained in the
    ascent cabin. Do not copy complete museum backpack stacks into a discard
@@ -84,15 +85,18 @@ handoff remain authoritative.
 This increment adds the archive guide to the existing desktop/mobile browser
 reading checks and links it from the Apollo 11, equipment, photographic and
 assumptions pages. Source aliases participate in the existing FAIR inventory and
-RO-Crate exports. A local structural audit checks internal document/locator
-references, page bounds and scan declarations; it does not certify scientific
-correctness of the sources.
+RO-Crate exports. The retained [structural audit](../../tools/check_engineering.mjs)
+checks internal document/locator references, source aliases, page bounds, scan
+declarations, unit conversions and candidate status. It runs in the publication
+workflow and includes mutation tests for broken records. It does not certify
+scientific correctness of the sources or fetch remote scans.
 
 ## Reproduce the publication checks
 
 From the repository root:
 
 ```sh
+node --test tools/check_engineering.mjs
 python3 -B tools/build_metadata.py --check
 python3 -B tools/check_metadata.py
 python3 -B tools/check_fair.py
@@ -108,7 +112,7 @@ physical validation of a future mesh.
 
 ## Local verification record
 
-On 12 December 2026, the 12 metadata tests passed; the FAIR check verified 462
+At the initial branch revision on 12 December 2026, the 12 metadata tests passed; the FAIR check verified 462
 source links, 120 input records, 53 assumption entries, 273 RO-Crate files and
 39 asset records. Publication link and tour checks passed. All six baseline
 files match their bytes at the base commit; internal evidence references and
@@ -117,6 +121,18 @@ the LM, scientific-instrument and equipment sections against the inspected
 sources; provenance and caption qualifications raised in review were corrected.
 The branch workflow records the subsequent full regression/browser result and
 the main-branch workflow records publication.
+
+## Completion review
+
+The continuation review added the PSEP comparison as the 21st document, reusing
+the existing source-catalogue alias. It clarified the panel-angle hardware
+contexts and the heater dimension boundaries described above. The source
+register audit is now retained in the repository and automatically selected by
+the existing Node test workflow. Its six tests pass, including deliberately
+broken-reference, page-bound, scan-metadata and conversion cases. All six
+production and B008 baseline files were rechecked against both the declared
+commit and this working tree; they remain byte-identical. Subsequent CI records
+the final source counts and the complete publication checks.
 
 ## Browser evidence capture correction
 
