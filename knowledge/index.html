@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the evidence · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../site.css">
+<link rel="describedby" href="../llms.txt">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../index.html">Welcome</a><a href="../knowledge/index.html">Knowledge</a><a href="../docs/apollo11.html">Apollo 11</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Explore the evidence</h1><p>Find a supported statement, its historical or model scope, and the evidence and limitations that travel with it.</p>
+<p>Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.</p><p>This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<h2>Browse the evidence</h2><ul><li><a href="entities/apollo11-eagle.html">Eagle lunar module</a> — Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries.</li><li><a href="entities/apollo11-flag.html">Apollo 11 flag</a> — Historical presence, supported standing interval and unresolved post-ascent pose of the flag at Tranquility Base.</li><li><a href="entities/apollo11-observations.html">Spacecraft observation context</a> — Upstream and archived spacecraft measurements, their coverage and quality policies, and their separation from lunar-surface inference.</li><li><a href="entities/apollo11-surface-gauges.html">Modeled surface gauges</a> — Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays.</li><li><a href="entities/apollo11-terrain.html">Tranquility Base terrain and visitor marks</a> — Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.</li><li><a href="entities/apollo11-validation.html">Apollo 11 model comparisons</a> — Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy.</li></ul>
+<h2>Use these resources</h2><p>The pages are readable without WebGL or JavaScript. They also have structured JSON and Markdown representations. The first offline query tool returns matching records, not generated answers.</p>
+<p><code>python3 -B tools/query_knowledge.py "Is the flag still standing?" --entity apollo11-flag --mode now</code></p>
+<p>Queries can specify an entity, UTC and observing mode. The same records retain a distinction between historical state, model capability and observation coverage.</p>
+<h2>Machine access</h2><ul>
+<li><a href="manifest.json">Manifest, coverage and input hashes</a></li>
+<li><a href="graph.jsonld">JSON-LD graph</a> · <a href="context.jsonld">Graph context</a></li>
+<li><a href="search-index.json">Retrieval index</a></li>
+<li><a href="../llms.txt">Compact agent navigation</a></li>
+<li><a href="../ro-crate-metadata.json">Repository research metadata</a></li>
+<li><a href="vocabulary.html">Vocabulary and evidence semantics</a></li>
+</ul><p>Snapshot: <code>sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa</code>. Review baseline: <code>55cc6bd5ede11da485a342bd448b8404339ded14</code>. Input changes require review; the manifest does not claim that its review baseline contains these later generated pages.</p>
+<p><a href="https://github.com/uwarring82/moon-twin/issues/11">Implementation roadmap</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/knowledge-access.md">Architecture and reproduction</a></p>
+</main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../docs/reuse.html">Sources and reuse</a></footer></body></html>

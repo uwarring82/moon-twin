@@ -1,0 +1,302 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+  "entity": {
+    "id": "apollo11-flag",
+    "name": "Apollo 11 flag",
+    "aliases": [
+      "flag",
+      "United States flag",
+      "American flag",
+      "Stars and Stripes"
+    ],
+    "description": "Historical presence, supported standing interval and unresolved post-ascent pose of the flag at Tranquility Base."
+  },
+  "claims": [
+    {
+      "id": "a11-flag-left-behind",
+      "entity_id": "apollo11-flag",
+      "title": "The flag was left on the Moon",
+      "statement": "The Apollo 11 flag was left on the Moon when the astronauts departed. Historical presence does not establish its later pose or fabric condition.",
+      "keywords": [
+        "flag",
+        "left behind",
+        "removed",
+        "taken home",
+        "returned",
+        "presence",
+        "Apollo 11"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": "1969-07-21T17:54:00.790Z",
+        "valid_until": null,
+        "time_basis": "historical-state",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "The open-ended registry interval records historical presence after departure; it is not continuing observation of the material."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Current physical condition is unresolved; there is no numerical uncertainty or condition estimate."
+      },
+      "limitations": [
+        "The ascent-ignition boundary is a display proxy, not a measured flag-fall instant.",
+        "Do not infer an upright flag from surface_present=true."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/3/evidence",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.",
+          "source_ids": [
+            "a11-flag-history"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-flag-history",
+              "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+              "title": "John Uri, NASA JSC: Flag Day — Flying High"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/3/surface_present",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "true",
+          "source_ids": [
+            "a11-flag-history"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-flag-history",
+              "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+              "title": "John Uri, NASA JSC: Flag Day — Flying High"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-flag-pose-unresolved",
+        "a11-flag-standing-interval"
+      ],
+      "entity_name": "Apollo 11 flag",
+      "aliases": [
+        "flag",
+        "United States flag",
+        "American flag",
+        "Stars and Stripes"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind"
+    },
+    {
+      "id": "a11-flag-pose-unresolved",
+      "entity_id": "apollo11-flag",
+      "title": "The post-ascent flag pose is unresolved",
+      "statement": "Aldrin reported that the flag toppled during liftoff, but the ascent film does not independently record the fall. Moon Twin hides the upright mesh after ascent because the subsequent pose is unresolved, not because the flag was removed.",
+      "keywords": [
+        "flag",
+        "standing",
+        "upright",
+        "fallen",
+        "toppled",
+        "liftoff",
+        "current condition",
+        "today"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": "1969-07-21T17:54:00.790Z",
+        "valid_until": null,
+        "time_basis": "historical-state",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "The unresolved pose applies to the recorded post-ascent state; no current photograph or pose measurement is supplied."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Later orientation, fabric condition and exact fall time are not measured in this reconstruction."
+      },
+      "limitations": [
+        "Probably toppled is not an independently observed final pose.",
+        "An absent mesh must not be interpreted as evidence that the physical object is absent."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/3/evidence",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.",
+          "source_ids": [
+            "a11-flag-history"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-flag-history",
+              "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+              "title": "John Uri, NASA JSC: Flag Day — Flying High"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/rendering",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Approximate upright flag only before ascent when standing is documented. After ascent the original mapped position can be annotated, but no upright or arbitrary fallen mesh is asserted; the flag was left on the Moon.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-flag-left-behind",
+        "a11-event-time-precision"
+      ],
+      "entity_name": "Apollo 11 flag",
+      "aliases": [
+        "flag",
+        "United States flag",
+        "American flag",
+        "Stars and Stripes"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved"
+    },
+    {
+      "id": "a11-flag-standing-interval",
+      "entity_id": "apollo11-flag",
+      "title": "Standing flag in the supported pre-ascent interval",
+      "statement": "Moon Twin permits an upright flag reconstruction after the end of the EVA and before ascent. Predeparture photographs support a standing flag, but its orientation changed overnight and the fixed modeled pose is approximate.",
+      "keywords": [
+        "flag",
+        "standing",
+        "before ascent",
+        "EVA",
+        "deployment",
+        "historical replay"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": "1969-07-21T05:11:13.000Z",
+        "valid_until": "1969-07-21T17:54:00.790Z",
+        "time_basis": "historical-state",
+        "modes": [
+          "replay",
+          "sandbox"
+        ],
+        "note": "Start inclusive, end exclusive. EVA end is the conservative visibility boundary, not the measured planting instant."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The exact deployment time and a pose valid throughout the interval are unresolved."
+      },
+      "limitations": [
+        "The standing mesh is a photographic approximation.",
+        "The flag may already have been deployed during the preceding EVA; unresolved deployment must not be interpreted as absence."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/2/evidence",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "photographs establish a standing flag before departure; pose changed overnight, so the fixed modeled pose is approximate",
+          "source_ids": [
+            "a11-equipment-photogrammetry",
+            "a11-predeparture-photography"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-equipment-photogrammetry",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+              "title": "Pustynski and Jones: Photogrammetric Analysis of Apollo 11 Imagery"
+            },
+            {
+              "id": "a11-predeparture-photography",
+              "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
+              "title": "NASA: 50 Years Ago: Apollo 11 — The Journey Home"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/2/valid_from",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "1969-07-21T05:11:13.000Z",
+          "source_ids": [
+            "a11-report"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-report",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
+              "title": "Apollo 11 Mission Report, MSC-00171"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/5/states/2/valid_until",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "1969-07-21T17:54:00.790Z",
+          "source_ids": [
+            "a11-chronology"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-flag-left-behind",
+        "a11-flag-pose-unresolved",
+        "a11-event-time-precision"
+      ],
+      "entity_name": "Apollo 11 flag",
+      "aliases": [
+        "flag",
+        "United States flag",
+        "American flag",
+        "Stars and Stripes"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval"
+    }
+  ],
+  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

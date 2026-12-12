@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacecraft observation context · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="apollo11-observations.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/apollo11.html">Apollo 11</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Spacecraft observation context</h1><p>Upstream and archived spacecraft measurements, their coverage and quality policies, and their separation from lunar-surface inference.</p><p>This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="apollo11-observations.json">Structured records</a> · <a href="apollo11-observations.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#a11-artemis-replay-coverage">ARTEMIS replay has a bounded observation interval</a> <a href="#a11-feeds-not-surface-calibration">Observation feeds do not calibrate the surface gauges</a> <a href="#a11-noaa-quality-and-age">Active, quality and freshness have different meanings</a> <a href="#a11-noaa-upstream-context">NOAA supplies upstream spacecraft context</a></nav>
+<section id="a11-artemis-replay-coverage"><h2>ARTEMIS replay has a bounded observation interval</h2><p>The bundled ARTEMIS P1 replay supplies spacecraft field and position context only from 06:58:00 UTC inclusive to 07:00:00 UTC exclusive on 14 March 2025. It is not a lunar surface measurement and is not extrapolated to other epochs.</p>
+<p><strong>observation</strong> · source-linked</p>
+<div id="a11-artemis-replay-coverage-scope"><h3>Applicability</h3><p>Coverage is start inclusive and end exclusive. Individual sample availability also depends on native timestamps, quality and maximum-gap policy.</p>
+<p>observation-coverage · replay<br>From 2025-03-14T06:58:00Z to 2025-03-14T07:00:00Z; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The retained fixture does not establish lunar-surface accuracy or propagation uncertainty.</p>
+<h3>Limitations</h3><ul><li>No interpolation or extrapolation outside coverage.</li><li>This interval does not provide a matching spacecraft feed for the Apollo 11 scene in 1969.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-artemis-replay-coverage-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/replay/coverage</code></p>
+<blockquote>{&quot;end&quot;: &quot;2025-03-14T07:00:00Z&quot;, &quot;end_exclusive&quot;: true, &quot;start&quot;: &quot;2025-03-14T06:58:00Z&quot;}</blockquote>
+<p>Underlying sources: <a href="https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html">artemis-plasma</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+<div id="a11-artemis-replay-coverage-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/replay/location</code></p>
+<blockquote>ARTEMIS P1 / THEMIS-B spacecraft trajectory; not a lunar surface measurement.</blockquote>
+<p>Underlying sources: <a href="https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html">artemis-plasma</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+<div id="a11-artemis-replay-coverage-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/replay/selection</code></p>
+<blockquote>Newest sample at or before the scene UTC, within the series maximum gap and requested product coverage. A flagged or missing sample is unavailable, without silently backfilling an older good value. No interpolation or extrapolation outside coverage.</blockquote>
+<p>Underlying sources: <a href="https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html">artemis-plasma</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+</div></section>
+<section id="a11-feeds-not-surface-calibration"><h2>Observation feeds do not calibrate the surface gauges</h2><p>The available observation feeds provide spacecraft context. Existing temperature, argon and footprint simulations remain illustrative models; their outputs do not become measurements or calibrated lunar-surface estimates when a feed is available.</p>
+<p><strong>project-status</strong> · implementation-documented</p>
+<div id="a11-feeds-not-surface-calibration-scope"><h3>Applicability</h3><p>Applies across modes; Sandbox applies no observational feed as a measurement or calibrated forcing.</p>
+<p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. No calibrated spacecraft-to-surface observation operator is available for these extracts.</p>
+<h3>Limitations</h3><ul><li>The two-minute ARTEMIS fixture is not held-out validation of the surface models.</li><li>Future coupling needs an explicitly validated transport and observation operator.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-feeds-not-surface-calibration-evidence-1"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/observation-streams.md">docs/observation-streams.md</a><br>text: <code>(whole text)</code></p>
+<blockquote>Existing temperature, argon and footprint simulations remain illustrative models. Their values do not become observations when an external feed is available.</blockquote>
+<details><summary>Byte identity</summary><code>a58865dc34fb8444e23b89e51a0cff8c9cc9f694a993f4e155da79ea954661b8</code></details></div>
+<div id="a11-feeds-not-surface-calibration-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/3/physical_accuracy_missing_reason</code></p>
+<blockquote>These extracts supply no per-sample uncertainty and no calibrated lunar-surface observation operator. The two-minute ARTEMIS fixture contains no plasma particle distribution and is not a held-out surface-model validation.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a> · <a href="https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html">artemis-plasma</a></p>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+<div id="a11-feeds-not-surface-calibration-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/sandbox/description</code></p>
+<blockquote>Existing illustrative surface and exosphere models; no observational feed is applied as a measurement or calibrated forcing.</blockquote>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+</div></section>
+<section id="a11-noaa-quality-and-age"><h2>Active, quality and freshness have different meanings</h2><p>NOAA active selects the provider&#x27;s operational spacecraft and is not a quality flag. Nonzero flags are excluded from usable selections; zero flags are provisional, missing flags remain unassessed, and old observations remain stale even after a new retrieval.</p>
+<p><strong>project-status</strong> · implementation-documented</p>
+<div id="a11-noaa-quality-and-age-scope"><h3>Applicability</h3><p>These are declared selection policies at the inspected revision, not physical accuracy thresholds.</p>
+<p>model-capability · now<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Absent per-sample uncertainty remains unknown; operational flags do not replace it.</p>
+<h3>Limitations</h3><ul><li>A recent download cannot make an old acquisition fresh.</li><li>Zero quality flags do not establish validated science quality.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-noaa-quality-and-age-evidence-1"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/now/selection</code></p>
+<blockquote>Retain the provider-selected active spacecraft independently for each product and timestamp. Never infer quality from active. Reject conflicting duplicates or multiple active sources at one timestamp.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+<div id="a11-noaa-quality-and-age-evidence-2"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/now/quality_policy</code></p>
+<blockquote>Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+<div id="a11-noaa-quality-and-age-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html">docs/assumptions.html</a><br>text: <code>(whole text)</code></p>
+<blockquote>Current observation age expires after 900 s, independently of retrieval time.</blockquote>
+<details><summary>Byte identity</summary><code>b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde</code></details></div>
+<div id="a11-noaa-quality-and-age-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/now/uncertainty_reason</code></p>
+<blockquote>The operational JSON products do not supply a measurement uncertainty for each sample.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+</div></section>
+<section id="a11-noaa-upstream-context"><h2>NOAA supplies upstream spacecraft context</h2><p>In Now mode, NOAA solar-wind products describe upstream spacecraft observations near Earth–Sun L1. They are not propagated to the Moon and do not measure conditions at Eagle.</p>
+<p><strong>observation</strong> · source-linked</p>
+<div id="a11-noaa-upstream-context-scope"><h3>Applicability</h3><p>Stream capability and location, not a claim that a fresh measurement is currently available. Read live acquisition age and quality separately.</p>
+<p>model-capability · now<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The operational products supply no per-sample measurement uncertainty or validated propagation uncertainty.</p>
+<h3>Limitations</h3><ul><li>Availability depends on provider response and retained sample quality.</li><li>GSE vectors remain spacecraft observations; they are not a lunar surface vector map.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-noaa-upstream-context-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/now/location</code></p>
+<blockquote>Upstream spacecraft observations near Earth-Sun L1; not propagated to the Moon.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+<div id="a11-noaa-upstream-context-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json">data/environment/streams.json</a><br>json-pointer: <code>/description</code></p>
+<blockquote>Observation context, not a measured or calibrated lunar surface state.</blockquote>
+<p>Underlying sources: <a href="https://www.spaceweather.gov/products/solar-wind">noaa-swpc-rtsw</a></p>
+<details><summary>Byte identity</summary><code>da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

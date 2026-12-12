@@ -27,6 +27,7 @@ class VisitorPage(HTMLParser):
 
 def verify_links():
     pages = {f: VisitorPage(f) for d in (ROOT, TOURS, ROOT / "docs") for f in d.glob("*.html")}
+    pages.update({f: VisitorPage(f) for f in (ROOT / "knowledge").rglob("*.html")})
     for file, page in pages.items():
         for link in page.links:
             url = urlsplit(link)

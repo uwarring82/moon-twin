@@ -1,0 +1,243 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+  "entity": {
+    "id": "apollo11-surface-gauges",
+    "name": "Modeled surface gauges",
+    "aliases": [
+      "surface gauges",
+      "temperature",
+      "thermal",
+      "soil",
+      "argon",
+      "pressure",
+      "momentum flux",
+      "Diviner",
+      "LADEE"
+    ],
+    "description": "Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays."
+  },
+  "claims": [
+    {
+      "id": "a11-argon-not-ambient-pressure",
+      "entity_id": "apollo11-surface-gauges",
+      "title": "Argon momentum flux is not measured ambient pressure",
+      "statement": "The argon gauge reports equivalent surface momentum flux under a stationary local-column assumption with illustrative inventory. It is not an ambient pressure measurement at Eagle; comparison with LADEE spacecraft number density requires a transport model.",
+      "keywords": [
+        "argon",
+        "pressure",
+        "momentum flux",
+        "pPa",
+        "gauge",
+        "LADEE",
+        "NMS",
+        "surface inventory"
+      ],
+      "evidence_type": "computed",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Model definition and calibration status at the inspected revision; it does not report a real-time pressure value."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Local inventory and transport are uncalibrated; physical accuracy remains unknown."
+      },
+      "limitations": [
+        "Surface momentum flux and spacecraft number density are different observables.",
+        "A small regression tolerance on model scaling is not a pressure error bar."
+      ],
+      "evidence": [
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/5/scope",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "Stationary local column p = f N m g, with illustrative inventory N = 1e14 m^-2",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": []
+        },
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/5/physical_accuracy_missing_reason",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "Surface momentum flux and spacecraft number density are different quantities; transport and local inventory are not calibrated.",
+          "source_ids": [
+            "ladee-nms",
+            "argon"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "ladee-nms",
+              "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html",
+              "title": "LADEE Neutral Mass Spectrometer"
+            },
+            {
+              "id": "argon",
+              "url": "https://doi.org/10.1002/2015GL064120",
+              "title": "He, Ne and Ar variability with LADEE NMS"
+            }
+          ]
+        },
+        {
+          "path": "docs/assumptions.html",
+          "kind": "text",
+          "locator": "",
+          "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde",
+          "excerpt": "The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.",
+          "source_ids": [
+            "argon"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html",
+          "source_urls": [
+            {
+              "id": "argon",
+              "url": "https://doi.org/10.1002/2015GL064120",
+              "title": "He, Ne and Ar variability with LADEE NMS"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-feeds-not-surface-calibration",
+        "a11-noaa-upstream-context",
+        "a11-temperature-accuracy-unknown"
+      ],
+      "entity_name": "Modeled surface gauges",
+      "aliases": [
+        "surface gauges",
+        "temperature",
+        "thermal",
+        "soil",
+        "argon",
+        "pressure",
+        "momentum flux",
+        "Diviner",
+        "LADEE"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure"
+    },
+    {
+      "id": "a11-temperature-accuracy-unknown",
+      "entity_id": "apollo11-surface-gauges",
+      "title": "Surface temperature has no demonstrated local accuracy",
+      "statement": "The surface-temperature gauge is an uncalibrated model. No Diviner product has yet been fitted or independently used to validate its temperature accuracy; numerical convergence checks do not supply that accuracy.",
+      "keywords": [
+        "temperature",
+        "thermal",
+        "Diviner",
+        "accuracy",
+        "calibration",
+        "soil",
+        "gauge",
+        "Kelvin"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Calibration status of the current single-capacitance model; the selected UTC controls a simulation, not an in situ thermometer."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Physical temperature accuracy is unknown; no measured error bar is assigned."
+      },
+      "limitations": [
+        "A valid Diviner comparison must match instrument channel, footprint, geometry and time.",
+        "Numerical sensitivity and physical measurement accuracy are separate assessments."
+      ],
+      "evidence": [
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/4/physical_accuracy_missing_reason",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "No Diviner product has yet been fitted or independently validated; the numerical tolerances do not describe measurement accuracy.",
+          "source_ids": [
+            "diviner"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "diviner",
+              "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+              "title": "LRO Diviner RDR and gridded products"
+            }
+          ]
+        },
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/4/observation_operator",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "Future: radiance per instrument channel integrated over actual footprint, geometry and time",
+          "source_ids": [
+            "diviner"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "diviner",
+              "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+              "title": "LRO Diviner RDR and gridded products"
+            }
+          ]
+        },
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/4/status",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "uncalibrated-model",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-feeds-not-surface-calibration",
+        "a11-argon-not-ambient-pressure",
+        "a11-b002-physical-accuracy-unknown"
+      ],
+      "entity_name": "Modeled surface gauges",
+      "aliases": [
+        "surface gauges",
+        "temperature",
+        "thermal",
+        "soil",
+        "argon",
+        "pressure",
+        "momentum flux",
+        "Diviner",
+        "LADEE"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown"
+    }
+  ],
+  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

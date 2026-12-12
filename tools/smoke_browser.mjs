@@ -73,8 +73,9 @@ async function checkReadingPage(name, heading) {
     await Promise.all([...document.images].map(image => image.decode()));
   })()`);
   // Human reading paths must not silently open unrendered Markdown on Pages.
+  // Explicit alternate-format downloads are a separate machine-access path.
   assert(await run(`[...document.querySelectorAll('main a, header a')].every(a =>
-    a.origin !== location.origin || !a.pathname.endsWith('.md'))`), name+' links to raw Markdown');
+    a.origin !== location.origin || !a.pathname.endsWith('.md') || a.hasAttribute('download'))`), name+' links to raw Markdown');
   for (const [view,width,height,mobile] of [['desktop',1280,900,false],['mobile',390,844,true]]) {
     await metrics(width,height,mobile);
     await run('scrollTo(0,0); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
@@ -192,6 +193,31 @@ try {
     await writeFile(process.env.MOON_SITE_SCREENSHOT,Buffer.from(shot.data,'base64'));
   }
   await checkReadingPage('home','The Moon,layer by layer.');
+  await followLink('a[href="knowledge/index.html"]','knowledge/index.html');
+  await checkReadingPage('knowledge','Explore the evidence');
+  const knowledge = await run(`(async () => {
+    const manifest = await (await fetch('manifest.json')).json();
+    const graph = await (await fetch('graph.jsonld')).json();
+    return {snapshot:manifest.snapshot_id,claims:manifest.counts.claims,
+      entities:manifest.counts.entities,graphClaims:graph['@graph'].filter(node=>node['@type']==='Claim').length};
+  })()`);
+  assert.equal(knowledge.claims,21);
+  assert.equal(knowledge.entities,6);
+  assert.equal(knowledge.graphClaims,knowledge.claims);
+  assert(knowledge.snapshot.startsWith('sha256:'));
+  await followLink('a[href="entities/apollo11-flag.html"]','knowledge/entities/apollo11-flag.html');
+  await checkReadingPage('knowledge-flag','Apollo 11 flag');
+  const flagEvidence = await run(`(async () => {
+    const entity = await (await fetch('apollo11-flag.json')).json();
+    const claim = entity.claims.find(row=>row.id==='a11-flag-pose-unresolved');
+    return {snapshot:entity.snapshot_id,uncertainty:claim.uncertainty.status,
+      limitations:claim.limitations.length,evidence:claim.evidence.length,
+      visible:document.getElementById(claim.id).textContent.includes(claim.statement)};
+  })()`);
+  assert.equal(flagEvidence.snapshot,knowledge.snapshot);
+  assert.equal(flagEvidence.uncertainty,'unknown');
+  assert(flagEvidence.limitations>0 && flagEvidence.evidence>0 && flagEvidence.visible);
+  await followLink('header nav a[href="../../index.html"]','index.html');
   await followLink('header nav a[href="docs/model-guide.html"]','docs/model-guide.html');
   await checkReadingPage('model-guide','How Moon Twin works');
   await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
