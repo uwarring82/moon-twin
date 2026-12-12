@@ -131,8 +131,16 @@
       "sha256": "1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396"
     },
     {
+      "path": "benchmarks/results/2026-12-12-apollo11-photo-svd.json",
+      "sha256": "13e889b5b260f078aed5d0f6bc78f0d1b5c3d1024234ea5ee4c9194924320a30"
+    },
+    {
+      "path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+      "sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b"
+    },
+    {
       "path": "benchmarks/results/2026-12-12-apollo11-photo.md",
-      "sha256": "7f6dc392f0cdc438f6bed83a90ced788f36cd324e4e114d6bd2c06c19fdc1a93"
+      "sha256": "2955679ce59018eead1e3006b101a60ed838a3c7976d31c8d69abac8791f6337"
     },
     {
       "path": "benchmarks/results/2026-12-12-baseline.json",
@@ -3165,11 +3173,11 @@
       }
     },
     {
-      "id": "benchmarks/results/2026-12-12-apollo11-photo.md",
-      "path": "benchmarks/results/2026-12-12-apollo11-photo.md",
-      "sha256": "7f6dc392f0cdc438f6bed83a90ced788f36cd324e4e114d6bd2c06c19fdc1a93",
-      "size_bytes": 3496,
-      "media_type": "text/markdown",
+      "id": "benchmarks/results/2026-12-12-apollo11-photo-svd.json",
+      "path": "benchmarks/results/2026-12-12-apollo11-photo-svd.json",
+      "sha256": "13e889b5b260f078aed5d0f6bc78f0d1b5c3d1024234ea5ee4c9194924320a30",
+      "size_bytes": 1871,
+      "media_type": "application/json",
       "source_ids": [],
       "native_metadata": [],
       "units": [],
@@ -3184,6 +3192,107 @@
         "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
         "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-12-apollo11-photo.json",
+      "path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+      "sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b",
+      "size_bytes": 115141,
+      "media_type": "application/json",
+      "source_ids": [
+        "a11-equipment-photogrammetry",
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer",
+        "a11-jsc-image-terms",
+        "a11-photo-5950-jsc",
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
+        "url-31e225e896104ad78d47",
+        "url-674200ede58b65cd955b",
+        "url-ad9c303e29d0087ce944",
+        "url-e472dbf9592115f9654b",
+        "url-e92609346e349667d19d"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+          "pointer": "/sha256",
+          "is_based_on": [
+            "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+            "benchmarks/fixtures/time/v1/manifest.json"
+          ],
+          "record": {
+            "source_commit": "c5d05b14a3c221d5082608fa5e6e17346934b37f",
+            "dirty": false,
+            "generated_at_utc": "2026-12-12T14:48:49.098Z",
+            "input_hashes": {
+              "benchmarks/cases/B008.json": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+              "benchmarks/fixtures/apollo11-photographs/v1/manifest.json": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0",
+              "benchmarks/fixtures/apollo11-photographs/v1/annotations.json": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856",
+              "docs/apollo11-photographic-protocol.md": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222",
+              "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+              "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+              "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+              "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json": "60f8383505329b237fc597b1a68a40f3dd158b2e9db82a251638aeb4dd3be484",
+              "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+              "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e",
+              "benchmarks/photographic-case.mjs": "e9b3cb0cf198a39c39ffd9970c64dab137b63b281ad977646a2987e2119a7a94",
+              "benchmarks/photographic.mjs": "56bbc4dd56cf4ccdc62ae97351837cf02a715c45e4afc9768a148b9bf2b37b47",
+              "benchmarks/photographic-layout.mjs": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c",
+              "explorer/vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+              "benchmarks/references.json": "1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396",
+              "benchmarks/run.mjs": "bd88af1814677094b9a694b58672141ee11715c93ed3691fb7d16b8eb0b1ae35",
+              "benchmarks/horizons.mjs": "0bbf3ae85ec42d7725362956363317efda78194c1cab7e21e3e0fe8af4184348",
+              "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+              "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+              "benchmarks/clock.mjs": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346",
+              "benchmarks/fixtures/time/v1/manifest.json": "c3f422328a252b1fd559e9ccce0a77b36ce75570b3d4a088a007687fa507b6f8",
+              "benchmarks/fixtures/time/v1/UTC-TAI.history": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+              "explorer/ephemeris.mjs": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+              "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+              "explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+              "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85"
+            },
+            "comparison_kind": "observational_planar_diagnostic",
+            "hash_scope": "Historical executed-source hashes at source_commit, not assertions about today's source files."
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-12-apollo11-photo.md",
+      "path": "benchmarks/results/2026-12-12-apollo11-photo.md",
+      "sha256": "2955679ce59018eead1e3006b101a60ed838a3c7976d31c8d69abac8791f6337",
+      "size_bytes": 3841,
+      "media_type": "text/markdown",
+      "source_ids": [
+        "url-c5ee04588e3bb6e8a15a"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
       }
     },
     {

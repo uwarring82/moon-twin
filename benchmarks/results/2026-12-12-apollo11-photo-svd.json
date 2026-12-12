@@ -1,0 +1,54 @@
+{
+  "purpose": "Numerical solver cross-check only; no new observation or physical validation.",
+  "input_report_sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b",
+  "script_sha256": "04c677721bb68058322d922a041a8e8195f4a6a10ef18c10e9757aadc5852b91",
+  "python_version": "3.12.16",
+  "numpy_version": "2.3.5",
+  "method": "Hartley coordinate normalization; homogeneous 8x9 DLT; full LAPACK SVD nullspace; denormalization.",
+  "controls": 4,
+  "checks": 12,
+  "matrix": [
+    [
+      728.6223623092063,
+      -3.9506493180599924,
+      2066.3616812207474
+    ],
+    [
+      522.8019751224444,
+      928.6841157005827,
+      1488.4413442934763
+    ],
+    [
+      0.1929082558813291,
+      0.266837243183469,
+      1.0
+    ]
+  ],
+  "design_singular_values": [
+    4.802311485868465,
+    3.4843222173335646,
+    2.3384794713351225,
+    2.2671791709185074,
+    1.8716234239101939,
+    1.6369561546452385,
+    1.1757651401495015,
+    0.3244684483323019
+  ],
+  "rms_px": 26.686454108563346,
+  "max_px": 53.773427212513425,
+  "mean_residual_px": [
+    -6.016341961139915,
+    9.821565722219248
+  ],
+  "normalization_length_px": 648.2150200748521,
+  "rms_panel_fraction": 0.04116913876121191,
+  "max_control_reprojection_error_px": 5.084229945850415e-13,
+  "max_matrix_element_delta_from_javascript": 1.1254996934439987e-11,
+  "max_check_coordinate_delta_from_javascript_px": 6.821210263296962e-13,
+  "max_residual_component_delta_from_javascript_px": 6.821210263296962e-13,
+  "rms_delta_from_javascript_px": 6.750155989720952e-14,
+  "max_delta_from_javascript_px": 3.765876499528531e-13,
+  "agreement_tolerance_px": 1e-08,
+  "tolerance_scope": "Numerical implementation agreement only, not a physical uncertainty or accuracy criterion.",
+  "unchanged_inputs": "No optimization, annotation changes, model changes, outlier removal or selection changes."
+}

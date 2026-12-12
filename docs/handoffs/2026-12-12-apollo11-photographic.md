@@ -71,3 +71,5 @@ The retained result is generated from a clean source commit before the final rep
 4. State the next model hypothesis and evaluation rule before fitting. Keep the current baseline and designate new checking evidence. These disclosed feature coordinates are now development evidence.
 
 Full scene registration, shadows, radiometry, instrument attitude, footprint covariance and present condition remain separate open questions. This increment improves testability and traceability; it supplies no new calibrated surface coordinates or instrument-operating claim.
+
+Executed from clean source revision [`c5d05b1`](https://github.com/uwarring82/moon-twin/commit/c5d05b14a3c221d5082608fa5e6e17346934b37f), Node v24.24.0. The independent cross-check used NumPy 2.3.5; its maximum predicted-coordinate difference from the JavaScript result is 6.82 × 10⁻¹³ px. That is numerical agreement, not image accuracy.
