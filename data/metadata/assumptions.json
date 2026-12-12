@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "45e9b2ce2767a1c47039a077f7367d42062d70331554b91a7a2bb26adb9aa074"
+      "sha256": "1500e300396d33938f1c051e52b4e24233fd2fa7993724dc5a3f55a77ff16323"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "f512a3c7ba49089c8d9cbe1ef95f8082123f87bc41e6d9eb65a686e0cd7814cb"
+      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -1760,7 +1760,8 @@
         {
           "title": "Equipment seating · derived display correction",
           "paragraphs": [
-            "TV/reflector feet and the PSEP blanket sample the existing display terrain. PSEP’s rigid hardware receives the minimum nonnegative vertical lift needed to keep its vertices above that surface; panel lengths and angles are preserved, and support feet meet the ground. The lift is derived in metres from the specific mesh and terrain, recorded as terrainSeatingLiftM, and is not an observational equipment-height or tilt estimate. Fine contact geometry remains unvalidated. Seating policy · Derived correction · Actual-terrain clearance check"
+            "TV/reflector feet and the PSEP blanket sample the existing display terrain. PSEP’s rigid hardware receives the minimum nonnegative vertical lift needed to keep its vertices above that surface; panel lengths and angles are preserved, and support feet meet the ground. The lift is derived in metres from the specific mesh and terrain, recorded as terrainSeatingLiftM, and is not an observational equipment-height or tilt estimate. Fine contact geometry remains unvalidated. Seating policy · Derived correction · Actual-terrain clearance check",
+            "The engineering archive survey records additional candidate dimensions, component definitions and configuration conflicts in a separate source register. They have not been applied to these production parameters. Preserve this baseline when evaluating future revisions; original design documents alone do not validate the deployed mesh."
           ],
           "parameters": [],
           "links": [
@@ -1778,6 +1779,16 @@
               "href": "../tools/check_equipment.mjs",
               "label": "Actual-terrain clearance check",
               "path": "tools/check_equipment.mjs"
+            },
+            {
+              "href": "apollo11-engineering.html",
+              "label": "engineering archive survey",
+              "path": "docs/apollo11-engineering.html"
+            },
+            {
+              "href": "../data/engineering/apollo11/registry.json",
+              "label": "separate source register",
+              "path": "data/engineering/apollo11/registry.json"
             }
           ],
           "id": "optics:2bb7f1409624",
@@ -1785,7 +1796,9 @@
           "repository_links": [
             "data/models/apollo11-equipment/manifest.json",
             "explorer/equipment.mjs",
-            "tools/check_equipment.mjs"
+            "tools/check_equipment.mjs",
+            "docs/apollo11-engineering.html",
+            "data/engineering/apollo11/registry.json"
           ]
         },
         {
@@ -2143,6 +2156,16 @@
           "href": "../tools/check_equipment.mjs",
           "label": "Actual-terrain clearance check",
           "path": "tools/check_equipment.mjs"
+        },
+        {
+          "href": "apollo11-engineering.html",
+          "label": "engineering archive survey",
+          "path": "docs/apollo11-engineering.html"
+        },
+        {
+          "href": "../data/engineering/apollo11/registry.json",
+          "label": "separate source register",
+          "path": "data/engineering/apollo11/registry.json"
         },
         {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",

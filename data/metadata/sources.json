@@ -12,11 +12,11 @@
     },
     {
       "path": "HANDOFF.md",
-      "sha256": "f06297e47acc544f569d53eb2a2f9ad49ec8c9a09903cef6e9a3df9871c1b7f6"
+      "sha256": "c7f2fcc2fe5aaf1e7b8a391eb0b22be554402d4cea99939b10ef7562fdc9aaf7"
     },
     {
       "path": "README.md",
-      "sha256": "22354e642549bff6c01a4d1ab8a6d6498b964ecd85753a3fae5c4d3f14d05706"
+      "sha256": "2a21435d7090e48e347241de0baa98edd279fa8c952cdf1ddc1bf10a08954a1f"
     },
     {
       "path": "archive/moonshots/apollo/DOSSIER.md",
@@ -211,6 +211,14 @@
       "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408"
     },
     {
+      "path": "data/engineering/apollo11/README.md",
+      "sha256": "f6b449ad9ca49b7d43adfeedf9c17f6092a77587a7f63e2c1fb1092236e069a9"
+    },
+    {
+      "path": "data/engineering/apollo11/registry.json",
+      "sha256": "75881fe8701ddb4f26796c3033225d45974bcf07efdd6ac475fa12a97a1f209f"
+    },
+    {
       "path": "data/environment/artemis-p1-field.json",
       "sha256": "18d54e8f3489bfe334fe0232ea586ea6e6064cd051c14bef0fe89d513ba8762e"
     },
@@ -316,7 +324,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "45e9b2ce2767a1c47039a077f7367d42062d70331554b91a7a2bb26adb9aa074"
+      "sha256": "1500e300396d33938f1c051e52b4e24233fd2fa7993724dc5a3f55a77ff16323"
     },
     {
       "path": "data/terrain/grids.json",
@@ -343,8 +351,12 @@
       "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a"
     },
     {
+      "path": "docs/apollo11-engineering.html",
+      "sha256": "0249b5e6bb569fa2fa75aed5dc5e2f3a0413b1dd1abbca761dab5f254bb4a058"
+    },
+    {
       "path": "docs/apollo11-equipment.html",
-      "sha256": "f0353de0a598f6a34b226109a1ada9a87d86dee88d1aeef16d07f26870f2cf13"
+      "sha256": "f2d7cf3228a6b23cac9e6b115ab5ef02d6445c63da03f90f92d14e97472df6b7"
     },
     {
       "path": "docs/apollo11-equipment.md",
@@ -356,7 +368,7 @@
     },
     {
       "path": "docs/apollo11-photographic.html",
-      "sha256": "cb71bddc01ac914c9b5fc95a345220b36a07a432f2b23e2e9e654f5b456caf33"
+      "sha256": "f85160ab999516d599340a5712ac04a13c09c919290ff781e95c1e8d3e717fe0"
     },
     {
       "path": "docs/apollo11-registration.md",
@@ -368,11 +380,11 @@
     },
     {
       "path": "docs/apollo11.html",
-      "sha256": "81fe62ef09f7d302c412a9b7a0652129342e71191d38fd94dd09f531b3f9fc6d"
+      "sha256": "6351c85f96ce138e07964d7b4c9483dcd8a509c41746fd0762bde34e8c720410"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "f512a3c7ba49089c8d9cbe1ef95f8082123f87bc41e6d9eb65a686e0cd7814cb"
+      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -381,6 +393,10 @@
     {
       "path": "docs/fair.md",
       "sha256": "d2be0ac0e3d347b6263e25ea45763da4313d2a98b23f938460d32dd0b7e67700"
+    },
+    {
+      "path": "docs/handoffs/2026-12-12-apollo11-engineering.md",
+      "sha256": "06960d351af8dfabc17665d7e2aad31c02dd7fa3bfa863edf4fa5442a787e53e"
     },
     {
       "path": "docs/handoffs/2026-12-12-apollo11-equipment.md",
@@ -741,7 +757,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 185,
+          "line": 186,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
           "context": "repository_reference"
         },
@@ -808,6 +824,988 @@
       }
     },
     {
+      "id": "a11-engineering-equip-debrief-apollo11",
+      "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-debrief-apollo11",
+          "category": "apollo11-engineering",
+          "publisher": "NASA Mission Operations Branch, Flight Crew Support Division; Apollo 11 crew",
+          "product": "Apollo 11 Technical Crew Debriefing, Volumes 1 and 2",
+          "evidence": "primary_postflight_crew_debriefing_transcription",
+          "coverage_and_use": "Primary crew descriptions of actual television operation and equipment jettison; useful for reconciling planned inventory dispositions.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Crew testimony is not a surveyed object map.",
+          "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1363,
+          "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1397,
+          "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 119,
+          "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 55,
+          "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Mission Operations Branch, Flight Crew Support Division; Apollo 11 crew",
+      "title": "Apollo 11 Technical Crew Debriefing, Volumes 1 and 2",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-flag-nasa-cr-188251",
+      "url": "https://ntrs.nasa.gov/citations/19940008327",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-flag-nasa-cr-188251",
+          "category": "apollo11-engineering",
+          "publisher": "Anne M. Platoff, Hernandez Engineering, Inc., for NASA",
+          "product": "Where No Flag Has Gone Before: Political and Technical Aspects of Placing a Flag on the Moon",
+          "evidence": "engineering_history_with_original_drawing_reproductions",
+          "coverage_and_use": "Apollo 11-specific design narrative and 1969 component photographs are useful. The original drawing appendix includes a January 1970 authorization and cannot automatically be treated as Apollo 11 flight geometry.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Nominal fabric dimensions are not the visible deployed width or height; folds and incomplete crossbar extension matter.",
+          "url": "https://ntrs.nasa.gov/citations/19940008327"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1179,
+          "url": "https://ntrs.nasa.gov/citations/19940008327",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1242,
+          "url": "https://ntrs.nasa.gov/citations/19940008327",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 117,
+          "url": "https://ntrs.nasa.gov/citations/19940008327",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 60,
+          "url": "https://ntrs.nasa.gov/citations/19940008327",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Anne M. Platoff, Hernandez Engineering, Inc., for NASA",
+      "title": "Where No Flag Has Gone Before: Political and Technical Aspects of Placing a Flag on the Moon",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-preflight-m932",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-preflight-m932",
+          "category": "apollo11-engineering",
+          "publisher": "NASA Office of Manned Space Flight, Apollo Program Office",
+          "product": "Apollo 11 (AS-506) Mission Operation Report",
+          "evidence": "prelaunch_mission_plan_with_planned_disposal_inventory",
+          "coverage_and_use": "The often-cited Loose Equipment Left on Lunar Surface table belongs to the 24 June 1969 prelaunch report. It is not a postflight inventory.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. The scanned title/table must not be relabeled as an actual postflight inventory.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1463,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1502,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 121,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Office of Manned Space Flight, Apollo Program Office",
+      "title": "Apollo 11 (AS-506) Mission Operation Report",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-returned-eagle",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-returned-eagle",
+          "category": "apollo11-engineering",
+          "publisher": "Apollo Lunar Surface Journal compilation by Eric Jones, Ulli Lotzmann, Ken Glover and Allan Needell, incorporating National Air and Space Museum conservation evidence",
+          "product": "Lunar Surface Flown Apollo 11 Artifacts from the Neil Armstrong Estate",
+          "evidence": "conserved_flight_artifact_provenance_and_return_reconciliation",
+          "coverage_and_use": "Identifies actual Eagle equipment returned to Earth, overriding assumptions that every nominally disposable lunar camera or small component remained at Tranquility Base.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. A return-provenance source, not a dimensioned manufacturing drawing set.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1413,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1447,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 120,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 55,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Apollo Lunar Surface Journal compilation by Eric Jones, Ulli Lotzmann, Ken Glover and Allan Needell, incorporating National Air and Space Museum conservation evidence",
+      "title": "Lunar Surface Flown Apollo 11 Artifacts from the Neil Armstrong Estate",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-stowage-apollo11",
+      "url": "https://transcription.si.edu/projects/air-and-space/7825",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-stowage-apollo11",
+          "category": "apollo11-engineering",
+          "publisher": "NASA; original records held by the Smithsonian National Air and Space Museum Archives",
+          "product": "Apollo 11 As Flown Composite Stowage List",
+          "evidence": "launch_configuration_and_planned_transfer_inventory",
+          "coverage_and_use": "Mission-specific part numbers and storage/transfer assignments. Smithsonian states that as-flown lists were prepared at launch and included intended transfers; the label is not a complete postflight audit.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Not a complete postflight disposal audit; reconcile against crew debriefing, photographs and conserved returned artifacts.",
+          "url": "https://transcription.si.edu/projects/air-and-space/7825"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1259,
+          "url": "https://transcription.si.edu/projects/air-and-space/7825",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 118,
+          "url": "https://transcription.si.edu/projects/air-and-space/7825",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 39,
+          "url": "https://transcription.si.edu/projects/air-and-space/7825",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA; original records held by the Smithsonian National Air and Space Museum Archives",
+      "title": "Apollo 11 As Flown Composite Stowage List",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-tools-jsc-23454",
+      "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-tools-jsc-23454",
+          "category": "apollo11-engineering",
+          "publisher": "Judith Haley Allton, Lockheed Engineering and Science Company, for NASA Johnson Space Center",
+          "product": "Catalog of Apollo Lunar Surface Geological Sampling Tools and Containers",
+          "evidence": "retrospective_engineering_catalog_with_drawings_and_mission_tables",
+          "coverage_and_use": "Use Apollo 11 Table 2 and mission-specific early-tool descriptions. The catalog also includes later drills, rover sampling tools, larger drive tubes and redesigned tools that do not belong at Apollo 11.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Repository lists a 111.18 MB PDF; that full file was not downloaded or hashed. PDF page indices are therefore deliberately null.",
+          "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1112,
+          "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1162,
+          "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 116,
+          "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Judith Haley Allton, Lockheed Engineering and Science Company, for NASA Johnson Space Center",
+      "title": "Catalog of Apollo Lunar Surface Geological Sampling Tools and Containers",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-equip-tv-manual-1968",
+      "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-equip-tv-manual-1968",
+          "category": "apollo11-engineering",
+          "publisher": "Westinghouse Defense and Space Center, Aerospace Division, for NASA Manned Spacecraft Center",
+          "product": "Apollo Lunar Television Camera Operations Manual",
+          "evidence": "original_contractor_operations_manual_with_dimensioned_outlines",
+          "coverage_and_use": "Monochrome lunar television system. Manual camera part 607R962 matches the Apollo 11 stowage list. Generic accessories must be filtered against the flown inventory; this is not the later color television or rover camera.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Selected engineering pages inspected; not a complete manufacturing drawing set or a certification of the exact flight unit.",
+          "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1032,
+          "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1095,
+          "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 115,
+          "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Westinghouse Defense and Space Center, Aerospace Division, for NASA Manned Spacecraft Center",
+      "title": "Apollo Lunar Television Camera Operations Manual",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-ldw280-54000-b-s3-f1",
+      "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-ldw280-54000-b-s3-f1",
+          "category": "apollo11-engineering",
+          "publisher": "Grumman Aircraft Engineering Corporation",
+          "product": "LM assembly drawing, revision B, sheet 3, frame 1",
+          "evidence": "original_engineering_drawing_scan",
+          "coverage_and_use": "Virtual AGC tentatively labels the drawing family LM-4 through LM-9 with a question mark. Exact LM-5 as-flown assembly dash number and revision effectivity have not been established.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Incomplete sheet/frame coverage.",
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html"
+        },
+        {
+          "id": "a11-engineering-lm-sk17-51-34-lm4",
+          "category": "apollo11-engineering",
+          "publisher": "Grumman engineering drawing; community-hosted scan",
+          "product": "LM-4 descent-stage structure",
+          "evidence": "original_assembly_drawing_scan",
+          "coverage_and_use": "The drawing explicitly identifies LM-4, not Apollo 11 LM-5. Use for assembly relationships and drawing cross-references pending applicability checks.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Explicit LM-4 configuration.",
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 242,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 273,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 299,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 330,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 104,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 105,
+          "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Grumman Aircraft Engineering Corporation",
+      "title": "LM assembly drawing, revision B, sheet 3, frame 1",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-lm5-structures-handout",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-lm5-structures-handout",
+          "category": "apollo11-engineering",
+          "publisher": "NASA Manned Spacecraft Center, Flight Control Division training context; individual drawing authorship not fully established",
+          "product": "Lunar Module Structures Handout LM-5",
+          "evidence": "training_drawing_handout",
+          "coverage_and_use": "Explicitly prepared for the LM-5 structures course. Assembly and deployment illustrations are mission-specific training evidence, not an as-flown manufacturing release.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. NASA-hosted PDF returned 404; the Apollo Journals copy was downloaded and hashed.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 57,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 144,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 102,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 38,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Manned Spacecraft Center, Flight Control Division training context; individual drawing authorship not fully established",
+      "title": "Lunar Module Structures Handout LM-5",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-nara-rg255-inventory",
+      "url": "https://www.ibiblio.org/apollo/QuestForInfo.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-nara-rg255-inventory",
+          "category": "apollo11-engineering",
+          "publisher": "US National Archives and Records Administration",
+          "product": "Preliminary Inventory of the Records of the National Aeronautics and Space Administration, RG 255",
+          "evidence": "archival_finding_aid",
+          "coverage_and_use": "Identifies Apollo drawing and stowage holdings. Does not itself establish a component dimension or LM-5 flight effectivity.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. The date records the consulted page footer, not a date of the original Apollo drawings.",
+          "url": "https://www.ibiblio.org/apollo/QuestForInfo.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 354,
+          "url": "https://www.ibiblio.org/apollo/QuestForInfo.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 106,
+          "url": "https://www.ibiblio.org/apollo/QuestForInfo.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "US National Archives and Records Administration",
+      "title": "Preliminary Inventory of the Records of the National Aeronautics and Space Administration, RG 255",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-nasa-tn-d-6850",
+      "url": "https://ntrs.nasa.gov/citations/19720018253",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-nasa-tn-d-6850",
+          "category": "apollo11-engineering",
+          "publisher": "William F. Rogers; NASA Manned Spacecraft Center",
+          "product": "Apollo Experience Report: Lunar Module Landing Gear Subsystem",
+          "evidence": "government_engineering_experience_report",
+          "coverage_and_use": "Covers development and flight experience through Apollo 11, with specific LM-5 landed-gear estimates. Development/test configurations must be distinguished from final hardware.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Includes development and test hardware as well as final configuration.",
+          "url": "https://ntrs.nasa.gov/citations/19720018253"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 162,
+          "url": "https://ntrs.nasa.gov/citations/19720018253",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 225,
+          "url": "https://ntrs.nasa.gov/citations/19720018253",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 103,
+          "url": "https://ntrs.nasa.gov/citations/19720018253",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 37,
+          "url": "https://ntrs.nasa.gov/citations/19720018253",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "William F. Rogers; NASA Manned Spacecraft Center",
+      "title": "Apollo Experience Report: Lunar Module Landing Gear Subsystem",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-purdue-lm5-handbook",
+      "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-purdue-lm5-handbook",
+          "category": "apollo11-engineering",
+          "publisher": "Apollo/Grumman operations handbook; held in the Neil A. Armstrong papers at Purdue University",
+          "product": "Apollo Operations Handbook, Lunar Module 5, Volume 1 Subsystem Data",
+          "evidence": "archival_manual_holding",
+          "coverage_and_use": "Archive catalogue explicitly identifies an LM-5 Volume 1 manual dated 30 October 1968. No pages of this particular item were inspected.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Catalogue lead only; no dimension or figure claims are drawn from uninspected contents.",
+          "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 411,
+          "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 437,
+          "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 107,
+          "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 39,
+          "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Apollo/Grumman operations handbook; held in the Neil A. Armstrong papers at Purdue University",
+      "title": "Apollo Operations Handbook, Lunar Module 5, Volume 1 Subsystem Data",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-lm-virtual-agc-drawing-archive",
+      "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-lm-virtual-agc-drawing-archive",
+          "category": "apollo11-engineering",
+          "publisher": "Virtual AGC digitization project, Ronald Burkey and contributors; underlying drawings by Grumman and suppliers",
+          "product": "Virtual AGC electrical/mechanical drawing archive: Lunar Module collection",
+          "evidence": "archive_index",
+          "coverage_and_use": "Index spans lunar-module flight vehicles, prototypes and test articles. Applicability must be established separately for each drawing revision and assembly.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Partial digitization, not a verified complete LM engineering archive.",
+          "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 452,
+          "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 486,
+          "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 108,
+          "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 35,
+          "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Virtual AGC digitization project, Ronald Burkey and contributors; underlying drawings by Grumman and suppliers",
+      "title": "Virtual AGC electrical/mechanical drawing archive: Lunar Module collection",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-apollo11-sp214",
+      "url": "https://ntrs.nasa.gov/citations/19700000726",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-apollo11-sp214",
+          "category": "apollo11-engineering",
+          "publisher": "NASA; chapter 7 Laser Ranging Retroreflector investigator team",
+          "product": "Apollo 11 Preliminary Science Report",
+          "evidence": "mission_science_report",
+          "coverage_and_use": "Chapter 7 distinguishes flight hardware and lunar-deployed hardware and reports optical/mechanical details.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Flight photograph is a topology/applicability cross-check, not a basis for dimensions inferred from image pixels.",
+          "url": "https://ntrs.nasa.gov/citations/19700000726"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 868,
+          "url": "https://ntrs.nasa.gov/citations/19700000726",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 915,
+          "url": "https://ntrs.nasa.gov/citations/19700000726",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 113,
+          "url": "https://ntrs.nasa.gov/citations/19700000726",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA; chapter 7 Laser Ranging Retroreflector investigator team",
+      "title": "Apollo 11 Preliminary Science Report",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-easep-crew",
+      "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-easep-crew",
+          "category": "apollo11-engineering",
+          "publisher": "General Electric Company, Apollo Systems Department, for NASA Manned Spacecraft Center",
+          "product": "EASEP Handbook for Apollo 11 Flight Crew",
+          "evidence": "crew_operations_handbook",
+          "coverage_and_use": "Apollo 11 crew procedures and nominal deployment constraints; pictured instruments explicitly labeled training units.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Training-unit geometry and finish cannot establish flight-specific details.",
+          "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 789,
+          "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 852,
+          "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 112,
+          "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "General Electric Company, Apollo Systems Department, for NASA Manned Spacecraft Center",
+      "title": "EASEP Handbook for Apollo 11 Flight Crew",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-easep-mt01",
+      "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-easep-mt01",
+          "category": "apollo11-engineering",
+          "publisher": "The Bendix Corporation, Aerospace Systems Division, for NASA Manned Spacecraft Center",
+          "product": "Early Apollo Scientific Experiments Package (EASEP) Flight System Familiarization Manual",
+          "evidence": "contemporary_familiarization_manual",
+          "coverage_and_use": "Apollo 11 EASEP dimensions and assembly descriptions; some illustrations depict handling or training hardware.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Nominal preflight specifications, not as-built metrology.",
+          "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 503,
+          "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 638,
+          "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 109,
+          "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "The Bendix Corporation, Aerospace Systems Division, for NASA Manned Spacecraft Center",
+      "title": "Early Apollo Scientific Experiments Package (EASEP) Flight System Familiarization Manual",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-mccullough-sp282",
+      "url": "https://ntrs.nasa.gov/citations/19720005764",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-mccullough-sp282",
+          "category": "apollo11-engineering",
+          "publisher": "John E. McCullough, Arthur D. Little, Inc.; NASA Fifth Aerospace Mechanisms Symposium",
+          "product": "The Apollo 11 Laser Ranging Retro-Reflector Array",
+          "evidence": "original_mechanical_design_paper",
+          "coverage_and_use": "Designer describes the Apollo 11 array and its panel, reflector mounts and pallet interface.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Stock dimensions are not a finished-part tolerance drawing.",
+          "url": "https://ntrs.nasa.gov/citations/19720005764"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 655,
+          "url": "https://ntrs.nasa.gov/citations/19720005764",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 110,
+          "url": "https://ntrs.nasa.gov/citations/19720005764",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 37,
+          "url": "https://ntrs.nasa.gov/citations/19720005764",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "John E. McCullough, Arthur D. Little, Inc.; NASA Fifth Aerospace Mechanisms Symposium",
+      "title": "The Apollo 11 Laser Ranging Retro-Reflector Array",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-thermal-d6738",
+      "url": "https://ntrs.nasa.gov/citations/19720013192",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-thermal-d6738",
+          "category": "apollo11-engineering",
+          "publisher": "Robert S. Harris, Jr., NASA Manned Spacecraft Center",
+          "product": "Apollo Experience Report: Thermal Design of Apollo Lunar Surface Experiments Package",
+          "evidence": "nasa_experience_report",
+          "coverage_and_use": "Appendix explicitly covers Apollo 11 EASEP; main report concerns later ALSEP designs.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. Use the EASEP appendix only for Apollo 11 geometry.",
+          "url": "https://ntrs.nasa.gov/citations/19720013192"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 726,
+          "url": "https://ntrs.nasa.gov/citations/19720013192",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 773,
+          "url": "https://ntrs.nasa.gov/citations/19720013192",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 111,
+          "url": "https://ntrs.nasa.gov/citations/19720013192",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 37,
+          "url": "https://ntrs.nasa.gov/citations/19720013192",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Robert S. Harris, Jr., NASA Manned Spacecraft Center",
+      "title": "Apollo Experience Report: Thermal Design of Apollo Lunar Surface Experiments Package",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-engineering-science-unt-lrrr2345724",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
+      "catalogue_entries": [
+        {
+          "id": "a11-engineering-science-unt-lrrr2345724",
+          "category": "apollo11-engineering",
+          "publisher": "D. Nowah; Bendix Corporation, Aerospace Systems Division; LPI Library/UNT archive",
+          "product": "Leveling Leg Assembly",
+          "evidence": "archival_fabrication_drawing_catalog_record",
+          "coverage_and_use": "Post-Apollo 11 LRRR drawing; catalog does not establish Apollo 11 flight applicability.",
+          "limitation": "Candidate evidence only; no geometry changed. Exact locators, scan hashes, applicability and rights: data/engineering/apollo11/registry.json. 1970 date is after Apollo 11.",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 972,
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 114,
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 36,
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "D. Nowah; Bendix Corporation, Aerospace Systems Division; LPI Library/UNT archive",
+      "title": "Leveling Leg Assembly",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "a11-equipment-photogrammetry",
       "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
       "catalogue_entries": [
@@ -846,6 +1844,18 @@
           "context": "repository_reference"
         },
         {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 931,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 957,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+          "context": "repository_reference"
+        },
+        {
           "path": "data/missions/artifacts.json",
           "line": 51,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
@@ -870,8 +1880,14 @@
           "context": "repository_reference"
         },
         {
+          "path": "docs/apollo11-engineering.html",
+          "line": 84,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+          "context": "repository_reference"
+        },
+        {
           "path": "docs/apollo11-equipment.html",
-          "line": 52,
+          "line": 53,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
@@ -895,7 +1911,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 171,
+          "line": 172,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/handoffs/2026-12-12-apollo11-engineering.md",
+          "line": 59,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         }
@@ -961,7 +1983,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 171,
+          "line": 172,
           "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
           "context": "repository_reference"
         }
@@ -1531,7 +2553,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 171,
+          "line": 172,
           "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
           "context": "repository_reference"
         }
@@ -1597,7 +2619,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 187,
+          "line": 188,
           "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
           "context": "repository_reference"
         }
@@ -1711,13 +2733,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 185,
+          "line": 186,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 187,
+          "line": 188,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
@@ -2493,7 +3515,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 211,
+          "line": 212,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -2952,7 +3974,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 209,
+          "line": 210,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -3149,7 +4171,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 201,
+          "line": 202,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -3357,7 +4379,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 209,
+          "line": 210,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -3452,7 +4474,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 203,
+          "line": 204,
           "url": "https://ssd.jpl.nasa.gov/astro_par.html",
           "context": "repository_reference"
         },
@@ -5340,7 +6362,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 173,
+          "line": 174,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
@@ -5554,7 +6576,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 217,
+          "line": 218,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -5602,7 +6624,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 211,
+          "line": 212,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -7392,7 +8414,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 211,
+          "line": 212,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -7452,6 +8474,33 @@
           "path": "data/missions/missions.csv",
           "line": 47,
           "url": "https://science.nasa.gov/mission/lunar-orbiter-2/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-01f4823e0fe576b15c43",
+      "url": "https://ntrs.nasa.gov/citations/19720005742",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 710,
+          "url": "https://ntrs.nasa.gov/citations/19720005742",
           "context": "repository_reference"
         }
       ],
@@ -7678,7 +8727,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 179,
+          "line": 180,
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK11525/",
           "context": "repository_reference"
         },
@@ -7852,6 +8901,39 @@
       }
     },
     {
+      "id": "url-0b512d95befb0ab09876",
+      "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 656,
+          "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 45,
+          "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf#page=168",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-0e47e7835b390ce19afd",
       "url": "https://science.nasa.gov/mission/apollo-16-subsatellite/",
       "catalogue_entries": [],
@@ -7972,7 +9054,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 221,
+          "line": 222,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
           "context": "repository_reference"
         },
@@ -8230,6 +9312,60 @@
       }
     },
     {
+      "id": "url-16b91d7ff7e521070366",
+      "url": "https://www.apollojournals.org/alsj/tools/Welcome.html",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1128,
+          "url": "https://www.apollojournals.org/alsj/tools/Welcome.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-177ea23354231a8c0e69",
+      "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/f59268bd-1569-406c-a45f-25be8d151570/content",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 790,
+          "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/f59268bd-1569-406c-a45f-25be8d151570/content",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-195ae8657c4dfa086473",
       "url": "https://cesium.com/platform/cesium-ion/content/cesium-moon/",
       "catalogue_entries": [],
@@ -8461,7 +9597,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 179,
+          "line": 180,
           "url": "https://www.solarsystemscope.com/textures/",
           "context": "repository_reference"
         },
@@ -8670,7 +9806,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 43,
+          "line": 45,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?time=1969-07-20T20:17:30Z&rate=1",
           "context": "repository_reference"
         }
@@ -8697,7 +9833,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 189,
+          "line": 190,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "context": "repository_reference"
         },
@@ -8798,6 +9934,39 @@
           "path": "docs/solar-system.md",
           "line": 59,
           "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/0/0/0.jpg",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-2994f6c3cb332117acbc",
+      "url": "https://www.lpi.usra.edu/lunar/ALSEP/drawings/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1012,
+          "url": "https://www.lpi.usra.edu/lunar/ALSEP/drawings/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 36,
+          "url": "https://www.lpi.usra.edu/lunar/ALSEP/drawings/",
           "context": "repository_reference"
         }
       ],
@@ -9352,7 +10521,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 23,
+          "line": 27,
           "url": "https://github.com/uwarring82/moon-twin/pull/2",
           "context": "repository_reference"
         },
@@ -9754,6 +10923,33 @@
       }
     },
     {
+      "id": "url-40bd877f96381c5a3d37",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/citation/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1006,
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/citation/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-4115d4c3fdd39fb1c30a",
       "url": "https://english.cas.cn/newsroom/news--archives/2024/cas-in-media/202409/t20240902_1129916.shtml",
       "catalogue_entries": [],
@@ -10012,6 +11208,33 @@
       }
     },
     {
+      "id": "url-4b1b400ff54473bd2919",
+      "url": "https://ntrs.nasa.gov/api/citations/19940008327/downloads/19940008327.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1180,
+          "url": "https://ntrs.nasa.gov/api/citations/19940008327/downloads/19940008327.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-4c5e725ad0d6d2b518bc",
       "url": "http://lroc.sese.asu.edu/posts/1131",
       "catalogue_entries": [],
@@ -10126,7 +11349,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 23,
+          "line": 27,
           "url": "https://github.com/uwarring82/moon-twin/pull/3",
           "context": "repository_reference"
         },
@@ -10756,6 +11979,33 @@
       }
     },
     {
+      "id": "url-5d22bf255f5110e113fb",
+      "url": "https://www.nasa.gov/archives/research/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 41,
+          "url": "https://www.nasa.gov/archives/research/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-5e5d85eb5cc46de98cb8",
       "url": "https://science.nasa.gov/mission/lunar-orbiter-3/",
       "catalogue_entries": [],
@@ -10909,7 +12159,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 175,
+          "line": 176,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
           "context": "repository_reference"
         },
@@ -10999,7 +12249,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 64,
+          "line": 68,
           "url": "http://127.0.0.1:8000/",
           "context": "repository_reference"
         },
@@ -11581,7 +12831,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 173,
+          "line": 174,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
           "context": "repository_reference"
         },
@@ -11725,6 +12975,33 @@
       }
     },
     {
+      "id": "url-6c9e2932ffd2b5f8e992",
+      "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-12-apollo11-engineering.md",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 93,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-12-apollo11-engineering.md",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-6d77ac74662ac02e2d86",
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%278%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
       "catalogue_entries": [],
@@ -11760,6 +13037,33 @@
           "path": "docs/handoffs/2026-12-12-apollo11-photographic.md",
           "line": 20,
           "url": "https://github.com/uwarring82/moon-twin/commit/0ef5c03b8dd4604888a7908ee862e5d2db1818a3",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-70b95120583bc3a4f5ae",
+      "url": "https://hdl.handle.net/20.500.11753/678",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 62,
+          "url": "https://hdl.handle.net/20.500.11753/678",
           "context": "repository_reference"
         }
       ],
@@ -12025,6 +13329,84 @@
       }
     },
     {
+      "id": "url-7625568fd1e2fbac9533",
+      "url": "https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 45,
+          "url": "https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=111",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 46,
+          "url": "https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=25",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 46,
+          "url": "https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=27",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-76296dcdae5edea42e1c",
+      "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1033,
+          "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 38,
+          "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 47,
+          "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-7796a9d9dd00c779d743",
       "url": "https://cdaweb.gsfc.nasa.gov/hapi",
       "catalogue_entries": [],
@@ -12211,7 +13593,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 189,
+          "line": 190,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
           "context": "repository_reference"
         }
@@ -12484,7 +13866,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 230,
+          "line": 231,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "context": "repository_reference"
         },
@@ -12523,7 +13905,7 @@
         },
         {
           "path": "README.md",
-          "line": 59,
+          "line": 61,
           "url": "http://127.0.0.1:8000/surface.html",
           "context": "repository_reference"
         },
@@ -12556,8 +13938,41 @@
       "occurrences": [
         {
           "path": "docs/apollo11-equipment.html",
-          "line": 56,
+          "line": 57,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-equipment.md",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-84e259f5c11bbe2a94ef",
+      "url": "https://www.ibiblio.org/apollo/jldw/LDW280_54000B-1-3-1.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 243,
+          "url": "https://www.ibiblio.org/apollo/jldw/LDW280_54000B-1-3-1.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 35,
+          "url": "https://www.ibiblio.org/apollo/jldw/LDW280_54000B-1-3-1.pdf",
           "context": "repository_reference"
         }
       ],
@@ -12624,6 +14039,39 @@
           "path": "data/environment/nms_ar_36077_20131122_081916.xml",
           "line": 2,
           "url": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1K00.xsd",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-85d49c2934ab476af15b",
+      "url": "https://www.apollojournals.org/afj/ap11fj/pdf/a11-stowage-list.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1260,
+          "url": "https://www.apollojournals.org/afj/ap11fj/pdf/a11-stowage-list.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 47,
+          "url": "https://www.apollojournals.org/afj/ap11fj/pdf/a11-stowage-list.pdf#page=12",
           "context": "repository_reference"
         }
       ],
@@ -12981,6 +14429,39 @@
           "path": "data/missions/surface-events.csv",
           "line": 22,
           "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Surveyor%205/feature_highlights",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-935f82438bf2aaa814c2",
+      "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 163,
+          "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 49,
+          "url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf#page=57",
           "context": "repository_reference"
         }
       ],
@@ -13407,6 +14888,33 @@
       }
     },
     {
+      "id": "url-9cf9d0fc492455bd0dd5",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 2256,
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-9e0f38219cbd27902829",
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%275%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
       "catalogue_entries": [],
@@ -13577,6 +15085,39 @@
           "path": "benchmarks/HANDOFF.md",
           "line": 99,
           "url": "https://github.com/uwarring82/moon-twin/blob/806279e59009c098cdc61b41dea215cd44d3654b/data/validation/horizons-eclipse.json",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-a6a0bd80d30a899f68b9",
+      "url": "https://apollojournals.org/alsj/a11/a11LM5structures.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 58,
+          "url": "https://apollojournals.org/alsj/a11/a11LM5structures.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 49,
+          "url": "https://apollojournals.org/alsj/a11/a11LM5structures.pdf#page=5",
           "context": "repository_reference"
         }
       ],
@@ -14049,6 +15590,33 @@
       }
     },
     {
+      "id": "url-b04e976d3f4119eabdeb",
+      "url": "https://ntrs.nasa.gov/api/citations/19720013192/downloads/19720013192.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 727,
+          "url": "https://ntrs.nasa.gov/api/citations/19720013192/downloads/19720013192.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-b0c0e0999c7d018d82f5",
       "url": "https://spdx.org/rdf/terms/",
       "catalogue_entries": [],
@@ -14223,7 +15791,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 60,
+          "line": 62,
           "url": "https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon",
           "context": "repository_reference"
         },
@@ -14390,6 +15958,33 @@
           "path": "data/missions/missions.csv",
           "line": 6,
           "url": "https://science.nasa.gov/mission/pioneer-2/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-b600900f5644bf938e57",
+      "url": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1464,
+          "url": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
           "context": "repository_reference"
         }
       ],
@@ -14643,13 +16238,40 @@
       }
     },
     {
+      "id": "url-bb698572cc369f510ee2",
+      "url": "https://www.apollojournals.org/alsj/tools/tools11.jpg",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1136,
+          "url": "https://www.apollojournals.org/alsj/tools/tools11.jpg",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-bb7a0e15b7c7d2b82ab9",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 221,
+          "line": 222,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
           "context": "repository_reference"
         },
@@ -14688,7 +16310,7 @@
         },
         {
           "path": "README.md",
-          "line": 49,
+          "line": 51,
           "url": "https://uwarring82.github.io/moon-twin/surface.html",
           "context": "repository_reference"
         }
@@ -14777,6 +16399,33 @@
           "path": "data/environment/solar-system.json",
           "line": 135,
           "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%276%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-bf6226931b0c15421302",
+      "url": "https://collections.si.edu/search/record/ead_collection:sova-nasm-2015-0018",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1346,
+          "url": "https://collections.si.edu/search/record/ead_collection:sova-nasm-2015-0018",
           "context": "repository_reference"
         }
       ],
@@ -14949,13 +16598,13 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 23,
+          "line": 27,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
         {
           "path": "HANDOFF.md",
-          "line": 73,
+          "line": 77,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
@@ -15345,6 +16994,33 @@
       }
     },
     {
+      "id": "url-c9a905175716fbfaf951",
+      "url": "https://repository.hou.usra.edu/bitstreams/f74b6eee-9954-4c4b-9b3f-17f87af32348/download",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1113,
+          "url": "https://repository.hou.usra.edu/bitstreams/f74b6eee-9954-4c4b-9b3f-17f87af32348/download",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-ca675452b9d1f464a56a",
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
       "catalogue_entries": [],
@@ -15479,6 +17155,33 @@
       }
     },
     {
+      "id": "url-cc936abf8b524a155ab4",
+      "url": "https://www.apollojournals.org/alsj/tools/tools74.jpg",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1152,
+          "url": "https://www.apollojournals.org/alsj/tools/tools74.jpg",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-cd812198c8b535478dd0",
       "url": "https://www.nasa.gov/the-apollo-program/",
       "catalogue_entries": [],
@@ -15488,6 +17191,33 @@
           "line": 75,
           "url": "https://www.nasa.gov/the-apollo-program/",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-cde296ca985a1d50733b",
+      "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 504,
+          "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -15731,7 +17461,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 173,
+          "line": 174,
           "url": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
           "context": "repository_reference"
         },
@@ -15755,6 +17485,33 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-d4445ca3191687548bc8",
+      "url": "https://texashistory.unt.edu/explore/partners/LPIL/browse/?fq=untl_collection:SG22",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 1012,
+          "url": "https://texashistory.unt.edu/explore/partners/LPIL/browse/?fq=untl_collection:SG22",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -16442,13 +18199,13 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 45,
+          "line": 47,
           "url": "http://127.0.0.1:8000/atlas.html",
           "context": "repository_reference"
         },
         {
           "path": "README.md",
-          "line": 91,
+          "line": 93,
           "url": "http://127.0.0.1:8000/atlas.html",
           "context": "repository_reference"
         },
@@ -16763,6 +18520,33 @@
       }
     },
     {
+      "id": "url-efbe5134ed75f9cbed5b",
+      "url": "https://www.ibiblio.org/apollo/jldw/SK17-51-34-_-670714.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 300,
+          "url": "https://www.ibiblio.org/apollo/jldw/SK17-51-34-_-670714.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-f03701214fd2e953c029",
       "url": "https://en.wikipedia.org/wiki/Luna_24",
       "catalogue_entries": [],
@@ -16933,14 +18717,68 @@
       }
     },
     {
+      "id": "url-f615b45d5345032598f1",
+      "url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 869,
+          "url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-f6af5d86e3c73b83a127",
       "url": "https://uwarring82.github.io/moon-twin/surface.html?time=2025-03-14T06:58:51Z&target=Sun",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "README.md",
-          "line": 47,
+          "line": 49,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?time=2025-03-14T06:58:51Z&target=Sun",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f6b437cb56587624828d",
+      "url": "https://ntrs.nasa.gov/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 37,
+          "url": "https://ntrs.nasa.gov/",
           "context": "repository_reference"
         }
       ],
@@ -17085,6 +18923,33 @@
           "path": "docs/reuse.html",
           "line": 33,
           "url": "https://lroc.im-ldi.com/about/terms",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f8ae8c0ca0e8b2871099",
+      "url": "https://hdl.handle.net/20.500.11753/44",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 36,
+          "url": "https://hdl.handle.net/20.500.11753/44",
           "context": "repository_reference"
         }
       ],
@@ -17391,6 +19256,45 @@
           "path": "data/environment/replay-artemis.json",
           "line": 29,
           "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_L2_FGM%400¶meters=Time%2Cthb_fgm_fgs_quality%2Cthb_fgs_btotalQ%2Cthb_fgs_gseQ&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-fecf38a30da089587fc7",
+      "url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 355,
+          "url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/engineering/apollo11/registry.json",
+          "line": 393,
+          "url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/apollo11-engineering.html",
+          "line": 41,
+          "url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf#page=81",
           "context": "repository_reference"
         }
       ],
