@@ -12,7 +12,7 @@ const rad = Math.PI / 180;
 const eye = 1.65;
 const featureOnEntry=new URLSearchParams(location.search).get('feature');
 const locations = {
-  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,1.40], mode: 'walk'},
+  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
   crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
   regional: {x: 350, z: 710, height: 620, target: [0,20,0], mode: 'fly'},
 };

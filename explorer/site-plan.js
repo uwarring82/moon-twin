@@ -29,7 +29,7 @@ try {
   }
   for(let north=Math.ceil(-(top+span)/20)*20;north<-top;north+=20) {
     grid.append(node('path',{d:`M${left} ${-north}h${span}`,stroke:'#7a9194','stroke-width':.18,'stroke-dasharray':'1 1'}));
-    grid.append(node('text',{x:left+2,y:-north-1,'font-size':2.8},north+' N'));
+    if(-north-1>top+3) grid.append(node('text',{x:left+2,y:-north-1,'font-size':2.8},north+' N'));
   }
   grid.append(node('text',{x:left+span-7,y:top+6,'font-size':3.5},'N'));
   grid.append(node('path',{d:`M${left+span-6} ${top+16}v-7m-1.6 2 1.6-2 1.6 2`,stroke:'#263e46','stroke-width':.45,fill:'none'}));
@@ -67,7 +67,7 @@ try {
       photos.append(marker);
     } else {
       marker.append(node('circle',{cx:point.east_m,cy:-point.north_m,r:1.2,class:'map-equipment'}));
-      const offset={flag:[-12,-4],'swc':[2,-3],'tv-camera':[-16,-3],lrrr:[-16,-1],'lrrr-cover':[4,1],psep:[3,6],'lm-descent-stage':[3,-1],mesa:[-18,5]}[point.id] || [2,-2];
+      const offset={flag:[-12,-4],'swc':[2,-3],'tv-camera':[2,-3],lrrr:[-16,-1],'lrrr-cover':[4,1],psep:[3,6],'lm-descent-stage':[3,-1],mesa:[-18,5]}[point.id] || [2,-2];
       const label={'lm-descent-stage':'Eagle','lrrr-cover':'Cover','tv-camera':'TV'}[point.id] || point.name;
       marker.append(node('text',{x:point.east_m+offset[0],y:-point.north_m+offset[1],'font-size':2.7,class:'equipment-label'},label));
       equipment.append(marker);
