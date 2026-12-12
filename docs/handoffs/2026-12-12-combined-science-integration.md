@@ -73,6 +73,19 @@ film/transcript checks and exact staged-archive verification passed. Browser
 verification is provided by GitHub Actions because the local Chromium launcher
 has no installed binary; the integration must pass that gate before merge.
 
+### Browser-review follow-up
+
+The first integration CI run passed, but inspecting its retained image exposed
+a capture race: viewport resizing cleared the canvas before its next render.
+The browser check now waits for animation frames after resizing and rejects a
+uniform central canvas crop. Its review capture reloads the declared eclipse
+epoch so the documented display adaptation starts at that epoch, rather than
+capturing the transient immediately after a daylight jump. The exposure and
+eclipse models are unchanged. The argon readout also shows the numerical value
+and unit once; its quantity label and the adjacent modeled-surface explanation
+retain the scientific qualification without squeezing the label into a narrow
+column. The final browser CI must pass these checks before main is advanced.
+
 ## Verification and reproduction
 
 Run the combined suite from the repository root with Python 3.9+ and Node 24:

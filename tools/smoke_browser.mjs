@@ -63,6 +63,24 @@ async function landerImage() {
     return {x:r.x+r.width*.3, y:r.y+r.height*.30, width:r.width*.40, height:r.height*.4, scale:.6};})()`);
   return (await command('Page.captureScreenshot',{clip})).data;
 }
+async function assertRenderedScene() {
+  // Decode the central canvas crop, excluding the HTML controls. A cleared
+  // buffer can leave a perfectly healthy-looking UI around a blank scene.
+  const png = await landerImage();
+  const varied = await run(`(async () => {
+    const image = new Image(); image.src = ${JSON.stringify('data:image/png;base64,')} + ${JSON.stringify(png)};
+    await image.decode();
+    const proof = document.createElement('canvas');
+    proof.width = image.width; proof.height = image.height;
+    const context = proof.getContext('2d'); context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, proof.width, proof.height).data;
+    for (let i = 4; i < pixels.length; i += 4) {
+      if (pixels[i] !== pixels[0] || pixels[i+1] !== pixels[1] || pixels[i+2] !== pixels[2]) return true;
+    }
+    return false;
+  })()`);
+  assert(varied, 'resized 3D scene is uniformly blank');
+}
 try {
   const port = await until(async () => {
     try {return (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0];}
@@ -121,9 +139,16 @@ try {
   await until(()=>run("document.querySelector('[data-feed-status]').textContent.includes('Archived ARTEMIS')"),'matching historical observations');
   assert(await run("document.querySelector('[data-feed-values]').textContent.includes('ARTEMIS P1')"));
   assert(!await run("document.querySelector('[data-feed-values]').textContent.includes('SOLAR1')"));
-  await run("document.querySelector('[data-site=eagle]').click()");
+  // A fresh epoch entry initializes display adaptation at its declared target.
+  // Do not brighten the physical model or wait an arbitrary exposure delay just
+  // to make the review artifact useful after the preceding daylight-to-night jump.
+  const previousPage = await run('performance.timeOrigin');
+  await visit('surface.html?time=2025-03-14T06:58:51Z');
+  await until(() => run(`performance.timeOrigin !== ${previousPage} && !!document.querySelector('#status[hidden]') && document.querySelector('[data-feed-status]').textContent.includes('Archived ARTEMIS')`), 'reloaded historical scene');
+  await metrics(1280,900);
+  await run('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
+  await assertRenderedScene();
   if(process.env.MOON_EXPLORER_SCREENSHOT) {
-    await metrics(1280,900);
     const shot=await command('Page.captureScreenshot');
     await writeFile(process.env.MOON_EXPLORER_SCREENSHOT,Buffer.from(shot.data,'base64'));
   }
