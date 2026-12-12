@@ -16,8 +16,11 @@ export function makeSiteMarker(scene,terrain) {
   group.add(ring,mast,head);
   group.visible=false;
   scene.add(group);
-  return point=>{
+  return (point,{compact=false}={})=>{
     group.visible=!!point;
+    // Keep the source ring at its exact coordinate, but do not draw a tall
+    // annotation through a rendered instrument or the flag cloth.
+    mast.visible=head.visible=!compact;
     if(point) group.position.set(point.east_m,terrain.ground(point.east_m,-point.north_m),-point.north_m);
   };
 }

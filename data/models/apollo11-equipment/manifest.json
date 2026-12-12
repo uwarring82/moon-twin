@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Apollo 11 surface equipment: source-constrained procedural reconstructions",
+  "created": "2026-12-12",
+  "status": "approximate-reconstruction",
+  "generator": "explorer/equipment.mjs",
+  "source_registry": "data/missions/artifacts.json",
+  "placement_registry": "data/sites/apollo11/site.json",
+  "units": {
+    "length": "metre",
+    "angle": "degree",
+    "count": "integer"
+  },
+  "coordinate_convention": "Scene X east, Y up, Z south. Model-local Y up; yaw is right-handed around +Y. TV lens points local -Z; reflector normal tilts toward local -Z; panel long axes and flag crossbar use local +X.",
+  "source_policy": "Numerical source facts and source links are retained. The renderer creates original simplified geometry; no external mesh, image texture or source figure is copied.",
+  "visibility_policy": "Use registry intervals. Hide geometry when surface_present is false or null. Flag mesh requires the explicit standing-before-ascent state; left-behind presence after ascent does not resolve its pose.",
+  "terrain_policy": "Mapped horizontal anchors use existing LM-relative registration. Mesh anchors sample the display terrain. TV/reflector feet and the PSEP blanket conform to that terrain. The rigid PSEP hardware is raised by the minimum nonnegative vertex-clearance correction, preserving source panel dimensions and tilt; its support feet still meet the terrain. This derived display seating is not a surveyed equipment height, attitude, contact surface or covariance.",
+  "appearance_policy": "Colors, roughness, metallic response, small supports, rings, solar-cell grids, flag pattern and folds are schematic visual choices, not calibrated reflectance, engineering detail or physical response.",
+  "sources": [
+    {
+      "id": "a11-tv-design",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf",
+      "title": "Apollo 11 Press Kit, 26 June 1969",
+      "locator": "Printed page 77 (PDF page 83), Apollo 11 Onboard Television",
+      "kind": "mission-design-document",
+      "used_for": "Black-and-white lunar camera body dimensions and tripod deployment; nominal flight design, not an as-flown survey."
+    },
+    {
+      "id": "a11-lrrr-design",
+      "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
+      "title": "ILRS: Apollo and Luna Reflectors — Reflector Information",
+      "locator": "RetroReflector Array characteristics; Apollo 11 and Apollo 14",
+      "kind": "instrument-operator-description",
+      "used_for": "Panel width 0.46 m, 100 fused-silica corner cubes, diameter 0.038 m."
+    },
+    {
+      "id": "a11-lrrr-grid",
+      "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
+      "title": "Apollo 11 Experiment Still Going Strong after 35 Years",
+      "locator": "Array image caption and reflector construction paragraph, 20 July 2004",
+      "kind": "institutional-instrument-description",
+      "used_for": "Ten by ten corner-cube arrangement; historical use does not certify current optical response."
+    },
+    {
+      "id": "a11-equipment-photogrammetry",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+      "title": "Pustynski and Jones: Photogrammetric Analysis of Apollo 11 Imagery",
+      "locator": "Sections 4.1 (PSEP) and 4.4 (flag); revised 16 December 2013",
+      "kind": "original-photogrammetric-analysis",
+      "used_for": "Deployed PSEP panel dimensions and separations; flag visible span, height, pole length and orientation. No independent fit is performed here.",
+      "rights_note": "NASA-hosted contribution credits copyright to Pustynski and Jones. Numerical facts and links are retained; their figures and text are not copied."
+    },
+    {
+      "id": "a11-psep-qualification",
+      "url": "https://3d.si.edu/object/nasm_A19730062000",
+      "title": "Smithsonian NASM A19730062000: Passive Seismic Experiment, Apollo",
+      "locator": "Qualification-model description; sensor enclosure and thermal shroud",
+      "kind": "museum-qualification-hardware-description",
+      "used_for": "Sensor cylinder 0.23 m diameter by 0.29 m high; thermal shroud about 0.75 m radial extent. Qualification hardware is an analogue, not a survey of the lunar unit."
+    },
+    {
+      "id": "a11-psep-history",
+      "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
+      "title": "NASA: Apollo 11 Seismic Experiment",
+      "locator": "Instrument description and cessation of response on 25 August 1969 at 0400 UT",
+      "kind": "institutional-mission-history",
+      "used_for": "Four seismometers, two solar panels, and recorded end of response; no live instrument data."
+    },
+    {
+      "id": "a11-flag-history",
+      "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+      "title": "John Uri, NASA JSC: Flag Day — Flying High",
+      "locator": "Apollo 11 flag construction and paragraph comparing the six Apollo flags, 13 June 2019",
+      "kind": "institutional-mission-history",
+      "used_for": "Flag was left behind; Aldrin reported toppling at ascent; later upright state is not established."
+    },
+    {
+      "id": "a11-predeparture-photography",
+      "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
+      "title": "NASA: 50 Years Ago: Apollo 11 — The Journey Home",
+      "locator": "Predeparture window photographs and discussion of flag changing orientation",
+      "kind": "institutional-mission-history",
+      "used_for": "Flag and TV camera at the site before ascent; flag orientation changed overnight."
+    },
+    {
+      "id": "lroc-apollo11-spatiotemporal",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+      "title": "LROC Apollo 11 spatiotemporal mapping",
+      "locator": "APOLLO_11_EQUIPMENT records 1 (flag), 3 (TV), 4 (LRRR), 6 (PSEP)",
+      "kind": "mapped-surface-evidence",
+      "used_for": "LM-relative equipment locations; retained source archive in data/sites/apollo11/raw."
+    }
+  ],
+  "models": [
+    {
+      "id": "tv-camera",
+      "artifact_id": "apollo11-tv-camera",
+      "name": "Lunar surface television camera",
+      "geometry": {
+        "body_width_m": 0.1651,
+        "body_height_m": 0.08636,
+        "body_depth_m": 0.26924,
+        "tripod_height_m": 1.1,
+        "tripod_radius_m": 0.42,
+        "leg_radius_m": 0.012,
+        "lens_radius_m": 0.032,
+        "lens_length_m": 0.065
+      },
+      "placement": {
+        "yaw_deg": -140
+      },
+      "parameter_evidence": [
+        {
+          "parameters": [
+            "body_width_m",
+            "body_height_m",
+            "body_depth_m"
+          ],
+          "evidence": "documented-design",
+          "source_ids": [
+            "a11-tv-design"
+          ],
+          "uncertainty": null,
+          "note": "Convert 6.5, 3.4 and 10.6 inches using exactly 0.0254 m/in. Assign long axis to optical depth; axis assignment and as-flown deviation are not independently validated."
+        },
+        {
+          "parameters": [
+            "tripod_height_m",
+            "tripod_radius_m",
+            "leg_radius_m",
+            "lens_radius_m",
+            "lens_length_m"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Tripod and lens dimensions provide a recognizable simplified silhouette; no measured tripod/lens geometry is imported."
+        },
+        {
+          "parameters": [
+            "placement.yaw_deg"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Aim approximately southeast toward the LM. Actual camera attitude, field of view and changes during the EVA have not been fitted."
+        }
+      ],
+      "limitations": [
+        "Camera body only follows nominal flight dimensions. Lens, tripod, controls and material response are schematic.",
+        "This is the Westinghouse black-and-white TV camera, distinct from the Hasselblad still camera and 16 mm film camera.",
+        "No live television feed or surviving functional condition is asserted."
+      ]
+    },
+    {
+      "id": "lrrr",
+      "artifact_id": "apollo11-lrrr",
+      "name": "Laser Ranging Retroreflector",
+      "geometry": {
+        "panel_width_m": 0.46,
+        "panel_depth_m": 0.46,
+        "panel_thickness_m": 0.03,
+        "rows": 10,
+        "columns": 10,
+        "cube_diameter_m": 0.038,
+        "panel_tilt_deg": 23.5,
+        "lower_edge_height_m": 0.075,
+        "base_width_m": 0.5,
+        "base_depth_m": 0.5
+      },
+      "placement": {
+        "yaw_deg": 90
+      },
+      "parameter_evidence": [
+        {
+          "parameters": [
+            "panel_width_m",
+            "panel_depth_m",
+            "cube_diameter_m"
+          ],
+          "evidence": "documented-design",
+          "source_ids": [
+            "a11-lrrr-design"
+          ],
+          "uncertainty": null,
+          "note": "Nominal panel and corner-cube dimensions; no as-deployed dimensional covariance supplied."
+        },
+        {
+          "parameters": [
+            "rows",
+            "columns"
+          ],
+          "evidence": "documented-design",
+          "source_ids": [
+            "a11-lrrr-grid"
+          ],
+          "uncertainty": null,
+          "note": "100 corner cubes in a ten-by-ten arrangement."
+        },
+        {
+          "parameters": [
+            "panel_tilt_deg",
+            "placement.yaw_deg"
+          ],
+          "evidence": "derived-display-approximation",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Panel normal points west and upward. A 23.5-degree panel tilt approximates the mean Earth direction at the site longitude; no surveyed attitude, libration alignment, optical ray tracing or calibration fit is claimed."
+        },
+        {
+          "parameters": [
+            "panel_thickness_m",
+            "lower_edge_height_m",
+            "base_width_m",
+            "base_depth_m"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Pallet thickness, stand and terrain seating are display choices. Cube spacing is derived from panel size and count."
+        }
+      ],
+      "limitations": [
+        "The visible circular facets identify the array; they do not simulate retroreflection, thermal deformation, dust or return efficiency.",
+        "A historically deployed instrument is distinct from a measured present optical condition."
+      ]
+    },
+    {
+      "id": "psep",
+      "artifact_id": "apollo11-psep",
+      "name": "Passive Seismic Experiment Package",
+      "geometry": {
+        "sensor_radius_m": 0.115,
+        "sensor_height_m": 0.29,
+        "base_width_m": 0.46,
+        "base_depth_m": 0.4,
+        "panel_length_m": 1.866,
+        "panel_width_m": 0.328,
+        "panel_top_separation_m": 1.463,
+        "panel_bottom_separation_m": 1.793,
+        "lower_edge_height_m": 0.04,
+        "antenna_height_m": 1.25,
+        "blanket_width_m": 1.5,
+        "blanket_depth_m": 1.5
+      },
+      "placement": {
+        "yaw_deg": 90
+      },
+      "parameter_evidence": [
+        {
+          "parameters": [
+            "sensor_radius_m",
+            "sensor_height_m"
+          ],
+          "evidence": "qualification-hardware-analogue",
+          "source_ids": [
+            "a11-psep-qualification"
+          ],
+          "uncertainty": null,
+          "note": "Half of the documented 0.23 m cylinder diameter and a 0.29 m height. Exterior shroud and electronics package differ from the bare sensor envelope."
+        },
+        {
+          "parameters": [
+            "panel_length_m",
+            "panel_width_m",
+            "panel_top_separation_m",
+            "panel_bottom_separation_m"
+          ],
+          "evidence": "published-photogrammetric-reconstruction",
+          "source_ids": [
+            "a11-equipment-photogrammetry"
+          ],
+          "uncertainty": null,
+          "note": "Deployed dimensions from section 4.1; the source compares lunar imagery with a qualification unit. Millimetre reported digits do not establish millimetre absolute accuracy. Tilt is derived from panel width and the two edge separations (about 30 degrees from vertical)."
+        },
+        {
+          "parameters": [
+            "blanket_width_m",
+            "blanket_depth_m"
+          ],
+          "evidence": "analogue-informed-illustration",
+          "source_ids": [
+            "a11-psep-qualification"
+          ],
+          "uncertainty": null,
+          "note": "A schematic 1.5 m square uses the approximate 0.75 m shroud radial extent. The irregular as-deployed blanket footprint is not surveyed."
+        },
+        {
+          "parameters": [
+            "placement.yaw_deg"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Long panel axes set north-south, with the two arrays on east/west sides. Exact orientation and leveling residuals are uncalibrated."
+        },
+        {
+          "parameters": [
+            "base_width_m",
+            "base_depth_m",
+            "lower_edge_height_m",
+            "antenna_height_m"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Pallet, ground clearance and antenna height are visual approximations. Cell subdivisions and support proportions are schematic."
+        }
+      ],
+      "limitations": [
+        "Two solar arrays are modeled, not a radioisotope power generator. Apollo 11 used solar electric power and radioisotope heaters.",
+        "Materials are visual approximations; no seismic response, thermal model, power simulation or present telemetry is produced.",
+        "The instrument ceased responding in August 1969; continuing geometry does not mean continuing operation."
+      ]
+    },
+    {
+      "id": "flag",
+      "artifact_id": "apollo11-flag",
+      "name": "United States flag",
+      "geometry": {
+        "cloth_width_m": 1.18,
+        "cloth_height_m": 0.83,
+        "pole_height_m": 2.17,
+        "pole_radius_m": 0.012,
+        "crossbar_length_m": 1.18,
+        "fold_amplitude_m": 0.035,
+        "pole_tilt_west_deg": 2
+      },
+      "placement": {
+        "yaw_deg": -24
+      },
+      "parameter_evidence": [
+        {
+          "parameters": [
+            "cloth_width_m",
+            "cloth_height_m",
+            "pole_height_m",
+            "crossbar_length_m",
+            "pole_tilt_west_deg",
+            "placement.yaw_deg"
+          ],
+          "evidence": "published-photogrammetric-reconstruction",
+          "source_ids": [
+            "a11-equipment-photogrammetry"
+          ],
+          "uncertainty": null,
+          "note": "Section 4.4: visible crossbar span 1.18 m, cloth height 0.83 m, above-ground staff 2.17 m, approximate westward lean 2 degrees and crossbar 24 degrees south of east. Visible width is the bunched span, not the inferred total cloth length."
+        },
+        {
+          "parameters": [
+            "pole_radius_m",
+            "fold_amplitude_m"
+          ],
+          "evidence": "illustrative",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "Pole thickness and static folds are display choices; no wind, cloth dynamics, measured wrinkle field or aging model."
+        }
+      ],
+      "limitations": [
+        "An approximate upright flag is shown only in the documented pre-ascent standing interval. Its orientation changed before departure, so a fixed EVA-derived pose remains approximate.",
+        "After ascent the historical record retains the flag as left behind, probably toppled; no arbitrary fallen pose is synthesized. The original mapped anchor remains available as a reference annotation.",
+        "No modern color, fabric integrity, survival of specific components or present pose is established."
+      ]
+    }
+  ]
+}

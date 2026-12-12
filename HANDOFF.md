@@ -4,6 +4,8 @@
 
 ## Apollo 11 reconstruction: complete vehicle and mapped site
 
+The next increment adds source-constrained procedural TV camera/tripod, LRRR and PSEP geometry, plus the standing flag before ascent. It preserves unknown deployment times and later condition. The flag remains historically recorded as left behind after ascent, with pose unresolved; PSEP's dated end of response is separate from physical presence. Start with the [equipment guide](docs/apollo11-equipment.html) and [equipment handoff](docs/handoffs/2026-12-12-apollo11-equipment.md) for sources, display assumptions, regression coverage and next calibration work.
+
 The [Apollo 11 site plan](docs/apollo11-site.html) now imports eight equipment points, 453 route segments and 86 photograph stations from a pinned LROC archive. Every location can open a cyan reference cursor in the explorer. The plan is a whole-EVA spatial reference; equipment state and unknown deployment times are resolved separately. PSEP/LRRR mapped positions now appear in the artifact registry, with positional uncertainty still unknown.
 
 The complete NASA lunar-module model is rendered during the landed interval, replacing the former missing ascent geometry; the earlier descent derivative remains after ascent. Native model bytes, an offline decoder, material/image preservation checks and the inherited display-registration choices are retained. Read the [reconstruction handoff](docs/handoffs/2026-12-12-apollo11-reconstruction.md) for reproduction, verification and the next photographic registration work.

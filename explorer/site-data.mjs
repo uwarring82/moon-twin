@@ -33,12 +33,18 @@ export function explorerFeatureURL(point,base=new URL('../surface.html',import.m
 
 export function mappedFeatureStatus(point,ms,registry) {
   if(!point) return '';
-  const artifactId={psep:'apollo11-psep',lrrr:'apollo11-lrrr','lm-descent-stage':'apollo11-eagle-descent'}[point.id];
+  const artifactId={psep:'apollo11-psep',lrrr:'apollo11-lrrr','tv-camera':'apollo11-tv-camera',flag:'apollo11-flag','lm-descent-stage':'apollo11-eagle-descent'}[point.id];
   const artifact=registry?.artifacts.find(row=>row.id===artifactId);
   const state=artifact?.states.find(row=>(row.valid_from===null || ms>=Date.parse(row.valid_from)) &&
     (row.valid_until===null || ms<Date.parse(row.valid_until)));
   if(state?.surface_present===null) return 'Deployment time unresolved at the selected UTC.';
   if(state?.surface_present===false) return 'Not deployed here at the selected UTC; this is a reference location.';
+  if(point.id==='flag' && state?.surface_present===true) return state.state==='standing-before-ascent' ?
+    'Flag standing before ascent; cloth shape and orientation are approximate.' :
+    'Flag left on the Moon, probably toppled at liftoff. Later pose and condition are unresolved; only its mapped location is marked.';
+  if(point.id==='psep' && state?.state==='deployed; ceased-responding') {
+    return 'Seismometer ceased responding on 25 August 1969. Hardware was left in place; later physical condition is unresolved.';
+  }
   if(state?.surface_present===true) return 'Historical presence recorded; condition and operation at this UTC are unresolved.';
   return point.camera ? 'Mapped photograph station; no astronaut or camera pose is reconstructed at the selected UTC.' :
     'Mapped equipment location; its state at the selected UTC is not resolved in this layer.';
