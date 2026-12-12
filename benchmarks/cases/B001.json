@@ -1,92 +1,36 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "case_id": "B001",
-  "title": "Tranquility Base sky geometry during March 2025 eclipse",
+  "title": "Eagle sky geometry at five fixed epochs",
   "reference_id": "horizons",
   "comparison_kind": "model_intercomparison",
-  "dataset_role": "legacy_regression_not_holdout",
-  "epoch_utc": "2025-03-14T06:58:51Z",
-  "site": {
-    "latitude_deg": 0.67416,
-    "longitude_east_deg": 23.47314,
-    "height_km": 0,
-    "frame": "Horizons selenographic geodetic versus Moon Twin IAU lunar rotation approximation; equivalence not established"
-  },
+  "adapter": "horizons_points",
+  "manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+  "datasets": {"Sun": "points-sun", "Earth": "points-earth"},
+  "site": {"latitude_deg": 0.67416, "longitude_east_deg": 23.47314, "height_km": 0},
+  "epochs": [
+    {"epoch_utc": "1969-07-21T18:00:00Z", "role": "legacy_regression"},
+    {"epoch_utc": "2024-04-08T18:00:00Z", "role": "prospective_model_comparison"},
+    {"epoch_utc": "2025-03-14T06:58:51Z", "role": "legacy_regression"},
+    {"epoch_utc": "2026-03-03T11:00:00Z", "role": "prospective_model_comparison"},
+    {"epoch_utc": "2030-01-01T00:00:00Z", "role": "prospective_model_comparison"}
+  ],
+  "criteria": [
+    {"quantity": "azimuth", "unit": "deg", "tolerance": 0.015, "period": 360},
+    {"quantity": "elevation", "unit": "deg", "tolerance": 0.015},
+    {"quantity": "diameter", "unit": "arcsec", "tolerance": 2}
+  ],
+  "criteria_note": "Inherited tools/check_sky.mjs regression tolerances, fixed before evaluating the new snapshot; not standard uncertainties or mission requirements.",
+  "selection_note": "Two previously tested epochs and three dates selected before this comparison. Prospective means unused by Moon Twin's prior tests, not independent of Astronomy Engine's development or JPL ancestry. All five dates are now disclosed and cannot be treated as future holdouts.",
   "conventions": {
-    "azimuth": "clockwise from north",
-    "elevation": "above local geometric horizon",
-    "diameter": "apparent circular disk",
-    "epoch": "UTC",
-    "residual": "Moon Twin minus reference; shortest signed arc for azimuth"
-  },
-  "provenance": {
-    "extracted_from": "https://github.com/uwarring82/moon-twin/blob/97f15de4fd109d5d05dc1b2e3bd2e538517e3a9b/tools/check_sky.mjs",
-    "documentation": "https://github.com/uwarring82/moon-twin/blob/97f15de4fd109d5d05dc1b2e3bd2e538517e3a9b/docs/solar-system.md",
-    "related_queries": [
-      "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
-      "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO"
-    ],
-    "query_note": "These are the documented one-minute contact series; exact original point query and raw responses for the extracted off-minute epoch are not archived. Do not treat as independently retrieved.",
-    "reference_version": null,
-    "retrieved_at": null,
-    "raw_sha256": null
-  },
-  "uncertainty_budget": {
-    "reference": null,
-    "input": null,
-    "numerical": null,
-    "frame": null,
-    "parameter": null,
-    "model_form": null,
-    "representativeness": null,
-    "combined": null,
-    "correlation": "not characterized"
-  },
-  "criteria_note": "Existing regression tolerances, not statistically justified uncertainty or mission accuracy requirements.",
-  "targets": [
-    {
-      "body": "Sun",
-      "quantity": "azimuth",
-      "unit": "deg",
-      "value": 267.96854012,
-      "tolerance": 0.015,
-      "period": 360
-    },
-    {
-      "body": "Sun",
-      "quantity": "elevation",
-      "unit": "deg",
-      "value": 69.31811743,
-      "tolerance": 0.015
-    },
-    {
-      "body": "Sun",
-      "quantity": "diameter",
-      "unit": "arcsec",
-      "value": 1924.49,
-      "tolerance": 2
-    },
-    {
-      "body": "Earth",
-      "quantity": "azimuth",
-      "unit": "deg",
-      "value": 267.075662986,
-      "tolerance": 0.015,
-      "period": 360
-    },
-    {
-      "body": "Earth",
-      "quantity": "elevation",
-      "unit": "deg",
-      "value": 69.257449896,
-      "tolerance": 0.015
-    },
-    {
-      "body": "Earth",
-      "quantity": "diameter",
-      "unit": "arcsec",
-      "value": 6580.152,
-      "tolerance": 2
-    }
-  ]
+    "azimuth": "clockwise from north; shortest signed residual",
+    "elevation": "above local geometric horizon, including negative values",
+    "diameter": "apparent equatorial angular width; treated as a circular disk",
+    "reference_frame": "Horizons MEAN_ME (high precision), DE441 ephemerides",
+    "model_frame": "Astronomy Engine IAU lunar rotation approximation",
+    "frame_equivalence": "not_established",
+    "reference_corrections": "Horizons AIRLESS apparent observer table",
+    "model_corrections": "geocentric apparent vectors translated to a lunar observer; not an identical observation operator",
+    "epoch": "UTC; 2030 uses the archived Horizons future leap-second assumption"
+  }
 }

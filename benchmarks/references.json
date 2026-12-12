@@ -1,13 +1,16 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "references": [
     {
       "id": "horizons",
       "name": "JPL Horizons",
       "kind": "reference_model",
       "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
-      "access": "documented API; archived extracted values only in v0.1",
-      "status": "fixture",
+      "access": "documented API; complete raw responses and request metadata archived in fixtures/horizons/v1",
+      "status": "executable_snapshot",
+      "snapshot_manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+      "implemented_cases": ["B001", "B002"],
+      "independence": "Model intercomparison, not observational validation; Astronomy Engine development also used JPL comparisons",
       "ancestry": [
         "JPL planetary/lunar ephemerides"
       ],

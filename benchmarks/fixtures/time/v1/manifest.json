@@ -1,0 +1,157 @@
+{
+  "schema_version": "0.2.0",
+  "snapshot_id": "iers-utc-tai-v1",
+  "source": {
+    "institution": "IERS Earth Orientation Centre, Paris Observatory",
+    "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+    "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+    "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+    "bytes": 2235,
+    "retrieved_at_utc": "2026-12-12T11:04:27Z",
+    "http": {
+      "status": 200,
+      "headers": {
+        "date": "Sat, 12 Dec 2026 11:04:27 GMT",
+        "last-modified": "Mon, 05 Sep 2022 09:32:32 GMT",
+        "etag": "\"8bb-5e7eac2561175\""
+      }
+    }
+  },
+  "raw_byte_policy": "UTC-TAI.history is the exact response body; this sidecar is generated locally.",
+  "scope": {
+    "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+    "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+    "future_policy": "No extrapolation beyond the frozen known-through date; future leap-second history is unquantified."
+  },
+  "tt_minus_tai_s": 32.184,
+  "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)",
+  "historical_drift": {
+    "start_utc_inclusive": "1968-02-01T00:00:00Z",
+    "end_utc_exclusive": "1972-01-01T00:00:00Z",
+    "tai_minus_utc_offset_s": 4.21317,
+    "reference_mjd": 39126,
+    "rate_s_per_day": 0.002592,
+    "expression": "TAI - UTC = 4.2131700 s + (MJD_UTC - 39126) * 0.002592 s/day"
+  },
+  "tai_minus_utc_steps": [
+    {
+      "start_utc_inclusive": "1972-01-01T00:00:00Z",
+      "tai_minus_utc_s": 10
+    },
+    {
+      "start_utc_inclusive": "1972-07-01T00:00:00Z",
+      "tai_minus_utc_s": 11
+    },
+    {
+      "start_utc_inclusive": "1973-01-01T00:00:00Z",
+      "tai_minus_utc_s": 12
+    },
+    {
+      "start_utc_inclusive": "1974-01-01T00:00:00Z",
+      "tai_minus_utc_s": 13
+    },
+    {
+      "start_utc_inclusive": "1975-01-01T00:00:00Z",
+      "tai_minus_utc_s": 14
+    },
+    {
+      "start_utc_inclusive": "1976-01-01T00:00:00Z",
+      "tai_minus_utc_s": 15
+    },
+    {
+      "start_utc_inclusive": "1977-01-01T00:00:00Z",
+      "tai_minus_utc_s": 16
+    },
+    {
+      "start_utc_inclusive": "1978-01-01T00:00:00Z",
+      "tai_minus_utc_s": 17
+    },
+    {
+      "start_utc_inclusive": "1979-01-01T00:00:00Z",
+      "tai_minus_utc_s": 18
+    },
+    {
+      "start_utc_inclusive": "1980-01-01T00:00:00Z",
+      "tai_minus_utc_s": 19
+    },
+    {
+      "start_utc_inclusive": "1981-07-01T00:00:00Z",
+      "tai_minus_utc_s": 20
+    },
+    {
+      "start_utc_inclusive": "1982-07-01T00:00:00Z",
+      "tai_minus_utc_s": 21
+    },
+    {
+      "start_utc_inclusive": "1983-07-01T00:00:00Z",
+      "tai_minus_utc_s": 22
+    },
+    {
+      "start_utc_inclusive": "1985-07-01T00:00:00Z",
+      "tai_minus_utc_s": 23
+    },
+    {
+      "start_utc_inclusive": "1988-01-01T00:00:00Z",
+      "tai_minus_utc_s": 24
+    },
+    {
+      "start_utc_inclusive": "1990-01-01T00:00:00Z",
+      "tai_minus_utc_s": 25
+    },
+    {
+      "start_utc_inclusive": "1991-01-01T00:00:00Z",
+      "tai_minus_utc_s": 26
+    },
+    {
+      "start_utc_inclusive": "1992-07-01T00:00:00Z",
+      "tai_minus_utc_s": 27
+    },
+    {
+      "start_utc_inclusive": "1993-07-01T00:00:00Z",
+      "tai_minus_utc_s": 28
+    },
+    {
+      "start_utc_inclusive": "1994-07-01T00:00:00Z",
+      "tai_minus_utc_s": 29
+    },
+    {
+      "start_utc_inclusive": "1996-01-01T00:00:00Z",
+      "tai_minus_utc_s": 30
+    },
+    {
+      "start_utc_inclusive": "1997-07-01T00:00:00Z",
+      "tai_minus_utc_s": 31
+    },
+    {
+      "start_utc_inclusive": "1999-01-01T00:00:00Z",
+      "tai_minus_utc_s": 32
+    },
+    {
+      "start_utc_inclusive": "2006-01-01T00:00:00Z",
+      "tai_minus_utc_s": 33
+    },
+    {
+      "start_utc_inclusive": "2009-01-01T00:00:00Z",
+      "tai_minus_utc_s": 34
+    },
+    {
+      "start_utc_inclusive": "2012-07-01T00:00:00Z",
+      "tai_minus_utc_s": 35
+    },
+    {
+      "start_utc_inclusive": "2015-07-01T00:00:00Z",
+      "tai_minus_utc_s": 36
+    },
+    {
+      "start_utc_inclusive": "2017-01-01T00:00:00Z",
+      "tai_minus_utc_s": 37
+    }
+  ],
+  "normalization_note": "The historical drift formula and post-1972 step dates/values are transcribed from the frozen IERS table; tests verify all normalized rows against that text.",
+  "tdb_tt": {
+    "maximum_periodic_difference_s": 0.002,
+    "source": "https://ssd.jpl.nasa.gov/horizons/manual.html#time-scales",
+    "meaning": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation."
+  },
+  "physical_uncertainty_s": null
+}

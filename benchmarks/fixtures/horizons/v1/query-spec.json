@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2.0",
+  "source_id": "horizons",
+  "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+  "api_documentation": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+  "purpose": "Fixed model intercomparison at Eagle; no observational validation or parameter fitting",
+  "common_parameters": {
+    "format": "json",
+    "CENTER": "coord@301",
+    "COORD_TYPE": "GEODETIC",
+    "SITE_COORD": "23.47314,0.67416,0",
+    "EPHEM_TYPE": "OBSERVER",
+    "QUANTITIES": "4,13,30",
+    "TIME_TYPE": "UT",
+    "TIME_DIGITS": "FRACSEC",
+    "ANG_FORMAT": "DEG",
+    "CSV_FORMAT": "YES",
+    "EXTRA_PREC": "YES",
+    "OBJ_DATA": "YES",
+    "MAKE_EPHEM": "YES",
+    "APPARENT": "AIRLESS",
+    "CAL_FORMAT": "CAL",
+    "CAL_TYPE": "GREGORIAN",
+    "REF_SYSTEM": "ICRF",
+    "ELEV_CUT": "-90",
+    "SKIP_DAYLT": "NO"
+  },
+  "point_epochs": [
+    {
+      "epoch_utc": "1969-07-21T18:00:00Z",
+      "role": "legacy_regression"
+    },
+    {
+      "epoch_utc": "2024-04-08T18:00:00Z",
+      "role": "prospective_model_comparison"
+    },
+    {
+      "epoch_utc": "2025-03-14T06:58:51Z",
+      "role": "legacy_regression"
+    },
+    {
+      "epoch_utc": "2026-03-03T11:00:00Z",
+      "role": "prospective_model_comparison"
+    },
+    {
+      "epoch_utc": "2030-01-01T00:00:00Z",
+      "role": "prospective_model_comparison"
+    }
+  ],
+  "epoch_selection": "Dates fixed before comparing newly retrieved values to Moon Twin. Prospective means unused by this project's prior tests, not independent of Astronomy Engine development.",
+  "eclipse_series": {
+    "start_utc": "2025-03-14T04:00:00Z",
+    "stop_utc": "2025-03-14T10:00:00Z",
+    "interval_count": 720,
+    "sample_seconds": 30,
+    "expected_rows": 721
+  },
+  "series_sampling": "Unitless STEP_SIZE=720 divides six hours into 720 intervals; coarser 60/120 s series are derived by subsampling the same response.",
+  "time_note": "Horizons UT is interpreted as UTC only for these dates after 1962. Future UTC uses Horizons' last-known leap-second assumptions, preserved in the raw response.",
+  "uncertainty_note": "Printed precision and sample spacing are not ephemeris uncertainty. No physical uncertainty is supplied by these quantity selections.",
+  "targets": [
+    {
+      "body": "Sun",
+      "command": "10"
+    },
+    {
+      "body": "Earth",
+      "command": "399"
+    }
+  ]
+}

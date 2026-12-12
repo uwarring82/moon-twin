@@ -46,6 +46,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | Terrain, gravity and vertical reference systems | [Terrain guide](docs/terrain.md) · [Grid dimensions, sources and checksums](data/terrain/grids.json) |
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |
+| Model comparisons and simulation error budget | [Lunar Model Observatory](benchmarks/README.md) · [First reproducible JPL comparison](benchmarks/results/2026-12-12-baseline.md) |
 
 ## Use the data
 

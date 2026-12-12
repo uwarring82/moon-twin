@@ -1,14 +1,16 @@
-# Lunar Model Observatory — design record v0.1 (2026-12-12)
+# Lunar Model Observatory — design record v0.2 (2026-12-12)
 
-Status: proposal plus first offline executable model-intercomparison case. Moon Twin remains the simulation; the observatory is its independent assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison.
+Status: two executable cases with archived JPL responses, measured numerical sensitivities and an isolated clock experiment. Moon Twin remains the simulation; the observatory is its assessment layer. External institutional models are benchmark counterparts, not presumed collaborators or ground truth. No claim is made that other teams avoid intercomparison. [First results and interpretation](results/2026-12-12-baseline.md)
 
 ## Architecture and coordination
-- Issue [#1](https://github.com/uwarring82/moon-twin/issues/1) owns live/archival feed ingestion, freshness, provenance, source IDs, normalized units and state selection. This branch does not fetch live feeds, modify production UI, duplicate ingestion or change physical parameters. It consumes immutable snapshots and their metadata once the parallel implementation is available.
+
+- Issue [#1](https://github.com/uwarring82/moon-twin/issues/1) tracks live/archival feed ingestion, freshness, provenance, source IDs, normalized units and state selection. This branch consumes immutable reference snapshots. The small serial Horizons acquisition tool is an explicit reproducibility utility, not a scheduled live-feed service. Map it to the ingestion implementation once that interface is published.
 - Proposed integration boundary (not a competing schema): read-only reference adapter accepts a case with observable, epoch/interval, location/footprint, frame, units and requested source/version. It returns value(s), evidence type, uncertainty/covariance or explicit unknown, product/observation IDs, query, source hash, quality flags, timestamps and processing version. Map this to the ingestion team's existing schema rather than forcing a second registry for observations. Keep Now, replay and sandbox distinct.
 - Reference registry here concerns benchmark capabilities and access status; the existing source catalogue remains authoritative for data products. Link stable IDs, do not overwrite source records. Historical fixtures must be pinned; a scheduled run against a mutable source must store a new immutable result rather than silently replace the old one.
 - Record input ancestry and shared calibration. An agreement between Moon Trek and a LOLA-based simulation is not an independent elevation validation. SPICE and Horizons may share ephemerides. A model difference is evidence of discrepancy, not by itself an error relative to nature.
 
 ## Protocol
+
 1. Define scope, units, frame, time standard, corrections, observation operator, spatial/temporal support and target accuracy before evaluating. Separate model intercomparison, analytical verification, numerical convergence, calibration, held-out observational validation and software regression.
 2. Pin code commit, case hash, reference version and raw product hash/URI when available; mark missing metadata explicitly. Never silently substitute missing inputs with zero. Record software environment and dependency versions. Respect redistribution terms and API limits.
 3. Compute signed residuals (with appropriate circular/vector metrics), bias, RMSE and worst-case errors only across comparable units/observables; report coverage, missing and failed cases. Compare to uncertainty only with justified uncertainty and covariance. For scalar differences, Var(T-R)=Var(T)+Var(R)-2Cov(T,R). For correlated inputs use J Σ Jᵀ. Estimate numerical error by refinement and model-form discrepancy against held-out observations; do not fold unknown terms into quadrature or call a tolerance an uncertainty. Keep distinct the instrument error, input/parameter, numerical, frame, representativeness and structural model contributions.
@@ -18,10 +20,11 @@ Status: proposal plus first offline executable model-intercomparison case. Moon 
 Methodological reference: [NASA-STD-7009B](https://standards.nasa.gov/standard/nasa/nasa-std-7009), model and simulation credibility; [JCGM publications](https://www.bipm.org/en/committees/jc/jcgm/publications) for measurement uncertainty. This proposal is not a claim of standards compliance.
 
 ## Initial cases
+
 | ID | Observable | Reference | Status |
 | --- | --- | --- | --- |
-| B001 | Apollo 11 azimuth, elevation, angular diameter during March 2025 eclipse | Horizons | Executable legacy fixture; model comparison, not independent validation |
-| B002 | Eclipse contact times across sites and epochs | Horizons / SPICE | Raw series and interpolation uncertainty to archive |
+| B001 | Sun/Earth azimuth, elevation, angular diameter at Eagle, five epochs | Horizons DE441, high-precision mean-Earth frame | Executable; 30 comparisons, exact raw tables and metadata |
+| B002 | Four March 2025 eclipse contacts at Eagle | Horizons apparent observer tables | Executable; 30/60/120 s sampling sensitivity, model root refinement, clock intervention |
 | B003 | DEM elevations, seams, slopes | LOLA, Moon Trek, independent stereo/control points | Frame/datum and ancestry matching required |
 | B004 | Brightness temperature by footprint, channel and local time | Diviner | Observation operator, full lunation and holdout required |
 | B005 | Near-Moon field and plasma time series | ARTEMIS | Coordinate with ingestion; position/time match and held-out interval |
@@ -30,10 +33,42 @@ Methodological reference: [NASA-STD-7009B](https://standards.nasa.gov/standard/n
 
 Registry candidates are not verified executable adapters. When an interface is unavailable, document access limitations or use published cases with exact provenance. Do not invent reference outputs.
 
-## First implementation
-Run from the checkout root:
+## Reproduce the comparison
+
+Use Node 24 (the CI runtime). The benchmark itself is offline and changes no production parameters:
+
 ```sh
-node benchmarks/run.mjs
-node --test tools/check_benchmarks.mjs
+node benchmarks/run.mjs > /tmp/moon-benchmark.json
+node benchmarks/run.mjs --case B002
+node --test tools/check_benchmark*.mjs tools/check_horizons.mjs tools/check_model_contacts.mjs
 ```
-The report is JSON on stdout (redirect to a file outside the checkout if desired); exit 1 if any regression tolerance fails. Existing CI glob runs the tests without a workflow edit. B001 reuses the already published point values in tools/check_sky.mjs. No raw point response or independent new experiment is claimed; the uncertainty budget is intentionally null and the classification is legacy regression, not holdout. The report hashes the fixture, relevant model files and registry; Git commit and Node version are recorded. The next step is independently retrieving exact-epoch Horizons tables with metadata and checksums, recording frame and numerical discrepancy, then adding independent sites/times reserved from calibration. No scientific assumptions have been changed by this branch.
+
+JSON records the source commit, working-tree state, Node version, case/source/model hashes, exact query manifest, residuals, counts and missingness. Exit codes are 0 for all primary regression criteria passed, 1 for a failed criterion, and 2 for an invalid or indeterminate comparison. The clock experiment has its own counts: the 2030 reference clock is unknown and its six point comparisons remain indeterminate without invalidating the supported production-model comparisons. `published_claim` separately assesses the previous five-second contact claim; the inherited primary contact gate remains 60 s. None of these tolerances is an uncertainty.
+
+Existing CI runs all `tools/check_*.mjs`, including the new integration, provenance and mathematical checks. A code commit followed by a report commit makes the saved report identify the exact clean source revision it tested. Later reports must retain their own case and reference hashes, so changing a source is visible.
+
+### Reference acquisition
+
+The immutable [v1 manifest](fixtures/horizons/v1/manifest.json) identifies four raw responses: two five-epoch tables and two 721-row eclipse tables. Both use `CENTER=coord@301`, geodetic coordinates `23.47314,0.67416,0`, `QUANTITIES=4,13,30`, UTC-compatible post-1962 UT labels, Gregorian calendar, AIRLESS apparent corrections and degrees/arcseconds. The actual responses identify API 1.2, DE441 and `MEAN_ME (high precision)`; the response signature, not a documentation-page version, is the recorded version. Decimal increments are reported separately from accuracy.
+
+To acquire another snapshot explicitly, use Python 3.9 or newer and choose a new directory:
+
+```sh
+python3 tools/fetch_benchmark_horizons.py --out benchmarks/fixtures/horizons/v2
+```
+
+Requests are serial, with a timeout and bounded retries. The command stages all four responses and publishes the directory only after complete validation; it refuses to overwrite an existing snapshot. Each snapshot preserves its query specification, exact producer script, unchanged response bytes, HTTP retrieval metadata and SHA-256 hashes. Acquisition is outside CI. Case files must deliberately point to the new manifest before it affects a benchmark. See the [JPL API documentation](https://ssd-api.jpl.nasa.gov/doc/horizons.html) and [manual](https://ssd.jpl.nasa.gov/horizons/manual.html).
+
+### What the current error budget can say
+
+`uncertainty_budget.diagnostics` contains measured deterministic differences: output resolution, reference-sampling changes, production root refinement, and a time-scale intervention. `standard_uncertainty` and `covariance` retain explicit `null` values where evidence is absent. A small inter-model residual cannot supply the missing physical uncertainty.
+
+The clock intervention uses [frozen IERS UTC–TAI history](fixtures/time/v1/manifest.json), TT−TAI = 32.184 s and the historical 1968–1971 UTC drift. It is local to the benchmark and preserves the reference convention through Astronomy Engine's `AddDays` light-travel calculations. Its applicability ends on 12 December 2026; no future leap seconds are invented. The [clock module](clock.mjs) does not correct UT1, lunar frame differences, observer-dependent aberration, gravitational deflection or limb physics. Horizons quantity 30 is TDB−UTC, which is not identical to TT−UTC.
+
+The first experiment shows mixed improvement under this clock substitution. That result is retained rather than tuning other parameters to force agreement. A future production correction should separately align time standards, lunar frame and apparent-position conventions, then run all disclosed regressions plus a newly frozen validation set.
+
+## Interface for the live-data workstream
+
+The current boundary is `loadHorizonsSnapshot(manifestPath)`: it supplies a manifest, query specification, strictly parsed rows and verified hashes. A reference row contains `epoch_utc`, `azimuth_deg`, `elevation_deg`, `diameter_arcsec`, `tdb_minus_utc_s` and quality/visibility flags. Those fields describe a computed reference model, not an instrument observation. The [loader](horizons.mjs) validates the request, observer, units, conventions, coverage and source integrity before comparisons run.
+
+When ingestion is available, reuse its source IDs and immutable raw records; adapt them into these reference rows without making another downloader for the same product. Ingestion owns acquisition/freshness/quality; benchmarking owns observable matching, calibration-versus-validation roles, residuals, uncertainty accounting and candidate-model regression. Issue #1 carries the handoff because this session has no direct messaging channel to the other ChatGPT conversation.
