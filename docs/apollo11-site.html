@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore LROC's mapped Apollo 11 equipment, astronaut routes and photograph stations, with source coordinates and explicit registration limits.">
+  <title>Apollo 11 site plan · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../explorer/site-plan.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="apollo11.html">Apollo 11 guide</a><a href="../surface.html?mode=replay&amp;time=1969-07-21T04:30:00Z">Landed Eagle</a><a href="assumptions.html#site-registration">Evidence and limits</a></nav>
+  </header>
+  <main id="main" class="reading-page site-plan-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Mapped surface activities</p>
+      <p class="kicker">Tranquility Base · source-linked reconstruction</p>
+      <h1>A place for each piece of evidence</h1>
+      <p class="lede">Follow Armstrong and Aldrin’s mapped routes, locate the equipment and return to the places where photographs were taken.</p>
+      <p>This plan imports LROC’s Apollo 11 mapping. It shows the full extravehicular activity (EVA) as a spatial reference. The routes are reconstructed paths; they do not represent individual bootprints or a continuous tracking record. Equipment locations do not imply that every object was present simultaneously or survives today.</p>
+    </div>
+    <p id="plan-status" role="status">Loading the source mapping…</p>
+    <section class="plan-workspace" aria-label="Interactive Apollo 11 site plan" hidden>
+      <div class="plan-map-column">
+        <fieldset class="plan-layers"><legend>Reference layers</legend>
+          <label><input id="route-cdr" type="checkbox" checked> Armstrong</label>
+          <label><input id="route-lmp" type="checkbox" checked> Aldrin</label>
+          <label><input id="photo-stations" type="checkbox"> Photograph stations</label>
+          <label><input id="reference-image" type="checkbox"> Later orbital image</label>
+        </fieldset>
+        <div class="plan-map"><svg id="site-plan" role="group" aria-labelledby="map-title map-desc">
+          <title id="map-title">Apollo 11 mapped equipment and EVA routes</title>
+          <desc id="map-desc">North is up, east is right. Select an equipment marker or use the equipment table below. Blue is Armstrong, orange is Aldrin. The map uses metres relative to the mapped lunar module.</desc>
+        </svg></div>
+        <p class="plan-legend"><span class="cdr-key">Armstrong (CDR)</span><span class="lmp-key">Aldrin (LMP)</span><span>North up · distances in metres from Eagle</span></p>
+        <p class="plan-caption">The optional orbital image is a later survey. The full-EVA plan does not rewind with the explorer’s clock. Source precision and coordinate display do not establish positional accuracy.</p>
+      </div>
+      <aside class="plan-selection" aria-label="Selected mapped feature">
+        <p class="kicker">Selected reference</p><h2 id="feature-name">Eagle</h2>
+        <p id="feature-kind"></p>
+        <dl><div><dt>East of mapped LM</dt><dd id="feature-east"></dd></div><div><dt>North of mapped LM</dt><dd id="feature-north"></dd></div></dl>
+        <p id="feature-context"></p>
+        <a id="feature-explore" class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Visit this reference location</a>
+        <p class="plan-caption">A cyan marker in the explorer identifies the mapped location. It is an annotation; equipment meshes and photographic camera poses remain to be reconstructed.</p>
+        <a href="../data/sites/apollo11/site.json">Mapped positions and original attributes (JSON)</a>
+      </aside>
+    </section>
+    <section class="chapter" id="equipment">
+      <h2>Equipment locations</h2>
+      <p>These eight source points share the same lunar map projection. Select a row to inspect it on the plan or visit its reference marker in the surface explorer.</p>
+      <div class="table-scroll"><table class="plan-table"><thead><tr><th scope="col">Mapped object</th><th scope="col">East (m)</th><th scope="col">North (m)</th><th scope="col">Visit</th></tr></thead><tbody id="equipment-rows"></tbody></table></div>
+      <p>PSEP is the Passive Seismic Experiment Package; LRRR is the Laser Ranging Retroreflector; SWC is the Solar Wind Composition experiment; MESA is the Modularized Equipment Stowage Assembly. A mapped location is separate from deployment time, configuration and operating condition.</p>
+    </section>
+    <section class="chapter" id="photography">
+      <h2>Photograph stations</h2>
+      <p>The retained Hasselblad and Apollo Lunar Surface Close-up Camera (ALSCC) stations identify positions and source image groups. Their mission elapsed times are preserved as reported. Camera orientation, lens calibration and geometric residuals against held-out photographs remain open.</p>
+      <details class="technical"><summary id="photo-summary">Inspect photograph station records</summary>
+        <div class="table-scroll"><table class="plan-table"><thead><tr><th scope="col">Image group</th><th scope="col">Mission elapsed time</th><th scope="col">Inspect</th></tr></thead><tbody id="photo-rows"></tbody></table></div>
+      </details>
+    </section>
+    <section class="chapter" id="registration">
+      <h2>What the registration establishes</h2>
+      <p>The source uses a lunar equirectangular projection with a 1,737,400 m radius, standard parallel 1° N and central meridian 180° E, matching LROC’s Apollo 11 terrain product. We subtract the source lunar-module coordinate and place that anchor at the explorer’s Eagle origin. Northing becomes negative scene Z.</p>
+      <p id="registration-note">The source lunar-module point and the published station differ by about 0.5 m. This single-anchor translation preserves relative mapping; it does not validate absolute terrain alignment, rotation or a three-dimensional frame tie. Per-feature positional covariance is unavailable.</p>
+      <p>The mapping’s source orthophoto is M150361817; the explorer’s optional image is M150368601. They share the same stereo terrain product, but their local image registration still needs an independent residual check. The image overlay is therefore a provisional comparison.</p>
+      <p><a href="https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11">LROC mapping and source downloads</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC terrain product</a> · <a href="../data/sites/apollo11/manifest.json">Native evidence manifest</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-registration.md">Reproduce the import</a> · <a href="assumptions.html#site-registration">Assumptions and verification</a></p>
+    </section>
+  </main>
+  <footer><span>Moon Twin</span><a href="apollo11.html">Apollo 11 guide</a><a href="../index.html">Welcome</a><a href="reuse.html">Sources and reuse</a></footer>
+  <script type="module" src="../explorer/site-plan.js"></script>
+  <noscript><p>The interactive plan requires JavaScript. <a href="../data/sites/apollo11/site.json">Read the mapped positions as JSON.</a></p></noscript>
+</body>
+</html>

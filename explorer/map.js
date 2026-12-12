@@ -35,7 +35,7 @@ export function makeMap(canvas, terrain, scene, travel) {
   ];
   charts.forEach((c,i) => { c.image = mapImage(terrain, i === 0 ? scene.ortho : scene.regional, c.x,c.z,c.width, i === 0); });
   let extent;
-  function draw(view) {
+  function draw(view,referencePoint=null) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const dpr = Math.min(2, devicePixelRatio);
@@ -59,6 +59,10 @@ export function makeMap(canvas, terrain, scene, travel) {
     ctx.strokeStyle = '#fff9e7'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(ex-4,ey); ctx.lineTo(ex+4,ey);
     ctx.moveTo(ex,ey-4); ctx.lineTo(ex,ey+4); ctx.stroke();
+    if(referencePoint) {
+      ctx.strokeStyle='#63d7ec';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc((referencePoint.east_m-left)/mpp,(-referencePoint.north_m-top)/mpp,5,0,Math.PI*2);ctx.stroke();
+    }
     ctx.save(); ctx.translate((view.x-left)/mpp, (view.z-top)/mpp); ctx.rotate(view.heading);
     ctx.fillStyle = '#ffae6c'; ctx.strokeStyle = '#512d1d'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(5,5); ctx.lineTo(0,3); ctx.lineTo(-5,5);

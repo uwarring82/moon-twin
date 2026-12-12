@@ -21,6 +21,22 @@ class MetadataIntegrationTests(unittest.TestCase):
         cls.graph = {row["@id"]: row for row in json.loads(cls.generated["ro-crate-metadata.json"])["@graph"]}
         cls.horizons = "benchmarks/fixtures/horizons/v1/"
 
+    def test_apollo_mapping_and_mesh_keep_native_transformation_lineage(self):
+        plan = "data/sites/apollo11/site.json"
+        model = "explorer/assets/eagle-landed.glb"
+        for path, expected, source in [
+            (plan, {"data/sites/apollo11/raw/APOLLO_11.ZIP", "data/sites/apollo11/manifest.json", "tools/import_apollo11_site.py"}, "lroc-apollo11-spatiotemporal"),
+            (model, {"data/models/eagle/apollo-lunar-module-original.glb", "data/models/eagle/manifest.json", "tools/prepare_eagle_model.py"}, "nasa-apollo-lunar-module"),
+        ]:
+            self.assertTrue(expected <= {item["@id"] for item in self.graph[path]["isBasedOn"]})
+            self.assertIn(source, self.records[path]["source_ids"])
+            self.assertTrue(self.records[path]["coordinate_frame"])
+            self.assertTrue(self.records[path]["rights"])
+            self.assertTrue(self.records[path]["metadata_gaps"]["observation_time"])
+        self.assertIn(plan, {item["@id"] for item in self.graph["data/missions/artifacts.json"]["isBasedOn"]})
+        self.assertEqual(self.records[model]["media_type"], "model/gltf-binary")
+        self.assertEqual(self.records["data/sites/apollo11/raw/APOLLO_11.ZIP"]["media_type"], "application/zip")
+
     def test_benchmark_distribution_and_typed_inventory_are_complete(self):
         paths = metadata.files()
         expected = {p for p in paths if p.startswith(("benchmarks/fixtures/", "benchmarks/cases/", "benchmarks/results/"))}

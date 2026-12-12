@@ -11,8 +11,8 @@ export function eagleHistoryAt(ms) {
     phase:!descentPresent?'before-touchdown':ascentPresent?'landed':'ascent-departed',
     label:!descentPresent?'Before Eagle touchdown':ascentPresent?'Eagle landed; ascent stage attached':'Eagle ascent departed; descent stage remains',
     descentPresent, ascentPresent,
-    geometryStatus:ascentPresent?'incomplete-reconstruction':descentPresent?'approximate-reconstruction':'absent',
-    limitation:ascentPresent?'The viewer supplies descent-stage geometry only; the attached ascent stage is not reconstructed.':
+    geometryStatus:descentPresent?'approximate-reconstruction':'absent',
+    limitation:ascentPresent?'The complete NASA lunar-module model represents the landed vehicle; surveyed attitude, mission-specific configuration and flight dynamics remain unresolved.':
       'Orbital textures, when enabled, are later reference observations; detailed hardware condition and procedural rocks are not historical measurements.',
     sourceIds:['a11-touchdown','a11-chronology'],
   };

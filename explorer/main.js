@@ -2,6 +2,7 @@ import {observe, observationURL, utcStamp} from './observation.js';
 import {loadTerrain} from './terrain.js';
 import {makeMap} from './map.js';
 import {makeObservationPanel} from './observations-panel.js';
+import {loadApollo11Site,mappedFeature,mappedFeatureStatus} from './site-data.mjs';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#space'), panel = $('#panel'), stage = $('#stage');
@@ -9,14 +10,16 @@ const guide = $('#guide'), skyDialog = $('#sky-dialog');
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 const rad = Math.PI / 180;
 const eye = 1.65;
+const featureOnEntry=new URLSearchParams(location.search).get('feature');
 const locations = {
-  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,1.40], mode: 'walk'},
+  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
   crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
   regional: {x: 350, z: 710, height: 620, target: [0,20,0], mode: 'fly'},
 };
 let view = {zoom:1, mode: 'walk', heading: 0, pitch: 0, x: 0, z: 0, height: eye};
 let observation, gaugeDate, tracking=false;
-let eaglePresent;
+let eaglePresent, eaglePhase, landerClearance=4.5;
+let selectedReference=null;
 let selected, dirty = true, hudDue = true;
 let evidenceMode, imageryChoice;
 const updateObservations=makeObservationPanel($('#observation-feed'));
@@ -46,7 +49,14 @@ fullscreen.onclick = async () => {
   } catch { fullscreen.hidden = true; }
 };
 
-const terrain = await loadTerrain();
+const [terrain,siteData,artifactRegistry] = await Promise.all([
+  loadTerrain(),
+  loadApollo11Site().catch(()=>null),
+  fetch(new URL('../data/missions/artifacts.json',import.meta.url)).then(response=>{
+    if(!response.ok) throw new Error('Artifact registry unavailable');
+    return response.json();
+  }).catch(()=>null),
+]);
 const {makeScene}=await import('./scene.js');
 const scene = await makeScene(canvas, terrain);
 const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
@@ -65,19 +75,22 @@ function besideLander(x,z) {
   if (Math.hypot(x, z) < 2.85) return false;
   return [[-4.22,0],[4.22,0],[0,-4.22],[0,4.22]].every(([px,pz]) => Math.hypot(x-px,z-pz) > .62);
 }
-function updateLander(present) {
-  if (present === eaglePresent) return;
-  eaglePresent = present;
-  const label = present ? 'Eagle descent stage' : 'Future Eagle landing site';
+function updateLander(history) {
+  if (history.phase === eaglePhase) return;
+  eaglePhase=history.phase;
+  eaglePresent=history.descentPresent;
+  // Conservative display collision envelopes, not surveyed vehicle dimensions.
+  landerClearance=history.ascentPresent?8:4.5;
+  const label = !eaglePresent ? 'Future Eagle landing site' : history.ascentPresent ? 'Eagle landed' : 'Eagle descent stage';
   document.querySelector('[data-site="eagle"] span').textContent = label;
   if (selected === 'eagle') $('#scene-name').textContent = label;
-  if (present && !besideLander(view.x, view.z)) setPosition(view.x, view.z, true);
+  if (eaglePresent && !besideLander(view.x, view.z)) setPosition(view.x, view.z, true);
   dirty = hudDue = true;
 }
 function setPosition(x,z,jump=false) {
   x = clamp(x, terrain.x[0]+1, terrain.x.at(-1)-1);
   z = clamp(z, terrain.z[0]+1, terrain.z.at(-1)-1);
-  if (view.height < 4.5 && !besideLander(x,z)) {
+  if (view.height < landerClearance && !besideLander(x,z)) {
     if (!jump) return;
     z = 5.8;
   }
@@ -97,6 +110,11 @@ function selectMode(mode, resetHeight) {
   dirty = hudDue = true;
 }
 function chooseSite(key) {
+  selectedReference=null;
+  scene.setReferencePoint(null);
+  $('#site-feature').value='';
+  updateReferenceStatus();
+  syncReferenceURL(null);
   const site = locations[key];
   selected = key;
   tracking=false; setZoom(false);
@@ -118,6 +136,48 @@ function leaveViewpoint() {
 for (const b of document.querySelectorAll('[data-site]')) b.onclick = () => {
   chooseSite(b.dataset.site); canvas.focus({preventScroll:true});
 };
+if(siteData) {
+  for(const [label,points] of [['Equipment',siteData.equipment],['Photograph stations',siteData.photo_stations]]) {
+    const group=document.createElement('optgroup');group.label=label;
+    for(const point of points) {
+      const option=document.createElement('option');option.value=point.id;option.textContent=point.name;group.append(option);
+    }
+    $('#site-feature').append(group);
+  }
+} else {
+  $('#site-feature').disabled=true;
+  $('#reference-status').textContent='Mapped locations are unavailable. The terrain and historical vehicle remain accessible.';
+}
+function chooseReference(id) {
+  const point=mappedFeature(siteData,id);
+  selectedReference=point;
+  $('#site-feature').value=point?.id || '';
+  scene.setReferencePoint(point);
+  syncReferenceURL(point);
+  if(point) {
+    leaveViewpoint();
+    tracking=false;setZoom(false);
+    selectMode('walk',false);
+    setPosition(point.east_m-6,-point.north_m+8,true);
+    view.heading=Math.atan2(point.east_m-view.x,view.z+point.north_m);
+    view.pitch=Math.atan2(terrain.ground(point.east_m,-point.north_m)+1-terrain.ground(view.x,view.z)-view.height,
+      Math.hypot(point.east_m-view.x,-point.north_m-view.z));
+    held.clear();
+    showPanel(false);
+  }
+  updateReferenceStatus();
+  dirty=hudDue=true;
+}
+function updateReferenceStatus() {
+  $('#reference-status').textContent=selectedReference ? 'Reference marker · '+mappedFeatureStatus(selectedReference,observation?.date.getTime(),artifactRegistry) :
+    siteData?'Select a mapped location to show a reference marker. Equipment geometry is not reconstructed.':'Mapped locations are unavailable.';
+}
+function syncReferenceURL(point) {
+  const url=new URL(location.href);
+  if(point) url.searchParams.set('feature',point.id); else url.searchParams.delete('feature');
+  history.replaceState(null,'',url);
+}
+$('#site-feature').onchange=()=>{chooseReference($('#site-feature').value);canvas.focus({preventScroll:true});};
 for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => {
   if (b.dataset.mode !== view.mode) { leaveViewpoint(); selectMode(b.dataset.mode,true); }
   canvas.focus({preventScroll:true});
@@ -227,7 +287,7 @@ function advance(dt) {
   view.pitch = clamp(view.pitch+tilt*dt/view.zoom, -1.54,1.54);
   if (fwd || right || climb) {
     leaveViewpoint();
-    const minHeight = besideLander(view.x,view.z) ? eye : 4.5;
+    const minHeight = besideLander(view.x,view.z) ? eye : landerClearance;
     view.height = clamp(view.height+climb*step, minHeight, 1800);
     const dx = (Math.sin(view.heading)*fwd+Math.cos(view.heading)*right)*step;
     const dz = (-Math.cos(view.heading)*fwd+Math.sin(view.heading)*right)*step;
@@ -255,9 +315,9 @@ function updateHud() {
   if (!selected) {
     const inner = Math.max(Math.abs(view.x),Math.abs(view.z)) <= terrain.half;
     const edge = Math.min(view.x-terrain.x[0], terrain.x.at(-1)-view.x, view.z-terrain.z[0], terrain.z.at(-1)-view.z);
-    $('#scene-name').textContent = tracking ? observation.target + (observation.target==='Sun' && observation.sky.solarFraction<1 ? ' · '+((1-observation.sky.solarFraction)*100).toFixed(1)+'% eclipsed':'') : edge < 3 ? 'Survey boundary' : inner ? 'Landing-site survey' : 'Regional survey';
+    $('#scene-name').textContent = tracking ? observation.target + (observation.target==='Sun' && observation.sky.solarFraction<1 ? ' · '+((1-observation.sky.solarFraction)*100).toFixed(1)+'% eclipsed':'') : selectedReference ? selectedReference.name+' · mapped reference' : edge < 3 ? 'Survey boundary' : inner ? 'Landing-site survey' : 'Regional survey';
   }
-  drawMap(view);
+  drawMap(view,selectedReference);
 }
 function resize() {
   scene.resize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight));
@@ -282,7 +342,8 @@ function updateEvidence(state) {
     (imageryChoice?' · later reference imagery':' · orbital imagery hidden');
   $('#experiment-status').textContent=state.mode==='sandbox'?'Visitor marks use interaction time, independently of UTC.':'Visitor marks and dust are hidden outside Sandbox.';
   const history=state.sky.eagleState;
-  $('#artifact-status').textContent=history ? history.label+(history.ascentPresent?' · ascent stage geometry unavailable':'') : '';
+  $('#artifact-status').textContent=history ? history.label+' · approximate geometry' : '';
+  updateReferenceStatus();
 }
 $('#orbital-imagery').onchange=()=>{
   imageryChoice=$('#orbital-imagery').checked;
@@ -294,7 +355,7 @@ const clock=observe($('#observation'),(state,kind)=>{
   observation=state; gaugeDate=state.date;
   updateEvidence(state);
   updateObservations(state);
-  updateLander(state.sky.eaglePresent);
+  updateLander(state.sky.eagleState);
   const {Sun}=state.sky.bodies;
   $('#sky-time').textContent=utcStamp(state.date);
   const covered=1-state.sky.solarFraction;
@@ -308,13 +369,14 @@ const clock=observe($('#observation'),(state,kind)=>{
   dirty=hudDue=true;
 },{frameDriven:true});
 if(aimOnEntry) pointAtTarget();
+if(featureOnEntry && mappedFeature(siteData,featureOnEntry)) chooseReference(featureOnEntry);
 resize();
 let previous, lastHud = -Infinity, hudPending = true, lost = false;
 function frame(now) {
   if (lost) return;
   const elapsed=(now-(previous ?? now))/1000;
   if(clock.advanceFrame(now)) {
-    updateLander(observation.sky.eaglePresent);
+    updateLander(observation.sky.eagleState);
     if(tracking) pointAtTarget();
     dirty=true;
   }

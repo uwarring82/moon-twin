@@ -128,6 +128,14 @@ async function assertRenderedScene() {
   })()`);
   assert(varied, 'resized 3D scene is uniformly blank');
 }
+async function retainScene(name) {
+  await run('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
+  await assertRenderedScene();
+  if (process.env.MOON_SCREENSHOT_DIR) {
+    const shot=await command('Page.captureScreenshot');
+    await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'.png'),Buffer.from(shot.data,'base64'));
+  }
+}
 try {
   const port = await until(async () => {
     try {return (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0];}
@@ -160,7 +168,49 @@ try {
   await checkReadingPage('model-guide','How Moon Twin works');
   await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
   await checkReadingPage('apollo11','Begin at Tranquility Base');
-  await followLink('header nav a[href="../index.html"]','index.html');
+  await followLink('a[href="apollo11-site.html"]','docs/apollo11-site.html');
+  await until(() => run("document.querySelector('#equipment-rows')?.children.length===8 && !document.querySelector('.plan-workspace').hidden"), 'mapped Apollo 11 plan');
+  assert.equal(await run("document.querySelector('#plan-status').textContent"),
+    '8 equipment locations · 453 mapped route segments · 86 photograph stations');
+  assert.equal(await run("document.querySelectorAll('#equipment-rows tr').length"),8);
+  assert.equal(await run("document.querySelectorAll('#photo-rows tr').length"),86);
+  assert.equal(await run("document.querySelectorAll('#site-plan [data-route] polyline').length"),453);
+  await checkReadingPage('apollo11-site','A place for each piece of evidence');
+  for (const [control,layer] of [['#route-cdr','[data-route=CDR]'],['#route-lmp','[data-route=LMP]'],
+    ['#photo-stations','[data-layer=photos]'],['#reference-image','#site-plan image']]) {
+    const original = await run(`document.querySelector(${JSON.stringify(control)}).checked`);
+    for (const expected of [!original,original]) {
+      await run(`document.querySelector(${JSON.stringify(control)}).click()`);
+      assert.equal(await run(`getComputedStyle(document.querySelector(${JSON.stringify(layer)})).display!=='none'`),
+        expected,control+' changes its visible reference layer');
+    }
+  }
+  await run("document.querySelector('#equipment-rows tr[data-feature=lrrr] button').click()");
+  assert.equal(await run("document.querySelector('#site-plan').dataset.selectedFeature"),'lrrr');
+  assert.equal(new URL(await run("document.querySelector('#feature-explore').href")).searchParams.get('feature'),'lrrr');
+  await followLink('#feature-explore','surface.html');
+  await until(() => run("!!document.querySelector('#status[hidden]') && document.querySelector('#space').dataset.referenceFeature==='lrrr'"), 'mapped LRRR annotation in the explorer');
+  assert.equal(await run("document.querySelector('#site-feature').value"),'lrrr');
+  for (const id of ['psep','','lrrr']) {
+    await run(`{const select=document.querySelector('#site-feature');select.value=${JSON.stringify(id)};select.dispatchEvent(new Event('change'));}`);
+    assert.deepEqual(await run(`({selected:document.querySelector('#site-feature').value,
+      rendered:document.querySelector('#space').dataset.referenceFeature,
+      linked:new URL(location.href).searchParams.get('feature')})`),
+      {selected:id,rendered:id,linked:id || null},'reference selection and clearing must keep shareable URLs current');
+  }
+  await run("document.querySelector('[data-site=eagle]').click()");
+  assert.equal(await run("new URL(location.href).searchParams.has('feature')"),false,'a standard viewpoint clears the mapped feature URL');
+  assert.equal(await run("document.querySelector('#space').dataset.referenceFeature"),'');
+  await run("{const select=document.querySelector('#site-feature');select.value='lrrr';select.dispatchEvent(new Event('change'));}");
+  assert(await run("document.querySelector('#reference-status').textContent.includes('Historical presence recorded')"));
+  await setTime('1969-07-21T04:00:00');
+  assert.equal(await run("document.querySelector('#space').dataset.referenceFeature"),'lrrr');
+  assert(await run("document.querySelector('#reference-status').textContent.includes('Deployment time unresolved')"),
+    'mapped location must not turn an unresolved EVA deployment into a historical presence claim');
+  await setTime('1969-07-20T20:17:39');
+  assert(await run("document.querySelector('#reference-status').textContent.includes('Not deployed here')"));
+  await visit('docs/apollo11-site.html');
+  await followLink('header a[href="../index.html"]','index.html');
   await metrics(1040,700);
   await visit('tours/eclipse.html');
   await until(() => run("document.querySelector('video')?.readyState >= 1"), 'eclipse player');
@@ -170,13 +220,17 @@ try {
   await visit('surface.html?time=1969-07-20T20:17:39Z');
   await until(() => run("!!document.querySelector('#status[hidden]')"), 'rendered surface');
   const label = () => run("document.querySelector('[data-site=eagle] span').textContent");
+  const geometry = () => run("document.querySelector('#space').dataset.eagleGeometry");
   assert.equal(await label(), 'Future Eagle landing site');
+  assert.equal(await geometry(), 'absent');
   const before = await landerImage();
   await setTime('1969-07-20T20:17:40');
-  assert.equal(await label(), 'Eagle descent stage');
+  assert.equal(await label(), 'Eagle landed');
+  assert.equal(await geometry(), 'landed');
   assert.notEqual(await landerImage(), before, 'stage must change rendered pixels');
   await setTime('1969-07-20T20:17:39');
   assert.equal(await label(), 'Future Eagle landing site');
+  assert.equal(await geometry(), 'absent');
   assert.equal(await landerImage(), before, 'rewinding restores the same surface and shadows');
 
   assert.equal(await run("document.querySelector('[data-evidence-mode]').value"),'replay');
@@ -187,6 +241,35 @@ try {
   await run("{const mode=document.querySelector('[data-evidence-mode]'); mode.value='replay'; mode.dispatchEvent(new Event('change'));}");
   assert.equal(await run("document.querySelector('#print-count').textContent"),'Sandbox inactive');
   assert.equal(await run("document.querySelector('#footfall').hidden"),true);
+
+  // The URL retains millisecond epochs. The visible UTC input intentionally
+  // accepts whole seconds, so check exact boundaries by entry and cross them
+  // in both directions through the unmodified visitor controls.
+  await visit('surface.html?mode=replay&time=1969-07-21T17:54:00.789Z');
+  await until(() => run("!!document.querySelector('#status[hidden]') && document.querySelector('#space').dataset.eagleGeometry==='landed'"), 'attached Eagle immediately before ascent');
+  assert.equal(await label(), 'Eagle landed');
+  assert.equal(await run("new URL(location.href).searchParams.get('time')"),'1969-07-21T17:54:00.789Z');
+  await retainScene('eagle-landed');
+  const exactLanded = await landerImage();
+  await visit('surface.html?mode=replay&time=1969-07-21T17:54:00.790Z');
+  await until(() => run("!!document.querySelector('#status[hidden]') && document.querySelector('#space').dataset.eagleGeometry==='descent'"), 'descent stage at the adopted ascent boundary');
+  assert.equal(await label(), 'Eagle descent stage');
+  assert.equal(await run("new URL(location.href).searchParams.get('time')"),'1969-07-21T17:54:00.790Z');
+  await retainScene('eagle-descent');
+  assert.notEqual(await landerImage(), exactLanded, 'ascent boundary must change rendered hardware, beyond its state label');
+  await setTime('1969-07-21T17:54:00');
+  assert.equal(await geometry(), 'landed');
+  assert.equal(await label(), 'Eagle landed');
+  const attached = await landerImage();
+  await setTime('1969-07-21T17:54:01');
+  assert.equal(await geometry(), 'descent');
+  assert.equal(await label(), 'Eagle descent stage');
+  assert.notEqual(await landerImage(), attached, 'ascent departure must change hardware and shadows without reloading');
+  await setTime('1969-07-21T17:54:00');
+  assert.equal(await geometry(), 'landed');
+  assert.equal(await label(), 'Eagle landed');
+  assert.equal(await landerImage(), attached, 'rewinding ascent restores the attached model and its shadows');
+
   await setTime('2025-03-14T06:58:51');
   await until(()=>run("document.querySelector('[data-feed-status]').textContent.includes('Archived ARTEMIS')"),'matching historical observations');
   assert(await run("document.querySelector('[data-feed-values]').textContent.includes('ARTEMIS P1')"));
@@ -258,7 +341,7 @@ try {
   await visit(atlas);
   await until(() => run("!!document.querySelector('#atlas-settings:not([hidden])')"), 'sky atlas');
   assert.deepEqual(errors, []);
-  console.log('Verified welcome and guides, desktop/mobile navigation and disclosures, films, WebGL history/rewind, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
+  console.log('Verified welcome and guides, desktop/mobile navigation and disclosures, mapped site layers and reference navigation, films, WebGL touchdown/ascent/rewind, unresolved equipment deployment, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
 } finally {
   socket?.close();
   if (chrome.exitCode === null) {

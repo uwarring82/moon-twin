@@ -25,7 +25,8 @@ test('historical intervals cover UTC once, carry evidence, and retain unknowns',
   }
   const eva=artifactStateAt(Date.parse('1969-07-21T04:00:00Z'),registry);
   assert.equal(eva.find(row=>row.id==='apollo11-psep').surface_present,null);
-  assert.equal(eva.find(row=>row.id==='apollo11-lrrr').position,null);
+  assert.equal(eva.find(row=>row.id==='apollo11-lrrr').position.uncertainty_m,null);
+  assert.equal(eva.find(row=>row.id==='apollo11-lrrr').position.local_north_m,-21.36);
 });
 
 test('touchdown and ascent state agree with registry at exact boundaries and after rewind',()=>{
@@ -36,7 +37,7 @@ test('touchdown and ascent state agree with registry at exact boundaries and aft
     assert.equal(history.descentPresent,states.find(a=>a.id==='apollo11-eagle-descent').surface_present);
     assert.equal(history.ascentPresent,states.find(a=>a.id==='apollo11-eagle-ascent').surface_present);
     assert.deepEqual(skyAt(new Date(ms)).eagleState,history);
-    if(history.ascentPresent) assert.equal(history.geometryStatus,'incomplete-reconstruction');
+    if(history.ascentPresent) assert.equal(history.geometryStatus,'approximate-reconstruction');
   }
   assert.throws(()=>eagleHistoryAt(NaN),RangeError);
   assert.throws(()=>artifactStateAt(NaN,registry),RangeError);

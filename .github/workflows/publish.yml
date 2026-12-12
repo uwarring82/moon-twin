@@ -26,6 +26,8 @@ jobs:
           python3 -B tools/check.py
           python3 -B tools/check_observations.py
           python3 -B tools/check_metadata.py
+          python3 -B tools/import_apollo11_site.py --check
+          python3 -B tools/check_apollo11_site.py
           python3 -B tools/fetch_observations.py --check
           node --test tools/check_*.mjs
           python3 -B tools/check_fair.py
