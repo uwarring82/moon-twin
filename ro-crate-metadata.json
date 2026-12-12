@@ -40,7 +40,8 @@
         {"@id": "benchmarks/fixtures/horizons/v1/eclipse-earth.json"},
         {"@id": "benchmarks/fixtures/time/v1/manifest.json"},
         {"@id": "benchmarks/fixtures/time/v1/UTC-TAI.history"},
-        {"@id": "benchmarks/results/2026-12-12-baseline.md"}
+        {"@id": "benchmarks/results/2026-12-12-baseline.md"},
+        {"@id": "benchmarks/results/2026-12-12-baseline.json"}
       ]
     },
     {"@id": "#contributors", "@type": "Organization", "name": "Moon Twin contributors"},
@@ -58,6 +59,7 @@
     {"@id": "benchmarks/fixtures/time/v1/manifest.json", "@type": "File", "name": "Frozen IERS UTC-TAI history provenance, normalized steps and applicability", "encodingFormat": "application/json"},
     {"@id": "benchmarks/fixtures/time/v1/UTC-TAI.history", "@type": ["File", "Dataset"], "name": "Unchanged IERS Earth Orientation Centre UTC-TAI history", "encodingFormat": "text/plain", "isBasedOn": {"@id": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history"}},
     {"@id": "benchmarks/results/2026-12-12-baseline.md", "@type": "File", "name": "First JPL comparison findings, numerical sensitivities and unknown error-budget terms", "encodingFormat": "text/markdown"},
+    {"@id": "benchmarks/results/2026-12-12-baseline.json", "@type": ["File", "Dataset"], "name": "Reproducible benchmark baseline: exact source commit, hashes, residuals, numerical diagnostics and uncertainty gaps", "encodingFormat": "application/json", "isBasedOn": [{"@id": "benchmarks/fixtures/horizons/v1/manifest.json"}, {"@id": "benchmarks/fixtures/time/v1/manifest.json"}]},
     {"@id": "surface.html", "@type": ["File", "SoftwareApplication"], "name": "Tranquility Base surface explorer", "encodingFormat": "text/html", "codeRepository": "https://github.com/uwarring82/moon-twin"},
     {"@id": "CITATION.cff", "@type": "File", "name": "Software citation", "encodingFormat": "application/yaml"},
     {"@id": "data/sources.tsv", "@type": "File", "name": "Scientific source catalogue", "encodingFormat": "text/tab-separated-values"},

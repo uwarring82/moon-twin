@@ -1,0 +1,2116 @@
+{
+  "schema_version": "0.2.0",
+  "suite_id": "lunar-model-observatory",
+  "comparison_kind": "model_intercomparison",
+  "generated_at_utc": "2026-12-12T11:16:53.083Z",
+  "commit": "8db0a501ef54737e6aa9da6977891b2b74e902dc",
+  "dirty": false,
+  "node": "v24.24.0",
+  "production_model": {
+    "ephemeris_library": "Astronomy Engine 2.1.19",
+    "observer": "Eagle",
+    "parameters_changed": false
+  },
+  "counts": {
+    "pass": 34,
+    "fail": 0,
+    "indeterminate": 0
+  },
+  "status": "pass",
+  "uncertainty_status": "unquantified",
+  "observational_validation": "not_assessed",
+  "coverage": {
+    "implemented_cases": [
+      "B001",
+      "B002"
+    ],
+    "compared_institutions": [
+      "NASA/JPL"
+    ],
+    "sites": 1,
+    "sky_epochs": 5,
+    "eclipse_events": 1,
+    "note": "Selected cases use Horizons; other registry entries are candidates, not completed comparisons."
+  },
+  "references": [
+    {
+      "manifest": {
+        "schema_version": "0.2.0",
+        "snapshot_id": "horizons-v1",
+        "source_id": "horizons",
+        "evidence_type": "computed_reference_model",
+        "query_spec_path": "benchmarks/fixtures/horizons/v1/query-spec.json",
+        "query_spec_sha256": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+        "acquired_by": {
+          "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
+          "sha256": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+          "canonical_path": "tools/fetch_benchmark_horizons.py"
+        },
+        "raw_byte_policy": "Response bodies are retained byte-for-byte; only the separate manifest is generated locally.",
+        "retrieval_policy": {
+          "serial": true,
+          "timeout_seconds": 25,
+          "max_attempts": 3,
+          "max_response_bytes": 2000000
+        },
+        "api_version_note": "The documentation's displayed version can differ from the actual response signature; actual versions and response layout are retained and checked.",
+        "uncertainty": {
+          "physical_ephemeris": null,
+          "center_frame_equivalence_to_moon_twin": null,
+          "future_utc_leap_seconds": "Horizons last-known leap-second assumption"
+        },
+        "records": [
+          {
+            "id": "points-sun",
+            "body": "Sun",
+            "kind": "points",
+            "path": "benchmarks/fixtures/horizons/v1/points-sun.json",
+            "sha256": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+            "bytes": 9264,
+            "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%2710%27&TLIST_TYPE=%27CAL%27&TLIST=%271969-07-21%2018%3A00%3A00%27%20%272024-04-08%2018%3A00%3A00%27%20%272025-03-14%2006%3A58%3A51%27%20%272026-03-03%2011%3A00%3A00%27%20%272030-01-01%2000%3A00%3A00%27",
+            "request_parameters": {
+              "format": "json",
+              "CENTER": "coord@301",
+              "COORD_TYPE": "GEODETIC",
+              "SITE_COORD": "23.47314,0.67416,0",
+              "EPHEM_TYPE": "OBSERVER",
+              "QUANTITIES": "4,13,30",
+              "TIME_TYPE": "UT",
+              "TIME_DIGITS": "FRACSEC",
+              "ANG_FORMAT": "DEG",
+              "CSV_FORMAT": "YES",
+              "EXTRA_PREC": "YES",
+              "OBJ_DATA": "YES",
+              "MAKE_EPHEM": "YES",
+              "APPARENT": "AIRLESS",
+              "CAL_FORMAT": "CAL",
+              "CAL_TYPE": "GREGORIAN",
+              "REF_SYSTEM": "ICRF",
+              "ELEV_CUT": "-90",
+              "SKIP_DAYLT": "NO",
+              "COMMAND": "10",
+              "TLIST_TYPE": "CAL",
+              "TLIST": [
+                "1969-07-21 18:00:00",
+                "2024-04-08 18:00:00",
+                "2025-03-14 06:58:51",
+                "2026-03-03 11:00:00",
+                "2030-01-01 00:00:00"
+              ]
+            },
+            "retrieved_at_utc": "2026-12-12T11:02:00Z",
+            "http": {
+              "status": 200,
+              "headers": {
+                "server": "envoy",
+                "date": "Sat, 12 Dec 2026 11:02:00 GMT",
+                "content-type": "application/json"
+              }
+            },
+            "api_signature": {
+              "version": "1.2",
+              "source": "NASA/JPL Horizons API"
+            },
+            "metadata": {
+              "target": "Sun (10)                        {source: DE441}",
+              "center": "Moon (301)                      {source: DE441}",
+              "target_ephemeris": "DE441",
+              "center_ephemeris": "DE441",
+              "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+              "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+              "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+              "target_radii": "695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}",
+              "eop_file": "eop.261211.p270309",
+              "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+              "header_text": "*******************************************************************************\n Revised: July 31, 2013                  Sun                                 10\n\n PHYSICAL PROPERTIES (updated 2024-Oct-30):\n  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410\n  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000\n  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408\n  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3\"\n  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)\n  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km\n  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d\n  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7\n  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.\n  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8\n  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772\n  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.\n\n  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.\n                                    speed: 19.4 km/s (0.0112 au/day)\n  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.\n                                    speed: 369 +-11 km/s\n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:00 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Sun (10)                        {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 1969-Jul-21 18:00:00.0000 UT      \nStop  time      : A.D. 2030-Jan-01 00:00:00.0000 UT      \nStep-size       : DISCRETE TIME-LIST\n*******************************************************************************\nTarget pole/equ : IAU_SUN                         {East-longitude positive}\nTarget radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+            },
+            "row_count": 5
+          },
+          {
+            "id": "points-earth",
+            "body": "Earth",
+            "kind": "points",
+            "path": "benchmarks/fixtures/horizons/v1/points-earth.json",
+            "sha256": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+            "bytes": 9818,
+            "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%27399%27&TLIST_TYPE=%27CAL%27&TLIST=%271969-07-21%2018%3A00%3A00%27%20%272024-04-08%2018%3A00%3A00%27%20%272025-03-14%2006%3A58%3A51%27%20%272026-03-03%2011%3A00%3A00%27%20%272030-01-01%2000%3A00%3A00%27",
+            "request_parameters": {
+              "format": "json",
+              "CENTER": "coord@301",
+              "COORD_TYPE": "GEODETIC",
+              "SITE_COORD": "23.47314,0.67416,0",
+              "EPHEM_TYPE": "OBSERVER",
+              "QUANTITIES": "4,13,30",
+              "TIME_TYPE": "UT",
+              "TIME_DIGITS": "FRACSEC",
+              "ANG_FORMAT": "DEG",
+              "CSV_FORMAT": "YES",
+              "EXTRA_PREC": "YES",
+              "OBJ_DATA": "YES",
+              "MAKE_EPHEM": "YES",
+              "APPARENT": "AIRLESS",
+              "CAL_FORMAT": "CAL",
+              "CAL_TYPE": "GREGORIAN",
+              "REF_SYSTEM": "ICRF",
+              "ELEV_CUT": "-90",
+              "SKIP_DAYLT": "NO",
+              "COMMAND": "399",
+              "TLIST_TYPE": "CAL",
+              "TLIST": [
+                "1969-07-21 18:00:00",
+                "2024-04-08 18:00:00",
+                "2025-03-14 06:58:51",
+                "2026-03-03 11:00:00",
+                "2030-01-01 00:00:00"
+              ]
+            },
+            "retrieved_at_utc": "2026-12-12T11:02:05Z",
+            "http": {
+              "status": 200,
+              "headers": {
+                "server": "envoy",
+                "date": "Sat, 12 Dec 2026 11:02:05 GMT",
+                "content-type": "application/json"
+              }
+            },
+            "api_signature": {
+              "version": "1.2",
+              "source": "NASA/JPL Horizons API"
+            },
+            "metadata": {
+              "target": "Earth (399)                     {source: DE441}",
+              "center": "Moon (301)                      {source: DE441}",
+              "target_ephemeris": "DE441",
+              "center_ephemeris": "DE441",
+              "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+              "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+              "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+              "target_radii": "6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}",
+              "eop_file": "eop.261211.p270309",
+              "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+              "header_text": "*******************************************************************************\n Revised: April 12, 2021                 Earth                              399\n \n GEOPHYSICAL PROPERTIES (revised May 9, 2022):\n  Vol. Mean Radius (km)    = 6371.01+-0.02   Mass x10^24 (kg)= 5.97219+-0.0006\n  Equ. radius, km          = 6378.137        Mass layers:\n  Polar axis, km           = 6356.752          Atmos         = 5.1   x 10^18 kg\n  Flattening               = 1/298.257223563   oceans        = 1.4   x 10^21 kg\n  Density, g/cm^3          = 5.51              crust         = 2.6   x 10^22 kg\n  J2 (IERS 2010)           = 0.00108262545     mantle        = 4.043 x 10^24 kg\n  g_p, m/s^2  (polar)      = 9.8321863685      outer core    = 1.835 x 10^24 kg\n  g_e, m/s^2  (equatorial) = 9.7803267715      inner core    = 9.675 x 10^22 kg\n  g_o, m/s^2               = 9.82022         Fluid core rad  = 3480 km\n  GM, km^3/s^2             = 398600.435436   Inner core rad  = 1215 km\n  GM 1-sigma, km^3/s^2     =      0.0014     Escape velocity = 11.186 km/s\n  Rot. Rate (rad/s)        = 0.00007292115   Surface area:\n  Mean sidereal day, hr    = 23.9344695944     land          = 1.48 x 10^8 km\n  Mean solar day 2000.0, s = 86400.002         sea           = 3.62 x 10^8 km\n  Mean solar day 1820.0, s = 86400.0         Love no., k2    = 0.299\n  Moment of inertia        = 0.3308          Atm. pressure   = 1.0 bar\n  Mean surface temp (Ts), K= 287.6           Volume, km^3    = 1.08321 x 10^12\n  Mean effect. temp (Te), K= 255             Magnetic moment = 0.61 gauss Rp^3\n  Geometric albedo         = 0.367           Vis. mag. V(1,0)= -3.86\n  Solar Constant (W/m^2)   = 1367.6 (mean), 1414 (perihelion), 1322 (aphelion)\n HELIOCENTRIC ORBIT CHARACTERISTICS:\n  Obliquity to orbit, deg  = 23.4392911  Sidereal orb period  = 1.0000174 y\n  Orbital speed, km/s      = 29.79       Sidereal orb period  = 365.25636 d\n  Mean daily motion, deg/d = 0.9856474   Hill's sphere radius = 234.9       \n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:05 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Earth (399)                     {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 1969-Jul-21 18:00:00.0000 UT      \nStop  time      : A.D. 2030-Jan-01 00:00:00.0000 UT      \nStep-size       : DISCRETE TIME-LIST\n*******************************************************************************\nTarget pole/equ : ITRF93 (high precision)         {East-longitude positive}\nTarget radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+            },
+            "row_count": 5
+          },
+          {
+            "id": "eclipse-sun",
+            "body": "Sun",
+            "kind": "eclipse_series",
+            "path": "benchmarks/fixtures/horizons/v1/eclipse-sun.json",
+            "sha256": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+            "bytes": 76486,
+            "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%2710%27&START_TIME=%272025-03-14%2004%3A00%3A00%27&STOP_TIME=%272025-03-14%2010%3A00%3A00%27&STEP_SIZE=%27720%27",
+            "request_parameters": {
+              "format": "json",
+              "CENTER": "coord@301",
+              "COORD_TYPE": "GEODETIC",
+              "SITE_COORD": "23.47314,0.67416,0",
+              "EPHEM_TYPE": "OBSERVER",
+              "QUANTITIES": "4,13,30",
+              "TIME_TYPE": "UT",
+              "TIME_DIGITS": "FRACSEC",
+              "ANG_FORMAT": "DEG",
+              "CSV_FORMAT": "YES",
+              "EXTRA_PREC": "YES",
+              "OBJ_DATA": "YES",
+              "MAKE_EPHEM": "YES",
+              "APPARENT": "AIRLESS",
+              "CAL_FORMAT": "CAL",
+              "CAL_TYPE": "GREGORIAN",
+              "REF_SYSTEM": "ICRF",
+              "ELEV_CUT": "-90",
+              "SKIP_DAYLT": "NO",
+              "COMMAND": "10",
+              "START_TIME": "2025-03-14 04:00:00",
+              "STOP_TIME": "2025-03-14 10:00:00",
+              "STEP_SIZE": "720"
+            },
+            "retrieved_at_utc": "2026-12-12T11:02:10Z",
+            "http": {
+              "status": 200,
+              "headers": {
+                "server": "envoy",
+                "date": "Sat, 12 Dec 2026 11:02:10 GMT",
+                "content-type": "application/json"
+              }
+            },
+            "api_signature": {
+              "version": "1.2",
+              "source": "NASA/JPL Horizons API"
+            },
+            "metadata": {
+              "target": "Sun (10)                        {source: DE441}",
+              "center": "Moon (301)                      {source: DE441}",
+              "target_ephemeris": "DE441",
+              "center_ephemeris": "DE441",
+              "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+              "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+              "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+              "target_radii": "695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}",
+              "eop_file": "eop.261211.p270309",
+              "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+              "header_text": "*******************************************************************************\n Revised: July 31, 2013                  Sun                                 10\n\n PHYSICAL PROPERTIES (updated 2024-Oct-30):\n  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410\n  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000\n  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408\n  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3\"\n  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)\n  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km\n  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d\n  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7\n  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.\n  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8\n  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772\n  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.\n\n  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.\n                                    speed: 19.4 km/s (0.0112 au/day)\n  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.\n                                    speed: 369 +-11 km/s\n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:09 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Sun (10)                        {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 2025-Mar-14 04:00:00.0000 UT      \nStop  time      : A.D. 2025-Mar-14 10:00:00.0000 UT      \nStep-size       : 720 steps\n*******************************************************************************\nTarget pole/equ : IAU_SUN                         {East-longitude positive}\nTarget radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+            },
+            "row_count": 721
+          },
+          {
+            "id": "eclipse-earth",
+            "body": "Earth",
+            "kind": "eclipse_series",
+            "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
+            "sha256": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+            "bytes": 77040,
+            "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%27399%27&START_TIME=%272025-03-14%2004%3A00%3A00%27&STOP_TIME=%272025-03-14%2010%3A00%3A00%27&STEP_SIZE=%27720%27",
+            "request_parameters": {
+              "format": "json",
+              "CENTER": "coord@301",
+              "COORD_TYPE": "GEODETIC",
+              "SITE_COORD": "23.47314,0.67416,0",
+              "EPHEM_TYPE": "OBSERVER",
+              "QUANTITIES": "4,13,30",
+              "TIME_TYPE": "UT",
+              "TIME_DIGITS": "FRACSEC",
+              "ANG_FORMAT": "DEG",
+              "CSV_FORMAT": "YES",
+              "EXTRA_PREC": "YES",
+              "OBJ_DATA": "YES",
+              "MAKE_EPHEM": "YES",
+              "APPARENT": "AIRLESS",
+              "CAL_FORMAT": "CAL",
+              "CAL_TYPE": "GREGORIAN",
+              "REF_SYSTEM": "ICRF",
+              "ELEV_CUT": "-90",
+              "SKIP_DAYLT": "NO",
+              "COMMAND": "399",
+              "START_TIME": "2025-03-14 04:00:00",
+              "STOP_TIME": "2025-03-14 10:00:00",
+              "STEP_SIZE": "720"
+            },
+            "retrieved_at_utc": "2026-12-12T11:02:14Z",
+            "http": {
+              "status": 200,
+              "headers": {
+                "server": "envoy",
+                "date": "Sat, 12 Dec 2026 11:02:14 GMT",
+                "content-type": "application/json"
+              }
+            },
+            "api_signature": {
+              "version": "1.2",
+              "source": "NASA/JPL Horizons API"
+            },
+            "metadata": {
+              "target": "Earth (399)                     {source: DE441}",
+              "center": "Moon (301)                      {source: DE441}",
+              "target_ephemeris": "DE441",
+              "center_ephemeris": "DE441",
+              "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+              "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+              "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+              "target_radii": "6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}",
+              "eop_file": "eop.261211.p270309",
+              "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+              "header_text": "*******************************************************************************\n Revised: April 12, 2021                 Earth                              399\n \n GEOPHYSICAL PROPERTIES (revised May 9, 2022):\n  Vol. Mean Radius (km)    = 6371.01+-0.02   Mass x10^24 (kg)= 5.97219+-0.0006\n  Equ. radius, km          = 6378.137        Mass layers:\n  Polar axis, km           = 6356.752          Atmos         = 5.1   x 10^18 kg\n  Flattening               = 1/298.257223563   oceans        = 1.4   x 10^21 kg\n  Density, g/cm^3          = 5.51              crust         = 2.6   x 10^22 kg\n  J2 (IERS 2010)           = 0.00108262545     mantle        = 4.043 x 10^24 kg\n  g_p, m/s^2  (polar)      = 9.8321863685      outer core    = 1.835 x 10^24 kg\n  g_e, m/s^2  (equatorial) = 9.7803267715      inner core    = 9.675 x 10^22 kg\n  g_o, m/s^2               = 9.82022         Fluid core rad  = 3480 km\n  GM, km^3/s^2             = 398600.435436   Inner core rad  = 1215 km\n  GM 1-sigma, km^3/s^2     =      0.0014     Escape velocity = 11.186 km/s\n  Rot. Rate (rad/s)        = 0.00007292115   Surface area:\n  Mean sidereal day, hr    = 23.9344695944     land          = 1.48 x 10^8 km\n  Mean solar day 2000.0, s = 86400.002         sea           = 3.62 x 10^8 km\n  Mean solar day 1820.0, s = 86400.0         Love no., k2    = 0.299\n  Moment of inertia        = 0.3308          Atm. pressure   = 1.0 bar\n  Mean surface temp (Ts), K= 287.6           Volume, km^3    = 1.08321 x 10^12\n  Mean effect. temp (Te), K= 255             Magnetic moment = 0.61 gauss Rp^3\n  Geometric albedo         = 0.367           Vis. mag. V(1,0)= -3.86\n  Solar Constant (W/m^2)   = 1367.6 (mean), 1414 (perihelion), 1322 (aphelion)\n HELIOCENTRIC ORBIT CHARACTERISTICS:\n  Obliquity to orbit, deg  = 23.4392911  Sidereal orb period  = 1.0000174 y\n  Orbital speed, km/s      = 29.79       Sidereal orb period  = 365.25636 d\n  Mean daily motion, deg/d = 0.9856474   Hill's sphere radius = 234.9       \n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:14 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Earth (399)                     {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 2025-Mar-14 04:00:00.0000 UT      \nStop  time      : A.D. 2025-Mar-14 10:00:00.0000 UT      \nStep-size       : 720 steps\n*******************************************************************************\nTarget pole/equ : ITRF93 (high precision)         {East-longitude positive}\nTarget radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+            },
+            "row_count": 721
+          }
+        ]
+      },
+      "query_spec": {
+        "schema_version": "0.2.0",
+        "source_id": "horizons",
+        "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+        "api_documentation": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+        "purpose": "Fixed model intercomparison at Eagle; no observational validation or parameter fitting",
+        "common_parameters": {
+          "format": "json",
+          "CENTER": "coord@301",
+          "COORD_TYPE": "GEODETIC",
+          "SITE_COORD": "23.47314,0.67416,0",
+          "EPHEM_TYPE": "OBSERVER",
+          "QUANTITIES": "4,13,30",
+          "TIME_TYPE": "UT",
+          "TIME_DIGITS": "FRACSEC",
+          "ANG_FORMAT": "DEG",
+          "CSV_FORMAT": "YES",
+          "EXTRA_PREC": "YES",
+          "OBJ_DATA": "YES",
+          "MAKE_EPHEM": "YES",
+          "APPARENT": "AIRLESS",
+          "CAL_FORMAT": "CAL",
+          "CAL_TYPE": "GREGORIAN",
+          "REF_SYSTEM": "ICRF",
+          "ELEV_CUT": "-90",
+          "SKIP_DAYLT": "NO"
+        },
+        "point_epochs": [
+          {
+            "epoch_utc": "1969-07-21T18:00:00Z",
+            "role": "legacy_regression"
+          },
+          {
+            "epoch_utc": "2024-04-08T18:00:00Z",
+            "role": "prospective_model_comparison"
+          },
+          {
+            "epoch_utc": "2025-03-14T06:58:51Z",
+            "role": "legacy_regression"
+          },
+          {
+            "epoch_utc": "2026-03-03T11:00:00Z",
+            "role": "prospective_model_comparison"
+          },
+          {
+            "epoch_utc": "2030-01-01T00:00:00Z",
+            "role": "prospective_model_comparison"
+          }
+        ],
+        "epoch_selection": "Dates fixed before comparing newly retrieved values to Moon Twin. Prospective means unused by this project's prior tests, not independent of Astronomy Engine development.",
+        "eclipse_series": {
+          "start_utc": "2025-03-14T04:00:00Z",
+          "stop_utc": "2025-03-14T10:00:00Z",
+          "interval_count": 720,
+          "sample_seconds": 30,
+          "expected_rows": 721
+        },
+        "series_sampling": "Unitless STEP_SIZE=720 divides six hours into 720 intervals; coarser 60/120 s series are derived by subsampling the same response.",
+        "time_note": "Horizons UT is interpreted as UTC only for these dates after 1962. Future UTC uses Horizons' last-known leap-second assumptions, preserved in the raw response.",
+        "uncertainty_note": "Printed precision and sample spacing are not ephemeris uncertainty. No physical uncertainty is supplied by these quantity selections.",
+        "targets": [
+          {
+            "body": "Sun",
+            "command": "10"
+          },
+          {
+            "body": "Earth",
+            "command": "399"
+          }
+        ]
+      }
+    }
+  ],
+  "clock_provenance": {
+    "snapshot_id": "iers-utc-tai-v1",
+    "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+    "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+    "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+    "retrieved_at_utc": "2026-12-12T11:04:27Z",
+    "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+    "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+    "tt_minus_tai_s": 32.184,
+    "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+  },
+  "sha256": {
+    "benchmarks/fixtures/horizons/v1/manifest.json": "b1b620c0a157826355fa007c37e4586b19733236b247c00b0302af2cb81e0c0b",
+    "benchmarks/fixtures/horizons/v1/acquisition-script.py": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+    "benchmarks/fixtures/horizons/v1/query-spec.json": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+    "benchmarks/fixtures/horizons/v1/points-sun.json": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+    "benchmarks/fixtures/horizons/v1/points-earth.json": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+    "benchmarks/fixtures/horizons/v1/eclipse-sun.json": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+    "benchmarks/fixtures/horizons/v1/eclipse-earth.json": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+    "benchmarks/references.json": "55d853c0ef5ee6c6d934696029cad51635b2d208a7cac64f87e45bb09e31af60",
+    "benchmarks/run.mjs": "288417c1eb4ec9503f5d8ef3335805ca01011b8182be6c8a6f791712648c6d8b",
+    "benchmarks/horizons.mjs": "0bbf3ae85ec42d7725362956363317efda78194c1cab7e21e3e0fe8af4184348",
+    "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+    "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+    "benchmarks/clock.mjs": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346",
+    "benchmarks/fixtures/time/v1/manifest.json": "c3f422328a252b1fd559e9ccce0a77b36ce75570b3d4a088a007687fa507b6f8",
+    "benchmarks/fixtures/time/v1/UTC-TAI.history": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+    "explorer/ephemeris.mjs": "aade0aa7b5db37bd332039de12471684ed46b67a27a89b5c4a32d735af741d3d",
+    "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+    "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+    "benchmarks/cases/B001.json": "9158dac9d09ff56e227c7beee9416c6b33c9cd53709bfc07c72a4db5bed5453c",
+    "benchmarks/cases/B002.json": "38ef3feb83d923d8b167caa269b7f2745e47a73bccdf8a761b879050e567231a"
+  },
+  "cases": [
+    {
+      "schema_version": "0.2.0",
+      "case_id": "B001",
+      "title": "Eagle sky geometry at five fixed epochs",
+      "reference_id": "horizons",
+      "comparison_kind": "model_intercomparison",
+      "adapter": "horizons_points",
+      "manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+      "datasets": {
+        "Sun": "points-sun",
+        "Earth": "points-earth"
+      },
+      "site": {
+        "latitude_deg": 0.67416,
+        "longitude_east_deg": 23.47314,
+        "height_km": 0
+      },
+      "epochs": [
+        {
+          "epoch_utc": "1969-07-21T18:00:00Z",
+          "role": "legacy_regression"
+        },
+        {
+          "epoch_utc": "2024-04-08T18:00:00Z",
+          "role": "prospective_model_comparison"
+        },
+        {
+          "epoch_utc": "2025-03-14T06:58:51Z",
+          "role": "legacy_regression"
+        },
+        {
+          "epoch_utc": "2026-03-03T11:00:00Z",
+          "role": "prospective_model_comparison"
+        },
+        {
+          "epoch_utc": "2030-01-01T00:00:00Z",
+          "role": "prospective_model_comparison"
+        }
+      ],
+      "criteria": [
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2
+        }
+      ],
+      "criteria_note": "Inherited tools/check_sky.mjs regression tolerances, fixed before evaluating the new snapshot; not standard uncertainties or mission requirements.",
+      "selection_note": "Two previously tested epochs and three dates selected before this comparison. Prospective means unused by Moon Twin's prior tests, not independent of Astronomy Engine's development or JPL ancestry. All five dates are now disclosed and cannot be treated as future holdouts.",
+      "conventions": {
+        "azimuth": "clockwise from north; shortest signed residual",
+        "elevation": "above local geometric horizon, including negative values",
+        "diameter": "apparent equatorial angular width; treated as a circular disk",
+        "reference_frame": "Horizons MEAN_ME (high precision), DE441 ephemerides",
+        "model_frame": "Astronomy Engine IAU lunar rotation approximation",
+        "frame_equivalence": "not_established",
+        "reference_corrections": "Horizons AIRLESS apparent observer table",
+        "model_corrections": "geocentric apparent vectors translated to a lunar observer; not an identical observation operator",
+        "epoch": "UTC; 2030 uses the archived Horizons future leap-second assumption"
+      },
+      "counts": {
+        "pass": 30,
+        "fail": 0,
+        "indeterminate": 0
+      },
+      "status": "pass",
+      "expected_comparisons": 30,
+      "observational_validation": "not_assessed",
+      "uncertainty_budget": {
+        "standard_uncertainty": {
+          "reference": null,
+          "input": null,
+          "numerical": null,
+          "frame": null,
+          "parameter": null,
+          "model_form": null,
+          "representativeness": null,
+          "combined": null
+        },
+        "covariance": null,
+        "status": "unquantified",
+        "note": "Measured residuals, numerical sensitivities and printed increments are distinct diagnostics. Unknown contributions are not zero and are not combined in quadrature.",
+        "diagnostics": {
+          "clock": [
+            {
+              "epoch_utc": "1969-07-21T18:00:00.000Z",
+              "status": "quantified",
+              "reason": null,
+              "model_tt_minus_utc_s": 39.71069979015738,
+              "reference_tt_minus_utc_s": 39.760937999999996,
+              "offset_s": -0.050238209842618176,
+              "offset_definition": "model TT-minus-UTC minus reference TT-minus-UTC",
+              "physical_uncertainty_s": null,
+              "tdb_tt_periodic_bound_s": 0.002,
+              "tdb_tt_note": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation.",
+              "source": {
+                "snapshot_id": "iers-utc-tai-v1",
+                "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+                "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+                "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+                "retrieved_at_utc": "2026-12-12T11:04:27Z",
+                "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+                "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+                "tt_minus_tai_s": 32.184,
+                "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+              },
+              "horizons_tdb_minus_utc_s": 39.760445,
+              "note": "Horizons quantity 30 is TDB-UTC. The frozen civil-time table supplies TT-UTC; their difference is not a UTC conversion error."
+            },
+            {
+              "epoch_utc": "2024-04-08T18:00:00.000Z",
+              "status": "quantified",
+              "reason": null,
+              "model_tt_minus_utc_s": 74.00814313441515,
+              "reference_tt_minus_utc_s": 69.184,
+              "offset_s": 4.824143134415152,
+              "offset_definition": "model TT-minus-UTC minus reference TT-minus-UTC",
+              "physical_uncertainty_s": null,
+              "tdb_tt_periodic_bound_s": 0.002,
+              "tdb_tt_note": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation.",
+              "source": {
+                "snapshot_id": "iers-utc-tai-v1",
+                "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+                "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+                "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+                "retrieved_at_utc": "2026-12-12T11:04:27Z",
+                "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+                "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+                "tt_minus_tai_s": 32.184,
+                "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+              },
+              "horizons_tdb_minus_utc_s": 69.185639,
+              "note": "Horizons quantity 30 is TDB-UTC. The frozen civil-time table supplies TT-UTC; their difference is not a UTC conversion error."
+            },
+            {
+              "epoch_utc": "2025-03-14T06:58:51.000Z",
+              "status": "quantified",
+              "reason": null,
+              "model_tt_minus_utc_s": 74.56426941789687,
+              "reference_tt_minus_utc_s": 69.184,
+              "offset_s": 5.380269417896869,
+              "offset_definition": "model TT-minus-UTC minus reference TT-minus-UTC",
+              "physical_uncertainty_s": null,
+              "tdb_tt_periodic_bound_s": 0.002,
+              "tdb_tt_note": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation.",
+              "source": {
+                "snapshot_id": "iers-utc-tai-v1",
+                "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+                "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+                "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+                "retrieved_at_utc": "2026-12-12T11:04:27Z",
+                "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+                "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+                "tt_minus_tai_s": 32.184,
+                "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+              },
+              "horizons_tdb_minus_utc_s": 69.185532,
+              "note": "Horizons quantity 30 is TDB-UTC. The frozen civil-time table supplies TT-UTC; their difference is not a UTC conversion error."
+            },
+            {
+              "epoch_utc": "2026-03-03T11:00:00.000Z",
+              "status": "quantified",
+              "reason": null,
+              "model_tt_minus_utc_s": 75.15464557218365,
+              "reference_tt_minus_utc_s": 69.184,
+              "offset_s": 5.970645572183656,
+              "offset_definition": "model TT-minus-UTC minus reference TT-minus-UTC",
+              "physical_uncertainty_s": null,
+              "tdb_tt_periodic_bound_s": 0.002,
+              "tdb_tt_note": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation.",
+              "source": {
+                "snapshot_id": "iers-utc-tai-v1",
+                "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+                "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+                "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+                "retrieved_at_utc": "2026-12-12T11:04:27Z",
+                "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+                "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+                "tt_minus_tai_s": 32.184,
+                "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+              },
+              "horizons_tdb_minus_utc_s": 69.185397,
+              "note": "Horizons quantity 30 is TDB-UTC. The frozen civil-time table supplies TT-UTC; their difference is not a UTC conversion error."
+            },
+            {
+              "epoch_utc": "2030-01-01T00:00:00.000Z",
+              "status": "unquantified",
+              "reason": "Outside the frozen UTC-TAI history scope; no extrapolation.",
+              "model_tt_minus_utc_s": 77.59042794350535,
+              "reference_tt_minus_utc_s": null,
+              "offset_s": null,
+              "offset_definition": "model TT-minus-UTC minus reference TT-minus-UTC",
+              "physical_uncertainty_s": null,
+              "tdb_tt_periodic_bound_s": 0.002,
+              "tdb_tt_note": "A known distinction between time scales, not a physical reference uncertainty or a standard deviation.",
+              "source": {
+                "snapshot_id": "iers-utc-tai-v1",
+                "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+                "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+                "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+                "retrieved_at_utc": "2026-12-12T11:04:27Z",
+                "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+                "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+                "tt_minus_tai_s": 32.184,
+                "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+              },
+              "horizons_tdb_minus_utc_s": 69.18393,
+              "note": "Horizons quantity 30 is TDB-UTC. The frozen civil-time table supplies TT-UTC; their difference is not a UTC conversion error."
+            }
+          ],
+          "printed_resolution": {
+            "Sun": {
+              "azimuth_deg": 1e-9,
+              "elevation_deg": 1e-9,
+              "diameter_arcsec": 0.001,
+              "tdb_minus_utc_s": 0.000001,
+              "time_s": 0.001
+            },
+            "Earth": {
+              "azimuth_deg": 1e-9,
+              "elevation_deg": 1e-9,
+              "diameter_arcsec": 0.001,
+              "tdb_minus_utc_s": 0.000001,
+              "time_s": 0.001
+            }
+          }
+        }
+      },
+      "summary_by_role": {
+        "legacy_regression": [
+          {
+            "body": "Sun",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": 0.0014425835094868944,
+            "rmse": 0.0029756550359088985,
+            "max_abs": 0.004045173702138527,
+            "status": "pass"
+          },
+          {
+            "body": "Sun",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": 0.00016164560223330682,
+            "rmse": 0.001406632790440165,
+            "max_abs": 0.0015589596350906731,
+            "status": "pass"
+          },
+          {
+            "body": "Sun",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": -0.0035852229572128635,
+            "rmse": 0.006178460293756946,
+            "max_abs": 0.00861707628860131,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": 0.003798860136782878,
+            "rmse": 0.0038189284100180743,
+            "max_abs": 0.00418985356640178,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": 0.0015648142874127302,
+            "rmse": 0.001604943256772956,
+            "max_abs": 0.0019214641204001737,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 2,
+            "counts": {
+              "pass": 2,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 2,
+            "bias": -0.12413167095473909,
+            "rmse": 0.35100044156697935,
+            "max_abs": 0.4524495630139427,
+            "status": "pass"
+          }
+        ],
+        "prospective_model_comparison": [
+          {
+            "body": "Sun",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": 0.0010624341477694088,
+            "rmse": 0.002033610239304493,
+            "max_abs": 0.00311204758452277,
+            "status": "pass"
+          },
+          {
+            "body": "Sun",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": 0.0006215940775765224,
+            "rmse": 0.0008645788056535512,
+            "max_abs": 0.001183228172109807,
+            "status": "pass"
+          },
+          {
+            "body": "Sun",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": -0.003369011789952007,
+            "rmse": 0.004850903071271699,
+            "max_abs": 0.008279303812969374,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": 0.0015520059683732748,
+            "rmse": 0.0020691958037313135,
+            "max_abs": 0.0034387573796266224,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": 0.0006210562788027119,
+            "rmse": 0.0009931968031071682,
+            "max_abs": 0.0012373831596335094,
+            "status": "pass"
+          },
+          {
+            "body": "Earth",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 3,
+            "counts": {
+              "pass": 3,
+              "fail": 0,
+              "indeterminate": 0
+            },
+            "finite_count": 3,
+            "bias": 0.3808727115544267,
+            "rmse": 0.4586846209559215,
+            "max_abs": 0.7422056744508154,
+            "status": "pass"
+          }
+        ]
+      },
+      "results": [
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Sun",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 88.888877874,
+          "actual": 88.88771786731684,
+          "residual": -0.0011600066831647382,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Sun",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 21.758337363,
+          "actual": 21.757101694569375,
+          "residual": -0.0012356684306240595,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Sun",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 1889.002,
+          "actual": 1888.9933829237114,
+          "residual": -0.00861707628860131,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Earth",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 274.640780383,
+          "actual": 274.64418824970716,
+          "residual": 0.0034078667071639757,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Earth",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 58.869443592,
+          "actual": 58.87065175645443,
+          "residual": 0.0012081644544252867,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Earth",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 6863.463,
+          "actual": 6863.010550436986,
+          "residual": -0.4524495630139427,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Sun",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 87.962188284,
+          "actual": 87.96339189599212,
+          "residual": 0.0012036119921106092,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Sun",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": -68.670959665,
+          "actual": -68.6700665281877,
+          "residual": 0.000893136812294415,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Sun",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 1920.172,
+          "actual": 1920.1715200748115,
+          "residual": -0.00047992518852879584,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Earth",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 267.101026905,
+          "actual": 267.10200889829866,
+          "residual": 0.0009819932986374624,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Earth",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 68.342043262,
+          "actual": 68.34157117116699,
+          "residual": -0.00047209083301424926,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Earth",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 7346.649,
+          "actual": 7346.840827322936,
+          "residual": 0.191827322935751,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Sun",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 267.968540119,
+          "actual": 267.97258529270215,
+          "residual": 0.004045173702138527,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Sun",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 69.318117436,
+          "actual": 69.31967639563508,
+          "residual": 0.0015589596350906731,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Sun",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 1924.49,
+          "actual": 1924.4914466303742,
+          "residual": 0.0014466303741755837,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Earth",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 267.075662984,
+          "actual": 267.0798528375664,
+          "residual": 0.00418985356640178,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Earth",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 69.257449897,
+          "actual": 69.2593713611204,
+          "residual": 0.0019214641204001737,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Earth",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "dataset_role": "legacy_regression",
+          "value": 6580.152,
+          "actual": 6580.3561862211045,
+          "residual": 0.2041862211044645,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Sun",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 268.409618772,
+          "actual": 268.4127308195845,
+          "residual": 0.00311204758452277,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Sun",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 71.591555187,
+          "actual": 71.59273841517211,
+          "residual": 0.001183228172109807,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Sun",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 1930.324,
+          "actual": 1930.315720696187,
+          "residual": -0.008279303812969374,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Earth",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 269.435221194,
+          "actual": 269.43865995137963,
+          "residual": 0.0034387573796266224,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Earth",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 71.183628196,
+          "actual": 71.18486557915963,
+          "residual": 0.0012373831596335094,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Earth",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 6908.724,
+          "actual": 6908.932585137277,
+          "residual": 0.2085851372767138,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Sun",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 273.360365535,
+          "actual": 273.3592371778667,
+          "residual": -0.001128357133325153,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Sun",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": -71.447966537,
+          "actual": -71.44817811975167,
+          "residual": -0.0002115827516746549,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Sun",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 1954.502,
+          "actual": 1954.5006521936316,
+          "residual": -0.0013478063683578512,
+          "status": "pass"
+        },
+        {
+          "quantity": "azimuth",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "period": 360,
+          "body": "Earth",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 276.097461449,
+          "actual": 276.09769671622684,
+          "residual": 0.00023526722685573986,
+          "status": "pass"
+        },
+        {
+          "quantity": "elevation",
+          "unit": "deg",
+          "tolerance": 0.015,
+          "body": "Earth",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 66.096734631,
+          "actual": 66.09783250750979,
+          "residual": 0.0010978765097888754,
+          "status": "pass"
+        },
+        {
+          "quantity": "diameter",
+          "unit": "arcsec",
+          "tolerance": 2,
+          "body": "Earth",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "dataset_role": "prospective_model_comparison",
+          "value": 7249.619,
+          "actual": 7250.3612056744505,
+          "residual": 0.7422056744508154,
+          "status": "pass"
+        }
+      ],
+      "direction_diagnostics": [
+        {
+          "body": "Sun",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 5.901801076251716,
+          "reference_clock_separation": 5.882455299899497,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Earth",
+          "epoch_utc": "1969-07-21T18:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 7.690536565889061,
+          "reference_clock_separation": 7.69257032482141,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Sun",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 3.5807858758623796,
+          "reference_clock_separation": 1.672264360038166,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Earth",
+          "epoch_utc": "2024-04-08T18:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 2.1425903643664417,
+          "reference_clock_separation": 2.645301457937221,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Sun",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "unit": "arcsec",
+          "production_separation": 7.612367910950419,
+          "reference_clock_separation": 9.736987062989002,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Earth",
+          "epoch_utc": "2025-03-14T06:58:51.000Z",
+          "unit": "arcsec",
+          "production_separation": 8.739805289757484,
+          "reference_clock_separation": 8.731572147443513,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Sun",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 5.537177582101737,
+          "reference_clock_separation": 8.050286370796108,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Earth",
+          "epoch_utc": "2026-03-03T11:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 5.982063168615974,
+          "reference_clock_separation": 5.704553880705293,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Sun",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 1.5001686009271236,
+          "reference_clock_separation": null,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        },
+        {
+          "body": "Earth",
+          "epoch_utc": "2030-01-01T00:00:00.000Z",
+          "unit": "arcsec",
+          "production_separation": 3.967226162261404,
+          "reference_clock_separation": null,
+          "note": "Direction separation avoids the azimuth coordinate singularity near zenith; no acceptance threshold assigned."
+        }
+      ],
+      "clock_ablation": {
+        "kind": "controlled_sensitivity_not_production_change",
+        "note": "The reference clock is applied locally to Astronomy Engine time instances, including AddDays. No parameter is fitted. The future epoch remains indeterminate because future leap seconds are unknown.",
+        "counts": {
+          "pass": 24,
+          "fail": 0,
+          "indeterminate": 6
+        },
+        "results": [
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Sun",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 88.888877874,
+            "actual": 88.88771790773262,
+            "residual": -0.0011599662673802413,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Sun",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 21.758337363,
+            "actual": 21.757108800140884,
+            "residual": -0.001228562859115101,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Sun",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 1889.002,
+            "actual": 1888.9933824366315,
+            "residual": -0.008617563368488845,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Earth",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 274.640780383,
+            "actual": 274.6441897685571,
+            "residual": 0.003409385557120004,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Earth",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 58.869443592,
+            "actual": 58.87065161018475,
+            "residual": 0.0012080181847480276,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Earth",
+            "epoch_utc": "1969-07-21T18:00:00.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 6863.463,
+            "actual": 6863.010605197466,
+            "residual": -0.4523948025334903,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Sun",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 87.962188284,
+            "actual": 87.96332618809265,
+            "residual": 0.0011379040926442485,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Sun",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": -68.670959665,
+            "actual": -68.67074877014993,
+            "residual": 0.000210894850070531,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Sun",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 1920.172,
+            "actual": 1920.1715491141888,
+            "residual": -0.0004508858112330927,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Earth",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 267.101026905,
+            "actual": 267.1022945923939,
+            "residual": 0.0012676873938630706,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Earth",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 68.342043262,
+            "actual": 68.3414766559481,
+            "residual": -0.0005666060519047278,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Earth",
+            "epoch_utc": "2024-04-08T18:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 7346.649,
+            "actual": 7346.842918359745,
+            "residual": 0.19391835974511196,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Sun",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 267.968540119,
+            "actual": 267.9725002573066,
+            "residual": 0.003960138306581484,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Sun",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 69.318117436,
+            "actual": 69.3204325006905,
+            "residual": 0.002315064690506574,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Sun",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 1924.49,
+            "actual": 1924.4914810558905,
+            "residual": 0.0014810558905082871,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Earth",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 267.075662984,
+            "actual": 267.0795881151571,
+            "residual": 0.003925131157075157,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Earth",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 69.257449897,
+            "actual": 69.25943745107251,
+            "residual": 0.0019875540725138308,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Earth",
+            "epoch_utc": "2025-03-14T06:58:51.000Z",
+            "dataset_role": "legacy_regression",
+            "value": 6580.152,
+            "actual": 6580.358492029632,
+            "residual": 0.2064920296315904,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Sun",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 268.409618772,
+            "actual": 268.4126436484496,
+            "residual": 0.0030248764496150216,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Sun",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 71.591555187,
+            "actual": 71.59357711569128,
+            "residual": 0.002021928691277708,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Sun",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 1930.324,
+            "actual": 1930.3157578227494,
+            "residual": -0.008242177250622262,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Earth",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 269.435221194,
+            "actual": 269.4383189725144,
+            "residual": 0.0030977785144159498,
+            "status": "pass"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Earth",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 71.183628196,
+            "actual": 71.18485812390041,
+            "residual": 0.0012299279004110986,
+            "status": "pass"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Earth",
+            "epoch_utc": "2026-03-03T11:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 6908.724,
+            "actual": 6908.93746583901,
+            "residual": 0.2134658390095865,
+            "status": "pass"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Sun",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 273.360365535,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Sun",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": -71.447966537,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Sun",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 1954.502,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          },
+          {
+            "quantity": "azimuth",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "period": 360,
+            "body": "Earth",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 276.097461449,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          },
+          {
+            "quantity": "elevation",
+            "unit": "deg",
+            "tolerance": 0.015,
+            "body": "Earth",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 66.096734631,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          },
+          {
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "tolerance": 2,
+            "body": "Earth",
+            "epoch_utc": "2030-01-01T00:00:00.000Z",
+            "dataset_role": "prospective_model_comparison",
+            "value": 7249.619,
+            "actual": null,
+            "residual": null,
+            "status": "indeterminate"
+          }
+        ],
+        "summary": [
+          {
+            "body": "Sun",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": 0.0017407381453651283,
+            "rmse": 0.0026207308335751607,
+            "max_abs": 0.003960138306581484,
+            "status": "indeterminate"
+          },
+          {
+            "body": "Sun",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": 0.000829831343184928,
+            "rmse": 0.0016584302435153572,
+            "max_abs": 0.002315064690506574,
+            "status": "indeterminate"
+          },
+          {
+            "body": "Sun",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": -0.003957392634958978,
+            "rmse": 0.006012335419913309,
+            "max_abs": 0.008617563368488845,
+            "status": "indeterminate"
+          },
+          {
+            "body": "Earth",
+            "quantity": "azimuth",
+            "unit": "deg",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": 0.0029249956556185452,
+            "rmse": 0.003091675416755334,
+            "max_abs": 0.003925131157075157,
+            "status": "indeterminate"
+          },
+          {
+            "body": "Earth",
+            "quantity": "elevation",
+            "unit": "deg",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": 0.0009647235264420573,
+            "rmse": 0.001345682371894734,
+            "max_abs": 0.0019875540725138308,
+            "status": "indeterminate"
+          },
+          {
+            "body": "Earth",
+            "quantity": "diameter",
+            "unit": "arcsec",
+            "count": 5,
+            "counts": {
+              "pass": 4,
+              "fail": 0,
+              "indeterminate": 1
+            },
+            "finite_count": 4,
+            "bias": 0.04037035646319964,
+            "rmse": 0.2874334750559643,
+            "max_abs": 0.4523948025334903,
+            "status": "indeterminate"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "case_id": "B002",
+      "title": "March 2025 Earth-occultation contacts at Eagle",
+      "reference_id": "horizons",
+      "comparison_kind": "model_intercomparison",
+      "adapter": "horizons_eclipse_contacts",
+      "manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+      "datasets": {
+        "Sun": "eclipse-sun",
+        "Earth": "eclipse-earth"
+      },
+      "site": {
+        "latitude_deg": 0.67416,
+        "longitude_east_deg": 23.47314,
+        "height_km": 0
+      },
+      "anchor_utc": "2025-03-14T06:58:51Z",
+      "interval_utc": [
+        "2025-03-14T04:00:00Z",
+        "2025-03-14T10:00:00Z"
+      ],
+      "sample_seconds": 30,
+      "subsample_factors": [
+        2,
+        4
+      ],
+      "contacts": [
+        "start",
+        "totalStart",
+        "totalEnd",
+        "end"
+      ],
+      "tolerance_s": 60,
+      "published_claim_s": 5,
+      "criteria_note": "60 s is the existing tools/check_sky.mjs regression gate; the separately reported 5 s claim is from docs/solar-system.md. Neither is a statistical uncertainty. Neither was chosen from these new residuals.",
+      "dataset_role": "legacy_event_new_reference_snapshot",
+      "conventions": {
+        "reference": "Linear zero-crossing interpolation of center separation minus disk radii, using archived airless apparent azimuth/elevation and equatorial angular diameters",
+        "contacts": "External and internal contacts of circular apparent Earth and Sun disks; no atmospheric or topographic limb",
+        "sampling_diagnostic": "60 and 120 s subsamples minus the 30 s contact estimate; a sensitivity, not a rigorous bound or standard uncertainty",
+        "numerical_diagnostic": "Refine the same production-model geometry to a <=1 ms bisection bracket near each rounded contact",
+        "clock_diagnostic": "Read-only replacement of the approximate TT-UTC offset by the frozen historical time table, with all other geometry retained",
+        "scope": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage"
+      },
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "indeterminate": 0
+      },
+      "status": "pass",
+      "expected_comparisons": 4,
+      "observational_validation": "not_assessed",
+      "uncertainty_budget": {
+        "standard_uncertainty": {
+          "reference": null,
+          "input": null,
+          "numerical": null,
+          "frame": null,
+          "parameter": null,
+          "model_form": null,
+          "representativeness": null,
+          "combined": null
+        },
+        "covariance": null,
+        "status": "unquantified",
+        "note": "Measured residuals, numerical sensitivities and printed increments are distinct diagnostics. Unknown contributions are not zero and are not combined in quadrature.",
+        "diagnostics": {
+          "max_reference_60s_vs_30s_s": 0.02219140625,
+          "max_reference_120s_vs_30s_s": 0.0670869140625,
+          "max_production_vs_refined_s": 0.297088623046875,
+          "max_clock_ablation_shift_s": 5.3814697265625,
+          "numerical_note": "Refinement changes the root search and retains production geometry. Its bracket width is not a physical uncertainty. Date-based model evaluation resolves milliseconds.",
+          "sampling_note": "Subsampling changes discretization only; these differences do not bound the unknown 30 s interpolation error.",
+          "clock_note": "Replacing one approximate time conversion is a sensitivity experiment. It does not establish correct lunar frames, observer corrections, or physical limb contacts."
+        }
+      },
+      "reference_method": "linear_gap_interpolation",
+      "reference_sample_count": 721,
+      "model_event": {
+        "start": 1741927335000,
+        "totalStart": 1741931785000,
+        "peak": 1741936204000,
+        "totalEnd": 1741940620000,
+        "end": 1741945075000,
+        "coverage": 1,
+        "type": "Total"
+      },
+      "results": [
+        {
+          "body": "Earth/Sun",
+          "quantity": "start",
+          "unit": "s",
+          "value": 1741927337.679002,
+          "actual": 1741927335,
+          "tolerance": 60,
+          "residual": -2.679001953125,
+          "status": "pass",
+          "reference_utc": "2025-03-14T04:42:17.679Z",
+          "actual_utc": "2025-03-14T04:42:15.000Z",
+          "published_claim": {
+            "tolerance_s": 5,
+            "status": "pass"
+          },
+          "reference_sampling": {
+            "sample_seconds": 30,
+            "bracket": {
+              "before_utc": "2025-03-14T04:42:00.000Z",
+              "after_utc": "2025-03-14T04:42:30.000Z",
+              "width_s": 30
+            },
+            "coarser_estimates": [
+              {
+                "sample_seconds": 60,
+                "epoch_utc": "2025-03-14T04:42:17.681Z",
+                "delta_from_30s_s": 0.00210107421875
+              },
+              {
+                "sample_seconds": 120,
+                "epoch_utc": "2025-03-14T04:42:17.685Z",
+                "delta_from_30s_s": 0.0065078125
+              }
+            ]
+          },
+          "numerical_refinement": {
+            "status": "refined",
+            "epoch_ms": 1741927334743.1946,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": -0.256805419921875,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T04:42:14.743Z",
+            "residual_s": -2.935807373046875
+          },
+          "clock_ablation": {
+            "status": "refined",
+            "epoch_ms": 1741927340122.8333,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 5.122833251953125,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T04:42:20.122Z",
+            "residual_s": 2.443831298828125,
+            "delta_from_same_model_refined_s": 5.379638671875
+          }
+        },
+        {
+          "body": "Earth/Sun",
+          "quantity": "totalStart",
+          "unit": "s",
+          "value": 1741931788.3928995,
+          "actual": 1741931785,
+          "tolerance": 60,
+          "residual": -3.3928994140625,
+          "status": "pass",
+          "reference_utc": "2025-03-14T05:56:28.392Z",
+          "actual_utc": "2025-03-14T05:56:25.000Z",
+          "published_claim": {
+            "tolerance_s": 5,
+            "status": "pass"
+          },
+          "reference_sampling": {
+            "sample_seconds": 30,
+            "bracket": {
+              "before_utc": "2025-03-14T05:56:00.000Z",
+              "after_utc": "2025-03-14T05:56:30.000Z",
+              "width_s": 30
+            },
+            "coarser_estimates": [
+              {
+                "sample_seconds": 60,
+                "epoch_utc": "2025-03-14T05:56:28.415Z",
+                "delta_from_30s_s": 0.02219140625
+              },
+              {
+                "sample_seconds": 120,
+                "epoch_utc": "2025-03-14T05:56:28.459Z",
+                "delta_from_30s_s": 0.0670869140625
+              }
+            ]
+          },
+          "numerical_refinement": {
+            "status": "refined",
+            "epoch_ms": 1741931785297.0886,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 0.297088623046875,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T05:56:25.297Z",
+            "residual_s": -3.095810791015625
+          },
+          "clock_ablation": {
+            "status": "refined",
+            "epoch_ms": 1741931790676.7273,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 5.676727294921875,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T05:56:30.676Z",
+            "residual_s": 2.283827880859375,
+            "delta_from_same_model_refined_s": 5.379638671875
+          }
+        },
+        {
+          "body": "Earth/Sun",
+          "quantity": "totalEnd",
+          "unit": "s",
+          "value": 1741940622.4030929,
+          "actual": 1741940620,
+          "tolerance": 60,
+          "residual": -2.4030927734375,
+          "status": "pass",
+          "reference_utc": "2025-03-14T08:23:42.403Z",
+          "actual_utc": "2025-03-14T08:23:40.000Z",
+          "published_claim": {
+            "tolerance_s": 5,
+            "status": "pass"
+          },
+          "reference_sampling": {
+            "sample_seconds": 30,
+            "bracket": {
+              "before_utc": "2025-03-14T08:23:30.000Z",
+              "after_utc": "2025-03-14T08:24:00.000Z",
+              "width_s": 30
+            },
+            "coarser_estimates": [
+              {
+                "sample_seconds": 60,
+                "epoch_utc": "2025-03-14T08:23:42.389Z",
+                "delta_from_30s_s": -0.013767333984375
+              },
+              {
+                "sample_seconds": 120,
+                "epoch_utc": "2025-03-14T08:23:42.361Z",
+                "delta_from_30s_s": -0.0414482421875
+              }
+            ]
+          },
+          "numerical_refinement": {
+            "status": "refined",
+            "epoch_ms": 1741940620234.8328,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 0.234832763671875,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T08:23:40.234Z",
+            "residual_s": -2.168260009765625
+          },
+          "clock_ablation": {
+            "status": "refined",
+            "epoch_ms": 1741940625616.3025,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 5.616302490234375,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T08:23:45.616Z",
+            "residual_s": 3.213209716796875,
+            "delta_from_same_model_refined_s": 5.3814697265625
+          }
+        },
+        {
+          "body": "Earth/Sun",
+          "quantity": "end",
+          "unit": "s",
+          "value": 1741945077.3942382,
+          "actual": 1741945075,
+          "tolerance": 60,
+          "residual": -2.39423828125,
+          "status": "pass",
+          "reference_utc": "2025-03-14T09:37:57.394Z",
+          "actual_utc": "2025-03-14T09:37:55.000Z",
+          "published_claim": {
+            "tolerance_s": 5,
+            "status": "pass"
+          },
+          "reference_sampling": {
+            "sample_seconds": 30,
+            "bracket": {
+              "before_utc": "2025-03-14T09:37:30.000Z",
+              "after_utc": "2025-03-14T09:38:00.000Z",
+              "width_s": 30
+            },
+            "coarser_estimates": [
+              {
+                "sample_seconds": 60,
+                "epoch_utc": "2025-03-14T09:37:57.393Z",
+                "delta_from_30s_s": -0.000251220703125
+              },
+              {
+                "sample_seconds": 120,
+                "epoch_utc": "2025-03-14T09:37:57.393Z",
+                "delta_from_30s_s": -0.0008330078125
+              }
+            ]
+          },
+          "numerical_refinement": {
+            "status": "refined",
+            "epoch_ms": 1741945075071.869,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 0.071868896484375,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T09:37:55.071Z",
+            "residual_s": -2.322369384765625
+          },
+          "clock_ablation": {
+            "status": "refined",
+            "epoch_ms": 1741945080452.423,
+            "bracket_width_s": 0.00091552734375,
+            "delta_from_reported_s": 5.452423095703125,
+            "method": "bisection_apparent_circular_disks",
+            "iterations": 17,
+            "epoch_utc": "2025-03-14T09:38:00.452Z",
+            "residual_s": 3.058184814453125,
+            "delta_from_same_model_refined_s": 5.38055419921875
+          }
+        }
+      ]
+    }
+  ]
+}
