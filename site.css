@@ -108,7 +108,7 @@ article a { font-size: .92rem }
 .scope-note { border-left: 3px solid var(--accent); background: #eae8df; margin: 1.5rem 0; padding: .25rem 1.2rem }
 .scope-note p { line-height: 1.6 }
 .table-scroll { overflow-x: auto; margin: 1.5rem 0; max-width: 100% }
-.table-scroll table { border-collapse: collapse; width: 100%; min-width: 25rem; font-size: .94rem; line-height: 1.55 }
+.table-scroll table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.55 }
 .table-scroll th, .table-scroll td { border-bottom: 1px solid var(--line); padding: .85rem .75rem; text-align: left; vertical-align: top }
 .table-scroll thead { background: #eae8df }
 .table-scroll th { font-weight: 600 }
@@ -116,7 +116,7 @@ article a { font-size: .92rem }
 .chapter .launch { margin: .3rem 0 }
 .chapter .launch:hover { color: white }
 .reading-image { margin: 0 0 2.6rem; background: #11110f; color: #ebe8de }
-.reading-image img { width: 100%; aspect-ratio: 2.25; object-fit: cover; display: block }
+.reading-image img { width: 100%; height: auto; aspect-ratio: 2.25; object-fit: cover; display: block }
 .steps { padding-left: 1.5rem }
 @media (max-width: 1050px) { .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 900px) {
@@ -154,5 +154,13 @@ footer span { font-weight: 650; color: var(--ink); margin-right: auto }
   .reading-intro { padding-bottom: 1.8rem }
   .technical { padding: .85rem }
   .chapter { padding-bottom: 1.5rem }
+  .table-scroll th, .table-scroll td { padding: .8rem .5rem }
+  .table-scroll tbody th { width: 36%; overflow-wrap: anywhere }
+  .table-scroll .site-evidence, .site-evidence tbody, .site-evidence tr { display: block }
+  .site-evidence thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .site-evidence tr { margin-bottom: 1.3rem }
+  .table-scroll .site-evidence tbody th { display: block; width: 100%; background: #eae8df }
+  .site-evidence td { display: block }
+  .site-evidence td::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 600; font-size: .8rem; margin-bottom: .4rem }
 }
 @media (max-width: 370px) { .mast { flex-wrap: wrap; gap: .7rem } figcaption { flex-wrap: wrap } }

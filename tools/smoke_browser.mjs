@@ -79,6 +79,8 @@ async function checkReadingPage(name, heading) {
     await metrics(width,height,mobile);
     await run('scrollTo(0,0); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
     assert(await run('document.documentElement.scrollWidth <= innerWidth'),name+' '+view+' overflows');
+    assert(await run(`[...document.querySelectorAll('.table-scroll')].every(table =>
+      table.scrollWidth <= table.clientWidth)`),name+' '+view+' evidence table hides columns');
     assert(await run(`(() => {
       const links=[...document.querySelectorAll('header nav a')];
       const rects=links.map(a=>a.getBoundingClientRect());
