@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "5f59f3ee76a2075de9c0a2a7df4023ca4a43bae7a20b5fbffb048f0c94fd64ac"
+    "sha256": "634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "9dd27c21d2a67b94d637bd72339bdbaad25629594897f9ed9c85eb35e4ff33cc"
+      "sha256": "45e9b2ce2767a1c47039a077f7367d42062d70331554b91a7a2bb26adb9aa074"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "93e319067356c9c614f279173efa4a8120f3665a8de36afada62519f2165a0aa"
+      "sha256": "f512a3c7ba49089c8d9cbe1ef95f8082123f87bc41e6d9eb65a686e0cd7814cb"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -1579,6 +1579,91 @@
           ]
         },
         {
+          "title": "Apollo 11 reflector photograph · conditional planar diagnostic",
+          "paragraphs": [
+            "Case B008 compares the fixed production LRRR aperture layout with native 4400 × 4600 pixels of NASA JSC frame AS11-40-5952. Source pixel centres use origin (0, 0), x right and y down. Sixteen checks were declared before residual calculation: zero-based rows 0, 4, 5, 9 crossed with columns 0, 4, 5, 9. Missing features retain null coordinates and reasons. A documented pre-result amendment replaces an obscured panel corner with cube r4-c2; three visible panel corners and that separate cube determine the eight-parameter homography. Its almost-zero calibration residual is interpolation, not validation. Actual renderer instance matrices supply the check coordinates; no pitch, margins or geometry parameters are fitted. NASA source scan · NASA-TM-X-64350, printed p.66 / PDF p.72 · Frozen case · Manual source-pixel observations · Interactive comparison"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+              "label": "NASA source scan"
+            },
+            {
+              "href": "https://ntrs.nasa.gov/citations/19700025193",
+              "label": "NASA-TM-X-64350, printed p.66 / PDF p.72"
+            },
+            {
+              "href": "../benchmarks/cases/B008.json",
+              "label": "Frozen case",
+              "path": "benchmarks/cases/B008.json"
+            },
+            {
+              "href": "../benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+              "label": "Manual source-pixel observations",
+              "path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json"
+            },
+            {
+              "href": "apollo11-photographic.html",
+              "label": "Interactive comparison",
+              "path": "docs/apollo11-photographic.html"
+            }
+          ],
+          "id": "optics:b0ca8f0a9c17",
+          "source_ids": [
+            "a11-photo-5952-jsc",
+            "a11-photography-index"
+          ],
+          "repository_links": [
+            "benchmarks/cases/B008.json",
+            "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+            "docs/apollo11-photographic.html"
+          ]
+        },
+        {
+          "title": "Photographic residuals · measured discrepancy, unknown physical uncertainty",
+          "paragraphs": [
+            "Residual sign is model prediction minus manual observation, in pixels. Radial RMS divides the summed squared two-dimensional residual magnitudes by the number of measured checks; calibration and missing points are excluded from that sum and counted separately. Normalization uses the mean projected panel diagonal, not an absolute physical length. The planar operator omits aperture height; the production entrance plane is about 0.0043 m above the panel face. This affects the mixed-plane controls and checks. Manual picking, film/scanner/lens distortion and shared homography covariance remain unknown. No physical acceptance threshold is assigned; scientific accuracy remains indeterminate. The 60 mm nominal lens is metadata, not imported intrinsic calibration. Contrast inspection uses mean decoded RGB, linearly mapped from levels 40–85/255; source bytes and coordinates stay unchanged. These same-image checks do not establish independent validation or absolute dimensions, pose, reflectance or site registration. Homography scope · Production-geometry extraction · Projection and residuals · Numerical and integrity checks · Pinned result and input hashes"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html",
+              "label": "Homography scope"
+            },
+            {
+              "href": "../benchmarks/photographic-layout.mjs",
+              "label": "Production-geometry extraction",
+              "path": "benchmarks/photographic-layout.mjs"
+            },
+            {
+              "href": "../benchmarks/photographic.mjs",
+              "label": "Projection and residuals",
+              "path": "benchmarks/photographic.mjs"
+            },
+            {
+              "href": "../tools/check_photographic.mjs",
+              "label": "Numerical and integrity checks",
+              "path": "tools/check_photographic.mjs"
+            },
+            {
+              "href": "../benchmarks/results/2026-12-12-apollo11-photo.json",
+              "label": "Pinned result and input hashes",
+              "path": "benchmarks/results/2026-12-12-apollo11-photo.json"
+            }
+          ],
+          "id": "optics:4e4e7c05e03c",
+          "source_ids": [
+            "opencv-planar-homography"
+          ],
+          "repository_links": [
+            "benchmarks/photographic-layout.mjs",
+            "benchmarks/photographic.mjs",
+            "tools/check_photographic.mjs",
+            "benchmarks/results/2026-12-12-apollo11-photo.json"
+          ]
+        },
+        {
           "title": "Apollo 11 instruments · mixed source constraints and declared geometry choices",
           "paragraphs": [
             "The TV body follows the nominal 10.6 × 6.5 × 3.4 inch flight-design envelope (0.26924 × 0.16510 × 0.08636 m using the exact inch conversion); the optical-axis assignment is unvalidated. LRRR uses a nominal 0.46 m square panel with 10 × 10 circular 0.038 m corner-cube apertures. PSEP uses published lunar photogrammetric panel dimensions 1.866 × 0.328 m with upper/lower edge separations 1.463/1.793 m; the resulting inclination is about 30° from vertical. A 0.23 m diameter, 0.29 m high sensor enclosure is taken from a qualification-hardware description, not a direct measurement of the lunar unit. Pustynski and Jones’s photogrammetric values are adopted inputs, not an independent Moon Twin fit. Their reported digits do not imply millimetre accuracy. Horizontal coordinates inherit the single-LM LROC translation; vertical placement follows the local display terrain. Flight-design camera dimensions, printed p. 77 · ILRS reflector dimensions · 10 × 10 array · Pustynski and Jones §4.1 · Smithsonian qualification hardware · All parameters, evidence classes and uncertainty gaps · Geometry implementation · Dimensions, orientation and visibility checks"
@@ -1943,6 +2028,53 @@
           "path": "docs/apollo11-site.html"
         },
         {
+          "href": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+          "label": "NASA source scan"
+        },
+        {
+          "href": "https://ntrs.nasa.gov/citations/19700025193",
+          "label": "NASA-TM-X-64350, printed p.66 / PDF p.72"
+        },
+        {
+          "href": "../benchmarks/cases/B008.json",
+          "label": "Frozen case",
+          "path": "benchmarks/cases/B008.json"
+        },
+        {
+          "href": "../benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+          "label": "Manual source-pixel observations",
+          "path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json"
+        },
+        {
+          "href": "apollo11-photographic.html",
+          "label": "Interactive comparison",
+          "path": "docs/apollo11-photographic.html"
+        },
+        {
+          "href": "https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html",
+          "label": "Homography scope"
+        },
+        {
+          "href": "../benchmarks/photographic-layout.mjs",
+          "label": "Production-geometry extraction",
+          "path": "benchmarks/photographic-layout.mjs"
+        },
+        {
+          "href": "../benchmarks/photographic.mjs",
+          "label": "Projection and residuals",
+          "path": "benchmarks/photographic.mjs"
+        },
+        {
+          "href": "../tools/check_photographic.mjs",
+          "label": "Numerical and integrity checks",
+          "path": "tools/check_photographic.mjs"
+        },
+        {
+          "href": "../benchmarks/results/2026-12-12-apollo11-photo.json",
+          "label": "Pinned result and input hashes",
+          "path": "benchmarks/results/2026-12-12-apollo11-photo.json"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf#page=83",
           "label": "Flight-design camera dimensions, printed p. 77"
         },
@@ -2110,11 +2242,14 @@
         "a11-flag-history",
         "a11-lrrr-design",
         "a11-lrrr-grid",
+        "a11-photo-5952-jsc",
+        "a11-photography-index",
         "a11-predeparture-photography",
         "a11-psep-qualification",
         "a11-tv-design",
         "lroc-apollo11-spatiotemporal",
         "nasa-apollo-lunar-module",
+        "opencv-planar-homography",
         "url-0656584a649d8f09cad2",
         "url-214aa49e1fac8ff8f24a",
         "url-60c3e5fb9bc58bc5e0b3",

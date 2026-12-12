@@ -1,0 +1,249 @@
+{
+  "schema_version": "0.2.0",
+  "case_id": "B008",
+  "title": "Apollo 11 reflector array: fixed-layout photographic diagnostic",
+  "reference_id": "apollo11-photographs",
+  "comparison_kind": "observational_planar_diagnostic",
+  "adapter": "observational-planar-diagnostic",
+  "manifest": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+  "annotations": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+  "source_image_id": "AS11-40-5952",
+  "source_image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+  "protocol": "docs/apollo11-photographic-protocol.md",
+  "production_model": {
+    "baseline_commit": "b8a71a3fdabc292376560871d6e0a5e8ec5c7f44",
+    "artifact_id": "apollo11-lrrr",
+    "feature_id": "lrrr",
+    "parameters_changed": false,
+    "sha256": {
+      "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+      "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e"
+    },
+    "geometry_operator": "Extract the actual production reflector InstancedMesh aperture centres, transform them into the array-panel frame, then use u=x/panel_width_m+0.5 and v=z/panel_depth_m+0.5. Retain the local y coordinate and aperture-plane offset explicitly; the homography flattens these points onto one plane."
+  },
+  "pixel_convention": {
+    "unit": "px",
+    "origin": "centre of upper-left source-image pixel is (0,0)",
+    "x_direction": "right",
+    "y_direction": "down",
+    "image_size_px": [
+      4400,
+      4600
+    ],
+    "reference_transform": "none; all picks refer to unchanged full-resolution source bytes"
+  },
+  "calibration_controls": [
+    {
+      "id": "panel-u1-v0",
+      "model_uv": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "panel-u1-v1",
+      "model_uv": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "panel-u0-v1",
+      "model_uv": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "r4-c2",
+      "model_feature_id": "r4-c2",
+      "row": 4,
+      "column": 2
+    }
+  ],
+  "calibration": {
+    "fitted_parameters": "one eight-degree-of-freedom planar homography",
+    "expected_count": 4,
+    "role": "Fit only: three directly localizable outer-panel corners and one aperture centre excluded from the check set. Four nondegenerate controls determine the homography; their near-zero residual is not validation.",
+    "corner_label_convention": "u/v labels define the declared scan-corner order, not lunar north, yaw or a calibrated camera attitude",
+    "forbidden_adjustments": [
+      "production aperture pitch",
+      "array margins",
+      "panel aspect ratio",
+      "individual cube positions",
+      "per-feature image warping",
+      "lens distortion fitted from check features"
+    ],
+    "missing_policy": "All four revision-2 controls are required. The unusable original panel corner remains missing and never enters the fit. Missing, invalid or rank-deficient selected calibration produces no numerical comparison.",
+    "feature_coordinate_resolution": "A control with model_feature_id obtains model_uv from the actual production aperture instance, never from a separately hard-coded grid formula."
+  },
+  "check_features": [
+    {
+      "id": "r0-c0",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "r0-c4",
+      "row": 0,
+      "column": 4
+    },
+    {
+      "id": "r0-c5",
+      "row": 0,
+      "column": 5
+    },
+    {
+      "id": "r0-c9",
+      "row": 0,
+      "column": 9
+    },
+    {
+      "id": "r4-c0",
+      "row": 4,
+      "column": 0
+    },
+    {
+      "id": "r4-c4",
+      "row": 4,
+      "column": 4
+    },
+    {
+      "id": "r4-c5",
+      "row": 4,
+      "column": 5
+    },
+    {
+      "id": "r4-c9",
+      "row": 4,
+      "column": 9
+    },
+    {
+      "id": "r5-c0",
+      "row": 5,
+      "column": 0
+    },
+    {
+      "id": "r5-c4",
+      "row": 5,
+      "column": 4
+    },
+    {
+      "id": "r5-c5",
+      "row": 5,
+      "column": 5
+    },
+    {
+      "id": "r5-c9",
+      "row": 5,
+      "column": 9
+    },
+    {
+      "id": "r9-c0",
+      "row": 9,
+      "column": 0
+    },
+    {
+      "id": "r9-c4",
+      "row": 9,
+      "column": 4
+    },
+    {
+      "id": "r9-c5",
+      "row": 9,
+      "column": 5
+    },
+    {
+      "id": "r9-c9",
+      "row": 9,
+      "column": 9
+    }
+  ],
+  "check_selection": {
+    "expected_count": 16,
+    "indexing": "zero-based production array row and column; row increases with model v and column with model u",
+    "rationale": "Outer rows/columns and both sides of the central spacing boundary sample margins and possible nonuniform row/column spacing.",
+    "role": "same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs",
+    "missing_policy": "Retain an unpickable selected feature with image_px:null and an explicit missing_reason. Do not replace it or omit its expected-count contribution.",
+    "measurement_order": "Freeze this selection before numerical evaluation. Pick image positions without a model overlay or projected grid. Preserve original picks if a later documented revision is needed."
+  },
+  "residuals": {
+    "sign": "predicted source pixel minus manually annotated source pixel",
+    "components": [
+      "dx_px",
+      "dy_px"
+    ],
+    "summaries": [
+      "mean signed x/y residual",
+      "RMS Euclidean residual",
+      "maximum Euclidean residual"
+    ],
+    "normalization": "normalization_length_px is the arithmetic mean of the two projected unit-panel diagonal lengths. RMS and maximum panel fractions divide their pixel residuals by that length; this is image-size normalization, not physical length uncertainty.",
+    "calibration_and_checks": "Report separate summaries and counts; do not pool fitted controls with check centres."
+  },
+  "criteria": {
+    "tolerance_px": null,
+    "physical_accuracy_status": "indeterminate",
+    "execution_criteria": [
+      "source and production hashes match",
+      "declared feature roles and indices are preserved",
+      "calibration is finite and nondegenerate",
+      "every selected check has either a finite residual or an explicit missing reason",
+      "uncertainty and independence limitations are retained"
+    ],
+    "note": "Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals."
+  },
+  "uncertainty": {
+    "manual_pick_standard_uncertainty_px": null,
+    "film_scan_and_lens_standard_uncertainty_px": null,
+    "feature_covariance": null,
+    "homography_parameter_covariance": null,
+    "plane_approximation_standard_uncertainty_px": null,
+    "combined_standard_uncertainty_px": null,
+    "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared control calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
+  },
+  "independence": {
+    "selection": "Prospective feature-role freeze within this repository before the first numerical result; manual, nonblind source inspection occurred. This is not a registered blind study.",
+    "geometry": "Production geometry and its source manifest are frozen at the recorded baseline. That prevents tuning this increment to its check residuals but does not establish independence from historical source imagery or earlier qualitative design decisions.",
+    "same_photo_checks": "All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.",
+    "reserved_images": [
+      {
+        "id": "AS11-40-5950",
+        "role": "not used by this homography or its diagnostic residuals",
+        "independence": "Not certified independent of the wider Moon Twin model: the published Apollo 11 photogrammetric analysis that supplies other equipment dimensions used mission imagery including this view."
+      }
+    ]
+  },
+  "scope_limits": [
+    "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
+    "The aperture calibration control, check centres and outline corners may not be exactly coplanar. Flattening affects both calibration and checking; retained production height offsets and unmodeled projection effects remain part of the unexplained residual.",
+    "Registration is conditional on the modeled r4-c2 aperture centre. Its own layout error can be absorbed by the homography and alter every check prediction. Its zero residual cannot validate that centre, the array pitch or the common-plane approximation.",
+    "Manual apparent aperture centres can differ from projections of physical three-dimensional centres under oblique viewing and finite aperture depth.",
+    "No photometric, retroreflection, shadow, timing, operation or present-condition validation is performed.",
+    "After publication these image features are disclosed development evidence; later tuning must retain this result and reserve different evaluation evidence before fitting."
+  ],
+  "protocol_revision": "2",
+  "protocol_amendment": {
+    "previous_freeze_commit": "1281088885e2f9f480b6147d712f618d7753c6db",
+    "before_any_numerical_evaluation": true,
+    "reason": "Source visibility review found panel-u0-v0 unmeasurable as a direct corner pick. Replace that calibration role with the visible aperture r4-c2, which was not among the sixteen check features. Retain the unusable corner as missing; do not infer a measured coordinate.",
+    "unchanged": [
+      "production geometry and hashes",
+      "main source image",
+      "sixteen check-feature identities",
+      "absence of a physical accuracy threshold"
+    ],
+    "scope_change": "Registration now conditions on three visible outline corners and one modeled aperture centre. The homography may absorb layout discrepancy at that aperture control; the resulting check residuals are conditional same-image diagnostics."
+  },
+  "unusable_calibration_features": [
+    {
+      "id": "panel-u0-v0",
+      "model_uv": [
+        0,
+        0
+      ],
+      "image_px": null,
+      "missing_reason": "Far/top outer-panel corner is not directly localizable in the retained scan; shadow and adjoining hardware obscure a defensible corner intersection."
+    }
+  ]
+}

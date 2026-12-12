@@ -1,0 +1,3331 @@
+{
+  "schema_version": "0.2.0",
+  "suite_id": "lunar-model-observatory",
+  "comparison_kind": "observational_planar_diagnostic",
+  "generated_at_utc": "2026-12-12T14:48:49.098Z",
+  "commit": "c5d05b14a3c221d5082608fa5e6e17346934b37f",
+  "dirty": false,
+  "node": "v24.24.0",
+  "production_model": {
+    "equipment": "Production Apollo 11 LRRR geometry, fixed baseline",
+    "parameters_changed": false
+  },
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "indeterminate": 16
+  },
+  "status": "indeterminate",
+  "uncertainty_status": "unquantified",
+  "observational_validation": "conditional_same_image_diagnostic_accuracy_indeterminate",
+  "coverage": {
+    "implemented_cases": [
+      "B008"
+    ],
+    "compared_institutions": [
+      "NASA/JSC"
+    ],
+    "sites": 1,
+    "sky_epochs": 0,
+    "eclipse_events": 0,
+    "photographic_frames": 1,
+    "photographic_check_features": 16,
+    "photographic_measured_features": 12,
+    "note": "B001/B002 compare computed Horizons references. B008 is a conditional same-image diagnostic with unknown physical accuracy. Other registry entries remain candidates."
+  },
+  "references": [
+    {
+      "manifest": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+      "source_image_id": "AS11-40-5952",
+      "kind": "observational_planar_diagnostic"
+    }
+  ],
+  "clock_provenance": {
+    "snapshot_id": "iers-utc-tai-v1",
+    "path": "benchmarks/fixtures/time/v1/UTC-TAI.history",
+    "sha256": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+    "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+    "retrieved_at_utc": "2026-12-12T11:04:27Z",
+    "earliest_utc_inclusive": "1968-02-01T00:00:00Z",
+    "latest_utc_inclusive": "2026-12-12T00:00:00Z",
+    "tt_minus_tai_s": 32.184,
+    "tt_minus_tai_source": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html#Terrestrial%20Time%20(TT)"
+  },
+  "sha256": {
+    "benchmarks/cases/B008.json": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+    "benchmarks/fixtures/apollo11-photographs/v1/manifest.json": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0",
+    "benchmarks/fixtures/apollo11-photographs/v1/annotations.json": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856",
+    "docs/apollo11-photographic-protocol.md": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222",
+    "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+    "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+    "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+    "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json": "60f8383505329b237fc597b1a68a40f3dd158b2e9db82a251638aeb4dd3be484",
+    "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+    "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e",
+    "benchmarks/photographic-case.mjs": "e9b3cb0cf198a39c39ffd9970c64dab137b63b281ad977646a2987e2119a7a94",
+    "benchmarks/photographic.mjs": "56bbc4dd56cf4ccdc62ae97351837cf02a715c45e4afc9768a148b9bf2b37b47",
+    "benchmarks/photographic-layout.mjs": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c",
+    "explorer/vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "benchmarks/references.json": "1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396",
+    "benchmarks/run.mjs": "bd88af1814677094b9a694b58672141ee11715c93ed3691fb7d16b8eb0b1ae35",
+    "benchmarks/horizons.mjs": "0bbf3ae85ec42d7725362956363317efda78194c1cab7e21e3e0fe8af4184348",
+    "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+    "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+    "benchmarks/clock.mjs": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346",
+    "benchmarks/fixtures/time/v1/manifest.json": "c3f422328a252b1fd559e9ccce0a77b36ce75570b3d4a088a007687fa507b6f8",
+    "benchmarks/fixtures/time/v1/UTC-TAI.history": "54e702abdc388ae3bf8cfc5f126900a5277829ad90e80f6773df6e714a133642",
+    "explorer/ephemeris.mjs": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+    "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+    "explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+    "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85"
+  },
+  "cases": [
+    {
+      "schema_version": "0.2.0",
+      "case_id": "B008",
+      "title": "Apollo 11 reflector array: fixed-layout photographic diagnostic",
+      "reference_id": "apollo11-photographs",
+      "comparison_kind": "observational_planar_diagnostic",
+      "adapter": "observational-planar-diagnostic",
+      "manifest": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+      "annotations": {
+        "schema_version": "1.0.0",
+        "annotation_id": "apollo11-lrrr-manual-v1",
+        "created": "2026-12-12",
+        "image_id": "AS11-40-5952",
+        "image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+        "image_width_px": 4400,
+        "image_height_px": 4600,
+        "source_ids": [
+          "a11-photo-5952-jsc"
+        ],
+        "protocol_checkpoint": {
+          "revision": "2",
+          "commit": "0ef5c03b8dd4604888a7908ee862e5d2db1818a3",
+          "case_sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+          "protocol_sha256": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222"
+        },
+        "pixel_convention": {
+          "origin": "centre of upper-left native pixel is (0,0)",
+          "x_positive": "right",
+          "y_positive": "down",
+          "unit": "px",
+          "recorded_increment_px": 1,
+          "increment_is_standard_uncertainty": false
+        },
+        "annotation_method": {
+          "author": "ChatGPT-assisted visual annotation for Moon Twin; no claim of human metrological measurement.",
+          "method": "Visually count near-edge row9 and trace the visible aperture sequences to rows5 and4. Estimate upper aperture/rim ellipse centres in source-only crops without predicted grid, fit or residual overlay. Three dark-face corners read separately.",
+          "display_transform": {
+            "grayscale": "arithmetic mean of decoded RGB channel values",
+            "black_level_8bit": 40,
+            "white_level_8bit": 85,
+            "mapping": "linear, clipped outside the interval",
+            "interpolation": "nearest during detailed inspection",
+            "geometry_transform": "native pixel coordinates; crop for display only",
+            "source_bytes_changed": false
+          },
+          "review": "Second source-only reading and root visual review. Rough near-row coordinates were shared before the second reading, so this is not blinded or statistically independent repeated annotation.",
+          "before_first_numeric_result": true,
+          "uncertainty": "Single retained subjective annotation set. Blur, rims, glints, aperture depth and correspondence ambiguity are unquantified; no statistical picking sigma or covariance."
+        },
+        "feature_convention": {
+          "row9": "near/front edge",
+          "row0": "far edge, selected centres not confidently measurable",
+          "column0": "left side of panel in displayed scan",
+          "column9": "right side of panel in displayed scan",
+          "corner_order": "u0v0 far/top; u1v0 right; u1v1 near/bottom; u0v1 left. The absent far corner is not inferred as an observation.",
+          "roles": "Only the checkpointed B008 case assigns calibration/check roles."
+        },
+        "points": [
+          {
+            "id": "panel-u0-v0",
+            "image_px": null,
+            "picking_uncertainty_px": null,
+            "missing_reason": "Far/top panel corner does not form a clean observed intersection; hardware, background and low contrast merge there."
+          },
+          {
+            "id": "panel-u1-v0",
+            "image_px": [
+              2343,
+              1686
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+          },
+          {
+            "id": "panel-u1-v1",
+            "image_px": [
+              1912,
+              2014
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+          },
+          {
+            "id": "panel-u0-v1",
+            "image_px": [
+              1628,
+              1908
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+          },
+          {
+            "id": "r4-c2",
+            "image_px": [
+              1928,
+              1749
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r0-c0",
+            "image_px": null,
+            "picking_uncertainty_px": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c4",
+            "image_px": null,
+            "picking_uncertainty_px": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c5",
+            "image_px": null,
+            "picking_uncertainty_px": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c9",
+            "image_px": null,
+            "picking_uncertainty_px": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r4-c0",
+            "image_px": [
+              1874,
+              1730
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r4-c4",
+            "image_px": [
+              1988,
+              1765
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r4-c5",
+            "image_px": [
+              2018,
+              1775
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r4-c9",
+            "image_px": [
+              2147,
+              1809
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r5-c0",
+            "image_px": [
+              1833,
+              1759
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r5-c4",
+            "image_px": [
+              1950,
+              1794
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r5-c5",
+            "image_px": [
+              1978,
+              1803
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r5-c9",
+            "image_px": [
+              2105,
+              1840
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r9-c0",
+            "image_px": [
+              1663,
+              1887
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r9-c4",
+            "image_px": [
+              1779,
+              1928
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r9-c5",
+            "image_px": [
+              1809,
+              1938
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          },
+          {
+            "id": "r9-c9",
+            "image_px": [
+              1934,
+              1984
+            ],
+            "picking_uncertainty_px": null,
+            "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+          }
+        ]
+      },
+      "source_image_id": "AS11-40-5952",
+      "source_image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+      "protocol": "docs/apollo11-photographic-protocol.md",
+      "production_model": {
+        "baseline_commit": "b8a71a3fdabc292376560871d6e0a5e8ec5c7f44",
+        "artifact_id": "apollo11-lrrr",
+        "feature_id": "lrrr",
+        "parameters_changed": false,
+        "sha256": {
+          "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+          "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e"
+        },
+        "geometry_operator": "Extract the actual production reflector InstancedMesh aperture centres, transform them into the array-panel frame, then use u=x/panel_width_m+0.5 and v=z/panel_depth_m+0.5. Retain the local y coordinate and aperture-plane offset explicitly; the homography flattens these points onto one plane."
+      },
+      "pixel_convention": {
+        "unit": "px",
+        "origin": "centre of upper-left source-image pixel is (0,0)",
+        "x_direction": "right",
+        "y_direction": "down",
+        "image_size_px": [
+          4400,
+          4600
+        ],
+        "reference_transform": "none; all picks refer to unchanged full-resolution source bytes"
+      },
+      "calibration_controls": [
+        {
+          "id": "panel-u1-v0",
+          "model_uv": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "panel-u1-v1",
+          "model_uv": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "panel-u0-v1",
+          "model_uv": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "r4-c2",
+          "model_feature_id": "r4-c2",
+          "row": 4,
+          "column": 2
+        }
+      ],
+      "calibration": {
+        "expected_count": 4,
+        "measured_count": 4,
+        "missing_ids": [],
+        "rows": [
+          {
+            "id": "panel-u1-v0",
+            "status": "measured",
+            "model_uv": [
+              1,
+              0
+            ],
+            "image_px": [
+              2343,
+              1686
+            ],
+            "predicted_image_px": [
+              2343,
+              1685.9999999999998
+            ],
+            "residual_px": [
+              0,
+              -2.2737367544323206e-13
+            ],
+            "error_px": 2.2737367544323206e-13,
+            "error_panel_fraction": 3.5076890908355694e-16
+          },
+          {
+            "id": "panel-u1-v1",
+            "status": "measured",
+            "model_uv": [
+              1,
+              1
+            ],
+            "image_px": [
+              1912,
+              2014
+            ],
+            "predicted_image_px": [
+              1911.9999999999998,
+              2013.9999999999998
+            ],
+            "residual_px": [
+              -2.2737367544323206e-13,
+              -2.2737367544323206e-13
+            ],
+            "error_px": 3.2155493553843715e-13,
+            "error_panel_fraction": 4.960621484847813e-16
+          },
+          {
+            "id": "panel-u0-v1",
+            "status": "measured",
+            "model_uv": [
+              0,
+              1
+            ],
+            "image_px": [
+              1628,
+              1908
+            ],
+            "predicted_image_px": [
+              1628.0000000000002,
+              1908
+            ],
+            "residual_px": [
+              2.2737367544323206e-13,
+              0
+            ],
+            "error_px": 2.2737367544323206e-13,
+            "error_panel_fraction": 3.5076890908355694e-16
+          },
+          {
+            "id": "r4-c2",
+            "status": "measured",
+            "model_uv": [
+              0.27272728303439986,
+              0.4545454541773429
+            ],
+            "image_px": [
+              1928,
+              1749
+            ],
+            "predicted_image_px": [
+              1928,
+              1748.9999999999998
+            ],
+            "residual_px": [
+              0,
+              -2.2737367544323206e-13
+            ],
+            "error_px": 2.2737367544323206e-13,
+            "error_panel_fraction": 3.5076890908355694e-16
+          }
+        ],
+        "rms_px": 2.5421149729252077e-13,
+        "max_px": 3.2155493553843715e-13,
+        "mean_residual_px": [
+          0,
+          -1.7053025658242404e-13
+        ],
+        "rms_panel_fraction": 3.921715625521384e-16,
+        "max_panel_fraction": 4.960621484847813e-16,
+        "normalization_length_px": 648.2150200748528,
+        "normalization_definition": "Arithmetic mean of the two projected unit-panel diagonal lengths; an image-size normalization only.",
+        "residual_convention": "predicted minus observed",
+        "uncertainty_px": null,
+        "uncertainty_note": "No pick covariance, film/scanner or lens-distortion model is imported; residuals are descriptive and share image/control systematics.",
+        "compared_count": 4
+      },
+      "check_features": [
+        {
+          "id": "r0-c0",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "id": "r0-c4",
+          "row": 0,
+          "column": 4
+        },
+        {
+          "id": "r0-c5",
+          "row": 0,
+          "column": 5
+        },
+        {
+          "id": "r0-c9",
+          "row": 0,
+          "column": 9
+        },
+        {
+          "id": "r4-c0",
+          "row": 4,
+          "column": 0
+        },
+        {
+          "id": "r4-c4",
+          "row": 4,
+          "column": 4
+        },
+        {
+          "id": "r4-c5",
+          "row": 4,
+          "column": 5
+        },
+        {
+          "id": "r4-c9",
+          "row": 4,
+          "column": 9
+        },
+        {
+          "id": "r5-c0",
+          "row": 5,
+          "column": 0
+        },
+        {
+          "id": "r5-c4",
+          "row": 5,
+          "column": 4
+        },
+        {
+          "id": "r5-c5",
+          "row": 5,
+          "column": 5
+        },
+        {
+          "id": "r5-c9",
+          "row": 5,
+          "column": 9
+        },
+        {
+          "id": "r9-c0",
+          "row": 9,
+          "column": 0
+        },
+        {
+          "id": "r9-c4",
+          "row": 9,
+          "column": 4
+        },
+        {
+          "id": "r9-c5",
+          "row": 9,
+          "column": 5
+        },
+        {
+          "id": "r9-c9",
+          "row": 9,
+          "column": 9
+        }
+      ],
+      "check_selection": {
+        "expected_count": 16,
+        "indexing": "zero-based production array row and column; row increases with model v and column with model u",
+        "rationale": "Outer rows/columns and both sides of the central spacing boundary sample margins and possible nonuniform row/column spacing.",
+        "role": "same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs",
+        "missing_policy": "Retain an unpickable selected feature with image_px:null and an explicit missing_reason. Do not replace it or omit its expected-count contribution.",
+        "measurement_order": "Freeze this selection before numerical evaluation. Pick image positions without a model overlay or projected grid. Preserve original picks if a later documented revision is needed."
+      },
+      "residuals": {
+        "sign": "predicted source pixel minus manually annotated source pixel",
+        "components": [
+          "dx_px",
+          "dy_px"
+        ],
+        "summaries": [
+          "mean signed x/y residual",
+          "RMS Euclidean residual",
+          "maximum Euclidean residual"
+        ],
+        "normalization": "normalization_length_px is the arithmetic mean of the two projected unit-panel diagonal lengths. RMS and maximum panel fractions divide their pixel residuals by that length; this is image-size normalization, not physical length uncertainty.",
+        "calibration_and_checks": "Report separate summaries and counts; do not pool fitted controls with check centres."
+      },
+      "criteria": {
+        "tolerance_px": null,
+        "physical_accuracy_status": "indeterminate",
+        "execution_criteria": [
+          "source and production hashes match",
+          "declared feature roles and indices are preserved",
+          "calibration is finite and nondegenerate",
+          "every selected check has either a finite residual or an explicit missing reason",
+          "uncertainty and independence limitations are retained"
+        ],
+        "note": "Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals."
+      },
+      "uncertainty": {
+        "manual_pick_standard_uncertainty_px": null,
+        "film_scan_and_lens_standard_uncertainty_px": null,
+        "feature_covariance": null,
+        "homography_parameter_covariance": null,
+        "plane_approximation_standard_uncertainty_px": null,
+        "combined_standard_uncertainty_px": null,
+        "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared control calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
+      },
+      "independence": {
+        "selection": "Prospective feature-role freeze within this repository before the first numerical result; manual, nonblind source inspection occurred. This is not a registered blind study.",
+        "geometry": "Production geometry and its source manifest are frozen at the recorded baseline. That prevents tuning this increment to its check residuals but does not establish independence from historical source imagery or earlier qualitative design decisions.",
+        "same_photo_checks": "All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.",
+        "reserved_images": [
+          {
+            "id": "AS11-40-5950",
+            "role": "not used by this homography or its diagnostic residuals",
+            "independence": "Not certified independent of the wider Moon Twin model: the published Apollo 11 photogrammetric analysis that supplies other equipment dimensions used mission imagery including this view."
+          }
+        ]
+      },
+      "scope_limits": [
+        "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
+        "The aperture calibration control, check centres and outline corners may not be exactly coplanar. Flattening affects both calibration and checking; retained production height offsets and unmodeled projection effects remain part of the unexplained residual.",
+        "Registration is conditional on the modeled r4-c2 aperture centre. Its own layout error can be absorbed by the homography and alter every check prediction. Its zero residual cannot validate that centre, the array pitch or the common-plane approximation.",
+        "Manual apparent aperture centres can differ from projections of physical three-dimensional centres under oblique viewing and finite aperture depth.",
+        "No photometric, retroreflection, shadow, timing, operation or present-condition validation is performed.",
+        "After publication these image features are disclosed development evidence; later tuning must retain this result and reserve different evaluation evidence before fitting."
+      ],
+      "protocol_revision": "2",
+      "protocol_amendment": {
+        "previous_freeze_commit": "1281088885e2f9f480b6147d712f618d7753c6db",
+        "before_any_numerical_evaluation": true,
+        "reason": "Source visibility review found panel-u0-v0 unmeasurable as a direct corner pick. Replace that calibration role with the visible aperture r4-c2, which was not among the sixteen check features. Retain the unusable corner as missing; do not infer a measured coordinate.",
+        "unchanged": [
+          "production geometry and hashes",
+          "main source image",
+          "sixteen check-feature identities",
+          "absence of a physical accuracy threshold"
+        ],
+        "scope_change": "Registration now conditions on three visible outline corners and one modeled aperture centre. The homography may absorb layout discrepancy at that aperture control; the resulting check residuals are conditional same-image diagnostics."
+      },
+      "unusable_calibration_features": [
+        {
+          "id": "panel-u0-v0",
+          "model_uv": [
+            0,
+            0
+          ],
+          "image_px": null,
+          "missing_reason": "Far/top outer-panel corner is not directly localizable in the retained scan; shadow and adjoining hardware obscure a defensible corner intersection."
+        }
+      ],
+      "status": "indeterminate",
+      "counts": {
+        "pass": 0,
+        "fail": 0,
+        "indeterminate": 16
+      },
+      "expected_comparisons": 16,
+      "results": [
+        {
+          "id": "r0-c0",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.0909090997437713,
+            0.0909090997437713
+          ],
+          "observed_image_px": null,
+          "predicted_image_px": [
+            2046.6990464416654,
+            1555.387155069951
+          ],
+          "residual": null,
+          "error": null,
+          "reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+        },
+        {
+          "id": "r0-c4",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.4545454541773429,
+            0.0909090997437713
+          ],
+          "observed_image_px": null,
+          "predicted_image_px": [
+            2155.8599915291484,
+            1628.234200171475
+          ],
+          "residual": null,
+          "error": null,
+          "reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+        },
+        {
+          "id": "r0-c5",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.5454545458226572,
+            0.0909090997437713
+          ],
+          "observed_image_px": null,
+          "predicted_image_px": [
+            2181.031591223804,
+            1645.0321186648018
+          ],
+          "residual": null,
+          "error": null,
+          "reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+        },
+        {
+          "id": "r0-c9",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.9090909002562287,
+            0.0909090997437713
+          ],
+          "observed_image_px": null,
+          "predicted_image_px": [
+            2274.358425179892,
+            1707.3124889651244
+          ],
+          "residual": null,
+          "error": null,
+          "reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+        },
+        {
+          "id": "r4-c0",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.0909090997437713,
+            0.4545454541773429
+          ],
+          "observed_image_px": [
+            1874,
+            1730
+          ],
+          "predicted_image_px": [
+            1871.0521980721628,
+            1719.3992913530878
+          ],
+          "residual": [
+            -2.9478019278371903,
+            -10.600708646912153
+          ],
+          "error": 11.002934155146013,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r4-c4",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.4545454541773429,
+            0.4545454541773429
+          ],
+          "observed_image_px": [
+            1988,
+            1765
+          ],
+          "predicted_image_px": [
+            1981.6435120130732,
+            1776.8831827768913
+          ],
+          "residual": [
+            -6.3564879869268225,
+            11.883182776891317
+          ],
+          "error": 13.476459937125604,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r4-c5",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.5454545458226572,
+            0.4545454541773429
+          ],
+          "observed_image_px": [
+            2018,
+            1775
+          ],
+          "predicted_image_px": [
+            2007.3147484611686,
+            1790.2267494288396
+          ],
+          "residual": [
+            -10.68525153883138,
+            15.22674942883964
+          ],
+          "error": 18.601841269529384,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r4-c9",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.9090909002562287,
+            0.4545454541773429
+          ],
+          "observed_image_px": [
+            2147,
+            1809
+          ],
+          "predicted_image_px": [
+            2103.0557100612723,
+            1839.991625577897
+          ],
+          "residual": [
+            -43.94428993872771,
+            30.99162557789691
+          ],
+          "error": 53.7734272125138,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r5-c0",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.0909090997437713,
+            0.5454545458226572
+          ],
+          "observed_image_px": [
+            1833,
+            1759
+          ],
+          "predicted_image_px": [
+            1831.719718095727,
+            1756.1264181198496
+          ],
+          "residual": [
+            -1.280281904272897,
+            -2.8735818801503683
+          ],
+          "error": 3.1458853406214855,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r5-c4",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.4545454541773429,
+            0.5454545458226572
+          ],
+          "observed_image_px": [
+            1950,
+            1794
+          ],
+          "predicted_image_px": [
+            1942.3729799263156,
+            1810.3904873515498
+          ],
+          "residual": [
+            -7.6270200736844345,
+            16.390487351549837
+          ],
+          "error": 18.078150094124688,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r5-c5",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.5454545458226572,
+            0.5454545458226572
+          ],
+          "observed_image_px": [
+            1978,
+            1803
+          ],
+          "predicted_image_px": [
+            1968.0969524517025,
+            1823.0054559746081
+          ],
+          "residual": [
+            -9.903047548297536,
+            20.00545597460814
+          ],
+          "error": 22.322379342171978,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r5-c9",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.9090909002562287,
+            0.5454545458226572
+          ],
+          "observed_image_px": [
+            2105,
+            1840
+          ],
+          "predicted_image_px": [
+            2064.162377705743,
+            1870.1156884297434
+          ],
+          "residual": [
+            -40.83762229425702,
+            30.115688429743386
+          ],
+          "error": 50.741167549099394,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r9-c0",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.0909090997437713,
+            0.9090909002562287
+          ],
+          "observed_image_px": [
+            1663,
+            1887
+          ],
+          "predicted_image_px": [
+            1689.5332381979722,
+            1888.8945749930772
+          ],
+          "residual": [
+            26.533238197972196,
+            1.8945749930771854
+          ],
+          "error": 26.600792162541406,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r9-c4",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.4545454541773429,
+            0.9090909002562287
+          ],
+          "observed_image_px": [
+            1779,
+            1928
+          ],
+          "predicted_image_px": [
+            1799.6131445147403,
+            1932.1993102011072
+          ],
+          "residual": [
+            20.61314451474027,
+            4.19931020110721
+          ],
+          "error": 21.03653804575957,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r9-c5",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.5454545458226572,
+            0.9090909002562287
+          ],
+          "observed_image_px": [
+            1809,
+            1938
+          ],
+          "predicted_image_px": [
+            1825.342721864451,
+            1942.3211623303914
+          ],
+          "residual": [
+            16.34272186445105,
+            4.321162330391417
+          ],
+          "error": 16.904348606923612,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        },
+        {
+          "id": "r9-c9",
+          "status": "indeterminate",
+          "quantity": "aperture-centre-reprojection",
+          "unit": "px",
+          "model_uv": [
+            0.9090909002562287,
+            0.9090909002562287
+          ],
+          "observed_image_px": [
+            1934,
+            1984
+          ],
+          "predicted_image_px": [
+            1921.8965951019936,
+            1980.3048421295866
+          ],
+          "residual": [
+            -12.103404898006374,
+            -3.695157870413368
+          ],
+          "error": 12.654904259312378,
+          "reason": "Descriptive same-image residual; no physical tolerance or quantified uncertainty is assigned."
+        }
+      ],
+      "integrity": {
+        "status": "valid",
+        "source_hashes_verified": true,
+        "source_dimensions_verified": true,
+        "production_hashes_verified": true,
+        "protocol_content_hashes_verified": true,
+        "checkpoint_note": "Case/protocol content hashes and revision are verified. The checkpoint commit identifier is retained as provenance; Git history is not required by this offline loader.",
+        "calibration_note": "The declared calibration is finite and nondegenerate; this is an execution check, not an accuracy verdict."
+      },
+      "source_image": {
+        "id": "AS11-40-5952",
+        "path": "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG",
+        "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+        "bytes": 2432444,
+        "media_type": "image/jpeg",
+        "width_px": 4400,
+        "height_px": 4600,
+        "color_mode": "RGB",
+        "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5952.JPG",
+        "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+        "source_ids": [
+          "a11-photo-5952-jsc",
+          "a11-photography-index",
+          "a11-hasselblad-manufacturer",
+          "a11-hasselblad-1969-media",
+          "a11-jsc-image-terms"
+        ],
+        "benchmark_role": "planar-case-image",
+        "retrieved_on": "2026-12-12",
+        "source_http_headers": {
+          "content_type": "image/jpeg",
+          "last_modified": "Tue, 06 Apr 2004 19:12:44 GMT",
+          "etag": "\"0de8e23b1cc41:0\""
+        },
+        "acquisition": {
+          "mission": "Apollo 11",
+          "film_roll": "40",
+          "magazine": "S",
+          "frame": 5952,
+          "exposure_epoch_utc": null,
+          "exposure_time_uncertainty_s": null,
+          "scan_creation_epoch_utc": null,
+          "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+        },
+        "camera": {
+          "model": "Hasselblad 500EL Data Camera",
+          "lens": "Zeiss Biogon 60 mm f/5.6",
+          "nominal_focal_length_mm": 60,
+          "exposure_f_number": null,
+          "exposure_duration_s": null,
+          "focus_distance_m": null,
+          "camera_serial_number": null,
+          "film": "Kodak SO 168 color film; 70 mm camera format",
+          "camera_calibration": null,
+          "principal_point_px": null,
+          "distortion_coefficients": null,
+          "camera_pose": null,
+          "reseau_pitch_mm": 10,
+          "reseau_historical_plate_tolerance_mm": 0.002,
+          "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+        },
+        "scan": {
+          "catalog_annotated": false,
+          "catalog_cropped": false,
+          "transform_applied_by_moon_twin": "none",
+          "embedded_exif": false,
+          "radiometric_calibration": null,
+          "geometric_rectification": null,
+          "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+        },
+        "reservation": {
+          "feature_measurements_added_by_source_import": false,
+          "intended_use": "One-frame panel projection diagnostic; feature and fit/check policy lives outside the raw fixture.",
+          "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+        },
+        "path_in_fixture": "raw/AS11-40-5952.JPG"
+      },
+      "source_manifest": {
+        "schema_version": "1.0.0",
+        "fixture_id": "apollo11-photographs-v1",
+        "title": "Apollo 11 primary photographic evidence: LRRR close-up and reserved contextual view",
+        "created": "2026-12-12",
+        "provenance_status": "exact-source-bytes-retained",
+        "pixel_coordinates": {
+          "origin": "centre of the upper-left decoded pixel",
+          "origin_xy_px": [
+            0,
+            0
+          ],
+          "x_positive": "right",
+          "y_positive": "down",
+          "unit": "pixel",
+          "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation",
+          "limits": "Pixel centres span x=0..4399 and y=0..4599. File hashes identify the scan to which any annotation applies."
+        },
+        "rights": {
+          "status": "NASA US Government imagery; public use permitted subject to NASA identification and non-endorsement conditions",
+          "terms_url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+          "required_credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+          "photo_ids_required": true,
+          "note": "No independent ownership or exclusive license over NASA photographs is claimed. Repository code licensing does not replace source-image terms."
+        },
+        "shared_evidence_warning": "AS11-40-5950 is reserved from this new numerical fit, not proven independent of the full Moon Twin. Existing PSEP dimensions derive from Pustynski and Jones photogrammetry, which uses this image family; the LROC mapping can share Apollo imagery. No general absolute-accuracy or independent-model-validation claim follows from a same-frame diagnostic or this reservation.",
+        "sources": [
+          {
+            "id": "a11-photo-5952-jsc",
+            "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+            "title": "NASA JSC Gateway: AS11-40-5952",
+            "locator": "4400 by 4600 pixels; unannotated, uncropped high-resolution download",
+            "publisher": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit"
+          },
+          {
+            "id": "a11-photo-5950-jsc",
+            "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
+            "title": "NASA JSC Gateway: AS11-40-5950",
+            "locator": "4400 by 4600 pixels; unannotated, uncropped high-resolution download",
+            "publisher": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit"
+          },
+          {
+            "id": "a11-photography-index",
+            "url": "https://ntrs.nasa.gov/citations/19700025193",
+            "download_url": "https://ntrs.nasa.gov/api/citations/19700025193/downloads/19700025193.pdf",
+            "title": "Apollo 11 photography: 70-mm, 16-mm, and 35-mm frame index",
+            "report_id": "NASA-TM-X-64350 / NSSDC-70-02",
+            "publisher": "Mapping Sciences Laboratory, NASA Manned Spacecraft Center; NSSDC",
+            "publication_month": "1970-02",
+            "locator": "Magazine S description, printed p.57/PDF p.63; frame rows 5950 and 5952, printed p.66/PDF p.72, sheet 8 of 9",
+            "rights": "NTRS identifies this as a US Government work, public use permitted."
+          },
+          {
+            "id": "a11-hasselblad-manufacturer",
+            "url": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
+            "title": "Hasselblad in space",
+            "publisher": "Hasselblad",
+            "locator": "Hasselblad on the Moon: Data Camera with reseau plate and Zeiss Biogon 60 mm f/5.6 lens",
+            "scope": "Camera/lens model context; lens f-number is a design designation, not an exposure setting."
+          },
+          {
+            "id": "a11-hasselblad-1969-media",
+            "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+            "title": "Apollo-11 Hasselblad Cameras",
+            "author": "Phill Parker, from Viktor Hasselblad media material supplied in 1969",
+            "publisher": "Apollo Lunar Surface Journal, hosted by NASA",
+            "locator": "Data Camera differences (1) and (2): reseau pitch, quoted calibration tolerance and Biogon lens",
+            "scope": "Historical instrument description. The quoted plate tolerance is not the accuracy of this scan or scene reconstruction."
+          },
+          {
+            "id": "a11-jsc-image-terms",
+            "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+            "title": "NASA JSC Gateway FAQ",
+            "locator": "Conditions of use of astronaut photographs; attribution and reproduction rules",
+            "scope": "NASA-hosted government imagery may be reproduced when not otherwise copyrighted; source credit is retained."
+          },
+          {
+            "id": "a11-upstream-photogrammetry",
+            "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+            "title": "Photogrammetric Analysis of Apollo 11 Imagery",
+            "author": "Vladislav Pustynski and Eric M. Jones",
+            "locator": "Section 2 describes the 116-frame analysis and mentions 5950/5952; section 4.1 provides PSEP dimensions already used by Moon Twin",
+            "scope": "Shared evidence ancestry. These frames are not certified independent of upstream site mapping or production-model priors."
+          }
+        ],
+        "images": [
+          {
+            "id": "AS11-40-5952",
+            "path": "raw/AS11-40-5952.JPG",
+            "sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+            "bytes": 2432444,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5952.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+            "source_ids": [
+              "a11-photo-5952-jsc",
+              "a11-photography-index",
+              "a11-hasselblad-manufacturer",
+              "a11-hasselblad-1969-media",
+              "a11-jsc-image-terms"
+            ],
+            "benchmark_role": "planar-case-image",
+            "retrieved_on": "2026-12-12",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:12:44 GMT",
+              "etag": "\"0de8e23b1cc41:0\""
+            },
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5952,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "reservation": {
+              "feature_measurements_added_by_source_import": false,
+              "intended_use": "One-frame panel projection diagnostic; feature and fit/check policy lives outside the raw fixture.",
+              "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+            }
+          },
+          {
+            "id": "AS11-40-5950",
+            "path": "raw/AS11-40-5950.JPG",
+            "sha256": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+            "bytes": 2338336,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5950.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
+            "source_ids": [
+              "a11-photo-5950-jsc",
+              "a11-photography-index",
+              "a11-hasselblad-manufacturer",
+              "a11-hasselblad-1969-media",
+              "a11-jsc-image-terms"
+            ],
+            "benchmark_role": "reserved-context-image",
+            "retrieved_on": "2026-12-12",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:12:18 GMT",
+              "etag": "\"095f14b1cc41:0\""
+            },
+            "acquisition": {
+              "mission": "Apollo 11",
+              "film_roll": "40",
+              "magazine": "S",
+              "frame": 5950,
+              "exposure_epoch_utc": null,
+              "exposure_time_uncertainty_s": null,
+              "scan_creation_epoch_utc": null,
+              "missing_reason": "Gateway exposure date/time and camera fields are empty. No exact frame timestamp or scan creation time is imported. HTTP Last-Modified is a server file property, not the lunar exposure or scanner epoch."
+            },
+            "camera": {
+              "model": "Hasselblad 500EL Data Camera",
+              "lens": "Zeiss Biogon 60 mm f/5.6",
+              "nominal_focal_length_mm": 60,
+              "exposure_f_number": null,
+              "exposure_duration_s": null,
+              "focus_distance_m": null,
+              "camera_serial_number": null,
+              "film": "Kodak SO 168 color film; 70 mm camera format",
+              "camera_calibration": null,
+              "principal_point_px": null,
+              "distortion_coefficients": null,
+              "camera_pose": null,
+              "reseau_pitch_mm": 10,
+              "reseau_historical_plate_tolerance_mm": 0.002,
+              "calibration_note": "Nominal camera/lens/plate specifications are descriptive context. Per-camera calibration, focus, exposure, lens/film distortion, scanner geometry and reseau coordinates have not been imported. The historical plate tolerance does not propagate directly to scan-pixel or lunar-distance accuracy."
+            },
+            "scan": {
+              "catalog_annotated": false,
+              "catalog_cropped": false,
+              "transform_applied_by_moon_twin": "none",
+              "embedded_exif": false,
+              "radiometric_calibration": null,
+              "geometric_rectification": null,
+              "note": "Exact NASA JSC downloadable JPEG bytes retained. This is an archival digital derivative of film, not a sensor-raw image or a verified scanner master. No crop, resize, rotation, color correction or recompression was applied."
+            },
+            "reservation": {
+              "feature_measurements_added_by_source_import": false,
+              "intended_use": "Reserved for a later contextual comparison; excluded from current fit, feature annotations, tuning and diagnostic residuals.",
+              "independence": "Withholding is local to this new benchmark. Upstream photogrammetry and site mapping may already share these images."
+            }
+          }
+        ],
+        "documents": [
+          {
+            "id": "NASA-TM-X-64350",
+            "path": "raw/NASA-TM-X-64350.pdf",
+            "bytes": 3802414,
+            "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+            "media_type": "application/pdf",
+            "source_id": "a11-photography-index",
+            "source_url": "https://ntrs.nasa.gov/api/citations/19700025193/downloads/19700025193.pdf",
+            "retrieved_on": "2026-12-12",
+            "transform_applied_by_moon_twin": "none",
+            "use": "Primary camera/film/frame-index metadata; a small manual transcription is retained at metadata/frame-index-rows.json."
+          }
+        ],
+        "metadata_transcriptions": [
+          {
+            "path": "metadata/frame-index-rows.json",
+            "source_document_id": "NASA-TM-X-64350",
+            "locator": "Printed p.66, PDF p.72, Magazine S sheet 8 of 9",
+            "method": "Manual transcription, with ditto marks expanded and empty cells kept null."
+          }
+        ]
+      },
+      "layout": {
+        "panel_corners": [
+          {
+            "id": "panel-u0-v0",
+            "model_uv": [
+              0,
+              0
+            ],
+            "local_xyz_m": [
+              -0.23000000417232513,
+              0.014999999664723873,
+              -0.23000000417232513
+            ]
+          },
+          {
+            "id": "panel-u1-v0",
+            "model_uv": [
+              1,
+              0
+            ],
+            "local_xyz_m": [
+              0.23000000417232513,
+              0.014999999664723873,
+              -0.23000000417232513
+            ]
+          },
+          {
+            "id": "panel-u1-v1",
+            "model_uv": [
+              1,
+              1
+            ],
+            "local_xyz_m": [
+              0.23000000417232513,
+              0.014999999664723873,
+              0.23000000417232513
+            ]
+          },
+          {
+            "id": "panel-u0-v1",
+            "model_uv": [
+              0,
+              1
+            ],
+            "local_xyz_m": [
+              -0.23000000417232513,
+              0.014999999664723873,
+              0.23000000417232513
+            ]
+          }
+        ],
+        "features": [
+          {
+            "id": "r0-c0",
+            "row": 0,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c1",
+            "row": 0,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c2",
+            "row": 0,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c3",
+            "row": 0,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c4",
+            "row": 0,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c5",
+            "row": 0,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c6",
+            "row": 0,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c7",
+            "row": 0,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c8",
+            "row": 0,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r0-c9",
+            "row": 0,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.0909090997437713
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              -0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c0",
+            "row": 1,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c1",
+            "row": 1,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c2",
+            "row": 1,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c3",
+            "row": 1,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c4",
+            "row": 1,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c5",
+            "row": 1,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c6",
+            "row": 1,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c7",
+            "row": 1,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c8",
+            "row": 1,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r1-c9",
+            "row": 1,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.1818181994875426
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              -0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c0",
+            "row": 2,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c1",
+            "row": 2,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c2",
+            "row": 2,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c3",
+            "row": 2,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c4",
+            "row": 2,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c5",
+            "row": 2,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c6",
+            "row": 2,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c7",
+            "row": 2,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c8",
+            "row": 2,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r2-c9",
+            "row": 2,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.27272728303439986
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              -0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c0",
+            "row": 3,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c1",
+            "row": 3,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c2",
+            "row": 3,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c3",
+            "row": 3,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c4",
+            "row": 3,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c5",
+            "row": 3,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c6",
+            "row": 3,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c7",
+            "row": 3,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c8",
+            "row": 3,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r3-c9",
+            "row": 3,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.3636363665812571
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              -0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c0",
+            "row": 4,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c1",
+            "row": 4,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c2",
+            "row": 4,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c3",
+            "row": 4,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c4",
+            "row": 4,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c5",
+            "row": 4,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c6",
+            "row": 4,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c7",
+            "row": 4,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c8",
+            "row": 4,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r4-c9",
+            "row": 4,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.4545454541773429
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              -0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c0",
+            "row": 5,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c1",
+            "row": 5,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c2",
+            "row": 5,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c3",
+            "row": 5,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c4",
+            "row": 5,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c5",
+            "row": 5,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c6",
+            "row": 5,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c7",
+            "row": 5,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c8",
+            "row": 5,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r5-c9",
+            "row": 5,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.5454545458226572
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              0.02090909145772457
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c0",
+            "row": 6,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c1",
+            "row": 6,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c2",
+            "row": 6,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c3",
+            "row": 6,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c4",
+            "row": 6,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c5",
+            "row": 6,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c6",
+            "row": 6,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c7",
+            "row": 6,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c8",
+            "row": 6,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r6-c9",
+            "row": 6,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.6363636334187429
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              0.06272727251052856
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c0",
+            "row": 7,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c1",
+            "row": 7,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c2",
+            "row": 7,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c3",
+            "row": 7,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c4",
+            "row": 7,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c5",
+            "row": 7,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c6",
+            "row": 7,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c7",
+            "row": 7,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c8",
+            "row": 7,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r7-c9",
+            "row": 7,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.7272727169656001
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              0.10454545170068741
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c0",
+            "row": 8,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c1",
+            "row": 8,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c2",
+            "row": 8,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c3",
+            "row": 8,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c4",
+            "row": 8,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c5",
+            "row": 8,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c6",
+            "row": 8,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c7",
+            "row": 8,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c8",
+            "row": 8,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r8-c9",
+            "row": 8,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.8181818005124574
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              0.14636363089084625
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c0",
+            "row": 9,
+            "column": 0,
+            "model_uv": [
+              0.0909090997437713,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              -0.1881818175315857,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c1",
+            "row": 9,
+            "column": 1,
+            "model_uv": [
+              0.1818181994875426,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              -0.14636363089084625,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c2",
+            "row": 9,
+            "column": 2,
+            "model_uv": [
+              0.27272728303439986,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              -0.10454545170068741,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c3",
+            "row": 9,
+            "column": 3,
+            "model_uv": [
+              0.3636363665812571,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              -0.06272727251052856,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c4",
+            "row": 9,
+            "column": 4,
+            "model_uv": [
+              0.4545454541773429,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              -0.02090909145772457,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c5",
+            "row": 9,
+            "column": 5,
+            "model_uv": [
+              0.5454545458226572,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              0.02090909145772457,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c6",
+            "row": 9,
+            "column": 6,
+            "model_uv": [
+              0.6363636334187429,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              0.06272727251052856,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c7",
+            "row": 9,
+            "column": 7,
+            "model_uv": [
+              0.7272727169656001,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              0.10454545170068741,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c8",
+            "row": 9,
+            "column": 8,
+            "model_uv": [
+              0.8181818005124574,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              0.14636363089084625,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          },
+          {
+            "id": "r9-c9",
+            "row": 9,
+            "column": 9,
+            "model_uv": [
+              0.9090909002562287,
+              0.9090909002562287
+            ],
+            "local_xyz_m": [
+              0.1881818175315857,
+              0.019300000742077827,
+              0.1881818175315857
+            ],
+            "aperture_plane_offset_m": 0.004300001077353954
+          }
+        ],
+        "panel_dimensions_m": {
+          "width": 0.46000000834465027,
+          "depth": 0.46000000834465027,
+          "top_face_height": 0.014999999664723873,
+          "nominal_width": 0.46,
+          "nominal_depth": 0.46
+        },
+        "aperture_count": 100,
+        "extraction": "Production createEquipmentModel(lrrr), actual panel vertex bounds and corner-cube instance matrices, transformed into the panel frame.",
+        "coordinate_convention": "u increases with panel-local X, v with panel-local Z. Corner names specify image correspondence order, not a surveyed compass orientation.",
+        "projection_note": "The 2D operator drops panel-local Y. Raised entrance apertures and the picked visible frame edge need not be coplanar; unmodeled parallax is a shared systematic. A free homography removes camera pose and scale, so this check cannot establish panel dimensions, deployed attitude or absolute site registration."
+      },
+      "homography": [
+        [
+          728.6223623092146,
+          -3.9506493180520983,
+          2066.361681220748
+        ],
+        [
+          522.8019751224522,
+          928.6841157005939,
+          1488.4413442934745
+        ],
+        [
+          0.19290825588133265,
+          0.266837243183474,
+          1
+        ]
+      ],
+      "checks": {
+        "expected_count": 16,
+        "measured_count": 12,
+        "missing_ids": [
+          "r0-c0",
+          "r0-c4",
+          "r0-c5",
+          "r0-c9"
+        ],
+        "rows": [
+          {
+            "id": "r0-c0",
+            "status": "missing",
+            "model_uv": [
+              0.0909090997437713,
+              0.0909090997437713
+            ],
+            "image_px": null,
+            "predicted_image_px": [
+              2046.6990464416654,
+              1555.387155069951
+            ],
+            "residual_px": null,
+            "error_px": null,
+            "error_panel_fraction": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c4",
+            "status": "missing",
+            "model_uv": [
+              0.4545454541773429,
+              0.0909090997437713
+            ],
+            "image_px": null,
+            "predicted_image_px": [
+              2155.8599915291484,
+              1628.234200171475
+            ],
+            "residual_px": null,
+            "error_px": null,
+            "error_panel_fraction": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c5",
+            "status": "missing",
+            "model_uv": [
+              0.5454545458226572,
+              0.0909090997437713
+            ],
+            "image_px": null,
+            "predicted_image_px": [
+              2181.031591223804,
+              1645.0321186648018
+            ],
+            "residual_px": null,
+            "error_px": null,
+            "error_panel_fraction": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r0-c9",
+            "status": "missing",
+            "model_uv": [
+              0.9090909002562287,
+              0.0909090997437713
+            ],
+            "image_px": null,
+            "predicted_image_px": [
+              2274.358425179892,
+              1707.3124889651244
+            ],
+            "residual_px": null,
+            "error_px": null,
+            "error_panel_fraction": null,
+            "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+          },
+          {
+            "id": "r4-c0",
+            "status": "measured",
+            "model_uv": [
+              0.0909090997437713,
+              0.4545454541773429
+            ],
+            "image_px": [
+              1874,
+              1730
+            ],
+            "predicted_image_px": [
+              1871.0521980721628,
+              1719.3992913530878
+            ],
+            "residual_px": [
+              -2.9478019278371903,
+              -10.600708646912153
+            ],
+            "error_px": 11.002934155146013,
+            "error_panel_fraction": 0.016974204259993
+          },
+          {
+            "id": "r4-c4",
+            "status": "measured",
+            "model_uv": [
+              0.4545454541773429,
+              0.4545454541773429
+            ],
+            "image_px": [
+              1988,
+              1765
+            ],
+            "predicted_image_px": [
+              1981.6435120130732,
+              1776.8831827768913
+            ],
+            "residual_px": [
+              -6.3564879869268225,
+              11.883182776891317
+            ],
+            "error_px": 13.476459937125604,
+            "error_panel_fraction": 0.02079010747941232
+          },
+          {
+            "id": "r4-c5",
+            "status": "measured",
+            "model_uv": [
+              0.5454545458226572,
+              0.4545454541773429
+            ],
+            "image_px": [
+              2018,
+              1775
+            ],
+            "predicted_image_px": [
+              2007.3147484611686,
+              1790.2267494288396
+            ],
+            "residual_px": [
+              -10.68525153883138,
+              15.22674942883964
+            ],
+            "error_px": 18.601841269529384,
+            "error_panel_fraction": 0.028697022891233426
+          },
+          {
+            "id": "r4-c9",
+            "status": "measured",
+            "model_uv": [
+              0.9090909002562287,
+              0.4545454541773429
+            ],
+            "image_px": [
+              2147,
+              1809
+            ],
+            "predicted_image_px": [
+              2103.0557100612723,
+              1839.991625577897
+            ],
+            "residual_px": [
+              -43.94428993872771,
+              30.99162557789691
+            ],
+            "error_px": 53.7734272125138,
+            "error_panel_fraction": 0.08295615736627686
+          },
+          {
+            "id": "r5-c0",
+            "status": "measured",
+            "model_uv": [
+              0.0909090997437713,
+              0.5454545458226572
+            ],
+            "image_px": [
+              1833,
+              1759
+            ],
+            "predicted_image_px": [
+              1831.719718095727,
+              1756.1264181198496
+            ],
+            "residual_px": [
+              -1.280281904272897,
+              -2.8735818801503683
+            ],
+            "error_px": 3.1458853406214855,
+            "error_panel_fraction": 0.004853150950217435
+          },
+          {
+            "id": "r5-c4",
+            "status": "measured",
+            "model_uv": [
+              0.4545454541773429,
+              0.5454545458226572
+            ],
+            "image_px": [
+              1950,
+              1794
+            ],
+            "predicted_image_px": [
+              1942.3729799263156,
+              1810.3904873515498
+            ],
+            "residual_px": [
+              -7.6270200736844345,
+              16.390487351549837
+            ],
+            "error_px": 18.078150094124688,
+            "error_panel_fraction": 0.02788912557446927
+          },
+          {
+            "id": "r5-c5",
+            "status": "measured",
+            "model_uv": [
+              0.5454545458226572,
+              0.5454545458226572
+            ],
+            "image_px": [
+              1978,
+              1803
+            ],
+            "predicted_image_px": [
+              1968.0969524517025,
+              1823.0054559746081
+            ],
+            "residual_px": [
+              -9.903047548297536,
+              20.00545597460814
+            ],
+            "error_px": 22.322379342171978,
+            "error_panel_fraction": 0.034436689448501666
+          },
+          {
+            "id": "r5-c9",
+            "status": "measured",
+            "model_uv": [
+              0.9090909002562287,
+              0.5454545458226572
+            ],
+            "image_px": [
+              2105,
+              1840
+            ],
+            "predicted_image_px": [
+              2064.162377705743,
+              1870.1156884297434
+            ],
+            "residual_px": [
+              -40.83762229425702,
+              30.115688429743386
+            ],
+            "error_px": 50.741167549099394,
+            "error_panel_fraction": 0.07827829651839917
+          },
+          {
+            "id": "r9-c0",
+            "status": "measured",
+            "model_uv": [
+              0.0909090997437713,
+              0.9090909002562287
+            ],
+            "image_px": [
+              1663,
+              1887
+            ],
+            "predicted_image_px": [
+              1689.5332381979722,
+              1888.8945749930772
+            ],
+            "residual_px": [
+              26.533238197972196,
+              1.8945749930771854
+            ],
+            "error_px": 26.600792162541406,
+            "error_panel_fraction": 0.04103698825039518
+          },
+          {
+            "id": "r9-c4",
+            "status": "measured",
+            "model_uv": [
+              0.4545454541773429,
+              0.9090909002562287
+            ],
+            "image_px": [
+              1779,
+              1928
+            ],
+            "predicted_image_px": [
+              1799.6131445147403,
+              1932.1993102011072
+            ],
+            "residual_px": [
+              20.61314451474027,
+              4.19931020110721
+            ],
+            "error_px": 21.03653804575957,
+            "error_panel_fraction": 0.03245302468204204
+          },
+          {
+            "id": "r9-c5",
+            "status": "measured",
+            "model_uv": [
+              0.5454545458226572,
+              0.9090909002562287
+            ],
+            "image_px": [
+              1809,
+              1938
+            ],
+            "predicted_image_px": [
+              1825.342721864451,
+              1942.3211623303914
+            ],
+            "residual_px": [
+              16.34272186445105,
+              4.321162330391417
+            ],
+            "error_px": 16.904348606923612,
+            "error_panel_fraction": 0.026078304395000872
+          },
+          {
+            "id": "r9-c9",
+            "status": "measured",
+            "model_uv": [
+              0.9090909002562287,
+              0.9090909002562287
+            ],
+            "image_px": [
+              1934,
+              1984
+            ],
+            "predicted_image_px": [
+              1921.8965951019936,
+              1980.3048421295866
+            ],
+            "residual_px": [
+              -12.103404898006374,
+              -3.695157870413368
+            ],
+            "error_px": 12.654904259312378,
+            "error_panel_fraction": 0.019522695197422377
+          }
+        ],
+        "rms_px": 26.686454108563414,
+        "max_px": 53.7734272125138,
+        "mean_residual_px": [
+          -6.01634196113982,
+          9.821565722219097
+        ],
+        "rms_panel_fraction": 0.04116913876121197,
+        "max_panel_fraction": 0.08295615736627686,
+        "normalization_length_px": 648.2150200748528,
+        "normalization_definition": "Arithmetic mean of the two projected unit-panel diagonal lengths; an image-size normalization only.",
+        "residual_convention": "predicted minus observed",
+        "uncertainty_px": null,
+        "uncertainty_note": "No pick covariance, film/scanner or lens-distortion model is imported; residuals are descriptive and share image/control systematics.",
+        "compared_count": 12
+      },
+      "numerical_diagnostics": {
+        "solver": "Unweighted, coordinate-normalized linear least squares with column-pivoted, reorthogonalized QR; normalized h33 fixed to 1.",
+        "rank": 8,
+        "qr_diagonal_ratio": 0.17760990583904745,
+        "numerical_rank_tolerance": 1e-10,
+        "scalar_observations": 8,
+        "fitted_parameters": 8,
+        "algebraic_degrees_of_freedom": 0,
+        "model_centroid": [
+          0.5681818207586,
+          0.6136363635443357
+        ],
+        "model_rms_radius": 0.6089891354545491,
+        "image_centroid": [
+          1952.75,
+          1839.25
+        ],
+        "image_rms_radius": 285.88699690612026,
+        "calibration_note": "Four controls determine eight projective parameters; a near-zero calibration residual is expected by construction and is not validation.",
+        "covariance": null,
+        "covariance_note": "No measurement covariance or statistically identified noise model is supplied."
+      },
+      "sha256": {
+        "benchmarks/cases/B008.json": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+        "benchmarks/fixtures/apollo11-photographs/v1/manifest.json": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0",
+        "benchmarks/fixtures/apollo11-photographs/v1/annotations.json": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856",
+        "docs/apollo11-photographic-protocol.md": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222",
+        "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+        "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5950.JPG": "2b8157aab628d8c36e74a95c4bc4723ef3bc014ca546aa18e97ec41c3cbe7566",
+        "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87",
+        "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json": "60f8383505329b237fc597b1a68a40f3dd158b2e9db82a251638aeb4dd3be484",
+        "explorer/equipment.mjs": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+        "data/models/apollo11-equipment/manifest.json": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e",
+        "benchmarks/photographic-case.mjs": "e9b3cb0cf198a39c39ffd9970c64dab137b63b281ad977646a2987e2119a7a94",
+        "benchmarks/photographic.mjs": "56bbc4dd56cf4ccdc62ae97351837cf02a715c45e4afc9768a148b9bf2b37b47",
+        "benchmarks/photographic-layout.mjs": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c",
+        "explorer/vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+      },
+      "observational_validation": "same-image-diagnostic-only",
+      "uncertainty_status": "unquantified",
+      "uncertainty_budget": {
+        "manual_pick_standard_uncertainty_px": null,
+        "film_scan_and_lens_standard_uncertainty_px": null,
+        "feature_covariance": null,
+        "homography_parameter_covariance": null,
+        "plane_approximation_standard_uncertainty_px": null,
+        "combined_standard_uncertainty_px": null,
+        "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared control calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
+      },
+      "production_parameters_changed": false
+    }
+  ]
+}

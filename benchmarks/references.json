@@ -10,7 +10,10 @@
       "access": "documented API; complete raw responses and request metadata archived in fixtures/horizons/v1",
       "status": "executable_snapshot",
       "snapshot_manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
-      "implemented_cases": ["B001", "B002"],
+      "implemented_cases": [
+        "B001",
+        "B002"
+      ],
       "independence": "Model intercomparison, not observational validation; Astronomy Engine development also used JPL comparisons",
       "ancestry": [
         "JPL planetary/lunar ephemerides"
@@ -200,6 +203,28 @@
       "observables": [
         "elevation"
       ]
+    },
+    {
+      "id": "apollo11-photographs",
+      "source_id": "a11-photo-5952-jsc",
+      "name": "NASA JSC Apollo 11 photographic scans",
+      "kind": "archived_instrument_observation",
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+      "access": "Exact native scans and primary frame-index PDF retained offline",
+      "status": "implemented",
+      "implemented_cases": [
+        "B008"
+      ],
+      "independence": "Same-image calibration/check split only. Upstream production evidence can share Apollo photographs. Reserved frame 5950 is unused by this case, not globally independent.",
+      "ancestry": [
+        "Apollo 11 Hasselblad film",
+        "NASA JSC archival digital scans",
+        "NASA 1970 frame index"
+      ],
+      "observables": [
+        "relative in-plane reflector aperture-centre layout"
+      ],
+      "physical_accuracy": null
     }
   ]
 }

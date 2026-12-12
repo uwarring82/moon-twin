@@ -2,6 +2,10 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Apollo 11 photographic diagnostic
+
+The next measurable increment is [B008’s reflector comparison](docs/apollo11-photographic.html): retained primary NASA bytes, prospective feature roles, an explicitly amended alignment for an obscured corner, actual production-geometry projection and pixel residuals. This is a conditional same-image diagnostic with missing observations and unquantified physical uncertainty. The baseline geometry is preserved. Start with the [photographic handoff](docs/handoffs/2026-12-12-apollo11-photographic.md), [protocol](docs/apollo11-photographic-protocol.md) and [machine-readable result](benchmarks/results/2026-12-12-apollo11-photo.json).
+
 ## Apollo 11 reconstruction: complete vehicle and mapped site
 
 The next increment adds source-constrained procedural TV camera/tripod, LRRR and PSEP geometry, plus the standing flag before ascent. It preserves unknown deployment times and later condition. The flag remains historically recorded as left behind after ascent, with pose unresolved; PSEP's dated end of response is separate from physical presence. Start with the [equipment guide](docs/apollo11-equipment.html) and [equipment handoff](docs/handoffs/2026-12-12-apollo11-equipment.md) for sources, display assumptions, regression coverage and next calibration work.

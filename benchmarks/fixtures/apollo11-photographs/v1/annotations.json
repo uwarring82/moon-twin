@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "annotation_id": "apollo11-lrrr-manual-v1",
+  "created": "2026-12-12",
+  "image_id": "AS11-40-5952",
+  "image_sha256": "db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e",
+  "image_width_px": 4400,
+  "image_height_px": 4600,
+  "source_ids": [
+    "a11-photo-5952-jsc"
+  ],
+  "protocol_checkpoint": {
+    "revision": "2",
+    "commit": "0ef5c03b8dd4604888a7908ee862e5d2db1818a3",
+    "case_sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+    "protocol_sha256": "f389d0ef655282ae0c58c8d96b6b1b4e52af091ab90f091c9b4291ee5fbb8222"
+  },
+  "pixel_convention": {
+    "origin": "centre of upper-left native pixel is (0,0)",
+    "x_positive": "right",
+    "y_positive": "down",
+    "unit": "px",
+    "recorded_increment_px": 1,
+    "increment_is_standard_uncertainty": false
+  },
+  "annotation_method": {
+    "author": "ChatGPT-assisted visual annotation for Moon Twin; no claim of human metrological measurement.",
+    "method": "Visually count near-edge row9 and trace the visible aperture sequences to rows5 and4. Estimate upper aperture/rim ellipse centres in source-only crops without predicted grid, fit or residual overlay. Three dark-face corners read separately.",
+    "display_transform": {
+      "grayscale": "arithmetic mean of decoded RGB channel values",
+      "black_level_8bit": 40,
+      "white_level_8bit": 85,
+      "mapping": "linear, clipped outside the interval",
+      "interpolation": "nearest during detailed inspection",
+      "geometry_transform": "native pixel coordinates; crop for display only",
+      "source_bytes_changed": false
+    },
+    "review": "Second source-only reading and root visual review. Rough near-row coordinates were shared before the second reading, so this is not blinded or statistically independent repeated annotation.",
+    "before_first_numeric_result": true,
+    "uncertainty": "Single retained subjective annotation set. Blur, rims, glints, aperture depth and correspondence ambiguity are unquantified; no statistical picking sigma or covariance."
+  },
+  "feature_convention": {
+    "row9": "near/front edge",
+    "row0": "far edge, selected centres not confidently measurable",
+    "column0": "left side of panel in displayed scan",
+    "column9": "right side of panel in displayed scan",
+    "corner_order": "u0v0 far/top; u1v0 right; u1v1 near/bottom; u0v1 left. The absent far corner is not inferred as an observation.",
+    "roles": "Only the checkpointed B008 case assigns calibration/check roles."
+  },
+  "points": [
+    {
+      "id": "panel-u0-v0",
+      "image_px": null,
+      "picking_uncertainty_px": null,
+      "missing_reason": "Far/top panel corner does not form a clean observed intersection; hardware, background and low contrast merge there."
+    },
+    {
+      "id": "panel-u1-v0",
+      "image_px": [
+        2343,
+        1686
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+    },
+    {
+      "id": "panel-u1-v1",
+      "image_px": [
+        1912,
+        2014
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+    },
+    {
+      "id": "panel-u0-v1",
+      "image_px": [
+        1628,
+        1908
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated intersection of dark upper-panel face boundaries; not the bright lower bevel or support pallet. Rim thickness and blur remain unquantified."
+    },
+    {
+      "id": "r4-c2",
+      "image_px": [
+        1928,
+        1749
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r0-c0",
+      "image_px": null,
+      "picking_uncertainty_px": null,
+      "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+    },
+    {
+      "id": "r0-c4",
+      "image_px": null,
+      "picking_uncertainty_px": null,
+      "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+    },
+    {
+      "id": "r0-c5",
+      "image_px": null,
+      "picking_uncertainty_px": null,
+      "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+    },
+    {
+      "id": "r0-c9",
+      "image_px": null,
+      "picking_uncertainty_px": null,
+      "missing_reason": "Far-row hardware overlap and low contrast leave aperture identity or upper-ellipse centre ambiguous in a source-only reading."
+    },
+    {
+      "id": "r4-c0",
+      "image_px": [
+        1874,
+        1730
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r4-c4",
+      "image_px": [
+        1988,
+        1765
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r4-c5",
+      "image_px": [
+        2018,
+        1775
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r4-c9",
+      "image_px": [
+        2147,
+        1809
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r5-c0",
+      "image_px": [
+        1833,
+        1759
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r5-c4",
+      "image_px": [
+        1950,
+        1794
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r5-c5",
+      "image_px": [
+        1978,
+        1803
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r5-c9",
+      "image_px": [
+        2105,
+        1840
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r9-c0",
+      "image_px": [
+        1663,
+        1887
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r9-c4",
+      "image_px": [
+        1779,
+        1928
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r9-c5",
+      "image_px": [
+        1809,
+        1938
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    },
+    {
+      "id": "r9-c9",
+      "image_px": [
+        1934,
+        1984
+      ],
+      "picking_uncertainty_px": null,
+      "note": "Estimated centre of the visible upper aperture/rim ellipse, excluding the lower holder body and isolated glint maximum."
+    }
+  ]
+}

@@ -31,6 +31,7 @@ MIME = {".mjs": "text/javascript", ".js": "text/javascript", ".py": "text/x-pyth
         ".html": "text/html", ".css": "text/css", ".csv": "text/csv", ".txt": "text/plain",
         ".yml": "application/yaml", ".yaml": "application/yaml", ".png": "image/png",
         ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4",
+        ".pdf": "application/pdf",
         ".svg": "image/svg+xml", ".history": "text/plain"}
 
 
@@ -319,11 +320,33 @@ def benchmark_product_metadata(record, declaration, parent, aliases):
     """Map the frozen benchmark contract without widening observation schemas."""
     row = declaration["record"]
     manifest = declaration["path"]
-    record["source_ids"].extend(declared_source_ids(parent, aliases))
+    # Image/document records carry their own source IDs. Importing every source
+    # from a multi-frame fixture would falsely make a scan depend on the reserved
+    # comparison frame or make the photography index depend on later scans.
+    if parent.get("fixture_id") != "apollo11-photographs-v1":
+        record["source_ids"].extend(declared_source_ids(parent, aliases))
     context = {key: parent[key] for key in ("schema_version", "snapshot_id", "source_id", "evidence_type",
-               "raw_byte_policy", "uncertainty", "scope", "physical_uncertainty_s") if key in parent}
+               "raw_byte_policy", "uncertainty", "scope", "physical_uncertainty_s", "fixture_id",
+               "pixel_coordinates", "shared_evidence_warning") if key in parent}
     record["native_metadata"].append({"path": manifest, "pointer": "/", "record": context})
-    if parent.get("evidence_type") == "computed_reference_model" and "query_spec_path" in parent:
+    if parent.get("fixture_id") == "apollo11-photographs-v1":
+        record["retrieved"] = row.get("retrieved_on")
+        if row.get("media_type") == "image/jpeg":
+            record["rights"] = {"terms": parent["rights"]["status"], "reference": parent["rights"]["terms_url"],
+                                "credit": parent["rights"]["required_credit"], "scope": "retained NASA image bytes"}
+            record["coordinate_frame"] = parent["pixel_coordinates"]["coordinate_frame"]
+            record["units"] = [{"quantity": "image_position", "unit": "px"}]
+            record["observation_time"] = None
+            record["metadata_gaps"]["observation_time"] = row["acquisition"]["missing_reason"]
+            record["native_metadata"].append({"path": manifest, "pointer": declaration["pointer"],
+                "record": {key: row[key] for key in ("width_px", "height_px", "acquisition", "camera", "scan", "benchmark_role")},
+                "is_based_on": [manifest, "benchmarks/fixtures/apollo11-photographs/v1/metadata/frame-index-rows.json"]})
+        else:
+            source = next(item for item in parent["sources"] if item["id"] == row["source_id"])
+            record["rights"] = {"terms": source["rights"], "reference": source["url"], "scope": "retained NASA frame-index document"}
+            record["metadata_gaps"]["coordinate_frame"] = "Source document; no image-plane or lunar coordinate frame assigned."
+            record["metadata_gaps"]["observation_time"] = "Historical frame index, not a single exposure. Publication and source locators are retained in the manifest."
+    elif parent.get("evidence_type") == "computed_reference_model" and "query_spec_path" in parent:
         query_path = local_reference(parent["query_spec_path"], manifest)
         query = read_json(query_path)
         # These units are the Q4/Q13/Q30 native observer-table conventions.
@@ -366,8 +389,14 @@ def benchmark_document_metadata(record, path, content):
     if content.get("case_id"):
         record["native_metadata"].append({"path": path, "pointer": "/", "record": content,
                                           "is_based_on": [content["manifest"]]})
+        criteria = content.get("criteria", [])
         record["units"] = [{"quantity": row["quantity"], "unit": row["unit"]}
-                           for row in content.get("criteria", [])]
+                           for row in criteria] if isinstance(criteria, list) else []
+        if content.get("case_id") == "B008":
+            record["units"] = [{"quantity": "reprojection_residual", "unit": "px"},
+                               {"quantity": "residual_per_projected_panel_diagonal", "unit": "1"}]
+            record["coordinate_frame"] = "Native retained image pixels, origin at upper-left pixel centre, x right and y down."
+            record["metadata_gaps"]["observation_time"] = "Exact frame exposure time unavailable; retrieval and run times are not observing epochs."
         if "tolerance_s" in content:
             record["units"].append({"quantity": "contact_time_residual", "unit": "s"})
         conventions = content.get("conventions", {})
@@ -385,6 +414,13 @@ def benchmark_document_metadata(record, path, content):
                        "generated_at_utc": content.get("generated_at_utc"), "input_hashes": content["sha256"],
                        "comparison_kind": content.get("comparison_kind"),
                        "hash_scope": "Historical executed-source hashes at source_commit, not assertions about today's source files."}})
+    if content.get("image_id") and content.get("protocol_checkpoint") and isinstance(content.get("points"), list):
+        record["units"] = [{"quantity": "manually_annotated_image_position", "unit": "px"}]
+        record["coordinate_frame"] = "Native retained image pixels, origin at upper-left pixel centre, x right and y down."
+        record["metadata_gaps"]["observation_time"] = "Annotation creation time is not the lunar exposure time; the latter remains unknown."
+        record["native_metadata"].append({"path": path, "pointer": "/", "record": content,
+            "is_based_on": ["benchmarks/fixtures/apollo11-photographs/v1/manifest.json", "benchmarks/cases/B008.json",
+                            "benchmarks/fixtures/apollo11-photographs/v1/raw/AS11-40-5952.JPG"]})
 
 
 def assumption_export(url_ids, catalogue):
