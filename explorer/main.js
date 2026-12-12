@@ -3,6 +3,7 @@ import {loadTerrain} from './terrain.js';
 import {makeMap} from './map.js';
 import {makeObservationPanel} from './observations-panel.js';
 import {loadApollo11Site,mappedFeature,mappedFeatureStatus} from './site-data.mjs';
+import {artifactStateAt} from './history.mjs';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#space'), panel = $('#panel'), stage = $('#stage');
@@ -15,6 +16,14 @@ const locations = {
   eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
   crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
   regional: {x: 350, z: 710, height: 620, target: [0,20,0], mode: 'fly'},
+};
+// Visitor framing, in metres relative to each mapped point; these are not
+// historical Hasselblad camera poses or positional measurements.
+const equipmentViews={
+  'tv-camera':{east:2.0,south:2.8,targetHeight:1.10},
+  lrrr:{east:-1.6,south:1.9,targetHeight:.25},
+  psep:{east:-3.0,south:3.5,targetHeight:.40},
+  flag:{east:-4.2,south:5.0,targetHeight:1.30},
 };
 let view = {zoom:1, mode: 'walk', heading: 0, pitch: 0, x: 0, z: 0, height: eye};
 let observation, gaugeDate, tracking=false;
@@ -49,16 +58,20 @@ fullscreen.onclick = async () => {
   } catch { fullscreen.hidden = true; }
 };
 
-const [terrain,siteData,artifactRegistry] = await Promise.all([
+const [terrain,siteData,artifactRegistry,equipmentManifest] = await Promise.all([
   loadTerrain(),
   loadApollo11Site().catch(()=>null),
   fetch(new URL('../data/missions/artifacts.json',import.meta.url)).then(response=>{
     if(!response.ok) throw new Error('Artifact registry unavailable');
     return response.json();
   }).catch(()=>null),
+  fetch(new URL('../data/models/apollo11-equipment/manifest.json',import.meta.url)).then(response=>{
+    if(!response.ok) throw new Error('Equipment reconstruction unavailable');
+    return response.json();
+  }).catch(()=>null),
 ]);
 const {makeScene}=await import('./scene.js');
-const scene = await makeScene(canvas, terrain);
+const scene = await makeScene(canvas, terrain,{artifactRegistry,equipmentManifest});
 const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
 const stride=makeStride();
 const updateSoil=makeSoilPanel(terrain,scene.gravity);
@@ -158,9 +171,10 @@ function chooseReference(id) {
     leaveViewpoint();
     tracking=false;setZoom(false);
     selectMode('walk',false);
-    setPosition(point.east_m-6,-point.north_m+8,true);
+    const framing=equipmentViews[point.id] ?? {east:-6,south:8,targetHeight:1};
+    setPosition(point.east_m+framing.east,-point.north_m+framing.south,true);
     view.heading=Math.atan2(point.east_m-view.x,view.z+point.north_m);
-    view.pitch=Math.atan2(terrain.ground(point.east_m,-point.north_m)+1-terrain.ground(view.x,view.z)-view.height,
+    view.pitch=Math.atan2(terrain.ground(point.east_m,-point.north_m)+framing.targetHeight-terrain.ground(view.x,view.z)-view.height,
       Math.hypot(point.east_m-view.x,-point.north_m-view.z));
     held.clear();
     showPanel(false);
@@ -170,7 +184,7 @@ function chooseReference(id) {
 }
 function updateReferenceStatus() {
   $('#reference-status').textContent=selectedReference ? 'Reference marker · '+mappedFeatureStatus(selectedReference,observation?.date.getTime(),artifactRegistry) :
-    siteData?'Select a mapped location to show a reference marker. Equipment geometry is not reconstructed.':'Mapped locations are unavailable.';
+    siteData?'Visit mapped equipment or a photograph station. Instrument shapes reconstruct deployment; their later condition is unknown.':'Mapped locations are unavailable.';
 }
 function syncReferenceURL(point) {
   const url=new URL(location.href);
@@ -327,6 +341,10 @@ new ResizeObserver(resize).observe(stage);
 new ResizeObserver(() => { dirty = hudDue = true; }).observe($('#map'));
 chooseSite('eagle');
 const aimOnEntry=new URLSearchParams(location.search).has('target');
+function resolvedArtifacts(ms) {
+  if(!artifactRegistry) return null;
+  try { return artifactStateAt(ms,artifactRegistry); } catch { return null; }
+}
 function updateEvidence(state) {
   if(evidenceMode!==state.mode) {
     evidenceMode=state.mode;
@@ -343,6 +361,25 @@ function updateEvidence(state) {
   $('#experiment-status').textContent=state.mode==='sandbox'?'Visitor marks use interaction time, independently of UTC.':'Visitor marks and dust are hidden outside Sandbox.';
   const history=state.sky.eagleState;
   $('#artifact-status').textContent=history ? history.label+' · approximate geometry' : '';
+  const states=resolvedArtifacts(state.date.getTime());
+  const equipmentState=scene.setArtifactStates(states);
+  const equipmentStatus=$('#equipment-status');
+  if(canvas.dataset.equipmentAvailability==='unavailable') {
+    equipmentStatus.textContent='Equipment reconstruction unavailable. Mapped reference locations remain separate from historical presence.';
+  } else {
+    const known=equipmentState.visibleIds.filter(id=>id!=='flag').length;
+    equipmentStatus.textContent=known ? 'TV camera, reflector and seismometer: approximate deployed geometry; later condition unknown.' :
+      states?.some(row=>['apollo11-tv-camera','apollo11-lrrr','apollo11-psep'].includes(row.id) && row.surface_present===null) ?
+        'Equipment deployment times are unresolved within this EVA interval. Meshes appear once deployment is certain.' :
+        'Surface instruments have not yet been deployed at this UTC.';
+    if(equipmentState.flagGeometry==='standing') equipmentStatus.textContent+=' The flag is shown before ascent.';
+    else if(states?.find(row=>row.id==='apollo11-flag')?.surface_present===true) {
+      equipmentStatus.textContent+=' The flag was left behind, probably toppled at liftoff; its later pose is unresolved.';
+    }
+    if(states?.some(row=>row.id==='apollo11-psep' && row.state==='deployed; ceased-responding')) {
+      equipmentStatus.textContent+=' The seismometer ceased responding on 25 August 1969.';
+    }
+  }
   updateReferenceStatus();
 }
 $('#orbital-imagery').onchange=()=>{
@@ -377,6 +414,9 @@ function frame(now) {
   const elapsed=(now-(previous ?? now))/1000;
   if(clock.advanceFrame(now)) {
     updateLander(observation.sky.eagleState);
+    // Geometry follows every simulated frame, even when textual clock updates
+    // are throttled. This matters when rewinding or running at high rates.
+    scene.setArtifactStates(resolvedArtifacts(observation.date.getTime()));
     if(tracking) pointAtTarget();
     dirty=true;
   }

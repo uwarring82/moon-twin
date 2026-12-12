@@ -2,6 +2,7 @@ import {adaptGain,visibilityForGain} from './vision.mjs';
 import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
+import {makeEquipment} from './equipment.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -208,7 +209,7 @@ function seatEagle(model, terrain, foil, complete=false) {
   });
 }
 
-export async function makeScene(canvas, terrain) {
+export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmentManifest=null}={}) {
   const renderer = new T.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -247,6 +248,14 @@ export async function makeScene(canvas, terrain) {
   lander.add(eagle.scene, deck);
   scene.add(lander,completeEagle.scene);
   const setMarker=makeSiteMarker(scene,terrain);
+  let equipment=null;
+  if(artifactRegistry && equipmentManifest) {
+    try { equipment=makeEquipment(terrain,artifactRegistry,equipmentManifest); scene.add(equipment.group); }
+    catch { equipment=null; }
+  }
+  canvas.dataset.equipmentAvailability=equipment?'ready':'unavailable';
+  canvas.dataset.equipmentVisible='';
+  canvas.dataset.flagGeometry='unresolved';
   const bounce = new T.HemisphereLight(0xbdb9ad,0xb4aaaa);
   const secondary = new T.DirectionalLight();
   scene.add(bounce,secondary,secondary.target);
@@ -258,11 +267,35 @@ export async function makeScene(canvas, terrain) {
   scene.add(sun, sun.target);
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
-  let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false;
+  let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false,referencePoint=null;
+  let equipmentState={visibleIds:[],flagGeometry:'unresolved'};
+  function refreshMarker() {
+    setMarker(referencePoint,{compact:equipmentState.visibleIds.includes(referencePoint?.id)});
+  }
   function setReferencePoint(point) {
-    setMarker(point);
+    referencePoint=point;
+    refreshMarker();
     canvas.dataset.referenceFeature=point?.id || '';
     evidenceChanged=true;
+  }
+  function setArtifactStates(states) {
+    if(!equipment) return equipmentState;
+    if(!states) {
+      equipment.group.visible=false;
+      canvas.dataset.equipmentAvailability='unavailable';
+      equipmentState={visibleIds:[],flagGeometry:'unresolved'};
+      evidenceChanged=true;
+    } else {
+      evidenceChanged ||= !equipment.group.visible;
+      equipment.group.visible=true;
+      canvas.dataset.equipmentAvailability='ready';
+      equipmentState=equipment.update(states);
+      evidenceChanged ||= equipmentState.changed;
+    }
+    canvas.dataset.equipmentVisible=[...equipmentState.visibleIds].sort().join(',');
+    canvas.dataset.flagGeometry=equipmentState.flagGeometry;
+    refreshMarker();
+    return equipmentState;
   }
   function setEvidence({experiment=false,orbitalImagery=true}={}) {
     tracks.setEnabled(experiment);
@@ -329,5 +362,5 @@ export async function makeScene(canvas, terrain) {
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, setEvidence, setReferencePoint, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setEvidence, setReferencePoint, setArtifactStates, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

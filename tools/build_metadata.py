@@ -440,6 +440,7 @@ def apollo_product_metadata(record, path, url_ids):
     """Keep the explicit native -> import/decoder -> scene product evidence chain."""
     site_manifest = "data/sites/apollo11/manifest.json"
     model_manifest = "data/models/eagle/manifest.json"
+    equipment_manifest = "data/models/apollo11-equipment/manifest.json"
     if path.startswith("data/sites/apollo11/"):
         manifest = read_json(site_manifest)
         record["source_ids"].extend(source_ids_for(manifest["source_url"], url_ids))
@@ -466,9 +467,20 @@ def apollo_product_metadata(record, path, url_ids):
             basis += [manifest["native"]["path"], manifest["transformation"]["code"]]
             record["native_metadata"].append({"path": model_manifest, "pointer": "/transformation", "record": manifest["transformation"]})
         record["native_metadata"].append({"path": model_manifest, "pointer": "/model-lineage", "is_based_on": [p for p in basis if p != path]})
+    if path.startswith("data/models/apollo11-equipment/") or path == "explorer/equipment.mjs":
+        manifest = read_json(equipment_manifest)
+        for source in manifest["sources"]:
+            record["source_ids"].extend(source_ids_for(source["url"], url_ids))
+        record["coordinate_frame"] = manifest["coordinate_convention"]
+        record["units"] = [{"quantity": key, "unit": unit} for key, unit in manifest["units"].items()]
+        record["metadata_gaps"]["observation_time"] = "Mixed mission design, published photogrammetry and explicitly illustrative geometry; no single observing instant or current condition measurement."
+        record["native_metadata"].append({"path": equipment_manifest, "pointer": "/models",
+            "is_based_on": [p for p in [equipment_manifest, "data/sites/apollo11/site.json", "data/missions/artifacts.json"] if p != path],
+            "record": manifest["models"],
+            "note": "Source-constrained procedural geometry; per-parameter evidence classes and unknown uncertainties are retained. The renderer is not an independent photogrammetric validation."})
     if path == "data/missions/artifacts.json":
         record["native_metadata"].append({"path": path, "pointer": "/mapped-positions", "is_based_on": ["data/sites/apollo11/site.json", site_manifest],
-            "note": "PSEP and LRRR positions inherit the mapped LM translation; deployment intervals remain independently unresolved within the EVA."})
+            "note": "PSEP, LRRR, TV camera and flag positions inherit the mapped LM translation; deployment intervals remain independently unresolved within the EVA. Later historical presence, pose and operation are separate properties."})
 
 
 def inventory_export(paths, url_ids, catalogue, assets):
@@ -479,7 +491,7 @@ def inventory_export(paths, url_ids, catalogue, assets):
     terrain_records = {"data/terrain/" + row["file"]: row for row in terrain["grids"].values()}
     terrain_records["data/terrain/" + terrain["label"]["file"]] = terrain["label"]
     linked_records = manifest_records(paths)
-    selected = [p for p in paths if (p.startswith("data/") and not p.startswith("data/metadata/")) or p in asset_map or
+    selected = [p for p in paths if (p.startswith("data/") and not p.startswith("data/metadata/")) or p in asset_map or p == "explorer/equipment.mjs" or
                 p.startswith(("benchmarks/fixtures/", "benchmarks/cases/", "benchmarks/results/")) or p == "benchmarks/references.json"]
     document = metadata_document("inventory", selected)
     document["scope"] = "Bundled scientific inputs, generated data, benchmark references/cases/results, visual assets, vendor modules and historical dossiers. Computed references and historical result hashes are distinguished from instrument observations. Native metadata are retained, and unavailable metadata are explicit."

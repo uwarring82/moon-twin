@@ -33,17 +33,19 @@
         </div>
       </section>
       <section class="light-section site-reference" aria-label="Mapped Apollo 11 locations">
-        <h2>Mapped site evidence</h2>
-        <label for="site-feature">Visit a reference location</label>
+        <h2>Equipment &amp; site evidence</h2>
+        <label for="site-feature">Visit equipment or a photo station</label>
         <select id="site-feature"><option value="">No reference marker</option></select>
         <p id="reference-status" class="gauge-location">Select a mapped location to show a reference marker. Equipment geometry is not reconstructed.</p>
         <p class="gauge-location"><a href="docs/apollo11-site.html">Equipment, routes and photograph stations</a></p>
+        <p class="gauge-location"><a href="docs/apollo11-equipment.html">Objects and the flag’s history</a></p>
       </section>
       <section class="light-section">
         <h2>Observing time</h2>
         <p id="sky-time"></p><p id="sun-value"></p>
         <p id="evidence-mode-label" class="gauge-location">Historical replay</p>
         <p id="artifact-status" class="gauge-location"></p>
+        <p id="equipment-status" class="gauge-location" role="status"></p>
         <p class="gauge-location">Modeled at the surface · <a href="docs/assumptions.html#thermal" target="_blank" rel="noopener">Sources &amp; limits ↗</a></p>
         <dl class="site-gauges">
           <div><dt id="pressure-label">Equivalent Ar momentum flux</dt><dd id="pressure-value">—</dd>
@@ -150,7 +152,8 @@
     <p>Now follows the current UTC and can refresh public NOAA upstream solar-wind observations. Historical replay uses the bundled ARTEMIS P1 magnetic and position observations only when the selected time is covered. Sandbox shows no contemporaneous observation claims. Each value carries its measurement time, spacecraft, quality status and provenance. Missing, stale or flagged data remain visible as limitations. No upstream measurement is presented as a measurement on the lunar surface.</p>
     <h3>What you’re seeing</h3>
     <p>The 512 m landing-site survey uses LROC stereo elevations every 2 m and an orbital photograph at 0.5 m per pixel. The outer 10 km uses SLDEM2015 elevations every 62.5 m and a 5 m LROC orbital mosaic. The surface joins the two surveys across a 150 m band.</p>
-    <p>The complete NASA lunar-module model represents Eagle during the landed interval; the descent-stage reconstruction remains after ascent. Scale, attitude and detailed vehicle configuration are approximate. Mapped site evidence offers reference markers for LROC equipment and photograph locations. A cyan marker is an annotation, independent of historical deployment or current condition; instrument meshes and camera poses remain unresolved. Later orbital photographs are an optional reference overlay, disabled by default in historical replay. The fine soil texture repeats an unregistered close-up Apollo 11 photograph. Scattered rocks and their locations are illustrative. Sky &amp; time sets the observing epoch in UTC. Select a body to aim the camera, and use the magnification button to switch between 1× and 6×. Eclipse replay opens at your chosen magnification. Screen exposure adjusts more slowly as the scene darkens, and stars emerge gradually.</p>
+    <p>The complete NASA lunar-module model represents Eagle during the landed interval; the descent-stage reconstruction remains after ascent. Scale, attitude and detailed vehicle configuration are approximate. The TV camera, laser reflector and seismometer reconstruct deployed shapes at LROC locations once historical presence is certain. Their later physical condition is unknown. The flag was left behind, probably toppled during liftoff; an upright model appears only before ascent. Mapped photograph locations retain unresolved camera poses. A cyan marker is a spatial annotation; its mast disappears when a model occupies the point. <a href="docs/apollo11-equipment.html">Equipment evidence and flag history</a>.</p>
+    <p>Later orbital photographs are an optional reference overlay, disabled by default in historical replay. The fine soil texture repeats an unregistered close-up Apollo 11 photograph. Scattered rocks and their locations are illustrative. Sky &amp; time sets the observing epoch in UTC. Select a body to aim the camera, and use the magnification button to switch between 1× and 6×. Eclipse replay opens at your chosen magnification. Screen exposure adjusts more slowly as the scene darkens, and stars emerge gradually.</p>
     <p class="guide-sources"><a href="docs/apollo11.html" target="_blank" rel="noopener">Apollo 11 site guide ↗</a> · <a href="docs/model-guide.html" target="_blank" rel="noopener">How Moon Twin works ↗</a> · <a href="docs/assumptions.html" target="_blank" rel="noopener">Assumptions and verification ↗</a> · <a href="docs/reuse.html" target="_blank" rel="noopener">Sources and reuse ↗</a></p>
   </dialog>
   <script>

@@ -4,7 +4,7 @@
   "time_scale": "UTC",
   "time_convention": "NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.",
   "interval_semantics": "start-inclusive, end-exclusive; null means unbounded",
-  "scope": "Apollo 11 surface-state reconstruction. NASA vehicle geometry and LROC mapped instrument positions are distinct evidence; exact deployment times, surveyed attitude and current condition remain unresolved.",
+  "scope": "Apollo 11 surface-state reconstruction. Nominal procedural equipment geometry, published photogrammetric dimensions and LROC mapped positions are distinct evidence; exact deployment times, most attitudes and current physical condition remain unresolved.",
   "sources": [
     {
       "id": "a11-touchdown",
@@ -29,7 +29,47 @@
     {
       "id": "lroc-apollo11-spatiotemporal",
       "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
-      "locator": "APOLLO_11_EQUIPMENT records 4 (LRRR) and 6 (PSEP); retained native projection and LM-relative coordinates in data/sites/apollo11/site.json."
+      "locator": "APOLLO_11_EQUIPMENT records 1 (flag), 3 (TV camera), 4 (LRRR) and 6 (PSEP); retained native projection and LM-relative coordinates in data/sites/apollo11/site.json."
+    },
+    {
+      "id": "a11-tv-design",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf",
+      "locator": "Printed page 77 (PDF page 83), Apollo 11 Onboard Television"
+    },
+    {
+      "id": "a11-lrrr-design",
+      "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
+      "locator": "RetroReflector Array characteristics; Apollo 11 and Apollo 14"
+    },
+    {
+      "id": "a11-lrrr-grid",
+      "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
+      "locator": "Array image caption and reflector construction paragraph, 20 July 2004"
+    },
+    {
+      "id": "a11-equipment-photogrammetry",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+      "locator": "Sections 4.1 (PSEP) and 4.4 (flag); revised 16 December 2013"
+    },
+    {
+      "id": "a11-psep-qualification",
+      "url": "https://3d.si.edu/object/nasm_A19730062000",
+      "locator": "Qualification-model description; sensor enclosure and thermal shroud"
+    },
+    {
+      "id": "a11-psep-history",
+      "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
+      "locator": "Instrument description and cessation of response on 25 August 1969 at 0400 UT"
+    },
+    {
+      "id": "a11-flag-history",
+      "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+      "locator": "Apollo 11 flag construction and paragraph comparing the six Apollo flags, 13 June 2019"
+    },
+    {
+      "id": "a11-predeparture-photography",
+      "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
+      "locator": "Predeparture window photographs and discussion of flag changing orientation"
     }
   ],
   "events": [
@@ -71,6 +111,16 @@
       "uncertainty_note": "Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.",
       "source_ids": [
         "a11-chronology"
+      ]
+    },
+    {
+      "id": "a11-psep-ceased-responding",
+      "time": "1969-08-25T04:00:00.000Z",
+      "reported_resolution_s": 60,
+      "uncertainty_s": null,
+      "uncertainty_note": "NASA gives 0400 UT on 25 August 1969; no formal event-time uncertainty imported. This is loss of response, not disappearance of the hardware.",
+      "source_ids": [
+        "a11-psep-history"
       ]
     }
   ],
@@ -176,7 +226,7 @@
         "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
         "height_m": null,
         "uncertainty_m": null,
-        "missing_reason": "No source elevation or per-feature positional covariance supplied; reference marker height comes from the existing terrain.",
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; model height is seated on illustrative terrain.",
         "source_ids": [
           "lroc-apollo11-spatiotemporal"
         ],
@@ -186,7 +236,7 @@
           "source_record_number": 6
         }
       },
-      "rendering": "Source-backed mapped location, optionally annotated by a cyan reference marker; instrument geometry, attitude and operating condition are not reconstructed. Reference visibility does not assert deployment at the selected UTC.",
+      "rendering": "Approximate source-constrained procedural reconstruction at the mapped location, shown only when historical deployment is established. Shape/material choices and unresolved attitude are declared in data/models/apollo11-equipment/manifest.json. A selected reference marker is separate from mesh visibility.",
       "states": [
         {
           "valid_from": null,
@@ -210,11 +260,22 @@
         },
         {
           "valid_from": "1969-07-21T05:11:13.000Z",
-          "valid_until": null,
+          "valid_until": "1969-08-25T04:00:00.000Z",
           "state": "deployed; operating-status-unresolved",
           "surface_present": true,
           "evidence": "historical deployment; no live instrument status",
           "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-08-25T04:00:00.000Z",
+          "valid_until": null,
+          "state": "deployed; ceased-responding",
+          "surface_present": true,
+          "evidence": "NASA reports cessation of response at 0400 UT on 25 August 1969; present physical condition unresolved",
+          "source_ids": [
+            "a11-psep-history",
             "a11-report"
           ]
         }
@@ -230,7 +291,7 @@
         "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
         "height_m": null,
         "uncertainty_m": null,
-        "missing_reason": "No source elevation or per-feature positional covariance supplied; reference marker height comes from the existing terrain.",
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; model height is seated on illustrative terrain.",
         "source_ids": [
           "lroc-apollo11-spatiotemporal"
         ],
@@ -240,7 +301,7 @@
           "source_record_number": 4
         }
       },
-      "rendering": "Source-backed mapped location, optionally annotated by a cyan reference marker; instrument geometry, attitude and operating condition are not reconstructed. Reference visibility does not assert deployment at the selected UTC.",
+      "rendering": "Approximate source-constrained procedural reconstruction at the mapped location, shown only when historical deployment is established. Shape/material choices and unresolved attitude are declared in data/models/apollo11-equipment/manifest.json. A selected reference marker is separate from mesh visibility.",
       "states": [
         {
           "valid_from": null,
@@ -270,6 +331,127 @@
           "evidence": "historical deployment; no current optical response inferred",
           "source_ids": [
             "a11-report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollo11-tv-camera",
+      "mission_id": "apollo-11",
+      "name": "Lunar surface television camera",
+      "position": {
+        "local_east_m": -15.826,
+        "local_north_m": 19.0,
+        "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
+        "height_m": null,
+        "uncertainty_m": null,
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; model height is seated on illustrative terrain.",
+        "source_ids": [
+          "lroc-apollo11-spatiotemporal"
+        ],
+        "mapped_feature": {
+          "path": "data/sites/apollo11/site.json",
+          "id": "tv-camera",
+          "source_record_number": 3
+        }
+      },
+      "rendering": "Approximate Westinghouse black-and-white lunar surface camera and tripod; nominal body dimensions, illustrative lens/tripod and pointing. No present operational state or video stream is inferred.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-21T02:39:33.000Z",
+          "state": "not-deployed",
+          "surface_present": false,
+          "evidence": "not yet deployed at mapped surface location; stowed hardware is outside this geometry layer",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T02:39:33.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployment-time-unresolved",
+          "surface_present": null,
+          "evidence": "deployment bounded conservatively by EVA; exact transition not imported",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T05:11:13.000Z",
+          "valid_until": null,
+          "state": "deployed; left-behind; condition-unresolved",
+          "surface_present": true,
+          "evidence": "documented surface camera before departure and mapped site reference; continuing shape is a nominal historical reconstruction",
+          "source_ids": [
+            "a11-report",
+            "a11-predeparture-photography",
+            "lroc-apollo11-spatiotemporal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollo11-flag",
+      "mission_id": "apollo-11",
+      "name": "United States flag",
+      "position": {
+        "local_east_m": -7.052,
+        "local_north_m": 7.3,
+        "frame": "LROC Equirectangular_Moon projected offsets relative to source LM; source LM translated to scene Eagle origin. Absolute terrain/frame tie unvalidated.",
+        "height_m": null,
+        "uncertainty_m": null,
+        "missing_reason": "No source elevation or per-feature positional covariance supplied; model height is seated on illustrative terrain.",
+        "source_ids": [
+          "lroc-apollo11-spatiotemporal"
+        ],
+        "mapped_feature": {
+          "path": "data/sites/apollo11/site.json",
+          "id": "flag",
+          "source_record_number": 1
+        }
+      },
+      "rendering": "Approximate upright flag only before ascent when standing is documented. After ascent the original mapped position can be annotated, but no upright or arbitrary fallen mesh is asserted; the flag was left on the Moon.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-21T02:39:33.000Z",
+          "state": "not-deployed",
+          "surface_present": false,
+          "evidence": "not yet deployed at mapped surface location; stowed hardware is outside this geometry layer",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T02:39:33.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployment-time-unresolved",
+          "surface_present": null,
+          "evidence": "deployment bounded conservatively by EVA; exact transition not imported",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T05:11:13.000Z",
+          "valid_until": "1969-07-21T17:54:00.790Z",
+          "state": "standing-before-ascent",
+          "surface_present": true,
+          "evidence": "photographs establish a standing flag before departure; pose changed overnight, so the fixed modeled pose is approximate",
+          "source_ids": [
+            "a11-equipment-photogrammetry",
+            "a11-predeparture-photography"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T17:54:00.790Z",
+          "valid_until": null,
+          "state": "left-behind; probably-toppled; condition-unresolved",
+          "surface_present": true,
+          "evidence": "flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.",
+          "source_ids": [
+            "a11-flag-history"
           ]
         }
       ]
