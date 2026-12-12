@@ -1,5 +1,9 @@
 # Moon Twin handoff · 11 December 2026
 
+## Subsequent session handoffs
+
+- **12 December 2026 — [Lunar Model Observatory](benchmarks/HANDOFF.md):** delivered benchmarks, reproducible results, error-budget limits, PR #2/#3 integration notes and the recommended next work. This supplements the project checkpoint below.
+
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
 The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s descent structure appears at reconstructed touchdown. Each film has a UTC cue sheet, a reproducible camera path and timed captions. [Tour scripts](tours/scripts.md) · [Review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
