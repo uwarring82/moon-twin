@@ -181,6 +181,8 @@ try {
   await checkReadingPage('apollo11','Begin at Tranquility Base');
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
+  await followLink('a[href="apollo11-engineering.html"]','docs/apollo11-engineering.html');
+  await checkReadingPage('apollo11-engineering','From engineering archives to Apollo 11 models');
   await followLink('a[href="apollo11-photographic.html"]','docs/apollo11-photographic.html');
   await until(() => run("document.querySelector('.photo-workbench')?.dataset.photoStatus==='ready' && window.__photoBenchmark?.caseId==='B008'"), 'retained photographic diagnostic');
   const photo=await run(`(async()=>{

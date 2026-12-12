@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Original Apollo engineering drawings, mission-specific manuals and an auditable source register for reconstructing the hardware at Tranquility Base.">
+  <title>Apollo 11 engineering archives · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="apollo11.html">Apollo 11 guide</a><a href="apollo11-equipment.html">Equipment</a><a href="apollo11-photographic.html">Photo comparison</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Engineering archives</p>
+      <p class="kicker">Original drawings, identified hardware, traceable dimensions</p>
+      <h1>From engineering archives to Apollo 11 models</h1>
+      <p class="lede">Original drawings and equipment manuals survive. They can constrain the reconstruction far beyond the silhouettes visible in photographs.</p>
+      <p>Our first archive survey identifies manufacturing drawings, dimension tables, deployment diagrams and mission inventories. Each has a different role: a dimensioned part drawing describes a design, while a lunar photograph records a particular deployed state. The match to Apollo 11 must be established before combining them.</p>
+      <p class="entry-epoch">Source review · 12 December 2026 · Coverage remains incomplete</p>
+      <a class="launch" href="../data/engineering/apollo11/registry.json">Open the source register <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Engineering chapters"><h2>In this guide</h2><ol><li><a href="#archives">Where the drawings are</a></li><li><a href="#constraints">What the documents constrain</a></li><li><a href="#inventory">Which artifacts belong here</a></li><li><a href="#method">From a drawing to a model</a></li><li><a href="#questions">Open questions</a></li><li><a href="#next">The next modeling step</a></li></ol></nav>
+      <div class="chapters">
+        <section class="chapter" id="archives">
+          <h2>1. Where the drawings are</h2>
+          <div class="table-scroll"><table class="site-evidence"><thead><tr><th scope="col">Archive</th><th scope="col">Useful evidence</th><th scope="col">Applicability check</th></tr></thead><tbody>
+            <tr><th scope="row"><a href="https://www.ibiblio.org/apollo/ElectroMechanical.html">Virtual AGC drawing archive</a></th><td data-label="Useful evidence">Original Grumman and supplier lunar-module drawings, largely digitized from NARA aperture cards, with a separate supplementary collection. Entries identify drawing number, revision, sheet and microfilm frame. <a href="https://www.ibiblio.org/apollo/jldw/LDW280_54000B-1-3-1.pdf">LDW280-54000, revision B, sheet 3, frame 1</a> comes from the supplementary index and contains assembly views and coordinate references.</td><td data-label="Applicability check">The index provisionally associates this family with “LM-4 through LM-9?” The question mark matters. Obtain all sheet frames, notes and configuration references before assigning it to Eagle, LM-5.</td></tr>
+            <tr><th scope="row"><a href="https://www.lpi.usra.edu/lunar/ALSEP/drawings/">LPI / UNT experiment archives</a></th><td data-label="Useful evidence">Bendix manuals, small-format technical drawings and large-format engineering sheets. The <a href="https://hdl.handle.net/20.500.11753/44">1969 EASEP familiarization manual</a> directly covers Apollo 11's reflector and seismic package.</td><td data-label="Applicability check">Much of the collection concerns later ALSEP hardware. A <a href="https://texashistory.unt.edu/ark:/67531/metapth1637020/">1970 LRRR leveling-leg drawing</a> is a useful archive lead; its applicability to Apollo 11 remains unverified.</td></tr>
+            <tr><th scope="row"><a href="https://ntrs.nasa.gov/">NASA Technical Reports Server</a></th><td data-label="Useful evidence">Engineering experience reports, construction accounts and diagrams. Particularly useful are the <a href="https://ntrs.nasa.gov/citations/19720018253">landing-gear report</a>, <a href="https://ntrs.nasa.gov/citations/19720005764">reflector designer's paper</a> and <a href="https://ntrs.nasa.gov/citations/19720013192">thermal-design report</a>.</td><td data-label="Applicability check">A report can mix missions. In the thermal report, use the appendix explicitly covering Apollo 11 EASEP; the main ALSEP architecture is different.</td></tr>
+            <tr><th scope="row">NASA Apollo journals and surviving manual scans</th><td data-label="Useful evidence">The <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html">LM-5 structures handout</a> identifies MESA, landing gear and TV tripod assemblies. The <a href="https://apollojournals.org/alsj/a11/a11TVManual.pdf">Westinghouse monochrome TV manual</a> supplies camera and lens outlines.</td><td data-label="Applicability check">Training illustrations can establish assembly relationships without providing dimensions. Current mirror links and exact scan hashes are recorded where older NASA PDF links no longer resolve.</td></tr>
+            <tr><th scope="row">Smithsonian and university collections</th><td data-label="Useful evidence">The <a href="https://transcription.si.edu/projects/air-and-space/7825">Apollo 11 stowage list</a> cross-references flown part numbers. Purdue catalogs an <a href="https://archives.lib.purdue.edu/repositories/2/archival_objects/37254">LM-5 Operations Handbook, Volume I, 30 October 1968</a>.</td><td data-label="Applicability check">A catalog entry establishes a holding, not that its contents have been inspected. The “as flown” stowage lists were prepared at launch and include intended transfers; actual disposal needs later evidence.</td></tr>
+          </tbody></table></div>
+          <p>The <a href="https://www.nasa.gov/archives/research/">NASA archives research guide</a> also points to NARA and Smithsonian holdings. The <a href="https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf#page=81">NARA preliminary inventory, RG 255 p. 78</a> lists Apollo drawings under E.215. Its adjacent E.216 description concerns Rockwell/vendor and Skylab material; it should not be used by itself to identify the Grumman collection.</p>
+        </section>
+        <section class="chapter" id="constraints">
+          <h2>2. What the documents already constrain</h2>
+          <p><strong>Laser reflector:</strong> Bendix's EASEP-MT-01, Table 3-1, gives a 19 × 19.5 × 8.25 inch gross envelope for the array assembly. That is a different quantity from the bare panel dimensions. McCullough's construction account describes an 18-inch-square, 4-inch-thick aluminum starting block, deep supporting webs and recessed reflectors. Starting stock, finished structure, complete assembly and optical entrance plane must remain separate model quantities. <a href="https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=111">Manual, printed 3-2 / PDF 111</a> · <a href="https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf#page=168">Design paper, printed 172 / PDF 168</a>.</p>
+          <p><strong>Seismometer:</strong> the same manual identifies six solar panels arranged as two groups of three. It gives each panel as 23.75 × 13 × 0.375 inches, with the deployed arrays nominally 60° to horizontal. It separately specifies the central station and the sensor including its thermal shroud. These definitions prevent a sensor dimension being assigned to the whole package. <a href="https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=25">Tables 2-1, 2-2 and 2-14; PDF 25, 30 and 85</a> · <a href="https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=27">Deployment angle, §2-15</a>.</p>
+          <p><strong>TV camera:</strong> the original Westinghouse manual contains a dimensioned body outline, lens outlines and a 100-foot cable specification. Apollo 11's stowage list identifies the 607R962 camera, two flown lens types and tripod LDW340-55500-1. Filtering a generic manual through the mission inventory prevents later cameras or unused accessories entering the scene. <a href="https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15">Manual, Figure 2-2 / PDF 15</a> · <a href="https://www.apollojournals.org/afj/ap11fj/pdf/a11-stowage-list.pdf#page=12">Stowage Lists B and D</a>.</p>
+          <details class="technical"><summary>A concrete discrepancy: Eagle's footpad diameter</summary>
+            <p>The May 1969 LM-5 training plate labels the diameter 36 inches. NASA-TN-D-6850 states 37 inches. Both source values are retained. The register does not average them or assume that rounding, different measurement boundaries or hardware revisions explain the difference. Resolution needs the applicable released footpad drawing and a definition of what its diameter measures. <a href="https://apollojournals.org/alsj/a11/a11LM5structures.pdf#page=5">LM-5 plate T30900-99.3</a> · <a href="https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf#page=57">Experience report, printed 50 / PDF 57</a>.</p>
+          </details>
+          <p>These are candidate constraints for a later geometry revision. This archive increment leaves the existing equipment mesh and <a href="apollo11-photographic.html">B008 photographic comparison</a> unchanged, so their limitations and the effect of a future revision remain inspectable.</p>
+        </section>
+        <section class="chapter" id="inventory">
+          <h2>3. Which artifacts belong at the site?</h2>
+          <p>An inventory needs separate states for equipment carried, stowed, deployed, discarded and returned. Launch plans alone cannot establish the final contents of Tranquility Base. The <a href="https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html">31 July crew debriefing, §10.45</a>, records actual jettison events. <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html">Conserved equipment returned by Armstrong</a> includes the 16 mm data-acquisition camera, which must not be added as a surface discard.</p>
+          <div class="table-scroll"><table class="site-evidence"><thead><tr><th scope="col">Artifact family</th><th scope="col">Evidence and next work</th></tr></thead><tbody>
+            <tr><th scope="row">Eagle, MESA and deployed mechanisms</th><td data-label="Evidence and next work">Use LM-5 assembly references, manufacturing sheets and photographs together. Resolve landing-gear dimensions, strut strokes and actual deployment state.</td></tr>
+            <tr><th scope="row">LRRR and PSEP</th><td data-label="Evidence and next work">Use Apollo 11 EASEP manuals and flight-hardware images. Establish panel details, hinges, support feet and ground contact. Keep later ALSEP and training-unit details identified separately.</td></tr>
+            <tr><th scope="row">TV camera, tripod and cable</th><td data-label="Evidence and next work">Part numbers connect the original monochrome manual to Apollo 11. The tripod handout is not dimensioned; the final cable path is not surveyed.</td></tr>
+            <tr><th scope="row">American flag and mounting hardware</th><td data-label="Evidence and next work">The flag remained on the Moon. The <a href="https://ntrs.nasa.gov/citations/19940008327">engineering history and appendix</a> contain useful dimensions and original drawings, but one appendix sheet has a January 1970 authorization date. Its Apollo 11 applicability remains unresolved.</td></tr>
+            <tr><th scope="row">Still and close-up cameras</th><td data-label="Evidence and next work">Reconcile body, lens, film magazine and cassette separately. The stowage lists and debriefing support disposal work; exact body counts and final positions require further reconciliation.</td></tr>
+            <tr><th scope="row">Sampling tools and containers</th><td data-label="Evidence and next work"><a href="https://hdl.handle.net/20.500.11753/678">Allton's JSC-23454 catalog</a>, especially Table 2, identifies Apollo 11 tools. Starred values are from typical hardware, not necessarily the flown item. Carried tools need not have separately known surface positions.</td></tr>
+            <tr><th scope="row">Life-support discards and small equipment</th><td data-label="Evidence and next work">Crew testimony confirms PLSS disposal. The stowage list distinguishes PLSS from oxygen purge systems, so a complete stacked backpack is not justified by that evidence. Overshoes, canisters and stowage pieces need individual records.</td></tr>
+            <tr><th scope="row">Solar-wind apparatus and commemorative objects</th><td data-label="Evidence and next work">The returned solar-wind collection material must be distinguished from its support. Dedicated hardware and disposition records for these families, plaque and small commemorative items remain to be assembled.</td></tr>
+          </tbody></table></div>
+          <p>This is a coverage map, not a claim that every Apollo 11 artifact has been identified, located or modeled. The <a href="../data/engineering/apollo11/registry.json">register</a> names gaps explicitly.</p>
+        </section>
+        <section class="chapter" id="method">
+          <h2>4. From a drawing to a verifiable model</h2>
+          <ol>
+            <li><strong>Identify the object and state.</strong> Match mission, spacecraft, part and serial number where available. Establish whether the source describes manufacturing, training, flight, stowage or deployment.</li>
+            <li><strong>Identify the exact source.</strong> Preserve drawing number, revision, sheet and frame, or report page and figure. A SHA-256 digest identifies the inspected scan. A catalog entry without inspected contents stays an archive lead.</li>
+            <li><strong>Define each parameter.</strong> Record original units, measurement boundaries, source precision, tolerances and unknowns. Convert inches to metres with the exact factor 0.0254; conversion does not improve the source precision. A manufacturing tolerance is not automatically a measurement standard uncertainty.</li>
+            <li><strong>Build constrained parts and assemblies.</strong> Link each CAD or procedural parameter to its evidence. Keep chosen dimensions explicit where the sources only show topology. Preserve all frames of a drawing sheet; do not treat a cropped or perspective illustration as a calibrated scale drawing.</li>
+            <li><strong>Check the reconstruction separately.</strong> Software checks can verify dimensions and assembly relations. Flight photographs test pose and visible geometry, with calibration features declared and independent checks reserved in advance. Reusing an image to tune a model reduces its independence as a later validation image.</li>
+          </ol>
+          <p>Digital availability does not itself establish permission to redistribute every scan. The register records rights statements per source, including unknowns. It stores links and available scan hashes for the inspected documents; the remote scans are not bundled in this increment. A hash can verify downloaded bytes, but does not guarantee future availability or establish geometric accuracy.</p>
+        </section>
+        <section class="chapter" id="questions">
+          <h2>5. Questions that remain open</h2>
+          <ul>
+            <li><strong>Flight applicability:</strong> which drawing revisions and assembly dash numbers correspond to LM-5 as launched and modified?</li>
+            <li><strong>Reflector geometry:</strong> what are the exact aperture-centre pitch, edge margins, hinge axes and support coordinates? Web spacing and stock dimensions do not determine these by themselves.</li>
+            <li><strong>Seismometer variants:</strong> how do the flight package, qualification hardware and training units differ? The Bendix nominal 60°-to-horizontal array angle and the 20°-from-vertical value in the <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html">ALSJ caption attributed to NASM</a> need a documented reconciliation.</li>
+            <li><strong>Flag drawings:</strong> which earlier revision of the appendix assembly matches Apollo 11? A later experiment's “Flag Assembly” drawing, LSPE-2348520, describes seismic equipment and is excluded from the American-flag reconstruction.</li>
+            <li><strong>Final disposition:</strong> which discarded components can be identified in photographs, and with what position uncertainty? Neither a planned-disposal table nor a launch stowage list answers this completely.</li>
+          </ul>
+        </section>
+        <section class="chapter" id="next">
+          <h2>6. The next modeling step</h2>
+          <p>The reflector is the best bounded next case: it has a contemporary dimension table, a construction account, identified flight-hardware images and an existing photographic diagnostic. First reconcile the panel, pallet, recess and support definitions. Then publish a separate geometry revision and compare it with the preserved baseline. Exact aperture pitch remains unresolved, so the existing photo residual should not be minimized by an undocumented adjustment.</p>
+          <p>The camera body and its flown lenses are a second tractable case. Eagle's structure and the small discarded equipment require a broader part-number and inventory crosswalk before comparable detail can be justified.</p>
+          <p><a href="../data/engineering/apollo11/registry.json">Machine-readable source register</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-12-apollo11-engineering.md">Research handoff and reproduction</a> · <a href="assumptions.html#apollo11-equipment">Current model assumptions</a> · <a href="apollo11-photographic.html">Preserved photographic baseline</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>Moon Twin</span><a href="apollo11.html">Apollo 11 guide</a><a href="apollo11-equipment.html">Equipment</a><a href="reuse.html">Sources and reuse</a></footer>
+</body>
+</html>

@@ -1,0 +1,2529 @@
+{
+  "schema_version": "1.0.0",
+  "id": "apollo11-engineering-sources-2026-12-12",
+  "title": "Apollo 11 engineering source and candidate-constraint register",
+  "reviewed_on": "2026-12-12",
+  "scope": "Selected engineering documents, archival leads, candidate dimensions, component applicability and inventory safeguards for careful Apollo 11 reconstruction. No claim of exhaustive artifact or drawing coverage.",
+  "geometry_changed": false,
+  "baseline": {
+    "commit": "1927509a194a15faf1983ca3b87ac12248458907",
+    "state": "preserved_by_this_documentation_increment",
+    "files": [
+      {
+        "repository_path": "explorer/equipment.mjs",
+        "sha256": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7"
+      },
+      {
+        "repository_path": "data/models/apollo11-equipment/manifest.json",
+        "sha256": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e"
+      },
+      {
+        "repository_path": "benchmarks/cases/B008.json",
+        "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609"
+      },
+      {
+        "repository_path": "benchmarks/fixtures/apollo11-photographs/v1/annotations.json",
+        "sha256": "04079c5e1628942971030bf6d54645b911b3df921156852401be9ce4d956b856"
+      },
+      {
+        "repository_path": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json",
+        "sha256": "981e49c2da80dbbc42c92ec029d31260a71d4de4e73e7a5f7a61545f493923e0"
+      },
+      {
+        "repository_path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+        "sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b"
+      }
+    ],
+    "future_use": "These hashes describe the historical baseline. Later geometry work must preserve its frozen evidence/results and use a new version, not force production files to remain fixed forever."
+  },
+  "conventions": {
+    "dates": "ISO date strings at the source precision; null means unresolved, never an inferred publication day.",
+    "pdf_pages": "One-based digital pages in the scan identified by its hash; printed pages and figures are separate.",
+    "document_ids": "Local register identifiers; source_id points to the global data/sources.tsv alias.",
+    "null": "Unavailable, unknown or not inspected as explained in the associated record; not zero.",
+    "source_precision": "Nominal dimensions and manufacturing tolerances are not inferred measurement standard uncertainties. Exact unit conversion does not add accuracy.",
+    "candidate_status": "Every constraint is candidate_not_applied, including explicit unknowns and a configuration filter. None changes production geometry.",
+    "drawings": "Revision, sheet, frame and spacecraft effectivity must be preserved. Cropped, perspective or unscaled views cannot supply unqualified dimensions.",
+    "remote_scans": "Inspected PDFs remain external. Hashes identify acquired bytes but do not archive them, guarantee future access or imply redistribution rights.",
+    "questions": "Classification cautions, incompatible boundaries, unresolved discrepancies and genuine unknowns are distinguished by status; they are not all contradictions."
+  },
+  "documents": [
+    {
+      "id": "lm-lm5-structures-handout",
+      "title": "Lunar Module Structures Handout LM-5",
+      "originator": "NASA Manned Spacecraft Center, Flight Control Division training context; individual drawing authorship not fully established",
+      "document_number": "LSG 770-154-10 - LM-5",
+      "date": null,
+      "record_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
+      "download_url": "https://apollojournals.org/alsj/a11/a11LM5structures.pdf",
+      "kind": "training_drawing_handout",
+      "applicability": {
+        "status": "lm5_specific_training",
+        "statement": "Explicitly prepared for the LM-5 structures course. Assembly and deployment illustrations are mission-specific training evidence, not an as-flown manufacturing release."
+      },
+      "inspection": {
+        "status": "selected_pages_inspected",
+        "locators": [
+          {
+            "id": "lm-handout-cover",
+            "pdf_page": 1,
+            "printed_page": null,
+            "figure": null,
+            "role": "identity",
+            "note": "Cover verifies document number, LM-5 and training purpose. Several interior plates are dated May 1969; no document-wide issue date was established."
+          },
+          {
+            "id": "lm-handout-structure",
+            "pdf_page": 4,
+            "printed_page": null,
+            "figure": "T30915-83.1",
+            "role": "assembly",
+            "note": "Ascent/descent structural arrangement."
+          },
+          {
+            "id": "lm-handout-landing-gear",
+            "pdf_page": 5,
+            "printed_page": "1-2",
+            "figure": "T30900-99.3",
+            "role": "dimension_and_assembly",
+            "note": "Visually checked landing-pad diameter annotation: 36 inches. Conflicts with NASA-TN-D-6850 p50."
+          },
+          {
+            "id": "lm-handout-primary-strut",
+            "pdf_page": 6,
+            "printed_page": null,
+            "figure": "T30005-213",
+            "role": "mechanism",
+            "note": "Primary-strut stroke illustration; avoid treating stroke annotations as unstroked total length."
+          },
+          {
+            "id": "lm-handout-equipment-locations",
+            "pdf_page": 29,
+            "printed_page": null,
+            "figure": "T30005-220",
+            "role": "stowage",
+            "note": "Descent-stage locations for MESA, EASEP and stowed erectable S-band antenna."
+          },
+          {
+            "id": "lm-handout-mesa-list",
+            "pdf_page": 37,
+            "printed_page": "2-9",
+            "figure": null,
+            "role": "inventory",
+            "note": "LM-5 MESA stowage list; does not by itself establish final surface disposition."
+          },
+          {
+            "id": "lm-handout-tv-tripod",
+            "pdf_page": 40,
+            "printed_page": "2-12",
+            "figure": "T30915-119.1",
+            "role": "mechanism",
+            "note": "Visually checked camera/tripod mounting, telescoping and locking illustration. No numerical scale."
+          },
+          {
+            "id": "lm-handout-easep-deployment",
+            "pdf_page": 52,
+            "printed_page": "2-23",
+            "figure": null,
+            "role": "deployment",
+            "note": "First page of sequence on PDF52-55 / printed2-23 to2-26; deployment illustrations do not determine exact final surface coordinates."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "b794e99c6fe0c5de532a5b10146bdc4b23edc54c1696ccef0782197b755482d5",
+        "size_bytes": 3807361,
+        "pdf_pages": 61,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "unresolved_link_only",
+        "statement": "NASA descriptive page confirms provenance, but redistribution rights for this complete scanned training/contractor drawing set were not established.",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html"
+      },
+      "limitations": [
+        "NASA-hosted PDF returned 404; the Apollo Journals copy was downloaded and hashed.",
+        "Some pages are poorly scanned or have incomplete OCR.",
+        "Training illustrations are not universally dimensioned or orthographic.",
+        "A depicted deployment does not establish that Apollo 11 performed it.",
+        "Footpad diameter discrepancy remains unresolved."
+      ],
+      "source_id": "a11-engineering-lm-lm5-structures-handout",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "lm-nasa-tn-d-6850",
+      "title": "Apollo Experience Report: Lunar Module Landing Gear Subsystem",
+      "originator": "William F. Rogers; NASA Manned Spacecraft Center",
+      "document_number": "NASA-TN-D-6850; MSC-S-316; NTRS 19720018253",
+      "date": "1972-06",
+      "record_url": "https://ntrs.nasa.gov/citations/19720018253",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19720018253/downloads/19720018253.pdf",
+      "kind": "government_engineering_experience_report",
+      "applicability": {
+        "status": "development_through_apollo11",
+        "statement": "Covers development and flight experience through Apollo 11, with specific LM-5 landed-gear estimates. Development/test configurations must be distinguished from final hardware."
+      },
+      "inspection": {
+        "status": "selected_pages_inspected",
+        "locators": [
+          {
+            "id": "lm-tn6850-gear-components",
+            "pdf_page": 14,
+            "printed_page": "7",
+            "figure": "4",
+            "role": "assembly",
+            "note": "Landing-gear component arrangement."
+          },
+          {
+            "id": "lm-tn6850-lm5-strokes",
+            "pdf_page": 26,
+            "printed_page": "19",
+            "figure": "Table V",
+            "role": "landed_state_estimates",
+            "note": "Apollo 11 / LM-5 strut-stroke estimates and method. Photograph-derived estimates are described as accurate within about one inch; OCR alone is insufficient for individual table entries. Narrative states maximum primary compression stroke is 32 inches."
+          },
+          {
+            "id": "lm-tn6850-primary-strut",
+            "pdf_page": 53,
+            "printed_page": "46",
+            "figure": null,
+            "role": "dimension",
+            "note": "Appendix C: approximately 10-foot unstroked primary strut including upper universal and lower ball fittings; nominal 5.5-inch inner-cylinder diameter."
+          },
+          {
+            "id": "lm-tn6850-footpad-dimensions",
+            "pdf_page": 57,
+            "printed_page": "50",
+            "figure": null,
+            "role": "dimension",
+            "note": "Footpad section states diameter 37 inches and approximate depth 7 inches."
+          },
+          {
+            "id": "lm-tn6850-footpad-section",
+            "pdf_page": 58,
+            "printed_page": "51",
+            "figure": "C-5",
+            "role": "assembly",
+            "note": "Footpad structural/cross-section illustration."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "608097c6faf5f11f077e37d4192befd61dc19bae85bbc3d3077b315a908143e7",
+        "size_bytes": 3575577,
+        "pdf_pages": 60,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "explicit_us_government_work",
+        "statement": "NTRS identifies this as US Government work, public use permitted.",
+        "url": "https://ntrs.nasa.gov/citations/19720018253"
+      },
+      "limitations": [
+        "Includes development and test hardware as well as final configuration.",
+        "Approximate and nominal dimensions retain their original qualifications.",
+        "Postflight photographic estimates are not exact direct measurements.",
+        "37-inch footpad statement conflicts with 36-inch annotation in the LM-5 training handout."
+      ],
+      "source_id": "a11-engineering-lm-nasa-tn-d-6850",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "lm-ldw280-54000-b-s3-f1",
+      "title": "LM assembly drawing, revision B, sheet 3, frame 1",
+      "originator": "Grumman Aircraft Engineering Corporation",
+      "document_number": "LDW280-54000, revision B, sheet 3, frame 1",
+      "date": null,
+      "record_url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+      "download_url": "https://www.ibiblio.org/apollo/jldw/LDW280_54000B-1-3-1.pdf",
+      "kind": "original_engineering_drawing_scan",
+      "applicability": {
+        "status": "lm5_effectivity_unresolved",
+        "statement": "Virtual AGC tentatively labels the drawing family LM-4 through LM-9 with a question mark. Exact LM-5 as-flown assembly dash number and revision effectivity have not been established."
+      },
+      "inspection": {
+        "status": "scan_visually_inspected",
+        "locators": [
+          {
+            "id": "lm-ldw54000-b-s3-f1",
+            "pdf_page": 1,
+            "printed_page": "Sheet 3, frame 1",
+            "figure": null,
+            "role": "reference_dimensions_and_assembly",
+            "note": "Multi-view LM assembly with coordinate stations, reference dimensions and component references. This frame covers only part of the sheet; notes, other frames, assembly lists and engineering orders remain necessary."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "d69bfd4b94f2225a0c6406f4aecc0dfafb6a215ccf948e0d1c705b986a6daf92",
+        "size_bytes": 372314,
+        "pdf_pages": 1,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "unresolved_link_only",
+        "statement": "Community-hosted scan of an original contractor drawing. The index page license does not establish rights for the underlying drawing.",
+        "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html"
+      },
+      "limitations": [
+        "Incomplete sheet/frame coverage.",
+        "Multiple assembly dash numbers appear; their vehicle applicability remains unresolved.",
+        "Dimensions marked REF are reference dimensions, not automatically toleranced manufacturing constraints.",
+        "No numeric geometry parameter was adopted from this scan."
+      ],
+      "source_id": "a11-engineering-lm-ldw280-54000-b-s3-f1",
+      "reviewed_on": "2026-12-12",
+      "drawing": {
+        "number": "LDW280-54000",
+        "revision": "B",
+        "sheet": 3,
+        "frame": 1,
+        "date": null,
+        "assembly_dash_number_for_lm5": null,
+        "provenance_note": "Linked example is in the supplemental drawing index; its individual NARA box provenance is not established."
+      }
+    },
+    {
+      "id": "lm-sk17-51-34-lm4",
+      "title": "LM-4 descent-stage structure",
+      "originator": "Grumman engineering drawing; community-hosted scan",
+      "document_number": "SK-17-51-34, sheet 1, frame 1",
+      "date": "1967-07-14",
+      "record_url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
+      "download_url": "https://www.ibiblio.org/apollo/jldw/SK17-51-34-_-670714.pdf",
+      "kind": "original_assembly_drawing_scan",
+      "applicability": {
+        "status": "explicit_lm4_comparator",
+        "statement": "The drawing explicitly identifies LM-4, not Apollo 11 LM-5. Use for assembly relationships and drawing cross-references pending applicability checks."
+      },
+      "inspection": {
+        "status": "scan_visually_inspected",
+        "locators": [
+          {
+            "id": "lm-sk17-lm4-structure",
+            "pdf_page": 1,
+            "printed_page": "Sheet 1, frame 1",
+            "figure": null,
+            "role": "assembly_cross_references",
+            "note": "Descent-stage organization and parts/drawing references, including LDW280-54510. Date is 1967-07-14; index value 670714 is a date rather than a conventional letter revision."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "245a2462ab51e360842b2989a12883625eb5b34db637c6de4fa57fab0ef7d6be",
+        "size_bytes": 1492687,
+        "pdf_pages": 1,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "unresolved_link_only",
+        "statement": "Original contractor illustration reproduced on a community archive; underlying redistribution rights were not established.",
+        "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html"
+      },
+      "limitations": [
+        "Explicit LM-4 configuration.",
+        "Assembly illustration is not a complete dimensioned component drawing set.",
+        "No LM-5 geometry parameter was adopted."
+      ],
+      "source_id": "a11-engineering-lm-sk17-51-34-lm4",
+      "reviewed_on": "2026-12-12",
+      "drawing": {
+        "number": "SK-17-51-34",
+        "revision": null,
+        "sheet": 1,
+        "frame": 1,
+        "date": "1967-07-14",
+        "explicit_vehicle": "LM-4"
+      }
+    },
+    {
+      "id": "lm-nara-rg255-inventory",
+      "title": "Preliminary Inventory of the Records of the National Aeronautics and Space Administration, RG 255",
+      "originator": "US National Archives and Records Administration",
+      "document_number": "RG 255 preliminary inventory; entries E.214, E.215 and E.216",
+      "date": "2018-12-15",
+      "record_url": "https://www.ibiblio.org/apollo/QuestForInfo.html",
+      "download_url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf",
+      "kind": "archival_finding_aid",
+      "applicability": {
+        "status": "archive_holdings_only",
+        "statement": "Identifies Apollo drawing and stowage holdings. Does not itself establish a component dimension or LM-5 flight effectivity."
+      },
+      "inspection": {
+        "status": "selected_pdf_text_inspected",
+        "locators": [
+          {
+            "id": "lm-nara-e214",
+            "pdf_page": 80,
+            "printed_page": "RG 255 p.77",
+            "figure": null,
+            "role": "stowage_holdings",
+            "note": "E.214 describes composite Apollo stowage lists and cautions that these weekly lists do not appear to be final as-flown lists."
+          },
+          {
+            "id": "lm-nara-e215-e216",
+            "pdf_page": 81,
+            "printed_page": "RG 255 p.78",
+            "figure": null,
+            "role": "drawing_holdings",
+            "note": "E.215: Apollo Drawings, 1962-1974, including drawings and aperture cards, with no consolidated drawing-number finding aid located. E.216 specifically describes Rockwell/vendor and Skylab aperture-card material. Footer date is 2018-12-15."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": null,
+        "size_bytes": null,
+        "pdf_pages": 125,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "government_finding_aid_mirror",
+        "statement": "NARA-authored finding aid accessed through a community mirror; no broader rights statement for the underlying archival drawings is implied.",
+        "url": "https://www.ibiblio.org/apollo/NARA-SW/Rg255-1.pdf"
+      },
+      "limitations": [
+        "The date records the consulted page footer, not a date of the original Apollo drawings.",
+        "Exact consulted PDF bytes were not retained locally; no hash is supplied.",
+        "Historical box/storage locators require current archival confirmation.",
+        "E.216 alone must not be described as the Grumman LM drawing collection.",
+        "Holding identification is not inspection of the original drawings."
+      ],
+      "source_id": "a11-engineering-lm-nara-rg255-inventory",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "lm-purdue-lm5-handbook",
+      "title": "Apollo Operations Handbook, Lunar Module 5, Volume 1 Subsystem Data",
+      "originator": "Apollo/Grumman operations handbook; held in the Neil A. Armstrong papers at Purdue University",
+      "document_number": "MSA 5, Series 1, Sub-Series 5, Sub-Group 2, File 10, Item 1; Box 36, folders 1-4",
+      "date": "1968-10-30",
+      "record_url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
+      "download_url": null,
+      "kind": "archival_manual_holding",
+      "applicability": {
+        "status": "lm5_catalogue_verified",
+        "statement": "Archive catalogue explicitly identifies an LM-5 Volume 1 manual dated 30 October 1968. No pages of this particular item were inspected."
+      },
+      "inspection": {
+        "status": "catalogue_record_verified_contents_uninspected",
+        "locators": [
+          {
+            "id": "lm-purdue-lm5-holding",
+            "pdf_page": null,
+            "printed_page": null,
+            "figure": null,
+            "role": "holding_identity",
+            "note": "Purdue item record: Box 36, folders 1-4. Catalogue evidence was retrieved; a downloadable full scan of this item was not verified."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "archive_access_conditions",
+        "statement": "Purdue requires consultation with the Flight and Space Archivist for scholarly access. Some collection material has donor/privacy restrictions; reproduction permission for this item was not established.",
+        "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254"
+      },
+      "limitations": [
+        "Catalogue lead only; no dimension or figure claims are drawn from uninspected contents.",
+        "Do not conflate this October 1968 Volume 1 item with May or June 1969 Volume 2 editions."
+      ],
+      "source_id": "a11-engineering-lm-purdue-lm5-handbook",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "lm-virtual-agc-drawing-archive",
+      "title": "Virtual AGC electrical/mechanical drawing archive: Lunar Module collection",
+      "originator": "Virtual AGC digitization project, Ronald Burkey and contributors; underlying drawings by Grumman and suppliers",
+      "document_number": null,
+      "date": null,
+      "record_url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
+      "download_url": null,
+      "kind": "archive_index",
+      "applicability": {
+        "status": "mixed_vehicle_archive",
+        "statement": "Index spans lunar-module flight vehicles, prototypes and test articles. Applicability must be established separately for each drawing revision and assembly."
+      },
+      "inspection": {
+        "status": "index_and_selected_linked_scans_inspected",
+        "locators": [
+          {
+            "id": "lm-virtual-agc-index",
+            "pdf_page": null,
+            "printed_page": null,
+            "figure": null,
+            "role": "archive_navigation",
+            "note": "LM section describes Grumman/supplier drawings scanned from NARA aperture-card holdings. Indices distinguish drawing and engineering-order records, revision, sheet and frame, with scan-quality and filing caveats."
+          },
+          {
+            "id": "lm-virtual-agc-family-effectivity",
+            "pdf_page": null,
+            "printed_page": null,
+            "figure": null,
+            "role": "applicability_warning",
+            "note": "Top-level index labels LDW280-54000 as LM-4 through LM-9? and LDW280-60000 as LM-10 through LM-15?; the question marks must be preserved as uncertainty."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "index_and_original_rights_distinct",
+        "statement": "Community index and underlying originals require separate rights treatment. An index-page license does not settle rights for each reproduced contractor drawing.",
+        "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html"
+      },
+      "limitations": [
+        "Partial digitization, not a verified complete LM engineering archive.",
+        "Some scans lack sheets/title pages, have legibility problems or filing errors.",
+        "Index metadata is a discovery aid and must be checked against the original drawing.",
+        "No model dimension is inferred solely from an index entry."
+      ],
+      "source_id": "a11-engineering-lm-virtual-agc-drawing-archive",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-easep-mt01",
+      "title": "Early Apollo Scientific Experiments Package (EASEP) Flight System Familiarization Manual",
+      "originator": "The Bendix Corporation, Aerospace Systems Division, for NASA Manned Spacecraft Center",
+      "document_number": "EASEP-MT-01; contract NAS9-5829 (SA-65)",
+      "date": "1969-04-25",
+      "record_url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+      "download_url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content",
+      "kind": "contemporary_familiarization_manual",
+      "applicability": {
+        "status": "apollo11_nominal_preflight",
+        "statement": "Apollo 11 EASEP dimensions and assembly descriptions; some illustrations depict handling or training hardware."
+      },
+      "inspection": {
+        "status": "selected_pages_visually_verified",
+        "locators": [
+          {
+            "id": "manual-psep-envelope",
+            "pdf_page": 25,
+            "printed_page": "2-4",
+            "figure": "Table 2-1",
+            "role": "dimensions",
+            "note": "Central-station assembly, heater and dust-detector particulars; visually checked."
+          },
+          {
+            "id": "manual-solar-angle",
+            "pdf_page": 27,
+            "printed_page": "2-6",
+            "figure": null,
+            "role": "deployment_angle",
+            "note": "Section 2-15: six panels in two assemblies of three; 60 degrees to horizontal. Visually checked."
+          },
+          {
+            "id": "manual-solar-dimensions",
+            "pdf_page": 30,
+            "printed_page": "2-9",
+            "figure": "Table 2-2",
+            "role": "dimensions",
+            "note": "Each panel dimensions and count; visually checked."
+          },
+          {
+            "id": "manual-antenna-dimensions",
+            "pdf_page": 36,
+            "printed_page": "2-15",
+            "figure": "Figure 2-10",
+            "role": "dimensions",
+            "note": "Section 2-26: antenna physical description below component layout; visually checked."
+          },
+          {
+            "id": "manual-antenna-handling",
+            "pdf_page": 40,
+            "printed_page": "2-19",
+            "figure": "Figure 2-12",
+            "role": "applicability_warning",
+            "note": "Image explicitly labels KSC HANDLING MODEL and NON-FLIGHT PIN; visually checked."
+          },
+          {
+            "id": "manual-shroud",
+            "pdf_page": 84,
+            "printed_page": "2-63",
+            "figure": "Figure 2-38",
+            "role": "construction",
+            "note": "Section 2-59 describes flat-crowned thermal shroud and multilayer construction; text inspected."
+          },
+          {
+            "id": "manual-sensor-dimensions",
+            "pdf_page": 85,
+            "printed_page": "2-64",
+            "figure": "Table 2-14",
+            "role": "dimensions",
+            "note": "Sensor assembly including thermal shroud; visually checked."
+          },
+          {
+            "id": "manual-lrrr-envelope",
+            "pdf_page": 111,
+            "printed_page": "3-2",
+            "figure": "Table 3-1",
+            "role": "dimensions",
+            "note": "Pallet, array gross form factor and supports; visually checked."
+          },
+          {
+            "id": "manual-lrrr-pallet",
+            "pdf_page": 113,
+            "printed_page": "3-4",
+            "figure": "Figure 3-2",
+            "role": "assembly_topology",
+            "note": "Pallet assembly and section 3-6; text inspected, figure rendered."
+          },
+          {
+            "id": "manual-lrrr-array",
+            "pdf_page": 114,
+            "printed_page": "3-5",
+            "figure": "Figure 3-3",
+            "role": "assembly_topology",
+            "note": "Array, hinge/release brackets and aiming handle; visually checked."
+          },
+          {
+            "id": "manual-lrrr-mount",
+            "pdf_page": 115,
+            "printed_page": "3-6",
+            "figure": "Figure 3-4",
+            "role": "cutaway",
+            "note": "Reflector mount, boom attachment and rear-support descriptions; visually checked."
+          },
+          {
+            "id": "manual-lrrr-orientation",
+            "pdf_page": 116,
+            "printed_page": "3-7/3-8",
+            "figure": null,
+            "role": "deployment_mechanism",
+            "note": "Sections 3-12 to 3-14: indexed tilt, alignment, leveling and boom removal; text inspected."
+          },
+          {
+            "id": "manual-lrrr-deployed",
+            "pdf_page": 136,
+            "printed_page": "4-19",
+            "figure": "Figure 4-9",
+            "role": "ground_configuration",
+            "note": "Preflight ground demonstration; visually checked, not lunar flight photograph."
+          },
+          {
+            "id": "manual-psep-deployed",
+            "pdf_page": 138,
+            "printed_page": "4-21",
+            "figure": "Figure 4-11",
+            "role": "ground_configuration",
+            "note": "Preflight ground demonstration; visually checked, not lunar flight photograph."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "5976772a56fec480afa1442d9caa49d2c024c9bc326fbb80f48dbada481a6dc9",
+        "size_bytes": 7633326,
+        "pdf_pages": 173,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "not_established",
+        "statement": "No explicit item-level license found in the full LPI/USRA catalog. Link and hash retained; do not infer unrestricted scan redistribution.",
+        "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full"
+      },
+      "limitations": [
+        "Nominal preflight specifications, not as-built metrology.",
+        "Leading-particulars tables are not released dimensioned fabrication drawings.",
+        "Array gross form factor is not bare-panel dimensions.",
+        "Do not copy non-flight pins or handling fixtures into flight geometry."
+      ],
+      "source_id": "a11-engineering-science-easep-mt01",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-mccullough-sp282",
+      "title": "The Apollo 11 Laser Ranging Retro-Reflector Array",
+      "originator": "John E. McCullough, Arthur D. Little, Inc.; NASA Fifth Aerospace Mechanisms Symposium",
+      "document_number": "NASA-SP-282, pp.171-175; article NTRS 19720005764; proceedings NTRS 19720005742",
+      "date": "1971",
+      "record_url": "https://ntrs.nasa.gov/citations/19720005764",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf",
+      "kind": "original_mechanical_design_paper",
+      "applicability": {
+        "status": "apollo11_explicit",
+        "statement": "Designer describes the Apollo 11 array and its panel, reflector mounts and pallet interface."
+      },
+      "inspection": {
+        "status": "selected_pages_visually_verified",
+        "locators": [
+          {
+            "id": "mechanical-title",
+            "pdf_page": 167,
+            "printed_page": "171",
+            "figure": null,
+            "role": "identity",
+            "note": "Paper title and author inspected."
+          },
+          {
+            "id": "mechanical-panel",
+            "pdf_page": 168,
+            "printed_page": "172",
+            "figure": "Figure 1",
+            "role": "dimensions_and_construction",
+            "note": "Section III; original page visually checked. Stock size, web spacing and recess relation."
+          },
+          {
+            "id": "mechanical-mount",
+            "pdf_page": 169,
+            "printed_page": "173",
+            "figure": null,
+            "role": "mount_and_interface",
+            "note": "Sections IV/V text inspected: Teflon rings, retainer clearance and four pallet interfaces."
+          },
+          {
+            "id": "mechanical-mount-exploded",
+            "pdf_page": 170,
+            "printed_page": "174",
+            "figure": "Figure 2",
+            "role": "exploded_mount",
+            "note": "Exploded-mount page rendered; page text inspected."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "d9c1b6c0a59deeeb1f3e8f0ff491aa342f62f702e5c96e9d996632cb7317b32b",
+        "size_bytes": 56102831,
+        "pdf_pages": 191,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "article_container_metadata_differ",
+        "statement": "Article NTRS record says Work of the US Gov. Public Use Permitted. Full proceedings record says portions may include copyright-protected material. Do not treat the whole proceedings as unrestricted.",
+        "url": "https://ntrs.nasa.gov/citations/19720005742"
+      },
+      "limitations": [
+        "Stock dimensions are not a finished-part tolerance drawing.",
+        "3.5-inch web spacing does not establish aperture-center pitch or edge margins.",
+        "Local PDF is the entire proceedings; paper is PDF167-171."
+      ],
+      "source_id": "a11-engineering-science-mccullough-sp282",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-thermal-d6738",
+      "title": "Apollo Experience Report: Thermal Design of Apollo Lunar Surface Experiments Package",
+      "originator": "Robert S. Harris, Jr., NASA Manned Spacecraft Center",
+      "document_number": "NASA-TN-D-6738; MSC-S-310; NTRS 19720013192",
+      "date": "1972-03",
+      "record_url": "https://ntrs.nasa.gov/citations/19720013192",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19720013192/downloads/19720013192.pdf",
+      "kind": "nasa_experience_report",
+      "applicability": {
+        "status": "apollo11_appendix_only",
+        "statement": "Appendix explicitly covers Apollo 11 EASEP; main report concerns later ALSEP designs."
+      },
+      "inspection": {
+        "status": "selected_pages_visually_verified",
+        "locators": [
+          {
+            "id": "thermal-psep-exploded",
+            "pdf_page": 26,
+            "printed_page": "19",
+            "figure": "Figure A-1",
+            "role": "exploded_assembly",
+            "note": "Apollo 11 PSEP components, thermal layers and solar-panel linkage; visually checked."
+          },
+          {
+            "id": "thermal-lrrr-config",
+            "pdf_page": 26,
+            "printed_page": "19",
+            "figure": "Figure A-2",
+            "role": "assembly_configuration",
+            "note": "LRRR stowed and deployed; visually checked."
+          },
+          {
+            "id": "thermal-heater",
+            "pdf_page": 27,
+            "printed_page": "20",
+            "figure": "Figure A-3",
+            "role": "dimensioned_section",
+            "note": "Heater section, 3.2-inch height and 3.0-inch diameter; visually checked."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "bca45823825ad04a3caa45801bf6f0a5238c516a078365c43b8e6cd35a3ee98c",
+        "size_bytes": 1368016,
+        "pdf_pages": 27,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "us_government_public_use_permitted",
+        "statement": "NTRS copyright field: Work of the US Gov. Public Use Permitted.",
+        "url": "https://ntrs.nasa.gov/citations/19720013192"
+      },
+      "limitations": [
+        "Use the EASEP appendix only for Apollo 11 geometry.",
+        "Assembly diagrams establish component relationships, not precise mounting coordinates.",
+        "PDF page numbers refer to the downloaded NTRS scan, not other scans."
+      ],
+      "source_id": "a11-engineering-science-thermal-d6738",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-easep-crew",
+      "title": "EASEP Handbook for Apollo 11 Flight Crew",
+      "originator": "General Electric Company, Apollo Systems Department, for NASA Manned Spacecraft Center",
+      "document_number": "LPI identifier 31111000672939; handle 20.500.11753/593",
+      "date": "1969",
+      "record_url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
+      "download_url": "https://repository.hou.usra.edu/server/api/core/bitstreams/f59268bd-1569-406c-a45f-25be8d151570/content",
+      "kind": "crew_operations_handbook",
+      "applicability": {
+        "status": "apollo11_preflight_training",
+        "statement": "Apollo 11 crew procedures and nominal deployment constraints; pictured instruments explicitly labeled training units."
+      },
+      "inspection": {
+        "status": "selected_pages_visually_verified",
+        "locators": [
+          {
+            "id": "crew-psep-training",
+            "pdf_page": 12,
+            "printed_page": null,
+            "figure": "Figure 3.1.4-1",
+            "role": "applicability_warning",
+            "note": "PSEP deployed image visibly stamped TRAINING UNIT."
+          },
+          {
+            "id": "crew-lrrr-training",
+            "pdf_page": 17,
+            "printed_page": null,
+            "figure": "Figure 3.2.4-1",
+            "role": "applicability_warning",
+            "note": "LRRR deployed image visibly stamped TRAINING UNIT."
+          },
+          {
+            "id": "crew-deployment-layout",
+            "pdf_page": 25,
+            "printed_page": null,
+            "figure": "Figure 4.1-1",
+            "role": "nominal_layout",
+            "note": "70 feet nominal from LM, approximately 10 feet between instruments; visually checked."
+          },
+          {
+            "id": "crew-psep-constraints",
+            "pdf_page": 26,
+            "printed_page": null,
+            "figure": "Table 4.1-1",
+            "role": "deployment_constraints",
+            "note": "PSEP nominal placement and leveling; text inspected."
+          },
+          {
+            "id": "crew-lrrr-constraints",
+            "pdf_page": 27,
+            "printed_page": null,
+            "figure": "Table 4.1-2",
+            "role": "deployment_constraints",
+            "note": "LRRR nominal placement and leveling; text inspected."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "7e03e12a39b18518ea5c0fb1d7046af82e09a1767d397f6a33dd10b41909fe1d",
+        "size_bytes": 3324375,
+        "pdf_pages": 36,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "not_established",
+        "statement": "No explicit item-level rights license found in full LPI/USRA catalog.",
+        "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full"
+      },
+      "limitations": [
+        "Training-unit geometry and finish cannot establish flight-specific details.",
+        "Nominal deployment distances are not surveyed final positions.",
+        "No separately verified numbered engineering drawing found within this handbook."
+      ],
+      "source_id": "a11-engineering-science-easep-crew",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-apollo11-sp214",
+      "title": "Apollo 11 Preliminary Science Report",
+      "originator": "NASA; chapter 7 Laser Ranging Retroreflector investigator team",
+      "document_number": "NASA-SP-214; NTRS 19700000726",
+      "date": "1969",
+      "record_url": "https://ntrs.nasa.gov/citations/19700000726",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf",
+      "kind": "mission_science_report",
+      "applicability": {
+        "status": "apollo11_postflight",
+        "statement": "Chapter 7 distinguishes flight hardware and lunar-deployed hardware and reports optical/mechanical details."
+      },
+      "inspection": {
+        "status": "selected_pages_visually_verified",
+        "locators": [
+          {
+            "id": "sp214-mount",
+            "pdf_page": 173,
+            "printed_page": "165",
+            "figure": "Figure 7-1",
+            "role": "cutaway_and_recess",
+            "note": "Mount cutaway and half-diameter recess statement; visually checked."
+          },
+          {
+            "id": "sp214-flight-identification",
+            "pdf_page": 174,
+            "printed_page": "166",
+            "figure": null,
+            "role": "flight_applicability",
+            "note": "Text explicitly identifies Figure 7-6 as flight hardware and Figure 7-7 as lunar deployed; visually checked."
+          },
+          {
+            "id": "sp214-flight-hardware",
+            "pdf_page": 175,
+            "printed_page": "167",
+            "figure": "Figure 7-6",
+            "role": "flight_hardware_and_dimension",
+            "note": "Flight LRRR before stowage; text states 3.8-cm reflector diameter. Visually checked."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "99b1984f2e0e66682d2a33331f39915447e89032055683d283620c52b2f9fdcb",
+        "size_bytes": 32131355,
+        "pdf_pages": 213,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "us_government_public_use_permitted",
+        "statement": "NTRS copyright field: Work of the US Gov. Public Use Permitted.",
+        "url": "https://ntrs.nasa.gov/citations/19700000726"
+      },
+      "limitations": [
+        "Flight photograph is a topology/applicability cross-check, not a basis for dimensions inferred from image pixels.",
+        "NTRS scan has 213 pages; offsets differ from other scans.",
+        "No aperture-center dimension drawing identified in inspected pages."
+      ],
+      "source_id": "a11-engineering-science-apollo11-sp214",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "science-unt-lrrr2345724",
+      "title": "Leveling Leg Assembly",
+      "originator": "D. Nowah; Bendix Corporation, Aerospace Systems Division; LPI Library/UNT archive",
+      "document_number": "LPIL_LRRR-2345724; D-07038-2345724; ark:/67531/metapth1637020",
+      "date": "1970",
+      "record_url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
+      "download_url": null,
+      "kind": "archival_fabrication_drawing_catalog_record",
+      "applicability": {
+        "status": "excluded_pending_mission_revision_match",
+        "statement": "Post-Apollo 11 LRRR drawing; catalog does not establish Apollo 11 flight applicability."
+      },
+      "inspection": {
+        "status": "catalog_and_rights_only",
+        "locators": [
+          {
+            "id": "unt-leg-catalog",
+            "pdf_page": null,
+            "printed_page": null,
+            "figure": null,
+            "role": "archival_identity",
+            "note": "Catalog describes one blueline technical drawing, 56 by 86 cm, with scale drawings, revisions and explanatory notes. Sheet not dimensionally inspected."
+          },
+          {
+            "id": "unt-leg-rights",
+            "pdf_page": null,
+            "printed_page": null,
+            "figure": null,
+            "role": "rights",
+            "note": "Item citation/rights page explicitly says copyright status not determined."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "undetermined",
+        "statement": "UNT permits research, teaching and private study and encourages linking; explicitly has not determined copyright status. No blanket redistribution permission inferred.",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/citation/"
+      },
+      "limitations": [
+        "1970 date is after Apollo 11.",
+        "Require part-number/revision and mission crosswalk before applying any dimensions.",
+        "No scanned sheet downloaded or visually dimension-checked.",
+        "Archive entry points: https://www.lpi.usra.edu/lunar/ALSEP/drawings/ and https://texashistory.unt.edu/explore/partners/LPIL/browse/?fq=untl_collection:SG22"
+      ],
+      "source_id": "a11-engineering-science-unt-lrrr2345724",
+      "reviewed_on": "2026-12-12",
+      "drawing": {
+        "number": "D-07038-2345724",
+        "repository_identifier": "LPIL_LRRR-2345724",
+        "revision": null,
+        "sheet": null,
+        "frame": null,
+        "date": "1970",
+        "apollo11_effectivity": null
+      }
+    },
+    {
+      "id": "equip-tv-manual-1968",
+      "title": "Apollo Lunar Television Camera Operations Manual",
+      "originator": "Westinghouse Defense and Space Center, Aerospace Division, for NASA Manned Spacecraft Center",
+      "document_number": null,
+      "date": "1968-08-30",
+      "record_url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+      "download_url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf",
+      "kind": "original_contractor_operations_manual_with_dimensioned_outlines",
+      "applicability": {
+        "status": "apollo11_camera_family_confirmed_accessories_require_flight_filter",
+        "statement": "Monochrome lunar television system. Manual camera part 607R962 matches the Apollo 11 stowage list. Generic accessories must be filtered against the flown inventory; this is not the later color television or rover camera."
+      },
+      "inspection": {
+        "status": "selected_pdf_pages_text_and_images_inspected",
+        "locators": [
+          {
+            "id": "body-outline",
+            "pdf_page": 15,
+            "printed_page": "2-3",
+            "figure": "2-2",
+            "role": "dimensioned_geometry",
+            "note": "Orthographic camera outline; visually inspected. Use the individual dimensions rather than the rounded overall dimensions in section 2.1.1."
+          },
+          {
+            "id": "lens-outlines",
+            "pdf_page": 20,
+            "printed_page": "2-8",
+            "figure": "2-7",
+            "role": "dimensioned_geometry",
+            "note": "Dimensioned outlines of four generic lens types; only mission-confirmed lenses should enter the Apollo 11 reconstruction."
+          },
+          {
+            "id": "surface-cable",
+            "pdf_page": 42,
+            "printed_page": "2-30",
+            "figure": "2-24",
+            "role": "cable_geometry",
+            "note": "Lunar-surface cable outline marked 100 feet; section 2.3.3 on PDF page 39 also states the provided length."
+          },
+          {
+            "id": "descent-stowage",
+            "pdf_page": 63,
+            "printed_page": "4-5 to 4-7",
+            "figure": "4-5",
+            "role": "assembly_and_stowage",
+            "note": "Section 4.3 continues through PDF page 65; camera bracket, lens holders and cable stowage form. Figure 4-5 is on PDF page 64."
+          },
+          {
+            "id": "part-numbers",
+            "pdf_page": 71,
+            "printed_page": "Appendix",
+            "figure": null,
+            "role": "part_identification",
+            "note": "Equipment part numbers and suppliers continue on PDF page 72; camera 607R962."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "cf0a73549df5e41575a9d6c474c43a5b55951c521cfafd464da62fe6b7166cb1",
+        "size_bytes": 3877766,
+        "pdf_pages": 72,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "not_verified",
+        "statement": "NASA catalog credits Stanley Lebar and scanner Bill Wood. No explicit open reuse license was verified for the contractor manual; institutional hosting alone is not a blanket license for republishing scans.",
+        "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html"
+      },
+      "limitations": [
+        "Selected engineering pages inspected; not a complete manufacturing drawing set or a certification of the exact flight unit.",
+        "The two older NASA PDF paths tested returned HTTP 404; the current Apollo Journals PDF was downloaded successfully.",
+        "Tripod engineering requires a separate structures source; the manual principally covers camera, optics, cables and stowage accessories.",
+        "Manual accessory part numbers and the later flown lens identifiers require configuration reconciliation."
+      ],
+      "source_id": "a11-engineering-equip-tv-manual-1968",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-tools-jsc-23454",
+      "title": "Catalog of Apollo Lunar Surface Geological Sampling Tools and Containers",
+      "originator": "Judith Haley Allton, Lockheed Engineering and Science Company, for NASA Johnson Space Center",
+      "document_number": "JSC-23454; LESC-26676",
+      "date": "1989-03",
+      "record_url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
+      "download_url": "https://repository.hou.usra.edu/bitstreams/f74b6eee-9954-4c4b-9b3f-17f87af32348/download",
+      "kind": "retrospective_engineering_catalog_with_drawings_and_mission_tables",
+      "applicability": {
+        "status": "multiple_apollo_missions_filter_required",
+        "statement": "Use Apollo 11 Table 2 and mission-specific early-tool descriptions. The catalog also includes later drills, rover sampling tools, larger drive tubes and redesigned tools that do not belong at Apollo 11."
+      },
+      "inspection": {
+        "status": "catalog_index_and_selected_page_images_inspected",
+        "locators": [
+          {
+            "id": "contingency-sampler",
+            "pdf_page": null,
+            "printed_page": "8-9",
+            "figure": "5-7",
+            "role": "shape_and_configuration",
+            "note": "Extended and folded sampler, including Figure 6b drawing. Individual scans indexed at https://www.apollojournals.org/alsj/tools/Welcome.html ."
+          },
+          {
+            "id": "core-tube",
+            "pdf_page": null,
+            "printed_page": "11",
+            "figure": "9-10",
+            "role": "dimensioned_geometry_and_variant_filter",
+            "note": "Visually inspected https://www.apollojournals.org/alsj/tools/tools11.jpg . Figure 9 dimensions are inches. Figure 10 distinguishes Apollo 11 inverted-funnel bits from Apollo 12/14 tapered bits."
+          },
+          {
+            "id": "early-hand-tools",
+            "pdf_page": null,
+            "printed_page": "20, 22-23, 27, 31-32",
+            "figure": "25-27, 31-34, 40-41, 48-50",
+            "role": "geometry_candidates",
+            "note": "Index locators for the shorter extension handle, lighter hammer, box-shaped scoop and shorter tongs; full page-by-page dimensional audit remains future work."
+          },
+          {
+            "id": "apollo11-table",
+            "pdf_page": null,
+            "printed_page": "74",
+            "figure": "Table 2",
+            "role": "mission_inventory_and_part_numbers",
+            "note": "Visually inspected https://www.apollojournals.org/alsj/tools/tools74.jpg . Starred part numbers or weights are taken from typical tools or containers and are explicitly not specific to flight hardware for this mission."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "not_verified",
+        "statement": "Institutionally cataloged NASA contractor report. No explicit CC0 or equivalent reuse license was verified on the record. Individual page scans are available through Apollo Journals.",
+        "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc"
+      },
+      "limitations": [
+        "Repository lists a 111.18 MB PDF; that full file was not downloaded or hashed. PDF page indices are therefore deliberately null.",
+        "Table 2 includes typical-hardware substitutions, including starred entries for the extension handle, hammer, scoop, tongs and contingency container.",
+        "Mission carriage does not establish a deployed pose or final surface position.",
+        "Apollo 17 printable tool replicas are not substitutes for Apollo 11 part verification."
+      ],
+      "source_id": "a11-engineering-equip-tools-jsc-23454",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-flag-nasa-cr-188251",
+      "title": "Where No Flag Has Gone Before: Political and Technical Aspects of Placing a Flag on the Moon",
+      "originator": "Anne M. Platoff, Hernandez Engineering, Inc., for NASA",
+      "document_number": "NASA-CR-188251; NTRS 19940008327",
+      "date": "1993-08-01",
+      "record_url": "https://ntrs.nasa.gov/citations/19940008327",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19940008327/downloads/19940008327.pdf",
+      "kind": "engineering_history_with_original_drawing_reproductions",
+      "applicability": {
+        "status": "apollo11_narrative_appendix_effectivity_unresolved",
+        "statement": "Apollo 11-specific design narrative and 1969 component photographs are useful. The original drawing appendix includes a January 1970 authorization and cannot automatically be treated as Apollo 11 flight geometry."
+      },
+      "inspection": {
+        "status": "relevant_text_and_appendix_images_inspected",
+        "locators": [
+          {
+            "id": "apollo11-design",
+            "pdf_page": 5,
+            "printed_page": "3",
+            "figure": "3-4",
+            "role": "nominal_dimensions_and_deployment_design",
+            "note": "Specifies a 3 by 5 foot nylon flag, telescoping pole/crossbar and ladder mounting. Describes design and intended assembly rather than a surveyed deployed surface shape."
+          },
+          {
+            "id": "component-photo",
+            "pdf_page": 6,
+            "printed_page": "4",
+            "figure": "5",
+            "role": "component_configuration",
+            "note": "NASA photograph S69-38748, flag assembly and protective shroud; accompanying text describes approximate tube dimensions and gold anodizing."
+          },
+          {
+            "id": "deployment-performance",
+            "pdf_page": 7,
+            "printed_page": "5",
+            "figure": "6",
+            "role": "as_deployed_qualification",
+            "note": "Apollo 11 crossbar could not be fully extended. Later catch design changed following Apollo 12; the report does not establish the flag's present condition."
+          },
+          {
+            "id": "drawing-appendix",
+            "pdf_page": 13,
+            "printed_page": "unnumbered appendix",
+            "figure": null,
+            "role": "engineering_drawing_reference_only",
+            "note": "Original assembly, latch and stowage drawings on PDF pages 13-15, following appendix title on page 12. PDF page 15 references SEB39105157-301. The partly cropped title block on PDF page 14 visibly includes authorization date 1-19-70."
+          },
+          {
+            "id": "archive-leads",
+            "pdf_page": 10,
+            "printed_page": "8",
+            "figure": "Notes 12-15",
+            "role": "original_archive_leads",
+            "note": "References T. Moser's Insulation Configuration drawing and Flag Folding, Flag Installation in Shroud, and Mounting Flag Assembly on Ladder procedures in Jack Kinzler/JSC History files."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "de7aec5ef4165b68f38c14ca08b7a4dfd64ee8c336022d322fe45870624b03e9",
+        "size_bytes": 12633188,
+        "pdf_pages": 16,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "us_government_public_use_permitted",
+        "statement": "NTRS explicitly labels the report Work of the US Gov. Public Use Permitted.",
+        "url": "https://ntrs.nasa.gov/citations/19940008327"
+      },
+      "limitations": [
+        "Nominal fabric dimensions are not the visible deployed width or height; folds and incomplete crossbar extension matter.",
+        "Approximate tubing dimensions in prose must not be interpreted as manufacturing tolerances.",
+        "Appendix title blocks are partly cropped and at least one authorization postdates Apollo 11; revision and mission effectivity remain unresolved.",
+        "UNT ark:/67531/metapth1637305, also titled Flag Assembly, is Bendix LSPE-2348520 for the Lunar Seismic Profiling Experiment and is excluded from American-flag geometry."
+      ],
+      "source_id": "a11-engineering-equip-flag-nasa-cr-188251",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-stowage-apollo11",
+      "title": "Apollo 11 As Flown Composite Stowage List",
+      "originator": "NASA; original records held by the Smithsonian National Air and Space Museum Archives",
+      "document_number": "NASM.2015.0018, Apollo 11 As Flown; Smithsonian transcription project 7825",
+      "date": null,
+      "record_url": "https://transcription.si.edu/projects/air-and-space/7825",
+      "download_url": "https://www.apollojournals.org/afj/ap11fj/pdf/a11-stowage-list.pdf",
+      "kind": "launch_configuration_and_planned_transfer_inventory",
+      "applicability": {
+        "status": "apollo11_specific_requires_postflight_reconciliation",
+        "statement": "Mission-specific part numbers and storage/transfer assignments. Smithsonian states that as-flown lists were prepared at launch and included intended transfers; the label is not a complete postflight audit."
+      },
+      "inspection": {
+        "status": "searchable_derivative_text_and_archival_metadata_inspected",
+        "locators": [
+          {
+            "id": "list-definitions",
+            "pdf_page": 2,
+            "printed_page": "information sheet",
+            "figure": null,
+            "role": "inventory_semantics",
+            "note": "List B is LM Earth-launch stowage; D is LM lunar-launch stowage; E is LM-to-CM transfer; F is CM entry."
+          },
+          {
+            "id": "flight-tv",
+            "pdf_page": 12,
+            "printed_page": "List B, 44-45",
+            "figure": null,
+            "role": "flight_configuration_filter",
+            "note": "Subsystem SEB16100823-303, camera 607R962, wide-angle lens 618R377-G01 and lunar-day lens 618R376-G01."
+          },
+          {
+            "id": "tripod-tools",
+            "pdf_page": 13,
+            "printed_page": "List B, 47-50",
+            "figure": null,
+            "role": "part_identification",
+            "note": "TV tripod LDW340-55500-1, camera bracket LDW340-55454-1-1, early hand tools, close-up camera 2501-122 and cassette 2501-120."
+          },
+          {
+            "id": "hasselblad-offload",
+            "pdf_page": 15,
+            "printed_page": "List D, 59",
+            "figure": null,
+            "role": "planned_disposal",
+            "note": "Lunar-surface Hasselblad SEB33100040-304, 60 mm lens SEB33100048-303 and second 70 mm Hasselblad body SEB33100102-208 listed offloaded."
+          },
+          {
+            "id": "plss-ops-tv-offload",
+            "pdf_page": 16,
+            "printed_page": "List D, 62-65",
+            "figure": null,
+            "role": "component_level_disposition",
+            "note": "PLSS/EVCS SEB11100066-319 and -320, lunar overshoes A7L-106043-05/06 and complete lunar TV subsystem offloaded; two OPS SV730101-2-12 retained on floor."
+          },
+          {
+            "id": "surface-hardware-offload",
+            "pdf_page": 18,
+            "printed_page": "List D, 71-73",
+            "figure": null,
+            "role": "planned_disposal",
+            "note": "TV bracket, hand tools and close-up camera offloaded; close-up cassette retained. Tripod offload appears at the end of PDF page 17, original page 71."
+          },
+          {
+            "id": "magazine-return",
+            "pdf_page": 19,
+            "printed_page": "List E, 74",
+            "figure": null,
+            "role": "planned_return",
+            "note": "Lunar-surface Hasselblad magazines SEB33100082-213 listed for LM-to-CM transfer."
+          },
+          {
+            "id": "sample-cassette-return",
+            "pdf_page": 20,
+            "printed_page": "List E, 80",
+            "figure": null,
+            "role": "planned_return",
+            "note": "Loaded sample-return containers, contingency sample container, SWC material and close-up camera cassette listed for LM-to-CM transfer."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "863acc43951966de83469c86f7dc45e685d04db74dd12cbf3faa65649bab7175",
+        "size_bytes": 624656,
+        "pdf_pages": 28,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "smithsonian_terms_apply",
+        "statement": "Collection record states no access restrictions, but Smithsonian Terms of Use and its reproduction-permission notice apply. The linked local PDF is a searchable derivative, not the complete original scan sequence.",
+        "url": "https://collections.si.edu/search/record/ead_collection:sova-nasm-2015-0018"
+      },
+      "limitations": [
+        "Not a complete postflight disposal audit; reconcile against crew debriefing, photographs and conserved returned artifacts.",
+        "Transcription instructions omit change-date and change-reason fields; consult original scans when revisions matter.",
+        "Part numbers in a transcription can contain errors. Original scan confirmation is needed before committing detailed CAD based on a specific revision.",
+        "Storage, offload and transfer entries do not provide final surface coordinates or poses."
+      ],
+      "source_id": "a11-engineering-equip-stowage-apollo11",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-debrief-apollo11",
+      "title": "Apollo 11 Technical Crew Debriefing, Volumes 1 and 2",
+      "originator": "NASA Mission Operations Branch, Flight Crew Support Division; Apollo 11 crew",
+      "document_number": null,
+      "date": "1969-07-31",
+      "record_url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
+      "download_url": null,
+      "kind": "primary_postflight_crew_debriefing_transcription",
+      "applicability": {
+        "status": "apollo11_as_executed_testimony",
+        "statement": "Primary crew descriptions of actual television operation and equipment jettison; useful for reconciling planned inventory dispositions."
+      },
+      "inspection": {
+        "status": "relevant_html_sections_inspected",
+        "locators": [
+          {
+            "id": "television",
+            "pdf_page": null,
+            "printed_page": "section 10.37",
+            "figure": null,
+            "role": "as_executed_cable_description",
+            "note": "Cable was initially white, acquired dust and retained a coiled set that raised parts roughly 3-4 inches. This does not establish the complete cable route."
+          },
+          {
+            "id": "equipment-jettison",
+            "pdf_page": null,
+            "printed_page": "section 10.45",
+            "figure": null,
+            "role": "actual_disposal_reconciliation",
+            "note": "Crew describes camera jettison after window photography, LiOH canister jettison, both PLSS packages bouncing on the porch before falling, and a small part of the left-hand stowage container remaining on the porch."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "transcription_reuse_not_verified",
+        "statement": "Original NASA crew record; no separate reuse declaration for the hosted transcription was verified.",
+        "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html"
+      },
+      "limitations": [
+        "Crew testimony is not a surveyed object map.",
+        "Singular camera wording does not independently resolve every photographic body's identity or the total number discarded.",
+        "Only the relevant online sections were inspected; no original debriefing PDF was retained."
+      ],
+      "source_id": "a11-engineering-equip-debrief-apollo11",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-returned-eagle",
+      "title": "Lunar Surface Flown Apollo 11 Artifacts from the Neil Armstrong Estate",
+      "originator": "Apollo Lunar Surface Journal compilation by Eric Jones, Ulli Lotzmann, Ken Glover and Allan Needell, incorporating National Air and Space Museum conservation evidence",
+      "document_number": null,
+      "date": null,
+      "record_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
+      "download_url": null,
+      "kind": "conserved_flight_artifact_provenance_and_return_reconciliation",
+      "applicability": {
+        "status": "returned_apollo11_flight_artifacts",
+        "statement": "Identifies actual Eagle equipment returned to Earth, overriding assumptions that every nominally disposable lunar camera or small component remained at Tranquility Base."
+      },
+      "inspection": {
+        "status": "relevant_artifact_table_and_descriptions_inspected",
+        "locators": [
+          {
+            "id": "returned-dac",
+            "pdf_page": null,
+            "printed_page": "artifact table and 16 mm Data Acquisition Camera discussion",
+            "figure": null,
+            "role": "confirmed_return_and_identity",
+            "note": "Returned DAC body SEB33100100-206, serial 1035, with associated 10 mm lens, right-angle bracket and cable documented from Armstrong estate artifacts."
+          },
+          {
+            "id": "returned-purse",
+            "pdf_page": null,
+            "printed_page": "Temporary Stowage Bag (TSB or Purse)",
+            "figure": null,
+            "role": "confirmed_return_and_container_geometry_reference",
+            "note": "Temporary stowage bag LDW340-53444-1 and other returned small hardware; museum conservation photographs and relevant crew transcript extracts."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": null,
+      "rights": {
+        "status": "mixed_provenance_check_individual_media",
+        "statement": "NASA, NASM and private photograph provenance is mixed; retain individual credits and do not assume every photograph is public domain.",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html"
+      },
+      "limitations": [
+        "A return-provenance source, not a dimensioned manufacturing drawing set.",
+        "The returned artifacts demonstrate exceptions to planned disposal, not a complete inventory of all off-plan returns.",
+        "No PDF was downloaded; source was inspected as HTML."
+      ],
+      "source_id": "a11-engineering-equip-returned-eagle",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "id": "equip-preflight-m932",
+      "title": "Apollo 11 (AS-506) Mission Operation Report",
+      "originator": "NASA Office of Manned Space Flight, Apollo Program Office",
+      "document_number": "M-932-69-11",
+      "date": "1969-06-24",
+      "record_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
+      "download_url": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
+      "kind": "prelaunch_mission_plan_with_planned_disposal_inventory",
+      "applicability": {
+        "status": "apollo11_planned_disposal_only",
+        "statement": "The often-cited Loose Equipment Left on Lunar Surface table belongs to the 24 June 1969 prelaunch report. It is not a postflight inventory."
+      },
+      "inspection": {
+        "status": "relevant_pdf_pages_text_inspected",
+        "locators": [
+          {
+            "id": "planned-jettison",
+            "pdf_page": 47,
+            "printed_page": "41",
+            "figure": null,
+            "role": "plan_semantics",
+            "note": "EVA termination and post-EVA jettison described in future tense; page dated 6/24/69."
+          },
+          {
+            "id": "planned-disposal-table",
+            "pdf_page": 48,
+            "printed_page": "42",
+            "figure": "Table 4",
+            "role": "planned_disposal_baseline",
+            "note": "Lists TV camera/tripod/cable/bracket, hand tools, SWC staff, close-up and Hasselblad camera bodies with film returned, PLSS, boots, containers and other hardware; page dated 6/24/69."
+          }
+        ],
+        "pdf_page_numbering": "one_based_in_the_identified_scan",
+        "scope": "Selected pages/records only; not a complete document audit."
+      },
+      "scan": {
+        "sha256": "64051e252fba04b6e76b082997b5b27bee373fd1ed857fee21b612285db9dcf1",
+        "size_bytes": 2929766,
+        "pdf_pages": 109,
+        "retained_in_repository": false
+      },
+      "rights": {
+        "status": "explicit_reuse_declaration_not_verified",
+        "statement": "Original NASA government report; no separate reuse declaration for this hosted scan was verified.",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf"
+      },
+      "limitations": [
+        "The scanned title/table must not be relabeled as an actual postflight inventory.",
+        "The separate 24 July 1969 postlaunch report has a different Table 4 concerning powered-flight events.",
+        "Final artifact poses, condition and exact small-object counts remain unestablished by this table."
+      ],
+      "source_id": "a11-engineering-equip-preflight-m932",
+      "reviewed_on": "2026-12-12"
+    }
+  ],
+  "candidate_constraints": [
+    {
+      "id": "lm-footpad-diameter-handout-36in",
+      "artifact": "LM landing-gear footpad",
+      "quantity": "diameter",
+      "original": {
+        "value": 36,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-lm5-structures-handout",
+          "locator_id": "lm-handout-landing-gear"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Dimension annotation in a training illustration. Definition/tolerance and exact as-flown interpretation unresolved; conflicts with the report value of 37 inches.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.9144,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "lm-footpad-diameter-report-37in",
+      "artifact": "LM landing-gear footpad",
+      "quantity": "diameter",
+      "original": {
+        "value": 37,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-footpad-dimensions"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Narrative report value. Measurement definition and tolerance are not established here; conflicts with the LM-5 training illustration value of 36 inches.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.9398,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "lm-footpad-depth-report-7in",
+      "artifact": "LM landing-gear footpad",
+      "quantity": "depth",
+      "original": {
+        "value": 7,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-footpad-dimensions"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "The source explicitly says approximately; no numerical uncertainty or engineering tolerance is supplied.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.1778,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "lm-primary-strut-unstroked-length-10ft",
+      "artifact": "LM landing-gear primary strut",
+      "quantity": "unstroked_length_including_fittings",
+      "original": {
+        "value": 10,
+        "unit": "ft"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-primary-strut"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Approximately 10 feet; includes upper universal fitting and lower ball fitting. Not a post-touchdown length or a toleranced manufacturing dimension.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 3.048,
+        "unit": "m",
+        "exact_conversion_factor": 0.3048,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "lm-primary-inner-cylinder-diameter-5p5in",
+      "artifact": "LM landing-gear primary-strut inner cylinder",
+      "quantity": "diameter",
+      "original": {
+        "value": 5.5,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-primary-strut"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Source calls this nominal. Does not specify outer thermal-shield diameter or tolerance.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.1397,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "lm-primary-compression-stroke-32in",
+      "artifact": "LM landing-gear primary strut",
+      "quantity": "maximum_compression_stroke",
+      "original": {
+        "value": 32,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-lm5-strokes"
+        },
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-primary-strut"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Maximum design stroke, not a total strut length or measured Apollo 11 compression. The same narrative reports no primary-strut stroking recorded on Apollo 11.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.8128,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-pallet-envelope",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "pallet_assembly_nominal_envelope",
+      "original": {
+        "value": {
+          "length": 26.0,
+          "width": 27.25,
+          "height": 3.25
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Assembly envelope; does not locate ground contacts or hinge axes.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "length": 0.6604,
+          "width": 0.69215,
+          "height": 0.08255
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-array-envelope",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "array_assembly_gross_form_factor",
+      "original": {
+        "value": {
+          "length": 19.0,
+          "width": 19.5,
+          "height": 8.25
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Explicit gross form factor; not bare reflector-panel dimensions.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "length": 0.4826,
+          "width": 0.4953,
+          "height": 0.20955
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-rear-support",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "rear_support_nominal_size",
+      "original": {
+        "value": {
+          "height": 13.75,
+          "width": 17.0
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "No support mounting coordinates or contact geometry established.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "height": 0.34925,
+          "width": 0.4318
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-panel-stock",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "panel_starting_stock_size",
+      "original": {
+        "value": {
+          "square_side": 18.0,
+          "thickness": 4.0
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Machined from this stock; no finished tolerances, edge margins or center coordinates established.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "square_side": 0.4572,
+          "thickness": 0.1016
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-web-spacing",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "orthogonal_web_spacing",
+      "original": {
+        "value": 3.5,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Structural web spacing only. Do not convert to 1.75-inch aperture pitch; four optics per web cell does not establish exact center coordinates.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.0889,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-recess-ratio",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "reflector_cavity_height_relative_to_face_diameter",
+      "original": {
+        "value": 0.5,
+        "unit": "reflector_face_diameter"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Nominal cavity recess relation, not absolute aperture height above terrain. The wording specifies cavity height; exact optical entrance-plane coordinates require the mount section and measurement boundary.",
+      "adopted_in_production": false,
+      "converted_si": null
+    },
+    {
+      "id": "science-lrrr-reflector-diameter",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "corner_reflector_face_diameter",
+      "original": {
+        "value": 3.8,
+        "unit": "cm"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-flight-hardware"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Nominal optical diameter; no manufacturing tolerance or aperture-center pitch given.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 0.038,
+        "unit": "m",
+        "exact_conversion_factor": 0.01,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-lrrr-aperture-pitch-unknown",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "aperture_center_pitch",
+      "original": {
+        "value": null,
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Unknown: no admissible dimensioned Apollo 11 aperture-center drawing verified. Web spacing must not substitute for pitch.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": null,
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-psep-central-envelope",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "central_station_assembly_nominal_envelope",
+      "original": {
+        "value": {
+          "length": 26.75,
+          "width": 27.37,
+          "height": 6.87
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-psep-envelope"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Assembly includes primary structure, mounting/thermal plates, electronics and thermal bag; not sensor dimensions.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "length": 0.67945,
+          "width": 0.695198,
+          "height": 0.174498
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-psep-panel-size",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "individual_solar_panel_nominal_size",
+      "original": {
+        "value": {
+          "length": 23.75,
+          "height": 13.0,
+          "thickness": 0.375
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-solar-dimensions"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Each of six panels; hinge offsets and deployed overall span not specified by this table.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "length": 0.60325,
+          "height": 0.3302,
+          "thickness": 0.009525
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-psep-panel-count",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "solar_panel_count",
+      "original": {
+        "value": 6,
+        "unit": "count"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-solar-angle"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Two assemblies of three; not two unsegmented plates.",
+      "adopted_in_production": false,
+      "converted_si": null
+    },
+    {
+      "id": "science-psep-panel-angle",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "solar_panel_nominal_angle_from_horizontal",
+      "original": {
+        "value": 60.0,
+        "unit": "deg"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-solar-angle"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Contemporary preflight nominal angle; secondary ALSJ/NASM caption discrepancy remains unresolved. Not a measurement of final lunar deployment.",
+      "adopted_in_production": false,
+      "converted_si": null
+    },
+    {
+      "id": "science-psep-sensor-shroud",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "sensor_assembly_including_thermal_shroud_nominal_size",
+      "original": {
+        "value": {
+          "height": 15.25,
+          "diameter": 11.75
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-sensor-dimensions"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Includes thermal shroud; does not establish flexible brim spread or entire PSEP height.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "height": 0.38735,
+          "diameter": 0.29845
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-psep-antenna-helix",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "antenna_helix_nominal_size",
+      "original": {
+        "value": {
+          "length": 23.0,
+          "diameter": 1.5
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-antenna-dimensions"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Helix size, not mast length or full deployed antenna assembly; avoid non-flight handling pin shown elsewhere.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "length": 0.5842,
+          "diameter": 0.0381
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "science-psep-heater-envelope",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "isotope_heater_nominal_body_size",
+      "original": {
+        "value": {
+          "height": 3.2,
+          "diameter": 3.0
+        },
+        "unit": "in"
+      },
+      "source_evidence": [
+        {
+          "document_id": "science-thermal-d6738",
+          "locator_id": "thermal-heater"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Sectioned body dimensions; mounting-flange envelope not established.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": {
+          "height": 0.08128,
+          "diameter": 0.0762
+        },
+        "unit": "m",
+        "exact_conversion_factor": 0.0254,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "equip-flag-nominal-fabric-size",
+      "artifact": "Apollo 11 Lunar Flag Assembly",
+      "quantity": "nominal_unfolded_fabric_dimensions",
+      "original": {
+        "value": [
+          3,
+          5
+        ],
+        "unit": "ft"
+      },
+      "source_evidence": [
+        {
+          "document_id": "equip-flag-nasa-cr-188251",
+          "locator_id": "apollo11-design"
+        },
+        {
+          "document_id": "equip-flag-nasa-cr-188251",
+          "locator_id": "deployment-performance"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Nominal rectangular fabric dimensions, not visible deployed bounds. Apollo 11's crossbar was not fully extended and the cloth folded; this does not specify the present flag condition.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": [
+          0.9144,
+          1.524
+        ],
+        "unit": "m",
+        "exact_conversion_factor": 0.3048,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "equip-tv-cable-provided-length",
+      "artifact": "Apollo 11 monochrome TV surface cable",
+      "quantity": "provided_cable_length",
+      "original": {
+        "value": 100,
+        "unit": "ft"
+      },
+      "source_evidence": [
+        {
+          "document_id": "equip-tv-manual-1968",
+          "locator_id": "surface-cable"
+        },
+        {
+          "document_id": "equip-debrief-apollo11",
+          "locator_id": "television"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Design total length, not camera-to-LM straight-line distance or a surveyed deployed path. Coiling, slack and dust must be considered separately.",
+      "adopted_in_production": false,
+      "converted_si": {
+        "value": 30.48,
+        "unit": "m",
+        "exact_conversion_factor": 0.3048,
+        "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+      }
+    },
+    {
+      "id": "equip-tv-flown-lens-filter",
+      "artifact": "Apollo 11 monochrome TV lenses",
+      "quantity": "identified_flown_lens_types",
+      "original": {
+        "value": 2,
+        "unit": "lens types"
+      },
+      "source_evidence": [
+        {
+          "document_id": "equip-stowage-apollo11",
+          "locator_id": "flight-tv"
+        },
+        {
+          "document_id": "equip-tv-manual-1968",
+          "locator_id": "lens-outlines"
+        }
+      ],
+      "status": "candidate_not_applied",
+      "uncertainty": null,
+      "limitation": "Filter generic manual accessories to the wide-angle lens 618R377-G01 and lunar-day lens 618R376-G01 named in Apollo 11 List B. Do not add the generic 100 mm or lunar-night lens without mission evidence; part-number revision reconciliation remains necessary.",
+      "adopted_in_production": false,
+      "converted_si": null
+    }
+  ],
+  "questions_and_exclusions": [
+    {
+      "id": "lm-footpad-diameter-36-versus-37in",
+      "artifact": "LM landing-gear footpad",
+      "quantity": "diameter",
+      "status": "unresolved",
+      "constraint_ids": [
+        "lm-footpad-diameter-handout-36in",
+        "lm-footpad-diameter-report-37in"
+      ],
+      "source_evidence": [
+        {
+          "document_id": "lm-lm5-structures-handout",
+          "locator_id": "lm-handout-landing-gear"
+        },
+        {
+          "document_id": "lm-nasa-tn-d-6850",
+          "locator_id": "lm-tn6850-footpad-dimensions"
+        }
+      ],
+      "statement": "LM-5 training plate labels 36 inches; NASA-TN-D-6850 states 37 inches. Both observations are verified. No explanation has been established.",
+      "resolution_plan": [
+        "Identify the released footpad part/assembly drawing, all sheets, revision history and engineering orders applicable to LM-5.",
+        "Determine what geometric feature each diameter measures and whether either value is nominal, simplified or superseded; these are hypotheses to test.",
+        "Cross-check with configuration-matched inspection evidence or independently calibrated photographs, avoiding scale calibration on the disputed diameter itself.",
+        "Record the chosen definition, value, uncertainty and deciding evidence before any mesh adjustment."
+      ],
+      "decision": "No value selected or averaged; production geometry unchanged."
+    },
+    {
+      "id": "science-array-envelope-vs-stock",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "array_dimensions",
+      "status": "different_component_boundaries",
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope"
+        },
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "statement": "19.00 by 19.50 by 8.25 inches is array-assembly gross form factor; 18-inch square by 4-inch stock describes panel manufacture. These are not competing measurements of the same boundary.",
+      "consequence": "Keep separate parameters; do not replace bare panel dimensions with assembly envelope."
+    },
+    {
+      "id": "science-aperture-pitch-unresolved",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "aperture_center_pitch_and_margins",
+      "status": "unknown",
+      "source_evidence": [
+        {
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel"
+        }
+      ],
+      "statement": "3.5-inch orthogonal web spacing and groups of four reflectors do not establish aperture-center pitch or margins.",
+      "consequence": "No numerical pitch or edge-margin update supported by this evidence; retain as unknown until an applicable dimensioned part drawing is verified."
+    },
+    {
+      "id": "science-solar-angle-discrepancy",
+      "artifact": "Apollo 11 PSEP",
+      "quantity": "solar_panel_angle",
+      "status": "unresolved",
+      "source_evidence": [
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-solar-angle"
+        }
+      ],
+      "statement": "Bendix manual specifies 60 degrees from horizontal. A NASA ALSJ/NASM caption encountered during research says 20 degrees from vertical; the linked annotated museum drawing was not successfully retrieved or visually verified.",
+      "other_reference_url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html",
+      "consequence": "Retain the contemporary nominal specification and the unresolved secondary discrepancy; do not tune production geometry or benchmark from either image."
+    },
+    {
+      "id": "science-training-vs-flight",
+      "artifact": "Apollo 11 EASEP",
+      "quantity": "hardware_applicability",
+      "status": "resolved_classification",
+      "source_evidence": [
+        {
+          "document_id": "science-easep-crew",
+          "locator_id": "crew-psep-training"
+        },
+        {
+          "document_id": "science-easep-crew",
+          "locator_id": "crew-lrrr-training"
+        },
+        {
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-antenna-handling"
+        },
+        {
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-flight-identification"
+        }
+      ],
+      "statement": "Crew handbook deployed PSEP/LRRR images are marked TRAINING UNIT; manual antenna image is KSC HANDLING MODEL with NON-FLIGHT PIN. SP214 explicitly identifies its Figure 7-6 as flight hardware.",
+      "consequence": "Use training images for operation/topology only; flight-specific detail needs a matched source."
+    },
+    {
+      "id": "science-later-lrrr-drawing",
+      "artifact": "Apollo 11 LRRR",
+      "quantity": "fabrication_drawing_mission_applicability",
+      "status": "excluded_pending_verification",
+      "source_evidence": [
+        {
+          "document_id": "science-unt-lrrr2345724",
+          "locator_id": "unt-leg-catalog"
+        }
+      ],
+      "statement": "Leveling Leg Assembly drawing 2345724 is dated 1970, after Apollo 11, and catalog does not establish mission applicability.",
+      "consequence": "Do not transfer dimensions to Apollo 11 without a documented part/revision crosswalk."
+    },
+    {
+      "id": "equip-flag-later-drawing-effectivity",
+      "topic": "Flag appendix drawing revision versus Apollo 11 flight configuration",
+      "statement": "The flag report's narrative concerns Apollo 11, but at least one reproduced engineering drawing has January 1970 authorization. Institutional provenance does not establish Apollo 11 effectivity for every appendix sheet.",
+      "source_evidence": [
+        {
+          "document_id": "equip-flag-nasa-cr-188251",
+          "locator_id": "drawing-appendix"
+        },
+        {
+          "document_id": "equip-flag-nasa-cr-188251",
+          "locator_id": "deployment-performance"
+        }
+      ],
+      "consequence": "Retain as flag-family engineering reference with unresolved mission effectivity; no appendix dimensions applied.",
+      "status": "unresolved"
+    },
+    {
+      "id": "equip-launch-inventory-versus-disposal",
+      "topic": "Launch and preflight inventories versus as-executed disposal",
+      "statement": "As-flown stowage lists document launch configuration and intended transfers, while M-932-69-11 Table 4 is explicitly prelaunch. Neither should be presented alone as an exhaustive record of what remained at Tranquility Base.",
+      "source_evidence": [
+        {
+          "document_id": "equip-stowage-apollo11",
+          "locator_id": "list-definitions"
+        },
+        {
+          "document_id": "equip-preflight-m932",
+          "locator_id": "planned-jettison"
+        },
+        {
+          "document_id": "equip-preflight-m932",
+          "locator_id": "planned-disposal-table"
+        },
+        {
+          "document_id": "equip-debrief-apollo11",
+          "locator_id": "equipment-jettison"
+        }
+      ],
+      "consequence": "Separate carried, planned-offload, confirmed-jettison and confirmed-return statuses. Leave unlocated objects without invented surface coordinates.",
+      "status": "classification_caution"
+    },
+    {
+      "id": "equip-returned-dac-exception",
+      "topic": "Returned 16 mm DAC and small Eagle hardware",
+      "statement": "Conserved Armstrong estate artifacts identify the returned Eagle DAC body SEB33100100-206 serial 1035 and associated hardware. A general assumption that all lunar cameras or disposable cabin equipment remained on the surface is false.",
+      "source_evidence": [
+        {
+          "document_id": "equip-returned-eagle",
+          "locator_id": "returned-dac"
+        },
+        {
+          "document_id": "equip-returned-eagle",
+          "locator_id": "returned-purse"
+        },
+        {
+          "document_id": "equip-debrief-apollo11",
+          "locator_id": "equipment-jettison"
+        }
+      ],
+      "consequence": "Exclude this returned DAC and documented returned accessories from site leftovers. Do not use the debriefing's singular camera wording to classify every camera type.",
+      "status": "resolved_exclusion"
+    },
+    {
+      "id": "equip-plss-versus-ops",
+      "topic": "Discarded PLSS versus retained Oxygen Purge System",
+      "statement": "List D marks the two PLSS/EVCS assemblies offloaded while retaining the two OPS units on the ascent cabin floor. A complete PLSS-plus-OPS training or museum assembly is not automatically a correct discarded-backpack model.",
+      "source_evidence": [
+        {
+          "document_id": "equip-stowage-apollo11",
+          "locator_id": "plss-ops-tv-offload"
+        },
+        {
+          "document_id": "equip-debrief-apollo11",
+          "locator_id": "equipment-jettison"
+        }
+      ],
+      "consequence": "Model component separation only after configuration verification; do not attach OPS top packs to discarded PLSS by default.",
+      "status": "classification_caution"
+    },
+    {
+      "id": "equip-typical-tools-versus-flight-parts",
+      "topic": "Tool catalog substitutions versus flown article precision",
+      "statement": "Apollo 11 Table 2 explicitly marks some part numbers or weights as typical-hardware substitutions rather than measurements of this mission's flight hardware.",
+      "source_evidence": [
+        {
+          "document_id": "equip-tools-jsc-23454",
+          "locator_id": "apollo11-table"
+        },
+        {
+          "document_id": "equip-stowage-apollo11",
+          "locator_id": "tripod-tools"
+        }
+      ],
+      "consequence": "Preserve the asterisk qualification and cross-check mission part/revision identifiers before claiming precise flight-artifact geometry.",
+      "status": "classification_caution"
+    }
+  ],
+  "artifact_families": [
+    {
+      "id": "eagle",
+      "title": "Eagle / LM-5, landing gear and exposed structure",
+      "document_ids": [
+        "lm-lm5-structures-handout",
+        "lm-nasa-tn-d-6850",
+        "lm-ldw280-54000-b-s3-f1",
+        "lm-purdue-lm5-handbook"
+      ],
+      "disposition_evidence": "Current mission registry distinguishes landed vehicle, departed ascent stage and remaining descent stage.",
+      "coverage": "partial: assembly documentation and selected engineering sheets; exact released flight configuration unresolved",
+      "next_work": "Trace LM-5 part/dash/revision effectivity and reconcile footpad definition before modifying dimensions; derive landed strut strokes separately.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "lrrr",
+      "title": "Laser Ranging Retroreflector",
+      "document_ids": [
+        "science-easep-mt01",
+        "science-mccullough-sp282",
+        "science-thermal-d6738",
+        "science-easep-crew",
+        "science-apollo11-sp214"
+      ],
+      "disposition_evidence": "Deployed Apollo 11 hardware; already represented in mission registry.",
+      "coverage": "partial: dimensional envelope, construction and flight-hardware identification; aperture pitch and support coordinates unknown",
+      "next_work": "Reconcile panel stock, finished structure, cavity and pallet boundaries; create a separately versioned mesh and a new comparison without overwriting B008.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "psep",
+      "title": "Passive Seismic Experiment Package",
+      "document_ids": [
+        "science-easep-mt01",
+        "science-thermal-d6738",
+        "science-easep-crew",
+        "science-apollo11-sp214"
+      ],
+      "disposition_evidence": "Deployed Apollo 11 hardware; already represented in mission registry.",
+      "coverage": "partial: central-station, sensor/shroud and solar-panel specifications; variant and contact geometry incomplete",
+      "next_work": "Keep six individual panels distinct from two deployed wings; reconcile qualification/training hardware and angle-caption discrepancy.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "lunar-tv",
+      "title": "Monochrome TV camera, lenses, tripod and cable",
+      "document_ids": [
+        "equip-tv-manual-1968",
+        "equip-stowage-apollo11",
+        "lm-lm5-structures-handout",
+        "equip-debrief-apollo11"
+      ],
+      "disposition_evidence": "Lunar TV offload in List D; camera already represented at mapped deployed position.",
+      "coverage": "partial: body/lens outlines and part crosswalk; tripod dimensions and cable route unresolved",
+      "next_work": "Use 607R962, flown wide/day lens parts, tripod LDW340-55500-1 and bracket LDW340-55454-1-1; do not adopt all generic manual accessories.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "flag",
+      "title": "US flag, staff, crossbar and stowage hardware",
+      "document_ids": [
+        "equip-flag-nasa-cr-188251",
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "Flag left at site; current history retains reported toppling with later pose unknown.",
+      "coverage": "partial: nominal fabric and mechanism evidence; appendix drawing Apollo 11 applicability unresolved",
+      "next_work": "Find applicable preflight assembly revision; distinguish unfolded 3 by 5 ft fabric from bunched visible dimensions and support exposure.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "still-cameras",
+      "title": "70 mm camera bodies, lenses and film magazines",
+      "document_ids": [
+        "equip-stowage-apollo11",
+        "equip-debrief-apollo11"
+      ],
+      "disposition_evidence": "Lists name two LM bodies for offload and magazines for return; actual body/count/location reconciliation remains incomplete.",
+      "coverage": "inventory evidence only; no new dimensioned body model in this pass",
+      "next_work": "Crosswalk each body/lens/magazine and corroborate disposal independently; leave unlocated items without coordinates.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "closeup-camera",
+      "title": "Apollo Lunar Surface Close-up Camera and cassette",
+      "document_ids": [
+        "lm-lm5-structures-handout",
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "2501-122 camera listed offloaded; 2501-120 cassette transferred for return.",
+      "coverage": "partial: stow/deploy topology and planned item disposition",
+      "next_work": "Verify actual body disposal, final location and component dimensions; do not return the whole body in the model merely because film returned.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "geology-tools",
+      "title": "Sampling tools and containers",
+      "document_ids": [
+        "equip-tools-jsc-23454",
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "Mission lists separate offloaded tools from returned loaded sample containers.",
+      "coverage": "partial: mission tool table and dimensioned examples; several catalog entries use typical hardware",
+      "next_work": "Preserve starred substitutions; identify early Apollo 11 tool variants and distinguish carried, used, discarded and returned components.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "life-support-discards",
+      "title": "PLSS, overshoes, canisters and stowage pieces",
+      "document_ids": [
+        "equip-stowage-apollo11",
+        "equip-debrief-apollo11"
+      ],
+      "disposition_evidence": "Crew confirms PLSS and LiOH jettison; List D distinguishes offloaded PLSS from OPS on the ascent cabin floor.",
+      "coverage": "partial inventory; no mission-specific detailed mesh or surveyed discard locations",
+      "next_work": "Resolve component separation before adding backpacks; reconcile overshoes and small jettisoned parts individually.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "mesa-and-packaging",
+      "title": "MESA, equipment bay door, brackets, packaging and conveyor",
+      "document_ids": [
+        "lm-lm5-structures-handout",
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "LM-5 training configurations and mission inventory; each deployed or discarded state needs flight evidence.",
+      "coverage": "partial assembly coverage",
+      "next_work": "Establish dimensions and actual flight states; an illustrated erectable S-band antenna does not establish Apollo 11 deployment.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "solar-wind-apparatus",
+      "title": "Solar Wind Composition experiment collector and support",
+      "document_ids": [
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "List E records collection material transferred to CM; support disposition not resolved in this survey.",
+      "coverage": "gap: dedicated hardware drawings and support disposition",
+      "next_work": "Separate returned collection foil/material from stand and staff; obtain applicable drawings and actual-disposition evidence.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "commemorative-items",
+      "title": "Plaque and small commemorative artifacts",
+      "document_ids": [],
+      "disposition_evidence": "Not audited in this engineering-source increment.",
+      "coverage": "gap: item-level sources, dimensions and attachment/disposition",
+      "next_work": "Build individual evidence records before adding meshes or claiming exhaustive site inventory.",
+      "new_geometry_in_this_increment": false
+    },
+    {
+      "id": "returned-dac",
+      "title": "Returned 16 mm data-acquisition camera and related Eagle artifacts",
+      "document_ids": [
+        "equip-returned-eagle",
+        "equip-stowage-apollo11"
+      ],
+      "disposition_evidence": "Confirmed returned DAC SEB33100100-206 serial 1035 and documented accessories.",
+      "coverage": "resolved exclusion from surface leftovers; not a full inventory of all returned equipment",
+      "next_work": "Keep as a negative inventory control; scene inclusion would require a historical stowed/used state before return, not a modern surface discard.",
+      "new_geometry_in_this_increment": false
+    }
+  ],
+  "modeling_priority": [
+    "lrrr",
+    "lunar-tv",
+    "psep",
+    "eagle"
+  ],
+  "next_acceptance_requirements": [
+    "Establish mission, part, revision and historical state before adopting a dimension.",
+    "Link every new mesh parameter to document/locator, measurement definition, original units, evidence class and uncertainty or explicit unknown.",
+    "Update the assumptions register for adopted physical parameters, with implementation and applicable checks.",
+    "Retain the B008 baseline; declare a new case or version for changed geometry and record evidence shared with the baseline.",
+    "Reserve independent observations before fitting; distinguish implementation verification, engineering constraints and observational validation.",
+    "Keep unlocated objects without invented surface coordinates; retain returned hardware as inventory exclusions."
+  ]
+}

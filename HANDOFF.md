@@ -2,6 +2,10 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Apollo 11 engineering archives
+
+The next reconstruction input is an [engineering source register](data/engineering/apollo11/registry.json) and [visitor guide](docs/apollo11-engineering.html). Original manufacturing drawings and mission-specific manuals are distinguished from training illustrations, later revisions and uninspected holdings. Source hashes, exact pages, candidate dimensions, inventory exclusions and unresolved conflicts are recorded without changing the model or B008 baseline. Start with the [engineering handoff](docs/handoffs/2026-12-12-apollo11-engineering.md).
+
 ## Apollo 11 photographic diagnostic
 
 The next measurable increment is [B008’s reflector comparison](docs/apollo11-photographic.html): retained primary NASA bytes, prospective feature roles, an explicitly amended alignment for an obscured corner, actual production-geometry projection and pixel residuals. This is a conditional same-image diagnostic with missing observations and unquantified physical uncertainty. The baseline geometry is preserved. Start with the [photographic handoff](docs/handoffs/2026-12-12-apollo11-photographic.md), [protocol](docs/apollo11-photographic-protocol.md) and [machine-readable result](benchmarks/results/2026-12-12-apollo11-photo.json).
