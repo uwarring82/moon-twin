@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeled surface gauges · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="apollo11-surface-gauges.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/apollo11.html">Apollo 11</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Modeled surface gauges</h1><p>Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays.</p><p>This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="apollo11-surface-gauges.json">Structured records</a> · <a href="apollo11-surface-gauges.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#a11-argon-not-ambient-pressure">Argon momentum flux is not measured ambient pressure</a> <a href="#a11-temperature-accuracy-unknown">Surface temperature has no demonstrated local accuracy</a></nav>
+<section id="a11-argon-not-ambient-pressure"><h2>Argon momentum flux is not measured ambient pressure</h2><p>The argon gauge reports equivalent surface momentum flux under a stationary local-column assumption with illustrative inventory. It is not an ambient pressure measurement at Eagle; comparison with LADEE spacecraft number density requires a transport model.</p>
+<p><strong>computed</strong> · accuracy-indeterminate</p>
+<div id="a11-argon-not-ambient-pressure-scope"><h3>Applicability</h3><p>Model definition and calibration status at the inspected revision; it does not report a real-time pressure value.</p>
+<p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Local inventory and transport are uncalibrated; physical accuracy remains unknown.</p>
+<h3>Limitations</h3><ul><li>Surface momentum flux and spacecraft number density are different observables.</li><li>A small regression tolerance on model scaling is not a pressure error bar.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-argon-not-ambient-pressure-evidence-1"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/5/scope</code></p>
+<blockquote>Stationary local column p = f N m g, with illustrative inventory N = 1e14 m^-2</blockquote>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+<div id="a11-argon-not-ambient-pressure-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/5/physical_accuracy_missing_reason</code></p>
+<blockquote>Surface momentum flux and spacecraft number density are different quantities; transport and local inventory are not calibrated.</blockquote>
+<p>Underlying sources: <a href="https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html">ladee-nms</a> · <a href="https://doi.org/10.1002/2015GL064120">argon</a></p>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+<div id="a11-argon-not-ambient-pressure-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html">docs/assumptions.html</a><br>text: <code>(whole text)</code></p>
+<blockquote>The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.</blockquote>
+<p>Underlying sources: <a href="https://doi.org/10.1002/2015GL064120">argon</a></p>
+<details><summary>Byte identity</summary><code>b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde</code></details></div>
+</div></section>
+<section id="a11-temperature-accuracy-unknown"><h2>Surface temperature has no demonstrated local accuracy</h2><p>The surface-temperature gauge is an uncalibrated model. No Diviner product has yet been fitted or independently used to validate its temperature accuracy; numerical convergence checks do not supply that accuracy.</p>
+<p><strong>illustrative</strong> · accuracy-indeterminate</p>
+<div id="a11-temperature-accuracy-unknown-scope"><h3>Applicability</h3><p>Calibration status of the current single-capacitance model; the selected UTC controls a simulation, not an in situ thermometer.</p>
+<p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Physical temperature accuracy is unknown; no measured error bar is assigned.</p>
+<h3>Limitations</h3><ul><li>A valid Diviner comparison must match instrument channel, footprint, geometry and time.</li><li>Numerical sensitivity and physical measurement accuracy are separate assessments.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-temperature-accuracy-unknown-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/4/physical_accuracy_missing_reason</code></p>
+<blockquote>No Diviner product has yet been fitted or independently validated; the numerical tolerances do not describe measurement accuracy.</blockquote>
+<p>Underlying sources: <a href="https://pds-geosciences.wustl.edu/missions/lro/diviner.htm">diviner</a></p>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+<div id="a11-temperature-accuracy-unknown-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/4/observation_operator</code></p>
+<blockquote>Future: radiance per instrument channel integrated over actual footprint, geometry and time</blockquote>
+<p>Underlying sources: <a href="https://pds-geosciences.wustl.edu/missions/lro/diviner.htm">diviner</a></p>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+<div id="a11-temperature-accuracy-unknown-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/4/status</code></p>
+<blockquote>uncalibrated-model</blockquote>
+<details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

@@ -276,6 +276,12 @@
           "@id": "data/environment/weather-demo.js"
         },
         {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
           "@id": "data/metadata/assumptions.json"
         },
         {
@@ -438,10 +444,16 @@
           "@id": "docs/handoffs/2026-12-12-combined-science-integration.md"
         },
         {
+          "@id": "docs/handoffs/2026-12-12-knowledge-access.md"
+        },
+        {
           "@id": "docs/handoffs/2026-12-12-science-fair-observations.md"
         },
         {
           "@id": "docs/handoffs/2026-12-12-welcome-and-apollo11.md"
+        },
+        {
+          "@id": "docs/knowledge-access.md"
         },
         {
           "@id": "docs/lunar-weather.md"
@@ -478,6 +490,9 @@
         },
         {
           "@id": "docs/terrain.png"
+        },
+        {
+          "@id": "evals/knowledge-qa.jsonl"
         },
         {
           "@id": "explorer/assets/CREDITS.milchstrasse.txt"
@@ -627,6 +642,81 @@
           "@id": "index.html"
         },
         {
+          "@id": "knowledge/context.jsonld"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-eagle.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-eagle.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-eagle.md"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-flag.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-flag.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-flag.md"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-observations.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-observations.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-observations.md"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-surface-gauges.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-surface-gauges.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-surface-gauges.md"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-terrain.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-terrain.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-terrain.md"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-validation.html"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-validation.json"
+        },
+        {
+          "@id": "knowledge/entities/apollo11-validation.md"
+        },
+        {
+          "@id": "knowledge/graph.jsonld"
+        },
+        {
+          "@id": "knowledge/index.html"
+        },
+        {
+          "@id": "knowledge/manifest.json"
+        },
+        {
+          "@id": "knowledge/search-index.json"
+        },
+        {
+          "@id": "knowledge/vocabulary.html"
+        },
+        {
+          "@id": "llms.txt"
+        },
+        {
           "@id": "lunar_weather.py"
         },
         {
@@ -639,13 +729,22 @@
           "@id": "schemas/inventory.schema.json"
         },
         {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
           "@id": "schemas/sources.schema.json"
         },
         {
           "@id": "site.css"
         },
         {
+          "@id": "sitemap.xml"
+        },
+        {
           "@id": "surface.html"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
         },
         {
           "@id": "tools/build_metadata.py"
@@ -685,6 +784,12 @@
         },
         {
           "@id": "tools/check_horizons.mjs"
+        },
+        {
+          "@id": "tools/check_knowledge.py"
+        },
+        {
+          "@id": "tools/check_knowledge_query.py"
         },
         {
           "@id": "tools/check_metadata.py"
@@ -754,6 +859,9 @@
         },
         {
           "@id": "tools/prepare_eagle_model.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
         },
         {
           "@id": "tools/record_tour.mjs"
@@ -1223,6 +1331,9 @@
           "@id": "https://en.wikipedia.org/wiki/Luna_16"
         },
         {
+          "@id": "https://arxiv.org/abs/2005.11401"
+        },
+        {
           "@id": "https://cdaweb.gsfc.nasa.gov/"
         },
         {
@@ -1292,6 +1403,9 @@
           "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27"
         },
         {
+          "@id": "https://github.com/uwarring82/moon-twin/issues/11"
+        },
+        {
           "@id": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1D00.xsd"
         },
         {
@@ -1305,6 +1419,9 @@
         },
         {
           "@id": "https://cesium.com/platform/cesium-ion/content/cesium-moon/"
+        },
+        {
+          "@id": "https://arxiv.org/abs/2404.16130"
         },
         {
           "@id": "http://www.lroc.asu.edu/featured_sites/lroc_features/Apollo%2011/feature_highlights"
@@ -1631,6 +1748,12 @@
           "@id": "https://github.com/uwarring82/moon-twin/commit/0ef5c03b8dd4604888a7908ee862e5d2db1818a3"
         },
         {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "@id": "https://llmstxt.org/"
+        },
+        {
           "@id": "https://hdl.handle.net/20.500.11753/678"
         },
         {
@@ -1671,6 +1794,12 @@
         },
         {
           "@id": "https://uwarring82.github.io/moon-twin/atlas.html"
+        },
+        {
+          "@id": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "https://modelcontextprotocol.io/specification/latest/server/resources"
         },
         {
           "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO"
@@ -1913,6 +2042,9 @@
           "@id": "https://science.nasa.gov/mission/pioneer-2/"
         },
         {
+          "@id": "https://www.researchobject.org/ro-crate/"
+        },
+        {
           "@id": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf"
         },
         {
@@ -2021,6 +2153,9 @@
           "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a12/as12psr.pdf"
         },
         {
+          "@id": "https://www.w3.org/TR/json-ld11/"
+        },
+        {
           "@id": "https://doi.org/10.1038/sdata.2016.18"
         },
         {
@@ -2084,6 +2219,9 @@
           "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27399%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27"
         },
         {
+          "@id": "https://arxiv.org/abs/2403.10131"
+        },
+        {
           "@id": "https://en.wikipedia.org/wiki/Apollo_11"
         },
         {
@@ -2142,6 +2280,9 @@
         },
         {
           "@id": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv?time%3E%3D2025-03-01&time%3C2025-04-01"
+        },
+        {
+          "@id": "https://modelcontextprotocol.io/specification/latest/server/tools"
         },
         {
           "@id": "https://physics.nist.gov/cuu/Constants/"
@@ -2301,9 +2442,9 @@
       "@type": "File",
       "name": ".github/workflows/publish.yml",
       "encodingFormat": "application/yaml",
-      "contentSize": "3071",
+      "contentSize": "3223",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-5049648d69816466aeb2cf88b584af60e4cd928c73aca178901d6e86f31f7be6"
+        "@id": "#sha256-28a4f7088b22be2e975d1f463ee5a620acc876ccfa16c85ea34319ffb34f9fb9"
       }
     },
     {
@@ -2341,9 +2482,9 @@
       "@type": "File",
       "name": "HANDOFF.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "9962",
+      "contentSize": "10501",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-c7f2fcc2fe5aaf1e7b8a391eb0b22be554402d4cea99939b10ef7562fdc9aaf7"
+        "@id": "#sha256-814a8089b720d63a933d4be1f25cbd24ca20d735cf5c6f44057684e914677769"
       }
     },
     {
@@ -2351,9 +2492,9 @@
       "@type": "File",
       "name": "README.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "14814",
+      "contentSize": "15305",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-2a21435d7090e48e347241de0baa98edd279fa8c952cdf1ddc1bf10a08954a1f"
+        "@id": "#sha256-b7523b92d0bed9bf31fd1320cf22b85050f5b6f96184b238f15333420247b686"
       }
     },
     {
@@ -2753,6 +2894,9 @@
       "isBasedOn": [
         {
           "@id": "benchmarks/fixtures/apollo11-photographs/v1/manifest.json"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
         }
       ]
     },
@@ -4365,13 +4509,87 @@
       "isBasedOn": []
     },
     {
+      "@id": "data/knowledge/apollo11.json",
+      "@type": "File",
+      "name": "data/knowledge/apollo11.json",
+      "encodingFormat": "application/json",
+      "contentSize": "64227",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-e0cd494c9fac8aedcd72b1c7f0a31951d0aa4239219da35bddb64783446f51d4"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        }
+      ]
+    },
+    {
+      "@id": "data/knowledge/context.jsonld",
+      "@type": "File",
+      "name": "data/knowledge/context.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "2307",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d9adbc1ed2ffc7b473d0d806e544346c3351e6b883c8e675f51428343b9e991b"
+      },
+      "isBasedOn": []
+    },
+    {
       "@id": "data/metadata/assumptions.json",
       "@type": "File",
       "name": "data/metadata/assumptions.json",
       "encodingFormat": "application/json",
       "contentSize": "144939",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-5e7e87e72be885a84bda8b4f19590dd75129d85846c414331683640324946862"
+        "@id": "#sha256-3b68f2e009dc44053434dea1d78bea2dff8700ab42a371de49d210c5b5ab1935"
       }
     },
     {
@@ -4379,9 +4597,9 @@
       "@type": "File",
       "name": "data/metadata/inventory.json",
       "encodingFormat": "application/json",
-      "contentSize": "418028",
+      "contentSize": "622667",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-bc68580ea3506aced160a6c76c48c3eef9c154e530e02e7de19da2a9d5518d75"
+        "@id": "#sha256-c70c020bc5d5860f2040c273a7152abfa83547e5f6b703a40dc45fa93666d002"
       }
     },
     {
@@ -4399,9 +4617,9 @@
       "@type": "File",
       "name": "data/metadata/sources.json",
       "encodingFormat": "application/json",
-      "contentSize": "866981",
+      "contentSize": "881563",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-8752768ddec1f6a8167caa16ef621a58c8cacc227af2ba1173d97d4b0f0efc18"
+        "@id": "#sha256-0c034d3b58be9fda33f7fecf5af3ad29eade796689971611054d88ed7cf13778"
       }
     },
     {
@@ -5855,7 +6073,32 @@
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a"
       },
-      "isBasedOn": []
+      "isBasedOn": [
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        }
+      ]
     },
     {
       "@id": "docs/apollo11-boot-observation.webp",
@@ -6067,6 +6310,16 @@
       }
     },
     {
+      "@id": "docs/handoffs/2026-12-12-knowledge-access.md",
+      "@type": "File",
+      "name": "docs/handoffs/2026-12-12-knowledge-access.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "3607",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-ddfbc4560d4c7f64cd88bde22006c28eedc30c43356a8ce076a093042f94d6a9"
+      }
+    },
+    {
       "@id": "docs/handoffs/2026-12-12-science-fair-observations.md",
       "@type": "File",
       "name": "docs/handoffs/2026-12-12-science-fair-observations.md",
@@ -6084,6 +6337,16 @@
       "contentSize": "4097",
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-c4500e7bcb3384458dbe936c5c9ad466c04197e4acf4046c23e8118457b68a58"
+      }
+    },
+    {
+      "@id": "docs/knowledge-access.md",
+      "@type": "File",
+      "name": "docs/knowledge-access.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "9957",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc"
       }
     },
     {
@@ -6218,6 +6481,17 @@
       "license": {
         "@id": "docs/reuse.html"
       }
+    },
+    {
+      "@id": "evals/knowledge-qa.jsonl",
+      "@type": "File",
+      "name": "evals/knowledge-qa.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "6543",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-01d6474fb6a7e0f376a9b61791ae9a931442ede1cc816485fc49c805ed9136e2"
+      },
+      "isBasedOn": []
     },
     {
       "@id": "explorer/assets/CREDITS.milchstrasse.txt",
@@ -6958,9 +7232,3115 @@
       "@type": "File",
       "name": "index.html",
       "encodingFormat": "text/html",
-      "contentSize": "11546",
+      "contentSize": "11876",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-816c0bc263e12b2536bc50cd57cfb43ff47457f0ce2a58abd33cbc5b8111c699"
+        "@id": "#sha256-b16575e4298dc1f8469b96b84343e9ca6e296080bf2fafd6b9ceed54c1dd50ed"
+      }
+    },
+    {
+      "@id": "knowledge/context.jsonld",
+      "@type": "File",
+      "name": "knowledge/context.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "2307",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d9adbc1ed2ffc7b473d0d806e544346c3351e6b883c8e675f51428343b9e991b"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-eagle.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-eagle.html",
+      "encodingFormat": "text/html",
+      "contentSize": "11019",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-e44fe229a7c7f5c0e5b1380846055c4578eeb3dfd8cd1d571b3f26709c2dd62e"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-eagle.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-eagle.json",
+      "encodingFormat": "application/json",
+      "contentSize": "12884",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-ecb613d36a82c55fab1afc2eb1ecf55699fbf3fb06e6f4ffb685ed56e0161a59"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-eagle.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-eagle.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7647",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-ecea6db49b99eef1db222a2a904bf6598a5d02de9a54438f68b467ebc00c1e93"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-flag.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-flag.html",
+      "encodingFormat": "text/html",
+      "contentSize": "10655",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-0f387793f631f6c843630908e6378de6a37af88dc55b6b5bfc601ac5c1eb9fb0"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-flag.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-flag.json",
+      "encodingFormat": "application/json",
+      "contentSize": "12715",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-8404077850f76e2afacf78fe5580caed680512255bd99eb9a0ac8cef12f8c94d"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-flag.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-flag.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7586",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-0027110d61649801af622eaf81195f3c5c7246763e1534e701aab134a729d51e"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-observations.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-observations.html",
+      "encodingFormat": "text/html",
+      "contentSize": "15128",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-f8682ecd35ee43dcc57439bf41564bf3aee24979d6a4b668fc35e9db4dee4ede"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-observations.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-observations.json",
+      "encodingFormat": "application/json",
+      "contentSize": "19102",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-5b2b43752b507d9356524397bf04b1eeef928c2a856abcc3b29c1e676f46b733"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-observations.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-observations.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "11227",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-c5083f3c468788da5ef9f01efd9b908ad69fcf22bc722eac9f537ef251a14a6c"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-surface-gauges.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-surface-gauges.html",
+      "encodingFormat": "text/html",
+      "contentSize": "8461",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-c45fc2d19dbc15c2549bbe078f4a57d035b7c521d3ec5f564fa1d345bb1e2244"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-surface-gauges.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-surface-gauges.json",
+      "encodingFormat": "application/json",
+      "contentSize": "9642",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-070536783a3b0fa841a51b69eb34bfbd0044ff44111b708e70b481f13555842a"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-surface-gauges.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-surface-gauges.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "5576",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d8738b5e26b7caf5b7433448c67d3e36a475b1a131f63b3e9be3f69348366c6d"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-terrain.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-terrain.html",
+      "encodingFormat": "text/html",
+      "contentSize": "15158",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-e3a1b87be36b2c6b7b0ed8bd755c35907412e5b05a1f13c3811afc25f161ad14"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-terrain.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-terrain.json",
+      "encodingFormat": "application/json",
+      "contentSize": "19768",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-af71c2fe5f0e4e2f0e53df9c4225a3c0eda8dbb8ffa4ad8c43cb970770543fae"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-terrain.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-terrain.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "11144",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-b1ccc93c40af88fd492a829a3311215a578274a1922e0da3622a117f09fd22fa"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-validation.html",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-validation.html",
+      "encodingFormat": "text/html",
+      "contentSize": "15994",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-91f44833450cba873937d04c47ac0b378a7f2e91312ea9e96d5333fdf70e165c"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-validation.json",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-validation.json",
+      "encodingFormat": "application/json",
+      "contentSize": "19909",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d5eb28e30c4da6956ca19b88d54642c086b2b388d9bf53792bb887082db93512"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/entities/apollo11-validation.md",
+      "@type": "File",
+      "name": "knowledge/entities/apollo11-validation.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "11693",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d1a16a5be554b273c81642affd8b3a582efa7e7cf7898d80ff52b046161ac2d1"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/graph.jsonld",
+      "@type": "File",
+      "name": "knowledge/graph.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "127978",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-07d30f85a5f6ce43a146396d44fc9cf3ebb10b815c8389f037aea0ef776d4ad1"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/index.html",
+      "@type": "File",
+      "name": "knowledge/index.html",
+      "encodingFormat": "text/html",
+      "contentSize": "4645",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-c24c9ff321150031cda176dbad4f1edb0111fd4a4b8270941e71b8fc57be74bc"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://github.com/uwarring82/moon-twin/issues/11"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/manifest.json",
+      "@type": "File",
+      "name": "knowledge/manifest.json",
+      "encodingFormat": "application/json",
+      "contentSize": "11340",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-1494faf348610f3b8e88bda91bc56f416f53c9a062bbb0a9c82e27d58b005881"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/search-index.json",
+      "@type": "File",
+      "name": "knowledge/search-index.json",
+      "encodingFormat": "application/json",
+      "contentSize": "89846",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-84600472acc3189ab263e174dd0e62ad7c29267d503ff47a751b963f6ed7164c"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "knowledge/vocabulary.html",
+      "@type": "File",
+      "name": "knowledge/vocabulary.html",
+      "encodingFormat": "text/html",
+      "contentSize": "4756",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-0cd0f2ad95738947db9beb5d6a5055dd868d9fc6a58bd85e8d6c8a7f2f5b3f83"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
+      "@id": "llms.txt",
+      "@type": "File",
+      "name": "llms.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": "3051",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-185197858d28d2cd9e838ea9ef228358864c039aae1dd65c215855204ad38aaa"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://uwarring82.github.io/moon-twin/docs/model-guide.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
       }
     },
     {
@@ -7010,6 +10390,16 @@
       }
     },
     {
+      "@id": "schemas/knowledge-claim.schema.json",
+      "@type": "File",
+      "name": "schemas/knowledge-claim.schema.json",
+      "encodingFormat": "application/json",
+      "contentSize": "6922",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-5e6cde6155adf803b805f7e7b8362711137067c1b5669519dfe3a121a0ea297c"
+      }
+    },
+    {
       "@id": "schemas/sources.schema.json",
       "@type": "File",
       "name": "schemas/sources.schema.json",
@@ -7030,6 +10420,136 @@
       }
     },
     {
+      "@id": "sitemap.xml",
+      "@type": "File",
+      "name": "sitemap.xml",
+      "encodingFormat": "application/xml",
+      "contentSize": "1243",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-94c2119ba764a45960e687ae29f1c4934e68dc2259d35d34feeb5cfb631b8c0d"
+      },
+      "isBasedOn": [
+        {
+          "@id": "benchmarks/README.md"
+        },
+        {
+          "@id": "benchmarks/cases/B002.json"
+        },
+        {
+          "@id": "benchmarks/cases/B008.json"
+        },
+        {
+          "@id": "data/environment/streams.json"
+        },
+        {
+          "@id": "data/knowledge/apollo11.json"
+        },
+        {
+          "@id": "data/knowledge/context.jsonld"
+        },
+        {
+          "@id": "data/missions/artifacts.json"
+        },
+        {
+          "@id": "data/sources.tsv"
+        },
+        {
+          "@id": "data/terrain/grids.json"
+        },
+        {
+          "@id": "data/validation/plan.json"
+        },
+        {
+          "@id": "docs/assumptions.html"
+        },
+        {
+          "@id": "docs/model-guide.html"
+        },
+        {
+          "@id": "docs/observation-streams.md"
+        },
+        {
+          "@id": "docs/terrain.md"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://doi.org/10.1002/2015GL064120"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://ntrs.nasa.gov/citations/19700014995"
+        },
+        {
+          "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl"
+        },
+        {
+          "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "@id": "https://pgda.gsfc.nasa.gov/products/67"
+        },
+        {
+          "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+        },
+        {
+          "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+        },
+        {
+          "@id": "https://uwarring82.github.io/moon-twin/docs/apollo11.html"
+        },
+        {
+          "@id": "https://uwarring82.github.io/moon-twin/docs/model-guide.html"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+        },
+        {
+          "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+        },
+        {
+          "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html"
+        },
+        {
+          "@id": "https://www.spaceweather.gov/products/solar-wind"
+        },
+        {
+          "@id": "schemas/knowledge-claim.schema.json"
+        },
+        {
+          "@id": "tools/build_knowledge.py"
+        },
+        {
+          "@id": "tools/build_metadata.py"
+        },
+        {
+          "@id": "tools/check_fair.py"
+        },
+        {
+          "@id": "tools/query_knowledge.py"
+        }
+      ],
+      "usageInfo": "Existing component terms apply; no general downstream licence is inferred.",
+      "license": {
+        "@id": "docs/reuse.html"
+      }
+    },
+    {
       "@id": "surface.html",
       "@type": [
         "File",
@@ -7044,6 +10564,19 @@
       "codeRepository": "https://github.com/uwarring82/moon-twin"
     },
     {
+      "@id": "tools/build_knowledge.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/build_knowledge.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "28489",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-418550953da5c978e10c66b6562beee1546c63d96a7074e8c6f159699bf39add"
+      }
+    },
+    {
       "@id": "tools/build_metadata.py",
       "@type": [
         "File",
@@ -7051,9 +10584,9 @@
       ],
       "name": "tools/build_metadata.py",
       "encodingFormat": "text/x-python",
-      "contentSize": "50866",
+      "contentSize": "52844",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630"
+        "@id": "#sha256-91858a94908561d573e7a01ff772bd905c024719b47dd338c793e913ccaaa80a"
       }
     },
     {
@@ -7213,6 +10746,32 @@
       }
     },
     {
+      "@id": "tools/check_knowledge.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/check_knowledge.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "7740",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-0943a9211ef0a99440676c5a2fc26a27387ca23ada6accef0320fcb418fcfa68"
+      }
+    },
+    {
+      "@id": "tools/check_knowledge_query.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/check_knowledge_query.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "12852",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-09440542434286bfe4bb9792d492158659877424dd8e66b758d13f038e58459b"
+      }
+    },
+    {
       "@id": "tools/check_metadata.py",
       "@type": [
         "File",
@@ -7298,9 +10857,9 @@
       ],
       "name": "tools/check_publication.py",
       "encodingFormat": "text/x-python",
-      "contentSize": "3674",
+      "contentSize": "3758",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-f62436b01203dbd7d1b299a80c69aae18a95e9f905d7bd622b8c8a4efc7b91e2"
+        "@id": "#sha256-ba23bebb032355011a5c83a2431dfb23313ad003ec70f9c5d3424ee0e7f08637"
       }
     },
     {
@@ -7512,6 +11071,19 @@
       }
     },
     {
+      "@id": "tools/query_knowledge.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/query_knowledge.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "14744",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-f2ba1bb4be379e32a72099244c8431bd56c412b4c5d66869a894944bd5b3a1b8"
+      }
+    },
+    {
       "@id": "tools/record_tour.mjs",
       "@type": [
         "File",
@@ -7532,9 +11104,9 @@
       ],
       "name": "tools/smoke_browser.mjs",
       "encodingFormat": "text/javascript",
-      "contentSize": "33762",
+      "contentSize": "35447",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-ae6bfd188dafe8263a7b5e8ea6a4d9973fb0418473e985f8e3c4a42f6997420d"
+        "@id": "#sha256-29e2e19de938dd14afebd9a8eb6a66a8ff73b21a2de1b9a86a26d84bba7e426b"
       }
     },
     {
@@ -7935,12 +11507,28 @@
       "http://spdx.org/rdf/terms#checksumValue": "0019226cb3d99fcf702309ec8995d9ddf7f3a4f3387825eba5bdd527d49bac90"
     },
     {
+      "@id": "#sha256-0027110d61649801af622eaf81195f3c5c7246763e1534e701aab134a729d51e",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0027110d61649801af622eaf81195f3c5c7246763e1534e701aab134a729d51e"
+    },
+    {
       "@id": "#sha256-0030b0a9a009d5a3b8f29b24f263331b74fa2a4f570f1b762d029d4843b5e0f4",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "0030b0a9a009d5a3b8f29b24f263331b74fa2a4f570f1b762d029d4843b5e0f4"
+    },
+    {
+      "@id": "#sha256-01d6474fb6a7e0f376a9b61791ae9a931442ede1cc816485fc49c805ed9136e2",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "01d6474fb6a7e0f376a9b61791ae9a931442ede1cc816485fc49c805ed9136e2"
     },
     {
       "@id": "#sha256-0249b5e6bb569fa2fa75aed5dc5e2f3a0413b1dd1abbca761dab5f254bb4a058",
@@ -7991,6 +11579,22 @@
       "http://spdx.org/rdf/terms#checksumValue": "06960d351af8dfabc17665d7e2aad31c02dd7fa3bfa863edf4fa5442a787e53e"
     },
     {
+      "@id": "#sha256-070536783a3b0fa841a51b69eb34bfbd0044ff44111b708e70b481f13555842a",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "070536783a3b0fa841a51b69eb34bfbd0044ff44111b708e70b481f13555842a"
+    },
+    {
+      "@id": "#sha256-07d30f85a5f6ce43a146396d44fc9cf3ebb10b815c8389f037aea0ef776d4ad1",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "07d30f85a5f6ce43a146396d44fc9cf3ebb10b815c8389f037aea0ef776d4ad1"
+    },
+    {
       "@id": "#sha256-07d749bf5af2a100d1ac7b6673c0d9df53fc77f4dc215c813e92c692502e297c",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -8021,6 +11625,22 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    },
+    {
+      "@id": "#sha256-0943a9211ef0a99440676c5a2fc26a27387ca23ada6accef0320fcb418fcfa68",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0943a9211ef0a99440676c5a2fc26a27387ca23ada6accef0320fcb418fcfa68"
+    },
+    {
+      "@id": "#sha256-09440542434286bfe4bb9792d492158659877424dd8e66b758d13f038e58459b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "09440542434286bfe4bb9792d492158659877424dd8e66b758d13f038e58459b"
     },
     {
       "@id": "#sha256-09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
@@ -8063,12 +11683,28 @@
       "http://spdx.org/rdf/terms#checksumValue": "0bbf3ae85ec42d7725362956363317efda78194c1cab7e21e3e0fe8af4184348"
     },
     {
+      "@id": "#sha256-0c034d3b58be9fda33f7fecf5af3ad29eade796689971611054d88ed7cf13778",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0c034d3b58be9fda33f7fecf5af3ad29eade796689971611054d88ed7cf13778"
+    },
+    {
       "@id": "#sha256-0c9287063217c85b16e52dca2933ec9fb333c081c37f0636641559bd21baee10",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "0c9287063217c85b16e52dca2933ec9fb333c081c37f0636641559bd21baee10"
+    },
+    {
+      "@id": "#sha256-0cd0f2ad95738947db9beb5d6a5055dd868d9fc6a58bd85e8d6c8a7f2f5b3f83",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0cd0f2ad95738947db9beb5d6a5055dd868d9fc6a58bd85e8d6c8a7f2f5b3f83"
     },
     {
       "@id": "#sha256-0dcd92d9c198ddc7b21ba9f44d42c1e5888cef12ab0b70d87d91a89a266a63c9",
@@ -8085,6 +11721,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85"
+    },
+    {
+      "@id": "#sha256-0f387793f631f6c843630908e6378de6a37af88dc55b6b5bfc601ac5c1eb9fb0",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0f387793f631f6c843630908e6378de6a37af88dc55b6b5bfc601ac5c1eb9fb0"
     },
     {
       "@id": "#sha256-113719a9afbfe03d4547ee9db12d98255ab767dfeed11d6ca2853791ec40a8d0",
@@ -8111,6 +11755,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "13e889b5b260f078aed5d0f6bc78f0d1b5c3d1024234ea5ee4c9194924320a30"
     },
     {
+      "@id": "#sha256-1494faf348610f3b8e88bda91bc56f416f53c9a062bbb0a9c82e27d58b005881",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "1494faf348610f3b8e88bda91bc56f416f53c9a062bbb0a9c82e27d58b005881"
+    },
+    {
       "@id": "#sha256-1500e300396d33938f1c051e52b4e24233fd2fa7993724dc5a3f55a77ff16323",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -8133,6 +11785,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "1745750a3e93f6e7438f8c9b6f1ed73df25c4a0defb11372ae6d7fc6ec67f84d"
+    },
+    {
+      "@id": "#sha256-185197858d28d2cd9e838ea9ef228358864c039aae1dd65c215855204ad38aaa",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "185197858d28d2cd9e838ea9ef228358864c039aae1dd65c215855204ad38aaa"
     },
     {
       "@id": "#sha256-188cdc67ae0996023ef2d5e8300be157d7ca93aaf8e09cf25d550860e56ced4c",
@@ -8263,6 +11923,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2"
     },
     {
+      "@id": "#sha256-28a4f7088b22be2e975d1f463ee5a620acc876ccfa16c85ea34319ffb34f9fb9",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "28a4f7088b22be2e975d1f463ee5a620acc876ccfa16c85ea34319ffb34f9fb9"
+    },
+    {
       "@id": "#sha256-2955679ce59018eead1e3006b101a60ed838a3c7976d31c8d69abac8791f6337",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -8287,12 +11955,12 @@
       "http://spdx.org/rdf/terms#checksumValue": "29b756cb1aebe8b548a46391b5d0704551b4e504d99934124e26e8577f2735d1"
     },
     {
-      "@id": "#sha256-2a21435d7090e48e347241de0baa98edd279fa8c952cdf1ddc1bf10a08954a1f",
+      "@id": "#sha256-29e2e19de938dd14afebd9a8eb6a66a8ff73b21a2de1b9a86a26d84bba7e426b",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
-      "http://spdx.org/rdf/terms#checksumValue": "2a21435d7090e48e347241de0baa98edd279fa8c952cdf1ddc1bf10a08954a1f"
+      "http://spdx.org/rdf/terms#checksumValue": "29e2e19de938dd14afebd9a8eb6a66a8ff73b21a2de1b9a86a26d84bba7e426b"
     },
     {
       "@id": "#sha256-2acb9064e6243c56fe813f1b1f37f12f7a5db771ccc8dbb818922dc282e98cd5",
@@ -8423,6 +12091,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "3a11279fe2c17efad79db6fcaf54f4e9169c17bf994d878366da57a087c44ffd"
     },
     {
+      "@id": "#sha256-3b68f2e009dc44053434dea1d78bea2dff8700ab42a371de49d210c5b5ab1935",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "3b68f2e009dc44053434dea1d78bea2dff8700ab42a371de49d210c5b5ab1935"
+    },
+    {
       "@id": "#sha256-3e2c6c60d6c19d5c158f5faa4c7fe1afa2d7a9c9b3f49df8cf238b78b2e674a7",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -8437,6 +12113,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "402777d44716ea23b5cb8a2b5a65db88a8f488f2c889b6ff6a037e4611131d1f"
+    },
+    {
+      "@id": "#sha256-418550953da5c978e10c66b6562beee1546c63d96a7074e8c6f159699bf39add",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "418550953da5c978e10c66b6562beee1546c63d96a7074e8c6f159699bf39add"
     },
     {
       "@id": "#sha256-42eca95615e31a7554da643bf805c1601df2c63351e790934b81341e0a2f7b0a",
@@ -8493,14 +12177,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "4e1dcda6342c84efcbc5e02b15250ced0371c38240e2dc1d033836f54f60f65d"
-    },
-    {
-      "@id": "#sha256-5049648d69816466aeb2cf88b584af60e4cd928c73aca178901d6e86f31f7be6",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "5049648d69816466aeb2cf88b584af60e4cd928c73aca178901d6e86f31f7be6"
     },
     {
       "@id": "#sha256-50ac61ffac81bd36a075664b6afa067055b8ad90162a9c221d1c5042336407ce",
@@ -8591,6 +12267,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "56bbc4dd56cf4ccdc62ae97351837cf02a715c45e4afc9768a148b9bf2b37b47"
     },
     {
+      "@id": "#sha256-5b2b43752b507d9356524397bf04b1eeef928c2a856abcc3b29c1e676f46b733",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "5b2b43752b507d9356524397bf04b1eeef928c2a856abcc3b29c1e676f46b733"
+    },
+    {
       "@id": "#sha256-5cd178bfdca969e0c37fa474dd055a1fc29dd62335db6c3f4695be843f48eaac",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -8599,20 +12283,20 @@
       "http://spdx.org/rdf/terms#checksumValue": "5cd178bfdca969e0c37fa474dd055a1fc29dd62335db6c3f4695be843f48eaac"
     },
     {
+      "@id": "#sha256-5e6cde6155adf803b805f7e7b8362711137067c1b5669519dfe3a121a0ea297c",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "5e6cde6155adf803b805f7e7b8362711137067c1b5669519dfe3a121a0ea297c"
+    },
+    {
       "@id": "#sha256-5e747eb24f9866272b34734f0f73671b9c2ac1b4c931843b4e2fab4e7574948c",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "5e747eb24f9866272b34734f0f73671b9c2ac1b4c931843b4e2fab4e7574948c"
-    },
-    {
-      "@id": "#sha256-5e7e87e72be885a84bda8b4f19590dd75129d85846c414331683640324946862",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "5e7e87e72be885a84bda8b4f19590dd75129d85846c414331683640324946862"
     },
     {
       "@id": "#sha256-5f0e0cc15862de96d7b0aafdaf8c0ac8da2f6ceb7ac9d31e4e29fdeeb4fb83b7",
@@ -8693,14 +12377,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "62bab13bd36a05db8fbfc937bb6055b003e57d40ea111c4ae9c7dc1a0aed9600"
-    },
-    {
-      "@id": "#sha256-634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630"
     },
     {
       "@id": "#sha256-6351c85f96ce138e07964d7b4c9483dcd8a509c41746fd0762bde34e8c720410",
@@ -8999,12 +12675,12 @@
       "http://spdx.org/rdf/terms#checksumValue": "801b33d81aed5da14ad6b229c03c9caf8315cb7ca3c1b9a774f4467bf563a9ce"
     },
     {
-      "@id": "#sha256-816c0bc263e12b2536bc50cd57cfb43ff47457f0ce2a58abd33cbc5b8111c699",
+      "@id": "#sha256-814a8089b720d63a933d4be1f25cbd24ca20d735cf5c6f44057684e914677769",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
-      "http://spdx.org/rdf/terms#checksumValue": "816c0bc263e12b2536bc50cd57cfb43ff47457f0ce2a58abd33cbc5b8111c699"
+      "http://spdx.org/rdf/terms#checksumValue": "814a8089b720d63a933d4be1f25cbd24ca20d735cf5c6f44057684e914677769"
     },
     {
       "@id": "#sha256-81a42d8103f0dc3a3ee0f90b80b1e935778ecb603efcd7f71018644c4e2d49e3",
@@ -9047,6 +12723,22 @@
       "http://spdx.org/rdf/terms#checksumValue": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585"
     },
     {
+      "@id": "#sha256-8404077850f76e2afacf78fe5580caed680512255bd99eb9a0ac8cef12f8c94d",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "8404077850f76e2afacf78fe5580caed680512255bd99eb9a0ac8cef12f8c94d"
+    },
+    {
+      "@id": "#sha256-84600472acc3189ab263e174dd0e62ad7c29267d503ff47a751b963f6ed7164c",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "84600472acc3189ab263e174dd0e62ad7c29267d503ff47a751b963f6ed7164c"
+    },
+    {
       "@id": "#sha256-8646f2d413e61f0f313cd8b9f362da59e6f593ba7aa0a63562d29b8ec47b1e6a",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9061,14 +12753,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "867e1b68f2902a171a2f12e49d59f4c56bed74fc546c2469ea2bdc8212bf08cb"
-    },
-    {
-      "@id": "#sha256-8752768ddec1f6a8167caa16ef621a58c8cacc227af2ba1173d97d4b0f0efc18",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "8752768ddec1f6a8167caa16ef621a58c8cacc227af2ba1173d97d4b0f0efc18"
     },
     {
       "@id": "#sha256-87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
@@ -9199,12 +12883,44 @@
       "http://spdx.org/rdf/terms#checksumValue": "9158dac9d09ff56e227c7beee9416c6b33c9cd53709bfc07c72a4db5bed5453c"
     },
     {
+      "@id": "#sha256-91858a94908561d573e7a01ff772bd905c024719b47dd338c793e913ccaaa80a",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "91858a94908561d573e7a01ff772bd905c024719b47dd338c793e913ccaaa80a"
+    },
+    {
+      "@id": "#sha256-91f44833450cba873937d04c47ac0b378a7f2e91312ea9e96d5333fdf70e165c",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "91f44833450cba873937d04c47ac0b378a7f2e91312ea9e96d5333fdf70e165c"
+    },
+    {
+      "@id": "#sha256-920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc"
+    },
+    {
       "@id": "#sha256-94a15ddf9e8f734477f30d78f96aa40f5dd24c0d744965418c6659a8ea000c70",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "94a15ddf9e8f734477f30d78f96aa40f5dd24c0d744965418c6659a8ea000c70"
+    },
+    {
+      "@id": "#sha256-94c2119ba764a45960e687ae29f1c4934e68dc2259d35d34feeb5cfb631b8c0d",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "94c2119ba764a45960e687ae29f1c4934e68dc2259d35d34feeb5cfb631b8c0d"
     },
     {
       "@id": "#sha256-94c23b39153c6a590cf18cc1636e1bb80903b725d3b535e8bcb764435ba1c713",
@@ -9391,14 +13107,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "adba7646406740d69c739504d9a6e2a7ebbabf6e3670a1e043334bf2baefd5a8"
     },
     {
-      "@id": "#sha256-ae6bfd188dafe8263a7b5e8ea6a4d9973fb0418473e985f8e3c4a42f6997420d",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "ae6bfd188dafe8263a7b5e8ea6a4d9973fb0418473e985f8e3c4a42f6997420d"
-    },
-    {
       "@id": "#sha256-ae8116418ee8c63e94cce21ca91d75fc1629a72dca0f20750e4932836e3fff97",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9413,6 +13121,22 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "aefa95cb9239a8d0cd930ee0df55793baa0ce9fe67a2e0d353e126d6fae4078c"
+    },
+    {
+      "@id": "#sha256-af71c2fe5f0e4e2f0e53df9c4225a3c0eda8dbb8ffa4ad8c43cb970770543fae",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "af71c2fe5f0e4e2f0e53df9c4225a3c0eda8dbb8ffa4ad8c43cb970770543fae"
+    },
+    {
+      "@id": "#sha256-b16575e4298dc1f8469b96b84343e9ca6e296080bf2fafd6b9ceed54c1dd50ed",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "b16575e4298dc1f8469b96b84343e9ca6e296080bf2fafd6b9ceed54c1dd50ed"
     },
     {
       "@id": "#sha256-b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde",
@@ -9437,6 +13161,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023"
+    },
+    {
+      "@id": "#sha256-b1ccc93c40af88fd492a829a3311215a578274a1922e0da3622a117f09fd22fa",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "b1ccc93c40af88fd492a829a3311215a578274a1922e0da3622a117f09fd22fa"
     },
     {
       "@id": "#sha256-b1f63da2a1764cb17d99c73206f3448a7cb8d36d70323563a80c200ec852f767",
@@ -9487,6 +13219,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "b734c121e95f05aadcb4d7c64f76cd4a6e896be7fca59d73c34ab34502e8a816"
     },
     {
+      "@id": "#sha256-b7523b92d0bed9bf31fd1320cf22b85050f5b6f96184b238f15333420247b686",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "b7523b92d0bed9bf31fd1320cf22b85050f5b6f96184b238f15333420247b686"
+    },
+    {
       "@id": "#sha256-b7631c961e6a7c3bc0bac65d54b84988fba3fc6831cc894c744ea9886082ede9",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9511,12 +13251,12 @@
       "http://spdx.org/rdf/terms#checksumValue": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c"
     },
     {
-      "@id": "#sha256-bc68580ea3506aced160a6c76c48c3eef9c154e530e02e7de19da2a9d5518d75",
+      "@id": "#sha256-ba23bebb032355011a5c83a2431dfb23313ad003ec70f9c5d3424ee0e7f08637",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
-      "http://spdx.org/rdf/terms#checksumValue": "bc68580ea3506aced160a6c76c48c3eef9c154e530e02e7de19da2a9d5518d75"
+      "http://spdx.org/rdf/terms#checksumValue": "ba23bebb032355011a5c83a2431dfb23313ad003ec70f9c5d3424ee0e7f08637"
     },
     {
       "@id": "#sha256-bc9a59e3a832a97b5eed1b3cd53dde018e37965cfe2724db7f67aaaa78ef0b7a",
@@ -9591,6 +13331,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476"
     },
     {
+      "@id": "#sha256-c24c9ff321150031cda176dbad4f1edb0111fd4a4b8270941e71b8fc57be74bc",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "c24c9ff321150031cda176dbad4f1edb0111fd4a4b8270941e71b8fc57be74bc"
+    },
+    {
       "@id": "#sha256-c273fb056d88d13796d1598c2369dc8a02ab7bd66b1d54ec4cec26785aa7b18e",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9623,12 +13371,28 @@
       "http://spdx.org/rdf/terms#checksumValue": "c4500e7bcb3384458dbe936c5c9ad466c04197e4acf4046c23e8118457b68a58"
     },
     {
-      "@id": "#sha256-c7f2fcc2fe5aaf1e7b8a391eb0b22be554402d4cea99939b10ef7562fdc9aaf7",
+      "@id": "#sha256-c45fc2d19dbc15c2549bbe078f4a57d035b7c521d3ec5f564fa1d345bb1e2244",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
-      "http://spdx.org/rdf/terms#checksumValue": "c7f2fcc2fe5aaf1e7b8a391eb0b22be554402d4cea99939b10ef7562fdc9aaf7"
+      "http://spdx.org/rdf/terms#checksumValue": "c45fc2d19dbc15c2549bbe078f4a57d035b7c521d3ec5f564fa1d345bb1e2244"
+    },
+    {
+      "@id": "#sha256-c5083f3c468788da5ef9f01efd9b908ad69fcf22bc722eac9f537ef251a14a6c",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "c5083f3c468788da5ef9f01efd9b908ad69fcf22bc722eac9f537ef251a14a6c"
+    },
+    {
+      "@id": "#sha256-c70c020bc5d5860f2040c273a7152abfa83547e5f6b703a40dc45fa93666d002",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "c70c020bc5d5860f2040c273a7152abfa83547e5f6b703a40dc45fa93666d002"
     },
     {
       "@id": "#sha256-c82bdbf691fafdf553c5fe43a71c05ffd8bce6da54d007df9486aae615a80019",
@@ -9703,6 +13467,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "d0ab0df001c5794c780ab5b06e76bced00ea2194346c07a43aa9fdcd69480efd"
     },
     {
+      "@id": "#sha256-d1a16a5be554b273c81642affd8b3a582efa7e7cf7898d80ff52b046161ac2d1",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "d1a16a5be554b273c81642affd8b3a582efa7e7cf7898d80ff52b046161ac2d1"
+    },
+    {
       "@id": "#sha256-d23eaaa9db98bf5682f354fdef9747052b2ae1e880c4e7c22d73647eaaf6d9d9",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9751,6 +13523,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943"
     },
     {
+      "@id": "#sha256-d5eb28e30c4da6956ca19b88d54642c086b2b388d9bf53792bb887082db93512",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "d5eb28e30c4da6956ca19b88d54642c086b2b388d9bf53792bb887082db93512"
+    },
+    {
       "@id": "#sha256-d603e8cd2c351dd6feaeb42b0d92bb282d457fa75297466dc8bdb865e51a088d",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9783,6 +13563,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "d832a8ea0aedbeec0e07d597384f0d5c35cc4b3c287e1957ee6c034c32dc45ae"
     },
     {
+      "@id": "#sha256-d8738b5e26b7caf5b7433448c67d3e36a475b1a131f63b3e9be3f69348366c6d",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "d8738b5e26b7caf5b7433448c67d3e36a475b1a131f63b3e9be3f69348366c6d"
+    },
+    {
       "@id": "#sha256-d960149c222a39d6ad1fbfa9363b77fe3af93d33fb89049645090d50398f3a06",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9797,6 +13585,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "d98a610b29eb4e4ac8d3ac32a631433d0649ce9ce12455abe2497a4e4df39816"
+    },
+    {
+      "@id": "#sha256-d9adbc1ed2ffc7b473d0d806e544346c3351e6b883c8e675f51428343b9e991b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "d9adbc1ed2ffc7b473d0d806e544346c3351e6b883c8e675f51428343b9e991b"
     },
     {
       "@id": "#sha256-d9e1f2d728316d93b48108413253095742b08a9bf41a511f949260d31d24dd8a",
@@ -9847,6 +13643,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "dcd924bd3b4ecc7a303d758bd47ce75fb69df655382b32ef8d51ff3e72198ccf"
     },
     {
+      "@id": "#sha256-ddfbc4560d4c7f64cd88bde22006c28eedc30c43356a8ce076a093042f94d6a9",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "ddfbc4560d4c7f64cd88bde22006c28eedc30c43356a8ce076a093042f94d6a9"
+    },
+    {
       "@id": "#sha256-debafaf3d1547cc5d5483fa58055e7115ff821d2e0ad829a3ecd6d102ac32dca",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -9861,6 +13665,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "df4d0ab2403789aeed6c526ae3ce72bf58edb519a18c2fc88097ffb4634efa21"
+    },
+    {
+      "@id": "#sha256-e0cd494c9fac8aedcd72b1c7f0a31951d0aa4239219da35bddb64783446f51d4",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "e0cd494c9fac8aedcd72b1c7f0a31951d0aa4239219da35bddb64783446f51d4"
     },
     {
       "@id": "#sha256-e14eb0bb73a65012d662a724dd0e392798bf00a584e35e2754c75d0f83672ba0",
@@ -9895,12 +13707,28 @@
       "http://spdx.org/rdf/terms#checksumValue": "e30e8760fe106d206d249f69706b066e602d6804b29457ec2e6ad5a32596fc14"
     },
     {
+      "@id": "#sha256-e3a1b87be36b2c6b7b0ed8bd755c35907412e5b05a1f13c3811afc25f161ad14",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "e3a1b87be36b2c6b7b0ed8bd755c35907412e5b05a1f13c3811afc25f161ad14"
+    },
+    {
       "@id": "#sha256-e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661"
+    },
+    {
+      "@id": "#sha256-e44fe229a7c7f5c0e5b1380846055c4578eeb3dfd8cd1d571b3f26709c2dd62e",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "e44fe229a7c7f5c0e5b1380846055c4578eeb3dfd8cd1d571b3f26709c2dd62e"
     },
     {
       "@id": "#sha256-e55e7b74e6577233405912bc4eff4b19cafa6df7b24cf3ecd9312b56e365b3a4",
@@ -9983,6 +13811,22 @@
       "http://spdx.org/rdf/terms#checksumValue": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131"
     },
     {
+      "@id": "#sha256-ecb613d36a82c55fab1afc2eb1ecf55699fbf3fb06e6f4ffb685ed56e0161a59",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "ecb613d36a82c55fab1afc2eb1ecf55699fbf3fb06e6f4ffb685ed56e0161a59"
+    },
+    {
+      "@id": "#sha256-ecea6db49b99eef1db222a2a904bf6598a5d02de9a54438f68b467ebc00c1e93",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "ecea6db49b99eef1db222a2a904bf6598a5d02de9a54438f68b467ebc00c1e93"
+    },
+    {
       "@id": "#sha256-ed1e66487d26e6401ec7049366b78c3fa0e97f8342305ba927fc226690d9d8f9",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -10013,6 +13857,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1"
+    },
+    {
+      "@id": "#sha256-f2ba1bb4be379e32a72099244c8431bd56c412b4c5d66869a894944bd5b3a1b8",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "f2ba1bb4be379e32a72099244c8431bd56c412b4c5d66869a894944bd5b3a1b8"
     },
     {
       "@id": "#sha256-f2d7cf3228a6b23cac9e6b115ab5ef02d6445c63da03f90f92d14e97472df6b7",
@@ -10047,14 +13899,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668"
     },
     {
-      "@id": "#sha256-f62436b01203dbd7d1b299a80c69aae18a95e9f905d7bd622b8c8a4efc7b91e2",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "f62436b01203dbd7d1b299a80c69aae18a95e9f905d7bd622b8c8a4efc7b91e2"
-    },
-    {
       "@id": "#sha256-f6b449ad9ca49b7d43adfeedf9c17f6092a77587a7f63e2c1fb1092236e069a9",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -10085,6 +13929,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "f85160ab999516d599340a5712ac04a13c09c919290ff781e95c1e8d3e717fe0"
+    },
+    {
+      "@id": "#sha256-f8682ecd35ee43dcc57439bf41564bf3aee24979d6a4b668fc35e9db4dee4ede",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "f8682ecd35ee43dcc57439bf41564bf3aee24979d6a4b668fc35e9db4dee4ede"
     },
     {
       "@id": "#sha256-f93903844c5d79f60b27e3be616492febfc972e8dae30e489558b10688a7adfe",
@@ -10969,6 +14821,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://arxiv.org/abs/2005.11401",
+      "@type": "CreativeWork",
+      "name": "https://arxiv.org/abs/2005.11401",
+      "identifier": "https://arxiv.org/abs/2005.11401",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://cdaweb.gsfc.nasa.gov/",
       "@type": "CreativeWork",
       "name": "https://cdaweb.gsfc.nasa.gov/",
@@ -11130,6 +14989,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://github.com/uwarring82/moon-twin/issues/11",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/issues/11",
+      "identifier": "https://github.com/uwarring82/moon-twin/issues/11",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1D00.xsd",
       "@type": "CreativeWork",
       "name": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1D00.xsd",
@@ -11162,6 +15028,13 @@
       "@type": "CreativeWork",
       "name": "https://cesium.com/platform/cesium-ion/content/cesium-moon/",
       "identifier": "https://cesium.com/platform/cesium-ion/content/cesium-moon/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://arxiv.org/abs/2404.16130",
+      "@type": "CreativeWork",
+      "name": "https://arxiv.org/abs/2404.16130",
+      "identifier": "https://arxiv.org/abs/2404.16130",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
@@ -11921,6 +15794,20 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://www.w3.org/TR/prov-o/",
+      "@type": "CreativeWork",
+      "name": "https://www.w3.org/TR/prov-o/",
+      "identifier": "https://www.w3.org/TR/prov-o/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://llmstxt.org/",
+      "@type": "CreativeWork",
+      "name": "https://llmstxt.org/",
+      "identifier": "https://llmstxt.org/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://hdl.handle.net/20.500.11753/678",
       "@type": "CreativeWork",
       "name": "https://hdl.handle.net/20.500.11753/678",
@@ -12016,6 +15903,20 @@
       "@type": "CreativeWork",
       "name": "https://uwarring82.github.io/moon-twin/atlas.html",
       "identifier": "https://uwarring82.github.io/moon-twin/atlas.html",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+      "@type": "CreativeWork",
+      "name": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+      "identifier": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "@type": "CreativeWork",
+      "name": "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "identifier": "https://modelcontextprotocol.io/specification/latest/server/resources",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
@@ -12572,6 +16473,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://www.researchobject.org/ro-crate/",
+      "@type": "CreativeWork",
+      "name": "https://www.researchobject.org/ro-crate/",
+      "identifier": "https://www.researchobject.org/ro-crate/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
       "@type": "CreativeWork",
       "name": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
@@ -12824,6 +16732,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://www.w3.org/TR/json-ld11/",
+      "@type": "CreativeWork",
+      "name": "https://www.w3.org/TR/json-ld11/",
+      "identifier": "https://www.w3.org/TR/json-ld11/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://doi.org/10.1038/sdata.2016.18",
       "@type": "CreativeWork",
       "name": "https://doi.org/10.1038/sdata.2016.18",
@@ -12971,6 +16886,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://arxiv.org/abs/2403.10131",
+      "@type": "CreativeWork",
+      "name": "https://arxiv.org/abs/2403.10131",
+      "identifier": "https://arxiv.org/abs/2403.10131",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://en.wikipedia.org/wiki/Apollo_11",
       "@type": "CreativeWork",
       "name": "https://en.wikipedia.org/wiki/Apollo_11",
@@ -13108,6 +17030,13 @@
       "@type": "CreativeWork",
       "name": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv?time%3E%3D2025-03-01&time%3C2025-04-01",
       "identifier": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv?time%3E%3D2025-03-01&time%3C2025-04-01",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "@type": "CreativeWork",
+      "name": "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "identifier": "https://modelcontextprotocol.io/specification/latest/server/tools",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {

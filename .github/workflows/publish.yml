@@ -23,6 +23,9 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Check science, sources and model regressions
         run: |
+          python3 -B tools/build_knowledge.py --check
+          python3 -B tools/check_knowledge.py
+          python3 -B tools/check_knowledge_query.py
           python3 -B tools/check.py
           python3 -B tools/check_observations.py
           python3 -B tools/check_metadata.py

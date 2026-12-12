@@ -1,0 +1,2379 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@base": "https://uwarring82.github.io/moon-twin/",
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "mt": "https://uwarring82.github.io/moon-twin/knowledge/vocabulary.html#",
+    "Dataset": "schema:Dataset",
+    "CreativeWork": "schema:CreativeWork",
+    "LunarEntity": "mt:LunarEntity",
+    "Claim": "mt:Claim",
+    "EvidenceRecord": "mt:EvidenceRecord",
+    "Applicability": "mt:Applicability",
+    "name": "schema:name",
+    "description": "schema:description",
+    "alternateName": "schema:alternateName",
+    "statement": "schema:text",
+    "keywords": "schema:keywords",
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "hasClaim": {
+      "@id": "mt:hasClaim",
+      "@type": "@id"
+    },
+    "scope": {
+      "@id": "mt:scope",
+      "@type": "@id"
+    },
+    "relatedClaim": {
+      "@id": "mt:relatedClaim",
+      "@type": "@id"
+    },
+    "supportingEvidence": {
+      "@id": "mt:supportingEvidence",
+      "@type": "@id"
+    },
+    "qualifyingEvidence": {
+      "@id": "mt:qualifyingEvidence",
+      "@type": "@id"
+    },
+    "implementationEvidence": {
+      "@id": "mt:implementationEvidence",
+      "@type": "@id"
+    },
+    "record": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "versionUrl": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "cites": {
+      "@id": "schema:citation",
+      "@type": "@id"
+    },
+    "knowledgeSnapshot": "mt:knowledgeSnapshot",
+    "reviewedAgainst": "mt:reviewedAgainst",
+    "evidenceType": "mt:evidenceType",
+    "assessment": "mt:assessment",
+    "limitations": "mt:limitations",
+    "uncertaintyStatus": "mt:uncertaintyStatus",
+    "uncertaintyNote": "mt:uncertaintyNote",
+    "site": "mt:site",
+    "timeBasis": "mt:timeBasis",
+    "mode": "mt:mode",
+    "note": "mt:note",
+    "boundsMeaning": "mt:boundsMeaning",
+    "locatorKind": "mt:locatorKind",
+    "locator": "mt:locator",
+    "sha256": "mt:sha256",
+    "excerpt": "mt:excerpt",
+    "sourceIdentifier": "mt:sourceIdentifier",
+    "validFrom": {
+      "@id": "mt:validFrom",
+      "@type": "xsd:dateTime"
+    },
+    "validUntil": {
+      "@id": "mt:validUntil",
+      "@type": "xsd:dateTime"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/manifest.json",
+      "@type": "Dataset",
+      "name": "Moon Twin knowledge access v0.1",
+      "description": "Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "reviewedAgainst": "55cc6bd5ede11da485a342bd448b8404339ded14",
+      "hasClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html",
+      "@type": "LunarEntity",
+      "name": "Eagle lunar module",
+      "description": "Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries.",
+      "alternateName": [
+        "Eagle",
+        "LM",
+        "lunar module",
+        "lander",
+        "ascent stage",
+        "descent stage"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html",
+      "@type": "LunarEntity",
+      "name": "Apollo 11 flag",
+      "description": "Historical presence, supported standing interval and unresolved post-ascent pose of the flag at Tranquility Base.",
+      "alternateName": [
+        "flag",
+        "United States flag",
+        "American flag",
+        "Stars and Stripes"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html",
+      "@type": "LunarEntity",
+      "name": "Spacecraft observation context",
+      "description": "Upstream and archived spacecraft measurements, their coverage and quality policies, and their separation from lunar-surface inference.",
+      "alternateName": [
+        "observations",
+        "NOAA",
+        "ARTEMIS",
+        "P1",
+        "THEMIS-B",
+        "solar wind",
+        "live feeds",
+        "Now",
+        "replay"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html",
+      "@type": "LunarEntity",
+      "name": "Modeled surface gauges",
+      "description": "Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays.",
+      "alternateName": [
+        "surface gauges",
+        "temperature",
+        "thermal",
+        "soil",
+        "argon",
+        "pressure",
+        "momentum flux",
+        "Diviner",
+        "LADEE"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "@type": "LunarEntity",
+      "name": "Tranquility Base terrain and visitor marks",
+      "description": "Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.",
+      "alternateName": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html",
+      "@type": "LunarEntity",
+      "name": "Apollo 11 model comparisons",
+      "description": "Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy.",
+      "alternateName": [
+        "validation",
+        "accuracy",
+        "uncertainty",
+        "Lunar Model Observatory",
+        "B002",
+        "B008",
+        "eclipse",
+        "photographic diagnostic",
+        "Horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure",
+      "@type": "Claim",
+      "name": "Argon momentum flux is not measured ambient pressure",
+      "statement": "The argon gauge reports equivalent surface momentum flux under a stationary local-column assumption with illustrative inventory. It is not an ambient pressure measurement at Eagle; comparison with LADEE spacecraft number density requires a transport model.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html",
+      "evidenceType": "computed",
+      "assessment": "accuracy-indeterminate",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-scope",
+      "limitations": [
+        "Surface momentum flux and spacecraft number density are different observables.",
+        "A small regression tolerance on model scaling is not a pressure error bar."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Local inventory and transport are uncalibrated; physical accuracy remains unknown.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown"
+      ],
+      "keywords": [
+        "argon",
+        "pressure",
+        "momentum flux",
+        "pPa",
+        "gauge",
+        "LADEE",
+        "NMS",
+        "surface inventory"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Model definition and calibration status at the inspected revision; it does not report a real-time pressure value.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/5/scope",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "Stationary local column p = f N m g, with illustrative inventory N = 1e14 m^-2",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/5/physical_accuracy_missing_reason",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "Surface momentum flux and spacecraft number density are different quantities; transport and local inventory are not calibrated.",
+      "cites": [
+        "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html",
+        "https://doi.org/10.1002/2015GL064120"
+      ],
+      "sourceIdentifier": [
+        "ladee-nms",
+        "argon"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/assumptions.html",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde",
+      "excerpt": "The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.",
+      "cites": [
+        "https://doi.org/10.1002/2015GL064120"
+      ],
+      "sourceIdentifier": [
+        "argon"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage",
+      "@type": "Claim",
+      "name": "ARTEMIS replay has a bounded observation interval",
+      "statement": "The bundled ARTEMIS P1 replay supplies spacecraft field and position context only from 06:58:00 UTC inclusive to 07:00:00 UTC exclusive on 14 March 2025. It is not a lunar surface measurement and is not extrapolated to other epochs.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html",
+      "evidenceType": "observation",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-scope",
+      "limitations": [
+        "No interpolation or extrapolation outside coverage.",
+        "This interval does not provide a matching spacecraft feed for the Apollo 11 scene in 1969."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "The retained fixture does not establish lunar-surface accuracy or propagation uncertainty.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown"
+      ],
+      "keywords": [
+        "ARTEMIS",
+        "P1",
+        "THEMIS-B",
+        "replay",
+        "2025 eclipse",
+        "1969 feed",
+        "observation coverage",
+        "archive"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-2"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "2025-03-14T06:58:00Z",
+      "validUntil": "2025-03-14T07:00:00Z",
+      "timeBasis": "observation-coverage",
+      "mode": [
+        "replay"
+      ],
+      "note": "Coverage is start inclusive and end exclusive. Individual sample availability also depends on native timestamps, quality and maximum-gap policy.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/replay/coverage",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "{\"end\": \"2025-03-14T07:00:00Z\", \"end_exclusive\": true, \"start\": \"2025-03-14T06:58:00Z\"}",
+      "cites": [
+        "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+      ],
+      "sourceIdentifier": [
+        "artemis-plasma"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/replay/location",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "ARTEMIS P1 / THEMIS-B spacecraft trajectory; not a lunar surface measurement.",
+      "cites": [
+        "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+      ],
+      "sourceIdentifier": [
+        "artemis-plasma"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/replay/selection",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Newest sample at or before the scene UTC, within the series maximum gap and requested product coverage. A flagged or missing sample is unavailable, without silently backfilling an older good value. No interpolation or extrapolation outside coverage.",
+      "cites": [
+        "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+      ],
+      "sourceIdentifier": [
+        "artemis-plasma"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate",
+      "@type": "Claim",
+      "name": "B002 preserves its original 60-second gate",
+      "statement": "B002 retains the original predeclared 60-second primary tolerance for the four March 2025 eclipse contacts at Eagle. Its historical baseline is preserved; this tolerance is not a statistical uncertainty.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html",
+      "evidenceType": "computed",
+      "assessment": "model-intercomparison",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-scope",
+      "limitations": [
+        "Do not rewrite the original criterion when reporting a tighter subsequent check.",
+        "The scope does not cover every eclipse or every lunar location."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "A pass threshold is not a standard uncertainty or a general physical accuracy estimate.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown"
+      ],
+      "keywords": [
+        "B002",
+        "eclipse",
+        "60 seconds",
+        "primary gate",
+        "original baseline",
+        "predeclared",
+        "contact tolerance"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Benchmark contract for one archived eclipse at one site; the benchmark date is not a validity interval for the knowledge statement.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B002.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+      "locatorKind": "json-pointer",
+      "locator": "/criteria_note",
+      "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "excerpt": "60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B002.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+      "locatorKind": "json-pointer",
+      "locator": "/conventions/scope",
+      "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "excerpt": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown",
+      "@type": "Claim",
+      "name": "Eclipse intercomparison leaves physical accuracy unknown",
+      "statement": "The eclipse checks compare geometric models and interpolated ephemerides with shared JPL ancestry. They provide no independent measured irradiance validation or complete physical uncertainty budget; reference/model uncertainties and their covariance remain unquantified.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html",
+      "evidenceType": "computed",
+      "assessment": "accuracy-indeterminate",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-scope",
+      "limitations": [
+        "An inter-model residual is not automatically an error relative to nature.",
+        "Shared development ancestry prevents treating the references as independent observations."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Unknown uncertainty and covariance remain unknown rather than being replaced by zero or a tolerance.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown"
+      ],
+      "keywords": [
+        "B002",
+        "eclipse",
+        "accuracy",
+        "uncertainty",
+        "covariance",
+        "independent validation",
+        "JPL",
+        "Horizons",
+        "error budget"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Assessment of the available Eagle eclipse comparisons, not a claim that all aspects of the model are untested.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/1/physical_accuracy_missing_reason",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "This compares approximate geometric models and interpolated ephemerides with shared JPL ancestry. Reference/model uncertainties and their covariance are unquantified; no measured irradiance curve or full physical error budget is available.",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/1/reference_ancestry",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "Horizons and Astronomy Engine have related JPL comparison ancestry; separate implementations and acquisitions do not establish statistically independent errors.",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B002.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+      "locatorKind": "json-pointer",
+      "locator": "/conventions/scope",
+      "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "excerpt": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate",
+      "@type": "Claim",
+      "name": "The tighter 5-second checks are separate",
+      "statement": "B002 separately reports a 5-second contact claim against its archived reference series. The production sky test also enforces 5 seconds using a separately acquired one-minute Horizons series, while its sampled-peak tolerance remains 60 seconds.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html",
+      "evidenceType": "computed",
+      "assessment": "model-intercomparison",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-scope",
+      "limitations": [
+        "Separately acquired series can share the same model ancestry.",
+        "Agreement at the archived event does not establish accuracy at arbitrary times or sites."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Neither contact tolerance nor the peak tolerance is a statistical uncertainty.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown"
+      ],
+      "keywords": [
+        "B002",
+        "5 seconds",
+        "published claim",
+        "production test",
+        "contact",
+        "Horizons",
+        "peak"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-3"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Describes distinct validation gates and reference acquisitions; it does not declare universal 5-second accuracy.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B002.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+      "locatorKind": "json-pointer",
+      "locator": "/criteria_note",
+      "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "excerpt": "60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/README.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/README.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1",
+      "excerpt": "| B002 `published_claim` | 5 s | Separately assesses the tighter documented contact claim against the same 30 s series |",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/README.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/README.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1",
+      "excerpt": "Both captures use the same Horizons solution and are related model evidence, not independent observations.",
+      "cites": [
+        "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
+      ],
+      "sourceIdentifier": [
+        "horizons"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic",
+      "@type": "Claim",
+      "name": "B008 is a conditional photographic diagnostic",
+      "statement": "B008 compares reflector aperture-centre projections with manually located features in one retained Apollo photograph. Fitted controls and check features share the same image and calibration. The residuals do not establish absolute dimensions, calibrated camera pose or independent physical accuracy.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html",
+      "evidenceType": "computed",
+      "assessment": "accuracy-indeterminate",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-scope",
+      "limitations": [
+        "Features excluded from a fit are not automatically an independent observational dataset.",
+        "Missing selected observations remain missing.",
+        "Successful execution of the machinery does not assign a physical pass verdict."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Manual picking, film/scan/lens distortion, aperture depth and common calibration covariance are unquantified.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums"
+      ],
+      "keywords": [
+        "B008",
+        "photographic",
+        "reflector",
+        "LRRR",
+        "residuals",
+        "homography",
+        "camera pose",
+        "AS11-40-5952",
+        "same image"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-4"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Diagnostic capability of the retained protocol; its source photograph is historical, while this claim describes the present comparison method.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B008.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+      "locatorKind": "json-pointer",
+      "locator": "/check_selection/role",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "excerpt": "same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs",
+      "cites": [
+        "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+      ],
+      "sourceIdentifier": [
+        "a11-photo-5952-jsc"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B008.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+      "locatorKind": "json-pointer",
+      "locator": "/scope_limits/0",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "excerpt": "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
+      "cites": [
+        "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+      ],
+      "sourceIdentifier": [
+        "a11-photo-5952-jsc"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B008.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+      "locatorKind": "json-pointer",
+      "locator": "/criteria/note",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "excerpt": "Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-4",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B008.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+      "locatorKind": "json-pointer",
+      "locator": "/independence/same_photo_checks",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "excerpt": "All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.",
+      "cites": [
+        "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40"
+      ],
+      "sourceIdentifier": [
+        "a11-photo-5952-jsc"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent",
+      "@type": "Claim",
+      "name": "Descent stage remains after ascent",
+      "statement": "At the adopted ascent-ignition boundary, the ascent stage changes to departed while the descent stage remains at the site. Moon Twin then displays its descent-stage reconstruction.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html",
+      "evidenceType": "historical-reconstruction",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-scope",
+      "limitations": [
+        "Engine ignition is a departure proxy.",
+        "Scale, ground seating and pose remain approximate."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Pad-clearance delay and later descent-stage condition are not resolved.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision"
+      ],
+      "keywords": [
+        "Eagle",
+        "descent stage",
+        "ascent stage",
+        "departure",
+        "after ascent",
+        "remaining hardware"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-2"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "1969-07-21T17:54:00.790Z",
+      "validUntil": null,
+      "timeBasis": "historical-state",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "The open-ended interval describes the historical state retained by the registry; later hardware condition is unresolved.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/0/states/2",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "{\"evidence\": \"historical-presence; later condition unresolved\", \"source_ids\": [\"a11-chronology\"], \"state\": \"descent-stage-remains\", \"surface_present\": true, \"valid_from\": \"1969-07-21T17:54:00.790Z\", \"valid_until\": null}",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/1/states/2",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "{\"evidence\": \"engine-ignition proxy for departure\", \"source_ids\": [\"a11-chronology\"], \"state\": \"departed\", \"surface_present\": false, \"valid_from\": \"1969-07-21T17:54:00.790Z\", \"valid_until\": null}",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/0/rendering",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Complete NASA lunar-module model while landed; existing descent-stage derivative after ascent. Scale and terrain seating are approximate; hardware condition is not resolved.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry",
+      "@type": "Claim",
+      "name": "Complete vehicle during the landed interval",
+      "statement": "Between the adopted touchdown and ascent boundaries, Eagle's ascent stage is attached to the descent stage and Moon Twin renders the complete NASA lunar-module geometry.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html",
+      "evidenceType": "historical-reconstruction",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-scope",
+      "limitations": [
+        "Complete source geometry does not establish an as-flown survey or calibrated pose.",
+        "The imported model does not provide an ascent trajectory."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Surveyed attitude, mission-specific configuration and absolute registration accuracy remain unresolved.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision"
+      ],
+      "keywords": [
+        "Eagle",
+        "lunar module",
+        "LM",
+        "ascent stage",
+        "landed",
+        "touchdown",
+        "complete vehicle"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-evidence-1"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "1969-07-20T20:17:39.900Z",
+      "validUntil": "1969-07-21T17:54:00.790Z",
+      "timeBasis": "historical-state",
+      "mode": [
+        "replay",
+        "sandbox"
+      ],
+      "note": "The state interval is start inclusive and end exclusive; model availability describes the inspected repository revision.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/1/states/1",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "{\"evidence\": \"event-reconstruction\", \"source_ids\": [\"a11-touchdown\", \"a11-chronology\"], \"state\": \"attached\", \"surface_present\": true, \"valid_from\": \"1969-07-20T20:17:39.900Z\", \"valid_until\": \"1969-07-21T17:54:00.790Z\"}",
+      "cites": [
+        "https://ntrs.nasa.gov/citations/19700014995",
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-touchdown",
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/1/rendering",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Complete NASA lunar-module geometry is shown while attached, using the existing scale and pose convention. Mission-specific configuration, surveyed attitude and an ascent trajectory are unresolved.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision",
+      "@type": "Claim",
+      "name": "Reported event digits are not timing error bars",
+      "statement": "Moon Twin retains reported mission-event precision but does not infer a timing uncertainty from the number of digits. Ascent engine ignition is used as the departure boundary without a resolved pad-clearance delay.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html",
+      "evidenceType": "project-status",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-scope",
+      "limitations": [
+        "Reported temporal resolution and physical uncertainty are distinct."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Formal event-time uncertainties and pad-clearance delay are absent.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved"
+      ],
+      "keywords": [
+        "event time",
+        "timing uncertainty",
+        "precision",
+        "UTC",
+        "GMT",
+        "ignition",
+        "departure proxy"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "A rule for interpreting the historical registry at this code revision, not an assertion that all event instants are equally precise.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/time_convention",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.",
+      "cites": [
+        "https://ntrs.nasa.gov/citations/19700014995",
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-touchdown",
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/events/3/uncertainty_note",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+      "@type": "Claim",
+      "name": "Observation feeds do not calibrate the surface gauges",
+      "statement": "The available observation feeds provide spacecraft context. Existing temperature, argon and footprint simulations remain illustrative models; their outputs do not become measurements or calibrated lunar-surface estimates when a feed is available.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html",
+      "evidenceType": "project-status",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-scope",
+      "limitations": [
+        "The two-minute ARTEMIS fixture is not held-out validation of the surface models.",
+        "Future coupling needs an explicitly validated transport and observation operator."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "No calibrated spacecraft-to-surface observation operator is available for these extracts.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints"
+      ],
+      "keywords": [
+        "observations",
+        "calibration",
+        "gauges",
+        "surface measurement",
+        "temperature",
+        "argon",
+        "NOAA",
+        "ARTEMIS"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-3"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Applies across modes; Sandbox applies no observational feed as a measurement or calibrated forcing.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/observation-streams.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/observation-streams.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "a58865dc34fb8444e23b89e51a0cff8c9cc9f694a993f4e155da79ea954661b8",
+      "excerpt": "Existing temperature,\nargon and footprint simulations remain illustrative models. Their values do not\nbecome observations when an external feed is available.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/3/physical_accuracy_missing_reason",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "These extracts supply no per-sample uncertainty and no calibrated lunar-surface observation operator. The two-minute ARTEMIS fixture contains no plasma particle distribution and is not a held-out surface-model validation.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind",
+        "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw",
+        "artemis-plasma"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/sandbox/description",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Existing illustrative surface and exosphere models; no observational feed is applied as a measurement or calibrated forcing.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind",
+      "@type": "Claim",
+      "name": "The flag was left on the Moon",
+      "statement": "The Apollo 11 flag was left on the Moon when the astronauts departed. Historical presence does not establish its later pose or fabric condition.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html",
+      "evidenceType": "historical-reconstruction",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-scope",
+      "limitations": [
+        "The ascent-ignition boundary is a display proxy, not a measured flag-fall instant.",
+        "Do not infer an upright flag from surface_present=true."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Current physical condition is unresolved; there is no numerical uncertainty or condition estimate.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval"
+      ],
+      "keywords": [
+        "flag",
+        "left behind",
+        "removed",
+        "taken home",
+        "returned",
+        "presence",
+        "Apollo 11"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "1969-07-21T17:54:00.790Z",
+      "validUntil": null,
+      "timeBasis": "historical-state",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "The open-ended registry interval records historical presence after departure; it is not continuing observation of the material.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/3/evidence",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.",
+      "cites": [
+        "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+      ],
+      "sourceIdentifier": [
+        "a11-flag-history"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/3/surface_present",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "true",
+      "cites": [
+        "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+      ],
+      "sourceIdentifier": [
+        "a11-flag-history"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved",
+      "@type": "Claim",
+      "name": "The post-ascent flag pose is unresolved",
+      "statement": "Aldrin reported that the flag toppled during liftoff, but the ascent film does not independently record the fall. Moon Twin hides the upright mesh after ascent because the subsequent pose is unresolved, not because the flag was removed.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html",
+      "evidenceType": "historical-reconstruction",
+      "assessment": "accuracy-indeterminate",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-scope",
+      "limitations": [
+        "Probably toppled is not an independently observed final pose.",
+        "An absent mesh must not be interpreted as evidence that the physical object is absent."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Later orientation, fabric condition and exact fall time are not measured in this reconstruction.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision"
+      ],
+      "keywords": [
+        "flag",
+        "standing",
+        "upright",
+        "fallen",
+        "toppled",
+        "liftoff",
+        "current condition",
+        "today"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-evidence-1"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "1969-07-21T17:54:00.790Z",
+      "validUntil": null,
+      "timeBasis": "historical-state",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "The unresolved pose applies to the recorded post-ascent state; no current photograph or pose measurement is supplied.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/3/evidence",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.",
+      "cites": [
+        "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/"
+      ],
+      "sourceIdentifier": [
+        "a11-flag-history"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/rendering",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Approximate upright flag only before ascent when standing is documented. After ascent the original mapped position can be annotated, but no upright or arbitrary fallen mesh is asserted; the flag was left on the Moon.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval",
+      "@type": "Claim",
+      "name": "Standing flag in the supported pre-ascent interval",
+      "statement": "Moon Twin permits an upright flag reconstruction after the end of the EVA and before ascent. Predeparture photographs support a standing flag, but its orientation changed overnight and the fixed modeled pose is approximate.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html",
+      "evidenceType": "historical-reconstruction",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-scope",
+      "limitations": [
+        "The standing mesh is a photographic approximation.",
+        "The flag may already have been deployed during the preceding EVA; unresolved deployment must not be interpreted as absence."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "The exact deployment time and a pose valid throughout the interval are unresolved.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision"
+      ],
+      "keywords": [
+        "flag",
+        "standing",
+        "before ascent",
+        "EVA",
+        "deployment",
+        "historical replay"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": "1969-07-21T05:11:13.000Z",
+      "validUntil": "1969-07-21T17:54:00.790Z",
+      "timeBasis": "historical-state",
+      "mode": [
+        "replay",
+        "sandbox"
+      ],
+      "note": "Start inclusive, end exclusive. EVA end is the conservative visibility boundary, not the measured planting instant.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/2/evidence",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "photographs establish a standing flag before departure; pose changed overnight, so the fixed modeled pose is approximate",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+        "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+      ],
+      "sourceIdentifier": [
+        "a11-equipment-photogrammetry",
+        "a11-predeparture-photography"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/2/valid_from",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "1969-07-21T05:11:13.000Z",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
+      ],
+      "sourceIdentifier": [
+        "a11-report"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/artifacts/5/states/2/valid_until",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "1969-07-21T17:54:00.790Z",
+      "cites": [
+        "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm"
+      ],
+      "sourceIdentifier": [
+        "a11-chronology"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age",
+      "@type": "Claim",
+      "name": "Active, quality and freshness have different meanings",
+      "statement": "NOAA active selects the provider's operational spacecraft and is not a quality flag. Nonzero flags are excluded from usable selections; zero flags are provisional, missing flags remain unassessed, and old observations remain stale even after a new retrieval.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html",
+      "evidenceType": "project-status",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-scope",
+      "limitations": [
+        "A recent download cannot make an old acquisition fresh.",
+        "Zero quality flags do not establish validated science quality."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Absent per-sample uncertainty remains unknown; operational flags do not replace it.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration"
+      ],
+      "keywords": [
+        "NOAA",
+        "active",
+        "quality flag",
+        "stale",
+        "freshness",
+        "age",
+        "missing",
+        "uncertainty"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-3"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-4"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "now"
+      ],
+      "note": "These are declared selection policies at the inspected revision, not physical accuracy thresholds.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/now/selection",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Retain the provider-selected active spacecraft independently for each product and timestamp. Never infer quality from active. Reject conflicting duplicates or multiple active sources at one timestamp.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/now/quality_policy",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/assumptions.html",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde",
+      "excerpt": "Current observation age expires after 900 s, independently of retrieval time.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-4",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/now/uncertainty_reason",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "The operational JSON products do not supply a measurement uncertainty for each sample.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context",
+      "@type": "Claim",
+      "name": "NOAA supplies upstream spacecraft context",
+      "statement": "In Now mode, NOAA solar-wind products describe upstream spacecraft observations near Earth–Sun L1. They are not propagated to the Moon and do not measure conditions at Eagle.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html",
+      "evidenceType": "observation",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-scope",
+      "limitations": [
+        "Availability depends on provider response and retained sample quality.",
+        "GSE vectors remain spacecraft observations; they are not a lunar surface vector map."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "The operational products supply no per-sample measurement uncertainty or validated propagation uncertainty.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown"
+      ],
+      "keywords": [
+        "NOAA",
+        "solar wind",
+        "Now",
+        "live",
+        "spacecraft",
+        "L1",
+        "upstream",
+        "local measurement"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "now"
+      ],
+      "note": "Stream capability and location, not a claim that a fresh measurement is currently available. Read live acquisition age and quality separately.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/now/location",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Upstream spacecraft observations near Earth-Sun L1; not propagated to the Moon.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json",
+      "locatorKind": "json-pointer",
+      "locator": "/description",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "excerpt": "Observation context, not a measured or calibrated lunar surface state.",
+      "cites": [
+        "https://www.spaceweather.gov/products/solar-wind"
+      ],
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time",
+      "@type": "Claim",
+      "name": "Orbital imagery is a later reference survey",
+      "statement": "The orbital texture is an optional later reference survey, disabled by default in Historical replay. Enabling it does not make the image an observation of the selected UTC, and the navigation map remains a modern reference.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "evidenceType": "observation",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-scope",
+      "limitations": [
+        "The selected simulation date does not change the acquisition time of a retained image.",
+        "Later images can contain hardware or disturbance absent before landing."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Acquisition epochs for every contributing regional pixel and historical surface changes are unresolved.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative"
+      ],
+      "keywords": [
+        "orbital image",
+        "photograph",
+        "historical imagery",
+        "1969",
+        "live image",
+        "reference overlay",
+        "texture"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "This describes product selection across scene epochs. Per-pixel acquisition times are incomplete, so no artificial validity interval is assigned.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/observation_layers/0/temporal_role",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Optional later orbital reference survey, disabled by default in Historical replay. Enabling it does not make it an observation of the selected UTC. The survey map remains a labeled modern reference.",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+      ],
+      "sourceIdentifier": [
+        "nac-a11",
+        "nac-a11-mosaic"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/observation_layers/0/missing_reason",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Product-level acquisition epochs have not yet been imported for every contributing pixel.",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+      ],
+      "sourceIdentifier": [
+        "nac-a11",
+        "nac-a11-mosaic"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative",
+      "@type": "Claim",
+      "name": "Generated rocks are illustrative",
+      "statement": "The scattered procedural rocks are synthetic display objects. Their shapes and positions do not form a measured rock inventory of Tranquility Base.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "evidenceType": "illustrative",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-scope",
+      "limitations": [
+        "A plausible rendered rock is not evidence that a corresponding rock occupies that position."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "No survey correspondence or positional error estimate is assigned to the synthetic population.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints"
+      ],
+      "keywords": [
+        "rocks",
+        "boulders",
+        "procedural",
+        "synthetic",
+        "illustrative",
+        "measured",
+        "appearance"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Applies to the procedural rock population, not to the underlying survey products or separately reconstructed equipment.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/observation_layers/1/missing_reason",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Synthetic display objects, not a measured rock inventory.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/terrain.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+      "excerpt": "The rock shapes and positions are generated.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints",
+      "@type": "Claim",
+      "name": "Visitor marks belong to Sandbox",
+      "statement": "Visitor footprints, dust and their terrain deformation belong to Sandbox interaction time, independent of historical UTC. They are hidden outside Sandbox and are not reconstructed astronaut tracks.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "evidenceType": "illustrative",
+      "assessment": "implementation-documented",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-scope",
+      "limitations": [
+        "Historical Apollo footprint observations constrain parts of the model but do not identify a visitor mark as an observed feature.",
+        "Changing scene UTC does not turn a visitor action into a historical event."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "The interactive disturbance is an illustrative model without site-specific footprint calibration.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration"
+      ],
+      "keywords": [
+        "footprints",
+        "bootprints",
+        "dust",
+        "Sandbox",
+        "astronaut tracks",
+        "visitor marks",
+        "historical replay"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "This capability statement covers all modes: the marks are active in Sandbox and hidden in replay and Now.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/observation_layers/2/temporal_role",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+      "locatorKind": "json-pointer",
+      "locator": "/observation_layers/2/missing_reason",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "excerpt": "Interactive modeled disturbances, not observed astronaut tracks.",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown",
+      "@type": "Claim",
+      "name": "Surface temperature has no demonstrated local accuracy",
+      "statement": "The surface-temperature gauge is an uncalibrated model. No Diviner product has yet been fitted or independently used to validate its temperature accuracy; numerical convergence checks do not supply that accuracy.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html",
+      "evidenceType": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-scope",
+      "limitations": [
+        "A valid Diviner comparison must match instrument channel, footprint, geometry and time.",
+        "Numerical sensitivity and physical measurement accuracy are separate assessments."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Physical temperature accuracy is unknown; no measured error bar is assigned.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown"
+      ],
+      "keywords": [
+        "temperature",
+        "thermal",
+        "Diviner",
+        "accuracy",
+        "calibration",
+        "soil",
+        "gauge",
+        "Kelvin"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-1",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-2"
+      ],
+      "implementationEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Calibration status of the current single-capacitance model; the selected UTC controls a simulation, not an in situ thermometer.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/4/physical_accuracy_missing_reason",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "No Diviner product has yet been fitted or independently validated; the numerical tolerances do not describe measurement accuracy.",
+      "cites": [
+        "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+      ],
+      "sourceIdentifier": [
+        "diviner"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/4/observation_operator",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "Future: radiance per instrument channel integrated over actual footprint, geometry and time",
+      "cites": [
+        "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+      ],
+      "sourceIdentifier": [
+        "diviner"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/4/status",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "uncalibrated-model",
+      "cites": [],
+      "sourceIdentifier": []
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums",
+      "@type": "Claim",
+      "name": "Local and global height references differ",
+      "statement": "The close survey uses the Eagle centre sample as its height zero; the global LOLA grid uses a lunar reference sphere. Adding a coarse global height to every local height would introduce an unmeasured vertical tie.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "evidenceType": "observation",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-scope",
+      "limitations": [
+        "Encoding resolution is not an uncertainty.",
+        "The regional mesh has an additional declared height adjustment."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Product accuracy has not been propagated through datum adjustment and seam blending.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time"
+      ],
+      "keywords": [
+        "terrain",
+        "height",
+        "datum",
+        "vertical reference",
+        "Eagle origin",
+        "LOLA",
+        "global",
+        "local"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-2",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-3"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Interpret heights with the datum declared by the requested product; no new global-to-local registration is claimed.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/terrain/grids.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/terrain/grids.json",
+      "locatorKind": "json-pointer",
+      "locator": "/grids/eagle/datum",
+      "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+      "excerpt": "Height relative to the Eagle centre sample.",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+      ],
+      "sourceIdentifier": [
+        "nac-a11"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/terrain.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+      "excerpt": "A coarse global sample at Eagle is about −1,922 m relative to the reference sphere. It is an areal terrain estimate at kilometre scale. Adding it to every close-survey height would introduce an unmeasured vertical tie.",
+      "cites": [
+        "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+      ],
+      "sourceIdentifier": [
+        "lola",
+        "nac-a11"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+      "locatorKind": "json-pointer",
+      "locator": "/layers/8/physical_accuracy_missing_reason",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "excerpt": "Product accuracy has not been propagated through the local datum shift and seam blending. Encoding resolution is not an uncertainty.",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+        "https://pgda.gsfc.nasa.gov/products/67"
+      ],
+      "sourceIdentifier": [
+        "nac-a11",
+        "sldem"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling",
+      "@type": "Claim",
+      "name": "Close survey sampling does not resolve bootprints",
+      "statement": "The close Apollo 11 terrain survey covers 512 by 512 metres using 2-metre elevation posts. Its finer 0.5-metre orbital image pixels do not establish elevation detail at that finer spacing.",
+      "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html",
+      "evidenceType": "observation",
+      "assessment": "source-linked",
+      "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-scope",
+      "limitations": [
+        "Do not infer sub-grid topography from visual texture.",
+        "Modern orbital surveys are not contemporaneous measurements of the 1969 scene."
+      ],
+      "uncertaintyStatus": "unknown",
+      "uncertaintyNote": "Sampling and encoding increments do not supply a propagated height or registration uncertainty.",
+      "relatedClaim": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time"
+      ],
+      "keywords": [
+        "terrain",
+        "resolution",
+        "sampling",
+        "2 m",
+        "0.5 m",
+        "elevation",
+        "bootprint",
+        "survey"
+      ],
+      "knowledgeSnapshot": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+      "supportingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-evidence-1"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-evidence-2"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-scope",
+      "@type": "Applicability",
+      "site": "apollo11",
+      "validFrom": null,
+      "validUntil": null,
+      "timeBasis": "model-capability",
+      "mode": [
+        "replay",
+        "now",
+        "sandbox"
+      ],
+      "note": "Survey-derived sampling at the inspected revision; this is not a map of individually measured 1969 foot impressions.",
+      "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-evidence-1",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/terrain.md",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+      "excerpt": "| Eagle stereo survey | 512 × 512 m around Apollo 11, 2 m posts | 257 × 257, signed 16-bit little-endian, 0.01 m/count. Row 0 points north. | Zero is the central Eagle sample. Quantization in centimetres describes storage precision. |",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+      ],
+      "sourceIdentifier": [
+        "nac-a11"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-evidence-2",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/docs/model-guide.html",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/model-guide.html",
+      "locatorKind": "text",
+      "locator": "",
+      "sha256": "cc3d4dc6ca2816e4659574bf70429ef9eb724887823e2864d065325967fb951f",
+      "excerpt": "The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights.",
+      "cites": [
+        "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11"
+      ],
+      "sourceIdentifier": [
+        "nac-a11"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/benchmarks/README.md",
+      "@type": "CreativeWork",
+      "name": "benchmarks/README.md",
+      "sha256": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/README.md"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B002.json",
+      "@type": "CreativeWork",
+      "name": "benchmarks/cases/B002.json",
+      "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/benchmarks/cases/B008.json",
+      "@type": "CreativeWork",
+      "name": "benchmarks/cases/B008.json",
+      "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/environment/streams.json",
+      "@type": "CreativeWork",
+      "name": "data/environment/streams.json",
+      "sha256": "da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/environment/streams.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.json",
+      "@type": "CreativeWork",
+      "name": "data/missions/artifacts.json",
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/terrain/grids.json",
+      "@type": "CreativeWork",
+      "name": "data/terrain/grids.json",
+      "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/terrain/grids.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/validation/plan.json",
+      "@type": "CreativeWork",
+      "name": "data/validation/plan.json",
+      "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/docs/assumptions.html",
+      "@type": "CreativeWork",
+      "name": "docs/assumptions.html",
+      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/assumptions.html"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/docs/model-guide.html",
+      "@type": "CreativeWork",
+      "name": "docs/model-guide.html",
+      "sha256": "cc3d4dc6ca2816e4659574bf70429ef9eb724887823e2864d065325967fb951f",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/model-guide.html"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/docs/observation-streams.md",
+      "@type": "CreativeWork",
+      "name": "docs/observation-streams.md",
+      "sha256": "a58865dc34fb8444e23b89e51a0cff8c9cc9f694a993f4e155da79ea954661b8",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/observation-streams.md"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/docs/terrain.md",
+      "@type": "CreativeWork",
+      "name": "docs/terrain.md",
+      "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md"
+    },
+    {
+      "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+      "@type": "CreativeWork",
+      "name": "NAC_DTM_APOLLO11",
+      "sourceIdentifier": [
+        "nac-a11"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA",
+      "@type": "CreativeWork",
+      "name": "Apollo 11 high-Sun controlled NAC mosaic A",
+      "sourceIdentifier": [
+        "nac-a11-mosaic"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://doi.org/10.1002/2015GL064120",
+      "@type": "CreativeWork",
+      "name": "He, Ne and Ar variability with LADEE NMS",
+      "sourceIdentifier": [
+        "argon"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+      "@type": "CreativeWork",
+      "name": "NASA JSC Gateway: AS11-40-5952",
+      "sourceIdentifier": [
+        "a11-photo-5952-jsc"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://ntrs.nasa.gov/citations/19700014995",
+      "@type": "CreativeWork",
+      "name": "Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1",
+      "sourceIdentifier": [
+        "a11-touchdown"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html",
+      "@type": "CreativeWork",
+      "name": "LADEE Neutral Mass Spectrometer",
+      "sourceIdentifier": [
+        "ladee-nms"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+      "@type": "CreativeWork",
+      "name": "LDEM_4 V3.0, LRO-L-LOLA-4-GDR-V1.0",
+      "sourceIdentifier": [
+        "lola"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+      "@type": "CreativeWork",
+      "name": "LRO Diviner RDR and gridded products",
+      "sourceIdentifier": [
+        "diviner"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://pgda.gsfc.nasa.gov/products/67",
+      "@type": "CreativeWork",
+      "name": "SLDEM2015",
+      "sourceIdentifier": [
+        "sldem"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
+      "@type": "CreativeWork",
+      "name": "ARTEMIS P1 and P2 merged near-Moon data",
+      "sourceIdentifier": [
+        "artemis-plasma"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+      "@type": "CreativeWork",
+      "name": "Horizons VECTORS API",
+      "sourceIdentifier": [
+        "horizons"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
+      "@type": "CreativeWork",
+      "name": "NASA: 50 Years Ago: Apollo 11 — The Journey Home",
+      "sourceIdentifier": [
+        "a11-predeparture-photography"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
+      "@type": "CreativeWork",
+      "name": "John Uri, NASA JSC: Flag Day — Flying High",
+      "sourceIdentifier": [
+        "a11-flag-history"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
+      "@type": "CreativeWork",
+      "name": "Apollo 11 Mission Report, MSC-00171",
+      "sourceIdentifier": [
+        "a11-report"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+      "@type": "CreativeWork",
+      "name": "Apollo 11 Timeline, SP-4029",
+      "sourceIdentifier": [
+        "a11-chronology"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+      "@type": "CreativeWork",
+      "name": "Pustynski and Jones: Photogrammetric Analysis of Apollo 11 Imagery",
+      "sourceIdentifier": [
+        "a11-equipment-photogrammetry"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.spaceweather.gov/products/solar-wind",
+      "@type": "CreativeWork",
+      "name": "Real-Time Solar Wind replacement operational JSON products",
+      "sourceIdentifier": [
+        "noaa-swpc-rtsw"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    }
+  ]
+}

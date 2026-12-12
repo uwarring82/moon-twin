@@ -1,0 +1,510 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+  "entity": {
+    "id": "apollo11-terrain",
+    "name": "Tranquility Base terrain and visitor marks",
+    "aliases": [
+      "terrain",
+      "survey",
+      "LOLA",
+      "LROC",
+      "rocks",
+      "footprints",
+      "bootprints",
+      "orbital imagery",
+      "Sandbox"
+    ],
+    "description": "Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain."
+  },
+  "claims": [
+    {
+      "id": "a11-orbital-imagery-time",
+      "entity_id": "apollo11-terrain",
+      "title": "Orbital imagery is a later reference survey",
+      "statement": "The orbital texture is an optional later reference survey, disabled by default in Historical replay. Enabling it does not make the image an observation of the selected UTC, and the navigation map remains a modern reference.",
+      "keywords": [
+        "orbital image",
+        "photograph",
+        "historical imagery",
+        "1969",
+        "live image",
+        "reference overlay",
+        "texture"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "This describes product selection across scene epochs. Per-pixel acquisition times are incomplete, so no artificial validity interval is assigned."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Acquisition epochs for every contributing regional pixel and historical surface changes are unresolved."
+      },
+      "limitations": [
+        "The selected simulation date does not change the acquisition time of a retained image.",
+        "Later images can contain hardware or disturbance absent before landing."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/observation_layers/0/temporal_role",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Optional later orbital reference survey, disabled by default in Historical replay. Enabling it does not make it an observation of the selected UTC. The survey map remains a labeled modern reference.",
+          "source_ids": [
+            "nac-a11",
+            "nac-a11-mosaic"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            },
+            {
+              "id": "nac-a11-mosaic",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA",
+              "title": "Apollo 11 high-Sun controlled NAC mosaic A"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/observation_layers/0/missing_reason",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Product-level acquisition epochs have not yet been imported for every contributing pixel.",
+          "source_ids": [
+            "nac-a11",
+            "nac-a11-mosaic"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            },
+            {
+              "id": "nac-a11-mosaic",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA",
+              "title": "Apollo 11 high-Sun controlled NAC mosaic A"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-terrain-sampling",
+        "a11-terrain-datums",
+        "a11-rocks-illustrative"
+      ],
+      "entity_name": "Tranquility Base terrain and visitor marks",
+      "aliases": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time"
+    },
+    {
+      "id": "a11-rocks-illustrative",
+      "entity_id": "apollo11-terrain",
+      "title": "Generated rocks are illustrative",
+      "statement": "The scattered procedural rocks are synthetic display objects. Their shapes and positions do not form a measured rock inventory of Tranquility Base.",
+      "keywords": [
+        "rocks",
+        "boulders",
+        "procedural",
+        "synthetic",
+        "illustrative",
+        "measured",
+        "appearance"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "implementation-documented",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Applies to the procedural rock population, not to the underlying survey products or separately reconstructed equipment."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No survey correspondence or positional error estimate is assigned to the synthetic population."
+      },
+      "limitations": [
+        "A plausible rendered rock is not evidence that a corresponding rock occupies that position."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/observation_layers/1/missing_reason",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Synthetic display objects, not a measured rock inventory.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        },
+        {
+          "path": "docs/terrain.md",
+          "kind": "text",
+          "locator": "",
+          "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+          "excerpt": "The rock shapes and positions are generated.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-terrain-sampling",
+        "a11-orbital-imagery-time",
+        "a11-sandbox-footprints"
+      ],
+      "entity_name": "Tranquility Base terrain and visitor marks",
+      "aliases": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative"
+    },
+    {
+      "id": "a11-sandbox-footprints",
+      "entity_id": "apollo11-terrain",
+      "title": "Visitor marks belong to Sandbox",
+      "statement": "Visitor footprints, dust and their terrain deformation belong to Sandbox interaction time, independent of historical UTC. They are hidden outside Sandbox and are not reconstructed astronaut tracks.",
+      "keywords": [
+        "footprints",
+        "bootprints",
+        "dust",
+        "Sandbox",
+        "astronaut tracks",
+        "visitor marks",
+        "historical replay"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "implementation-documented",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "This capability statement covers all modes: the marks are active in Sandbox and hidden in replay and Now."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The interactive disturbance is an illustrative model without site-specific footprint calibration."
+      },
+      "limitations": [
+        "Historical Apollo footprint observations constrain parts of the model but do not identify a visitor mark as an observed feature.",
+        "Changing scene UTC does not turn a visitor action into a historical event."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/observation_layers/2/temporal_role",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/observation_layers/2/missing_reason",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Interactive modeled disturbances, not observed astronaut tracks.",
+          "source_ids": [],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-terrain-sampling",
+        "a11-rocks-illustrative",
+        "a11-feeds-not-surface-calibration"
+      ],
+      "entity_name": "Tranquility Base terrain and visitor marks",
+      "aliases": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints"
+    },
+    {
+      "id": "a11-terrain-datums",
+      "entity_id": "apollo11-terrain",
+      "title": "Local and global height references differ",
+      "statement": "The close survey uses the Eagle centre sample as its height zero; the global LOLA grid uses a lunar reference sphere. Adding a coarse global height to every local height would introduce an unmeasured vertical tie.",
+      "keywords": [
+        "terrain",
+        "height",
+        "datum",
+        "vertical reference",
+        "Eagle origin",
+        "LOLA",
+        "global",
+        "local"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Interpret heights with the datum declared by the requested product; no new global-to-local registration is claimed."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Product accuracy has not been propagated through datum adjustment and seam blending."
+      },
+      "limitations": [
+        "Encoding resolution is not an uncertainty.",
+        "The regional mesh has an additional declared height adjustment."
+      ],
+      "evidence": [
+        {
+          "path": "data/terrain/grids.json",
+          "kind": "json-pointer",
+          "locator": "/grids/eagle/datum",
+          "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+          "excerpt": "Height relative to the Eagle centre sample.",
+          "source_ids": [
+            "nac-a11"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/terrain/grids.json",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            }
+          ]
+        },
+        {
+          "path": "docs/terrain.md",
+          "kind": "text",
+          "locator": "",
+          "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+          "excerpt": "A coarse global sample at Eagle is about −1,922 m relative to the reference sphere. It is an areal terrain estimate at kilometre scale. Adding it to every close-survey height would introduce an unmeasured vertical tie.",
+          "source_ids": [
+            "lola",
+            "nac-a11"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+          "source_urls": [
+            {
+              "id": "lola",
+              "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+              "title": "LDEM_4 V3.0, LRO-L-LOLA-4-GDR-V1.0"
+            },
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            }
+          ]
+        },
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/8/physical_accuracy_missing_reason",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "Product accuracy has not been propagated through the local datum shift and seam blending. Encoding resolution is not an uncertainty.",
+          "source_ids": [
+            "nac-a11",
+            "sldem"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            },
+            {
+              "id": "sldem",
+              "url": "https://pgda.gsfc.nasa.gov/products/67",
+              "title": "SLDEM2015"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-terrain-sampling",
+        "a11-orbital-imagery-time"
+      ],
+      "entity_name": "Tranquility Base terrain and visitor marks",
+      "aliases": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums"
+    },
+    {
+      "id": "a11-terrain-sampling",
+      "entity_id": "apollo11-terrain",
+      "title": "Close survey sampling does not resolve bootprints",
+      "statement": "The close Apollo 11 terrain survey covers 512 by 512 metres using 2-metre elevation posts. Its finer 0.5-metre orbital image pixels do not establish elevation detail at that finer spacing.",
+      "keywords": [
+        "terrain",
+        "resolution",
+        "sampling",
+        "2 m",
+        "0.5 m",
+        "elevation",
+        "bootprint",
+        "survey"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Survey-derived sampling at the inspected revision; this is not a map of individually measured 1969 foot impressions."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Sampling and encoding increments do not supply a propagated height or registration uncertainty."
+      },
+      "limitations": [
+        "Do not infer sub-grid topography from visual texture.",
+        "Modern orbital surveys are not contemporaneous measurements of the 1969 scene."
+      ],
+      "evidence": [
+        {
+          "path": "docs/terrain.md",
+          "kind": "text",
+          "locator": "",
+          "sha256": "d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6",
+          "excerpt": "| Eagle stereo survey | 512 × 512 m around Apollo 11, 2 m posts | 257 × 257, signed 16-bit little-endian, 0.01 m/count. Row 0 points north. | Zero is the central Eagle sample. Quantization in centimetres describes storage precision. |",
+          "source_ids": [
+            "nac-a11"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/terrain.md",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            }
+          ]
+        },
+        {
+          "path": "docs/model-guide.html",
+          "kind": "text",
+          "locator": "",
+          "sha256": "cc3d4dc6ca2816e4659574bf70429ef9eb724887823e2864d065325967fb951f",
+          "excerpt": "The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights.",
+          "source_ids": [
+            "nac-a11"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/docs/model-guide.html",
+          "source_urls": [
+            {
+              "id": "nac-a11",
+              "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "title": "NAC_DTM_APOLLO11"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-terrain-datums",
+        "a11-rocks-illustrative",
+        "a11-sandbox-footprints",
+        "a11-orbital-imagery-time"
+      ],
+      "entity_name": "Tranquility Base terrain and visitor marks",
+      "aliases": [
+        "terrain",
+        "survey",
+        "LOLA",
+        "LROC",
+        "rocks",
+        "footprints",
+        "bootprints",
+        "orbital imagery",
+        "Sandbox"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling"
+    }
+  ],
+  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

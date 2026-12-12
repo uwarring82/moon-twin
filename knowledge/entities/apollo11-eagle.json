@@ -1,0 +1,306 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+  "entity": {
+    "id": "apollo11-eagle",
+    "name": "Eagle lunar module",
+    "aliases": [
+      "Eagle",
+      "LM",
+      "lunar module",
+      "lander",
+      "ascent stage",
+      "descent stage"
+    ],
+    "description": "Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries."
+  },
+  "claims": [
+    {
+      "id": "a11-eagle-after-ascent",
+      "entity_id": "apollo11-eagle",
+      "title": "Descent stage remains after ascent",
+      "statement": "At the adopted ascent-ignition boundary, the ascent stage changes to departed while the descent stage remains at the site. Moon Twin then displays its descent-stage reconstruction.",
+      "keywords": [
+        "Eagle",
+        "descent stage",
+        "ascent stage",
+        "departure",
+        "after ascent",
+        "remaining hardware"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": "1969-07-21T17:54:00.790Z",
+        "valid_until": null,
+        "time_basis": "historical-state",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "The open-ended interval describes the historical state retained by the registry; later hardware condition is unresolved."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Pad-clearance delay and later descent-stage condition are not resolved."
+      },
+      "limitations": [
+        "Engine ignition is a departure proxy.",
+        "Scale, ground seating and pose remain approximate."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/0/states/2",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "{\"evidence\": \"historical-presence; later condition unresolved\", \"source_ids\": [\"a11-chronology\"], \"state\": \"descent-stage-remains\", \"surface_present\": true, \"valid_from\": \"1969-07-21T17:54:00.790Z\", \"valid_until\": null}",
+          "source_ids": [
+            "a11-chronology"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/1/states/2",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "{\"evidence\": \"engine-ignition proxy for departure\", \"source_ids\": [\"a11-chronology\"], \"state\": \"departed\", \"surface_present\": false, \"valid_from\": \"1969-07-21T17:54:00.790Z\", \"valid_until\": null}",
+          "source_ids": [
+            "a11-chronology"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/0/rendering",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Complete NASA lunar-module model while landed; existing descent-stage derivative after ascent. Scale and terrain seating are approximate; hardware condition is not resolved.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-eagle-landed-geometry",
+        "a11-event-time-precision"
+      ],
+      "entity_name": "Eagle lunar module",
+      "aliases": [
+        "Eagle",
+        "LM",
+        "lunar module",
+        "lander",
+        "ascent stage",
+        "descent stage"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent"
+    },
+    {
+      "id": "a11-eagle-landed-geometry",
+      "entity_id": "apollo11-eagle",
+      "title": "Complete vehicle during the landed interval",
+      "statement": "Between the adopted touchdown and ascent boundaries, Eagle's ascent stage is attached to the descent stage and Moon Twin renders the complete NASA lunar-module geometry.",
+      "keywords": [
+        "Eagle",
+        "lunar module",
+        "LM",
+        "ascent stage",
+        "landed",
+        "touchdown",
+        "complete vehicle"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "implementation-documented",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": "1969-07-20T20:17:39.900Z",
+        "valid_until": "1969-07-21T17:54:00.790Z",
+        "time_basis": "historical-state",
+        "modes": [
+          "replay",
+          "sandbox"
+        ],
+        "note": "The state interval is start inclusive and end exclusive; model availability describes the inspected repository revision."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Surveyed attitude, mission-specific configuration and absolute registration accuracy remain unresolved."
+      },
+      "limitations": [
+        "Complete source geometry does not establish an as-flown survey or calibrated pose.",
+        "The imported model does not provide an ascent trajectory."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/1/states/1",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "{\"evidence\": \"event-reconstruction\", \"source_ids\": [\"a11-touchdown\", \"a11-chronology\"], \"state\": \"attached\", \"surface_present\": true, \"valid_from\": \"1969-07-20T20:17:39.900Z\", \"valid_until\": \"1969-07-21T17:54:00.790Z\"}",
+          "source_ids": [
+            "a11-touchdown",
+            "a11-chronology"
+          ],
+          "relation": "supports",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-touchdown",
+              "url": "https://ntrs.nasa.gov/citations/19700014995",
+              "title": "Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1"
+            },
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/artifacts/1/rendering",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Complete NASA lunar-module geometry is shown while attached, using the existing scale and pose convention. Mission-specific configuration, surveyed attitude and an ascent trajectory are unresolved.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": []
+        }
+      ],
+      "related_claims": [
+        "a11-eagle-after-ascent",
+        "a11-event-time-precision"
+      ],
+      "entity_name": "Eagle lunar module",
+      "aliases": [
+        "Eagle",
+        "LM",
+        "lunar module",
+        "lander",
+        "ascent stage",
+        "descent stage"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry"
+    },
+    {
+      "id": "a11-event-time-precision",
+      "entity_id": "apollo11-eagle",
+      "title": "Reported event digits are not timing error bars",
+      "statement": "Moon Twin retains reported mission-event precision but does not infer a timing uncertainty from the number of digits. Ascent engine ignition is used as the departure boundary without a resolved pad-clearance delay.",
+      "keywords": [
+        "event time",
+        "timing uncertainty",
+        "precision",
+        "UTC",
+        "GMT",
+        "ignition",
+        "departure proxy"
+      ],
+      "evidence_type": "project-status",
+      "assessment": "implementation-documented",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "A rule for interpreting the historical registry at this code revision, not an assertion that all event instants are equally precise."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Formal event-time uncertainties and pad-clearance delay are absent."
+      },
+      "limitations": [
+        "Reported temporal resolution and physical uncertainty are distinct."
+      ],
+      "evidence": [
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/time_convention",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.",
+          "source_ids": [
+            "a11-touchdown",
+            "a11-chronology"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-touchdown",
+              "url": "https://ntrs.nasa.gov/citations/19700014995",
+              "title": "Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1"
+            },
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "kind": "json-pointer",
+          "locator": "/events/3/uncertainty_note",
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "excerpt": "Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.",
+          "source_ids": [
+            "a11-chronology"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json",
+          "source_urls": [
+            {
+              "id": "a11-chronology",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "title": "Apollo 11 Timeline, SP-4029"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-eagle-landed-geometry",
+        "a11-eagle-after-ascent",
+        "a11-flag-pose-unresolved"
+      ],
+      "entity_name": "Eagle lunar module",
+      "aliases": [
+        "Eagle",
+        "LM",
+        "lunar module",
+        "lander",
+        "ascent stage",
+        "descent stage"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision"
+    }
+  ],
+  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eagle lunar module · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="apollo11-eagle.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/apollo11.html">Apollo 11</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Eagle lunar module</h1><p>Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries.</p><p>This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="apollo11-eagle.json">Structured records</a> · <a href="apollo11-eagle.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#a11-eagle-after-ascent">Descent stage remains after ascent</a> <a href="#a11-eagle-landed-geometry">Complete vehicle during the landed interval</a> <a href="#a11-event-time-precision">Reported event digits are not timing error bars</a></nav>
+<section id="a11-eagle-after-ascent"><h2>Descent stage remains after ascent</h2><p>At the adopted ascent-ignition boundary, the ascent stage changes to departed while the descent stage remains at the site. Moon Twin then displays its descent-stage reconstruction.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="a11-eagle-after-ascent-scope"><h3>Applicability</h3><p>The open-ended interval describes the historical state retained by the registry; later hardware condition is unresolved.</p>
+<p>historical-state · replay, now, sandbox<br>From 1969-07-21T17:54:00.790Z to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Pad-clearance delay and later descent-stage condition are not resolved.</p>
+<h3>Limitations</h3><ul><li>Engine ignition is a departure proxy.</li><li>Scale, ground seating and pose remain approximate.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-eagle-after-ascent-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/artifacts/0/states/2</code></p>
+<blockquote>{&quot;evidence&quot;: &quot;historical-presence; later condition unresolved&quot;, &quot;source_ids&quot;: [&quot;a11-chronology&quot;], &quot;state&quot;: &quot;descent-stage-remains&quot;, &quot;surface_present&quot;: true, &quot;valid_from&quot;: &quot;1969-07-21T17:54:00.790Z&quot;, &quot;valid_until&quot;: null}</blockquote>
+<p>Underlying sources: <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">a11-chronology</a></p>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+<div id="a11-eagle-after-ascent-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/artifacts/1/states/2</code></p>
+<blockquote>{&quot;evidence&quot;: &quot;engine-ignition proxy for departure&quot;, &quot;source_ids&quot;: [&quot;a11-chronology&quot;], &quot;state&quot;: &quot;departed&quot;, &quot;surface_present&quot;: false, &quot;valid_from&quot;: &quot;1969-07-21T17:54:00.790Z&quot;, &quot;valid_until&quot;: null}</blockquote>
+<p>Underlying sources: <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">a11-chronology</a></p>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+<div id="a11-eagle-after-ascent-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/artifacts/0/rendering</code></p>
+<blockquote>Complete NASA lunar-module model while landed; existing descent-stage derivative after ascent. Scale and terrain seating are approximate; hardware condition is not resolved.</blockquote>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+</div></section>
+<section id="a11-eagle-landed-geometry"><h2>Complete vehicle during the landed interval</h2><p>Between the adopted touchdown and ascent boundaries, Eagle&#x27;s ascent stage is attached to the descent stage and Moon Twin renders the complete NASA lunar-module geometry.</p>
+<p><strong>historical-reconstruction</strong> · implementation-documented</p>
+<div id="a11-eagle-landed-geometry-scope"><h3>Applicability</h3><p>The state interval is start inclusive and end exclusive; model availability describes the inspected repository revision.</p>
+<p>historical-state · replay, sandbox<br>From 1969-07-20T20:17:39.900Z to 1969-07-21T17:54:00.790Z; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Surveyed attitude, mission-specific configuration and absolute registration accuracy remain unresolved.</p>
+<h3>Limitations</h3><ul><li>Complete source geometry does not establish an as-flown survey or calibrated pose.</li><li>The imported model does not provide an ascent trajectory.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-eagle-landed-geometry-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/artifacts/1/states/1</code></p>
+<blockquote>{&quot;evidence&quot;: &quot;event-reconstruction&quot;, &quot;source_ids&quot;: [&quot;a11-touchdown&quot;, &quot;a11-chronology&quot;], &quot;state&quot;: &quot;attached&quot;, &quot;surface_present&quot;: true, &quot;valid_from&quot;: &quot;1969-07-20T20:17:39.900Z&quot;, &quot;valid_until&quot;: &quot;1969-07-21T17:54:00.790Z&quot;}</blockquote>
+<p>Underlying sources: <a href="https://ntrs.nasa.gov/citations/19700014995">a11-touchdown</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">a11-chronology</a></p>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+<div id="a11-eagle-landed-geometry-evidence-2"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/artifacts/1/rendering</code></p>
+<blockquote>Complete NASA lunar-module geometry is shown while attached, using the existing scale and pose convention. Mission-specific configuration, surveyed attitude and an ascent trajectory are unresolved.</blockquote>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+</div></section>
+<section id="a11-event-time-precision"><h2>Reported event digits are not timing error bars</h2><p>Moon Twin retains reported mission-event precision but does not infer a timing uncertainty from the number of digits. Ascent engine ignition is used as the departure boundary without a resolved pad-clearance delay.</p>
+<p><strong>project-status</strong> · implementation-documented</p>
+<div id="a11-event-time-precision-scope"><h3>Applicability</h3><p>A rule for interpreting the historical registry at this code revision, not an assertion that all event instants are equally precise.</p>
+<p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Formal event-time uncertainties and pad-clearance delay are absent.</p>
+<h3>Limitations</h3><ul><li>Reported temporal resolution and physical uncertainty are distinct.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="a11-event-time-precision-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/time_convention</code></p>
+<blockquote>NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.</blockquote>
+<p>Underlying sources: <a href="https://ntrs.nasa.gov/citations/19700014995">a11-touchdown</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">a11-chronology</a></p>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+<div id="a11-event-time-precision-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/missions/artifacts.json">data/missions/artifacts.json</a><br>json-pointer: <code>/events/3/uncertainty_note</code></p>
+<blockquote>Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.</blockquote>
+<p>Underlying sources: <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">a11-chronology</a></p>
+<details><summary>Byte identity</summary><code>02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

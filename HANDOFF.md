@@ -6,6 +6,15 @@
 
 The next reconstruction input is an [engineering source register](data/engineering/apollo11/registry.json) and [visitor guide](docs/apollo11-engineering.html). Original manufacturing drawings and mission-specific manuals are distinguished from training illustrations, later revisions and uninspected holdings. Source hashes, exact pages, candidate dimensions, inventory exclusions and unresolved conflicts are recorded without changing the model or B008 baseline. Start with the [engineering handoff](docs/handoffs/2026-12-12-apollo11-engineering.md).
 
+## Knowledge access: claims and evidence retrieval
+
+The first static slice provides 21 claims across six Apollo 11 entities, with
+55 exact source records, a JSON-LD graph, readable entity pages and an offline
+lexical query. It preserves applicability, uncertainty and limitations. Start
+with the [knowledge handoff](docs/handoffs/2026-12-12-knowledge-access.md) and
+[architecture](docs/knowledge-access.md); [issue #11](https://github.com/uwarring82/moon-twin/issues/11)
+tracks the remaining assistant, retrieval evaluation and MCP work.
+
 ## Apollo 11 photographic diagnostic
 
 The next measurable increment is [B008’s reflector comparison](docs/apollo11-photographic.html): retained primary NASA bytes, prospective feature roles, an explicitly amended alignment for an obscured corner, actual production-geometry projection and pixel residuals. This is a conditional same-image diagnostic with missing observations and unquantified physical uncertainty. The baseline geometry is preserved. Start with the [photographic handoff](docs/handoffs/2026-12-12-apollo11-photographic.md), [protocol](docs/apollo11-photographic-protocol.md) and [machine-readable result](benchmarks/results/2026-12-12-apollo11-photo.json).

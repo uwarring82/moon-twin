@@ -1,0 +1,474 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:c7a808db30a9a18d7b9391ccce839b86d44d3377c89927eb14d857e581a57bfa",
+  "entity": {
+    "id": "apollo11-validation",
+    "name": "Apollo 11 model comparisons",
+    "aliases": [
+      "validation",
+      "accuracy",
+      "uncertainty",
+      "Lunar Model Observatory",
+      "B002",
+      "B008",
+      "eclipse",
+      "photographic diagnostic",
+      "Horizons"
+    ],
+    "description": "Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy."
+  },
+  "claims": [
+    {
+      "id": "a11-b002-original-60s-gate",
+      "entity_id": "apollo11-validation",
+      "title": "B002 preserves its original 60-second gate",
+      "statement": "B002 retains the original predeclared 60-second primary tolerance for the four March 2025 eclipse contacts at Eagle. Its historical baseline is preserved; this tolerance is not a statistical uncertainty.",
+      "keywords": [
+        "B002",
+        "eclipse",
+        "60 seconds",
+        "primary gate",
+        "original baseline",
+        "predeclared",
+        "contact tolerance"
+      ],
+      "evidence_type": "computed",
+      "assessment": "model-intercomparison",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Benchmark contract for one archived eclipse at one site; the benchmark date is not a validity interval for the knowledge statement."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "A pass threshold is not a standard uncertainty or a general physical accuracy estimate."
+      },
+      "limitations": [
+        "Do not rewrite the original criterion when reporting a tighter subsequent check.",
+        "The scope does not cover every eclipse or every lunar location."
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/cases/B002.json",
+          "kind": "json-pointer",
+          "locator": "/criteria_note",
+          "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+          "excerpt": "60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/cases/B002.json",
+          "kind": "json-pointer",
+          "locator": "/conventions/scope",
+          "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+          "excerpt": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-b002-separate-5s-gate",
+        "a11-b002-physical-accuracy-unknown"
+      ],
+      "entity_name": "Apollo 11 model comparisons",
+      "aliases": [
+        "validation",
+        "accuracy",
+        "uncertainty",
+        "Lunar Model Observatory",
+        "B002",
+        "B008",
+        "eclipse",
+        "photographic diagnostic",
+        "Horizons"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate"
+    },
+    {
+      "id": "a11-b002-physical-accuracy-unknown",
+      "entity_id": "apollo11-validation",
+      "title": "Eclipse intercomparison leaves physical accuracy unknown",
+      "statement": "The eclipse checks compare geometric models and interpolated ephemerides with shared JPL ancestry. They provide no independent measured irradiance validation or complete physical uncertainty budget; reference/model uncertainties and their covariance remain unquantified.",
+      "keywords": [
+        "B002",
+        "eclipse",
+        "accuracy",
+        "uncertainty",
+        "covariance",
+        "independent validation",
+        "JPL",
+        "Horizons",
+        "error budget"
+      ],
+      "evidence_type": "computed",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Assessment of the available Eagle eclipse comparisons, not a claim that all aspects of the model are untested."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Unknown uncertainty and covariance remain unknown rather than being replaced by zero or a tolerance."
+      },
+      "limitations": [
+        "An inter-model residual is not automatically an error relative to nature.",
+        "Shared development ancestry prevents treating the references as independent observations."
+      ],
+      "evidence": [
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/1/physical_accuracy_missing_reason",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "This compares approximate geometric models and interpolated ephemerides with shared JPL ancestry. Reference/model uncertainties and their covariance are unquantified; no measured irradiance curve or full physical error budget is available.",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        },
+        {
+          "path": "data/validation/plan.json",
+          "kind": "json-pointer",
+          "locator": "/layers/1/reference_ancestry",
+          "sha256": "09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a",
+          "excerpt": "Horizons and Astronomy Engine have related JPL comparison ancestry; separate implementations and acquisitions do not establish statistically independent errors.",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/data/validation/plan.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/cases/B002.json",
+          "kind": "json-pointer",
+          "locator": "/conventions/scope",
+          "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+          "excerpt": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-b002-original-60s-gate",
+        "a11-b002-separate-5s-gate",
+        "a11-b008-conditional-diagnostic",
+        "a11-temperature-accuracy-unknown"
+      ],
+      "entity_name": "Apollo 11 model comparisons",
+      "aliases": [
+        "validation",
+        "accuracy",
+        "uncertainty",
+        "Lunar Model Observatory",
+        "B002",
+        "B008",
+        "eclipse",
+        "photographic diagnostic",
+        "Horizons"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown"
+    },
+    {
+      "id": "a11-b002-separate-5s-gate",
+      "entity_id": "apollo11-validation",
+      "title": "The tighter 5-second checks are separate",
+      "statement": "B002 separately reports a 5-second contact claim against its archived reference series. The production sky test also enforces 5 seconds using a separately acquired one-minute Horizons series, while its sampled-peak tolerance remains 60 seconds.",
+      "keywords": [
+        "B002",
+        "5 seconds",
+        "published claim",
+        "production test",
+        "contact",
+        "Horizons",
+        "peak"
+      ],
+      "evidence_type": "computed",
+      "assessment": "model-intercomparison",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Describes distinct validation gates and reference acquisitions; it does not declare universal 5-second accuracy."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Neither contact tolerance nor the peak tolerance is a statistical uncertainty."
+      },
+      "limitations": [
+        "Separately acquired series can share the same model ancestry.",
+        "Agreement at the archived event does not establish accuracy at arbitrary times or sites."
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/cases/B002.json",
+          "kind": "json-pointer",
+          "locator": "/criteria_note",
+          "sha256": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+          "excerpt": "60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B002.json",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/README.md",
+          "kind": "text",
+          "locator": "",
+          "sha256": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1",
+          "excerpt": "| B002 `published_claim` | 5 s | Separately assesses the tighter documented contact claim against the same 30 s series |",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/README.md",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/README.md",
+          "kind": "text",
+          "locator": "",
+          "sha256": "ef6e96f2543811464ee007d7a48fbbbc133ee9ddb16e9015938908f60d5f70f1",
+          "excerpt": "Both captures use the same Horizons solution and are related model evidence, not independent observations.",
+          "source_ids": [
+            "horizons"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/README.md",
+          "source_urls": [
+            {
+              "id": "horizons",
+              "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+              "title": "Horizons VECTORS API"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-b002-original-60s-gate",
+        "a11-b002-physical-accuracy-unknown"
+      ],
+      "entity_name": "Apollo 11 model comparisons",
+      "aliases": [
+        "validation",
+        "accuracy",
+        "uncertainty",
+        "Lunar Model Observatory",
+        "B002",
+        "B008",
+        "eclipse",
+        "photographic diagnostic",
+        "Horizons"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate"
+    },
+    {
+      "id": "a11-b008-conditional-diagnostic",
+      "entity_id": "apollo11-validation",
+      "title": "B008 is a conditional photographic diagnostic",
+      "statement": "B008 compares reflector aperture-centre projections with manually located features in one retained Apollo photograph. Fitted controls and check features share the same image and calibration. The residuals do not establish absolute dimensions, calibrated camera pose or independent physical accuracy.",
+      "keywords": [
+        "B008",
+        "photographic",
+        "reflector",
+        "LRRR",
+        "residuals",
+        "homography",
+        "camera pose",
+        "AS11-40-5952",
+        "same image"
+      ],
+      "evidence_type": "computed",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "apollo11",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "model-capability",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Diagnostic capability of the retained protocol; its source photograph is historical, while this claim describes the present comparison method."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Manual picking, film/scan/lens distortion, aperture depth and common calibration covariance are unquantified."
+      },
+      "limitations": [
+        "Features excluded from a fit are not automatically an independent observational dataset.",
+        "Missing selected observations remain missing.",
+        "Successful execution of the machinery does not assign a physical pass verdict."
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/cases/B008.json",
+          "kind": "json-pointer",
+          "locator": "/check_selection/role",
+          "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+          "excerpt": "same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs",
+          "source_ids": [
+            "a11-photo-5952-jsc"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+          "source_urls": [
+            {
+              "id": "a11-photo-5952-jsc",
+              "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+              "title": "NASA JSC Gateway: AS11-40-5952"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/cases/B008.json",
+          "kind": "json-pointer",
+          "locator": "/scope_limits/0",
+          "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+          "excerpt": "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
+          "source_ids": [
+            "a11-photo-5952-jsc"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+          "source_urls": [
+            {
+              "id": "a11-photo-5952-jsc",
+              "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+              "title": "NASA JSC Gateway: AS11-40-5952"
+            }
+          ]
+        },
+        {
+          "path": "benchmarks/cases/B008.json",
+          "kind": "json-pointer",
+          "locator": "/criteria/note",
+          "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+          "excerpt": "Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals.",
+          "source_ids": [],
+          "relation": "documents-implementation",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+          "source_urls": []
+        },
+        {
+          "path": "benchmarks/cases/B008.json",
+          "kind": "json-pointer",
+          "locator": "/independence/same_photo_checks",
+          "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609",
+          "excerpt": "All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.",
+          "source_ids": [
+            "a11-photo-5952-jsc"
+          ],
+          "relation": "qualifies",
+          "url": "https://github.com/uwarring82/moon-twin/blob/55cc6bd5ede11da485a342bd448b8404339ded14/benchmarks/cases/B008.json",
+          "source_urls": [
+            {
+              "id": "a11-photo-5952-jsc",
+              "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
+              "title": "NASA JSC Gateway: AS11-40-5952"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "a11-b002-physical-accuracy-unknown",
+        "a11-terrain-datums"
+      ],
+      "entity_name": "Apollo 11 model comparisons",
+      "aliases": [
+        "validation",
+        "accuracy",
+        "uncertainty",
+        "Lunar Model Observatory",
+        "B002",
+        "B008",
+        "eclipse",
+        "photographic diagnostic",
+        "Horizons"
+      ],
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic"
+    }
+  ],
+  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}
