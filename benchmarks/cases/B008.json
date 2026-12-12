@@ -34,13 +34,6 @@
   },
   "calibration_controls": [
     {
-      "id": "panel-u0-v0",
-      "model_uv": [
-        0,
-        0
-      ]
-    },
-    {
       "id": "panel-u1-v0",
       "model_uv": [
         1,
@@ -60,12 +53,18 @@
         0,
         1
       ]
+    },
+    {
+      "id": "r4-c2",
+      "model_feature_id": "r4-c2",
+      "row": 4,
+      "column": 2
     }
   ],
   "calibration": {
     "fitted_parameters": "one eight-degree-of-freedom planar homography",
     "expected_count": 4,
-    "role": "fit only; four nondegenerate controls determine the homography and their near-zero residual is not validation",
+    "role": "Fit only: three directly localizable outer-panel corners and one aperture centre excluded from the check set. Four nondegenerate controls determine the homography; their near-zero residual is not validation.",
     "corner_label_convention": "u/v labels define the declared scan-corner order, not lunar north, yaw or a calibrated camera attitude",
     "forbidden_adjustments": [
       "production aperture pitch",
@@ -75,7 +74,8 @@
       "per-feature image warping",
       "lens distortion fitted from check features"
     ],
-    "missing_policy": "All four controls are required. Missing, invalid or rank-deficient calibration produces no numerical comparison."
+    "missing_policy": "All four revision-2 controls are required. The unusable original panel corner remains missing and never enters the fit. Missing, invalid or rank-deficient selected calibration produces no numerical comparison.",
+    "feature_coordinate_resolution": "A control with model_feature_id obtains model_uv from the actual production aperture instance, never from a separately hard-coded grid formula."
   },
   "check_features": [
     {
@@ -179,7 +179,7 @@
       "maximum Euclidean residual"
     ],
     "normalization": "normalization_length_px is the arithmetic mean of the two projected unit-panel diagonal lengths. RMS and maximum panel fractions divide their pixel residuals by that length; this is image-size normalization, not physical length uncertainty.",
-    "calibration_and_checks": "Report separate summaries and counts; do not pool fitted corners with check centres."
+    "calibration_and_checks": "Report separate summaries and counts; do not pool fitted controls with check centres."
   },
   "criteria": {
     "tolerance_px": null,
@@ -200,7 +200,7 @@
     "homography_parameter_covariance": null,
     "plane_approximation_standard_uncertainty_px": null,
     "combined_standard_uncertainty_px": null,
-    "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared corner calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
+    "note": "Raw-pixel increments and deterministic reprojection residuals are not standard uncertainties. Shared control calibration correlates every check. No unknown contribution is replaced with zero or combined in quadrature."
   },
   "independence": {
     "selection": "Prospective feature-role freeze within this repository before the first numerical result; manual, nonblind source inspection occurred. This is not a registered blind study.",
@@ -216,9 +216,34 @@
   },
   "scope_limits": [
     "A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.",
-    "Aperture centres and selected outline corners may not be exactly coplanar; retained production height offsets and unmodeled projection effects remain part of the unexplained residual.",
+    "The aperture calibration control, check centres and outline corners may not be exactly coplanar. Flattening affects both calibration and checking; retained production height offsets and unmodeled projection effects remain part of the unexplained residual.",
+    "Registration is conditional on the modeled r4-c2 aperture centre. Its own layout error can be absorbed by the homography and alter every check prediction. Its zero residual cannot validate that centre, the array pitch or the common-plane approximation.",
     "Manual apparent aperture centres can differ from projections of physical three-dimensional centres under oblique viewing and finite aperture depth.",
     "No photometric, retroreflection, shadow, timing, operation or present-condition validation is performed.",
     "After publication these image features are disclosed development evidence; later tuning must retain this result and reserve different evaluation evidence before fitting."
+  ],
+  "protocol_revision": "2",
+  "protocol_amendment": {
+    "previous_freeze_commit": "1281088885e2f9f480b6147d712f618d7753c6db",
+    "before_any_numerical_evaluation": true,
+    "reason": "Source visibility review found panel-u0-v0 unmeasurable as a direct corner pick. Replace that calibration role with the visible aperture r4-c2, which was not among the sixteen check features. Retain the unusable corner as missing; do not infer a measured coordinate.",
+    "unchanged": [
+      "production geometry and hashes",
+      "main source image",
+      "sixteen check-feature identities",
+      "absence of a physical accuracy threshold"
+    ],
+    "scope_change": "Registration now conditions on three visible outline corners and one modeled aperture centre. The homography may absorb layout discrepancy at that aperture control; the resulting check residuals are conditional same-image diagnostics."
+  },
+  "unusable_calibration_features": [
+    {
+      "id": "panel-u0-v0",
+      "model_uv": [
+        0,
+        0
+      ],
+      "image_px": null,
+      "missing_reason": "Far/top outer-panel corner is not directly localizable in the retained scan; shadow and adjoining hardware obscure a defensible corner intersection."
+    }
   ]
 }
