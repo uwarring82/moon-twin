@@ -5,7 +5,8 @@ import {makeSoilMesh} from './soil-mesh.js';
 
 export function addTracks(scene,terrain,surface,gravity) {
   const field=makeRegolith(), mesh=makeSoilMesh(scene,terrain,surface,field);
-  terrain.ground=(x,z)=>field.heightAt(x,z,terrain.surveyGround);
+  let enabled=true;
+  terrain.ground=(x,z)=>enabled?field.heightAt(x,z,terrain.surveyGround):terrain.surveyGround(x,z);
   const dustLimit=384, grains=[], transform=new T.Object3D();
   const dust=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),
     new T.MeshStandardMaterial({color:0x9a958e,roughness:1}),dustLimit);
@@ -15,6 +16,7 @@ export function addTracks(scene,terrain,surface,gravity) {
   let seed=19690720;
   const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
   function stamp(x,z,heading,side,scuff=false) {
+    if(!enabled) return null;
     const impact=field.stamp(x,z,heading,side,scuff);
     mesh.mark(impact.changed);
     const sin=Math.sin(heading),cos=Math.cos(heading),count=scuff?78:18;
@@ -29,6 +31,7 @@ export function addTracks(scene,terrain,surface,gravity) {
     return impact;
   }
   function tick(dt) {
+    if(!enabled) return false;
     if(!grains.length) return false;
     let active=0,drawn=0;
     for(const g of grains) {
@@ -49,5 +52,8 @@ export function addTracks(scene,terrain,surface,gravity) {
     dust.instanceMatrix.needsUpdate=true;
     return true;
   }
-  return {stamp,tick,prepare:mesh.prepare,get count(){return field.count;}};
+  return {stamp,tick,prepare:mesh.prepare,get count(){return field.count;},
+    setEnabled(value) {
+      enabled=Boolean(value); dust.visible=enabled; mesh.setEnabled(enabled);
+    }};
 }

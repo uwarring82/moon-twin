@@ -2,7 +2,9 @@
 import test from 'node:test';
 import {adaptGain,visibilityForGain} from '../explorer/vision.mjs';
 import assert from 'node:assert/strict';
-import {skyAt, eclipseAt, findEclipse, presets, RAD, uncovered, dot, initialObservation, eyesURL} from '../explorer/ephemeris.mjs';
+import {skyAt, eclipseAt, findEclipse, presets, RAD, uncovered, dot, initialObservation, eyesURL,
+  jointDiscFraction, visibleSolarFraction, horizonIntervals} from '../explorer/ephemeris.mjs';
+import {readEclipseReference} from './horizons_reference.mjs';
 
 const near=(actual,expected,tolerance)=>assert.ok(Math.abs(actual-expected)<=tolerance,
   `expected ${expected} ± ${tolerance}, received ${actual}`);
@@ -48,9 +50,13 @@ test('bidirectional search and geometric contacts against one-minute Horizons se
   const back=findEclipse(Date.parse('2025-03-15T00:00:00Z'),-1);
   const inside=eclipseAt(Date.parse(presets['Total lunar eclipse']));
   assert.equal(event.type,'Total');
-  for(const [key,utc] of Object.entries({start:'04:42:18',totalStart:'05:56:28',
-    peak:'07:10:00',totalEnd:'08:23:42',end:'09:37:57'})) {
-    near(event[key],Date.parse('2025-03-14T'+utc+'Z'),60000);
+  assert.equal(event.visibleAtPeak,true);
+  assert.deepEqual(event.visibleIntervals,[{start:event.start,end:event.end}]);
+  const {manifest,contacts}=readEclipseReference();
+  for(const [key,reference] of Object.entries(contacts)) {
+    assert.equal(new Date(reference).toISOString(),manifest.derived_contacts_utc[key]);
+    const tolerance=(key==='peak'?manifest.peak_tolerance_s:manifest.contact_tolerance_s)*1000;
+    near(event[key],reference,tolerance);
     near(back[key],event[key],1000);near(inside[key],event[key],1000);
   }
   assert(findEclipse(event.peak,1).start>event.end);
@@ -58,6 +64,41 @@ test('bidirectional search and geometric contacts against one-minute Horizons se
   const partial=findEclipse(Date.parse(presets['Apollo 11 daylight']),1);
   assert.equal(partial.type,'Partial');assert.equal(partial.totalStart,null);
   assert(partial.coverage>0 && partial.coverage<1);
+});
+
+test('joint eclipse and horizon mask integrates their overlap instead of multiplying fractions',()=>{
+  near(jointDiscFraction(0,0,0,0),.5,1e-10);
+  near(jointDiscFraction(3,0,0,0),0,1e-10);
+  near(jointDiscFraction(1,0,1,1),0,1e-10);
+  // Equal discs separated vertically by one radius. Their overlap lies wholly
+  // in the upper hemisphere, so masking the lower hemisphere changes no part
+  // of the overlap. Inverting the occulter leaves the upper hemisphere clear.
+  const uncoveredArea=uncovered(1,1,1);
+  near(jointDiscFraction(1,0,1,0),uncoveredArea-.5,2e-8);
+  near(jointDiscFraction(1,0,-1,0),.5,2e-8);
+  assert(Math.abs(jointDiscFraction(1,0,1,0)-.5*uncoveredArea)>.1);
+  for(const [r,x,y] of [[.5,.4,.7],[1.3,-1.1,.2],[3,2.4,-.3]]) {
+    near(jointDiscFraction(r,x,y,-1),uncovered(1,r,Math.hypot(x,y)),1e-10);
+    const upper=jointDiscFraction(r,x,y,0), lower=jointDiscFraction(r,x,-y,0);
+    near(upper+lower,uncovered(1,r,Math.hypot(x,y)),5e-8);
+    const samples=[-1,-.8,-.4,0,.4,.8,1].map(h=>jointDiscFraction(r,x,y,h));
+    samples.forEach((v,i)=>{assert(v>=0 && v<=1); if(i) assert(v<=samples[i-1]+1e-8);});
+  }
+  const r=.00465, sun={radius:r,altitude:0,direction:[1,0,0]};
+  const earth={radius:r,direction:[Math.cos(r),Math.sin(r),0]};
+  near(visibleSolarFraction(sun,earth),uncoveredArea-.5,2e-8);
+  assert.throws(()=>jointDiscFraction(-1,0,0,0),RangeError);
+});
+
+test('geometric event visibility includes ingress above the horizon even when peak is below',()=>{
+  const end=3600000, sunset=600000, peak=end/2;
+  const upperLimb=ms=>(sunset-ms)/1000000;
+  assert(upperLimb(peak)<0);
+  const intervals=horizonIntervals(0,end,upperLimb);
+  assert.equal(intervals.length,1); assert.equal(intervals[0].start,0);
+  near(intervals[0].end,sunset,500);
+  assert.deepEqual(horizonIntervals(0,end,()=>-1),[]);
+  assert.deepEqual(horizonIntervals(0,end,()=>1),[{start:0,end}]);
 });
 
 test('exact UTC and target survive URL handoff, invalid inputs fall back',()=>{

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "horizons-eclipse-sun",
+      "file": "horizons-2025-03-14-sun.json",
+      "source_id": "horizons",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+      "retrieved": "2026-12-12T10:55:30.267890Z",
+      "sha256": "dcd924bd3b4ecc7a303d758bd47ce75fb69df655382b32ef8d51ff3e72198ccf",
+      "type": "computed-apparent-ephemeris",
+      "time_scale": "UTC",
+      "sample_cadence_s": 60,
+      "coverage_start": "2025-03-14T04:00:00Z",
+      "coverage_end": "2025-03-14T10:00:00Z",
+      "site": {
+        "latitude_deg": 0.67416,
+        "longitude_east_deg": 23.47314,
+        "height_km": 0,
+        "frame": "MEAN_ME (high precision), as reported by Horizons"
+      },
+      "units": {
+        "azimuth": "deg",
+        "elevation": "deg",
+        "angular_diameter": "arcsec"
+      },
+      "rights_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "rights_note": "US government scientific ephemeris product; preserve NASA/JPL attribution. No new license is inferred.",
+      "uncertainty": null,
+      "uncertainty_note": "No observer-series uncertainty returned; comparison measures model difference, not absolute physical error.",
+      "solution": "DE441 (reported target/center source); retained raw response includes EOP file and complete settings"
+    },
+    {
+      "id": "horizons-eclipse-earth",
+      "file": "horizons-2025-03-14-earth.json",
+      "source_id": "horizons",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+      "retrieved": "2026-12-12T10:55:34.612071Z",
+      "sha256": "81eebdfeb9fa71261cd9b8aedb151a38c57ff1361468d50e9857cdc7a2230f7c",
+      "type": "computed-apparent-ephemeris",
+      "time_scale": "UTC",
+      "sample_cadence_s": 60,
+      "coverage_start": "2025-03-14T04:00:00Z",
+      "coverage_end": "2025-03-14T10:00:00Z",
+      "site": {
+        "latitude_deg": 0.67416,
+        "longitude_east_deg": 23.47314,
+        "height_km": 0,
+        "frame": "MEAN_ME (high precision), as reported by Horizons"
+      },
+      "units": {
+        "azimuth": "deg",
+        "elevation": "deg",
+        "angular_diameter": "arcsec"
+      },
+      "rights_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "rights_note": "US government scientific ephemeris product; preserve NASA/JPL attribution. No new license is inferred.",
+      "uncertainty": null,
+      "uncertainty_note": "No observer-series uncertainty returned; comparison measures model difference, not absolute physical error.",
+      "solution": "DE441 (reported target/center source); retained raw response includes EOP file and complete settings"
+    }
+  ],
+  "method": "Linear interpolation of separation minus external or internal angular-radius sums between one-minute apparent observer samples; closest sampled separation gives peak to at best one minute.",
+  "contact_tolerance_s": 5,
+  "peak_tolerance_s": 60,
+  "validation_scope": "Eagle reference-sphere observer and one March 2025 event; not a universal bound or thermal validation.",
+  "derived_contacts_utc": {
+    "start": "2025-03-14T04:42:17.681Z",
+    "totalStart": "2025-03-14T05:56:28.415Z",
+    "peak": "2025-03-14T07:10:00.000Z",
+    "totalEnd": "2025-03-14T08:23:42.389Z",
+    "end": "2025-03-14T09:37:57.394Z"
+  }
+}

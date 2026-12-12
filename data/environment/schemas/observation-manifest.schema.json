@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uwarring82.github.io/moon-twin/data/environment/schemas/observation-manifest.schema.json",
+  "title": "Moon Twin observation manifest",
+  "description": "Operational upstream or historical spacecraft context. Null uncertainty means not supplied, never zero uncertainty. A source-selected active satellite is not a quality classification.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "mode",
+    "status",
+    "kind",
+    "retrieved_at",
+    "transform",
+    "source_id",
+    "documentation",
+    "location",
+    "lunar_surface_estimate",
+    "lunar_surface_estimate_reason",
+    "inputs",
+    "series",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "now",
+        "replay"
+      ]
+    },
+    "status": {
+      "const": "available"
+    },
+    "kind": {
+      "enum": [
+        "observed-upstream",
+        "observed-spacecraft"
+      ]
+    },
+    "retrieved_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retrieved_at_reason": {
+      "type": "string"
+    },
+    "transform": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "code",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "documentation": {
+      "type": "string",
+      "format": "uri"
+    },
+    "location": {
+      "type": "string"
+    },
+    "stale_after_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "selection": {
+      "type": "string"
+    },
+    "quality_policy": {
+      "type": "string"
+    },
+    "lunar_surface_estimate": {
+      "type": "null"
+    },
+    "lunar_surface_estimate_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      },
+      "minItems": 1
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/series"
+      },
+      "minItems": 1
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "end_exclusive"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "end_exclusive": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "retained_span_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "flags"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "good",
+            "provisional",
+            "unassessed",
+            "flagged",
+            "missing"
+          ]
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "required": [
+        "time",
+        "value",
+        "source",
+        "active",
+        "quality",
+        "uncertainty"
+      ],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quality": {
+          "$ref": "#/$defs/quality"
+        },
+        "uncertainty": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "id",
+        "quantity",
+        "unit",
+        "frame",
+        "input_id",
+        "cadence_seconds",
+        "max_gap_seconds",
+        "uncertainty",
+        "uncertainty_reason",
+        "samples"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "nT",
+            "km/s",
+            "cm^-3",
+            "K",
+            "RE"
+          ]
+        },
+        "frame": {
+          "enum": [
+            "GSE",
+            null
+          ]
+        },
+        "input_id": {
+          "type": "string"
+        },
+        "cadence_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "max_gap_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "uncertainty": {
+          "type": "null"
+        },
+        "uncertainty_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sample"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_id",
+        "url",
+        "media_type",
+        "retrieved_at",
+        "product_version",
+        "product_version_reason",
+        "sha256",
+        "raw_path",
+        "compression",
+        "byte_length",
+        "rights_reference",
+        "coverage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "media_type": {
+          "const": "application/json"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrieved_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "http_last_modified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "http_etag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product_version_reason": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stored_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "raw_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+        },
+        "compression": {
+          "enum": [
+            "gzip",
+            null
+          ]
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rights_reference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "coverage": {
+          "type": "object",
+          "required": [
+            "start",
+            "end",
+            "end_exclusive"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "end_exclusive": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "raw_rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "active_rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inactive_rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "identical_duplicates_removed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "raw_rows",
+            "active_rows",
+            "inactive_rows",
+            "identical_duplicates_removed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "now"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stale_after_seconds"
+        ],
+        "properties": {
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "retrieved_at": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "retrieved_at_reason"
+        ]
+      }
+    }
+  ]
+}

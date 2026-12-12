@@ -6,6 +6,12 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 The 30-second tour introduces Eagle and a visitor’s bootprint. The 100-second film follows the March 2025 eclipse, and the 300-second field tour traces the science behind the scene. The English narration, captions, shot times, simulated UTC and evidence links travel with the films. [Scripts](tours/scripts.md) · [Review record](tours/review.md) · [Credits and reuse](docs/reuse.html) · [Citation](CITATION.cff) · [RO-Crate metadata](ro-crate-metadata.json)
 
+## Observations, history and FAIR evidence
+
+**Sky & time** now offers three explicit modes. **Now** follows current UTC and refreshes public NOAA solar-wind observations while the page is open. **Historical replay** selects the bundled ARTEMIS P1 measurements only within their 14 March 2025 interval. **Sandbox experiment** keeps visitor footprints and dust separate from historical state. Each measurement retains its spacecraft, acquisition time, units and quality; stale or missing data are displayed explicitly. These spacecraft measurements are environmental context. They do not calibrate or directly drive the illustrative lunar surface gauges.
+
+The source catalogue, assumptions, input inventory and file-level provenance have generated machine-readable exports, checked against schemas and hashes. The software citation identifies Ulrich Warring with his verified ORCID and Freiburg address. DOI registration remains a later release decision. [FAIR metadata and reuse limits](docs/fair.md) · [Data products, capture and replay](docs/observation-streams.md) · [Scientific validation and remaining gaps](docs/scientific-validation.md) · [Validation plan](data/validation/plan.json)
+
 ## Walk on the Moon
 
 Start the local server from the repository root with Python 3.9 or newer.
@@ -18,11 +24,11 @@ Open [the Tranquility Base explorer](http://127.0.0.1:8000/surface.html) in a br
 
 The 512 m landing-site survey combines 2 m elevation posts with 0.5 m orbital imagery. The surrounding 10 km uses 62.5 m elevation posts and a 5 m orbital mosaic. The descent stage and scattered rocks are reconstructions. The sky and shadow directions follow the selected UTC epoch. [Terrain, image credits and rendering assumptions](docs/terrain.md#local-3d-explorer)
 
-Beside **Observing time**, three modeled gauges show argon-40 partial pressure, soil temperature and absorbed sunlight. Open **Site controls** to see them on a phone. Walk to leave bootprints, or open **Soil & exosphere** and choose **Scuff soil** to inspect a depressed tread, compacted soil and loose deposits where the dust lands. The instrument shows absorbed sunlight, a six-hour soil temperature trace and argon exchange at the ground beneath you. Its readings follow the observing clock through day, night and eclipses. [Open the instrument](https://uwarring82.github.io/moon-twin/surface.html?soil=1) · [Simulation assumptions, primary evidence and verification](docs/assumptions.html)
+Beside **Observing time**, three modeled gauges show equivalent argon momentum flux, soil temperature and absorbed sunlight. The argon quantity assumes a stationary ballistic column; it is not an ambient pressure measurement. Open **Site controls** to see them on a phone. In **Sandbox experiment**, walk to leave bootprints, or open **Soil & exosphere** and choose **Try sandbox scuff** to inspect a depressed tread, compacted soil and loose deposits where the dust lands. Visitor marks and their ground deformation are hidden outside Sandbox. The thermal instrument follows the observing clock through day, night and eclipses. [Open the instrument](https://uwarring82.github.io/moon-twin/surface.html?soil=1) · [Simulation assumptions, primary evidence and verification](docs/assumptions.html)
 
 ### Travel in time
 
-Eagle appears on the ground at **20 July 1969, 20:17:39.9 UTC**. The descent stage, shadow and collision boundary follow the observing clock through touchdown in either direction. The ascent stage and powered descent are outside this reconstruction. [Watch the boundary in real time](https://uwarring82.github.io/moon-twin/surface.html?time=1969-07-20T20:17:30Z&rate=1) · [Historical evidence and implementation](docs/assumptions.html#touchdown)
+Eagle appears on the ground at **20 July 1969, 20:17:39.9 UTC**. The registry distinguishes its landed state from ascent at **21 July 1969, 17:54:00.790 UTC**, using reported engine ignition as a declared departure proxy. Its attached ascent-stage geometry is currently unavailable and is labelled accordingly. Historical replay disables later orbital reference photographs by default; a deliberate overlay control can display them. The terrain survey and reference map remain modern products. [Watch touchdown in real time](https://uwarring82.github.io/moon-twin/surface.html?time=1969-07-20T20:17:30Z&rate=1) · [Artifact registry](data/missions/artifacts.json) · [Historical evidence and implementation](docs/assumptions.html#touchdown)
 
 Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & time** on the surface. Set a UTC date, run time forward or backward, or find the previous or next eclipse visible from Eagle. **Replay eclipse** keeps the selected magnification (1× by default), follows Earth across the Sun and stops two minutes after last contact. The atlas and surface links carry the selected instant, target and playback speed.
 
@@ -32,7 +38,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 
 ![Measured global lunar relief from LOLA beside the LROC stereo terrain at Tranquility Base. The white cross marks Eagle.](docs/terrain.png)
 
-[Project handoff · 11 December 2026](HANDOFF.md)
+[Project handoff · 12 December 2026](HANDOFF.md)
 
 ## Explore
 
@@ -46,6 +52,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | Terrain, gravity and vertical reference systems | [Terrain guide](docs/terrain.md) · [Grid dimensions, sources and checksums](data/terrain/grids.json) |
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |
+| Source observations and reproducible evidence | [Stream catalogue](data/environment/streams.json) · [Normalized historical replay](data/environment/replay-artemis.json) · [FAIR source index](data/metadata/sources.json) |
 
 ## Use the data
 
@@ -59,6 +66,10 @@ python3 moon.py environment
 python3 moon.py field 7.5 301.33
 python3 moon.py weather --minutes 30
 python3 tools/check.py
+python3 -B tools/check_observations.py
+python3 -B tools/fetch_observations.py --check
+node --test tools/check_*.mjs
+python3 -B tools/check_fair.py
 ```
 
 At the Apollo 11 coordinates, the coarse globe gives a height about 1,922 m below the LOLA sphere. Eight metres east and eight metres south of Eagle, the close survey gives a height 0.78 m below its own origin. The separate output fields identify the datum used by each query. The environment example uses 14 March 2025, when the Sun and Earth appear only about 0.316° apart from the Moon’s centre. [Terrain conventions](docs/terrain.md) · [Eclipse example](docs/solar-system.md)

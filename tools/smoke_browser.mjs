@@ -108,12 +108,80 @@ try {
   await setTime('1969-07-20T20:17:39');
   assert.equal(await label(), 'Future Eagle landing site');
   assert.equal(await landerImage(), before, 'rewinding restores the same surface and shadows');
+
+  assert.equal(await run("document.querySelector('[data-evidence-mode]').value"),'replay');
+  assert.equal(await run("document.querySelector('#orbital-imagery').checked"),false);
+  await run("document.querySelector('#scuff').click()");
+  assert.equal(await run("document.querySelector('[data-evidence-mode]').value"),'sandbox');
+  assert.equal(await run("document.querySelector('#print-count').textContent"),'1 print');
+  await run("{const mode=document.querySelector('[data-evidence-mode]'); mode.value='replay'; mode.dispatchEvent(new Event('change'));}");
+  assert.equal(await run("document.querySelector('#print-count').textContent"),'Sandbox inactive');
+  assert.equal(await run("document.querySelector('#footfall').hidden"),true);
+  await setTime('2025-03-14T06:58:51');
+  await until(()=>run("document.querySelector('[data-feed-status]').textContent.includes('Archived ARTEMIS')"),'matching historical observations');
+  assert(await run("document.querySelector('[data-feed-values]').textContent.includes('ARTEMIS P1')"));
+  assert(!await run("document.querySelector('[data-feed-values]').textContent.includes('SOLAR1')"));
+  await run("document.querySelector('[data-site=eagle]').click()");
+  if(process.env.MOON_EXPLORER_SCREENSHOT) {
+    await metrics(1280,900);
+    const shot=await command('Page.captureScreenshot');
+    await writeFile(process.env.MOON_EXPLORER_SCREENSHOT,Buffer.from(shot.data,'base64'));
+  }
+
+  // Replay actual captured NOAA bytes through browser Fetch/CORS-facing code
+  // without making CI depend on the operational service or today's solar wind.
+  await run(`(async()=>{
+    const nativeFetch=window.fetch.bind(window);
+    const manifestURL=new URL('data/environment/live/manifest.json',location.href);
+    const manifest=await (await nativeFetch(manifestURL)).json();
+    const bodies=new Map();
+    for(const input of manifest.inputs) {
+      const response=await nativeFetch(new URL(input.raw_path,manifestURL));
+      bodies.set(input.url,await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());
+    }
+    window.testClock=Date.parse(manifest.coverage.end)+60000;
+    Date.now=()=>window.testClock;
+    window.failObservationFetch=false;
+    window.fetch=(url,options)=>{
+      if(bodies.has(String(url))) {
+        if(window.failObservationFetch) return Promise.reject(new TypeError('Fixture outage'));
+        return Promise.resolve(new Response(bodies.get(String(url)),{headers:{'content-type':'application/json'}}));
+      }
+      return nativeFetch(url,options);
+    };
+    const create=URL.createObjectURL.bind(URL);
+    URL.createObjectURL=blob=>{if(blob.type==='application/json') window.exportedEvidence=blob;return create(blob);};
+    const mode=document.querySelector('[data-evidence-mode]');mode.value='now';mode.dispatchEvent(new Event('change'));
+  })()`);
+  await until(()=>run("document.querySelector('[data-feed-export]').textContent==='Download evidence'"),'validated current observation capture');
+  assert(await run("document.querySelector('[data-feed-status]').textContent.includes('Upstream observations')"));
+  await run("document.querySelector('[data-feed-export]').click()");
+  assert(await run(`(async()=>{
+    const bundle=JSON.parse(await exportedEvidence.text());
+    const digest=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+    for(const input of bundle.raw_inputs) if(await digest(input.text)!==input.sha256) return false;
+    return await digest(bundle.transform_source.text)===bundle.manifest.transform.sha256;
+  })()`),'download must preserve exact inputs and executing adapter');
+
+  // Back/forward cache must resume Now and its refresh/age timer.
+  await run("window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));window.testClock+=120000;window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");
+  assert.equal(await run("document.querySelector('[data-evidence-mode]').value"),'now');
+  assert.equal(await run("Date.parse(document.querySelector('[data-date]').value+'Z')"),await run('Date.now()'));
+  await run('window.failObservationFetch=true;window.testClock+=61000');
+  await until(()=>run("Date.parse(document.querySelector('[data-date]').value+'Z')===Date.now()"),'scene UTC after mocked clock advance');
+  await until(()=>run("!document.querySelector('[data-feed-refresh]').disabled"),'resumed observation refresh timer');
+  await run("document.querySelector('[data-feed-refresh]').click()");
+  await until(()=>run("document.querySelector('[data-feed-status]').textContent.includes('refresh failed')"),'visible outage with retained observation');
+  await until(()=>run("document.querySelector('[data-feed-values]').textContent.includes('SOLAR1')"),'retained source after failed refresh');
+  await setTime('1969-07-20T20:17:39');
+  assert.equal(await run("document.querySelector('[data-evidence-mode]').value"),'replay');
+  assert(!await run("document.querySelector('[data-feed-values]').textContent.includes('SOLAR1')"));
   const atlas = await run("document.querySelector('.atlas-link').href");
   assert.equal(new URL(atlas).searchParams.get('time'), '1969-07-20T20:17:39.000Z');
   await visit(atlas);
   await until(() => run("!!document.querySelector('#atlas-settings:not([hidden])')"), 'sky atlas');
   assert.deepEqual(errors, []);
-  console.log('Verified films, transcript seeking, mobile layout, WebGL touchdown/rewind and atlas UTC handoff.');
+  console.log('Verified films, mobile layout, WebGL history/rewind, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
 } finally {
   socket?.close();
   if (chrome.exitCode === null) {

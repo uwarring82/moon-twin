@@ -1,6 +1,7 @@
 import {observe, observationURL, utcStamp} from './observation.js';
 import {loadTerrain} from './terrain.js';
 import {makeMap} from './map.js';
+import {makeObservationPanel} from './observations-panel.js';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#space'), panel = $('#panel'), stage = $('#stage');
@@ -17,6 +18,8 @@ let view = {zoom:1, mode: 'walk', heading: 0, pitch: 0, x: 0, z: 0, height: eye}
 let observation, gaugeDate, tracking=false;
 let eaglePresent;
 let selected, dirty = true, hudDue = true;
+let evidenceMode, imageryChoice;
+const updateObservations=makeObservationPanel($('#observation-feed'));
 const held = new Set();
 const moves = new Set(['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp',
   'ArrowDown','KeyE','KeyQ','ShiftLeft','ShiftRight']);
@@ -85,7 +88,7 @@ function selectMode(mode, resetHeight) {
   stride.reset();
   view.mode = mode;
   $('#scuff').disabled=mode!=='walk';
-  $('#scuff').textContent=mode==='walk'?'Scuff soil':'Walk to scuff';
+  $('#scuff').textContent=mode!=='walk'?'Walk to scuff':evidenceMode==='sandbox'?'Scuff soil':'Try sandbox scuff';
   if (mode === 'walk') view.height = eye;
   else if (resetHeight) view.height = Math.max(6,view.height);
   setPosition(view.x, view.z, true);
@@ -179,7 +182,7 @@ for (const b of document.querySelectorAll('[data-key]')) {
 }
 
 function stamp(x,z,heading,side,scuff=false) {
-  if(!besideLander(x,z)) return;
+  if(evidenceMode!=='sandbox' || !besideLander(x,z)) return;
   const mark=scene.tracks.stamp(x,z,heading,side,scuff);
   $('#footfall').hidden=false;
   $('#foot-depth').textContent=(mark.depth*1000).toFixed(1)+' mm';
@@ -190,6 +193,7 @@ function stamp(x,z,heading,side,scuff=false) {
 }
 $('#scuff').onclick=()=>{
   if(view.mode!=='walk') return;
+  if(evidenceMode!=='sandbox') clock.setMode('sandbox');
   const forwardX=Math.sin(view.heading), forwardZ=-Math.cos(view.heading);
   // Pull the toe back if the descent stage cuts across the reach.
   let x=view.x,z=view.z;
@@ -263,8 +267,33 @@ new ResizeObserver(resize).observe(stage);
 new ResizeObserver(() => { dirty = hudDue = true; }).observe($('#map'));
 chooseSite('eagle');
 const aimOnEntry=new URLSearchParams(location.search).has('target');
+function updateEvidence(state) {
+  if(evidenceMode!==state.mode) {
+    evidenceMode=state.mode;
+    imageryChoice=state.mode!=='replay';
+    $('#orbital-imagery').checked=imageryChoice;
+    scene.setEvidence({experiment:state.mode==='sandbox',orbitalImagery:imageryChoice});
+    stride.reset();
+    $('#scuff').textContent=view.mode!=='walk'?'Walk to scuff':state.mode==='sandbox'?'Scuff soil':'Try sandbox scuff';
+    $('#print-count').textContent=state.mode==='sandbox'?scene.tracks.count+' prints':'Sandbox inactive';
+    $('#footfall').hidden=true;
+  }
+  $('#evidence-mode-label').textContent=(state.mode==='now'?'Now · surface gauges are models':state.mode==='sandbox'?'Sandbox · visitor experiment':'Historical replay · reconstructed state')+
+    (imageryChoice?' · later reference imagery':' · orbital imagery hidden');
+  $('#experiment-status').textContent=state.mode==='sandbox'?'Visitor marks use interaction time, independently of UTC.':'Visitor marks and dust are hidden outside Sandbox.';
+  const history=state.sky.eagleState;
+  $('#artifact-status').textContent=history ? history.label+(history.ascentPresent?' · ascent stage geometry unavailable':'') : '';
+}
+$('#orbital-imagery').onchange=()=>{
+  imageryChoice=$('#orbital-imagery').checked;
+  scene.setEvidence({experiment:evidenceMode==='sandbox',orbitalImagery:imageryChoice});
+  updateEvidence(observation);
+  dirty=true;
+};
 const clock=observe($('#observation'),(state,kind)=>{
   observation=state; gaugeDate=state.date;
+  updateEvidence(state);
+  updateObservations(state);
   updateLander(state.sky.eaglePresent);
   const {Sun}=state.sky.bodies;
   $('#sky-time').textContent=utcStamp(state.date);

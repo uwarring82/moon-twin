@@ -1,8 +1,16 @@
-# Moon Twin handoff · 11 December 2026
+# Moon Twin handoff · 12 December 2026
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
 The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s descent structure appears at reconstructed touchdown. Each film has a UTC cue sheet, a reproducible camera path and timed captions. [Tour scripts](tours/scripts.md) · [Review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
+
+## Scientific implementation following issue #1
+
+The explorer now separates **Now**, **Historical replay** and **Sandbox experiment**. NOAA's replacement RTSW endpoints provide measured upstream context, with native timestamps, quality flags, exact raw evidence and a downloadable browser evidence bundle. The fixed ARTEMIS interval replays only at matching UTC. The capture adapter preserves the last good record across failures; a separate daily service check retains temporary evidence without committing every feed update or republishing films. See [observation streams](docs/observation-streams.md).
+
+Generated source, input and assumption catalogues, schemas and expanded RO-Crate connect the existing registers. [CITATION.cff](CITATION.cff) uses Ulrich Warring's verified ORCID and Freiburg email. [FAIR guidance](docs/fair.md) states the remaining licensing and preservation decisions. No DOI has been minted or reserved.
+
+The joint eclipse/terrain mask is corrected, exact Horizons responses support a 5 s contact regression for the March 2025 case, and the artifact registry distinguishes touchdown, attached ascent stage and departure. Visitor marks are confined to Sandbox. Later imagery is an optional reference overlay in historical replay. The gauge now identifies modeled equivalent argon momentum flux. Thermal convergence diagnostics do not establish temperature accuracy. [Validation findings](docs/scientific-validation.md) · [Machine-readable validation plan](data/validation/plan.json)
 
 | Available now | Where to resume |
 | --- | --- |
@@ -17,6 +25,8 @@ Run from the repository root. Science and FAIR checks use Python 3.9+ and Node.j
 
 ```sh
 python3 -B tools/check.py
+python3 -B tools/check_observations.py
+python3 -B tools/fetch_observations.py --check
 node --test tools/check_*.mjs
 python3 -B tools/check_fair.py
 python3 -B tours/build_transcripts.py --check
@@ -28,6 +38,6 @@ python3 -B moon.py weather --minutes 30 --outgas-flux 0 --shower-factor 1
 
 The field query returns **7.5435 nT** at the selected map cell. In the weather query, warm soil releases stored argon even with fresh outgassing set to zero. The gas column is about **9.45 × 10¹³ atoms/m²** at minute 30. Its rates are illustrative. LADEE measured number density along its flight path in particles/cm³. Comparing the two requires a transport model sampled along that path.
 
-## Suggested next experiment
+## Next physical validation
 
-Couple terrain illumination to surface charging for one documented plasma interval. Use ARTEMIS position, particle distributions and magnetic vectors to establish the environment. Compare sunlit and shadowed surface potentials against Lunar Prospector electron measurements. The bundled two-minute ARTEMIS example has field and position data only. The source catalogue links the particle archive. Electrostatic dust lofting remains an open question near the ground. The current replay models observed impact-driven ejecta with illustrative rates. [Evidence, validation targets and data sources](docs/electromagnetism.md)
+Before coupling the measured upstream driver to lunar surface charging, import matched spacecraft trajectories and particle distributions, define transport/time-delay and wake/magnetotail assumptions, and compare independent ARTEMIS intervals with a held-out case. The bundled two-minute example has field and position data only. In parallel, retain Diviner radiances with footprint/channel metadata for a calibrated conduction model and register Apollo photographs against the artifact/terrain model. Numerical regression, independent ephemeris comparison and measured physical accuracy remain separate gates. The full scientific roadmap remains in [issue #1](https://github.com/uwarring82/moon-twin/issues/1). [Environmental evidence and sources](docs/electromagnetism.md)

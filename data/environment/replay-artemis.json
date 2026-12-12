@@ -1,0 +1,978 @@
+{
+  "schema_version": "1.0.0",
+  "id": "artemis-p1-20250314",
+  "mode": "replay",
+  "status": "available",
+  "kind": "observed-spacecraft",
+  "retrieved_at": null,
+  "retrieved_at_reason": "Original registry records a date only; per-input retrieval dates are retained without inventing time of day.",
+  "transform": {
+    "id": "normalize-artemis-hapi",
+    "version": "1.0.0",
+    "code": "tools/fetch_observations.py",
+    "sha256": "fcad6720d87a806327c1b0679b917c1aba5a238697c43a3c7afdce866dd95afa"
+  },
+  "source_id": "artemis-plasma",
+  "documentation": "https://cdaweb.gsfc.nasa.gov/hapi",
+  "location": "ARTEMIS P1 / THEMIS-B spacecraft. Earth-centred GSE vectors; native position in Earth radii (RE).",
+  "coverage": {
+    "start": "2025-03-14T06:58:00.000Z",
+    "end": "2025-03-14T07:00:00.000Z",
+    "end_exclusive": true
+  },
+  "lunar_surface_estimate": null,
+  "lunar_surface_estimate_reason": "No calibrated transport model or field mapping to the lunar surface.",
+  "inputs": [
+    {
+      "id": "field",
+      "source_id": "artemis-plasma",
+      "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_L2_FGM%400&parameters=Time%2Cthb_fgm_fgs_quality%2Cthb_fgs_btotalQ%2Cthb_fgs_gseQ&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+      "raw_path": "artemis-p1-field.json",
+      "media_type": "application/json",
+      "compression": null,
+      "sha256": "18d54e8f3489bfe334fe0232ea586ea6e6064cd051c14bef0fe89d513ba8762e",
+      "byte_length": 3263,
+      "retrieved_date": "2026-12-11",
+      "retrieved_at": null,
+      "product_version": null,
+      "product_version_reason": "HAPI data response does not expose a source file revision.",
+      "rights_reference": "https://cdaweb.gsfc.nasa.gov/",
+      "coverage": {
+        "start": "2025-03-14T06:58:00.643Z",
+        "end": "2025-03-14T06:59:56.818Z",
+        "end_exclusive": false
+      }
+    },
+    {
+      "id": "position",
+      "source_id": "artemis-plasma",
+      "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_OR_SSC&parameters=Time%2CXYZ_GSE&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+      "raw_path": "artemis-p1-position.json",
+      "media_type": "application/json",
+      "compression": null,
+      "sha256": "e753e88b0466ad9abc067f3f98e4dac7243fbc8d89dfd35c80195cda2bfa882d",
+      "byte_length": 431,
+      "retrieved_date": "2026-12-11",
+      "retrieved_at": null,
+      "product_version": null,
+      "product_version_reason": "HAPI data response does not expose a source file revision.",
+      "rights_reference": "https://cdaweb.gsfc.nasa.gov/",
+      "coverage": {
+        "start": "2025-03-14T06:58:00.000Z",
+        "end": "2025-03-14T06:59:00.000Z",
+        "end_exclusive": false
+      }
+    }
+  ],
+  "series": [
+    {
+      "id": "magnetic_field_magnitude",
+      "quantity": "magnetic_field_magnitude",
+      "unit": "nT",
+      "frame": null,
+      "input_id": "field",
+      "cadence_seconds": null,
+      "max_gap_seconds": 10,
+      "uncertainty": null,
+      "uncertainty_reason": "The bundled HAPI subset contains no per-sample uncertainty.",
+      "samples": [
+        {
+          "time": "2025-03-14T06:58:00.643Z",
+          "value": 12.35523,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:04.946Z",
+          "value": 12.24612,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:09.248Z",
+          "value": 12.08943,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:13.551Z",
+          "value": 11.94857,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:17.854Z",
+          "value": 11.76452,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:22.157Z",
+          "value": 11.65337,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:26.460Z",
+          "value": 11.44306,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:30.762Z",
+          "value": 11.30945,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:35.065Z",
+          "value": 11.24147,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:39.368Z",
+          "value": 11.08505,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:43.671Z",
+          "value": 10.98585,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:47.974Z",
+          "value": 10.94139,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:52.276Z",
+          "value": 10.93409,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:56.579Z",
+          "value": 10.99478,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:00.882Z",
+          "value": 11.09489,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:05.185Z",
+          "value": 11.1284,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:09.488Z",
+          "value": 11.33051,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:13.790Z",
+          "value": 11.36491,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:18.093Z",
+          "value": 11.35729,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:22.396Z",
+          "value": 11.30593,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:26.699Z",
+          "value": 11.41446,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:31.002Z",
+          "value": 11.4719,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:35.304Z",
+          "value": 11.43666,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:39.607Z",
+          "value": 11.49261,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:43.910Z",
+          "value": 11.56656,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:48.213Z",
+          "value": 11.69818,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:52.516Z",
+          "value": 11.691,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:56.818Z",
+          "value": 11.81928,
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        }
+      ]
+    },
+    {
+      "id": "magnetic_field_gse",
+      "quantity": "magnetic_field_gse",
+      "unit": "nT",
+      "frame": "GSE",
+      "input_id": "field",
+      "cadence_seconds": null,
+      "max_gap_seconds": 10,
+      "uncertainty": null,
+      "uncertainty_reason": "The bundled HAPI subset contains no per-sample uncertainty.",
+      "samples": [
+        {
+          "time": "2025-03-14T06:58:00.643Z",
+          "value": [
+            12.07239,
+            1.154835,
+            -2.361208
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:04.946Z",
+          "value": [
+            11.97948,
+            0.9352552,
+            -2.363228
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:09.248Z",
+          "value": [
+            11.76773,
+            0.9725716,
+            -2.594
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:13.551Z",
+          "value": [
+            11.67905,
+            0.5258585,
+            -2.468125
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:17.854Z",
+          "value": [
+            11.47576,
+            0.5094731,
+            -2.539957
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:22.157Z",
+          "value": [
+            11.39058,
+            0.253474,
+            -2.447736
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:26.460Z",
+          "value": [
+            11.19895,
+            0.3571237,
+            -2.32372
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:30.762Z",
+          "value": [
+            11.09791,
+            0.2975397,
+            -2.156747
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:35.065Z",
+          "value": [
+            11.06389,
+            0.3075532,
+            -1.966306
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:39.368Z",
+          "value": [
+            10.9371,
+            0.3770325,
+            -1.765252
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:43.671Z",
+          "value": [
+            10.84609,
+            0.4189054,
+            -1.695799
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:47.974Z",
+          "value": [
+            10.82149,
+            0.4261463,
+            -1.558093
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:52.276Z",
+          "value": [
+            10.82899,
+            0.4771361,
+            -1.435147
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:58:56.579Z",
+          "value": [
+            10.90369,
+            0.3356543,
+            -1.371924
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:00.882Z",
+          "value": [
+            11.01205,
+            0.2374599,
+            -1.332246
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:05.185Z",
+          "value": [
+            11.03604,
+            0.1259881,
+            -1.42517
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:09.488Z",
+          "value": [
+            11.23068,
+            0.4581459,
+            -1.429087
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:13.790Z",
+          "value": [
+            11.26087,
+            0.2404409,
+            -1.515316
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:18.093Z",
+          "value": [
+            11.24638,
+            0.4535232,
+            -1.516986
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:22.396Z",
+          "value": [
+            11.197,
+            0.1699178,
+            -1.556366
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:26.699Z",
+          "value": [
+            11.30215,
+            0.3688242,
+            -1.554105
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:31.002Z",
+          "value": [
+            11.37423,
+            0.2281131,
+            -1.476232
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:35.304Z",
+          "value": [
+            11.34867,
+            0.3400466,
+            -1.374521
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:39.607Z",
+          "value": [
+            11.41374,
+            0.2184685,
+            -1.326189
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:43.910Z",
+          "value": [
+            11.47483,
+            0.2366133,
+            -1.434459
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:48.213Z",
+          "value": [
+            11.59966,
+            0.04623431,
+            -1.514314
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:52.516Z",
+          "value": [
+            11.58645,
+            0.1715999,
+            -1.55055
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:56.818Z",
+          "value": [
+            11.73308,
+            0.08119991,
+            -1.422598
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "good",
+            "flags": {
+              "thb_fgm_fgs_quality": 0
+            }
+          },
+          "uncertainty": null
+        }
+      ]
+    },
+    {
+      "id": "position_gse",
+      "quantity": "position_gse",
+      "unit": "RE",
+      "frame": "GSE",
+      "input_id": "position",
+      "cadence_seconds": 60,
+      "max_gap_seconds": 90,
+      "uncertainty": null,
+      "uncertainty_reason": "The bundled HAPI subset contains no per-sample uncertainty.",
+      "samples": [
+        {
+          "time": "2025-03-14T06:58:00.000Z",
+          "value": [
+            -62.22,
+            2.71,
+            0.53
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "unassessed",
+            "flags": {}
+          },
+          "uncertainty": null
+        },
+        {
+          "time": "2025-03-14T06:59:00.000Z",
+          "value": [
+            -62.22,
+            2.7,
+            0.53
+          ],
+          "source": "ARTEMIS P1 / THEMIS-B",
+          "active": null,
+          "quality": {
+            "status": "unassessed",
+            "flags": {}
+          },
+          "uncertainty": null
+        }
+      ]
+    }
+  ]
+}

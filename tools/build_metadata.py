@@ -1,0 +1,593 @@
+"""Deterministic, offline exports of the existing Moon Twin evidence registers.
+
+The TSVs, native labels, body parameters and assumptions HTML remain authoritative.
+This program indexes their contents; it does not infer a licence, uncertainty,
+instrument calibration, physical ontology or upstream machine readability.
+"""
+
+import argparse
+import ast
+import csv
+import hashlib
+import html
+from html.parser import HTMLParser
+import io
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urldefrag, urljoin, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUTS = ("data/metadata/sources.json", "data/metadata/assumptions.json",
+           "data/metadata/inventory.json", "ro-crate-metadata.json", "CITATION.cff")
+TEXT_SUFFIXES = {".md", ".html", ".json", ".csv", ".tsv", ".xml", ".lbl", ".txt", ".cff"}
+PROJECT_DIRS = {"data", "docs", "explorer", "tools", "tours", "archive", "schemas", ".github"}
+MIME = {".mjs": "text/javascript", ".js": "text/javascript", ".py": "text/x-python",
+        ".md": "text/markdown", ".tsv": "text/tab-separated-values",
+        ".cff": "application/yaml", ".i16": "application/octet-stream",
+        ".img": "application/octet-stream", ".lbl": "text/plain",
+        ".vtt": "text/vtt", ".glb": "model/gltf-binary", ".bin": "application/octet-stream",
+        ".json": "application/json", ".xml": "application/xml", ".gz": "application/gzip",
+        ".html": "text/html", ".css": "text/css", ".csv": "text/csv", ".txt": "text/plain",
+        ".yml": "application/yaml", ".yaml": "application/yaml", ".png": "image/png",
+        ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4",
+        ".svg": "image/svg+xml"}
+
+
+def media_type(path):
+    # Do not use the platform MIME database: its defaults differ across CI and
+    # research machines and would make identical source bytes export differently.
+    if Path(path).name.startswith("LICENSE") or Path(path).name in {".gitignore", ".gitattributes"}:
+        return "text/plain"
+    return MIME.get(Path(path).suffix, "application/octet-stream")
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_json(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def read_tsv(path):
+    with (ROOT / path).open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def files():
+    """The distributable source tree, also usable from a Git-free archive."""
+    result = []
+    for path in ROOT.rglob("*"):
+        rel = path.relative_to(ROOT)
+        if not path.is_file() or any(p in {".git", "__pycache__", "node_modules"} for p in rel.parts):
+            continue
+        if path.suffix in {".pyc", ".pyo"} or path.name == ".DS_Store":
+            continue
+        if len(rel.parts) == 1 or rel.parts[0] in PROJECT_DIRS:
+            result.append(rel.as_posix())
+    return sorted(result)
+
+
+def normalize_url(value):
+    # Keep query bytes and DOIs intact. Fragments are retained in each occurrence.
+    return urldefrag(html.unescape(value))[0]
+
+
+def external_urls(text):
+    for match in re.finditer(r"https?://[^\s<>\"`\\]+", html.unescape(text)):
+        value = match.group().rstrip(".,;:*|\\")
+        while value and value[-1] in ")]}":
+            left = {")": "(", "]": "[", "}": "{"}[value[-1]]
+            if value.count(value[-1]) <= value.count(left):
+                break
+            value = value[:-1]
+        value = value.rstrip("'")
+        if value and urlsplit(value).netloc:
+            yield value
+
+
+def reference_lines(path):
+    contents = (ROOT / path).read_text(encoding="utf-8")
+    if Path(path).suffix in {".csv", ".tsv"}:
+        # A comma may separate two source cells or legitimately belong to a URL.
+        # The CSV parser distinguishes those cases; a whole-row URL regex cannot.
+        reader = csv.reader(io.StringIO(contents, newline=""), delimiter="\t" if path.endswith(".tsv") else ",")
+        previous_line = 0
+        for row in reader:
+            yield previous_line + 1, "\n".join(row)
+            previous_line = reader.line_num
+    elif Path(path).suffix == ".py":
+        # Literal strings preserve code delimiters and query commas correctly.
+        tree = ast.parse(contents, filename=path)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                yield node.lineno, node.value
+    elif Path(path).suffix in {".js", ".mjs"}:
+        for number, line in enumerate(contents.splitlines(), 1):
+            for match in re.finditer(r"(['\"])(https?://[^'\"\s]*)\1", line):
+                yield number, match.group(2)
+    else:
+        yield from enumerate(contents.splitlines(), 1)
+
+
+def metadata_document(schema, inputs):
+    return {"$schema": f"../../schemas/{schema}.schema.json", "schema_version": "1.0.0",
+            "generated_by": {"path": "tools/build_metadata.py", "sha256": digest(Path(__file__))},
+            "inputs": [{"path": p, "sha256": digest(ROOT / p)} for p in sorted(set(inputs))]}
+
+
+class Assumptions(HTMLParser):
+    """Preserve section/definition structure without guessing meanings from prose."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.sections = []
+        self.section = None
+        self.entry = None
+        self.capture = None
+        self.buffers = {"heading": [], "title": [], "text": []}
+        self.data = None
+        self.link = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section" and attrs.get("id"):
+            self.section = {"id": attrs["id"], "title": "", "entries": [], "links": []}
+            self.sections.append(self.section)
+        if self.section is None:
+            return
+        if tag == "h2":
+            self.capture = "heading"
+            self.buffers["heading"] = []
+        elif tag == "dt":
+            self.entry = {"title": "", "paragraphs": [], "parameters": [], "links": []}
+            self.section["entries"].append(self.entry)
+            self.capture = "title"
+            self.buffers["title"] = []
+        elif tag == "dd":
+            self.capture = "text"
+            self.buffers["text"] = []
+        elif tag == "a" and attrs.get("href"):
+            self.link = {"href": attrs["href"], "label": ""}
+            self.section["links"].append(self.link)
+            if self.entry is not None and self.capture == "text":
+                self.entry["links"].append(self.link)
+        elif tag == "data" and self.entry is not None:
+            self.data = {"id": attrs.get("id"), "value": attrs.get("value"), "display": "",
+                         "unit": attrs.get("data-unit")}
+            self.entry["parameters"].append(self.data)
+
+    def handle_data(self, value):
+        if self.capture:
+            self.buffers[self.capture].append(value)
+        if self.link is not None:
+            self.link["label"] += value
+        if self.data is not None:
+            self.data["display"] += value
+
+    def handle_endtag(self, tag):
+        if self.section is None:
+            return
+        if tag == "h2":
+            self.section["title"] = " ".join("".join(self.buffers["heading"]).split())
+            self.capture = None
+        elif tag == "dt":
+            self.entry["title"] = " ".join("".join(self.buffers["title"]).split())
+            self.capture = None
+        elif tag == "dd":
+            self.entry["paragraphs"].append(" ".join("".join(self.buffers["text"]).split()))
+            self.capture = None
+        elif tag == "a":
+            self.link = None
+        elif tag == "data":
+            self.data = None
+        elif tag == "section":
+            self.section = self.entry = self.capture = None
+
+
+def source_export(paths, catalogue, assets):
+    records = {}
+    inputs = set()
+
+    def ensure(url):
+        canonical = normalize_url(url)
+        if canonical not in records:
+            records[canonical] = {"id": "url-" + hashlib.sha256(canonical.encode()).hexdigest()[:20],
+                                  "url": canonical, "catalogue_entries": [], "occurrences": [],
+                                  "bundled_derivative_rights": []}
+        return records[canonical]
+
+    for row in catalogue:
+        record = ensure(row["url"])
+        if not record["catalogue_entries"]:
+            record["id"] = row["id"]
+        record["catalogue_entries"].append(dict(row))
+    for path in paths:
+        if path in OUTPUTS or path.startswith("data/metadata/") and path != "data/metadata/project.json":
+            continue
+        is_implementation = Path(path).suffix in {".py", ".mjs", ".js"}
+        if Path(path).suffix not in TEXT_SUFFIXES and not is_implementation:
+            continue
+        if is_implementation and (path.startswith("explorer/vendor/") or Path(path).name.startswith("check_") or
+                                  Path(path).name in {"build_metadata.py", "smoke_browser.mjs", "record_tour.mjs"}):
+            continue
+        inputs.add(path)
+        for line_number, line in reference_lines(path):
+            for url in sorted(set(external_urls(line))):
+                ensure(url)["occurrences"].append({"path": path, "line": line_number, "url": url,
+                    "context": "historical_archive" if path.startswith("archive/") else
+                               "implementation_reference" if is_implementation else "repository_reference"})
+    for row in assets:
+        if urlsplit(row["source"]).scheme in {"http", "https"}:
+            ensure(row["source"])["bundled_derivative_rights"].append({
+                "path": row["path"], "terms": row["rights"], "reference": row["rights_reference"]})
+    for record in records.values():
+        record["occurrences"].sort(key=lambda occurrence: (occurrence["path"], occurrence["line"], occurrence["url"]))
+        parsed = urlsplit(record["url"])
+        record["doi"] = unquote(parsed.path.lstrip("/")) if parsed.netloc.lower() in {"doi.org", "dx.doi.org"} else None
+        record["publisher"] = record["catalogue_entries"][0]["publisher"] if record["catalogue_entries"] else None
+        record["title"] = record["catalogue_entries"][0]["product"] if record["catalogue_entries"] else None
+        record["evidence_status"] = "catalogued" if record["catalogue_entries"] else "citation_only_not_independently_vetted"
+        record["upstream_license"] = None
+        record["upstream_content_machine_readability"] = "not_verified"
+        record["metadata_gaps"] = {
+            "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+            "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable."}
+        if record["publisher"] is None:
+            record["metadata_gaps"]["publisher"] = "Not recorded in the curated source catalogue."
+        if record["title"] is None:
+            record["metadata_gaps"]["title"] = "Not recorded in the curated source catalogue."
+        if record["doi"] is None:
+            record["metadata_gaps"]["doi"] = "No DOI is identified by this registered URL; one may exist elsewhere."
+    document = metadata_document("sources", inputs)
+    document["scope"] = "HTTP(S) citations in project prose, native text labels and data registries, plus literal source URLs in project implementation. Test harnesses, generated exports and vendor source internals are excluded; their distributed source/rights records remain indexed. Dynamically assembled requests must be retained in the observation manifests. Archive citations remain historical, unverified references."
+    document["records"] = sorted(records.values(), key=lambda row: row["id"])
+    return document, {url: row["id"] for url, row in records.items()}
+
+
+def source_ids_for(text, url_ids):
+    return sorted({url_ids[normalize_url(url)] for url in external_urls(text) if normalize_url(url) in url_ids})
+
+
+def declared_source_ids(value, aliases):
+    result = set()
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in {"source", "source_id"} and isinstance(child, str) and child in aliases:
+                result.add(aliases[child])
+            elif key == "source_ids" and isinstance(child, list):
+                result.update(aliases[s] for s in child if isinstance(s, str) and s in aliases)
+            result.update(declared_source_ids(child, aliases))
+    elif isinstance(value, list):
+        for child in value:
+            result.update(declared_source_ids(child, aliases))
+    return result
+
+
+def manifest_records(paths):
+    """Follow explicit file+checksum records, retaining each native declaration."""
+    result = {}
+    def walk(value, manifest, pointer=""):
+        if isinstance(value, dict):
+            name = value.get("file", value.get("path", value.get("raw_path")))
+            if isinstance(name, str) and isinstance(value.get("sha256"), str):
+                # Dataset manifests commonly use paths relative to their directory.
+                choices = [ROOT / name, ROOT / Path(manifest).parent / name]
+                for candidate in choices:
+                    resolved = candidate.resolve()
+                    if resolved.is_relative_to(ROOT) and resolved.is_file():
+                        target = resolved.relative_to(ROOT).as_posix()
+                        result.setdefault(target, []).append({"path": manifest, "pointer": pointer or "/", "record": value})
+                        break
+            for key, child in value.items():
+                walk(child, manifest, pointer + "/" + key.replace("~", "~0").replace("/", "~1"))
+        elif isinstance(value, list):
+            for i, child in enumerate(value):
+                walk(child, manifest, pointer + "/" + str(i))
+    for path in paths:
+        if path.startswith("data/") and not path.startswith("data/metadata/") and path.endswith(".json"):
+            walk(read_json(path), path)
+    return result
+
+
+def assumption_export(url_ids, catalogue):
+    parser = Assumptions()
+    parser.feed((ROOT / "docs/assumptions.html").read_text(encoding="utf-8"))
+    document = metadata_document("assumptions", ["docs/assumptions.html", "data/body.json", "data/sources.tsv"])
+    document["scope"] = "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters."
+    document["sections"] = []
+    known_units = {"length": "m", "width": "m", "ribs": "1", "native": "kg/m3", "thickness": "m",
+                   "packed": "kg/m3", "loose": "kg/m3", "walkDepth": "m", "scuffDepth": "m",
+                   "closure": "1", "walkShear": "1", "scuffShear": "1", "walkAirborne": "1",
+                   "scuffAirborne": "1", "walkRim": "1", "scuffRim": "1", "tile": "m", "divisions": "1"}
+    for section in parser.sections:
+        section["location"] = "docs/assumptions.html#" + section["id"]
+        section["source_ids"] = source_ids_for(json.dumps(section["links"]), url_ids)
+        for entry in section["entries"]:
+            title_hash = hashlib.sha256(entry["title"].encode()).hexdigest()[:12]
+            entry["id"] = section["id"] + ":" + title_hash
+            entry["source_ids"] = source_ids_for(json.dumps(entry["links"]), url_ids)
+            entry["repository_links"] = []
+            for link in entry["links"]:
+                if not urlsplit(link["href"]).scheme:
+                    link["path"] = urljoin("docs/assumptions.html", link["href"])
+                    entry["repository_links"].append(link["path"])
+            for parameter in entry["parameters"]:
+                try:
+                    parameter["value"] = float(parameter["value"])
+                except (TypeError, ValueError):
+                    pass
+                if parameter["unit"] is None:
+                    parameter["unit"] = known_units.get((parameter["id"] or "").removeprefix("param-"))
+                parameter["unit_status"] = "documented" if parameter["unit"] else "not_structurally_recorded; see display and entry text"
+                parameter["uncertainty"] = None
+                parameter["uncertainty_status"] = "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+        document["sections"].append(section)
+    aliases = {row["id"]: url_ids[normalize_url(row["url"])] for row in catalogue}
+    body = read_json("data/body.json")
+    document["body_parameters"] = []
+    for key, value in body["parameters"].items():
+        record = {"id": "body:" + key, **value, "source_id": aliases[value["source"]],
+                  "provenance": {"path": "data/body.json", "pointer": "/parameters/" + key}}
+        if "uncertainty" not in record:
+            record["uncertainty"] = None
+            record["uncertainty_status"] = "Not specified in the maintained body parameter record."
+        else:
+            record["uncertainty_status"] = "Quoted source uncertainty; confidence convention must be checked in the source."
+        document["body_parameters"].append(record)
+    document["body_constraints"] = body["constraints"]
+    return document
+
+
+def inventory_export(paths, url_ids, catalogue, assets):
+    aliases = {row["id"]: url_ids[normalize_url(row["url"])] for row in catalogue}
+    asset_map = {row["path"]: row for row in assets}
+    observations = read_json("data/environment/observations.json")
+    terrain = read_json("data/terrain/grids.json")
+    terrain_records = {"data/terrain/" + row["file"]: row for row in terrain["grids"].values()}
+    terrain_records["data/terrain/" + terrain["label"]["file"]] = terrain["label"]
+    linked_records = manifest_records(paths)
+    selected = [p for p in paths if (p.startswith("data/") and not p.startswith("data/metadata/")) or p in asset_map]
+    document = metadata_document("inventory", selected)
+    document["scope"] = "Bundled scientific inputs, generated data, visual assets, vendor modules and historical dossiers. Native metadata are retained, and unavailable metadata are explicit."
+    document["records"] = []
+    for path in selected:
+        source = ROOT / path
+        record = {"id": path, "path": path, "sha256": digest(source), "size_bytes": source.stat().st_size,
+                  "media_type": media_type(path),
+                  "source_ids": [], "native_metadata": [], "units": [], "coordinate_frame": None,
+                  "observation_time": None, "retrieved": None, "rights": None, "metadata_gaps": {}}
+        if source.suffix in TEXT_SUFFIXES:
+            record["source_ids"] = sorted({identifier for _, line in reference_lines(path) for identifier in source_ids_for(line, url_ids)})
+        if path in asset_map:
+            row = asset_map[path]
+            record["native_metadata"].append({"path": "data/asset-provenance.tsv", "key": path, "record": row})
+            record["rights"] = {"terms": row["rights"], "reference": row["rights_reference"], "scope": "this bundled derivative"}
+            record["source_ids"] += source_ids_for(row["source"], url_ids)
+        if path in terrain_records:
+            row = terrain_records[path]
+            record["native_metadata"].append({"path": "data/terrain/grids.json", "key": source.name, "record": row})
+            record["source_ids"] += source_ids_for(row["url"], url_ids)
+            if row.get("source"):
+                record["source_ids"].append(aliases[row["source"]])
+            record["units"] = [{"quantity": "encoded_height", "unit": "m", "metres_per_dn": row["metres_per_dn"]}] if "metres_per_dn" in row else []
+            record["coordinate_frame"] = row.get("frame", row.get("datum"))
+        if path.startswith("data/environment/") and source.name in observations:
+            row = observations[source.name]
+            record["native_metadata"].append({"path": "data/environment/observations.json", "key": source.name, "record": row})
+            record["source_ids"].extend([aliases[row["source_id"]], *source_ids_for(row["url"], url_ids)])
+            record["retrieved"] = row.get("retrieved")
+        for declaration in linked_records.get(path, []):
+            # The older terrain register is already represented above.
+            if declaration["path"] == "data/terrain/grids.json":
+                continue
+            row = declaration["record"]
+            record["native_metadata"].append(declaration)
+            record["source_ids"].extend(source_ids_for(json.dumps(row), url_ids))
+            record["source_ids"].extend(declared_source_ids(row, aliases))
+            record["retrieved"] = row.get("retrieved") or row.get("retrieved_at") or row.get("retrieved_date") or record["retrieved"]
+            if isinstance(row.get("units"), dict):
+                record["units"] += [{"quantity": key, "unit": unit} for key, unit in row["units"].items()]
+            record["coordinate_frame"] = row.get("frame", row.get("site", {}).get("frame", record["coordinate_frame"]))
+            if row.get("coverage_start") and row.get("coverage_end"):
+                record["observation_time"] = {"start": row["coverage_start"], "end": row["coverage_end"],
+                    "scale": row.get("time_scale"), "end_inclusive": None,
+                    "boundary_note": "See the native manifest for sample versus query interval semantics."}
+            if isinstance(row.get("coverage"), dict):
+                coverage = row["coverage"]
+                record["observation_time"] = {**coverage,
+                    "scale": "UTC" if all(str(coverage.get(key, "")).endswith("Z") for key in ("start", "end")) else None}
+            parent = read_json(declaration["path"])
+            if isinstance(parent, dict) and isinstance(parent.get("series"), list):
+                selected_series = [series for series in parent["series"] if series.get("input_id") == row.get("id")]
+                record["units"] += [{"quantity": series["quantity"], "unit": series["unit"]} for series in selected_series]
+                frames = sorted({series["frame"] for series in selected_series if series.get("frame")})
+                if frames:
+                    record["coordinate_frame"] = "; ".join(frames)
+            if row.get("rights_note") and row.get("rights_url"):
+                record["rights"] = {"terms": row["rights_note"], "reference": row["rights_url"], "scope": "native manifest declaration"}
+        if source.suffix == ".json":
+            content = read_json(path)
+            record["source_ids"].extend(declared_source_ids(content, aliases))
+            if isinstance(content, dict) and isinstance(content.get("transform"), dict):
+                record["native_metadata"].append({"path": path, "pointer": "/transform", "record": content["transform"]})
+            if isinstance(content, dict) and isinstance(content.get("series"), list):
+                record["retrieved"] = content.get("retrieved_at") or record["retrieved"]
+                series_metadata = [{key: value for key, value in series.items() if key != "samples"} for series in content["series"]]
+                record["native_metadata"].append({"path": path, "pointer": "/series", "record": series_metadata})
+                record["units"] = [{"quantity": series["quantity"], "unit": series["unit"]} for series in content["series"]]
+                frames = sorted({series["frame"] for series in content["series"] if series.get("frame")})
+                record["coordinate_frame"] = "; ".join(frames) or None
+                coverage = content.get("coverage")
+                if coverage:
+                    record["observation_time"] = {**coverage, "scale": "UTC" if all(str(coverage.get(key, "")).endswith("Z") for key in ("start", "end")) else None}
+                else:
+                    times = [sample["time"] for series in content["series"] for sample in series.get("samples", [])]
+                    if times:
+                        record["observation_time"] = {"start": min(times), "end": max(times), "end_inclusive": True,
+                            "scale": "UTC" if all(time.endswith("Z") for time in times) else None}
+            if path == "data/body.json":
+                record["native_metadata"].append({"path": path, "pointer": "/parameters", "record": content["parameters"]})
+                record["units"] = [{"quantity": name, "unit": parameter["unit"]} for name, parameter in content["parameters"].items()]
+            if isinstance(content, dict) and "HAPI" in content:
+                record["units"] = [{"quantity": p["name"], "unit": p.get("units"), "fill": p.get("fill"),
+                                    "description": p.get("description"), "shape": p.get("size", [])}
+                                   for p in content["parameters"]]
+                record["native_metadata"].append({"path": path, "pointer": "/parameters", "record": content["parameters"]})
+                times = [row[0] for row in content["data"]]
+                record["observation_time"] = {"start": min(times), "end": max(times), "scale": "UTC", "end_inclusive": True} if times else None
+                if any("GSE" in str(p) for p in content["parameters"]):
+                    record["coordinate_frame"] = "GSE, as labelled in native parameters"
+            if path == "data/environment/solar-system.json":
+                record["units"] = [{"quantity": "position", "unit": "km"}, {"quantity": "velocity", "unit": "km/s"}]
+                record["coordinate_frame"] = content["axes"] + "; origin: " + content["origin"]
+                record["observation_time"] = {"start": content["epoch_tdb"], "end": content["epoch_tdb"], "scale": "TDB", "end_inclusive": True, "kind": "computed_ephemeris"}
+                record["native_metadata"].append({"path": path, "pointer": "/states", "note": "Exact original queries and ephemeris solution in each state."})
+        if source.suffix == ".csv":
+            with source.open(encoding="utf-8", newline="") as handle:
+                header = next(csv.reader(handle))
+            record["native_metadata"].append({"path": path, "record": {"column_names": header}})
+            for column in header:
+                match = re.search(r"\(([^()]+)\)$", column)
+                if match:
+                    record["units"].append({"quantity": column[:match.start()].strip(), "unit": match.group(1), "status": "verbatim column label"})
+        record["source_ids"] = sorted(set(record["source_ids"]))
+        for key in ("coordinate_frame", "observation_time", "retrieved", "rights"):
+            if record[key] is None:
+                record["metadata_gaps"][key] = "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred."
+        if not record["units"]:
+            record["metadata_gaps"]["units"] = "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+        if not record["source_ids"]:
+            record["metadata_gaps"]["source_ids"] = "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+        document["records"].append(record)
+    return document
+
+
+def citation(project):
+    person = project["maintainer"]
+    lines = ["# Generated by tools/build_metadata.py from data/metadata/project.json.",
+             "cff-version: 1.2.0", 'message: "Cite Moon Twin with the Git commit used. Cite the instrument products and catalogues behind each result from the assumptions and source registers."',
+             "type: software", "title: Moon Twin", "authors:",
+             "  - family-names: " + json.dumps(person["family_name"]),
+             "    given-names: " + json.dumps(person["given_name"]),
+             "    orcid: " + json.dumps(person["orcid"]),
+             "    email: " + json.dumps(person["email"]),
+             "    affiliation: " + json.dumps(person["affiliation"]),
+             "repository-code: " + json.dumps(project["repository"]), "url: " + json.dumps(project["website"]),
+             'abstract: "An explorable simulation of Tranquility Base with lunar terrain, time-dependent sky geometry, regolith and environmental models. Source products, model assumptions, limitations and regression checks accompany the simulation."',
+             "keywords:", "  - Moon", "  - Apollo 11", "  - lunar regolith", "  - lunar topography", "  - lunar exosphere", "  - ephemerides", "  - scientific visualization",
+             'license-url: "https://uwarring82.github.io/moon-twin/docs/reuse.html"']
+    if project["citation"]["version"] is not None:
+        lines.append("version: " + json.dumps(project["citation"]["version"]))
+    if project["citation"]["doi"] is not None:
+        lines.append("doi: " + json.dumps(project["citation"]["doi"]))
+    return ("\n".join(lines) + "\n").encode()
+
+
+def crate_export(paths, generated, sources, inventory, project):
+    maintainer = project["maintainer"]
+    person_id = maintainer["orcid"]
+    all_files = sorted((set(paths) | set(generated)) - {"ro-crate-metadata.json"})
+    root = {"@id": "./", "@type": "Dataset", "name": "Moon Twin",
+            "description": "A Tranquility Base prototype with measured lunar inputs, time-dependent geometry, illustrative surface physics and explicitly scoped evidence. Generated metadata preserve source links and expose missing metadata; they do not establish calibration or a general downstream licence.",
+            "datePublished": "2026-12-11", "identifier": project["repository"], "url": project["repository"],
+            "creator": {"@id": person_id}, "contributor": {"@id": "#contributors"},
+            "inLanguage": "en", "license": {"@id": "docs/reuse.html"},
+            "keywords": ["Moon", "Apollo 11", "lunar regolith", "lunar exosphere", "lunar topography", "ephemerides"],
+            "hasPart": [{"@id": p} for p in all_files],
+            "citation": [{"@id": record["url"]} for record in sources["records"]]}
+    graph = [{"@id": "ro-crate-metadata.json", "@type": "CreativeWork", "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"}, "about": {"@id": "./"}}, root,
+             {"@id": person_id, "@type": "Person", "givenName": maintainer["given_name"], "familyName": maintainer["family_name"],
+              "name": maintainer["given_name"] + " " + maintainer["family_name"], "email": maintainer["email"],
+              "affiliation": {"@id": "#freiburg"}, "subjectOf": [{"@id": url} for url in maintainer["identity_evidence"] if url != person_id]},
+             {"@id": "#freiburg", "@type": "Organization", "name": maintainer["affiliation"]},
+             {"@id": "#contributors", "@type": "Organization", "name": "Moon Twin contributors"}]
+    inputs = {record["path"]: record for record in inventory["records"]}
+    checksums = set()
+    for path in all_files:
+        content = generated.get(path)
+        if content is None:
+            content = (ROOT / path).read_bytes()
+        checksum = hashlib.sha256(content).hexdigest()
+        checksums.add(checksum)
+        entity = {"@id": path, "@type": "File", "name": path,
+                  "encodingFormat": media_type(path),
+                  "contentSize": str(len(content)),
+                  "http://spdx.org/rdf/terms#checksum": {"@id": "#sha256-" + checksum}}
+        if path.endswith((".py", ".js", ".mjs")):
+            entity["@type"] = ["File", "SoftwareSourceCode"]
+        if path == "surface.html":
+            entity["@type"] = ["File", "SoftwareApplication"]
+            entity["codeRepository"] = project["repository"]
+        if path == "docs/reuse.html":
+            entity["@type"] = ["File", "CreativeWork"]
+        if path in inputs:
+            record = inputs[path]
+            lookup = {source["id"]: source["url"] for source in sources["records"]}
+            entity["isBasedOn"] = [{"@id": lookup[s]} for s in record["source_ids"]]
+            for native in record["native_metadata"]:
+                transformation = native.get("record")
+                if isinstance(transformation, dict) and "code" in transformation and "sha256" in transformation:
+                    entity["isBasedOn"].append({"@id": transformation["code"]})
+            if record["rights"]:
+                entity["usageInfo"] = record["rights"]["terms"]
+                entity["license"] = {"@id": record["rights"]["reference"]}
+        graph.append(entity)
+    for checksum in sorted(checksums):
+        graph.append({"@id": "#sha256-" + checksum, "@type": "http://spdx.org/rdf/terms#Checksum",
+                      "http://spdx.org/rdf/terms#algorithm": {"@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"},
+                      "http://spdx.org/rdf/terms#checksumValue": checksum})
+    graph.extend([
+        {"@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256", "@type": "DefinedTerm", "name": "SHA-256"},
+        {"@id": "https://w3id.org/ro/crate/1.1", "@type": "CreativeWork", "name": "RO-Crate 1.1 specification"}])
+    existing_ids = {row["@id"] for row in graph}
+    for source in sources["records"]:
+        if source["url"] in existing_ids:
+            continue
+        entity = {"@id": source["url"], "@type": "CreativeWork", "name": source["title"] or source["url"],
+                  "identifier": source["doi"] or source["url"],
+                  "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."}
+        graph.append(entity)
+        existing_ids.add(source["url"])
+    return {"@context": "https://w3id.org/ro/crate/1.1/context", "@graph": graph}
+
+
+def build():
+    paths = files()
+    catalogue = read_tsv("data/sources.tsv")
+    assets = read_tsv("data/asset-provenance.tsv")
+    sources, url_ids = source_export(paths, catalogue, assets)
+    assumptions = assumption_export(url_ids, catalogue)
+    inventory = inventory_export(paths, url_ids, catalogue, assets)
+    project = read_json("data/metadata/project.json")
+    generated = {"data/metadata/sources.json": encoded(sources),
+                 "data/metadata/assumptions.json": encoded(assumptions),
+                 "data/metadata/inventory.json": encoded(inventory), "CITATION.cff": citation(project)}
+    generated["ro-crate-metadata.json"] = encoded(crate_export(paths, generated, sources, inventory, project))
+    return generated
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail if generated records differ; never access the network")
+    args = parser.parse_args()
+    stale = []
+    for path, content in build().items():
+        target = ROOT / path
+        if args.check:
+            if not target.is_file() or target.read_bytes() != content:
+                stale.append(path)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+    if stale:
+        raise SystemExit("Generated metadata is stale; run python3 -B tools/build_metadata.py: " + ", ".join(stale))
+    print("Verified deterministic metadata." if args.check else "Generated source, assumption, input, citation and RO-Crate metadata.")
+
+
+if __name__ == "__main__":
+    main()

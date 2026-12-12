@@ -1,5 +1,5 @@
 // Exposed, fine-grained surface layer. SI units throughout.
-import {discAbove, dot, RAD, solarAt} from './ephemeris.mjs';
+import {discAbove, dot, RAD, solarAt, visibleSolarFraction} from './ephemeris.mjs';
 
 const capacity = 6500;          // J m⁻² K⁻¹
 const conductance = .045;       // W m⁻² K⁻¹ to a fixed 240 K reservoir
@@ -38,12 +38,14 @@ export function samplePatch(terrain,x,z) {
   return {normal:[-dx/length,1/length,-dz/length],horizon};
 }
 
-export function absorbedFlux(patch,{sun,beam}) {
+export function absorbedFlux(patch,{sun,earth,beam,unoccultedBeam}) {
   const n=patch.horizon.length, index=sun.azimuth*n/360;
   const i=Math.floor(index), f=index-i;
   const ridge=(1-f)*patch.horizon[i%n]+f*patch.horizon[(i+1)%n];
-  const visible=discAbove(sun.altitude*RAD-ridge,sun.radius);
-  return 1361 * (1-.11) * beam * visible * Math.max(0,dot(patch.normal,sun.direction));
+  const irradiance=earth ? unoccultedBeam*visibleSolarFraction(sun,earth,ridge) :
+    beam*discAbove(sun.altitude*RAD-ridge,sun.radius);
+  // Central-ray incidence remains an approximation near a surface terminator.
+  return 1361 * (1-.11) * irradiance * Math.max(0,dot(patch.normal,sun.direction));
 }
 
 // Implicit radiative cooling is stable through arbitrarily dim or abrupt eclipse steps.
@@ -75,11 +77,16 @@ export function argonPressurePa(gasFraction,gravity) {
   return 1e14*gasFraction*particleMass*gravity;
 }
 
-export function soilAt(ms,patch) {
-  const gridEnd=Math.floor(ms/step)*step;
-  const start=gridEnd-48*hour;
-  let temperature=240, gas=0;
+export function soilAt(ms,patch,{stepMs=step,warmupHours=48,initialTemperature=240}={}) {
+  if (!Number.isFinite(ms) || !Number.isFinite(stepMs) || stepMs<1000 || stepMs>hour ||
+      !Number.isInteger(6*hour/stepMs) ||
+      !Number.isFinite(warmupHours) || warmupHours<6 || !Number.isFinite(initialTemperature) || initialTemperature<=0)
+    throw new RangeError('Finite UTC, 1–3600 s step dividing six hours, positive temperature and at least six warm-up hours required');
+  const gridEnd=Math.floor(ms/stepMs)*stepMs;
+  const start=gridEnd-Math.ceil(warmupHours*hour/stepMs)*stepMs;
+  let temperature=initialTemperature, gas=0;
   const history=[];
+  if(start===gridEnd-6*hour) history.push([start,temperature]);
   function advance(time,dt) {
     const absorbed=absorbedFlux(patch,sunlightAt(time));
     temperature=soilStep(temperature,absorbed,dt);
@@ -87,12 +94,12 @@ export function soilAt(ms,patch) {
     return absorbed;
   }
   let absorbed;
-  for(let t=start+step;t<=gridEnd;t+=step) {
-    absorbed=advance(t,step/1000);
+  for(let t=start+stepMs;t<=gridEnd;t+=stepMs) {
+    absorbed=advance(t,stepMs/1000);
     if(t>=gridEnd-6*hour) history.push([t,temperature]);
   }
   if(ms>gridEnd) {
-    const fraction=(ms-gridEnd)/step;
+    const fraction=(ms-gridEnd)/stepMs;
     const firstTemp=history[0][1], nextTemp=history[1][1];
     history[0]=[ms-6*hour,firstTemp+fraction*(nextTemp-firstTemp)];
     absorbed=advance(ms,(ms-gridEnd)/1000);
