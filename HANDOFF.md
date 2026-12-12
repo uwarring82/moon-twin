@@ -2,6 +2,10 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Latest session handoff
+
+[Scientific review, FAIR provenance and observation integration · 12 December 2026](docs/handoffs/2026-12-12-science-fair-observations.md) records the completed work, exact tested implementation, reproduction commands, operational limits and prioritized next steps. Implementation is in [PR #3](https://github.com/uwarring82/moon-twin/pull/3), with the parallel benchmarking work in [PR #2](https://github.com/uwarring82/moon-twin/pull/2). At this handoff both PRs are open and ready for review; the public site still follows main. Start with the dated note before combining branches or changing observations. The wider scientific roadmap remains in [issue #1](https://github.com/uwarring82/moon-twin/issues/1).
+
 The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s descent structure appears at reconstructed touchdown. Each film has a UTC cue sheet, a reproducible camera path and timed captions. [Tour scripts](tours/scripts.md) · [Review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
 
 ## Scientific implementation following issue #1
