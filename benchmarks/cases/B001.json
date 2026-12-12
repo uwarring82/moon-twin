@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.2.0",
+  "case_id": "B001",
+  "title": "Eagle sky geometry at five fixed epochs",
+  "reference_id": "horizons",
+  "comparison_kind": "model_intercomparison",
+  "adapter": "horizons_points",
+  "manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+  "datasets": {"Sun": "points-sun", "Earth": "points-earth"},
+  "site": {"latitude_deg": 0.67416, "longitude_east_deg": 23.47314, "height_km": 0},
+  "epochs": [
+    {"epoch_utc": "1969-07-21T18:00:00Z", "role": "legacy_regression"},
+    {"epoch_utc": "2024-04-08T18:00:00Z", "role": "prospective_model_comparison"},
+    {"epoch_utc": "2025-03-14T06:58:51Z", "role": "legacy_regression"},
+    {"epoch_utc": "2026-03-03T11:00:00Z", "role": "prospective_model_comparison"},
+    {"epoch_utc": "2030-01-01T00:00:00Z", "role": "prospective_model_comparison"}
+  ],
+  "criteria": [
+    {"quantity": "azimuth", "unit": "deg", "tolerance": 0.015, "period": 360},
+    {"quantity": "elevation", "unit": "deg", "tolerance": 0.015},
+    {"quantity": "diameter", "unit": "arcsec", "tolerance": 2}
+  ],
+  "criteria_note": "Inherited tools/check_sky.mjs regression tolerances, fixed before evaluating the new snapshot; not standard uncertainties or mission requirements.",
+  "selection_note": "Two previously tested epochs and three dates selected before this comparison. Prospective means unused by Moon Twin's prior tests, not independent of Astronomy Engine's development or JPL ancestry. All five dates are now disclosed and cannot be treated as future holdouts.",
+  "conventions": {
+    "azimuth": "clockwise from north; shortest signed residual",
+    "elevation": "above local geometric horizon, including negative values",
+    "diameter": "apparent equatorial angular width; treated as a circular disk",
+    "reference_frame": "Horizons MEAN_ME (high precision), DE441 ephemerides",
+    "model_frame": "Astronomy Engine IAU lunar rotation approximation",
+    "frame_equivalence": "not_established",
+    "reference_corrections": "Horizons AIRLESS apparent observer table",
+    "model_corrections": "geocentric apparent vectors translated to a lunar observer; not an identical observation operator",
+    "epoch": "UTC; 2030 uses the archived Horizons future leap-second assumption"
+  }
+}

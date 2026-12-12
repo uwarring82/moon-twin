@@ -84,11 +84,31 @@ test('kicked grains reach the predicted apex and fall through the launch height'
   assert(grainPosition(g,1.01,gravity)[1]<3);
 });
 
-test('surface pressure scales with airborne argon inventory and gravity',()=>{
+test('modeled equivalent Ar momentum flux scales with inventory and gravity',()=>{
   const gravity=JSON.parse(readFileSync(new URL('../data/body.json',import.meta.url))).parameters.surface_gravity.value;
   const full=argonPressurePa(1,gravity);
   near(full*1e12,10.75,.02);
   assert.equal(argonPressurePa(0,gravity),0);
   near(argonPressurePa(.5,gravity)/full,.5);
   near(argonPressurePa(1,gravity/2)/full,.5);
+});
+
+test('thermal discretization and initialization are exposed for sensitivity checks',()=>{
+  const at=Date.parse('2025-03-14T06:58:51Z');
+  const five=soilAt(at,flat), half=soilAt(at,flat,{stepMs:150000}), quarter=soilAt(at,flat,{stepMs:75000});
+  // A numerical convergence check, not an observational temperature accuracy.
+  assert(Math.abs(half.temperature-quarter.temperature)<Math.abs(five.temperature-half.temperature));
+  assert(Math.abs(half.temperature-quarter.temperature)<2);
+  const alternate=soilAt(at,flat,{warmupHours:96,initialTemperature:120});
+  assert(Math.abs(five.temperature-alternate.temperature)<.1);
+  const night=Date.parse('1969-08-10T00:00:00Z');
+  assert(Math.abs(soilAt(night,flat).temperature-soilAt(night,flat,{warmupHours:720,initialTemperature:120}).temperature)<.1);
+  for(const ms of [night,Date.parse('2025-03-14T07:00:00Z')]) {
+    assert(Math.abs(soilAt(ms,flat).temperature-soilAt(ms-1,flat).temperature)<.001);
+  }
+  assert.throws(()=>soilAt(at,flat,{stepMs:0}),RangeError);
+  assert.throws(()=>soilAt(at,flat,{warmupHours:1}),RangeError);
+  assert.throws(()=>soilAt(at,flat,{stepMs:110000}),RangeError);
+  const short=soilAt(at,flat,{warmupHours:6});
+  assert.equal(short.history.at(-1)[0]-short.history[0][0],6*3600000);
 });

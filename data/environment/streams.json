@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Observation context, not a measured or calibrated lunar surface state.",
+  "now": {
+    "id": "noaa-swpc-rtsw",
+    "source_id": "noaa-swpc-rtsw",
+    "manifest": "data/environment/live/manifest.json",
+    "attempt_status": "data/environment/live/status.json",
+    "documentation": "https://www.spaceweather.gov/products/solar-wind",
+    "stale_after_seconds": 900,
+    "retained_span_seconds": 7200,
+    "refresh_seconds": 300,
+    "max_response_bytes": 12582912,
+    "timeout_seconds": 15,
+    "max_attempts": 2,
+    "retry_delay_seconds": 60,
+    "products": [
+      {"id": "mag", "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json", "cadence_seconds": 60},
+      {"id": "wind", "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json", "cadence_seconds": 60}
+    ],
+    "selection": "Retain the provider-selected active spacecraft independently for each product and timestamp. Never infer quality from active. Reject conflicting duplicates or multiple active sources at one timestamp.",
+    "quality_policy": "Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.",
+    "location": "Upstream spacecraft observations near Earth-Sun L1; not propagated to the Moon.",
+    "uncertainty": null,
+    "uncertainty_reason": "The operational JSON products do not supply a measurement uncertainty for each sample.",
+    "rights_reference": "https://www.weather.gov/disclaimer"
+  },
+  "replay": {
+    "id": "artemis-p1-20250314",
+    "source_id": "artemis-plasma",
+    "manifest": "data/environment/replay-artemis.json",
+    "coverage": {"start": "2025-03-14T06:58:00Z", "end": "2025-03-14T07:00:00Z", "end_exclusive": true},
+    "documentation": "https://cdaweb.gsfc.nasa.gov/hapi",
+    "location": "ARTEMIS P1 / THEMIS-B spacecraft trajectory; not a lunar surface measurement.",
+    "selection": "Newest sample at or before the scene UTC, within the series maximum gap and requested product coverage. A flagged or missing sample is unavailable, without silently backfilling an older good value. No interpolation or extrapolation outside coverage."
+  },
+  "sandbox": {
+    "id": "illustrative-models",
+    "description": "Existing illustrative surface and exosphere models; no observational feed is applied as a measurement or calibrated forcing."
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": "0.2.0",
+  "snapshot_id": "horizons-v1",
+  "source_id": "horizons",
+  "evidence_type": "computed_reference_model",
+  "query_spec_path": "benchmarks/fixtures/horizons/v1/query-spec.json",
+  "query_spec_sha256": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+  "acquired_by": {
+    "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
+    "sha256": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+    "canonical_path": "tools/fetch_benchmark_horizons.py"
+  },
+  "raw_byte_policy": "Response bodies are retained byte-for-byte; only the separate manifest is generated locally.",
+  "retrieval_policy": {
+    "serial": true,
+    "timeout_seconds": 25,
+    "max_attempts": 3,
+    "max_response_bytes": 2000000
+  },
+  "api_version_note": "The documentation's displayed version can differ from the actual response signature; actual versions and response layout are retained and checked.",
+  "uncertainty": {
+    "physical_ephemeris": null,
+    "center_frame_equivalence_to_moon_twin": null,
+    "future_utc_leap_seconds": "Horizons last-known leap-second assumption"
+  },
+  "records": [
+    {
+      "id": "points-sun",
+      "body": "Sun",
+      "kind": "points",
+      "path": "benchmarks/fixtures/horizons/v1/points-sun.json",
+      "sha256": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+      "bytes": 9264,
+      "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%2710%27&TLIST_TYPE=%27CAL%27&TLIST=%271969-07-21%2018%3A00%3A00%27%20%272024-04-08%2018%3A00%3A00%27%20%272025-03-14%2006%3A58%3A51%27%20%272026-03-03%2011%3A00%3A00%27%20%272030-01-01%2000%3A00%3A00%27",
+      "request_parameters": {
+        "format": "json",
+        "CENTER": "coord@301",
+        "COORD_TYPE": "GEODETIC",
+        "SITE_COORD": "23.47314,0.67416,0",
+        "EPHEM_TYPE": "OBSERVER",
+        "QUANTITIES": "4,13,30",
+        "TIME_TYPE": "UT",
+        "TIME_DIGITS": "FRACSEC",
+        "ANG_FORMAT": "DEG",
+        "CSV_FORMAT": "YES",
+        "EXTRA_PREC": "YES",
+        "OBJ_DATA": "YES",
+        "MAKE_EPHEM": "YES",
+        "APPARENT": "AIRLESS",
+        "CAL_FORMAT": "CAL",
+        "CAL_TYPE": "GREGORIAN",
+        "REF_SYSTEM": "ICRF",
+        "ELEV_CUT": "-90",
+        "SKIP_DAYLT": "NO",
+        "COMMAND": "10",
+        "TLIST_TYPE": "CAL",
+        "TLIST": [
+          "1969-07-21 18:00:00",
+          "2024-04-08 18:00:00",
+          "2025-03-14 06:58:51",
+          "2026-03-03 11:00:00",
+          "2030-01-01 00:00:00"
+        ]
+      },
+      "retrieved_at_utc": "2026-12-12T11:02:00Z",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "envoy",
+          "date": "Sat, 12 Dec 2026 11:02:00 GMT",
+          "content-type": "application/json"
+        }
+      },
+      "api_signature": {
+        "version": "1.2",
+        "source": "NASA/JPL Horizons API"
+      },
+      "metadata": {
+        "target": "Sun (10)                        {source: DE441}",
+        "center": "Moon (301)                      {source: DE441}",
+        "target_ephemeris": "DE441",
+        "center_ephemeris": "DE441",
+        "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+        "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+        "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+        "target_radii": "695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}",
+        "eop_file": "eop.261211.p270309",
+        "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+        "header_text": "*******************************************************************************\n Revised: July 31, 2013                  Sun                                 10\n\n PHYSICAL PROPERTIES (updated 2024-Oct-30):\n  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410\n  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000\n  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408\n  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3\"\n  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)\n  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km\n  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d\n  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7\n  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.\n  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8\n  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772\n  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.\n\n  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.\n                                    speed: 19.4 km/s (0.0112 au/day)\n  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.\n                                    speed: 369 +-11 km/s\n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:00 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Sun (10)                        {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 1969-Jul-21 18:00:00.0000 UT      \nStop  time      : A.D. 2030-Jan-01 00:00:00.0000 UT      \nStep-size       : DISCRETE TIME-LIST\n*******************************************************************************\nTarget pole/equ : IAU_SUN                         {East-longitude positive}\nTarget radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+      },
+      "row_count": 5
+    },
+    {
+      "id": "points-earth",
+      "body": "Earth",
+      "kind": "points",
+      "path": "benchmarks/fixtures/horizons/v1/points-earth.json",
+      "sha256": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+      "bytes": 9818,
+      "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%27399%27&TLIST_TYPE=%27CAL%27&TLIST=%271969-07-21%2018%3A00%3A00%27%20%272024-04-08%2018%3A00%3A00%27%20%272025-03-14%2006%3A58%3A51%27%20%272026-03-03%2011%3A00%3A00%27%20%272030-01-01%2000%3A00%3A00%27",
+      "request_parameters": {
+        "format": "json",
+        "CENTER": "coord@301",
+        "COORD_TYPE": "GEODETIC",
+        "SITE_COORD": "23.47314,0.67416,0",
+        "EPHEM_TYPE": "OBSERVER",
+        "QUANTITIES": "4,13,30",
+        "TIME_TYPE": "UT",
+        "TIME_DIGITS": "FRACSEC",
+        "ANG_FORMAT": "DEG",
+        "CSV_FORMAT": "YES",
+        "EXTRA_PREC": "YES",
+        "OBJ_DATA": "YES",
+        "MAKE_EPHEM": "YES",
+        "APPARENT": "AIRLESS",
+        "CAL_FORMAT": "CAL",
+        "CAL_TYPE": "GREGORIAN",
+        "REF_SYSTEM": "ICRF",
+        "ELEV_CUT": "-90",
+        "SKIP_DAYLT": "NO",
+        "COMMAND": "399",
+        "TLIST_TYPE": "CAL",
+        "TLIST": [
+          "1969-07-21 18:00:00",
+          "2024-04-08 18:00:00",
+          "2025-03-14 06:58:51",
+          "2026-03-03 11:00:00",
+          "2030-01-01 00:00:00"
+        ]
+      },
+      "retrieved_at_utc": "2026-12-12T11:02:05Z",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "envoy",
+          "date": "Sat, 12 Dec 2026 11:02:05 GMT",
+          "content-type": "application/json"
+        }
+      },
+      "api_signature": {
+        "version": "1.2",
+        "source": "NASA/JPL Horizons API"
+      },
+      "metadata": {
+        "target": "Earth (399)                     {source: DE441}",
+        "center": "Moon (301)                      {source: DE441}",
+        "target_ephemeris": "DE441",
+        "center_ephemeris": "DE441",
+        "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+        "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+        "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+        "target_radii": "6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}",
+        "eop_file": "eop.261211.p270309",
+        "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+        "header_text": "*******************************************************************************\n Revised: April 12, 2021                 Earth                              399\n \n GEOPHYSICAL PROPERTIES (revised May 9, 2022):\n  Vol. Mean Radius (km)    = 6371.01+-0.02   Mass x10^24 (kg)= 5.97219+-0.0006\n  Equ. radius, km          = 6378.137        Mass layers:\n  Polar axis, km           = 6356.752          Atmos         = 5.1   x 10^18 kg\n  Flattening               = 1/298.257223563   oceans        = 1.4   x 10^21 kg\n  Density, g/cm^3          = 5.51              crust         = 2.6   x 10^22 kg\n  J2 (IERS 2010)           = 0.00108262545     mantle        = 4.043 x 10^24 kg\n  g_p, m/s^2  (polar)      = 9.8321863685      outer core    = 1.835 x 10^24 kg\n  g_e, m/s^2  (equatorial) = 9.7803267715      inner core    = 9.675 x 10^22 kg\n  g_o, m/s^2               = 9.82022         Fluid core rad  = 3480 km\n  GM, km^3/s^2             = 398600.435436   Inner core rad  = 1215 km\n  GM 1-sigma, km^3/s^2     =      0.0014     Escape velocity = 11.186 km/s\n  Rot. Rate (rad/s)        = 0.00007292115   Surface area:\n  Mean sidereal day, hr    = 23.9344695944     land          = 1.48 x 10^8 km\n  Mean solar day 2000.0, s = 86400.002         sea           = 3.62 x 10^8 km\n  Mean solar day 1820.0, s = 86400.0         Love no., k2    = 0.299\n  Moment of inertia        = 0.3308          Atm. pressure   = 1.0 bar\n  Mean surface temp (Ts), K= 287.6           Volume, km^3    = 1.08321 x 10^12\n  Mean effect. temp (Te), K= 255             Magnetic moment = 0.61 gauss Rp^3\n  Geometric albedo         = 0.367           Vis. mag. V(1,0)= -3.86\n  Solar Constant (W/m^2)   = 1367.6 (mean), 1414 (perihelion), 1322 (aphelion)\n HELIOCENTRIC ORBIT CHARACTERISTICS:\n  Obliquity to orbit, deg  = 23.4392911  Sidereal orb period  = 1.0000174 y\n  Orbital speed, km/s      = 29.79       Sidereal orb period  = 365.25636 d\n  Mean daily motion, deg/d = 0.9856474   Hill's sphere radius = 234.9       \n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:05 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Earth (399)                     {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 1969-Jul-21 18:00:00.0000 UT      \nStop  time      : A.D. 2030-Jan-01 00:00:00.0000 UT      \nStep-size       : DISCRETE TIME-LIST\n*******************************************************************************\nTarget pole/equ : ITRF93 (high precision)         {East-longitude positive}\nTarget radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+      },
+      "row_count": 5
+    },
+    {
+      "id": "eclipse-sun",
+      "body": "Sun",
+      "kind": "eclipse_series",
+      "path": "benchmarks/fixtures/horizons/v1/eclipse-sun.json",
+      "sha256": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+      "bytes": 76486,
+      "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%2710%27&START_TIME=%272025-03-14%2004%3A00%3A00%27&STOP_TIME=%272025-03-14%2010%3A00%3A00%27&STEP_SIZE=%27720%27",
+      "request_parameters": {
+        "format": "json",
+        "CENTER": "coord@301",
+        "COORD_TYPE": "GEODETIC",
+        "SITE_COORD": "23.47314,0.67416,0",
+        "EPHEM_TYPE": "OBSERVER",
+        "QUANTITIES": "4,13,30",
+        "TIME_TYPE": "UT",
+        "TIME_DIGITS": "FRACSEC",
+        "ANG_FORMAT": "DEG",
+        "CSV_FORMAT": "YES",
+        "EXTRA_PREC": "YES",
+        "OBJ_DATA": "YES",
+        "MAKE_EPHEM": "YES",
+        "APPARENT": "AIRLESS",
+        "CAL_FORMAT": "CAL",
+        "CAL_TYPE": "GREGORIAN",
+        "REF_SYSTEM": "ICRF",
+        "ELEV_CUT": "-90",
+        "SKIP_DAYLT": "NO",
+        "COMMAND": "10",
+        "START_TIME": "2025-03-14 04:00:00",
+        "STOP_TIME": "2025-03-14 10:00:00",
+        "STEP_SIZE": "720"
+      },
+      "retrieved_at_utc": "2026-12-12T11:02:10Z",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "envoy",
+          "date": "Sat, 12 Dec 2026 11:02:10 GMT",
+          "content-type": "application/json"
+        }
+      },
+      "api_signature": {
+        "version": "1.2",
+        "source": "NASA/JPL Horizons API"
+      },
+      "metadata": {
+        "target": "Sun (10)                        {source: DE441}",
+        "center": "Moon (301)                      {source: DE441}",
+        "target_ephemeris": "DE441",
+        "center_ephemeris": "DE441",
+        "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+        "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+        "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+        "target_radii": "695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}",
+        "eop_file": "eop.261211.p270309",
+        "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+        "header_text": "*******************************************************************************\n Revised: July 31, 2013                  Sun                                 10\n\n PHYSICAL PROPERTIES (updated 2024-Oct-30):\n  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410\n  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000\n  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408\n  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3\"\n  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)\n  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km\n  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d\n  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7\n  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.\n  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8\n  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772\n  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.\n\n  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.\n                                    speed: 19.4 km/s (0.0112 au/day)\n  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.\n                                    speed: 369 +-11 km/s\n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:09 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Sun (10)                        {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 2025-Mar-14 04:00:00.0000 UT      \nStop  time      : A.D. 2025-Mar-14 10:00:00.0000 UT      \nStep-size       : 720 steps\n*******************************************************************************\nTarget pole/equ : IAU_SUN                         {East-longitude positive}\nTarget radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+      },
+      "row_count": 721
+    },
+    {
+      "id": "eclipse-earth",
+      "body": "Earth",
+      "kind": "eclipse_series",
+      "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
+      "sha256": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+      "bytes": 77040,
+      "request_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C13%2C30%27&TIME_TYPE=%27UT%27&TIME_DIGITS=%27FRACSEC%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27&EXTRA_PREC=%27YES%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&APPARENT=%27AIRLESS%27&CAL_FORMAT=%27CAL%27&CAL_TYPE=%27GREGORIAN%27&REF_SYSTEM=%27ICRF%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&COMMAND=%27399%27&START_TIME=%272025-03-14%2004%3A00%3A00%27&STOP_TIME=%272025-03-14%2010%3A00%3A00%27&STEP_SIZE=%27720%27",
+      "request_parameters": {
+        "format": "json",
+        "CENTER": "coord@301",
+        "COORD_TYPE": "GEODETIC",
+        "SITE_COORD": "23.47314,0.67416,0",
+        "EPHEM_TYPE": "OBSERVER",
+        "QUANTITIES": "4,13,30",
+        "TIME_TYPE": "UT",
+        "TIME_DIGITS": "FRACSEC",
+        "ANG_FORMAT": "DEG",
+        "CSV_FORMAT": "YES",
+        "EXTRA_PREC": "YES",
+        "OBJ_DATA": "YES",
+        "MAKE_EPHEM": "YES",
+        "APPARENT": "AIRLESS",
+        "CAL_FORMAT": "CAL",
+        "CAL_TYPE": "GREGORIAN",
+        "REF_SYSTEM": "ICRF",
+        "ELEV_CUT": "-90",
+        "SKIP_DAYLT": "NO",
+        "COMMAND": "399",
+        "START_TIME": "2025-03-14 04:00:00",
+        "STOP_TIME": "2025-03-14 10:00:00",
+        "STEP_SIZE": "720"
+      },
+      "retrieved_at_utc": "2026-12-12T11:02:14Z",
+      "http": {
+        "status": 200,
+        "headers": {
+          "server": "envoy",
+          "date": "Sat, 12 Dec 2026 11:02:14 GMT",
+          "content-type": "application/json"
+        }
+      },
+      "api_signature": {
+        "version": "1.2",
+        "source": "NASA/JPL Horizons API"
+      },
+      "metadata": {
+        "target": "Earth (399)                     {source: DE441}",
+        "center": "Moon (301)                      {source: DE441}",
+        "target_ephemeris": "DE441",
+        "center_ephemeris": "DE441",
+        "center_rotation": "MEAN_ME (high precision)        {East-longitude positive}",
+        "center_geodetic": "23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}",
+        "center_radii": "1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}",
+        "target_radii": "6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}",
+        "eop_file": "eop.261211.p270309",
+        "eop_coverage": "DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08",
+        "header_text": "*******************************************************************************\n Revised: April 12, 2021                 Earth                              399\n \n GEOPHYSICAL PROPERTIES (revised May 9, 2022):\n  Vol. Mean Radius (km)    = 6371.01+-0.02   Mass x10^24 (kg)= 5.97219+-0.0006\n  Equ. radius, km          = 6378.137        Mass layers:\n  Polar axis, km           = 6356.752          Atmos         = 5.1   x 10^18 kg\n  Flattening               = 1/298.257223563   oceans        = 1.4   x 10^21 kg\n  Density, g/cm^3          = 5.51              crust         = 2.6   x 10^22 kg\n  J2 (IERS 2010)           = 0.00108262545     mantle        = 4.043 x 10^24 kg\n  g_p, m/s^2  (polar)      = 9.8321863685      outer core    = 1.835 x 10^24 kg\n  g_e, m/s^2  (equatorial) = 9.7803267715      inner core    = 9.675 x 10^22 kg\n  g_o, m/s^2               = 9.82022         Fluid core rad  = 3480 km\n  GM, km^3/s^2             = 398600.435436   Inner core rad  = 1215 km\n  GM 1-sigma, km^3/s^2     =      0.0014     Escape velocity = 11.186 km/s\n  Rot. Rate (rad/s)        = 0.00007292115   Surface area:\n  Mean sidereal day, hr    = 23.9344695944     land          = 1.48 x 10^8 km\n  Mean solar day 2000.0, s = 86400.002         sea           = 3.62 x 10^8 km\n  Mean solar day 1820.0, s = 86400.0         Love no., k2    = 0.299\n  Moment of inertia        = 0.3308          Atm. pressure   = 1.0 bar\n  Mean surface temp (Ts), K= 287.6           Volume, km^3    = 1.08321 x 10^12\n  Mean effect. temp (Te), K= 255             Magnetic moment = 0.61 gauss Rp^3\n  Geometric albedo         = 0.367           Vis. mag. V(1,0)= -3.86\n  Solar Constant (W/m^2)   = 1367.6 (mean), 1414 (perihelion), 1322 (aphelion)\n HELIOCENTRIC ORBIT CHARACTERISTICS:\n  Obliquity to orbit, deg  = 23.4392911  Sidereal orb period  = 1.0000174 y\n  Orbital speed, km/s      = 29.79       Sidereal orb period  = 365.25636 d\n  Mean daily motion, deg/d = 0.9856474   Hill's sphere radius = 234.9       \n*******************************************************************************\n\n\n*******************************************************************************\nEphemeris / API_USER Sat Dec 12 03:02:14 2026 Pasadena, USA      / Horizons    \n*******************************************************************************\nTarget body name: Earth (399)                     {source: DE441}\nCenter body name: Moon (301)                      {source: DE441}\nCenter-site name: (user defined site below)\n*******************************************************************************\nStart time      : A.D. 2025-Mar-14 04:00:00.0000 UT      \nStop  time      : A.D. 2025-Mar-14 10:00:00.0000 UT      \nStep-size       : 720 steps\n*******************************************************************************\nTarget pole/equ : ITRF93 (high precision)         {East-longitude positive}\nTarget radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       \nCenter geodetic : 23.47314, .67416, -4.31358E-13  {E-lon(deg),Lat(deg),Alt(km)}\nCenter cylindric: 23.47314, 1737.27973, 20.44232  {E-lon(deg),Dxy(km),Dz(km)}\nCenter pole/equ : MEAN_ME (high precision)        {East-longitude positive}\nCenter radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       \nTarget primary  : Sun\nVis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}\nRel. light bend : Sun, EARTH                      {source: DE441}\nRel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              \nAtmos refraction: NO (AIRLESS)\nRA format       : DEG\nTime format     : CAL \nCalendar mode   : Gregorian\nEOP file        : eop.261211.p270309                                           \nEOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-11. PREDICTS-> 2027-MAR-08\nUnits conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s \nTable cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )\nTable cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )\nTable cut-offs 3: RA/DEC angular rate (     0.0=NO )                           \nTable format    : Comma Separated Values (spreadsheet)\n*******************************************************************************************\n Date__(UT)__HR:MN:SC.fff, , ,Azimuth_(a-app), Elevation_(a-app),  Ang-diam,        TDB-UT,\n*******************************************************************************************\n"
+      },
+      "row_count": 721
+    }
+  ]
+}

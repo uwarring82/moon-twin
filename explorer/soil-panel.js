@@ -44,7 +44,7 @@ export function makeSoilPanel(terrain,gravity) {
     field('temp').textContent=Math.round(temperature)+' K';
     field('flux').textContent=Math.round(absorbed)+' W/m²';
     const picoPa=argonPressurePa(gas,gravity)*1e12;
-    pressure(picoPa,picoPa.toFixed(1)+' pPa');
+    pressure(picoPa,picoPa.toFixed(1)+' pPa · modeled Ar momentum flux');
     heat(temperature,Math.round(temperature)+' K · '+Math.round(temperature-273.15)+' °C');
     sunlight(absorbed,field('flux').textContent);
     const seconds=argonResidence(temperature);

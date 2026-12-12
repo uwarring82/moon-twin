@@ -1,0 +1,273 @@
+{
+  "$schema": "./artifacts.schema.json",
+  "schema_version": "1.0.0",
+  "time_scale": "UTC",
+  "time_convention": "NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.",
+  "interval_semantics": "start-inclusive, end-exclusive; null means unbounded",
+  "scope": "Apollo 11 surface-state skeleton. Object presence and scene geometry are distinct. No current instrument-condition claim is made.",
+  "sources": [
+    {
+      "id": "a11-touchdown",
+      "url": "https://ntrs.nasa.gov/citations/19700014995",
+      "locator": "Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1"
+    },
+    {
+      "id": "a11-chronology",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+      "locator": "Range zero and LM lunar liftoff ignition rows"
+    },
+    {
+      "id": "a11-report",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
+      "locator": "Table 3-I mission events and section 4 lunar-surface activities"
+    },
+    {
+      "id": "apollo-sites",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "locator": "Apollo 11 lunar module position"
+    }
+  ],
+  "events": [
+    {
+      "id": "a11-touchdown",
+      "time": "1969-07-20T20:17:39.900Z",
+      "reported_resolution_s": 0.1,
+      "uncertainty_s": null,
+      "uncertainty_note": "No formal event-time uncertainty imported.",
+      "source_ids": [
+        "a11-touchdown"
+      ]
+    },
+    {
+      "id": "a11-eva-start",
+      "time": "1969-07-21T02:39:33.000Z",
+      "reported_resolution_s": 1,
+      "uncertainty_s": null,
+      "uncertainty_note": "Hatch-open boundary, not the exact deployment time of any instrument.",
+      "source_ids": [
+        "a11-report"
+      ]
+    },
+    {
+      "id": "a11-eva-end",
+      "time": "1969-07-21T05:11:13.000Z",
+      "reported_resolution_s": 1,
+      "uncertainty_s": null,
+      "uncertainty_note": "Hatch-closed boundary; instrument deployments lie within the EVA interval.",
+      "source_ids": [
+        "a11-report"
+      ]
+    },
+    {
+      "id": "a11-ascent",
+      "time": "1969-07-21T17:54:00.790Z",
+      "reported_resolution_s": 0.01,
+      "uncertainty_s": null,
+      "uncertainty_note": "Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.",
+      "source_ids": [
+        "a11-chronology"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "apollo11-eagle-descent",
+      "mission_id": "apollo-11",
+      "name": "Eagle descent stage",
+      "position": {
+        "latitude_deg": 0.67416,
+        "longitude_east_deg": 23.47314,
+        "frame": "published lunar site coordinates; exact frame tie to the IAU rendering approximation remains unvalidated",
+        "height_m": null,
+        "uncertainty_m": null,
+        "missing_reason": "No absolute local height or coordinate covariance imported; the renderer fits the station-relative terrain.",
+        "source_ids": [
+          "apollo-sites"
+        ]
+      },
+      "rendering": "Approximate descent-stage model at the reference station; deployed equipment and condition are not fully dated.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-20T20:17:39.900Z",
+          "state": "not-landed",
+          "surface_present": false,
+          "evidence": "event-reconstruction",
+          "source_ids": [
+            "a11-touchdown"
+          ]
+        },
+        {
+          "valid_from": "1969-07-20T20:17:39.900Z",
+          "valid_until": "1969-07-21T17:54:00.790Z",
+          "state": "supports-ascent-stage",
+          "surface_present": true,
+          "evidence": "event-reconstruction",
+          "source_ids": [
+            "a11-touchdown",
+            "a11-chronology"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T17:54:00.790Z",
+          "valid_until": null,
+          "state": "descent-stage-remains",
+          "surface_present": true,
+          "evidence": "historical-presence; later condition unresolved",
+          "source_ids": [
+            "a11-chronology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollo11-eagle-ascent",
+      "mission_id": "apollo-11",
+      "name": "Eagle ascent stage",
+      "position": null,
+      "position_missing_reason": "Attached to the descent stage during the landed interval; no separate surveyed pose or ascent trajectory is imported.",
+      "rendering": "Not modeled; its historical presence must be disclosed during the landed interval.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-20T20:17:39.900Z",
+          "state": "not-landed",
+          "surface_present": false,
+          "evidence": "event-reconstruction",
+          "source_ids": [
+            "a11-touchdown"
+          ]
+        },
+        {
+          "valid_from": "1969-07-20T20:17:39.900Z",
+          "valid_until": "1969-07-21T17:54:00.790Z",
+          "state": "attached",
+          "surface_present": true,
+          "evidence": "event-reconstruction",
+          "source_ids": [
+            "a11-touchdown",
+            "a11-chronology"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T17:54:00.790Z",
+          "valid_until": null,
+          "state": "departed",
+          "surface_present": false,
+          "evidence": "engine-ignition proxy for departure",
+          "source_ids": [
+            "a11-chronology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollo11-psep",
+      "mission_id": "apollo-11",
+      "name": "Passive Seismic Experiment Package",
+      "position": null,
+      "position_missing_reason": "No registered instrument position imported.",
+      "rendering": "Catalogued only; no invented placement.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-21T02:39:33.000Z",
+          "state": "not-deployed",
+          "surface_present": false,
+          "evidence": "deployment during EVA",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T02:39:33.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployment-time-unresolved",
+          "surface_present": null,
+          "evidence": "deployment bounded by EVA; exact time not imported",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T05:11:13.000Z",
+          "valid_until": null,
+          "state": "deployed; operating-status-unresolved",
+          "surface_present": true,
+          "evidence": "historical deployment; no live instrument status",
+          "source_ids": [
+            "a11-report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollo11-lrrr",
+      "mission_id": "apollo-11",
+      "name": "Laser Ranging Retroreflector",
+      "position": null,
+      "position_missing_reason": "No registered instrument position imported.",
+      "rendering": "Catalogued only; no invented placement.",
+      "states": [
+        {
+          "valid_from": null,
+          "valid_until": "1969-07-21T02:39:33.000Z",
+          "state": "not-deployed",
+          "surface_present": false,
+          "evidence": "deployment during EVA",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T02:39:33.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployment-time-unresolved",
+          "surface_present": null,
+          "evidence": "deployment bounded by EVA; exact time not imported",
+          "source_ids": [
+            "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T05:11:13.000Z",
+          "valid_until": null,
+          "state": "deployed; optical-condition-unresolved",
+          "surface_present": true,
+          "evidence": "historical deployment; no current optical response inferred",
+          "source_ids": [
+            "a11-report"
+          ]
+        }
+      ]
+    }
+  ],
+  "observation_layers": [
+    {
+      "id": "apollo11-orbital-textures",
+      "source_ids": [
+        "nac-a11",
+        "nac-a11-mosaic"
+      ],
+      "observation_time": null,
+      "missing_reason": "Product-level acquisition epochs have not yet been imported for every contributing pixel.",
+      "temporal_role": "Optional later orbital reference survey, disabled by default in Historical replay. Enabling it does not make it an observation of the selected UTC. The survey map remains a labeled modern reference."
+    },
+    {
+      "id": "procedural-rocks",
+      "source_ids": [],
+      "observation_time": null,
+      "missing_reason": "Synthetic display objects, not a measured rock inventory.",
+      "temporal_role": "Illustrative geometry."
+    },
+    {
+      "id": "visitor-footprints",
+      "source_ids": [
+        "apollo11-prints"
+      ],
+      "observation_time": null,
+      "missing_reason": "Interactive modeled disturbances, not observed astronaut tracks.",
+      "temporal_role": "Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim."
+    }
+  ]
+}

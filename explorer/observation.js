@@ -1,7 +1,9 @@
 import {eclipseAt, findEclipse, initialObservation, presets, radiusKm, skyAt, timeMin, timeMax} from './ephemeris.mjs';
+import {initialMode, observationModes} from './observation-mode.mjs';
 
 export const utcStamp = date => date.toISOString().slice(0,19).replace('T',' ')+' UTC';
 function setPlaybackParams(url,state) {
+  url.searchParams.set('mode',state.mode);
   if(state.rate) url.searchParams.set('rate',state.rate); else url.searchParams.delete('rate');
   if(state.replay) url.searchParams.set('replay',new Date(state.replay).toISOString());
   else url.searchParams.delete('replay');
@@ -16,6 +18,11 @@ export function observationURL(path,state) {
 
 export function observe(root,onChange,{frameDriven=false}={}) {
   root.innerHTML=`
+    <label>Evidence mode <select data-evidence-mode>
+      <option value="replay">Historical replay</option><option value="now">Now</option>
+      <option value="sandbox">Sandbox experiment</option>
+    </select></label>
+    <small data-mode-note></small>
     <label>Observation <select data-preset><option value="">Custom time</option></select></label>
     <label>Time in UTC <input data-date type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59" required></label>
     <div class="clock-row"><button data-play>Play</button><select data-rate aria-label="Time playback speed">
@@ -33,6 +40,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
   const params=new URLSearchParams(location.search);
   const requestedRate=Number(params.get('rate')), requestedPeak=Date.parse(params.get('replay'));
   const state=initialObservation(location.search);
+  state.mode=initialMode(location.search);
   state.rate=0;
   let event=null, stopAt=timeMax, origin=0, clockStart=0, timer, lastURL=0, lastReport=0;
   for(const [label,value] of Object.entries(presets)) el('preset').add(new Option(label,value));
@@ -43,7 +51,13 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     if(!event) { el('event').textContent=''; return; }
     el('event').innerHTML=`<strong>${event.type} eclipse · ${(100*event.coverage).toFixed(1)}% covered</strong>
       <dl>${[['First contact',event.start],['Totality begins',event.totalStart],['Closest alignment',event.peak],['Totality ends',event.totalEnd],['Last contact',event.end]].filter(([,t])=>t!==null).map(
-        ([name,time])=>`<div><dt>${name}</dt><dd>${contactTime(time)}</dd></div>`).join('')}</dl><small>Approximate times · UTC</small>`;
+        ([name,time])=>`<div><dt>${name}</dt><dd>${contactTime(time)}</dd></div>`).join('')}</dl><small>Approximate geometric contacts · UTC</small>`;
+    const visibility=document.createElement('small');
+    visibility.textContent=event.visibleIntervals.length ?
+      ' Above the reference horizon: '+event.visibleIntervals.map(interval=>contactTime(interval.start)+' – '+contactTime(interval.end)).join('; ')+
+      (event.visibleAtPeak?'':'. Peak is below the horizon.') : ' The event is below the reference horizon.';
+    visibility.textContent+=' Local terrain obstruction is not included.';
+    el('event').append(visibility);
   }
   function report(kind) {
     lastReport=performance.now();
@@ -54,6 +68,10 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     el('target').value=state.target;
     el('preset').value=Object.values(presets).find(v=>Date.parse(v)===+state.date) || '';
     el('play').textContent=state.rate?'Pause':'Play';
+    el('evidence-mode').value=state.mode;
+    el('mode-note').textContent=state.mode==='now' ? 'Current UTC. Measurements keep their own acquisition time; lunar surface gauges remain models.' :
+      state.mode==='sandbox' ? 'Visitor experiment. Footprints and dust use interaction time and are hidden outside this mode.' :
+      'Selected UTC. Only observations covering this time are shown; visitor footprints are hidden.';
     el('coords').textContent=`${target.altitude.toFixed(1)}° elevation · ${target.azimuth.toFixed(1)}° azimuth`+
       (target.altitude<0?' · below horizon':'');
     if(kind!=='tick' || performance.now()-lastURL>=1000) {
@@ -67,13 +85,14 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     onChange(state,kind);
   }
   function stop() { clearInterval(timer); state.rate=0; stopAt=timeMax; }
-  function jump(ms,which=null,kind='time') {
+  function jump(ms,which=null,kind='time',mode=state.mode==='now'?'replay':state.mode) {
+    state.mode=mode;
     stop(); state.date=new Date(ms);
     event=which??eclipseAt(ms); state.replay=kind==='replay' ? event.peak : null; showEvent(); report(kind);
   }
   function tick(now=performance.now(),sceneOnly=false) {
     const movingForward=state.rate>0;
-    const simulated=origin+Math.max(0,now-clockStart)*state.rate;
+    const simulated=state.mode==='now' ? Date.now() : origin+Math.max(0,now-clockStart)*state.rate;
     const ms=movingForward ? Math.min(stopAt,simulated) : Math.max(stopAt,simulated);
     state.date=new Date(ms);
     if(ms===stopAt) { stop(); state.replay=null; report('time'); }
@@ -81,7 +100,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     else report('tick');
   }
   function play() {
-    state.rate=Number(el('rate').value);
+    state.rate=state.mode==='now' ? 1 : Number(el('rate').value);
     const replay=state.replay && event;
     stopAt=state.rate>0 ? (replay?Math.min(timeMax,event.end+120000):timeMax)
       : (replay?Math.max(timeMin,event.start-120000):timeMin);
@@ -91,16 +110,22 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     report('rate');
   }
   el('play').onclick=()=>{
-    if(state.rate) { tick(); stop(); report('rate'); } else play();
+    if(state.rate) { tick(); stop(); if(state.mode==='now') state.mode='replay'; report('rate'); } else play();
   };
-  el('rate').onchange=()=>{ if(state.rate) { tick(); play(); } };
+  el('rate').onchange=()=>{ if(state.mode==='now') state.mode='replay'; if(state.rate) { tick(); play(); } else report('mode'); };
   el('preset').onchange=()=>{
     if(!el('preset').value) return;
     if(el('preset').value===presets['Total lunar eclipse']) {
       state.target='Sun'; jump(Date.parse(el('preset').value),null,'aim');
     } else jump(Date.parse(el('preset').value));
   };
-  el('now').onclick=()=>jump(Math.floor(Date.now()/1000)*1000);
+  function setMode(mode) {
+    if(!observationModes.includes(mode)) throw new RangeError('Unknown observation mode');
+    jump(mode==='now'?Date.now():+state.date,null,'mode',mode);
+    if(mode==='now') { el('rate').value='1'; play(); }
+  }
+  el('evidence-mode').onchange=()=>setMode(el('evidence-mode').value);
+  el('now').onclick=()=>setMode('now');
   el('date').onchange=()=>{ if(el('date').reportValidity()) jump(Date.parse(el('date').value+'Z')); };
   function select(name) { state.target=name; report('target'); }
   el('target').onchange=()=>select(el('target').value);
@@ -116,13 +141,17 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     el('rate').value='600'; play();
   };
   window.addEventListener('pagehide',()=>{ stop(); });
-  window.addEventListener('pageshow',e=>{ if(e.persisted) report('rate'); });
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted) return;
+    if(state.mode==='now') setMode('now'); else report('rate');
+  });
   const candidate=Number.isFinite(requestedPeak) && Math.abs(requestedPeak-state.date)<9*3600000
     ? eclipseAt(requestedPeak) : null;
-  if(candidate && state.date>=candidate.start-120000 && state.date<=candidate.end+120000) {
+  if(state.mode==='now') setMode('now');
+  else if(candidate && state.date>=candidate.start-120000 && state.date<=candidate.end+120000) {
     jump(+state.date,candidate,'replay');
   } else jump(+state.date);
-  if([...el('rate').options].some(o=>Number(o.value)===requestedRate)) {
+  if(state.mode!=='now' && [...el('rate').options].some(o=>Number(o.value)===requestedRate)) {
     el('rate').value=String(requestedRate); play();
   }
   function advanceFrame(now) {
@@ -130,5 +159,5 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     tick(now,now-lastReport<200);
     return true;
   }
-  return {state,select,advanceFrame};
+  return {state,select,setMode,advanceFrame};
 }
