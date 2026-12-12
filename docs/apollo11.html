@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Begin at Tranquility Base. Explore the surveyed Apollo 11 landscape, understand its historical reconstruction and discover the next scientific layers.">
+  <title>Start at Apollo 11 · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="../index.html">Welcome</a><a href="model-guide.html">Scientific guide</a><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore</a><a href="../atlas.html">Atlas</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="../index.html">Moon Twin</a> / Apollo 11</p>
+      <p class="kicker">The first detailed world</p>
+      <h1>Begin at Tranquility Base</h1>
+      <p class="lede">A small patch of the Moon brings together a measured landscape, a human story, changing light and questions we can test.</p>
+      <p>Apollo 11 is the starting place for Moon Twin. The existing world already connects these layers. We are developing it as a traceable site reconstruction, with the evidence for each part available alongside the view.</p>
+      <a class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore Tranquility Base <span aria-hidden="true">↗</span></a>
+      <p class="entry-epoch">21 July 1969, 18:00 UTC · After Eagle’s ascent</p>
+    </div>
+    <figure class="reading-image"><img src="../tours/tranquility-base.webp" alt="The reconstructed Eagle descent stage stands on the surveyed terrain of Tranquility Base." width="1280" height="810"><figcaption><span>Descent-stage reconstruction on later survey terrain</span><span>0.67416° N · 23.47314° E</span></figcaption></figure>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Site guide chapters"><h2>In this guide</h2><ol><li><a href="#start">Your first visit</a></li><li><a href="#evidence">What the scene represents</a></li><li><a href="#time">Choose a time and a question</a></li><li><a href="#next">Build the next layers</a></li></ol></nav>
+      <div class="chapters">
+        <section class="chapter" id="start">
+          <h2>1. Your first visit</h2>
+          <p>Start beside the descent stage after Eagle’s ascent. Walk across the local ground or fly out to see the surrounding mare. Use the explorer’s on-screen controls for movement, observing time, sky targets and the surface instruments. Keyboard, mouse and touch are supported.</p>
+          <ol class="steps">
+            <li><strong>Look at the ground.</strong> The close survey is 512 metres across, with elevation posts every 2 metres. The surrounding terrain extends across 10 kilometres. Follow the slopes and the shadow from the lander. <a href="model-guide.html#terrain">Read the terrain layer</a>.</li>
+            <li><strong>Look up and change time.</strong> The directions of Earth and the Sun follow the selected UTC. The sky atlas offers a wider view of the same observing context. <a href="model-guide.html#sky">Read the sky layer</a>.</li>
+            <li><strong>Ask what supports a detail.</strong> A survey elevation, reconstructed landing pad and generated rock have different evidence. Open the field guide and assumptions before treating a visual detail as a measurement. <a href="assumptions.html">Inspect the assumptions</a>.</li>
+            <li><strong>Try an experiment.</strong> Switch to Sandbox to make your own bootprints and inspect illustrative soil and dust responses. Returning to Historical replay hides those visitor marks. <a href="../surface.html?mode=sandbox&amp;time=1969-07-21T18:00:00Z&amp;soil=1">Enter Sandbox</a>.</li>
+          </ol>
+          <aside class="scope-note"><p><strong>Why start after ascent?</strong> The available hardware geometry is Eagle’s descent stage. At 18:00 UTC on 21 July, that is the stage left on the Moon. The ascent-stage geometry is still missing, so an earlier landed scene cannot yet show the complete vehicle. <a href="assumptions.html#time">Historical state and limitations</a>.</p></aside>
+        </section>
+        <section class="chapter" id="evidence">
+          <h2>2. What the scene represents</h2>
+          <p>The historical clock and the age of a source are separate. Selecting 1969 changes supported object states and calculated sky geometry. The ground elevations still come from later spacecraft surveys. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md">Terrain sources and processing</a>.</p>
+          <div class="table-scroll"><table class="site-evidence" role="table"><thead><tr><th scope="col">Layer</th><th scope="col">Present in the world</th><th scope="col">Limit to keep in mind</th></tr></thead><tbody>
+            <tr><th scope="row">Landscape</th><td data-label="Present in the world">LROC stereo elevations near Eagle and a wider LOLA/Kaguya-derived terrain grid.</td><td data-label="Limit to keep in mind">Sampling is not an accuracy claim. Later surveys do not recover every pre-landing surface detail.</td></tr>
+            <tr><th scope="row">Eagle</th><td data-label="Present in the world">A descent-stage reconstruction derived from the NASA lunar-module model.</td><td data-label="Limit to keep in mind">The ascent stage, a landing trajectory and flight dynamics are unavailable.</td></tr>
+            <tr><th scope="row">Surface appearance</th><td data-label="Present in the world">Survey imagery as an optional reference, repeated Apollo soil texture and generated rocks.</td><td data-label="Limit to keep in mind">Rock locations and fine texture are illustrative; later orbital imagery is off by default in replay.</td></tr>
+            <tr><th scope="row">History</th><td data-label="Present in the world">Recorded touchdown and an ascent proxy; instrument state records.</td><td data-label="Limit to keep in mind">Seismometer and reflector deployment positions and precise times are unresolved.</td></tr>
+            <tr><th scope="row">Environment</th><td data-label="Present in the world">Calculated sky and light; approximate thermal and argon models.</td><td data-label="Limit to keep in mind">The surface gauges have no demonstrated local measurement accuracy.</td></tr>
+          </tbody></table></div>
+          <p>Source trail: <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC Apollo 11 survey</a> · <a href="https://science.nasa.gov/3d-resources/apollo-lunar-module/">NASA lunar-module model</a> · <a href="assumptions.html#optics">Surface appearance</a> · <a href="assumptions.html#thermal">Thermal model</a> · <a href="assumptions.html#exosphere">Argon model</a>.</p>
+          <details class="technical"><summary>What is still unknown about the instruments?</summary><p>The Passive Seismic Experiment Package (PSEP) and Laser Ranging Retroreflector (LRRR) have records in the artifact catalogue. Deployment is bounded by the extravehicular activity interval, but source-backed registration of their positions is unfinished. The catalogue retains that uncertainty rather than inventing precise placements. A historical deployment record also does not establish present instrument operation. <a href="../data/missions/artifacts.json">Artifact catalogue — machine-readable JSON</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf">Apollo 11 mission report</a>.</p></details>
+        </section>
+        <section class="chapter" id="time">
+          <h2>3. Choose a time and a question</h2>
+          <p>These entry points inspect different aspects of the same place. Replay selects an epoch; Now follows current UTC; Sandbox permits visitor effects. The mode is visible in the explorer.</p>
+          <ul class="scenario-list">
+            <li><strong><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">After ascent · 21 July 1969, 18:00 UTC.</a></strong> Our starting scene: inspect the descent stage, measured landscape and calculated lighting.</li>
+            <li><strong><a href="../surface.html?mode=replay&amp;time=1969-07-20T20:17:30Z&amp;rate=1">Cross the touchdown time · 20 July 1969.</a></strong> Watch the stage’s presence change at the recorded boundary. This demonstrates historical state; it does not simulate the descent trajectory or the complete landed vehicle.</li>
+            <li><strong><a href="../surface.html?mode=replay&amp;time=2025-03-14T06:58:51Z&amp;target=Sun">An eclipse from the Moon · 14 March 2025.</a></strong> Look toward Earth covering the Sun. Archived ARTEMIS P1 field and position samples provide spacecraft context within their short coverage interval.</li>
+            <li><strong><a href="../surface.html?mode=now">The current observing time.</a></strong> Inspect the sky and latest available NOAA upstream measurements. Check their age and quality; no upstream-to-Eagle propagation is applied.</li>
+            <li><strong><a href="../surface.html?mode=sandbox&amp;time=1969-07-21T18:00:00Z&amp;soil=1">A visitor experiment.</a></strong> Make footprints and explore the modeled response without adding your tracks to the historical state.</li>
+          </ul>
+          <p><a href="model-guide.html#observations">Observation coverage and missing data</a> · <a href="model-guide.html#comparisons">How the eclipse calculation is checked</a>.</p>
+          <details class="technical"><summary>Exact event boundaries and their meaning</summary><p>The adopted touchdown instant is <time datetime="1969-07-20T20:17:39.900Z">20 July 1969, 20:17:39.900 UTC</time>. The ascent transition uses reported engine ignition at <time datetime="1969-07-21T17:54:00.790Z">21 July 1969, 17:54:00.790 UTC</time> as a departure proxy. Pad-clearance delay is unresolved; the number of printed digits does not give a timing uncertainty. <a href="https://ntrs.nasa.gov/citations/19700014995">Postflight trajectory reconstruction</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">NASA chronology</a> · <a href="assumptions.html#touchdown">Implementation and rewind checks</a>.</p></details>
+        </section>
+        <section class="chapter" id="next">
+          <h2>4. Build the next layers</h2>
+          <p>Apollo 11 is a useful first reconstruction because the existing terrain and mission evidence can support a sequence of testable additions. The next steps below are proposed work, not completed capabilities.</p>
+          <ol class="steps">
+            <li><strong>Complete the landed hardware.</strong> Add the ascent stage, with source dimensions and documented geometry, and connect it to the existing state intervals.</li>
+            <li><strong>Register the surface scene.</strong> Tie mission photographs, camera poses and identifiable features to terrain control points. Establish instrument locations and their uncertainties before placing them.</li>
+            <li><strong>Reconstruct activities where evidence permits.</strong> Add deployment events and traverses with provenance and explicit gaps. Keep visitor effects distinct from reconstructed astronaut activity.</li>
+            <li><strong>Test against unused evidence.</strong> Reserve photographs and camera views for comparison after registration. Publish residuals and limits for geometry, lighting and timing. Thermal calibration needs its own suitable observations and observation model.</li>
+          </ol>
+          <p>These additions should refine the shared world and its evidence records. The <a href="https://github.com/uwarring82/moon-twin/issues/1">scientific roadmap</a> and <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md">validation record</a> track the wider work. Read <a href="model-guide.html">how the scientific layers fit together</a>, or return to the <a href="../index.html">welcome page</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>Moon Twin</span><a href="../index.html">Welcome</a><a href="model-guide.html">Scientific guide</a><a href="assumptions.html">Assumptions and checks</a><a href="reuse.html">Sources and reuse</a></footer>
+</body>
+</html>

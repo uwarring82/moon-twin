@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Walk through an orbital survey of the Apollo 11 landing site, replay an eclipse from the Moon and follow three narrated tours.">
-  <title>Moon Twin · Explore Tranquility Base</title>
+  <meta name="description" content="Explore the Moon through measured landscapes, reconstructed history, physical models and dated observations. Start at Apollo 11 and follow each layer back to its evidence.">
+  <title>Moon Twin · The Moon, layer by layer</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
   <link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json">
@@ -14,30 +14,73 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <a class="brand" href="./" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
-    <nav aria-label="Main"><a href="#tours">Guided tours</a><a href="#science">Science</a><a href="atlas.html">Atlas ↗</a></nav>
+    <nav aria-label="Main"><a href="#concept">The idea</a><a href="docs/model-guide.html">Scientific guide</a><a href="docs/apollo11.html">Apollo 11</a><a href="#tours">Tours</a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="heading">
       <div class="intro">
-        <p class="location">Mare Tranquillitatis</p>
-        <h1 id="heading">Tranquility<br>Base</h1>
-        <p class="lede">Stand where Eagle landed. Walk across surveyed lunar terrain, change the observing time, and watch Earth pass in front of the Sun.</p>
-        <a class="launch" href="surface.html">Enter the simulation <span aria-hidden="true">↗</span></a>
+        <p class="location">A scientific prototype · Start at Apollo 11</p>
+        <h1 id="heading">The Moon,<br>layer by layer.</h1>
+        <p class="lede">Walk across a measured landscape. Change the observing time. Follow the scene back to the observations, physical models and assumptions that make it possible.</p>
+        <a class="launch" href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore Tranquility Base <span aria-hidden="true">↗</span></a>
+        <p class="entry-epoch">21 July 1969, 18:00 UTC · After Eagle’s ascent</p>
         <p class="hint">WebGL 2 · Keyboard, mouse or touch</p>
+        <a class="text-link" href="docs/apollo11.html">Read the site guide before entering →</a>
       </div>
       <figure class="frame"><img src="tours/tranquility-base.webp" alt="Sunlight catches the gold foil on Eagle’s reconstructed descent stage. Its four landing pads rest on grey lunar soil." fetchpriority="high">
-        <figcaption><span>Apollo 11 landing site</span><span>0.67416° N &nbsp; 23.47314° E</span></figcaption>
+        <figcaption><span>Tranquility Base · Reconstructed descent stage, later terrain survey</span><span>0.67416° N &nbsp; 23.47314° E</span></figcaption>
       </figure>
+    </section>
+    <section id="concept" class="section" aria-labelledby="concept-heading">
+      <div class="section-heading">
+        <p class="kicker">The underlying idea</p>
+        <h2 id="concept-heading">A place to explore.<br>A model to question.</h2>
+        <p class="summary">A digital twin connects a representation of a real place to evidence about it. Moon Twin brings several kinds of knowledge into one navigable world, while keeping their sources, limitations and dates visible.</p>
+      </div>
+      <div class="evidence-grid">
+        <article><p class="kicker">01 · Landscape</p><h3>Measured ground</h3><p>Lunar surveys supply elevations and orbital imagery. Their sampling, coverage and height references set the limits of the terrain we can resolve.</p><a href="docs/model-guide.html#terrain">Where the landscape comes from →</a></article>
+        <article><p class="kicker">02 · History</p><h3>Reconstructed places</h3><p>Mission records constrain which objects belong at a given time. Eagle’s descent stage is reconstructed; missing geometry and uncertain positions remain identified.</p><a href="docs/apollo11.html#evidence">What belongs to the Apollo 11 scene →</a></article>
+        <article><p class="kicker">03 · Physics</p><h3>Calculated behaviour</h3><p>The sky follows the observing clock. Models describe light, heat and selected soil processes. Each has its own assumptions and level of verification.</p><a href="docs/model-guide.html#sky">Open the physical layers →</a></article>
+        <article><p class="kicker">04 · Observations</p><h3>Evidence with a date</h3><p>Spacecraft measurements retain their spacecraft identity, acquisition time and quality. Available NOAA data provide upstream context; they do not measure conditions at Eagle.</p><a href="docs/model-guide.html#observations">Understand the observation feeds →</a></article>
+      </div>
+      <div class="feedback">
+        <div><h3>Improve it through comparison</h3><p>Preserve the inputs, compare a prediction with a reference, investigate the difference, and test a revision. The growing benchmark collection makes this process repeatable.</p></div>
+        <div><p>Agreement with another model is one check. Independent measurements and a defensible uncertainty budget are further work. Missing knowledge remains part of the record.</p><a href="docs/model-guide.html#comparisons">Comparisons, uncertainty and the feedback process →</a></div>
+      </div>
+    </section>
+    <section class="section science" id="apollo" aria-labelledby="apollo-heading">
+      <div><p class="kicker">Our starting world</p><h2 id="apollo-heading">One site.<br>Many layers.</h2></div>
+      <div class="section-copy"><p>Tranquility Base brings terrain, hardware, history and sky into a place you can inspect. It is the first detailed scene in a wider Moon model, and a useful reference site for future comparisons with mission photographs and measurements.</p><p>The starting view is just after Eagle’s ascent, when its descent stage remained on the Moon. The landscape uses later surveys; fine rocks and material appearance include illustrative detail. The <a href="docs/apollo11.html#next">next reconstruction steps</a> include the missing ascent stage and source-backed instrument locations.</p><a class="text-link" href="docs/apollo11.html">Explore the Apollo 11 guide →</a></div>
+    </section>
+    <section class="section" id="modes" aria-labelledby="mode-heading">
+      <p class="kicker">Choose your question</p><h2 id="mode-heading">Three ways to enter</h2>
+      <p class="summary">The mode tells you how the scene clock, measurements and your own actions relate to each other.</p>
+      <div class="mode-grid">
+        <article><h3>Historical replay</h3><p>Inspect a selected date and the supported historical state. Archived observations appear only within their actual coverage; the 1969 scene has no matching feed.</p><a href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Visit after Eagle’s ascent →</a></article>
+        <article><h3>Now</h3><p>Follow current UTC and inspect the latest available upstream spacecraft measurements, including their age and quality. Surface gauges remain model outputs.</p><a href="surface.html?mode=now">Open the current observing time →</a></article>
+        <article><h3>Sandbox</h3><p>Make visitor footprints and explore illustrative soil and dust responses. Your marks belong to this experiment and are hidden in historical replay.</p><a href="surface.html?mode=sandbox&amp;time=1969-07-21T18:00:00Z&amp;soil=1">Try a surface experiment →</a></article>
+      </div>
+      <p class="scenario-link">Another starting point: <a href="surface.html?mode=replay&amp;time=2025-03-14T06:58:51Z&amp;target=Sun">watch Earth hide the Sun on 14 March 2025</a>, with archived ARTEMIS context from the same interval. <a href="docs/model-guide.html#observations">What those measurements mean</a>.</p>
+    </section>
+    <section class="section science" id="science" aria-labelledby="science-heading">
+      <div><p class="kicker">Go a layer deeper</p><h2 id="science-heading">From the view<br>to the evidence</h2><p class="summary">Read the concepts here on the website, open technical detail when you need it, and follow the source trail to reproducible inputs.</p></div>
+      <ul class="resources">
+        <li><a href="docs/model-guide.html"><span class="resource-copy"><strong>How Moon Twin works</strong><small>Eight chapters, from terrain to the model error budget</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="docs/apollo11.html"><span class="resource-copy"><strong>Apollo 11 site guide</strong><small>What you can explore, historical boundaries and open work</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="docs/assumptions.html"><span class="resource-copy"><strong>Assumptions and checks</strong><small>Values, units, evidence and known limitations</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="docs/reuse.html"><span class="resource-copy"><strong>Sources, citation and reuse</strong><small>Credits, component terms and machine-readable records</small></span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="atlas.html"><span class="resource-copy"><strong>The wider lunar atlas</strong><small>Maps, mission records and the Solar System setting</small></span><span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
     <section id="tours" class="section" aria-labelledby="tour-heading">
       <h2 id="tour-heading">Guided tours</h2>
-      <p class="summary">Three journeys through the simulation, with English narration, captions and time-coded transcripts. <a href="https://github.com/uwarring82/moon-twin/blob/main/tours/review.md">Read the editorial and science review record</a>.</p>
+      <p class="summary">Three recorded journeys, with English narration, captions and time-coded transcripts. The films show an earlier simulation snapshot; the guides above describe the current evidence and limitations. <a href="https://github.com/uwarring82/moon-twin/blob/main/tours/review.md">Editorial and science review record</a>.</p>
       <div class="films">
         <article>
           <video controls playsinline preload="metadata" poster="tours/first-steps.webp" aria-label="A place to put your foot"><source src="tours/first-steps.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="tours/first-steps.vtt"></video>
           <p class="film-meta">30 seconds · First-time visitors</p>
           <h3>A place to put your foot</h3>
-          <p>Come down from the regional overlook, find Eagle, and see what one boot does to the soil.</p>
+          <p>Find Eagle and see an illustrative bootprint, now available as a Sandbox experiment.</p>
           <a href="tours/first-steps.html">Read the transcript</a>
         </article>
         <article>
@@ -56,19 +99,7 @@
         </article>
       </div>
     </section>
-    <section class="section science" id="science" aria-labelledby="science-heading">
-      <div><h2 id="science-heading">Inside the science</h2>
-        <p class="summary">Lunar Reconnaissance Orbiter surveys set the ground elevations. The descent stage is reconstructed, soil responds to a modeled load, and the sky follows the observing clock.</p>
-      </div>
-      <ul class="resources">
-        <li><a href="surface.html?time=1969-07-20T20:17:30Z&amp;rate=1">Witness Eagle’s touchdown boundary <span>↗</span></a></li>
-        <li><a href="surface.html?time=2025-03-14T06:58:51Z&amp;target=Sun">Stand inside the March 2025 eclipse <span>↗</span></a></li>
-        <li><a href="docs/assumptions.html">Check measurements and model assumptions <span>↗</span></a></li>
-        <li><a href="docs/reuse.html">Sources, credits and reuse terms <span>↗</span></a></li>
-        <li><a href="https://github.com/uwarring82/moon-twin">Repository and local setup <span>↗</span></a></li>
-      </ul>
-    </section>
   </main>
-  <footer><span>Moon Twin</span><a href="CITATION.cff">Cite the project</a><a href="ro-crate-metadata.json">Research metadata</a></footer>
+  <footer><span>Moon Twin · An evolving scientific prototype</span><a href="docs/reuse.html">Sources and reuse</a><a href="https://github.com/uwarring82/moon-twin">Code and research</a><a href="CITATION.cff">Citation file</a><a href="ro-crate-metadata.json">Research metadata · JSON</a></footer>
 </body>
 </html>
