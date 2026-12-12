@@ -29,7 +29,10 @@ function makeSurface(terrain, ortho, regional, soil) {
   geo.setAttribute('uv', new T.BufferAttribute(uvs, 2));
   soil.wrapS = soil.wrapT = T.MirroredRepeatWrapping;
   const mat = new T.MeshStandardMaterial({roughness: 1, bumpMap: soil, bumpScale: .008});
+  const imageryEnabled={value:true};
+  mat.userData.imageryEnabled=imageryEnabled;
   mat.onBeforeCompile = shader => {
+    shader.uniforms.imageryEnabled=imageryEnabled;
     shader.uniforms.aerial = {value: ortho};
     shader.uniforms.regional = {value: regional};
     shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
@@ -44,6 +47,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform vec2 regionCentre;
       uniform float regionSpan;
       uniform float surveyHalf;
+      uniform bool imageryEnabled;
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       // The north-up image is flipped on upload. North is negative scene Z.
       vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
@@ -57,6 +61,9 @@ function makeSurface(terrain, ortho, regional, soil) {
       // to the close image while retaining its mapped surface markings.
       float wide = .29 + .37*(texture2D(regional, wideUV).r - .27);
       float grey = mix(wide, photographic, smoothstep(0., 24., edge));
+      // The unregistered close-up remains an illustrative material texture.
+      // Disable the later orbital photographs when reconstructing an earlier epoch.
+      if(!imageryEnabled) grey=.29;
       diffuseColor.rgb = vec3(1.015, 1., .974) * grey *
         (.24 + .62*broad + .80*flecks + .70*grains);
     `);
@@ -226,7 +233,8 @@ export async function makeScene(canvas, terrain) {
   addRocks(scene, terrain, soil);
   seatEagle(eagle.scene, terrain, foil);
   const lander = new T.Group();
-  lander.add(eagle.scene, exposedDeck(foil));
+  const deck=exposedDeck(foil);
+  lander.add(eagle.scene, deck);
   scene.add(lander);
   const bounce = new T.HemisphereLight(0xbdb9ad,0xb4aaaa);
   const secondary = new T.DirectionalLight();
@@ -239,7 +247,12 @@ export async function makeScene(canvas, terrain) {
   scene.add(sun, sun.target);
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
-  let gain,lastRay,lastSpan,lastEarthKey;
+  let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false;
+  function setEvidence({experiment=false,orbitalImagery=true}={}) {
+    tracks.setEnabled(experiment);
+    surface.material.userData.imageryEnabled.value=orbitalImagery;
+    evidenceChanged=true;
+  }
   function adapt(sky,elapsed) {
     const next=adaptGain(gain,sky.gain,elapsed);
     const changed=next!==gain;
@@ -247,8 +260,10 @@ export async function makeScene(canvas, terrain) {
     return changed;
   }
   function draw(view, sky) {
-    const landerChanged = lander.visible !== sky.eaglePresent;
+    const showDeck=sky.eagleState?.phase!=='landed';
+    const landerChanged = lander.visible !== sky.eaglePresent || deck.visible!==showDeck;
     lander.visible = sky.eaglePresent;
+    deck.visible=showDeck;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
     const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
@@ -264,7 +279,7 @@ export async function makeScene(canvas, terrain) {
     earthColor.lerp(eclipseTint,sky.refracted/Math.max(1e-14,sky.earthlight+sky.refracted));
     // Keep the depth map while the shadow direction moves less than ~0.08 degrees.
     const soilChanged=tracks.prepare(view);
-    const refresh = landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
+    const refresh = evidenceChanged || landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
       Math.hypot(view.x-shadowCenter.x,view.z-shadowCenter.y)>span*.25 ||
       Math.hypot(ray[0]-lastRay[0],ray[1]-lastRay[1],ray[2]-lastRay[2])>.0014;
     if(refresh) {
@@ -288,6 +303,7 @@ export async function makeScene(canvas, terrain) {
     renderer.clearDepth();
     renderer.shadowMap.needsUpdate = refresh;
     renderer.render(scene, camera);
+    evidenceChanged=false;
   }
   function resize(w,h) {
     renderer.setSize(w,h,false);
@@ -296,5 +312,5 @@ export async function makeScene(canvas, terrain) {
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setEvidence, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

@@ -1,3 +1,4 @@
+* text=auto eol=lf
 data/terrain/*.img binary
 data/terrain/*.i16 binary
 data/terrain/*.lbl -text
@@ -5,7 +6,21 @@ archive/moonshots/** -text
 data/environment/nms_ar_*.csv -text
 data/environment/*.xml -text
 data/environment/artemis-p1-*.json -text
+data/environment/irradiance-*.csv -text
+data/environment/solar-wind.json -text
+data/validation/horizons-2025-03-14-*.json -text
+# Preserve immutable benchmark snapshots, native line endings and producer bytes.
+benchmarks/fixtures/** -text
+# The unchanged IERS response contains trailing spaces and tabs.
+benchmarks/fixtures/time/*/UTC-TAI.history whitespace=-blank-at-eol
 # The optional upstream revision is the final tab-separated field.
 data/asset-provenance.tsv whitespace=-blank-at-eol
 # WebVTT exports include a separator after the final cue.
 tours/*.vtt whitespace=-blank-at-eof
+# Generated metadata and derived captures are reviewed via their maintained inputs.
+ro-crate-metadata.json linguist-generated=true
+data/metadata/sources.json linguist-generated=true
+data/metadata/assumptions.json linguist-generated=true
+data/metadata/inventory.json linguist-generated=true
+data/environment/live/manifest.json linguist-generated=true
+data/environment/replay-artemis.json linguist-generated=true

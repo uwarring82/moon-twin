@@ -1,0 +1,205 @@
+{
+  "schema_version": "0.2.0",
+  "references": [
+    {
+      "id": "horizons",
+      "source_id": "horizons",
+      "name": "JPL Horizons",
+      "kind": "reference_model",
+      "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+      "access": "documented API; complete raw responses and request metadata archived in fixtures/horizons/v1",
+      "status": "executable_snapshot",
+      "snapshot_manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+      "implemented_cases": ["B001", "B002"],
+      "independence": "Model intercomparison, not observational validation; Astronomy Engine development also used JPL comparisons",
+      "ancestry": [
+        "JPL planetary/lunar ephemerides"
+      ],
+      "observables": [
+        "topocentric geometry",
+        "eclipse contacts"
+      ]
+    },
+    {
+      "id": "spice",
+      "source_id": "naif",
+      "name": "NAIF SPICE",
+      "kind": "reference_model",
+      "url": "https://naif.jpl.nasa.gov/naif/",
+      "access": "kernel files; adapter pending",
+      "status": "candidate",
+      "ancestry": [
+        "JPL planetary/lunar ephemerides"
+      ],
+      "observables": [
+        "frames",
+        "ephemerides"
+      ]
+    },
+    {
+      "id": "moon-trek",
+      "source_id": "trek",
+      "name": "NASA Moon Trek",
+      "kind": "reference_data_service",
+      "url": "https://trek.nasa.gov/moon/",
+      "access": "WMTS documented; numeric product equivalence to verify",
+      "status": "candidate",
+      "ancestry": [
+        "product-specific, often LRO"
+      ],
+      "observables": [
+        "terrain",
+        "imagery",
+        "illumination"
+      ]
+    },
+    {
+      "id": "dust",
+      "name": "NASA DUST / DLES",
+      "kind": "reference_model",
+      "url": "https://software.nasa.gov/software/MSC-27522-1",
+      "access": "controlled scenario export to investigate; no API claimed",
+      "status": "candidate",
+      "ancestry": [
+        "unknown per scenario"
+      ],
+      "observables": [
+        "illumination",
+        "terrain"
+      ]
+    },
+    {
+      "id": "cms",
+      "name": "NASA Celestial Mapping System",
+      "kind": "reference_model",
+      "url": "https://celestial.arc.nasa.gov/",
+      "access": "export/interface to investigate",
+      "status": "candidate",
+      "ancestry": [
+        "unknown per product"
+      ],
+      "observables": [
+        "terrain",
+        "visibility"
+      ]
+    },
+    {
+      "id": "cnes",
+      "name": "CNES Hyper Datacube",
+      "kind": "reference_model",
+      "url": "https://publications.spaceops.org/2025/download_by_id.php?id=0211",
+      "access": "published cases; machine interface unverified",
+      "status": "candidate",
+      "ancestry": [
+        "unknown per scenario"
+      ],
+      "observables": [
+        "illumination",
+        "environment"
+      ]
+    },
+    {
+      "id": "dtmoon",
+      "name": "European Digital Twin of the Moon",
+      "kind": "reference_model",
+      "url": "https://www.aviaspace-bremen.de/wp-content/uploads/DTMoon/index.html",
+      "access": "published roadmap; runnable cases unverified",
+      "status": "candidate",
+      "ancestry": [
+        "unknown"
+      ],
+      "observables": [
+        "coupled environment"
+      ]
+    },
+    {
+      "id": "cas",
+      "name": "CAS Digital Moon",
+      "kind": "reference_data_service",
+      "url": "https://english.cas.cn/newsroom/news--archives/2024/cas-in-media/202409/t20240902_1129916.shtml",
+      "access": "published products; access to investigate",
+      "status": "candidate",
+      "ancestry": [
+        "unknown per product"
+      ],
+      "observables": [
+        "geology"
+      ]
+    },
+    {
+      "id": "cesium",
+      "name": "Cesium Moon",
+      "kind": "reference_data_service",
+      "url": "https://cesium.com/platform/cesium-ion/content/cesium-moon/",
+      "access": "tiles subject to terms; compare datum/resolution first",
+      "status": "candidate",
+      "ancestry": [
+        "product-specific"
+      ],
+      "observables": [
+        "terrain"
+      ]
+    },
+    {
+      "id": "pds-diviner",
+      "source_id": "diviner",
+      "name": "LRO Diviner",
+      "kind": "observation",
+      "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+      "access": "archive; holdout and instrument operator pending",
+      "status": "candidate",
+      "ancestry": [
+        "LRO Diviner radiometry"
+      ],
+      "observables": [
+        "brightness temperature"
+      ]
+    },
+    {
+      "id": "pds-ladee",
+      "source_id": "ladee-nms",
+      "name": "LADEE NMS",
+      "kind": "observation",
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html",
+      "access": "archive; transport and observation operator pending",
+      "status": "candidate",
+      "ancestry": [
+        "LADEE NMS"
+      ],
+      "observables": [
+        "argon number density"
+      ]
+    },
+    {
+      "id": "artemis",
+      "source_id": "artemis-plasma",
+      "name": "ARTEMIS",
+      "kind": "observation",
+      "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
+      "access": "immutable ARTEMIS P1 field/position replay in data/environment/replay-artemis.json; matched plasma comparison and held-out interval pending",
+      "status": "candidate",
+      "ancestry": [
+        "ARTEMIS instruments"
+      ],
+      "observables": [
+        "plasma",
+        "field"
+      ]
+    },
+    {
+      "id": "lola",
+      "source_id": "lola",
+      "name": "LRO LOLA",
+      "kind": "observation",
+      "url": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm",
+      "access": "archive; shared ancestry with existing terrain",
+      "status": "candidate",
+      "ancestry": [
+        "LRO LOLA"
+      ],
+      "observables": [
+        "elevation"
+      ]
+    }
+  ]
+}

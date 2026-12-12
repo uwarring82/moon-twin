@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uwarring82.github.io/moon-twin/data/missions/artifacts.schema.json",
+  "title": "Moon Twin historical surface artifact registry",
+  "type": "object",
+  "required": ["schema_version", "time_scale", "interval_semantics", "sources", "events", "artifacts", "observation_layers"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "time_scale": {"const": "UTC"},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["id", "url", "locator"], "properties": {"id": {"type": "string"}, "url": {"type": "string", "format": "uri"}, "locator": {"type": "string"}}}},
+    "events": {"type": "array", "items": {"type": "object", "required": ["id", "time", "reported_resolution_s", "uncertainty_s", "uncertainty_note", "source_ids"], "properties": {"id": {"type": "string"}, "time": {"type": "string", "format": "date-time"}, "reported_resolution_s": {"type": "number", "exclusiveMinimum": 0}, "uncertainty_s": {"type": ["number", "null"], "minimum": 0}, "uncertainty_note": {"type": "string"}, "source_ids": {"$ref": "#/$defs/sources"}}}},
+    "artifacts": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "mission_id", "name", "position", "rendering", "states"], "properties": {"id": {"type": "string"}, "mission_id": {"type": "string"}, "name": {"type": "string"}, "position": {"type": ["object", "null"]}, "rendering": {"type": "string"}, "states": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/state"}}}}},
+    "observation_layers": {"type": "array", "items": {"type": "object", "required": ["id", "source_ids", "observation_time", "temporal_role"], "properties": {"id": {"type": "string"}, "source_ids": {"$ref": "#/$defs/sources"}, "observation_time": {"$ref": "#/$defs/time"}, "temporal_role": {"type": "string"}}}}
+  },
+  "$defs": {
+    "sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "time": {"type": ["string", "null"], "format": "date-time"},
+    "state": {"type": "object", "required": ["valid_from", "valid_until", "state", "surface_present", "evidence", "source_ids"], "properties": {"valid_from": {"$ref": "#/$defs/time"}, "valid_until": {"$ref": "#/$defs/time"}, "state": {"type": "string"}, "surface_present": {"type": ["boolean", "null"]}, "evidence": {"type": "string"}, "source_ids": {"$ref": "#/$defs/sources"}}}
+  }
+}

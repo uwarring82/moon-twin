@@ -14,14 +14,16 @@ const indices=new T.Uint16BufferAttribute(index,1);
 // The same local mesh now provides relief, depth, shading and shadow geometry.
 export function makeSoilMesh(scene,terrain,surface,field) {
   const origin=new T.Vector2(), mask=new Uint8Array(windowSize**2);
+  const enabled={value:true};
   const texture=new T.DataTexture(mask,windowSize,windowSize,T.RedFormat);
   texture.needsUpdate=true;
   const fine=surface.material.clone(), groundShader=surface.material.onBeforeCompile;
   function cut(shader) {
     shader.uniforms.tileMask={value:texture}; shader.uniforms.tileOrigin={value:origin};
+    shader.uniforms.experimentEnabled=enabled;
     shader.vertexShader='varying vec2 tileXZ;\n'+shader.vertexShader.replace(
       '#include <begin_vertex>','#include <begin_vertex>\n tileXZ=position.xz;');
-    shader.fragmentShader=`varying vec2 tileXZ; uniform vec2 tileOrigin; uniform sampler2D tileMask;
+    shader.fragmentShader=`varying vec2 tileXZ; uniform vec2 tileOrigin; uniform sampler2D tileMask; uniform bool experimentEnabled;
       bool refined(vec2 uv) {
         ivec2 c=ivec2(floor(uv));
         return all(greaterThanEqual(c,ivec2(0))) && all(lessThan(c,ivec2(${windowSize}))) &&
@@ -30,7 +32,7 @@ export function makeSoilMesh(scene,terrain,surface,field) {
       vec2 localTile=tileXZ/${tile}-tileOrigin;
       // Preserve coverage at the unchanged outer edge for multisampled silhouette pixels.
       vec2 guard=min(vec2(.04),fwidth(localTile)+.001);
-      if(refined(localTile) && refined(localTile+vec2(guard.x,0.)) && refined(localTile-vec2(guard.x,0.)) &&
+      if(experimentEnabled && refined(localTile) && refined(localTile+vec2(guard.x,0.)) && refined(localTile-vec2(guard.x,0.)) &&
         refined(localTile+vec2(0.,guard.y)) && refined(localTile-vec2(0.,guard.y))) discard;`);
   }
   surface.material.onBeforeCompile=shader=>{groundShader(shader);cut(shader);};
@@ -96,6 +98,7 @@ export function makeSoilMesh(scene,terrain,surface,field) {
     return r.tx>=origin.x && r.tz>=origin.y && r.tx<origin.x+windowSize && r.tz<origin.y+windowSize;
   }
   function prepare(view) {
+    if(!enabled.value) return false;
     const x=Math.floor(view.x/(tile*16))*16-windowSize/2, z=Math.floor(view.z/(tile*16))*16-windowSize/2;
     const moved=!initialized || origin.x!==x || origin.y!==z;
     if(moved) {
@@ -123,5 +126,9 @@ export function makeSoilMesh(scene,terrain,surface,field) {
     dirty.clear();
     return changed;
   }
-  return {prepare,mark(records){for(const r of records) dirty.add(r);}};
+  return {prepare,mark(records){for(const r of records) dirty.add(r);},
+    setEnabled(value) {
+      enabled.value=Boolean(value);
+      for(const entry of visible.values()) entry.mesh.visible=enabled.value;
+    }};
 }

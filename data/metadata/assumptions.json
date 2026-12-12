@@ -1,0 +1,2478 @@
+{
+  "$schema": "../../schemas/assumptions.schema.json",
+  "schema_version": "1.0.0",
+  "generated_by": {
+    "path": "tools/build_metadata.py",
+    "sha256": "a3512aa9247e5bf6f76ea38eefbdd007e934336e4502af76bc28216168507409"
+  },
+  "inputs": [
+    {
+      "path": "data/body.json",
+      "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408"
+    },
+    {
+      "path": "data/sources.tsv",
+      "sha256": "ed6a9484539c48136ab7b0567efea65730b757968be1f97690fccfca8723ed61"
+    },
+    {
+      "path": "docs/assumptions.html",
+      "sha256": "beafeb7b5bbb1cad33b329b7babad4c31436492cd5d24e4fc32ea6b23dfb593b"
+    }
+  ],
+  "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
+  "sections": [
+    {
+      "id": "footprints",
+      "title": "Bootprints and dust",
+      "entries": [
+        {
+          "title": "Apollo observations · constraints on a fresh print",
+          "paragraphs": [
+            "At Tranquility Base, the geology team described impressions about 3–30 mm deep with well-preserved tread. The soil mechanics team described ordinary sinkage of roughly 13 mm, predominantly compression, and occasional bulging or cracking at the sides and toe. Much deeper prints occurred on loose crater rims. The before/after stereo sequence identifies these shapes. Its brightness and shadows alone give neither the local density nor a calibrated volume of displaced material. SP-214, printed p. 49 and fig. 3-12 · Figs. 4-24 to 4-26 and bearing discussion · Aldrin’s stereo pair and experiment sequence"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+              "label": "SP-214, printed p. 49 and fig. 3-12"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=98",
+              "label": "Figs. 4-24 to 4-26 and bearing discussion"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/PV-ApAn-40-5877-78.html",
+              "label": "Aldrin’s stereo pair and experiment sequence"
+            }
+          ],
+          "id": "footprints:ead82cf46da6",
+          "source_ids": [
+            "apollo11-boot-stereo",
+            "apollo11-prints"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Boot, tread and travel · reported dimensions and inferred shape",
+          "paragraphs": [
+            "SP-214 gives a 13-inch length, an average width of 5½ inches and a flat sole area of about 65 in². The modeled boot adopts 330.2 mm length. A 160 mm width scale, a rounded asymmetric outline and ten transverse ribs approximate the photographs. Shape coefficients, rib pitch and pressure variation are inferred. Footfalls alternate at 0.70 m intervals, offset by 0.105 m on each side. These are navigation choices. The model prescribes indentation. Local bearing strength and astronaut gait have no site-specific fit. SP-214, chapter 4, boot area and dimensions · NASA frame AS11-40-5878 · Stride and flight equations"
+          ],
+          "parameters": [
+            {
+              "id": "param-length",
+              "value": 0.3302,
+              "display": "330.2 mm",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-width",
+              "value": 0.16,
+              "display": "160 mm",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-ribs",
+              "value": 10.0,
+              "display": "ten transverse ribs",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            }
+          ],
+          "links": [
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=99",
+              "label": "SP-214, chapter 4, boot area and dimensions"
+            },
+            {
+              "href": "https://science.nasa.gov/resource/apollo-11-bootprint/",
+              "label": "NASA frame AS11-40-5878"
+            },
+            {
+              "href": "../explorer/footsteps.mjs",
+              "label": "Stride and flight equations",
+              "path": "explorer/footsteps.mjs"
+            }
+          ],
+          "id": "footprints:26dfa439234a",
+          "source_ids": [
+            "apollo11-prints",
+            "url-db5ed02da00be9fd4fa9"
+          ],
+          "repository_links": [
+            "explorer/footsteps.mjs"
+          ]
+        },
+        {
+          "title": "Soil bed · adopted density and inferred packing limits",
+          "paragraphs": [
+            "The top 15 cm bulk-density compilation gives about 1,500 ± 50 kg/m³. The model adopts 1,500 kg/m³ for the undisturbed patch. The deforming layer thickness of 60 mm, packed limit of 1,800 kg/m³ and loose deposit density of 1,300 kg/m³ are inferred scenario inputs. The density of the material in the photographed print was never sampled at this resolution. The model covers ordinary mare soil. Cohesive fracture, unusual soft crater rims and rock-bearing columns need dedicated site data. Lunar Sourcebook, chapter 9, table 9.4 · Density reference and scope"
+          ],
+          "parameters": [
+            {
+              "id": "param-native",
+              "value": 1500.0,
+              "display": "1,500 kg/m³",
+              "unit": "kg/m3",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-thickness",
+              "value": 0.06,
+              "display": "60 mm",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-packed",
+              "value": 1800.0,
+              "display": "1,800 kg/m³",
+              "unit": "kg/m3",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-loose",
+              "value": 1300.0,
+              "display": "1,300 kg/m³",
+              "unit": "kg/m3",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            }
+          ],
+          "links": [
+            {
+              "href": "https://www.lpi.usra.edu/publications/books/lunar_sourcebook/pdf/Chapter09.pdf",
+              "label": "Lunar Sourcebook, chapter 9, table 9.4"
+            },
+            {
+              "href": "../data/body.json",
+              "label": "Density reference and scope",
+              "path": "data/body.json"
+            }
+          ],
+          "id": "footprints:597eba7c2c30",
+          "source_ids": [
+            "soil-properties"
+          ],
+          "repository_links": [
+            "data/body.json"
+          ]
+        },
+        {
+          "title": "Loading and transfer · conservation principle and inferred response",
+          "paragraphs": [
+            "Each surface column carries mass per area and bulk thickness. Compression reduces thickness at fixed mass, limited by the packed density. The boot then removes local soil and transfers that mass to the rim and airborne packets. Rim and fallout gain thickness at the loose density. Overlapping contacts load the already disturbed bed. Density is computed from its current mass and thickness. Column update, footprint profile and deposition equations",
+            "The maximum target indentations are 17 mm walking and 25 mm scuffing. At full contact 82% of available packing settlement can close in one load, bounded by the indentation demand. Shear removes 55% or 82% of the remaining demand respectively. Of that mass, 4% or 16% becomes airborne. The remaining mass forms an uneven, toe-biased rim over 0.39 or 0.55 outline radii beyond the contact. All these coefficients, and the directional and irregularity weights in the equation, are inferred. The report constrains morphology and the ordinary depth range. It gives no measured partition between packing, rim and spray. Apollo soil before and after contact"
+          ],
+          "parameters": [
+            {
+              "id": "param-walkDepth",
+              "value": 0.017,
+              "display": "17 mm walking",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-scuffDepth",
+              "value": 0.025,
+              "display": "25 mm scuffing",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-closure",
+              "value": 0.82,
+              "display": "82%",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-walkShear",
+              "value": 0.55,
+              "display": "55%",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-scuffShear",
+              "value": 0.82,
+              "display": "82%",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-walkAirborne",
+              "value": 0.04,
+              "display": "4%",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-scuffAirborne",
+              "value": 0.16,
+              "display": "16%",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-walkRim",
+              "value": 0.39,
+              "display": "0.39",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-scuffRim",
+              "value": 0.55,
+              "display": "0.55",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            }
+          ],
+          "links": [
+            {
+              "href": "../explorer/regolith.mjs",
+              "label": "Column update, footprint profile and deposition equations",
+              "path": "explorer/regolith.mjs"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=98",
+              "label": "Apollo soil before and after contact"
+            }
+          ],
+          "id": "footprints:ce0d0fa7f4a4",
+          "source_ids": [
+            "apollo11-prints"
+          ],
+          "repository_links": [
+            "explorer/regolith.mjs"
+          ]
+        },
+        {
+          "title": "Dust · ballistic principle and illustrative packets",
+          "paragraphs": [
+            "Packets follow constant downward acceleration of 1.62 m/s². First contact with the deformed terrain transfers their carried mass into a normalized loose deposit. Walking uses 18 equal-mass packets and a scuff uses 78. The displayed clump radii are 1.5–4.5 mm. The launch patch spans 0.11 m, centred 0.10 m toward the toe and 8 mm above ground. A scuff samples 0.12–1.07 m/s horizontally and 0.18–1.13 m/s vertically, within ±0.85 rad of the heading. Walking scales these speeds by 0.58 and 0.60 and spans ±2 rad. The landing radius is 18 mm plus twice the displayed radius. Sizes, weights, speeds, spread and seed are illustrative. Visual clumps represent many particles. A 384-instance display cap leaves the mass of all packets in the calculation. Packet sampling and landing · Apollo observations of kicked material"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/tracks.js",
+              "label": "Packet sampling and landing",
+              "path": "explorer/tracks.js"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+              "label": "Apollo observations of kicked material"
+            }
+          ],
+          "id": "footprints:41169bced2f0",
+          "source_ids": [
+            "apollo11-prints"
+          ],
+          "repository_links": [
+            "explorer/tracks.js"
+          ]
+        },
+        {
+          "title": "Relief, shading and persistence · numerical and display settings",
+          "paragraphs": [
+            "Tiles are 0.25 m wide with 64 subdivisions per side, giving a 3.90625 mm grid. Adjacent tiles share edge values. The detailed triangles replace the survey surface in the visible and shadow passes near the observer. The ground-contact sampler uses the same triangle diagonal. Normals resolve the tread. The directional shadow map spans at least 68 m with up to 2,048 texels across, so shadows below about 33 mm are under-resolved at walking height. The near-field rendering window spans 32 m and recentres in 4 m steps. Replaying a tile’s stored contacts and landings restores its relief on return. Session history starts with a fresh page. The UTC thermal model samples the surveyed terrain; boot-scale changes in heat conduction and argon exchange have no local calibration.",
+            "The terrain texture continues across the mark. Bulk density and loose surface cover control relative reflectance, roughness and grain contrast. A 1.5 mm loose coating fully masks the substrate optically. This inferred display thickness is tracked independently of the conserved column mass. The coefficients in the shader are display choices. Apollo soil exposed by kicking sometimes appeared darker. No calibrated reflectance map or pressure image exists for this footprint. Mesh, normals, masking and material response · SP-214, disturbed surface appearance"
+          ],
+          "parameters": [
+            {
+              "id": "param-tile",
+              "value": 0.25,
+              "display": "0.25 m",
+              "unit": "m",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            },
+            {
+              "id": "param-divisions",
+              "value": 64.0,
+              "display": "64 subdivisions",
+              "unit": "1",
+              "unit_status": "documented",
+              "uncertainty": null,
+              "uncertainty_status": "No uncertainty is encoded in the HTML data element; use the entry's evidence and scope."
+            }
+          ],
+          "links": [
+            {
+              "href": "../explorer/soil-mesh.js",
+              "label": "Mesh, normals, masking and material response",
+              "path": "explorer/soil-mesh.js"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+              "label": "SP-214, disturbed surface appearance"
+            }
+          ],
+          "id": "footprints:3250208cae15",
+          "source_ids": [
+            "apollo11-prints"
+          ],
+          "repository_links": [
+            "explorer/soil-mesh.js"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://science.nasa.gov/resource/apollo-11-bootprint/",
+          "label": "Original and credit"
+        },
+        {
+          "href": "../surface.html?soil=1",
+          "label": "Reproduce with Scuff soil"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+          "label": "SP-214, printed p. 49 and fig. 3-12"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=98",
+          "label": "Figs. 4-24 to 4-26 and bearing discussion"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/PV-ApAn-40-5877-78.html",
+          "label": "Aldrin’s stereo pair and experiment sequence"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=99",
+          "label": "SP-214, chapter 4, boot area and dimensions"
+        },
+        {
+          "href": "https://science.nasa.gov/resource/apollo-11-bootprint/",
+          "label": "NASA frame AS11-40-5878"
+        },
+        {
+          "href": "../explorer/footsteps.mjs",
+          "label": "Stride and flight equations",
+          "path": "explorer/footsteps.mjs"
+        },
+        {
+          "href": "https://www.lpi.usra.edu/publications/books/lunar_sourcebook/pdf/Chapter09.pdf",
+          "label": "Lunar Sourcebook, chapter 9, table 9.4"
+        },
+        {
+          "href": "../data/body.json",
+          "label": "Density reference and scope",
+          "path": "data/body.json"
+        },
+        {
+          "href": "../explorer/regolith.mjs",
+          "label": "Column update, footprint profile and deposition equations",
+          "path": "explorer/regolith.mjs"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=98",
+          "label": "Apollo soil before and after contact"
+        },
+        {
+          "href": "../explorer/tracks.js",
+          "label": "Packet sampling and landing",
+          "path": "explorer/tracks.js"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+          "label": "Apollo observations of kicked material"
+        },
+        {
+          "href": "../explorer/soil-mesh.js",
+          "label": "Mesh, normals, masking and material response",
+          "path": "explorer/soil-mesh.js"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
+          "label": "SP-214, disturbed surface appearance"
+        },
+        {
+          "href": "../tools/check_regolith.mjs",
+          "label": "Regolith regression checks"
+        }
+      ],
+      "location": "docs/assumptions.html#footprints",
+      "source_ids": [
+        "apollo11-boot-stereo",
+        "apollo11-prints",
+        "soil-properties",
+        "url-db5ed02da00be9fd4fa9"
+      ]
+    },
+    {
+      "id": "terrain",
+      "title": "Terrain and gravity",
+      "entries": [
+        {
+          "title": "Global relief · archive product",
+          "paragraphs": [
+            "LOLA LDEM_4 V3 supplies 1,440 × 720 pixel-centred heights on the DE421 Mean Earth/Polar Axis frame, at 0.25° spacing. Each stored count represents 0.5 m above a 1,737,400 m sphere. The CLI interpolates bilinearly, wraps longitude and uses the nearest latitude row in the polar caps. PDS raster label"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+              "label": "PDS raster label"
+            }
+          ],
+          "id": "terrain:1d13962b957f",
+          "source_ids": [
+            "lola"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Landing site · mapped and resampled",
+          "paragraphs": [
+            "Eagle is at 0.67416° N, 23.47314° E. The inner 512 m survey uses 2 m LROC stereo posts and an orthophoto sampled at 0.5 m/pixel. The outer 10 km uses SLDEM2015-derived 62.5 m posts and an LROC 5 m/pixel mosaic. Heights are stored at 0.01 m and 0.1 m per count respectively. Quantization describes the encoding. Positional and vertical accuracy depend on the input surveys. NASA landing coordinates · LROC Apollo 11 stereo product · SLDEM2015 · Regional mosaic"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+              "label": "NASA landing coordinates"
+            },
+            {
+              "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+              "label": "LROC Apollo 11 stereo product"
+            },
+            {
+              "href": "https://pgda.gsfc.nasa.gov/products/67",
+              "label": "SLDEM2015"
+            },
+            {
+              "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA",
+              "label": "Regional mosaic"
+            }
+          ],
+          "id": "terrain:06a1460c14ee",
+          "source_ids": [
+            "apollo-sites",
+            "nac-a11",
+            "nac-a11-mosaic",
+            "sldem"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Surface registration · numerical choice",
+          "paragraphs": [
+            "One scene unit is one metre. X points east, Y up, Z south. The inner grid's origin is Eagle. The regional datum is tied at 8 m east and 8 m south of Eagle. A 150 m blend outside the inner boundary joins the grids. The tangent-plane surface includes curvature −(x² + z²)/(2R). The CLI samples the individual grids bilinearly. The renderer follows triangles on the joined mesh. Grid footprints, offsets, datum and checksums · Mesh and ground sampler"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "Grid footprints, offsets, datum and checksums",
+              "path": "data/terrain/grids.json"
+            },
+            {
+              "href": "../explorer/terrain.js",
+              "label": "Mesh and ground sampler",
+              "path": "explorer/terrain.js"
+            }
+          ],
+          "id": "terrain:129a0333eebb",
+          "source_ids": [],
+          "repository_links": [
+            "data/terrain/grids.json",
+            "explorer/terrain.js"
+          ]
+        },
+        {
+          "title": "Lunar gravity · adopted constants and physical approximation",
+          "paragraphs": [
+            "The simulation uses the rounded surface acceleration 1.62 m/s² for nearby grains and column weight. Spherical CLI gravity and escape speed use GM/r² and √(2GM/r), with DE440 GM = 4.902800118 × 10¹² m³/s² and r equal to reference radius plus sampled height. Local gravity anomalies require a harmonic field model. JPL DE440 parameters · JPL satellite radii · NASA bulk values · Adopted values, units and uncertainties"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://ssd.jpl.nasa.gov/astro_par.html",
+              "label": "JPL DE440 parameters"
+            },
+            {
+              "href": "https://ssd.jpl.nasa.gov/sats/phys_par/sep.html",
+              "label": "JPL satellite radii"
+            },
+            {
+              "href": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+              "label": "NASA bulk values"
+            },
+            {
+              "href": "../data/body.json",
+              "label": "Adopted values, units and uncertainties",
+              "path": "data/body.json"
+            }
+          ],
+          "id": "terrain:a41cb65a3be1",
+          "source_ids": [
+            "body-jpl",
+            "gm-de440",
+            "moon-facts"
+          ],
+          "repository_links": [
+            "data/body.json"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+          "label": "PDS raster label"
+        },
+        {
+          "href": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+          "label": "NASA landing coordinates"
+        },
+        {
+          "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+          "label": "LROC Apollo 11 stereo product"
+        },
+        {
+          "href": "https://pgda.gsfc.nasa.gov/products/67",
+          "label": "SLDEM2015"
+        },
+        {
+          "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA",
+          "label": "Regional mosaic"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "Grid footprints, offsets, datum and checksums",
+          "path": "data/terrain/grids.json"
+        },
+        {
+          "href": "../explorer/terrain.js",
+          "label": "Mesh and ground sampler",
+          "path": "explorer/terrain.js"
+        },
+        {
+          "href": "https://ssd.jpl.nasa.gov/astro_par.html",
+          "label": "JPL DE440 parameters"
+        },
+        {
+          "href": "https://ssd.jpl.nasa.gov/sats/phys_par/sep.html",
+          "label": "JPL satellite radii"
+        },
+        {
+          "href": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "label": "NASA bulk values"
+        },
+        {
+          "href": "../data/body.json",
+          "label": "Adopted values, units and uncertainties",
+          "path": "data/body.json"
+        },
+        {
+          "href": "../tools/check.py",
+          "label": "Dataset and physics checks"
+        },
+        {
+          "href": "../moon.py",
+          "label": "CLI implementation"
+        }
+      ],
+      "location": "docs/assumptions.html#terrain",
+      "source_ids": [
+        "apollo-sites",
+        "body-jpl",
+        "gm-de440",
+        "lola",
+        "moon-facts",
+        "nac-a11",
+        "nac-a11-mosaic",
+        "sldem"
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "Sky and reference frames",
+      "entries": [
+        {
+          "title": "Observer and apparent positions · physical model",
+          "paragraphs": [
+            "Astronomy Engine 2.1.19 supplies the lunar position and rotation, planetary directions and apparent magnitudes. The viewer places an observer on the reference sphere at Eagle, subtracts its position, then projects into local east, up and south. Azimuth runs clockwise from north. Every viewpoint uses Eagle's sky solution in the same fixed tangent frame as terrain and lights. Rotation of local vertical away from Eagle is not by itself a sky-direction error. Finite-distance observer parallax, absolute reference height and lunar frame realization remain unvalidated away from the station. Earth’s orientation accounts for light travel time. Astronomy Engine documentation · NAIF lunar frame definitions"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://github.com/cosinekitty/astronomy",
+              "label": "Astronomy Engine documentation"
+            },
+            {
+              "href": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+              "label": "NAIF lunar frame definitions"
+            }
+          ],
+          "id": "sky:aeaf073aa221",
+          "source_ids": [
+            "lunar-frame",
+            "url-43cd2b0c74ae84c5c2f2"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Angular sizes · adopted reference dimensions",
+          "paragraphs": [
+            "The angular radius is asin(radius/distance). The model uses radii in km of 695,700 for the Sun, 6,378.137 for Earth, 2,439.7 for Mercury, 6,051.8 for Venus, 3,396.2 for Mars, 71,492 for Jupiter, 60,268 for Saturn, 25,559 for Uranus and 24,764 for Neptune. These are rounded or conventional radii. Earth’s drawn globe also uses a 6,356.752 km polar radius. The other planets appear as point symbols. IAU nominal solar radius · JPL radius definitions and observational estimates · Adopted dimensions and projections"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.3847/0004-6256/152/2/41",
+              "label": "IAU nominal solar radius"
+            },
+            {
+              "href": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+              "label": "JPL radius definitions and observational estimates"
+            },
+            {
+              "href": "../explorer/ephemeris.mjs",
+              "label": "Adopted dimensions and projections",
+              "path": "explorer/ephemeris.mjs"
+            }
+          ],
+          "id": "sky:a8077b6dc9b4",
+          "source_ids": [
+            "url-c4c4f091278d19ab017b",
+            "url-f43ee8d31281f038a1c9"
+          ],
+          "repository_links": [
+            "explorer/ephemeris.mjs"
+          ]
+        },
+        {
+          "title": "Reference sky and epoch · catalogues and data",
+          "paragraphs": [
+            "Stars have J2000 XHIP positions and magnitudes with a display cutoff at magnitude 5.4. The Milky Way background is a processed Gaia map. The CLI’s separate Horizons snapshot uses barycentric ICRF geometric positions in km at 07:00 TDB on 14 March 2025. Subtract the Moon’s vector for a Moon-centred line of sight. Its centre-to-centre separation is about 0.316° for Earth and the Sun. XHIP · Gaia deep star maps · Horizons states and queries"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/137D",
+              "label": "XHIP"
+            },
+            {
+              "href": "https://svs.gsfc.nasa.gov/4851/",
+              "label": "Gaia deep star maps"
+            },
+            {
+              "href": "../data/environment/solar-system.json",
+              "label": "Horizons states and queries",
+              "path": "data/environment/solar-system.json"
+            }
+          ],
+          "id": "sky:bad2fd995e49",
+          "source_ids": [
+            "url-11dec650655a671faf05",
+            "url-52c364ad29fff141a286"
+          ],
+          "repository_links": [
+            "data/environment/solar-system.json"
+          ]
+        },
+        {
+          "title": "Benchmark frame and clock · measured discrepancy and isolated intervention",
+          "paragraphs": [
+            "The frozen benchmark observer is 0.67416° N, 23.47314° E and zero height on a 1,737.4 km sphere. Horizons reports DE441 ephemerides and MEAN_ME (high precision) lunar orientation, while the production model uses an analytic IAU orientation. The geocentric apparent vectors translated by the renderer are also not the same observation operator as Horizons airless apparent observer directions. Frame equivalence and observer-correction error remain unquantified. Horizons frame and quantity definitions · Exact requests, raw response hashes and returned metadata",
+            "The benchmark-only reference clock uses TT−TAI = 32.184 s and frozen IERS TAI−UTC steps. From 1 February 1968 to 1 January 1972 it uses TAI−UTC = 4.2131700 s + (MJDUTC − 39126) × 0.002592 s/day. It covers 1 February 1968 through 12 December 2026 00:00 UTC; future offsets and unrepresentable leap-second labels remain unavailable. At the March 2025 point, the production TT−UTC approximation exceeds the reference 69.184 s by 5.380269 s. Replacing only this convention changes different sky residuals in different directions. The isolated adapter retains the clock through light-travel calculations and does not change production code or correct UT1, lunar frame or limb shape. IERS history · NAIF time definitions · Frozen time source and scope · Intervention · Clock checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+              "label": "Horizons frame and quantity definitions"
+            },
+            {
+              "href": "../benchmarks/fixtures/horizons/v1/manifest.json",
+              "label": "Exact requests, raw response hashes and returned metadata",
+              "path": "benchmarks/fixtures/horizons/v1/manifest.json"
+            },
+            {
+              "href": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+              "label": "IERS history"
+            },
+            {
+              "href": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html",
+              "label": "NAIF time definitions"
+            },
+            {
+              "href": "../benchmarks/fixtures/time/v1/manifest.json",
+              "label": "Frozen time source and scope",
+              "path": "benchmarks/fixtures/time/v1/manifest.json"
+            },
+            {
+              "href": "../benchmarks/clock.mjs",
+              "label": "Intervention",
+              "path": "benchmarks/clock.mjs"
+            },
+            {
+              "href": "../tools/check_benchmark_clock.mjs",
+              "label": "Clock checks",
+              "path": "tools/check_benchmark_clock.mjs"
+            }
+          ],
+          "id": "sky:2d41dd4850ec",
+          "source_ids": [
+            "url-31e225e896104ad78d47",
+            "url-674200ede58b65cd955b",
+            "url-ff10f82b67e85a432501"
+          ],
+          "repository_links": [
+            "benchmarks/fixtures/horizons/v1/manifest.json",
+            "benchmarks/fixtures/time/v1/manifest.json",
+            "benchmarks/clock.mjs",
+            "tools/check_benchmark_clock.mjs"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/cosinekitty/astronomy",
+          "label": "Astronomy Engine documentation"
+        },
+        {
+          "href": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+          "label": "NAIF lunar frame definitions"
+        },
+        {
+          "href": "https://doi.org/10.3847/0004-6256/152/2/41",
+          "label": "IAU nominal solar radius"
+        },
+        {
+          "href": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+          "label": "JPL radius definitions and observational estimates"
+        },
+        {
+          "href": "../explorer/ephemeris.mjs",
+          "label": "Adopted dimensions and projections",
+          "path": "explorer/ephemeris.mjs"
+        },
+        {
+          "href": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/137D",
+          "label": "XHIP"
+        },
+        {
+          "href": "https://svs.gsfc.nasa.gov/4851/",
+          "label": "Gaia deep star maps"
+        },
+        {
+          "href": "../data/environment/solar-system.json",
+          "label": "Horizons states and queries",
+          "path": "data/environment/solar-system.json"
+        },
+        {
+          "href": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+          "label": "Horizons frame and quantity definitions"
+        },
+        {
+          "href": "../benchmarks/fixtures/horizons/v1/manifest.json",
+          "label": "Exact requests, raw response hashes and returned metadata",
+          "path": "benchmarks/fixtures/horizons/v1/manifest.json"
+        },
+        {
+          "href": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
+          "label": "IERS history"
+        },
+        {
+          "href": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html",
+          "label": "NAIF time definitions"
+        },
+        {
+          "href": "../benchmarks/fixtures/time/v1/manifest.json",
+          "label": "Frozen time source and scope",
+          "path": "benchmarks/fixtures/time/v1/manifest.json"
+        },
+        {
+          "href": "../benchmarks/clock.mjs",
+          "label": "Intervention",
+          "path": "benchmarks/clock.mjs"
+        },
+        {
+          "href": "../tools/check_benchmark_clock.mjs",
+          "label": "Clock checks",
+          "path": "tools/check_benchmark_clock.mjs"
+        },
+        {
+          "href": "../benchmarks/cases/B001.json",
+          "label": "Case and conventions"
+        },
+        {
+          "href": "../benchmarks/results/2026-12-12-baseline.md",
+          "label": "Residuals, clock experiment and open calibration questions"
+        },
+        {
+          "href": "../tools/check_benchmarks.mjs",
+          "label": "Benchmark checks"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "Existing sky regressions"
+        }
+      ],
+      "location": "docs/assumptions.html#sky",
+      "source_ids": [
+        "lunar-frame",
+        "url-11dec650655a671faf05",
+        "url-31e225e896104ad78d47",
+        "url-43cd2b0c74ae84c5c2f2",
+        "url-52c364ad29fff141a286",
+        "url-674200ede58b65cd955b",
+        "url-c4c4f091278d19ab017b",
+        "url-f43ee8d31281f038a1c9",
+        "url-ff10f82b67e85a432501"
+      ]
+    },
+    {
+      "id": "eclipses",
+      "title": "Eclipses and light",
+      "entries": [
+        {
+          "title": "Solar occultation · geometric approximation",
+          "paragraphs": [
+            "The overlap of two apparent circular discs gives the fraction of a uniformly bright Sun covered by Earth. A circular segment gives visibility above the horizon. First and last contact occur when the centre separation equals the sum of the radii, and the totality boundary uses their difference. An oblate Earth limb, solar limb darkening and terrestrial atmospheric transmission can change an observed light curve."
+          ],
+          "parameters": [],
+          "links": [],
+          "id": "eclipses:9ecc330eb69d",
+          "source_ids": [],
+          "repository_links": []
+        },
+        {
+          "title": "Search · numerical choices",
+          "paragraphs": [
+            "Daily samples bracket close alignments within 20° over a search of up to 735 days. The local minimum is refined to a 0.4 s bracket. Contact bisection starts within ±8 hours of the minimum and stops at a 0.5 s bracket. Results are rounded to seconds in code and minutes on the display. Digits from the solver describe its numerical resolution."
+          ],
+          "parameters": [],
+          "links": [],
+          "id": "eclipses:222395b5e4ad",
+          "source_ids": [],
+          "repository_links": []
+        },
+        {
+          "title": "Independent geometry check · Eagle, 14 March 2025",
+          "paragraphs": [
+            "The reference contacts are near 04:42, 05:56, 08:24 and 09:38 UTC, with closest alignment near 07:10 UTC. A terrestrial lunar-eclipse catalogue gives event context. Topocentric apparent directions determine the contacts at Eagle. The automated test now enforces 5 s for each of the four contacts against the retained one-minute Horizons samples, using linear interpolation of separation minus summed or differenced angular radii. The returned reference identifies DE441 and MEAN_ME (high precision). The peak retains a 60 s tolerance because its reference is the closest one-minute sample. Interpolated decimal digits are computational precision, not physical accuracy. Exact queries, hashes, units and returned frame · Independent reference calculation · Residuals and applicability. Horizons Sun sample · Horizons Earth sample · Contact tests"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../data/validation/horizons-eclipse.json",
+              "label": "Exact queries, hashes, units and returned frame",
+              "path": "data/validation/horizons-eclipse.json"
+            },
+            {
+              "href": "../tools/horizons_reference.mjs",
+              "label": "Independent reference calculation",
+              "path": "tools/horizons_reference.mjs"
+            },
+            {
+              "href": "scientific-validation.md",
+              "label": "Residuals and applicability",
+              "path": "docs/scientific-validation.md"
+            },
+            {
+              "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+              "label": "Horizons Sun sample"
+            },
+            {
+              "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+              "label": "Horizons Earth sample"
+            },
+            {
+              "href": "../tools/check_sky.mjs",
+              "label": "Contact tests",
+              "path": "tools/check_sky.mjs"
+            }
+          ],
+          "id": "eclipses:445ef4461745",
+          "source_ids": [
+            "url-c24df4e940fffea377e3",
+            "url-c6b78f6b403c93b2b7d4"
+          ],
+          "repository_links": [
+            "data/validation/horizons-eclipse.json",
+            "tools/horizons_reference.mjs",
+            "docs/scientific-validation.md",
+            "tools/check_sky.mjs"
+          ]
+        },
+        {
+          "title": "Joint obscuration and visibility · numerical and geometric approximations",
+          "paragraphs": [
+            "The joint solar area above a straight horizon and outside the Earth disk is integrated in the angular plane with uniform solar radiance. Adaptive quadrature uses an absolute strip target of 10⁻⁸ and recursion depth 22; analytic area regressions allow 5 × 10⁻⁸. Finite-disk incidence, limb darkening and detailed sub-disk ridge shape remain omitted. Geometric contacts are retained separately from visible intervals. Visibility uses the reference-sphere horizon, five-minute crossing brackets and 0.5 s refinement; a below-horizon peak alone no longer rejects a partly visible event. Very short tangential intervals and local terrain masking of event visibility are not guaranteed. Geometry and event finder · Joint-mask and visibility regressions"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/ephemeris.mjs",
+              "label": "Geometry and event finder",
+              "path": "explorer/ephemeris.mjs"
+            },
+            {
+              "href": "../tools/check_sky.mjs",
+              "label": "Joint-mask and visibility regressions",
+              "path": "tools/check_sky.mjs"
+            }
+          ],
+          "id": "eclipses:cf0a4cf662fb",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/ephemeris.mjs",
+            "tools/check_sky.mjs"
+          ]
+        },
+        {
+          "title": "Archived model comparison · Eagle, 14 March 2025",
+          "paragraphs": [
+            "The reference contacts are near 04:42, 05:56, 08:24 and 09:38 UTC, with closest alignment near 07:10 UTC. A terrestrial lunar-eclipse catalogue gives event context; topocentric apparent directions determine the contacts at Eagle. The benchmark interpolates circular-disk gap roots from archived 30 s Horizons samples and reports production residuals of −2.679, −3.393, −2.403 and −2.394 s. B002 preserves its predeclared historical 60 s gate and separately reports the five-second claim; the production contact regression above enforces 5 s. These distinct criteria are not retroactively changed in the archived baseline. Subsampling at 60 and 120 s changes the estimates by at most 0.0222 and 0.0671 s respectively. Refining production roots to a bracket below 1 ms changes rounded contacts by at most 0.2971 s. These are numerical sensitivities, not a physical uncertainty bound. Reference uncertainty, frame differences, limb physics and covariance remain open. Case and criteria · Archived Sun and Earth responses · Reference contact calculation · Model root refinement · Numerical checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../benchmarks/cases/B002.json",
+              "label": "Case and criteria",
+              "path": "benchmarks/cases/B002.json"
+            },
+            {
+              "href": "../benchmarks/fixtures/horizons/v1/manifest.json",
+              "label": "Archived Sun and Earth responses",
+              "path": "benchmarks/fixtures/horizons/v1/manifest.json"
+            },
+            {
+              "href": "../benchmarks/metrics.mjs",
+              "label": "Reference contact calculation",
+              "path": "benchmarks/metrics.mjs"
+            },
+            {
+              "href": "../benchmarks/model-contacts.mjs",
+              "label": "Model root refinement",
+              "path": "benchmarks/model-contacts.mjs"
+            },
+            {
+              "href": "../tools/check_model_contacts.mjs",
+              "label": "Numerical checks",
+              "path": "tools/check_model_contacts.mjs"
+            }
+          ],
+          "id": "eclipses:6810da2c8758",
+          "source_ids": [],
+          "repository_links": [
+            "benchmarks/cases/B002.json",
+            "benchmarks/fixtures/horizons/v1/manifest.json",
+            "benchmarks/metrics.mjs",
+            "benchmarks/model-contacts.mjs",
+            "tools/check_model_contacts.mjs"
+          ]
+        },
+        {
+          "title": "Earthshine and red eclipse light · inferred appearance",
+          "paragraphs": [
+            "Diffuse reflection uses a Lambert sphere, an adopted coefficient of 0.367, Earth’s apparent size and phase. A faint transmitted contribution scales as 2 × 10⁻⁵ times the fourth power of the obscured fraction times solar horizon visibility. The atmospheric rim is drawn at 1.015 Earth radii. The coefficients, tint and rim width are illustrative. Clouds and aerosols along Earth’s limb vary over time. Blue Ghost image from Mare Crisium · Illumination formula · Rim shader"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://science.nasa.gov/image-article/apod-2025-march-19-blue-ghost-s-diamond-ring/",
+              "label": "Blue Ghost image from Mare Crisium"
+            },
+            {
+              "href": "../explorer/ephemeris.mjs",
+              "label": "Illumination formula",
+              "path": "explorer/ephemeris.mjs"
+            },
+            {
+              "href": "../explorer/sky.js",
+              "label": "Rim shader",
+              "path": "explorer/sky.js"
+            }
+          ],
+          "id": "eclipses:092f98d3c3dd",
+          "source_ids": [
+            "url-73b462ee0e84346d1b32"
+          ],
+          "repository_links": [
+            "explorer/ephemeris.mjs",
+            "explorer/sky.js"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "../data/validation/horizons-eclipse.json",
+          "label": "Exact queries, hashes, units and returned frame",
+          "path": "data/validation/horizons-eclipse.json"
+        },
+        {
+          "href": "../tools/horizons_reference.mjs",
+          "label": "Independent reference calculation",
+          "path": "tools/horizons_reference.mjs"
+        },
+        {
+          "href": "scientific-validation.md",
+          "label": "Residuals and applicability",
+          "path": "docs/scientific-validation.md"
+        },
+        {
+          "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+          "label": "Horizons Sun sample"
+        },
+        {
+          "href": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
+          "label": "Horizons Earth sample"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "Contact tests",
+          "path": "tools/check_sky.mjs"
+        },
+        {
+          "href": "../explorer/ephemeris.mjs",
+          "label": "Geometry and event finder",
+          "path": "explorer/ephemeris.mjs"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "Joint-mask and visibility regressions",
+          "path": "tools/check_sky.mjs"
+        },
+        {
+          "href": "../benchmarks/cases/B002.json",
+          "label": "Case and criteria",
+          "path": "benchmarks/cases/B002.json"
+        },
+        {
+          "href": "../benchmarks/fixtures/horizons/v1/manifest.json",
+          "label": "Archived Sun and Earth responses",
+          "path": "benchmarks/fixtures/horizons/v1/manifest.json"
+        },
+        {
+          "href": "../benchmarks/metrics.mjs",
+          "label": "Reference contact calculation",
+          "path": "benchmarks/metrics.mjs"
+        },
+        {
+          "href": "../benchmarks/model-contacts.mjs",
+          "label": "Model root refinement",
+          "path": "benchmarks/model-contacts.mjs"
+        },
+        {
+          "href": "../tools/check_model_contacts.mjs",
+          "label": "Numerical checks",
+          "path": "tools/check_model_contacts.mjs"
+        },
+        {
+          "href": "https://science.nasa.gov/image-article/apod-2025-march-19-blue-ghost-s-diamond-ring/",
+          "label": "Blue Ghost image from Mare Crisium"
+        },
+        {
+          "href": "../explorer/ephemeris.mjs",
+          "label": "Illumination formula",
+          "path": "explorer/ephemeris.mjs"
+        },
+        {
+          "href": "../explorer/sky.js",
+          "label": "Rim shader",
+          "path": "explorer/sky.js"
+        }
+      ],
+      "location": "docs/assumptions.html#eclipses",
+      "source_ids": [
+        "url-73b462ee0e84346d1b32",
+        "url-c24df4e940fffea377e3",
+        "url-c6b78f6b403c93b2b7d4"
+      ]
+    },
+    {
+      "id": "thermal",
+      "title": "Soil temperature and absorbed sunlight",
+      "entries": [
+        {
+          "title": "Incident power · nominal reference and local assumption",
+          "paragraphs": [
+            "The reference solar flux is 1,361 W/m² at 1 au. The direct beam scales with inverse-square distance, the jointly visible solar area outside Earth and above the terrain horizon, and positive cosine of incidence at the solar centre. Eclipse and terrain fractions are not multiplied independently when both obscure the disk. The exposed patch uses a uniform albedo of 0.11, adopted from the whole-Moon Bond albedo. Topography affects the local normal and horizon. Small rocks, the lander, multiple scattering, Earthshine and lateral heat exchange are omitted from this heating calculation. IAU nominal irradiance · Bond albedo · TSIS-1 irradiance measurements"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.3847/0004-6256/152/2/41",
+              "label": "IAU nominal irradiance"
+            },
+            {
+              "href": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+              "label": "Bond albedo"
+            },
+            {
+              "href": "https://lasp.colorado.edu/tsis/data/tsi-data/",
+              "label": "TSIS-1 irradiance measurements"
+            }
+          ],
+          "id": "thermal:66ec5e877fd2",
+          "source_ids": [
+            "moon-facts",
+            "tsi",
+            "url-f43ee8d31281f038a1c9"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Local horizon · numerical choices",
+          "paragraphs": [
+            "The surface normal uses a 1 m difference span on each axis. A horizon scan uses 48 azimuths starting at 1 m distance with a spacing factor of 1.24, stopping at the survey edge or 15 km. The scan interpolates between adjacent bearings and uses a minimum horizon of 0°. These choices limit grazing-angle accuracy and sub-grid shadow detail. Sampling and absorbed flux"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/soil.mjs",
+              "label": "Sampling and absorbed flux",
+              "path": "explorer/soil.mjs"
+            }
+          ],
+          "id": "thermal:e388d402f09c",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/soil.mjs"
+          ]
+        },
+        {
+          "title": "Thermal response · physical model with inferred coefficients",
+          "paragraphs": [
+            "A single layer follows C dT/dt = Q − εσT⁴ + G(Tdeep − T). Adopted values are C = 6,500 J/(m² K), ε = 0.95, G = 0.045 W/(m² K), Tdeep = 240 K and σ = 5.670374419 × 10⁻⁸ W/(m² K⁴). The first four parameter values describe an illustrative exposed fine-soil patch. They have no site-specific fit. Diviner reports footprint- and channel-dependent brightness temperatures. A validation would match site, slope, local time, rock fraction and observing band. Vasavada et al., Diviner equatorial observations · Diviner products · NIST constants"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.1029/2011JE003987",
+              "label": "Vasavada et al., Diviner equatorial observations"
+            },
+            {
+              "href": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+              "label": "Diviner products"
+            },
+            {
+              "href": "https://physics.nist.gov/cuu/Constants/",
+              "label": "NIST constants"
+            }
+          ],
+          "id": "thermal:4199f0613697",
+          "source_ids": [
+            "diviner",
+            "equator-temperature",
+            "url-eb4ca8d4a7b88022c428"
+          ],
+          "repository_links": []
+        },
+        {
+          "title": "Convergence diagnostics · model sensitivity, not physical accuracy",
+          "paragraphs": [
+            "The diagnostic API permits 1–3,600 s timesteps dividing the six-hour history interval, warm-up of at least six hours and a positive initial temperature. Visitor defaults remain 300 s, 48 h and 240 K. A flat-patch eclipse case at 2025-03-14 06:58:51 UTC yields 191.264, 190.344 and 189.866 K for 300, 150 and 75 s steps; the selected night case changes by about 0.025 K between 48 h and 720 h warm-up. Selected five-minute grid-boundary discontinuities are below 0.001 K. These are internal numerical checks. The fixed reservoir imposes an unilluminated equilibrium near 103 K; no Diviner temperature accuracy is established. Sensitivity checks · Validation status and unresolved observation operators"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../tools/check_soil.mjs",
+              "label": "Sensitivity checks",
+              "path": "tools/check_soil.mjs"
+            },
+            {
+              "href": "../data/validation/plan.json",
+              "label": "Validation status and unresolved observation operators",
+              "path": "data/validation/plan.json"
+            }
+          ],
+          "id": "thermal:3e5986a05a01",
+          "source_ids": [],
+          "repository_links": [
+            "tools/check_soil.mjs",
+            "data/validation/plan.json"
+          ]
+        },
+        {
+          "title": "Initialization, timing and meter scales · numerical choices",
+          "paragraphs": [
+            "Start at 240 K on the five-minute grid 48 hours before the query, with all tracer atoms adsorbed. Backward Euler with six Newton updates per step advances temperature to UTC, including a partial final step. The six-hour trace samples the same patch. The temperature meter spans 80–420 K, with °C = K − 273.15. Absorbed power spans 0–1,300 W/m². These ranges set the meter scales. Integrator · Gauges · Slope, horizon, lag and rewind checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/soil.mjs",
+              "label": "Integrator",
+              "path": "explorer/soil.mjs"
+            },
+            {
+              "href": "../explorer/soil-panel.js",
+              "label": "Gauges",
+              "path": "explorer/soil-panel.js"
+            },
+            {
+              "href": "../tools/check_soil.mjs",
+              "label": "Slope, horizon, lag and rewind checks",
+              "path": "tools/check_soil.mjs"
+            }
+          ],
+          "id": "thermal:d16fc909a709",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/soil.mjs",
+            "explorer/soil-panel.js",
+            "tools/check_soil.mjs"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://doi.org/10.3847/0004-6256/152/2/41",
+          "label": "IAU nominal irradiance"
+        },
+        {
+          "href": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "label": "Bond albedo"
+        },
+        {
+          "href": "https://lasp.colorado.edu/tsis/data/tsi-data/",
+          "label": "TSIS-1 irradiance measurements"
+        },
+        {
+          "href": "../explorer/soil.mjs",
+          "label": "Sampling and absorbed flux",
+          "path": "explorer/soil.mjs"
+        },
+        {
+          "href": "https://doi.org/10.1029/2011JE003987",
+          "label": "Vasavada et al., Diviner equatorial observations"
+        },
+        {
+          "href": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+          "label": "Diviner products"
+        },
+        {
+          "href": "https://physics.nist.gov/cuu/Constants/",
+          "label": "NIST constants"
+        },
+        {
+          "href": "../tools/check_soil.mjs",
+          "label": "Sensitivity checks",
+          "path": "tools/check_soil.mjs"
+        },
+        {
+          "href": "../data/validation/plan.json",
+          "label": "Validation status and unresolved observation operators",
+          "path": "data/validation/plan.json"
+        },
+        {
+          "href": "../explorer/soil.mjs",
+          "label": "Integrator",
+          "path": "explorer/soil.mjs"
+        },
+        {
+          "href": "../explorer/soil-panel.js",
+          "label": "Gauges",
+          "path": "explorer/soil-panel.js"
+        },
+        {
+          "href": "../tools/check_soil.mjs",
+          "label": "Slope, horizon, lag and rewind checks",
+          "path": "tools/check_soil.mjs"
+        }
+      ],
+      "location": "docs/assumptions.html#thermal",
+      "source_ids": [
+        "diviner",
+        "equator-temperature",
+        "moon-facts",
+        "tsi",
+        "url-eb4ca8d4a7b88022c428",
+        "url-f43ee8d31281f038a1c9"
+      ]
+    },
+    {
+      "id": "exosphere",
+      "title": "Argon-40 and equivalent momentum flux",
+      "entries": [
+        {
+          "title": "Adsorption and release · literature fit and inferred return time",
+          "paragraphs": [
+            "The model follows a closed population alternating between soil and gas. The desorption rate is (kBT/h) exp[−E/(RT)]. E = 28 kJ/mol fitted the timing of the sunrise argon peak in one published model. The constants used in SI are kB = 1.380649 × 10⁻²³ J/K, h = 6.62607015 × 10⁻³⁴ J s and R = 8.314462618 J/(mol K). A single energy represents a distribution of grain binding sites. The mean return time of 300 s is assumed. The tracer fraction is advanced analytically at each end-of-step temperature. The readouts give the gas percentage and the mean stay on a grain, 1/(desorption rate). Kegerreis et al., §4.1 and Fig. 6 · Adsorption measurements and kinetics review · NIST physical constants · Tracer implementation"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.1002/2017JE005352",
+              "label": "Kegerreis et al., §4.1 and Fig. 6"
+            },
+            {
+              "href": "https://doi.org/10.3847/PSJ/acf19b",
+              "label": "Adsorption measurements and kinetics review"
+            },
+            {
+              "href": "https://physics.nist.gov/cuu/Constants/",
+              "label": "NIST physical constants"
+            },
+            {
+              "href": "../explorer/soil.mjs",
+              "label": "Tracer implementation",
+              "path": "explorer/soil.mjs"
+            }
+          ],
+          "id": "exosphere:cdf81c2d2287",
+          "source_ids": [
+            "adsorption",
+            "argon-source",
+            "url-eb4ca8d4a7b88022c428"
+          ],
+          "repository_links": [
+            "explorer/soil.mjs"
+          ]
+        },
+        {
+          "title": "Equivalent surface momentum flux · derived under a stationary-column assumption",
+          "paragraphs": [
+            "Assume N = 10¹⁴ available atoms/m². The pressure equivalent is the vertical momentum flux required to support the airborne column, p = fNmg. Here f is its modeled gas fraction, m = 39.96238312 u per atom, 1 u = 1.66053906660 × 10⁻²⁷ kg and g = 1.62 m/s². Complete release yields 10.75 pPa. The dial spans 0–12 pPa. A transient or laterally transported population can depart from local stationary balance. Neither the local inventory nor total ambient pressure at Eagle has been retrieved from this model. NIST isotope mass · Ballistic surface-bounded column assumptions · Fraction bounds and pressure scaling"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ar",
+              "label": "NIST isotope mass"
+            },
+            {
+              "href": "https://www.hou.usra.edu/meetings/lunarvolatiles2018/pdf/5004.pdf",
+              "label": "Ballistic surface-bounded column assumptions"
+            },
+            {
+              "href": "../tools/check_soil.mjs",
+              "label": "Fraction bounds and pressure scaling",
+              "path": "tools/check_soil.mjs"
+            }
+          ],
+          "id": "exosphere:6d7fe2ef97cb",
+          "source_ids": [
+            "url-4fddc7a2e8d6a6256bf2",
+            "url-c8980fcd4bc051b8529f"
+          ],
+          "repository_links": [
+            "tools/check_soil.mjs"
+          ]
+        },
+        {
+          "title": "Independent comparison · LADEE NMS",
+          "paragraphs": [
+            "The bundled table reports number density and uncertainty at the spacecraft, with altitude and observing time. Its −999 fill value is masked. A comparison with this surface model needs vertical and lateral transport, species-specific source and loss terms, and sampling along that orbit. The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement. Benna et al., LADEE argon measurements · PDS instrument product label · Original retrieval information"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.1002/2015GL064120",
+              "label": "Benna et al., LADEE argon measurements"
+            },
+            {
+              "href": "../data/environment/nms_ar_36077_20131122_081916.xml",
+              "label": "PDS instrument product label",
+              "path": "data/environment/nms_ar_36077_20131122_081916.xml"
+            },
+            {
+              "href": "../data/environment/observations.json",
+              "label": "Original retrieval information",
+              "path": "data/environment/observations.json"
+            }
+          ],
+          "id": "exosphere:1d506b0b620e",
+          "source_ids": [
+            "argon"
+          ],
+          "repository_links": [
+            "data/environment/nms_ar_36077_20131122_081916.xml",
+            "data/environment/observations.json"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://doi.org/10.1002/2017JE005352",
+          "label": "Kegerreis et al., §4.1 and Fig. 6"
+        },
+        {
+          "href": "https://doi.org/10.3847/PSJ/acf19b",
+          "label": "Adsorption measurements and kinetics review"
+        },
+        {
+          "href": "https://physics.nist.gov/cuu/Constants/",
+          "label": "NIST physical constants"
+        },
+        {
+          "href": "../explorer/soil.mjs",
+          "label": "Tracer implementation",
+          "path": "explorer/soil.mjs"
+        },
+        {
+          "href": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ar",
+          "label": "NIST isotope mass"
+        },
+        {
+          "href": "https://www.hou.usra.edu/meetings/lunarvolatiles2018/pdf/5004.pdf",
+          "label": "Ballistic surface-bounded column assumptions"
+        },
+        {
+          "href": "../tools/check_soil.mjs",
+          "label": "Fraction bounds and pressure scaling",
+          "path": "tools/check_soil.mjs"
+        },
+        {
+          "href": "https://doi.org/10.1002/2015GL064120",
+          "label": "Benna et al., LADEE argon measurements"
+        },
+        {
+          "href": "../data/environment/nms_ar_36077_20131122_081916.xml",
+          "label": "PDS instrument product label",
+          "path": "data/environment/nms_ar_36077_20131122_081916.xml"
+        },
+        {
+          "href": "../data/environment/observations.json",
+          "label": "Original retrieval information",
+          "path": "data/environment/observations.json"
+        }
+      ],
+      "location": "docs/assumptions.html#exosphere",
+      "source_ids": [
+        "adsorption",
+        "argon",
+        "argon-source",
+        "url-4fddc7a2e8d6a6256bf2",
+        "url-c8980fcd4bc051b8529f",
+        "url-eb4ca8d4a7b88022c428"
+      ]
+    },
+    {
+      "id": "optics",
+      "title": "Camera, lighting and appearance",
+      "entries": [
+        {
+          "title": "Surface imagery and objects · observations and reconstructions",
+          "paragraphs": [
+            "Local texture uses the 0.5 m/pixel Apollo 11 orthophoto, regional mosaic and a repeating 66 × 53 mm crop of Apollo stereo photograph AS11-45-6700. Orbital images retain illumination from acquisition. Extra texture scales, bump/roughness and colour mixing are display choices. Eagle uses a simplified NASA geometry derivative with fitted legs, foil, deck and equipment table. Four sets of 1,100 seeded rocks illustrate the terrain. Their shapes and positions lack a survey identification. LROC orthophoto · Apollo stereo image roll · NASA Lunar Module model · Rendering parameters and material recipes"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
+              "label": "LROC orthophoto"
+            },
+            {
+              "href": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
+              "label": "Apollo stereo image roll"
+            },
+            {
+              "href": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
+              "label": "NASA Lunar Module model"
+            },
+            {
+              "href": "../explorer/scene.js",
+              "label": "Rendering parameters and material recipes",
+              "path": "explorer/scene.js"
+            }
+          ],
+          "id": "optics:c1beeafc9af9",
+          "source_ids": [
+            "url-30823dbe32ded272baa9",
+            "url-6c687e0921388ee80fc1",
+            "url-d392ed050537837b234d"
+          ],
+          "repository_links": [
+            "explorer/scene.js"
+          ]
+        },
+        {
+          "title": "Historical imagery · explicitly optional later reference",
+          "paragraphs": [
+            "Historical replay disables the registered orbital photographs by default, avoiding visible post-landing hardware or disturbance embedded in those images. An explicit reference-overlay control can show them at any selected UTC. The close orthophoto M150368601 was acquired in 2011; contributing regional pixel times are not fully imported. The navigation map remains a labelled modern reference. Survey-derived elevations, repeated unregistered grain texture and illustrative rocks remain; this is not a validated reconstruction of pristine 1969 topography or reflectance. Now and Sandbox initially show the same dated reference imagery, never a live lunar photograph. Product identities and acquisition context · Image mask and historical deck visibility · Browser mode and rewind checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "terrain.md",
+              "label": "Product identities and acquisition context",
+              "path": "docs/terrain.md"
+            },
+            {
+              "href": "../explorer/scene.js",
+              "label": "Image mask and historical deck visibility",
+              "path": "explorer/scene.js"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "Browser mode and rewind checks",
+              "path": "tools/smoke_browser.mjs"
+            }
+          ],
+          "id": "optics:fa6339eed4a1",
+          "source_ids": [],
+          "repository_links": [
+            "docs/terrain.md",
+            "explorer/scene.js",
+            "tools/smoke_browser.mjs"
+          ]
+        },
+        {
+          "title": "Observer · navigation and display choices",
+          "paragraphs": [
+            "Camera height in Walk is 1.65 m above ground. Walking speed is 1.8 m/s with a 4× fast control. In Fly, speed starts at 9 m/s and scales as 0.85 × height when larger. The ceiling is 1,800 m. The 51° field of view is vertical in landscape and horizontal in portrait. The 1× and 6× settings preserve relative angular sizes. Screen size, viewing distance and camera framing set the angle seen by the viewer. Viewpoints and movement controls · Camera and projection"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/main.js",
+              "label": "Viewpoints and movement controls",
+              "path": "explorer/main.js"
+            },
+            {
+              "href": "../explorer/scene.js",
+              "label": "Camera and projection",
+              "path": "explorer/scene.js"
+            }
+          ],
+          "id": "optics:bf82d2f37070",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/main.js",
+            "explorer/scene.js"
+          ]
+        },
+        {
+          "title": "Display adaptation · inferred visual approximation",
+          "paragraphs": [
+            "Directional lights point toward the Sun and Earth. Exposure uses an intensity floor of 10⁻⁵, exponent −0.85 and maximum gain of 2,800. Log gain approaches darkness with an 8 s time constant and brightness with 0.6 s, in viewer time. Bright overshoot is limited to 1.5× target gain. Star visibility increases logarithmically between gains of 8 and 800. Light intensity, colour, shadow depth, stellar point size and synthetic eclipse tint are rendering settings. Direct lights use a 2.5 scene intensity multiplier and the indirect fill uses 0.22. The sky and ground use separate render passes. The Earth globe uses a fixed reference cloud map. Real eyes, visors, historical weather and calibrated radiance require additional data. Webvision on human adaptation · Earth reference textures · Gain and visibility · Sky rendering"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.ncbi.nlm.nih.gov/books/NBK11525/",
+              "label": "Webvision on human adaptation"
+            },
+            {
+              "href": "https://www.solarsystemscope.com/textures/",
+              "label": "Earth reference textures"
+            },
+            {
+              "href": "../explorer/vision.mjs",
+              "label": "Gain and visibility",
+              "path": "explorer/vision.mjs"
+            },
+            {
+              "href": "../explorer/sky.js",
+              "label": "Sky rendering",
+              "path": "explorer/sky.js"
+            }
+          ],
+          "id": "optics:282812e3068a",
+          "source_ids": [
+            "url-0656584a649d8f09cad2",
+            "url-214aa49e1fac8ff8f24a"
+          ],
+          "repository_links": [
+            "explorer/vision.mjs",
+            "explorer/sky.js"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
+          "label": "LROC orthophoto"
+        },
+        {
+          "href": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
+          "label": "Apollo stereo image roll"
+        },
+        {
+          "href": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
+          "label": "NASA Lunar Module model"
+        },
+        {
+          "href": "../explorer/scene.js",
+          "label": "Rendering parameters and material recipes",
+          "path": "explorer/scene.js"
+        },
+        {
+          "href": "terrain.md",
+          "label": "Product identities and acquisition context",
+          "path": "docs/terrain.md"
+        },
+        {
+          "href": "../explorer/scene.js",
+          "label": "Image mask and historical deck visibility",
+          "path": "explorer/scene.js"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "Browser mode and rewind checks",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "../explorer/main.js",
+          "label": "Viewpoints and movement controls",
+          "path": "explorer/main.js"
+        },
+        {
+          "href": "../explorer/scene.js",
+          "label": "Camera and projection",
+          "path": "explorer/scene.js"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/books/NBK11525/",
+          "label": "Webvision on human adaptation"
+        },
+        {
+          "href": "https://www.solarsystemscope.com/textures/",
+          "label": "Earth reference textures"
+        },
+        {
+          "href": "../explorer/vision.mjs",
+          "label": "Gain and visibility",
+          "path": "explorer/vision.mjs"
+        },
+        {
+          "href": "../explorer/sky.js",
+          "label": "Sky rendering",
+          "path": "explorer/sky.js"
+        }
+      ],
+      "location": "docs/assumptions.html#optics",
+      "source_ids": [
+        "url-0656584a649d8f09cad2",
+        "url-214aa49e1fac8ff8f24a",
+        "url-30823dbe32ded272baa9",
+        "url-6c687e0921388ee80fc1",
+        "url-d392ed050537837b234d"
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Clocks and playback",
+      "entries": [
+        {
+          "title": "Artifact state and sandbox · source-linked intervals",
+          "paragraphs": [
+            "State intervals are start-inclusive and end-exclusive. Ascent engine ignition is adopted at 1969-07-21 17:54:00.790 UTC (GET 124:22:00.79), as a departure proxy with no resolved pad-clearance delay. The ascent stage is historically attached between touchdown and this boundary; the current viewer lacks that geometry and reports the limitation. Exposed deck details are hidden during the landed interval. PSEP and LRRR deployment is unresolved within the reported EVA interval, 02:39:33–05:11:13 UTC on 21 July, and their positions remain unknown. Reported digits do not imply an uncertainty estimate. Visitor footprints, their altered collision surface and dust are active only in Sandbox; their interaction clock pauses outside it and is independent of historical UTC. NASA chronology · Mission report table 3-I · Artifact states and uncertainty · Resolver · Boundary and unknown-state checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+              "label": "NASA chronology"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
+              "label": "Mission report table 3-I"
+            },
+            {
+              "href": "../data/missions/artifacts.json",
+              "label": "Artifact states and uncertainty",
+              "path": "data/missions/artifacts.json"
+            },
+            {
+              "href": "../explorer/history.mjs",
+              "label": "Resolver",
+              "path": "explorer/history.mjs"
+            },
+            {
+              "href": "../tools/check_history.mjs",
+              "label": "Boundary and unknown-state checks",
+              "path": "tools/check_history.mjs"
+            }
+          ],
+          "id": "time:64b04dc92038",
+          "source_ids": [
+            "a11-chronology",
+            "a11-report"
+          ],
+          "repository_links": [
+            "data/missions/artifacts.json",
+            "explorer/history.mjs",
+            "tools/check_history.mjs"
+          ]
+        },
+        {
+          "title": "Eagle on the surface · historical event",
+          "paragraphs": [
+            "The Apollo 11 postflight reconstruction dates touchdown to 20 July 1969 at 20:17:39.9 GMT, mission elapsed time 102:45:39.9. The explorer uses that instant on its UTC clock for the descent stage, shadow and collision geometry. Time travel in either direction crosses the same boundary. The reconstructed deck represents the surviving lower stage. During the crew’s surface stay an ascent stage was attached. The orbital survey used for the ground and map was acquired decades later. NASA trajectory reconstruction, table 7.1 · Mission chronology · Event threshold · Boundary test"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
+              "label": "NASA trajectory reconstruction, table 7.1"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
+              "label": "Mission chronology"
+            },
+            {
+              "href": "../explorer/ephemeris.mjs",
+              "label": "Event threshold",
+              "path": "explorer/ephemeris.mjs"
+            },
+            {
+              "href": "../tools/check_sky.mjs",
+              "label": "Boundary test",
+              "path": "tools/check_sky.mjs"
+            }
+          ],
+          "id": "time:5a18d08c2fcc",
+          "source_ids": [
+            "url-253c049f9fb1fdaadc49",
+            "url-7e0189dbedb2dd69ff00"
+          ],
+          "repository_links": [
+            "explorer/ephemeris.mjs",
+            "tools/check_sky.mjs"
+          ]
+        },
+        {
+          "title": "Observing time · convention",
+          "paragraphs": [
+            "The explorer supports UTC years 1900–2100. Default daylight is 21 July 1969 at 18:00 UTC. Moon and planet positions come from the selected epoch. The surface advances astronomy every animation frame, and the clock and instruments report together about five times per second. Playback factors are −86,400, −600, 1, 120, 600, 3,600 and 86,400 simulated seconds per viewer second. Eclipse replay uses 600× and includes two minutes on each side of the event. Clock, presets and replay bounds"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/observation.js",
+              "label": "Clock, presets and replay bounds",
+              "path": "explorer/observation.js"
+            }
+          ],
+          "id": "time:3007df64b380",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/observation.js"
+          ]
+        },
+        {
+          "title": "Observer activity · session state",
+          "paragraphs": [
+            "Walk, Fly, kicked grains and display adaptation use elapsed viewer time. UTC changes leave the visitor’s existing marks in place. The soil thermal history is recomputed for the chosen patch and epoch. The separate atlas weather experiment uses elapsed scenario time. Mission catalogues, imagery and spacecraft samples carry their own acquisition dates. Navigation and state · UTC handoff and bounds · Dated surface events"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/main.js",
+              "label": "Navigation and state",
+              "path": "explorer/main.js"
+            },
+            {
+              "href": "../tools/check_sky.mjs",
+              "label": "UTC handoff and bounds",
+              "path": "tools/check_sky.mjs"
+            },
+            {
+              "href": "../data/missions/surface-events.csv",
+              "label": "Dated surface events",
+              "path": "data/missions/surface-events.csv"
+            }
+          ],
+          "id": "time:70b3abb49161",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/main.js",
+            "tools/check_sky.mjs",
+            "data/missions/surface-events.csv"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
+          "label": "NASA chronology"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
+          "label": "Mission report table 3-I"
+        },
+        {
+          "href": "../data/missions/artifacts.json",
+          "label": "Artifact states and uncertainty",
+          "path": "data/missions/artifacts.json"
+        },
+        {
+          "href": "../explorer/history.mjs",
+          "label": "Resolver",
+          "path": "explorer/history.mjs"
+        },
+        {
+          "href": "../tools/check_history.mjs",
+          "label": "Boundary and unknown-state checks",
+          "path": "tools/check_history.mjs"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
+          "label": "NASA trajectory reconstruction, table 7.1"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
+          "label": "Mission chronology"
+        },
+        {
+          "href": "../explorer/ephemeris.mjs",
+          "label": "Event threshold",
+          "path": "explorer/ephemeris.mjs"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "Boundary test",
+          "path": "tools/check_sky.mjs"
+        },
+        {
+          "href": "../explorer/observation.js",
+          "label": "Clock, presets and replay bounds",
+          "path": "explorer/observation.js"
+        },
+        {
+          "href": "../explorer/main.js",
+          "label": "Navigation and state",
+          "path": "explorer/main.js"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "UTC handoff and bounds",
+          "path": "tools/check_sky.mjs"
+        },
+        {
+          "href": "../data/missions/surface-events.csv",
+          "label": "Dated surface events",
+          "path": "data/missions/surface-events.csv"
+        }
+      ],
+      "location": "docs/assumptions.html#time",
+      "source_ids": [
+        "a11-chronology",
+        "a11-report",
+        "url-253c049f9fb1fdaadc49",
+        "url-7e0189dbedb2dd69ff00"
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Two-hour atlas experiment",
+      "entries": [
+        {
+          "title": "Temperature and gas · synthetic scenario",
+          "paragraphs": [
+            "An illustrative patch warms from 95 to 165 K over 90 min following a cubic smoothstep, or remains at 95 K. Initial adsorbed inventory is 10¹⁴ atoms/m² with zero gas. Fresh supply is 5 × 10⁷ atoms/(m² s). Return and removal times are 300 and 21,600 s. This open column uses the desorption law above. A 5 s implicit update couples the gas and soil stores. The mass balance is adsorbed + gaseous + removed = initial + supplied, all in atoms/m². The atlas samples each minute. Rates and initial conditions are scenario inputs independent of the observing UTC. Equations and editable scenario inputs · Offline replay generator"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../lunar_weather.py",
+              "label": "Equations and editable scenario inputs",
+              "path": "lunar_weather.py"
+            },
+            {
+              "href": "../tools/build_weather_demo.py",
+              "label": "Offline replay generator",
+              "path": "tools/build_weather_demo.py"
+            }
+          ],
+          "id": "weather:2929edc781f3",
+          "source_ids": [],
+          "repository_links": [
+            "lunar_weather.py",
+            "tools/build_weather_demo.py"
+          ]
+        },
+        {
+          "title": "Natural impacts · observed mechanism and synthetic rates",
+          "paragraphs": [
+            "LADEE observed impact-generated dust. The experiment assumes an incoming flux of 10⁻⁸ impacts/(m² s), multiplied by five during minutes 20–30. Each impact emits 10⁶ representative grains vertically at 100 m/s. Constant gravity gives a flight time of 2v/g and a peak height of v²/(2g). Airborne and landed populations are tracked separately. The rates, size-class yield and launch speed describe a demonstration. LADEE LDEX observations · Ejecta calculation"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.1038/nature14479",
+              "label": "LADEE LDEX observations"
+            },
+            {
+              "href": "../lunar_weather.py",
+              "label": "Ejecta calculation",
+              "path": "lunar_weather.py"
+            }
+          ],
+          "id": "weather:7e93fa468a7a",
+          "source_ids": [
+            "ejecta"
+          ],
+          "repository_links": [
+            "lunar_weather.py"
+          ]
+        },
+        {
+          "title": "Fragment orbit · synthetic object and physical calculation",
+          "paragraphs": [
+            "A fictional fragment follows a circular two-body orbit 100 km above the reference sphere. With a = R + 100 km, its period is 2π√(a³/GM), about 117.79 min. Direction is relative to an assumed orbital plane and phase origin. Actual debris tracking needs a dated trajectory. JPL gravitational parameter · Orbital-period, population-balance and replay checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://ssd.jpl.nasa.gov/astro_par.html",
+              "label": "JPL gravitational parameter"
+            },
+            {
+              "href": "../tools/check.py",
+              "label": "Orbital-period, population-balance and replay checks",
+              "path": "tools/check.py"
+            }
+          ],
+          "id": "weather:62760826190f",
+          "source_ids": [
+            "gm-de440"
+          ],
+          "repository_links": [
+            "tools/check.py"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "../lunar_weather.py",
+          "label": "Equations and editable scenario inputs",
+          "path": "lunar_weather.py"
+        },
+        {
+          "href": "../tools/build_weather_demo.py",
+          "label": "Offline replay generator",
+          "path": "tools/build_weather_demo.py"
+        },
+        {
+          "href": "https://doi.org/10.1038/nature14479",
+          "label": "LADEE LDEX observations"
+        },
+        {
+          "href": "../lunar_weather.py",
+          "label": "Ejecta calculation",
+          "path": "lunar_weather.py"
+        },
+        {
+          "href": "https://ssd.jpl.nasa.gov/astro_par.html",
+          "label": "JPL gravitational parameter"
+        },
+        {
+          "href": "../tools/check.py",
+          "label": "Orbital-period, population-balance and replay checks",
+          "path": "tools/check.py"
+        }
+      ],
+      "location": "docs/assumptions.html#weather",
+      "source_ids": [
+        "ejecta",
+        "gm-de440"
+      ]
+    },
+    {
+      "id": "magnetism",
+      "title": "Magnetism and space weather",
+      "entries": [
+        {
+          "title": "Crustal field · observation-derived map",
+          "paragraphs": [
+            "The Lunar Prospector/Kaguya product gives field at 30 km above the mean-radius sphere from 65° S to 65° N, with 0.5° latitude and ⅔° longitude spacing. The CLI selects the nearest cell, wraps longitude and marks unreliable zero-magnitude cells missing. Smoothing limits spatial resolution. The map’s published magnitude and components were smoothed separately. Recovering a surface field requires an additional treatment of depth and magnetization. Hood et al., mapping method · PDS product · Field sampler"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://doi.org/10.1029/2020JE006667",
+              "label": "Hood et al., mapping method"
+            },
+            {
+              "href": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
+              "label": "PDS product"
+            },
+            {
+              "href": "../moon.py",
+              "label": "Field sampler",
+              "path": "moon.py"
+            }
+          ],
+          "id": "magnetism:e2af73965b17",
+          "source_ids": [
+            "crust-field",
+            "field-method"
+          ],
+          "repository_links": [
+            "moon.py"
+          ]
+        },
+        {
+          "title": "Solar wind, irradiance and magnetic time series · reference measurements",
+          "paragraphs": [
+            "ARTEMIS P1 magnetic vectors and position apply along its spacecraft track. OMNI plasma parameters are propagated to the terrestrial bow-shock nose. Both preserve GSE coordinates and UTC. The TSIS-1 file gives daily irradiance at 1 au. All-zero irradiance/uncertainty rows are unusable. These are comparison datasets, including samples near the March 2025 eclipse. Surface charging, radiation dose and plasma-driven dust forces would require additional local models and sensors. Provider queries, coverage, units and checksums · ARTEMIS archive · OMNI provenance · TSIS data"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../data/environment/observations.json",
+              "label": "Provider queries, coverage, units and checksums",
+              "path": "data/environment/observations.json"
+            },
+            {
+              "href": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
+              "label": "ARTEMIS archive"
+            },
+            {
+              "href": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
+              "label": "OMNI provenance"
+            },
+            {
+              "href": "https://lasp.colorado.edu/tsis/data/tsi-data/",
+              "label": "TSIS data"
+            }
+          ],
+          "id": "magnetism:4440a2d8637e",
+          "source_ids": [
+            "artemis-plasma",
+            "omni",
+            "tsi"
+          ],
+          "repository_links": [
+            "data/environment/observations.json"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://doi.org/10.1029/2020JE006667",
+          "label": "Hood et al., mapping method"
+        },
+        {
+          "href": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
+          "label": "PDS product"
+        },
+        {
+          "href": "../moon.py",
+          "label": "Field sampler",
+          "path": "moon.py"
+        },
+        {
+          "href": "../data/environment/observations.json",
+          "label": "Provider queries, coverage, units and checksums",
+          "path": "data/environment/observations.json"
+        },
+        {
+          "href": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
+          "label": "ARTEMIS archive"
+        },
+        {
+          "href": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
+          "label": "OMNI provenance"
+        },
+        {
+          "href": "https://lasp.colorado.edu/tsis/data/tsi-data/",
+          "label": "TSIS data"
+        }
+      ],
+      "location": "docs/assumptions.html#magnetism",
+      "source_ids": [
+        "artemis-plasma",
+        "crust-field",
+        "field-method",
+        "omni",
+        "tsi"
+      ]
+    },
+    {
+      "id": "observations",
+      "title": "Observation streams and provenance",
+      "entries": [
+        {
+          "title": "Operational upstream context · measured quantity and declared policies",
+          "paragraphs": [
+            "Now follows current UTC and reads NOAA SWPC magnetic magnitude/vector in nT and proton speed (km/s), density (cm⁻³) and temperature (K). GSE vectors remain Earth-centred spacecraft observations. Each row retains its source, acquisition time and quality flags. Active selects the provider's operational spacecraft and is not a quality flag. All-zero flags are provisional, nonzero flags are excluded, missing flags are unassessed and absent uncertainties remain null. No propagation, lunar wake, magnetotail, charging or radiation-dose model is inferred. NOAA product documentation · Units, endpoints and policy"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.spaceweather.gov/products/solar-wind",
+              "label": "NOAA product documentation"
+            },
+            {
+              "href": "../data/environment/streams.json",
+              "label": "Units, endpoints and policy",
+              "path": "data/environment/streams.json"
+            }
+          ],
+          "id": "observations:53970425787c",
+          "source_ids": [
+            "noaa-swpc-rtsw"
+          ],
+          "repository_links": [
+            "data/environment/streams.json"
+          ]
+        },
+        {
+          "title": "Freshness, replay and failures · numerical selection rules",
+          "paragraphs": [
+            "Current observation age expires after 900 s, independently of retrieval time. The normalized capture retains two hours while its original full responses remain intact. Browser refresh is every 300 s while visible in Now, with no retry within 60 s; requests have 15 s timeout and 12 MiB size bound. Historical replay selects the newest actual acquisition at or before UTC within [2025-03-14 06:58:00, 07:00:00), with a 10 s field gap and 90 s position gap. A newer flagged sample is unavailable rather than replaced silently. No interpolation or cross-epoch feed mixing occurs. Failed validation or a regressed provider window preserves the last good capture, whose age continues increasing. Sandbox has no observational forcing. These thresholds are interface policies, not physical error bars. Browser adapter and selection · Capture and replay · Failure and integrity checks · Browser/Python parity and UTC checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/observations.mjs",
+              "label": "Browser adapter and selection",
+              "path": "explorer/observations.mjs"
+            },
+            {
+              "href": "../tools/fetch_observations.py",
+              "label": "Capture and replay",
+              "path": "tools/fetch_observations.py"
+            },
+            {
+              "href": "../tools/check_observations.py",
+              "label": "Failure and integrity checks",
+              "path": "tools/check_observations.py"
+            },
+            {
+              "href": "../tools/check_observations.mjs",
+              "label": "Browser/Python parity and UTC checks",
+              "path": "tools/check_observations.mjs"
+            }
+          ],
+          "id": "observations:c8b4051867db",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/observations.mjs",
+            "tools/fetch_observations.py",
+            "tools/check_observations.py",
+            "tools/check_observations.mjs"
+          ]
+        },
+        {
+          "title": "Traceability and validation · FAIR metadata",
+          "paragraphs": [
+            "Exact source queries, observation and retrieval times, native units/frame, source IDs, transform version and code hash, and raw/stored SHA-256 are retained. Browser exports include original response text and normalization code; frozen reference products remain reproducible offline. The source and assumption catalogues and RO-Crate are generated from the existing registers and checked for drift. Unknown rights, coverage or uncertainty are explicit; structured citations do not make every upstream paper machine-readable. A DOI is deferred to a separately chosen release. Metadata contract and release gates · Products and retention · Source records · Assumption records"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "fair.md",
+              "label": "Metadata contract and release gates",
+              "path": "docs/fair.md"
+            },
+            {
+              "href": "observation-streams.md",
+              "label": "Products and retention",
+              "path": "docs/observation-streams.md"
+            },
+            {
+              "href": "../data/metadata/sources.json",
+              "label": "Source records",
+              "path": "data/metadata/sources.json"
+            },
+            {
+              "href": "../data/metadata/assumptions.json",
+              "label": "Assumption records",
+              "path": "data/metadata/assumptions.json"
+            }
+          ],
+          "id": "observations:4b02c767fdd7",
+          "source_ids": [],
+          "repository_links": [
+            "docs/fair.md",
+            "docs/observation-streams.md",
+            "data/metadata/sources.json",
+            "data/metadata/assumptions.json"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.spaceweather.gov/products/solar-wind",
+          "label": "NOAA product documentation"
+        },
+        {
+          "href": "../data/environment/streams.json",
+          "label": "Units, endpoints and policy",
+          "path": "data/environment/streams.json"
+        },
+        {
+          "href": "../explorer/observations.mjs",
+          "label": "Browser adapter and selection",
+          "path": "explorer/observations.mjs"
+        },
+        {
+          "href": "../tools/fetch_observations.py",
+          "label": "Capture and replay",
+          "path": "tools/fetch_observations.py"
+        },
+        {
+          "href": "../tools/check_observations.py",
+          "label": "Failure and integrity checks",
+          "path": "tools/check_observations.py"
+        },
+        {
+          "href": "../tools/check_observations.mjs",
+          "label": "Browser/Python parity and UTC checks",
+          "path": "tools/check_observations.mjs"
+        },
+        {
+          "href": "fair.md",
+          "label": "Metadata contract and release gates",
+          "path": "docs/fair.md"
+        },
+        {
+          "href": "observation-streams.md",
+          "label": "Products and retention",
+          "path": "docs/observation-streams.md"
+        },
+        {
+          "href": "../data/metadata/sources.json",
+          "label": "Source records",
+          "path": "data/metadata/sources.json"
+        },
+        {
+          "href": "../data/metadata/assumptions.json",
+          "label": "Assumption records",
+          "path": "data/metadata/assumptions.json"
+        }
+      ],
+      "location": "docs/assumptions.html#observations",
+      "source_ids": [
+        "noaa-swpc-rtsw"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Checks and future changes",
+      "entries": [],
+      "links": [
+        {
+          "href": "../tools/check.py",
+          "label": "Python checks"
+        },
+        {
+          "href": "../tools/check_sky.mjs",
+          "label": "Sky checks"
+        },
+        {
+          "href": "../tools/check_soil.mjs",
+          "label": "Surface checks"
+        },
+        {
+          "href": "../data/sources.tsv",
+          "label": "Source catalogue"
+        },
+        {
+          "href": "research.md",
+          "label": "Research record"
+        }
+      ],
+      "location": "docs/assumptions.html#verification",
+      "source_ids": []
+    }
+  ],
+  "body_parameters": [
+    {
+      "id": "body:mean_radius",
+      "value": 1737400,
+      "unit": "m",
+      "uncertainty": 100,
+      "source": "body-jpl",
+      "scope": "Volumetric mean.",
+      "source_id": "body-jpl",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/mean_radius"
+      },
+      "uncertainty_status": "Quoted source uncertainty; confidence convention must be checked in the source."
+    },
+    {
+      "id": "body:gm",
+      "value": 4902800118000,
+      "unit": "m3/s2",
+      "source": "gm-de440",
+      "scope": "DE440 lunar GM.",
+      "source_id": "gm-de440",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/gm"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:mass",
+      "value": 7.346e+22,
+      "unit": "kg",
+      "source": "moon-facts",
+      "scope": "Rounded bulk mass.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/mass"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:mean_density",
+      "value": 3344,
+      "unit": "kg/m3",
+      "uncertainty": 1,
+      "source": "body-jpl",
+      "scope": "Whole-body mean.",
+      "source_id": "body-jpl",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/mean_density"
+      },
+      "uncertainty_status": "Quoted source uncertainty; confidence convention must be checked in the source."
+    },
+    {
+      "id": "body:surface_gravity",
+      "value": 1.62,
+      "unit": "m/s2",
+      "source": "moon-facts",
+      "scope": "Rounded surface reference.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/surface_gravity"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:bond_albedo",
+      "value": 0.11,
+      "unit": "1",
+      "source": "moon-facts",
+      "scope": "Whole-body Bond albedo; terrain reflectance varies spatially.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/bond_albedo"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:orbit_semimajor_axis",
+      "value": 384400000,
+      "unit": "m",
+      "source": "moon-facts",
+      "scope": "Mean Earth–Moon orbit.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/orbit_semimajor_axis"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:sidereal_orbit_period",
+      "value": 27.3217,
+      "unit": "d",
+      "source": "moon-facts",
+      "scope": "Mean orbital period relative to the stars.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/sidereal_orbit_period"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    },
+    {
+      "id": "body:synodic_period",
+      "value": 29.53,
+      "unit": "d",
+      "source": "moon-facts",
+      "scope": "Mean phase cycle relative to the Sun.",
+      "source_id": "moon-facts",
+      "provenance": {
+        "path": "data/body.json",
+        "pointer": "/parameters/synodic_period"
+      },
+      "uncertainty": null,
+      "uncertainty_status": "Not specified in the maintained body parameter record."
+    }
+  ],
+  "body_constraints": [
+    {
+      "quantity": "Regolith bulk density",
+      "value": 1500,
+      "uncertainty": 50,
+      "unit": "kg/m3",
+      "scope": "Typical depth average over the upper 0.15 m in the Apollo-era compilation, Table 9.4.",
+      "source": "soil-properties"
+    },
+    {
+      "quantity": "Regolith bulk density",
+      "value": 1660,
+      "uncertainty": 50,
+      "unit": "kg/m3",
+      "scope": "Typical depth average over the upper 0.60 m in the same compilation.",
+      "source": "soil-properties"
+    },
+    {
+      "quantity": "Mean crustal thickness",
+      "range": [
+        34000,
+        43000
+      ],
+      "unit": "m",
+      "scope": "Range across GRAIL inversions with Apollo seismic constraints.",
+      "source": "crust"
+    },
+    {
+      "quantity": "Water ice mass fraction",
+      "value": 0.056,
+      "uncertainty": 0.029,
+      "unit": "kg/kg",
+      "scope": "LCROSS Cabeus ejecta inference at the impact site on 2009-10-09.",
+      "source": "lcross"
+    },
+    {
+      "quantity": "Sunrise argon-40 surface number density",
+      "range": [
+        20000000000,
+        100000000000
+      ],
+      "unit": "m^-3",
+      "scope": "LADEE NMS inferred surface densities at sunrise, range across observations.",
+      "source": "argon"
+    }
+  ]
+}

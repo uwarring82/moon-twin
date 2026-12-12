@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2.0",
+  "case_id": "B002",
+  "title": "March 2025 Earth-occultation contacts at Eagle",
+  "reference_id": "horizons",
+  "comparison_kind": "model_intercomparison",
+  "adapter": "horizons_eclipse_contacts",
+  "manifest": "benchmarks/fixtures/horizons/v1/manifest.json",
+  "datasets": {"Sun": "eclipse-sun", "Earth": "eclipse-earth"},
+  "site": {"latitude_deg": 0.67416, "longitude_east_deg": 23.47314, "height_km": 0},
+  "anchor_utc": "2025-03-14T06:58:51Z",
+  "interval_utc": ["2025-03-14T04:00:00Z", "2025-03-14T10:00:00Z"],
+  "sample_seconds": 30,
+  "subsample_factors": [2, 4],
+  "contacts": ["start", "totalStart", "totalEnd", "end"],
+  "tolerance_s": 60,
+  "published_claim_s": 5,
+  "criteria_note": "60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.",
+  "dataset_role": "legacy_event_new_reference_snapshot",
+  "conventions": {
+    "reference": "Linear zero-crossing interpolation of center separation minus disk radii, using archived airless apparent azimuth/elevation and equatorial angular diameters",
+    "contacts": "External and internal contacts of circular apparent Earth and Sun disks; no atmospheric or topographic limb",
+    "sampling_diagnostic": "60 and 120 s subsamples minus the 30 s contact estimate; a sensitivity, not a rigorous bound or standard uncertainty",
+    "numerical_diagnostic": "Refine the same production-model geometry to a <=1 ms bisection bracket near each rounded contact",
+    "clock_diagnostic": "Read-only replacement of the approximate TT-UTC offset by the frozen historical time table, with all other geometry retained",
+    "scope": "One eclipse at one fixed site; no claim about all events or 1900-2100 coverage"
+  }
+}
