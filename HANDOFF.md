@@ -17,9 +17,10 @@ The live reflector now uses verification contract 2.0.0. Original B008 and the
 previous complete v1 correspondence reproduce from authenticated historical
 sources; live v2 has separate construction and invariant checks. Archived
 reproduction does not validate revised geometry. Frozen retrieval and human
-preparation remain intact. The dated handoff identifies the final review,
-workflow, integration and publication receipt; those completion gates are
-pending at this documentation checkpoint.
+preparation remain intact. The dated handoff records the independent completion
+review and the corrected visitor-documentation links. [PR #22](https://github.com/uwarring82/moon-twin/pull/22)
+holds the commit-pinned final review, complete workflow, history-preserving
+integration and live publication receipt.
 
 ## First surface and artifact fidelity pass — historical checkpoint
 

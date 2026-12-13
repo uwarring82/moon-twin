@@ -7,8 +7,10 @@
 [Reflector revision](../apollo11-lrrr-construction-v2.md) ·
 [Assumptions](../assumptions.html#surface-material-v2)
 
-**PR and integration receipt: PENDING — replace with the dedicated PR and its
-final review/CI/merge/publication receipt after observed completion.**
+**[PR #22 and integration receipt](https://github.com/uwarring82/moon-twin/pull/22)**
+record the exact final reviewed head, complete workflow, merge identity and
+published-byte verification. The rendering checkpoint and independent review
+below identify the implementation separately from the completion fixes.
 
 ## Checkpoints and scope
 
@@ -19,8 +21,10 @@ final review/CI/merge/publication receipt after observed completion.**
 | Starting tree | `5a683a864820efc139e7c90c97cab86cb18a221a` |
 | Final rendering source checkpoint | `8ff3cea3105897b252d07bd6eb3d76e999c3eb51` |
 | Rendering source tree | `e1671854c0ff7018df6ff5eb5cc31e4ff01484c7` |
-| Exact final reviewed head / full CI | Pending final documentation, review and workflow |
-| Final main / merged-main CI / Pages | Pending integration and publication verification |
+| Independently reviewed implementation | `26a403b301549fced7e03ce3dfaa265d9bef07db` |
+| Reviewed implementation tree | `f67805065bd6338e43a45a219a1a727c2c4842a5` |
+| Exact final reviewed head / full CI | Commit-pinned review and receipt in [PR #22](https://github.com/uwarring82/moon-twin/pull/22) |
+| Final main / merged-main CI / Pages | Completion receipt in [PR #22](https://github.com/uwarring82/moon-twin/pull/22) |
 
 The rendering lineage retains `5d2b942` and `d3d8f1d` before `8ff3cea`.
 The starting checkpoint was verified remotely: PR #21 merged, its main workflow
@@ -118,11 +122,33 @@ metrology or photographic adjudication.
 
 All 21 final pairs and actual loaded input hashes are authenticated against
 `8ff3cea`; the six first-pass PNGs and their manifest retain their original bytes.
-The full required workflow on the exact final reviewed head, PR integration,
-merged-main CI/Pages and published-byte checks remain completion gates. Record their observed
-identities in the PR receipt before marking publication complete. Live targets:
+The full required workflow on the exact final reviewed head, history-preserving
+integration, merged-main CI/Pages and published-byte checks are recorded in the
+PR receipt with their observed identities. Live targets:
 [comparison guide](https://uwarring82.github.io/moon-twin/docs/visual-fidelity.html)
 and [higher-Sun reflector](https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-25T18:00:00Z&feature=lrrr).
+
+### Resumed completion review
+
+Two fresh independent agents reviewed implementation head `26a403b` and its
+complete tree above, with no blocking scientific or preservation finding.
+The scientific review reinspected primary construction sources, actual geometry
+and matched images; 23 targeted equipment/construction/material tests passed.
+The preservation review ran 28 photographic/audit/capture tests and reproduced
+the original v1 correspondence from a clean `fb883a5` checkout. It confirmed
+all 26 files under `evals/` unchanged, retained all 21 claims' scientific/search
+content and matched all 35 loaded final-capture inputs to the candidate bytes.
+Both reviews used zero skipped targeted tests. These are independent agent
+reviews, not human metrology or adjudication.
+
+The resumed full local workflow exposed two visitor links that opened raw
+Markdown in the photographic guide. Both now point to the rendered construction
+explanation on GitHub. The existing browser reading-path gate remains intact;
+no renderer, image, claim or frozen-evaluation bytes changed in this correction.
+Generated source/FAIR metadata is refreshed for the documentation changes.
+The first PR workflow run, [49155649769](https://github.com/uwarring82/moon-twin/actions/runs/49155649769),
+retains the original browser failure after its science and publication checks
+passed. The final review and CI receipt identifies the corrected candidate.
 
 Remaining scientific work concerns flight-effective finished dimensions,
 complete pallet/ground datums and calibrated optical/photographic observables.
