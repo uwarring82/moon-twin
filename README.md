@@ -52,7 +52,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 
 ![Measured global lunar relief from LOLA beside the LROC stereo terrain at Tranquility Base. The white cross marks Eagle.](docs/terrain.png)
 
-[Project handoff · 12 December 2026](HANDOFF.md)
+[Project handoff · 13 December 2026](HANDOFF.md)
 
 ## Explore
 
