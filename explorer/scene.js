@@ -3,6 +3,7 @@ import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
+import {surfaceAppearance as appearance,surfaceUV} from './surface-appearance.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -18,7 +19,7 @@ function makeSurface(terrain, ortho, regional, soil) {
     for (let i = 0; i < x.length; i++) {
       const k = j * x.length + i;
       vertices.set([x[i], heights[k], z[j]], k*3);
-      uvs.set([x[i]/.88, -z[j]/.71], k*2);
+      uvs.set(surfaceUV(x[i],z[j]), k*2);
       if (i === x.length - 1 || j === z.length - 1) continue;
       const south = k + x.length;
       indices.set([k, south, k+1, k+1, south, south+1], n);
@@ -31,7 +32,11 @@ function makeSurface(terrain, ortho, regional, soil) {
   geo.setAttribute('normal', new T.BufferAttribute(normals, 3));
   geo.setAttribute('uv', new T.BufferAttribute(uvs, 2));
   soil.wrapS = soil.wrapT = T.MirroredRepeatWrapping;
-  const mat = new T.MeshStandardMaterial({roughness: 1, bumpMap: soil, bumpScale: .008});
+  soil.generateMipmaps=true;
+  soil.minFilter=T.LinearMipmapLinearFilter;
+  soil.magFilter=T.LinearFilter;
+  const mat = new T.MeshStandardMaterial({roughness: 1, bumpMap: soil, bumpScale: appearance.bumpStrength});
+  mat.userData.surfaceAppearance=appearance;
   const imageryEnabled={value:true};
   mat.userData.imageryEnabled=imageryEnabled;
   mat.onBeforeCompile = shader => {
@@ -56,9 +61,16 @@ function makeSurface(terrain, ortho, regional, soil) {
       vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
       float edge = surveyHalf - max(abs(siteXZ.x), abs(siteXZ.y));
       float photographic = texture2D(aerial, uv).r;
-      float broad = texture2D(soil, siteXZ / 27.1).r;
-      float flecks = texture2D(soil, siteXZ / 1.37 + .31).r;
-      float grains = texture2D(soil, siteXZ / vec2(.066, .053)).r;
+      // Subpixel fines contribute to a rough material, not large visible clasts.
+      // A world-space pixel footprint suppresses detail before it can shimmer
+      // in grazing/distant views. Texture mipmaps and anisotropy also filter it.
+      float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
+      float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
+      float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
+      float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
+      float flecks = texture2D(soil, siteXZ / ${appearance.aggregatePeriodM} + .31).r;
+      vec2 cropUV=siteXZ*vec2(1.,-1.)/vec2(${appearance.cropWidthM},${appearance.cropDepthM});
+      float grains = texture2D(soil, cropUV).r;
       vec2 wideUV = (siteXZ - regionCentre) * vec2(1., -1.) / regionSpan + .5;
       // The regional browse mosaic is independently contrast-stretched. Match its median
       // to the close image while retaining its mapped surface markings.
@@ -67,9 +79,12 @@ function makeSurface(terrain, ortho, regional, soil) {
       // The unregistered close-up remains an illustrative material texture.
       // Disable the later orbital photographs when reconstructing an earlier epoch.
       if(!imageryEnabled) grey=.29;
-      diffuseColor.rgb = vec3(1.015, 1., .974) * grey *
-        (.24 + .62*broad + .80*flecks + .70*grains);
-    `);
+      diffuseColor.rgb = vec3(1.015, 1., .974) * grey * ${appearance.meanMultiplier} *
+        (1.+${appearance.broadContrast}*(broad-.5)+${appearance.aggregateContrast}*aggregateWeight*(flecks-.5)+
+          ${appearance.grainContrast}*surfaceDetailWeight*(grains-.5));
+    `).replace('#include <normal_fragment_maps>',`vec3 surfaceBaseNormal=normal;
+      #include <normal_fragment_maps>
+      normal=normalize(mix(surfaceBaseNormal,normal,surfaceDetailWeight));`);
   };
   const mesh = new T.Mesh(geo, mat);
   mesh.receiveShadow = mesh.castShadow = true;
@@ -80,7 +95,7 @@ function addRocks(scene, terrain, soil) {
   let seed = 19690720;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const transform = new T.Object3D(), tint = new T.Color();
-  const material = new T.MeshStandardMaterial({roughness: 1, map: soil, bumpMap: soil, bumpScale: .0018});
+  const material = new T.MeshStandardMaterial({roughness: 1, map: soil, bumpMap: soil, bumpScale: .0006});
   for (let shape = 0; shape < 4; shape++) {
     const geo = new T.IcosahedronGeometry(1, 1);
     const pos = geo.attributes.position;
@@ -98,16 +113,20 @@ function addRocks(scene, terrain, soil) {
       geo.attributes.normal.setXYZ(i,normal.x,normal.y,normal.z);
     }
     const mesh = new T.InstancedMesh(geo, material, 1100);
+    mesh.name='illustrative-rocks-'+shape;
+    mesh.userData.evidence='Seeded display population; no measured rock catalogue or grain-size distribution';
     for (let i = 0; i < mesh.count; i++) {
       const reach = i < 500 ? 33 : terrain.half;
       const x = (2*random()-1)*reach, z = (2*random()-1)*reach;
-      const r = .012 + (reach < 40 ? .14 : .34)*random()**3;
-      transform.scale.set(r*(1+.8*random()), r*(.4+.5*random()), r);
+      // Sparse larger clasts sit in a much finer matrix. This seeded size
+      // recipe is an illustration, not a sample-derived abundance model.
+      const r = (reach < 40 ? .004 : .008) + (reach < 40 ? .11 : .30)*random()**5;
+      transform.scale.set(r*(1+.8*random()), r*(.35+.4*random()), r);
       transform.rotation.set(.5*random(), 2*Math.PI*random(), .4*random());
-      transform.position.set(x, terrain.ground(x,z) - r*.15, z);
+      transform.position.set(x, terrain.ground(x,z) - r*.25, z);
       transform.updateMatrix();
       mesh.setMatrixAt(i, transform.matrix);
-      const g = .26 + .41*random();
+      const g = .30 + .18*random();
       mesh.setColorAt(i, tint.setRGB(g, g*.986, g*.964));
     }
     mesh.receiveShadow = mesh.castShadow = true;
@@ -357,6 +376,17 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   }
   function resize(w,h) {
     renderer.setSize(w,h,false);
+    // Keep the original shadow coverage and acne/contact bias. Larger desktop
+    // views gain detail without quadrupling the mobile depth-map allocation.
+    const coarsePointer=window.matchMedia?.('(pointer: coarse)')?.matches;
+    const shadowSize=Math.min(w<700||coarsePointer?2048:4096,renderer.capabilities.maxTextureSize);
+    if(sun.shadow.mapSize.x!==shadowSize) {
+      sun.shadow.mapSize.setScalar(shadowSize);
+      sun.shadow.map?.dispose();
+      sun.shadow.map=null;
+      evidenceChanged=true;
+    }
+    canvas.dataset.shadowMapSize=String(shadowSize);
     camera.aspect = w/h;
     // Keep the full landing gear in frame in portrait orientation.
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));

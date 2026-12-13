@@ -2,6 +2,23 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Surface and artifact fidelity
+
+The [visual comparison](docs/visual-fidelity.html) and
+[dated handoff](docs/handoffs/2026-12-13-visual-fidelity.md) record the finer
+surface material, smaller representative dust glyphs and engineering-based
+TV/PSEP detail. Physical grain sizes, uncalibrated bump shading and source-defined
+component envelopes are kept distinct. The reflector, flag, mapped locations and
+historical state rules retain their previous geometry and behavior.
+
+Original B008 and retrieval evaluations are reproduced from their immutable Git
+sources, while explicit live-reflector correspondence and current source-hash
+checks cover this revision. The current knowledge graph only refreshes provenance;
+all 21 claims retain their search/scientific fields. No photographic fit or
+retrieval optimization is performed. The pull request records final checks and
+publication; the broader scientific issues remain open. PR #19's merged
+preparation work is preserved without adding human judgments or a new sample.
+
 ## Independently reviewed human-review preparation
 
 [PR #19](https://github.com/uwarring82/moon-twin/pull/19) was independently
@@ -25,8 +42,10 @@ No human review or fresh sample has been claimed. The original lexical baseline,
 18 development fixtures and all frozen v1 materials remain unchanged.
 The [dated preparation handoff](docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md)
 records validation, publication identities and the remaining human actions.
-Its original verification record identifies the authoring head/CI. The
-independent review and merge are recorded above. #1/#11 remain open.
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) was independently reviewed
+and merged at `19ba2b443e23e3d1dc1703e2b1df2927f4e0d7a0`. The visual revision preserves
+its worksheets and sealed-sample preparation and reproduces the worksheets from
+their original frozen corpus. #1/#11 remain open.
 
 ## Independently reviewed Apollo 11 reflector audit
 
@@ -37,8 +56,7 @@ The [dated review and integration handoff](docs/handoffs/2026-12-13-apollo11-lrr
 records exact reviewed/merged identities, source and implementation findings,
 CI/publication evidence and the historical checker's future-skip limitation.
 Production geometry, B008 and frozen retrieval inputs remain unchanged.
-At that audit checkpoint, PR #19 remained separate; #1/#11's unresolved
-objectives remain open.
+PR #19 was separate at that audit checkpoint; #1/#11's unresolved objectives remain open.
 
 ## Apollo 11 reflector parameter/source audit
 
@@ -158,8 +176,9 @@ python3 -B tools/build_knowledge.py --check
 python3 -B tools/check_knowledge.py
 python3 -B tools/check_knowledge_query.py
 python3 -B tools/check_retrieval_evaluation.py
-python3 -B tools/evaluate_retrieval.py --check
-python3 -B tools/build_human_review_packet.py --check
+python3 -B tools/check_frozen_retrieval.py
+python3 -B tools/reproduce_frozen_retrieval.py
+python3 -B tools/reproduce_frozen_retrieval.py --human-review
 python3 -B tools/check_sealed_sample.py
 python3 -B tools/check.py
 python3 -B tools/check_observations.py

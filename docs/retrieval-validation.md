@@ -113,8 +113,18 @@ Use a full Git checkout containing the freeze commit, with Python 3.9+:
 
 ```sh
 python3 -B tools/check_retrieval_evaluation.py
-python3 -B tools/evaluate_retrieval.py --check
+python3 -B tools/reproduce_frozen_retrieval.py
 ```
+
+The reproduction adapter reconstructs the original preregistered corpus from Git
+history and runs the unchanged evaluator in an isolated temporary snapshot.
+It also requires the current frozen questions, adjudication, evaluator, retrieval
+code, development fixtures and reviewed result to match their original bytes.
+This allows maintained source records to be re-pinned after unrelated scientific
+or visual changes without scoring the exposed questions against the live index.
+The old direct evaluator command remains valid at the historical evaluation
+checkout. Missing immutable history fails explicitly.
+
 
 The 25 harness tests use hand-computable toy rankings, temporal boundaries,
 source pointers, missing metadata and tampered freezes. They do not encode a

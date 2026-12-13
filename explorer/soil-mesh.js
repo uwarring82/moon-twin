@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {soilGrid,material} from './regolith.mjs';
+import {surfaceUV} from './surface-appearance.mjs';
 
 const {tile,divisions:n}=soilGrid, step=tile/n;
 const windowSize=128;
@@ -45,8 +46,8 @@ export function makeSoilMesh(scene,terrain,surface,field) {
     shader.fragmentShader='varying float packedSoil;\n'+shader.fragmentShader
       .replace('#include <color_fragment>',`#include <color_fragment>
         float pressed=max(0.,packedSoil), loose=max(0.,-packedSoil);
-        float aggregate=texture2D(soil,siteXZ/vec2(.066,.053)).r;
-        diffuseColor.rgb*=(1.-.14*pressed-.08*loose)*(1.+.72*loose*(aggregate-.5));`)
+        float aggregate=texture2D(soil,cropUV).r;
+        diffuseColor.rgb*=(1.-.14*pressed-.08*loose)*(1.+.24*loose*surfaceDetailWeight*(aggregate-.5));`)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor-=.15*pressed;')
       .replace('#include <normal_fragment_maps>',`vec3 reliefNormal=normal;
         #include <normal_fragment_maps>
@@ -64,7 +65,7 @@ export function makeSoilMesh(scene,terrain,surface,field) {
       base[k]=terrain.surveyGround(x,z);
       const normal=terrain.surveyNormal(x,z);
       slopes[k*2]=normal[0]/normal[1]; slopes[k*2+1]=normal[2]/normal[1];
-      pos.setXYZ(k,x,base[k],z); uv.setXY(k,x/.88,-z/.71);
+      pos.setXYZ(k,x,base[k],z); uv.setXY(k,...surfaceUV(x,z));
     }
     const pack=new T.Float32BufferAttribute(new Float32Array(count),1);
     geo.setAttribute('position',pos.setUsage(T.DynamicDrawUsage));

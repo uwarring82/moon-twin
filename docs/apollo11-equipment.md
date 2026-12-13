@@ -1,6 +1,6 @@
 # Apollo 11 surface equipment
 
-Reconstruction increment · 12 December 2026
+Reconstruction updated · 13 December 2026
 
 The surface explorer adds simplified physical geometry for the lunar television
 camera, laser reflector, passive seismic package and pre-ascent flag. Their
@@ -13,9 +13,9 @@ is the sole numerical input to the geometry generator.
 
 | Object | Quantitative input | Status and remaining choices |
 |---|---|---|
-| Television camera | The Apollo 11 press kit gives a body 10.6 × 6.5 × 3.4 inches; the renderer converts these to 0.26924 × 0.1651 × 0.08636 m. | Nominal flight design. The axis assignment follows its general form; tripod, lens and pointing are illustrative. This is the Westinghouse black-and-white lunar TV camera. |
+| Television camera | Westinghouse fig. 2-2: top/lower-front widths 6.500/3.84 in, front/rear heights 3.44/2.84 in, axial depth 10.62 in. Tapered silver housing with white top, rear strap and underside cable grip. | Nominal camera-family design; camera part 607R962 matches the inventory. Interpolation, tripod, controls and material response remain approximate. Lunar-day lens envelope 1.50 × 1.560 in is a qualified family analogue; the manual/flight part revisions are not reconciled. |
 | Laser Ranging Retroreflector (LRRR) | A 0.46 m square panel carrying a 10 × 10 array of 0.038 m diameter fused-silica corner cubes. | Documented design. The support, height and material response are simplified. A 23.5° westward panel tilt approximates the mean Earth direction at the site's longitude; it is not a fitted alignment. |
-| Passive Seismic Experiment Package (PSEP) | Published lunar photogrammetry gives two 1.866 × 0.328 m panels, with top/bottom edge separations 1.463/1.793 m. The Smithsonian qualification-hardware description gives a 0.23 m diameter, 0.29 m high sensor enclosure. | Photographic reconstruction and a hardware analogue. The panel tilt follows from those dimensions, about 30° from vertical. Antenna height, pallet, blanket outline and exact azimuth remain approximate. |
+| Passive Seismic Experiment Package (PSEP) | Retained photogrammetric wing outlines 1.866 × 0.328 m and edge separations 1.463/1.793 m. EASEP-MT-01 sensor including shroud: 11.75 in diameter × 15.25 in height; central-station assembly envelope 27.37 × 26.75 × 6.87 in. Supported white antenna: 23 × 1.5 in, ground plane 5 in, skirt 2 in. | Nominal preflight components with explicit boundaries; panel inclination remains about 30° from vertical. Antenna pivot/pointing, attachment datums, blanket drape and small features remain display choices. Six panel bays; chosen 30 × 14 cell layout matches the 420-cell count per panel without determining actual wiring. |
 | Flag | Published photogrammetry gives a 1.18 m visible crossbar span, 0.83 m cloth height and 2.17 m above-ground staff. It estimates a roughly 2° westward lean and a crossbar 24° south of east. | A fixed approximate pose. The cloth was bunched, so the visible span is not its unfolded length. Folds, pole thickness and fabric appearance are illustrative. |
 
 The PSEP and flag photogrammetry is the original work of **Vladislav Pustynski
@@ -25,7 +25,12 @@ Their PSEP comparison uses a Smithsonian qualification unit whose deployment
 linkage differs from the lunar configuration. Neither millimetre output digits
 nor agreement with an analogue supplies a complete uncertainty budget.
 
+The [visual comparison](visual-fidelity.html) shows the previous and current renderings at the same camera and UTC. Source-defined component envelopes improve recognizable form; they do not supply a photographic validation or a measured present condition. The reflector and flag geometry remain unchanged in this revision.
+
 Primary and original source links:
+
+- [Westinghouse Apollo Lunar Television Camera Operations Manual](https://apollojournals.org/alsj/a11/a11TVManual.pdf), §2.1.1 (PDF p. 14), figs. 2-2 and 2-7 (PDF pp. 15 and 20).
+- [EASEP-MT-01, 25 April 1969](https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content), tables 2-1, 2-2 and 2-14; §§2-26, 2-28 and 2-59 (PDF pp. 25, 30, 36–37, 84–85).
 
 - [Apollo 11 Press Kit](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf), printed page 77 (PDF page 83), lunar television camera.
 - [ILRS reflector characteristics](https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html) and [JPL's array description](https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/).
@@ -81,7 +86,7 @@ The numerical manifest, artifact history and retained LROC input form a
 reproducible chain into the procedural meshes. Positions use the same
 [single-anchor registration](apollo11-registration.md) as the site plan;
 equipment elevation and local attitude are not independently surveyed.
-Materials, support details, solar-cell grids and flag folds are visual choices.
+Materials, support details, the solar-cell row arrangement and flag folds are visual choices. PSEP shroud/blanket bumpScale coefficients are 0.0006/0.0008, using a deterministic synthetic motif. These uncalibrated shader strengths do not displace vertices or define wrinkle heights; the draped folds are also unmeasured.
 There is no simulated retroreflector efficiency, instrument response, cable
 dynamics or fabric aging.
 

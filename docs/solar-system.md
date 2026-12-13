@@ -16,7 +16,7 @@ For **14 March 2025**, the geometric contacts at Eagle are approximately **04:42
 
 Run `node --test tools/check_sky.mjs` to check the frame, angular sizes, day and night lighting, both eclipse search directions and the four reference contacts offline. The separate barycentric Horizons file below is a geometric TDB snapshot. Its 07:00 TDB epoch corresponds to approximately 06:58:51 UTC.
 
-Run `node benchmarks/run.mjs` for the archived five-epoch sky comparison and four-contact comparison. It also measures contact refinement and an isolated TT−UTC substitution. The latter exposes a +5.380269-second convention difference in the shipped clock at the March 2025 epoch, but improves some directional residuals and worsens others. Frame and observer corrections need to be isolated before a production correction is promoted. The 2030 reference-clock experiment remains unavailable because future leap seconds are unknown. [Benchmark protocol](../benchmarks/README.md) · [Clock source, values and scope](assumptions.html#sky)
+Run `node benchmarks/run.mjs --case B001` and `node benchmarks/run.mjs --case B002` for the archived five-epoch sky comparison and four-contact comparison. It also measures contact refinement and an isolated TT−UTC substitution. The latter exposes a +5.380269-second convention difference in the shipped clock at the March 2025 epoch, but improves some directional residuals and worsens others. Frame and observer corrections need to be isolated before a production correction is promoted. The 2030 reference-clock experiment remains unavailable because future leap seconds are unknown. [Benchmark protocol](../benchmarks/README.md) · [Clock source, values and scope](assumptions.html#sky)
 
 ### What a person would see
 

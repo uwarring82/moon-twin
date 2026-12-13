@@ -2,6 +2,7 @@ import * as T from './vendor/three.module.min.js';
 import {grainPosition,firstContact} from './footsteps.mjs';
 import {makeRegolith} from './regolith.mjs';
 import {makeSoilMesh} from './soil-mesh.js';
+import {packetAppearance} from './surface-appearance.mjs';
 
 export function addTracks(scene,terrain,surface,gravity) {
   const field=makeRegolith(), mesh=makeSoilMesh(scene,terrain,surface,field);
@@ -26,7 +27,7 @@ export function addTracks(scene,terrain,surface,gravity) {
       const gx=x+(random()-.5)*.11+.10*sin, gz=z+(random()-.5)*.11-.10*cos;
       grains.push({x:gx,y:terrain.ground(gx,gz)+.008,z:gz,vx:speed*Math.sin(az),
         vz:-speed*Math.cos(az),vy:(.18+random()*.95)*(scuff?1:.6),
-        r:.0015+.003*random()**2,age:0,kg:impact.airborneKg/count});
+        ...packetAppearance(random()),age:0,kg:impact.airborneKg/count});
     }
     return impact;
   }
@@ -37,14 +38,14 @@ export function addTracks(scene,terrain,surface,gravity) {
     for(const g of grains) {
       const end=g.age+dt, hit=firstContact(g,g.age,end,gravity,terrain.ground);
       if(hit) {
-        mesh.mark(field.deposit(hit[0],hit[2],g.kg,.018+2*g.r));
+        mesh.mark(field.deposit(hit[0],hit[2],g.kg,g.depositRadiusM));
         continue;
       }
       g.age=end;grains[active++]=g;
       if(drawn>=dustLimit) continue;
       const [x,y,z]=grainPosition(g,g.age,gravity);
       transform.position.set(x,y,z);
-      transform.scale.set(g.r*1.25,g.r*.8,g.r);
+      transform.scale.set(g.glyphRadiusM*1.25,g.glyphRadiusM*.8,g.glyphRadiusM);
       transform.rotation.set(g.age*4,g.vx*9,g.vz*5);
       transform.updateMatrix();dust.setMatrixAt(drawn++,transform.matrix);
     }

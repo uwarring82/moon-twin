@@ -41,9 +41,10 @@ Registry candidates are not verified executable adapters. When an interface is u
 Use Node 24 (the CI runtime). The benchmark itself is offline and changes no production parameters:
 
 ```sh
-node benchmarks/run.mjs > /tmp/moon-benchmark.json
+node benchmarks/run.mjs --case B001
 node benchmarks/run.mjs --case B002
-node benchmarks/run.mjs --case B008  # expected exit 2: physical accuracy indeterminate
+node tools/reproduce_frozen_photographic.mjs  # verifies original B008; accuracy stays indeterminate
+node tools/reproduce_frozen_photographic.mjs --all  # original mixed suite
 node --test tools/check_benchmark*.mjs tools/check_horizons.mjs tools/check_model_contacts.mjs
 ```
 
@@ -83,7 +84,7 @@ The first experiment shows mixed improvement under this clock substitution. That
 
 [Interactive comparison](../docs/apollo11-photographic.html) · [Protocol and pre-result amendment](../docs/apollo11-photographic-protocol.md) · [B008 case](cases/B008.json) · [Retained result](results/2026-12-12-apollo11-photo.json). The production model remains at its documented baseline. Three visible panel corners and one separate aperture centre register the uncalibrated photograph; sixteen fixed check IDs are excluded from that fit. Missing points stay missing. Pixel residuals do not establish absolute size, deployed attitude or independent physical accuracy.
 
-The default suite now includes B008 and therefore returns **exit code 2**, even when both legacy model-regression cases pass. `tools/check_benchmarks.mjs` explicitly requests B001/B002 to preserve their original 34-comparison contract. `tools/check_photographic.mjs` separately checks numerical construction, source integrity, production-geometry extraction and scientific-status semantics. A passing software gate never turns B008 into a photographic accuracy pass.
+The default suite includes B008. Its original operator still rejects any changed whole-file production hash, including the unrelated TV/PSEP revisions of 13 December; run the explicit B001/B002 cases for current model comparisons. The archived replay command reconstructs B008’s exact original source from full Git history, reproduces its complete retained case result, and separately compares the live reflector specification, mesh/material/transform buffers and all 100 extracted centres on flat and uneven ground. Its exit code 0 means reproduction and software correspondence succeeded; the scientific result remains **indeterminate**. No B008 input, protocol or result is revised. At the original source checkout the direct default/B008 commands remain valid and return **exit code 2** for indeterminate accuracy. `tools/check_benchmarks.mjs` explicitly requests B001/B002 to preserve their original 34-comparison contract. `tools/check_photographic.mjs` separately checks numerical construction, source integrity, production-geometry extraction and scientific-status semantics. A passing software gate never turns B008 into a photographic accuracy pass.
 
 ## Interface for the live-data workstream
 
