@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Explore Apollo 11's television camera, laser reflector, seismometer and flag, with source dimensions, historical states and explicit reconstruction limits.">
+  <meta name="description" content="Inspect the Hasselblad camera, television camera, laser reflector, seismometer, flag and Eagle in the explorer, with sources and explicit reconstruction limits.">
   <title>Apollo 11 equipment and flag · Moon Twin</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../site.css">
@@ -21,14 +21,34 @@
       <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Equipment and flag</p>
       <p class="kicker">Objects, observations and remaining questions</p>
       <h1>What remained at Tranquility Base</h1>
-      <p class="lede">A television camera, a passive laser reflector, a seismometer and a flag give this small lunar landscape a human and scientific history.</p>
+      <p class="lede">Inspect the cameras, scientific instruments, flag and Eagle descent stage that give this small lunar landscape its human and scientific history.</p>
       <p>The explorer places approximate deployed objects at LROC’s mapped locations. Engineering records and published photogrammetry constrain their principal dimensions. The selected time determines which historical states the evidence supports.</p>
       <a class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T06:00:00Z&amp;feature=psep">Visit the deployed seismometer <span aria-hidden="true">↗</span></a>
       <p class="entry-epoch">21 July 1969, 06:00 UTC · After the EVA, before ascent</p>
+      <p><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=hasselblad">Open the Hasselblad close-up in the explorer</a> · Reference view with no assigned surface position</p>
     </div>
     <div class="reading-layout">
-      <nav class="contents" aria-label="Equipment chapters"><h2>In this guide</h2><ol><li><a href="#instruments">Three instruments</a></li><li><a href="#flag">The flag remained</a></li><li><a href="#evidence">What constrains the shapes</a></li><li><a href="#time">Time and uncertainty</a></li></ol></nav>
+      <nav class="contents" aria-label="Equipment chapters"><h2>In this guide</h2><ol><li><a href="#inspection">Inspect the artifacts</a></li><li><a href="#hasselblad">The Hasselblad camera</a></li><li><a href="#instruments">Three instruments</a></li><li><a href="#flag">The flag remained</a></li><li><a href="#evidence">What constrains the shapes</a></li><li><a href="#time">Time and uncertainty</a></li></ol></nav>
       <div class="chapters">
+        <section class="chapter" id="inspection">
+          <h2>Inspect the artifacts inside the explorer</h2>
+          <p>The <strong>Inspect artifacts</strong> control opens an isolated 3D reference in the same exploration window. Drag to turn it, pinch or scroll to zoom, or use the labeled buttons and keyboard arrows. Return to surface restores the previous viewpoint. Each object has a shareable link:</p>
+          <ul class="scenario-list">
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=hasselblad">Hasselblad lunar-surface camera</a> · schematic body and lens; final location unknown.</li>
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=tv-camera">Television camera and tripod</a> · approximate deployed reconstruction.</li>
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=lrrr">Laser ranging retroreflector</a> · current construction model and its unresolved dimensions.</li>
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=psep">Passive seismic experiment</a> · hardware reference, independent of operation.</li>
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=flag">Apollo 11 flag</a> · standing reference form, independent of its later pose.</li>
+            <li><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;artifact=eagle-descent">Eagle descent stage</a> · the existing NASA-model derivative.</li>
+          </ul>
+          <p>These views use fixed display lighting and fit each object independently to the window. Their displayed sizes cannot be compared. They are available independently of scene UTC; the simulation clock and historical visibility rules continue separately. The mapped instruments use the existing geometry on a flat reference support, and Eagle uses a copy of the scene reconstruction. <strong>Visit mapped location</strong> returns to the landscape without changing its selected time. The Hasselblad has no such action because its final coordinates are unknown.</p>
+        </section>
+        <section class="chapter" id="hasselblad">
+          <h2>The silver Hasselblad Data Camera</h2>
+          <p>The lunar-surface camera was a modified Hasselblad 500EL Data Camera with silver finish, a rear Réseau plate and a Zeiss Biogon 60 mm f/5.6 lens. It is distinct from the black 80 mm cabin Hasselblad and the Westinghouse television camera. Hasselblad records the bodies and lenses as left behind while the film magazines returned. <a href="https://www.hasselblad.com/about/history/hasselblad-in-space/">Manufacturer’s history</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html">NASA-hosted account assembled from 1969 Hasselblad material</a>.</p>
+          <p>The new reference shows the silver body, lower motor drive, lens and exposed rear interface <strong>without a film magazine</strong>. It has schematic proportions in arbitrary display units. The sources identify components and optical specifications; they do not supply dimensioned body geometry or the final discard pose. The 60 mm focal length is not used as a barrel length. The Réseau motif, controls, finishes and lighting are illustrative, with no photographic or optical calibration.</p>
+          <p>No surface position, exact disposal time, damage state or present condition is assigned. This model does not resolve the entire discarded-camera inventory and does not include the returned 16 mm data-acquisition camera. <a href="../data/models/hasselblad/manifest.json">Machine-readable source facts and display choices</a> · <a href="assumptions.html#artifact-inspection">Assumptions and verification</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/hasselblad-reference.md">Technical reference note</a>.</p>
+        </section>
         <section class="chapter" id="instruments">
           <h2>1. Three instruments left on the surface</h2>
           <div class="table-scroll"><table class="site-evidence"><thead><tr><th scope="col">Object</th><th scope="col">Role and reconstruction</th><th scope="col">Explore</th></tr></thead><tbody>

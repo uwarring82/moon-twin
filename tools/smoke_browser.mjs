@@ -6,6 +6,7 @@ import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
+import {checkArtifactInspection} from './inspection_browser_checks.mjs';
 
 // The explicit publication-only route remains separate from the default full
 // regression suite, which still requires a working WebGL 2 renderer.
@@ -646,6 +647,8 @@ async function checkSite() {
   assert(await run('document.documentElement.scrollWidth <= innerWidth'),'mobile equipment view overflows');
   await retainScene('equipment-psep-mobile');
   await metrics(1040,700);
+
+  await checkArtifactInspection({run,visit,until,metrics,command,retainScene,landerImage,pressEscape,assertEquipment});
 
   // Missing geometry evidence must not silently fall back to a known-looking
   // equipment scene. The independently loaded mapped location remains useful.
