@@ -1,0 +1,70 @@
+{
+  "status": "blank-template-not-an-execution-freeze",
+  "registration_url": null,
+  "sample_commitment_sha256": null,
+  "protocol_commit": null,
+  "protocol_sha256": null,
+  "corpus_commit": "be648fe9fa72bb01c9065d66f7423862c3d6f997",
+  "corpus_manifest_sha256": "b64d13d1446881c22549bca24015c790d7b1d4c95320c01d7522ba119634c327",
+  "corpus_index_sha256": "8a16716d1d8b2c34f1eab93ff557c0335ec9e0144cf8ed33ca27cc9e4b12089b",
+  "baseline": {
+    "id": "lexical-c42da410-v1",
+    "commit": "c42da410dd19db5438d82e4f73f0e34fa4517ed5",
+    "file_hashes_record": "evals/retrieval-v1/baseline.json",
+    "file_hashes_record_sha256": null,
+    "invocation": null,
+    "configuration_sha256": null
+  },
+  "variant": {
+    "status": "not-selected-maximum-one",
+    "id": null,
+    "commit": null,
+    "code_file_hashes": {},
+    "configuration_sha256": null,
+    "invocation": null,
+    "development_material_provenance": null
+  },
+  "scorer_and_adapter": {
+    "commit": null,
+    "file_hashes": {},
+    "toy_validation_record": null,
+    "metric_specification": "protocol.md#measures-denominators-and-missing-capability",
+    "source_reference_and_metadata_validation": null,
+    "context_site_handling": null,
+    "unsupported_capabilities": []
+  },
+  "execution": {
+    "evaluator_identity": null,
+    "environment_and_dependencies": null,
+    "limit": 5,
+    "cutoffs": [1, 3, 5],
+    "order": "baseline then at most one frozen variant; cases in sealed-file order",
+    "seed_if_needed": null,
+    "timeout_seconds_per_case": null,
+    "network_access": "disabled",
+    "runs_per_case_per_variant": 1,
+    "retries": 0,
+    "error_policy": "Retain case errors; continue remaining attempts when possible. Global infrastructure failure ends evaluation; publish incomplete outcomes.",
+    "planned_case_count": 14,
+    "output_and_access_log_location": null
+  },
+  "publication_receipt": {
+    "provider": null,
+    "public_url": null,
+    "record_id": null,
+    "commit_sha_if_applicable": null,
+    "provider_published_at_utc": null,
+    "observed_at_utc": null,
+    "observer_identity": null,
+    "retained_receipt_path": null,
+    "retained_receipt_sha256": null,
+    "supersedes_public_record": null
+  },
+  "pre_execution_attestations": {
+    "custodian": null,
+    "evaluator": null,
+    "developer_nonaccess_disclosure": null,
+    "verification_of_private_bytes_and_all_code_corpus_hashes": null,
+    "date_utc": null
+  }
+}
