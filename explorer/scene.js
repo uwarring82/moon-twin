@@ -3,6 +3,7 @@ import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
+import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL} from './surface-appearance.mjs';
 import * as T from './vendor/three.module.min.js';
 
@@ -237,7 +238,7 @@ function seatEagle(model, terrain, foil, complete=false) {
   });
 }
 
-export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmentManifest=null}={}) {
+export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmentManifest=null,hasselbladManifest=null}={}) {
   const renderer = new T.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -275,6 +276,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   const deck=exposedDeck(foil);
   lander.add(eagle.scene, deck);
   scene.add(lander,completeEagle.scene);
+  const inspector=makeArtifactInspector({equipmentManifest,hasselbladManifest,eagleModel:lander});
   const setMarker=makeSiteMarker(scene,terrain);
   let equipment=null;
   if(artifactRegistry && equipmentManifest) {
@@ -342,6 +344,10 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     canvas.dataset.eagleGeometry=geometry;
     lander.visible=geometry==='descent';
     completeEagle.scene.visible=geometry==='landed';
+    // Historical transitions can occur while the reference scene is drawn.
+    // Keep their shadow invalidation until the next surface render.
+    evidenceChanged ||= landerChanged;
+    if(inspector.draw(renderer)) return;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
     const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
@@ -385,6 +391,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   }
   function resize(w,h) {
     renderer.setSize(w,h,false);
+    inspector.resize(w,h);
     // Keep the original shadow coverage and acne/contact bias. Larger desktop
     // views gain detail without quadrupling the mobile depth-map allocation.
     const coarsePointer=window.matchMedia?.('(pointer: coarse)')?.matches;
@@ -401,5 +408,5 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, setEvidence, setReferencePoint, setArtifactStates, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

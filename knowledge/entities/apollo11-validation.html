@@ -9,7 +9,7 @@
 <nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/apollo11.html">Apollo 11</a></nav></header>
 <main id="main" class="reading-page knowledge"><h1>Apollo 11 model comparisons</h1><p>Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy.</p><p>This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
 <p><a href="apollo11-validation.json">Structured records</a> · <a href="apollo11-validation.md" download>Markdown download</a></p>
-<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:5cb42fec537577b526edbd98bd3442f84d73345a4849929d46204556d4dabbef</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
 <nav aria-label="Claims"><a href="#a11-b002-original-60s-gate">B002 preserves its original 60-second gate</a> <a href="#a11-b002-physical-accuracy-unknown">Eclipse intercomparison leaves physical accuracy unknown</a> <a href="#a11-b002-separate-5s-gate">The tighter 5-second checks are separate</a> <a href="#a11-b008-conditional-diagnostic">B008 is a conditional photographic diagnostic</a></nav>
 <section id="a11-b002-original-60s-gate"><h2>B002 preserves its original 60-second gate</h2><p>B002 retains the original predeclared 60-second primary tolerance for the four March 2025 eclipse contacts at Eagle. Its historical baseline is preserved; this tolerance is not a statistical uncertainty.</p>
 <p><strong>computed</strong> · model-intercomparison</p>
@@ -18,11 +18,11 @@
 <p>Uncertainty: <strong>unknown</strong>. A pass threshold is not a standard uncertainty or a general physical accuracy estimate.</p>
 <h3>Limitations</h3><ul><li>Do not rewrite the original criterion when reporting a tighter subsequent check.</li><li>The scope does not cover every eclipse or every lunar location.</li></ul>
 <h3>Evidence records</h3><div class="evidence">
-<div id="a11-b002-original-60s-gate-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/criteria_note</code></p>
+<div id="a11-b002-original-60s-gate-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/criteria_note</code></p>
 <blockquote>60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667</code></details></div>
-<div id="a11-b002-original-60s-gate-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/conventions/scope</code></p>
+<div id="a11-b002-original-60s-gate-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/conventions/scope</code></p>
 <blockquote>One eclipse at one fixed site; no claim about all events or 1900-2100 coverage</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667</code></details></div>
@@ -34,15 +34,15 @@
 <p>Uncertainty: <strong>unknown</strong>. Unknown uncertainty and covariance remain unknown rather than being replaced by zero or a tolerance.</p>
 <h3>Limitations</h3><ul><li>An inter-model residual is not automatically an error relative to nature.</li><li>Shared development ancestry prevents treating the references as independent observations.</li></ul>
 <h3>Evidence records</h3><div class="evidence">
-<div id="a11-b002-physical-accuracy-unknown-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/1/physical_accuracy_missing_reason</code></p>
+<div id="a11-b002-physical-accuracy-unknown-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/1/physical_accuracy_missing_reason</code></p>
 <blockquote>This compares approximate geometric models and interpolated ephemerides with shared JPL ancestry. Reference/model uncertainties and their covariance are unquantified; no measured irradiance curve or full physical error budget is available.</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
-<div id="a11-b002-physical-accuracy-unknown-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/1/reference_ancestry</code></p>
+<div id="a11-b002-physical-accuracy-unknown-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/data/validation/plan.json">data/validation/plan.json</a><br>json-pointer: <code>/layers/1/reference_ancestry</code></p>
 <blockquote>Horizons and Astronomy Engine have related JPL comparison ancestry; separate implementations and acquisitions do not establish statistically independent errors.</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
-<div id="a11-b002-physical-accuracy-unknown-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/conventions/scope</code></p>
+<div id="a11-b002-physical-accuracy-unknown-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/conventions/scope</code></p>
 <blockquote>One eclipse at one fixed site; no claim about all events or 1900-2100 coverage</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667</code></details></div>
@@ -54,15 +54,15 @@
 <p>Uncertainty: <strong>unknown</strong>. Neither contact tolerance nor the peak tolerance is a statistical uncertainty.</p>
 <h3>Limitations</h3><ul><li>Separately acquired series can share the same model ancestry.</li><li>Agreement at the archived event does not establish accuracy at arbitrary times or sites.</li></ul>
 <h3>Evidence records</h3><div class="evidence">
-<div id="a11-b002-separate-5s-gate-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/criteria_note</code></p>
+<div id="a11-b002-separate-5s-gate-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B002.json">benchmarks/cases/B002.json</a><br>json-pointer: <code>/criteria_note</code></p>
 <blockquote>60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667</code></details></div>
-<div id="a11-b002-separate-5s-gate-evidence-2"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/README.md">benchmarks/README.md</a><br>text: <code>(whole text)</code></p>
+<div id="a11-b002-separate-5s-gate-evidence-2"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/README.md">benchmarks/README.md</a><br>text: <code>(whole text)</code></p>
 <blockquote>| B002 `published_claim` | 5 s | Separately assesses the tighter documented contact claim against the same 30 s series |</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65</code></details></div>
-<div id="a11-b002-separate-5s-gate-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/README.md">benchmarks/README.md</a><br>text: <code>(whole text)</code></p>
+<div id="a11-b002-separate-5s-gate-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/README.md">benchmarks/README.md</a><br>text: <code>(whole text)</code></p>
 <blockquote>Both captures use the same Horizons solution and are related model evidence, not independent observations.</blockquote>
 <p>Underlying sources: <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">horizons</a></p>
 <details><summary>Byte identity</summary><code>52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65</code></details></div>
@@ -74,18 +74,18 @@
 <p>Uncertainty: <strong>unknown</strong>. Manual picking, film/scan/lens distortion, aperture depth and common calibration covariance are unquantified.</p>
 <h3>Limitations</h3><ul><li>Features excluded from a fit are not automatically an independent observational dataset.</li><li>Missing selected observations remain missing.</li><li>Successful execution of the machinery does not assign a physical pass verdict.</li></ul>
 <h3>Evidence records</h3><div class="evidence">
-<div id="a11-b008-conditional-diagnostic-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/check_selection/role</code></p>
+<div id="a11-b008-conditional-diagnostic-evidence-1"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/check_selection/role</code></p>
 <blockquote>same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs</blockquote>
 <p>Underlying sources: <a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&amp;mission=AS11&amp;roll=40">a11-photo-5952-jsc</a></p>
 <details><summary>Byte identity</summary><code>2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609</code></details></div>
-<div id="a11-b008-conditional-diagnostic-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/scope_limits/0</code></p>
+<div id="a11-b008-conditional-diagnostic-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/scope_limits/0</code></p>
 <blockquote>A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.</blockquote>
 <p>Underlying sources: <a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&amp;mission=AS11&amp;roll=40">a11-photo-5952-jsc</a></p>
 <details><summary>Byte identity</summary><code>2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609</code></details></div>
-<div id="a11-b008-conditional-diagnostic-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/criteria/note</code></p>
+<div id="a11-b008-conditional-diagnostic-evidence-3"><p>documents-implementation: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/criteria/note</code></p>
 <blockquote>Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals.</blockquote>
 <details><summary>Byte identity</summary><code>2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609</code></details></div>
-<div id="a11-b008-conditional-diagnostic-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/independence/same_photo_checks</code></p>
+<div id="a11-b008-conditional-diagnostic-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/bbcd5445a7546c5d5546ee8b00a97f3deb8a6717/benchmarks/cases/B008.json">benchmarks/cases/B008.json</a><br>json-pointer: <code>/independence/same_photo_checks</code></p>
 <blockquote>All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.</blockquote>
 <p>Underlying sources: <a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&amp;mission=AS11&amp;roll=40">a11-photo-5952-jsc</a></p>
 <details><summary>Byte identity</summary><code>2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609</code></details></div>

@@ -56,6 +56,19 @@
           <button data-site="regional" aria-pressed="false"><span>Regional overlook</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
         </div>
       </section>
+      <section class="light-section artifact-choices" aria-label="Artifact close-up views">
+        <h2>Artifacts up close</h2>
+        <p class="gauge-location">Open a model here, then drag to turn it.</p>
+        <div id="artifact-choices" class="choices" role="group" aria-label="Inspect an artifact">
+          <button data-artifact="hasselblad" aria-pressed="false">Hasselblad camera</button>
+          <button data-artifact="tv-camera" aria-pressed="false">TV camera &amp; tripod</button>
+          <button data-artifact="lrrr" aria-pressed="false">Laser reflector</button>
+          <button data-artifact="psep" aria-pressed="false">Seismometer</button>
+          <button data-artifact="flag" aria-pressed="false">Flag</button>
+          <button data-artifact="eagle-descent" aria-pressed="false">Eagle descent stage</button>
+        </div>
+        <p class="gauge-location"><a href="docs/apollo11-equipment.html#inspection">Reference views and their limits</a></p>
+      </section>
       <section class="light-section site-reference" aria-label="Mapped Apollo 11 locations">
         <h2>Equipment &amp; site evidence</h2>
         <label for="site-feature">Visit equipment or a photo station</label>
@@ -104,7 +117,44 @@
     </aside>
     <section class="viewer" aria-label="Interactive lunar surface">
       <div class="stage" id="stage">
+        <div id="inspection-toolbar" class="inspection-toolbar" hidden>
+          <label for="artifact-select">Inspect an artifact
+            <select id="artifact-select">
+              <option value="hasselblad">Hasselblad camera</option>
+              <option value="tv-camera">TV camera &amp; tripod</option>
+              <option value="lrrr">Laser reflector</option>
+              <option value="psep">Seismometer</option>
+              <option value="flag">Flag</option>
+              <option value="eagle-descent">Eagle descent stage</option>
+            </select>
+          </label>
+          <button id="inspection-close">Return to surface</button>
+        </div>
         <canvas id="space" tabindex="0" aria-label="Lunar surface. Drag to look, use W A S D to move or arrow keys to turn."></canvas>
+        <section id="artifact-inspector" class="artifact-inspector" aria-labelledby="inspection-title" hidden>
+          <p class="inspection-kind">Reference view · display lighting · independent of scene UTC</p>
+          <h2 id="inspection-title">Artifact inspection</h2>
+          <p id="inspection-status" role="status"></p>
+          <div class="inspection-controls" role="group" aria-label="Rotate and magnify the reference model">
+            <button data-inspection-orbit="left" aria-label="Rotate model left">←</button>
+            <button data-inspection-orbit="right" aria-label="Rotate model right">→</button>
+            <button data-inspection-orbit="up" aria-label="View model from above">↑</button>
+            <button data-inspection-orbit="down" aria-label="View model from below">↓</button>
+            <button id="inspection-zoom-out" aria-label="Zoom out on model">−</button>
+            <button id="inspection-zoom-in" aria-label="Zoom in on model">+</button>
+            <button id="inspection-reset">Reset view</button>
+          </div>
+          <details id="inspection-details">
+            <summary>About this model &amp; controls</summary>
+            <p id="inspection-description"></p>
+            <p>Drag or use arrow keys to rotate. Pinch, scroll or use + / − to zoom. Escape returns to the surface. Each object is fitted independently to the view; displayed sizes cannot be compared. The scene clock runs separately.</p>
+          </details>
+          <div class="inspection-links">
+            <a id="inspection-source" href="docs/apollo11-equipment.html#inspection">Sources &amp; model limits</a>
+            <button id="inspection-visit" hidden>Visit mapped location</button>
+          </div>
+        </section>
+        <button id="artifacts-open" class="artifacts-launch">Inspect artifacts</button>
         <div class="top-tools">
           <div class="modes" role="group" aria-label="Travel mode">
             <button data-mode="walk" aria-pressed="true">Walk</button>
@@ -188,6 +238,8 @@
     <h3>Getting around</h3>
     <p>Drag the scene to look around. Move with WASD, turn or tilt with the arrow keys, and hold Shift to travel faster. On a touchscreen, use the arrows to move. Select a viewpoint to return to its starting position.</p>
     <p>Walk keeps your eye 1.65 m above the surface. In Fly mode, use E and Q or the + and − buttons to change height. The survey map lets you jump to a position.</p>
+    <h3>Inspect the artifacts</h3>
+    <p>Choose Inspect artifacts to turn and magnify the Hasselblad camera, TV camera, reflector, seismometer, flag or Eagle descent stage within this explorer. These isolated reference views use display lighting and are independent of historical UTC. The Hasselblad has schematic proportions and no known final position; its film magazine is omitted because magazines returned to Earth. Visit mapped location returns to the landscape where a mapped position exists. Return to surface restores your previous viewpoint. <a href="docs/apollo11-equipment.html#inspection">Model sources and limits</a>.</p>
     <h3>Soil &amp; exosphere</h3>
     <p>In Sandbox mode, walk to leave bootprints or use Scuff soil to look down and kick grains forward. The tread compresses the soil and pushes loose material to the sides and toe. Kicked grains deposit soil where they land. Marks persist within this page session; they and their ground deformation are hidden in Now and Historical replay. Grains use interaction time, pause outside Sandbox, and do not represent astronaut tracks or events at the selected UTC.</p>
     <p>The gauges beside Observing time sample the ground beneath you in Walk and Fly. The argon gauge is a modeled equivalent surface momentum flux for a stationary ballistic column and an assumed inventory of 10¹⁴ atoms/m². It is not a local pressure measurement. A picopascal (pPa) is one trillionth of a pascal. The UTC clock drives heating, cooling and exchange of an illustrative argon-40 tracer between soil and gas. These models are not calibrated by the solar-wind feed. Replay an eclipse with the instrument open to watch the ground respond.</p>

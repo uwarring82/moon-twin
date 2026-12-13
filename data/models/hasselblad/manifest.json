@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hasselblad",
+  "title": "Apollo 11 Hasselblad Data Camera: unlocated inspection reference",
+  "created": "2026-12-13",
+  "status": "schematic-reference",
+  "generator": "explorer/hasselblad.mjs",
+  "units": "display-relative",
+  "physical_scale_known": false,
+  "position": null,
+  "historical_state": null,
+  "film_magazine_fitted": false,
+  "configuration": "Silver lunar-surface Hasselblad Data Camera (HDC) body with a Biogon lens and exposed rear magazine interface. This is a reference configuration, not a reconstructed discard pose or condition.",
+  "scope": "Only the non-geographic artifact inspector uses this schematic. It is not inserted into the surface, artifact-history registry, site map, photographic diagnostic or physical simulation.",
+  "source_policy": "Original procedural geometry. Source photographs informed component relationships; no photograph, logo, drawing or mesh is copied into the display. Numerical optical specifications are retained as facts, not converted into physical mesh dimensions.",
+  "sources": [
+    {
+      "id": "hasselblad-manufacturer-history",
+      "url": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
+      "title": "Hasselblad in Space",
+      "kind": "manufacturer-history",
+      "locator": "Hasselblad on the Moon: silver HDC and Biogon 60 mm f/5.6; separate black cabin HEC; film-magazine return",
+      "accessed": "2026-12-13",
+      "used_for": "Camera identity, finish, lens specification, distinct cabin camera, and body/lens versus magazine disposition. No body dimensions or final position are supplied."
+    },
+    {
+      "id": "alsj-hasselblad-1969-media",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+      "title": "Apollo-11 Hasselblad Cameras, Phill Parker",
+      "kind": "nasa-hosted-transcription-of-manufacturer-material",
+      "locator": "Introductory camera inventory and numbered Data Camera differences (1), (2), (3); rear Réseau image",
+      "accessed": "2026-12-13",
+      "used_for": "1969 manufacturer media supports silver finish, rear Réseau plate, Biogon lens and detachable magazines. The author identifies the original media as supplied by Viktor Hasselblad in 1969; this is not a manufacturing drawing or as-flown survey."
+    },
+    {
+      "id": "retained-apollo11-inventory-audit",
+      "path": "data/engineering/apollo11/registry.json",
+      "locator": "equip-stowage-apollo11: hasselblad-offload; inventory group still-cameras",
+      "kind": "retained-mission-inventory-audit",
+      "used_for": "Body/lens offload and magazine-return crosswalk; the existing audit still leaves body/count reconciliation and final coordinates unresolved. No new history interval or location is inferred."
+    }
+  ],
+  "visual_references": [
+    {
+      "url": "https://apollojournals.org/alsj/a11/a11-hass2.jpg",
+      "source_page": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+      "title": "Hasselblad 500 EL Data Camera, side view",
+      "sha256": "15c4a9cb5bf038d5e593b45c1b9db593933186d5ddd7dac810cb38b758e730c9",
+      "byte_length": 21586,
+      "accessed": "2026-12-13",
+      "used_for": "Silver body, lower drive and black lens component relationships; source shows a magazine which this reference deliberately omits because magazines were returned.",
+      "rights_note": "Image carries Phill Parker Archives credit; inspected via ALSJ mirror and not redistributed or used as a model texture. NASA's static image URL returned 404 during this check."
+    },
+    {
+      "url": "https://apollojournals.org/alsj/a11/a11-hass3.jpg",
+      "source_page": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+      "title": "Data Camera rear showing Réseau plate without magazine",
+      "sha256": "7ec2df806ff42a972f8d3c54e538021a557425d5c45996586a5772affe4ef7bb",
+      "byte_length": 24988,
+      "accessed": "2026-12-13",
+      "used_for": "Rear opening, lower drive and visible register pattern. Display window proportions and crosses are schematic and do not implement a calibrated Réseau.",
+      "rights_note": "Image carries Phill Parker Archives credit; inspected via ALSJ mirror and not redistributed or used as a model texture. NASA's static image URL returned 404 during this check."
+    }
+  ],
+  "supported_features": [
+    {
+      "feature": "Lunar-surface camera identity and silver finish",
+      "value": "Hasselblad 500EL Data Camera (HDC)",
+      "source_ids": ["hasselblad-manufacturer-history", "alsj-hasselblad-1969-media"]
+    },
+    {
+      "feature": "Lens optical specification",
+      "value": "Zeiss Biogon, focal length 60 mm, f/5.6",
+      "source_ids": ["hasselblad-manufacturer-history", "alsj-hasselblad-1969-media"],
+      "limitation": "Focal length does not establish lens barrel length, entrance diameter or any mesh scale. No optical image formation is simulated."
+    },
+    {
+      "feature": "Rear Réseau plate and detachable film magazine",
+      "value": "Plate near the film plane; exposed magazines returned to Earth",
+      "source_ids": ["hasselblad-manufacturer-history", "alsj-hasselblad-1969-media", "retained-apollo11-inventory-audit"],
+      "limitation": "The inspected body has no attached film magazine; it does not assert exact post-discard configuration, attitude or damage."
+    }
+  ],
+  "geometry": {
+    "body_width": 1.0,
+    "body_height": 0.94,
+    "body_depth": 0.62,
+    "motor_width": 0.93,
+    "motor_height": 0.34,
+    "motor_depth": 0.86,
+    "lens_radius": 0.34,
+    "lens_length": 0.66,
+    "rear_window_width": 0.67,
+    "rear_window_height": 0.67
+  },
+  "display_choices": [
+    "All geometry values are positive dimensionless ratios in arbitrary display units; the body-width normalization of 1 has no metre interpretation.",
+    "Body proportions, bevels, motor envelope, lens barrel lengths/radii, controls, fasteners, tabs and exact component positions are illustrative interpretations of the linked photographs.",
+    "The rear window and 5 by 5 cross motif are a schematic reference, not the physical 10 mm calibrated Réseau geometry. No measurement tool uses the motif.",
+    "Silver/black colours, metalness, roughness and the opaque lens/register-glass proxies are uncalibrated appearance choices, not measured optical or thermal response.",
+    "The viewer fits and illuminates the model independently of historical UTC; its background, scale and orientation are inspection choices."
+  ],
+  "unresolved": [
+    "Exact as-flown exterior dimensions and manufacturing detail of this body/lens combination.",
+    "Inventory reconciliation of every camera body and accessory; this reference does not resolve the total discarded-camera count.",
+    "The HDC's final surface coordinates, discard time, orientation, damage and subsequent condition.",
+    "Calibrated material appearance and independently registered photographic agreement."
+  ],
+  "exclusions": [
+    "No fitted film magazine, returned film, astronaut, tripod, historical camera pose or invented surface coordinate.",
+    "No conflation with the black 80 mm cabin Hasselblad, Westinghouse television camera, close-up camera or returned 16 mm data-acquisition camera."
+  ],
+  "verification": "tools/check_hasselblad.mjs"
+}
