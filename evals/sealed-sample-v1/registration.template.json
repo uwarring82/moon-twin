@@ -1,0 +1,74 @@
+{
+  "status": "blank-template-not-a-registration",
+  "registration_id": null,
+  "stage": "pending-precollection",
+  "precollection_registration_url": null,
+  "precollection_registration_sha256": null,
+  "protocol_commit": null,
+  "protocol_sha256": null,
+  "sample_schema_sha256": null,
+  "commitment_utility_sha256": null,
+  "roles": {
+    "visitor_group_and_channel": null,
+    "authors_public_ids": [],
+    "adjudicators_public_ids": [],
+    "custodian_public_id": null,
+    "evaluator_public_id": null,
+    "retrieval_developer_public_ids": [],
+    "role_acceptance_record": null,
+    "overlaps_and_prior_exposure": null
+  },
+  "recruitment": {
+    "language": "English",
+    "opens_at_utc": null,
+    "closes_at_utc": null,
+    "maximum_days": 14,
+    "maximum_submissions": 30,
+    "maximum_selected_per_author": 2,
+    "selection": "First eligible submissions in receipt order within each stratum; stop at filled quotas or recruitment limit.",
+    "target_counts": {
+      "evidence-bearing": 8,
+      "unavailable-evidence": 3,
+      "missing-context": 3
+    },
+    "scope_and_eligibility": null,
+    "consent_and_redaction_procedure": null
+  },
+  "corpus": {
+    "repository": "uwarring82/moon-twin",
+    "commit": "be648fe9fa72bb01c9065d66f7423862c3d6f997",
+    "index_path": "knowledge/search-index.json",
+    "index_sha256": "8a16716d1d8b2c34f1eab93ff557c0335ec9e0144cf8ed33ca27cc9e4b12089b",
+    "manifest_path": "knowledge/manifest.json",
+    "manifest_sha256": "b64d13d1446881c22549bca24015c790d7b1d4c95320c01d7522ba119634c327",
+    "source_dependency_rule": "Retain and verify all knowledge/manifest.json inputs at this commit. No additional source enters the retrieval corpus."
+  },
+  "private_log_hashes_at_seal": {
+    "selection_sha256": null,
+    "independent_adjudication_sha256": null,
+    "consent_sha256": null,
+    "access_log_sha256": null
+  },
+  "sample_commitment_file": null,
+  "sample_commitment_sha256": null,
+  "custodian_attestation": {
+    "identity": null,
+    "date_utc": null,
+    "human_authorship_and_pre_output_adjudication": null,
+    "developer_access_and_prior_runs_disclosure": null,
+    "private_storage_and_access_policy": null
+  },
+  "publication_receipt": {
+    "provider": null,
+    "public_url": null,
+    "record_id": null,
+    "commit_sha_if_applicable": null,
+    "provider_published_at_utc": null,
+    "observed_at_utc": null,
+    "observer_identity": null,
+    "retained_receipt_path": null,
+    "retained_receipt_sha256": null,
+    "supersedes_public_record": null,
+    "limitations": "Publication chronology is process evidence; neither digest nor Git date proves historical blindness or absence of private runs."
+  }
+}

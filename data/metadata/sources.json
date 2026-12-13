@@ -12,7 +12,7 @@
     },
     {
       "path": "HANDOFF.md",
-      "sha256": "fdf639f1baa2ea4d2236ee0bfdd6d89492320b8335d5301259a3090445b63fd8"
+      "sha256": "ee6d792ccfd203ebdf8faf271b914a37261476d598b80396efb9ad44a2ab080c"
     },
     {
       "path": "README.md",
@@ -447,6 +447,10 @@
       "sha256": "5a93aa8f623664097be1f55ab3a3af8b994baa7beaaa198e32161d897dfc67f3"
     },
     {
+      "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+      "sha256": "ffdd6d497b300b83fc8c178e1cb4cc80073b39820a9962afe98df7e7e4b9be04"
+    },
+    {
       "path": "docs/handoffs/2026-12-13-retrieval-review.md",
       "sha256": "bcb86af407e034b29e88b712423cfbaea67c43093add2e5f7572d69ddae4dbac"
     },
@@ -667,6 +671,10 @@
       "sha256": "41a5e2a6cb51596fbcfe03a266438c7e43ea0604b1a05e3971930eb0e295bffe"
     },
     {
+      "path": "tools/build_human_review_packet.py",
+      "sha256": "22098b8a7f59e408fad26f95435dc5f77254790e89c818606346a97617ccbda1"
+    },
+    {
       "path": "tools/build_weather_demo.py",
       "sha256": "e14eb0bb73a65012d662a724dd0e392798bf00a584e35e2754c75d0f83672ba0"
     },
@@ -725,6 +733,10 @@
     {
       "path": "tools/prepare_eagle_model.py",
       "sha256": "8c1e559e56fdd7500927f8da1d11fb11245566b9b6ff36dc53a7247ec0954a75"
+    },
+    {
+      "path": "tools/sealed_sample.py",
+      "sha256": "4725961285cf3174af966a58341e9cb1939682c90a9bc5f29d089b18ab40c0e8"
     },
     {
       "path": "tools/tour-frame.html",
@@ -9432,7 +9444,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 78,
+          "line": 92,
           "url": "https://github.com/uwarring82/moon-twin/issues/11",
           "context": "repository_reference"
         },
@@ -9445,6 +9457,12 @@
         {
           "path": "docs/handoffs/2026-12-12-knowledge-access.md",
           "line": 3,
+          "url": "https://github.com/uwarring82/moon-twin/issues/11",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+          "line": 4,
           "url": "https://github.com/uwarring82/moon-twin/issues/11",
           "context": "repository_reference"
         },
@@ -9582,7 +9600,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 54,
+          "line": 68,
           "url": "https://github.com/uwarring82/moon-twin/pull/16",
           "context": "repository_reference"
         },
@@ -9777,7 +9795,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 54,
+          "line": 68,
           "url": "https://github.com/uwarring82/moon-twin/pull/12",
           "context": "repository_reference"
         },
@@ -10890,7 +10908,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 99,
+          "line": 113,
           "url": "https://github.com/uwarring82/moon-twin/pull/2",
           "context": "repository_reference"
         },
@@ -11396,6 +11414,12 @@
           "context": "repository_reference"
         },
         {
+          "path": "tools/build_human_review_packet.py",
+          "line": 12,
+          "url": "https://github.com/uwarring82/moon-twin",
+          "context": "implementation_reference"
+        },
+        {
           "path": "tools/fetch_observations.py",
           "line": 209,
           "url": "https://github.com/uwarring82/moon-twin",
@@ -11772,7 +11796,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 99,
+          "line": 113,
           "url": "https://github.com/uwarring82/moon-twin/pull/3",
           "context": "repository_reference"
         },
@@ -13797,7 +13821,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 54,
+          "line": 68,
           "url": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313",
           "context": "repository_reference"
         },
@@ -14913,13 +14937,13 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 7,
+          "line": 21,
           "url": "https://github.com/uwarring82/moon-twin/pull/20",
           "context": "repository_reference"
         },
         {
           "path": "HANDOFF.md",
-          "line": 21,
+          "line": 35,
           "url": "https://github.com/uwarring82/moon-twin/pull/20",
           "context": "repository_reference"
         },
@@ -15453,7 +15477,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 54,
+          "line": 68,
           "url": "https://github.com/uwarring82/moon-twin/pull/17",
           "context": "repository_reference"
         },
@@ -15806,7 +15830,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 37,
+          "line": 51,
           "url": "https://github.com/uwarring82/moon-twin/pull/18",
           "context": "repository_reference"
         },
@@ -16460,6 +16484,45 @@
       }
     },
     {
+      "id": "url-aeb6e3b1ce1e134b6b10",
+      "url": "https://github.com/uwarring82/moon-twin/pull/19",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "HANDOFF.md",
+          "line": 16,
+          "url": "https://github.com/uwarring82/moon-twin/pull/19",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+          "line": 5,
+          "url": "https://github.com/uwarring82/moon-twin/pull/19",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+          "line": 83,
+          "url": "https://github.com/uwarring82/moon-twin/pull/19#issuecomment-7675465378",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-af0e0a304d03e817272c",
       "url": "https://commons.wikimedia.org/wiki/File:Buzz_Aldrin_by_Neil_Armstrong.jpg",
       "catalogue_entries": [],
@@ -16522,6 +16585,33 @@
           "path": "data/engineering/apollo11/registry.json",
           "line": 727,
           "url": "https://ntrs.nasa.gov/api/citations/19720013192/downloads/19720013192.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-b077f771f4f802cbe921",
+      "url": "https://github.com/uwarring82/moon-twin/actions/runs/49127806044",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+          "line": 23,
+          "url": "https://github.com/uwarring82/moon-twin/actions/runs/49127806044",
           "context": "repository_reference"
         }
       ],
@@ -16826,7 +16916,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 66,
+          "line": 80,
           "url": "https://github.com/uwarring82/moon-twin/issues/9",
           "context": "repository_reference"
         },
@@ -17654,13 +17744,13 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 99,
+          "line": 113,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
         {
           "path": "HANDOFF.md",
-          "line": 155,
+          "line": 171,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
@@ -18489,6 +18579,33 @@
           "path": "docs/science.md",
           "line": 24,
           "url": "https://pubmed.ncbi.nlm.nih.gov/20966242/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-d1492fb12780946faf05",
+      "url": "https://github.com/uwarring82/moon-twin/actions/runs/49130625436",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md",
+          "line": 77,
+          "url": "https://github.com/uwarring82/moon-twin/actions/runs/49130625436",
           "context": "repository_reference"
         }
       ],

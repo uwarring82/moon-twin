@@ -2,6 +2,20 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Human adjudication and sealed-sample preparation
+
+The [human review packet](evals/human-review-v1/README.md) provides separate
+28-case production and four-case fictional worksheets, with original agent
+expectations and pending human decisions. The [prospective protocol](evals/sealed-sample-v1/README.md)
+prepares 14 visitor-authored questions held privately by a human custodian;
+only blank templates, schemas and fictional commitment tests are present.
+No human review or fresh sample has been claimed. The original lexical baseline,
+18 development fixtures and all frozen v1 materials remain unchanged.
+The [dated preparation handoff](docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md)
+records validation, publication identities and the remaining human actions.
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) requests independent
+review; its verification record identifies the final head/CI. #1/#11 remain open.
+
 ## Independently reviewed Apollo 11 reflector audit
 
 [PR #20](https://github.com/uwarring82/moon-twin/pull/20) was independently
@@ -132,6 +146,8 @@ python3 -B tools/check_knowledge.py
 python3 -B tools/check_knowledge_query.py
 python3 -B tools/check_retrieval_evaluation.py
 python3 -B tools/evaluate_retrieval.py --check
+python3 -B tools/build_human_review_packet.py --check
+python3 -B tools/check_sealed_sample.py
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py
