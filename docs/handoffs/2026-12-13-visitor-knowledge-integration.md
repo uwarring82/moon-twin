@@ -34,7 +34,7 @@ Desktop and phone screenshots were inspected for the fallback, evidence disclosu
 
 ## Independent review of PR #12 and the post-#15 pins
 
-The current PR #12 had already completed its post-#15 update. All **21 claims, 55 evidence records and 17 referenced source IDs** were read, including the surrounding source context. Independent extraction checked the JSON pointers, HTML anchor/text excerpts and whole-file SHA-256 values. All 11 evidence files match their bytes at main `62c2a3e` and PR #16 `d39361e`.
+The current PR #12 had already completed its post-#15 update. All **21 claims, 55 evidence records and 17 referenced source IDs** were read, including the surrounding source context. Independent extraction checked the JSON pointers and verbatim text excerpts and whole-file SHA-256 values. All 11 evidence files match their bytes at main `62c2a3e` and PR #16 `d39361e`.
 
 In particular, PR #15 corrected `docs/model-guide.html`'s Eagle/history account but left the terrain qualification used by `a11-terrain-sampling` intact. The current guide, artifact registry and Eagle/flag claims agree on complete landed geometry, the remaining descent stage, unknown deployment/pose and the distinction between presence and operation.
 
