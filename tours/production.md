@@ -1,6 +1,16 @@
 # Producing the Moon Twin guided tours
 
-The three films follow the camera through the same terrain, sky, Eagle geometry and deformable soil used by the interactive surface explorer. The transcripts provide a written version of the English narration. Each shot has a visitor class, a time range in the film, an observing interval in UTC, an intended view and references for its claims. [Scene and narration data](cues.json) · [Scripts](scripts.md) · [Sources and reuse](../docs/reuse.html)
+The three edition 1.0 films, dated 11 December 2026, follow the camera through an **earlier model snapshot** of the surface explorer. They are preserved at [publication revision 0b936b3](https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4). This identifies the first published archive containing the originals, not a verified rendering checkout. The exact recording time and source revision are unknown. [Recording provenance and original file checksums](recordings.json).
+
+The current explorer additionally includes the complete landed vehicle, mapped equipment and time-dependent flag geometry, with unresolved poses and approximate registration. Visitor bootprints now belong to Sandbox. The lower stage shown after ascent is appropriate for the films’ simulated dates. Current scientific calculations and their limitations are described in the [scientific guide](../docs/model-guide.html); the dated [original review](review.md) remains a record of the earlier edition.
+
+The transcripts provide the original English narration. Each shot has a visitor class, elapsed film time, simulated UTC endpoints, an intended view and references for its claims. Simulated UTC is separate from the edition date and recording time. [Scene and narration data](cues.json) · [Scripts](scripts.md) · [Sources and reuse](../docs/reuse.html)
+
+## Maintaining snapshot identity
+
+Run `python3 tours/build_transcripts.py` to regenerate the three transcript pages, the annotated script and the notices beside the homepage players. `--check` verifies these published texts and caption alignment. The notices use `recordings.json`; the original cue sheet, captions, MP4s and dated review records are preserved. `tools/check_publication.py` checks their retained hashes as well as player notices, links and film streams.
+
+For a new recording, retain the exact source commit, any working-tree changes, capture time, simulated UTC, production commands and output hashes. Put the film edition and model-snapshot identifier visibly in a title card or in-frame label so downloaded/shared copies retain that context. Give revised or annotated media a distinct filename and provenance record linking to the original; retain the originals and their reviews. A new overlay or title card is a derivative, not an update to the identity of edition 1.0. This documentation correction does not alter the original films or add an in-frame notice to them.
 
 | Film | Frame count at 24 fps | Audio duration | Integrated loudness of distributed AAC |
 | --- | ---: | ---: | ---: |
@@ -17,6 +27,8 @@ The 20 s and 40 s shots in *Reading Tranquility Base* share a camera path at the
 Posters use the same camera at 15 s in *A place to put your foot*, 28 s in *When Earth hides the Sun* and 7 s in *Reading Tranquility Base*. The eclipse poster crops the central 800 × 450 pixels of a 1920 × 1080 render. The homepage image is a full 1920 × 1080 view at 6 s in the eclipse tour, or 04:38:48 UTC on 14 March 2025.
 
 ## Rebuild locally
+
+The environment and recipe below describe edition 1.0. Consult the [archived production files](https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4/tours) when investigating that edition. Running the recipe on the current checkout creates a new model recording; the archive alone does not establish a byte-identical rebuild of the original capture.
 
 The distributed files were made using Chrome 158.0.8127.108 with a Metal WebGL renderer, Node 25.9.0, FFmpeg 8.0, Python 3.13, Piper 1.4.2 and ONNX Runtime 1.32.0. The video recorder needs a Chromium browser with WebGL 2 and a WebCodecs H.264 encoder. On Linux, the default executable name is `chromium`. Set `CHROME_BIN` for another installation. The visitor site requires none of the production tools.
 

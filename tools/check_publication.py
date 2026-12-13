@@ -1,5 +1,7 @@
-"""Verify visitor links, research references, video streams and scene-aligned captions offline."""
+"""Verify visitor links, recording provenance, streams and scene-aligned captions offline."""
+import hashlib
 import json
+import re
 import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,19 +12,47 @@ TOURS = ROOT / "tours"
 
 
 class VisitorPage(HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
     def __init__(self, path):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.elements = []
+        self.by_id = {}
+        self.stack = []
+        self.text = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        node = {"tag": tag, "attrs": attrs, "text": [], "links": [],
+                "parent": self.stack[-1] if self.stack else None}
+        self.elements.append(node)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+            self.by_id[attrs["id"]] = node
         for attr in ("href", "src", "poster"):
             if attrs.get(attr):
                 self.links.append(attrs[attr])
+                for ancestor in [*self.stack, node]:
+                    ancestor["links"].append(attrs[attr])
+        if tag not in self.VOID:
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i]["tag"] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, text):
+        self.text.append(text)
+        for node in self.stack:
+            node["text"].append(text)
+
+    def text_at(self, identifier):
+        return words(" ".join(self.by_id[identifier]["text"]))
 
 
 def verify_links():
@@ -38,6 +68,7 @@ def verify_links():
             assert target.is_file() and ROOT in target.parents, (file.name, link)
             if url.fragment and target in pages:
                 assert unquote(url.fragment) in pages[target].ids, (file.name, link)
+    return pages
 
 
 def seconds(vtt):
@@ -47,6 +78,99 @@ def seconds(vtt):
 
 def words(text):
     return " ".join(text.split())
+
+
+def verify_recordings(cues, pages):
+    record = json.loads((TOURS / "recordings.json").read_text(encoding="utf-8"))
+    assert record["schema_version"] == "1.0.0"
+    assert record["status"] == "earlier-model-snapshot"
+    assert (record["edition"], record["edition_date"]) == (cues["version"], cues["date"])
+    # Publication is traceable, but it does not establish a capture time or a
+    # rendering checkout for the retained edition. Keep those unknowns explicit.
+    assert record["recorded_at"] is None and record["model_revision"] is None
+    assert record["missing_provenance"] and record["publication_role"]
+    revision = record["publication_revision"]
+    assert re.fullmatch(r"[0-9a-f]{40}", revision), "publication revision must be pinned"
+    publication = urlsplit(record["publication_url"])
+    assert (publication.scheme, publication.netloc, publication.path) == (
+        "https", "github.com", f"/uwarring82/moon-twin/tree/{revision}"), "publication URL must identify the retained revision"
+
+    def original_bytes(item):
+        path = (TOURS / item["path"]).resolve()
+        assert TOURS in path.parents, item["path"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], (
+            item["path"], "original recording bytes changed; publish and identify a derivative")
+
+    assert record["cue_sheet"]["path"] == "cues.json"
+    original_bytes(record["cue_sheet"])
+    media = {item["id"]: item for item in record["media"]}
+    assert len(media) == len(record["media"]), "duplicate recording identity"
+    assert set(media) == {tour["id"] for tour in cues["tours"]}
+    review = json.loads((TOURS / record["review_record"]).read_text(encoding="utf-8"))
+    home = pages[ROOT / "index.html"]
+    changes = home.text_at("tour-model-changes").lower()
+    assert all(term in changes for term in ("landed", "equipment", "sandbox")), "homepage omits model differences"
+
+    for name, item in media.items():
+        assert item["path"] == name + ".mp4" and item["captions"]["path"] == name + ".vtt"
+        original_bytes(item)
+        original_bytes(item["captions"])
+        reviewed = {sample["sha256"] for sample in review["samples"] if sample["file"] == item["path"]}
+        assert reviewed == {item["sha256"]}, (name, "recording differs from the retained frame review")
+        for file, page, notice_id, prefix in (
+                ("index.html", home, name + "-snapshot", "tours/"),
+                (name + ".html", pages[TOURS / (name + ".html")], "recording-snapshot", "")):
+            matching = [node for node in page.elements if node["tag"] == "video"
+                        and prefix + item["path"] in node["links"]]
+            assert len(matching) == 1, (file, name, "one player per original recording")
+            video = matching[0]
+            descriptions = video["attrs"].get("aria-describedby", "").split()
+            assert notice_id in descriptions, (file, name, "player must name its snapshot notice")
+            assert all(identifier in page.by_id for identifier in descriptions), (file, descriptions)
+            notice = page.by_id[notice_id]
+            assert notice["attrs"].get("data-recording") == name, (file, "notice identifies the wrong recording")
+            assert notice["parent"] is video["parent"], (file, "snapshot notice must accompany its player")
+            siblings = [node for node in page.elements if node["parent"] is video["parent"]]
+            assert abs(siblings.index(notice) - siblings.index(video)) == 1, (file, "snapshot notice must sit beside its player")
+            text = page.text_at(notice_id).lower()
+            assert "earlier model snapshot" in text, (file, "missing earlier-model warning")
+            assert "edition " + record["edition"] in text and record["edition_date"] in text, (file, "film edition/date")
+            assert "recording" in text and ("revision" in text or "checkout" in text), (file, "capture provenance")
+            assert "unknown" in text or "not retained" in text or "not recorded" in text, (file, "missing capture provenance must remain explicit")
+            assert any(revision in link and "github.com/uwarring82/moon-twin/" in link
+                       for link in notice["links"]), (file, "missing pinned original publication link")
+            assert "publication" in text or "archive" in text, (file, "archive must not be presented as a verified rendering revision")
+            if prefix:
+                assert "tour-model-changes" in descriptions, (file, name, "player must name current-model differences")
+                assert f"tours/{name}.html#recording-snapshot" in notice["links"]
+            else:
+                assert all(term in text for term in ("simulated", "utc", "elapsed film time")), (file, "scene time must be distinct from recording time")
+                assert all(term in text for term in ("landed", "equipment", "sandbox")), (file, "model differences")
+                assert "recordings.json" in notice["links"], (file, "machine-readable provenance")
+                assert any(link.startswith("../docs/") for link in notice["links"]), (file, "current model guide")
+    scripts = (TOURS / "scripts.md").read_text(encoding="utf-8").lower()
+    assert "earlier model snapshot" in scripts and revision in scripts, "shot list omits recording snapshot provenance"
+    print("Recording provenance: original cue sheet, 3 films and 3 captions; snapshot notices at all 6 players")
+
+
+def verify_current_guides(pages):
+    # These are current entry points. Dated handoffs and original narration are
+    # historical records and must not be rewritten to satisfy current wording.
+    paths = (ROOT / "index.html", ROOT / "docs/model-guide.html", ROOT / "docs/apollo11.html")
+    for path in paths:
+        text = words(" ".join(pages[path].text)).lower()
+        assert all(term in text for term in ("complete", "landed", "descent", "ascent")), path.name
+    for path in (*paths, ROOT / "surface.html", ROOT / "README.md", ROOT / "HANDOFF.md"):
+        text = (words(" ".join(pages[path].text)) if path in pages
+                else path.read_text(encoding="utf-8")).lower()
+        for obsolete in ("its geometry is currently missing", "unregistered instrument positions",
+                         "matching the available descent-stage geometry", "equipment geometry is not reconstructed"):
+            assert obsolete not in text, (path.name, obsolete)
+    history = pages[ROOT / "docs/model-guide.html"].text_at("history").lower()
+    assert "approximate" in history and "registration" in history, "retain approximate display registration"
+    assert "deployment" in history and "unresolved" in history, "retain unresolved deployment times"
+    assert "proxy" in history and "timing" in history, "retain ascent and timing uncertainty"
+    print("Current guides: complete landed vehicle, post-ascent descent stage and unresolved registration/deployment")
 
 
 def verify_tour(tour):
@@ -84,8 +208,11 @@ def verify_tour(tour):
 
 
 if __name__ == "__main__":
-    verify_links()
-    tours = json.loads((TOURS / "cues.json").read_text())["tours"]
+    pages = verify_links()
+    cues = json.loads((TOURS / "cues.json").read_text())
+    verify_recordings(cues, pages)
+    verify_current_guides(pages)
+    tours = cues["tours"]
     assert sorted(t["duration"] for t in tours) == [30, 100, 300]
     for tour in tours:
         verify_tour(tour)
