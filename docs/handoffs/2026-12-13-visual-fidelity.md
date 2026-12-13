@@ -178,6 +178,12 @@ returns to a byte-identical desktop frame. No physical mobile-device performance
 measurement was made. Baseline capture time and original harness bytes remain
 explicitly unrecorded in the comparison manifest.
 
+The first remote browser run exposed a test-harness wait: it decoded every
+comparison image while lower-page images were still deferred by lazy loading.
+The reading-page check now requests every image before decoding it. The published
+page keeps lazy loading, and the renderer/capture bytes are unchanged. A fresh
+complete workflow is required after this correction.
+
 Exact final-head CI, integration review and publication identities are recorded
 with the pull request.
 

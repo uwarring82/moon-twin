@@ -105,7 +105,11 @@ async function checkReadingPage(name, heading, navigationSelector = 'header nav 
   assert.equal(await run("document.querySelector('main h1')?.textContent"),heading);
   await run(`(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map(image => image.decode()));
+    // Validate every reading-page image, including lazy images below the viewport.
+    // Decoding an image alone does not request a deferred lazy resource.
+    const images = [...document.images];
+    for (const image of images) image.loading = 'eager';
+    await Promise.all(images.map(image => image.decode()));
   })()`);
   // Human reading paths must not silently open unrendered Markdown on Pages.
   // Explicit alternate-format downloads are a separate machine-access path.
