@@ -666,6 +666,11 @@ async function checkSite() {
   await until(() => run("!!document.querySelector('#status[hidden]')"), 'rendered surface');
   const surfaceSampling=await run(`import(${JSON.stringify(new URL('tools/surface_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceSampling())`);
   console.log('Production surface sampler checks: '+JSON.stringify(surfaceSampling));
+  const surfaceRelief=await run(`import(${JSON.stringify(new URL('tools/surface_relief_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceRelief())`);
+  console.log('Production surface relief checks: '+JSON.stringify(surfaceRelief));
+  assert.equal(await run("document.querySelector('#space').dataset.surfaceDetail"),'illustrative-relief-and-fine-clasts');
+  assert.equal(Number(await run("document.querySelector('#space').dataset.surfaceClastCapacity")),3888);
+  assert(Number(await run("document.querySelector('#space').dataset.surfaceClastTriangles"))<100000);
   const label = () => run("document.querySelector('[data-site=eagle] span').textContent");
   const geometry = () => run("document.querySelector('#space').dataset.eagleGeometry");
   assert.equal(await label(), 'Future Eagle landing site');

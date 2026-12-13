@@ -1,9 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import * as T from '../explorer/vendor/three.module.min.js';
-import {packetAppearance,surfaceUV} from '../explorer/surface-appearance.mjs';
+import {packetAppearance,surfaceUV,surfaceRelief} from '../explorer/surface-appearance.mjs';
+import {surfaceClastAppearance} from '../explorer/surface-clasts.mjs';
 import {addTracks} from '../explorer/tracks.js';
 import {soilGrid,material} from '../explorer/regolith.mjs';
+
+test('declared soil detail parameters match the active renderer without claiming measured relief',()=>{
+  const record=JSON.parse(readFileSync(new URL('../data/models/surface-detail-v3.json',import.meta.url)));
+  assert.deepEqual(record.normal_relief.parameters,surfaceRelief);
+  assert.deepEqual(record.fine_fragments.parameters,surfaceClastAppearance);
+  assert.equal(record.normal_relief.physical_height_map,null);
+  assert(record.normal_relief.physical_height_map_missing_reason);
+  assert.equal(record.fine_fragments.casts_individual_shadows,false);
+  assert(record.evidence.every(source=>source.supports&&source.limits));
+});
 
 test('smaller dust glyphs retain the pre-revision transport-kernel radii',()=>{
   const samples=[0,.25,.5,.75,1], expected=[.021,.021375,.0225,.024375,.027];

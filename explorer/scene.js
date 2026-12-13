@@ -3,7 +3,8 @@ import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
-import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL} from './surface-appearance.mjs';
+import {addSurfaceClasts} from './surface-clasts.mjs';
+import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -57,6 +58,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform float surveyHalf;
       uniform bool imageryEnabled;
       ${soilSamplingGLSL}
+      ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       // The north-up image is flipped on upload. North is negative scene Z.
       vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
@@ -66,6 +68,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       // A world-space pixel footprint suppresses detail before it can shimmer
       // in grazing/distant views. Texture mipmaps and anisotropy also filter it.
       float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
+      vec3 mesoRelief=soilReliefAt(siteXZ,surfacePixelM);
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
@@ -86,13 +89,18 @@ function makeSurface(terrain, ortho, regional, soil) {
       if(!imageryEnabled) grey=.29;
       diffuseColor.rgb = vec3(1.015, 1., .974) * grey * ${appearance.meanMultiplier} *
         (1.+${appearance.broadContrast}*(broad-.5)+${appearance.aggregateContrast}*aggregateWeight*(flecks-.5)+
-          ${appearance.grainContrast}*surfaceDetailWeight*(grains-.5));
+          ${appearance.grainContrast}*surfaceDetailWeight*(grains-.5)+${surfaceRelief.albedoContrast}*mesoRelief.x);
     `).replace('#include <normal_fragment_maps>',`vec3 surfaceBaseNormal=normal;
+      // Analytic slopes of an illustrative height field, expressed in world
+      // metres, add to the terrain/footprint slope without moving either mesh.
+      vec3 surfaceWorldNormal=inverseTransformDirection(normal,viewMatrix);
+      normal=normalize(normal-surfaceWorldNormal.y*(viewMatrix*vec4(mesoRelief.y,0.,mesoRelief.z,0.)).xyz);
       // Colour and bump use the same blended height sample. Screen derivatives
       // avoid twelve additional texture reads for forward-difference bump taps.
+      vec3 mesoNormal=normal;
       normal=perturbNormalArb(-vViewPosition,normal,
         bumpScale*vec2(dFdx(grains),dFdy(grains)),faceDirection);
-      normal=normalize(mix(surfaceBaseNormal,normal,surfaceDetailWeight));
+      normal=normalize(mix(mesoNormal,normal,surfaceDetailWeight));
       // surface-detail-normal`);
   };
   const mesh = new T.Mesh(geo, mat);
@@ -266,6 +274,10 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   const [{addTracks},body]=await Promise.all([import('./tracks.js'),
     new T.FileLoader().setResponseType('json').loadAsync(new URL('../data/body.json',import.meta.url).href)]);
   const tracks=addTracks(scene,terrain,surface,body.parameters.surface_gravity.value);
+  const surfaceClasts=addSurfaceClasts(scene,terrain);
+  canvas.dataset.surfaceDetail='illustrative-relief-and-fine-clasts';
+  canvas.dataset.surfaceClastCapacity=String(surfaceClasts.stats.fragments);
+  canvas.dataset.surfaceClastTriangles=String(surfaceClasts.stats.triangles);
   addRocks(scene, terrain, soil);
   seatEagle(eagle.scene, terrain, foil);
   seatEagle(completeEagle.scene, terrain, foil, true);
@@ -357,6 +369,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     earthColor.lerp(eclipseTint,sky.refracted/Math.max(1e-14,sky.earthlight+sky.refracted));
     // Keep the depth map while the shadow direction moves less than ~0.08 degrees.
     const soilChanged=tracks.prepare(view);
+    surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
+    canvas.dataset.surfaceClastsVisible=String(surfaceClasts.stats.visible);
     const refresh = evidenceChanged || landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
       Math.hypot(view.x-shadowCenter.x,view.z-shadowCenter.y)>span*.25 ||
       Math.hypot(ray[0]-lastRay[0],ray[1]-lastRay[1],ray[2]-lastRay[2])>.0014;
@@ -385,6 +399,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   }
   function resize(w,h) {
     renderer.setSize(w,h,false);
+    surfaceClasts.setViewport(h*renderer.getPixelRatio());
     // Keep the original shadow coverage and acne/contact bias. Larger desktop
     // views gain detail without quadrupling the mobile depth-map allocation.
     const coarsePointer=window.matchMedia?.('(pointer: coarse)')?.matches;

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "model_revision": "surface-detail-v3",
+  "created": "2026-12-13",
+  "baseline_commit": "97516eecb3ff67b8bc360b949af0e7eab585da8c",
+  "scope": "Evidence-informed illustrative normal relief and sparse embedded fragments. No measured microtopography, site clast census, photometric calibration or contact/transport change.",
+  "implementation": [
+    "explorer/surface-appearance.mjs",
+    "explorer/surface-clasts.mjs",
+    "explorer/scene.js"
+  ],
+  "evidence": [
+    {
+      "title": "Lunar-Surface Closeup Stereoscopic Photography on the Sea of Tranquility (Apollo 11 Landing Site)",
+      "authors": "Greenwood, Jones, Heiken, Bender and Hill",
+      "publication": "NASA TM X-58077, December 1971",
+      "url": "https://ntrs.nasa.gov/citations/19720005716",
+      "download_url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true",
+      "inspected": "2026-12-13",
+      "sha256": "e0b850c1f7f5570064d10e9a592d201b2c4aa1aba883670eb39ffbb7b0e17d4c",
+      "byte_length": 4555431,
+      "locators": "Printed pp. 2–3; PDF pp. 4–5",
+      "retention": "Remote primary PDF inspected and hashed; no local PDF is published in this revision.",
+      "supports": "Fine, smoother soil matrix with partly buried fragments up to about 1 cm in generally undisturbed examples; disturbed examples contain aggregates up to about 2.5 cm. The ALSCC field is 72 by 82.8 mm with about 85 micrometre resolution.",
+      "limits": "Selected closeups are not an areal inventory. Exact photo locations are uncertain. The full ALSCC field does not re-register the inherited 66 by 53 mm display crop."
+    },
+    {
+      "title": "Grain-size Distribution of Apollo 11 Soil 10084",
+      "publication": "Basu, Wentworth and McKay, LPSC XXXI abstract 1306, 2000",
+      "url": "https://ntrs.nasa.gov/citations/20000081451",
+      "supports": "The 0.99 g submillimetre sample fraction has a 51 micrometre phi-equivalent mean and 14.2 percent below 10 micrometres.",
+      "limits": "Sample-specific fines do not set a surface clast population. The renderer does not enlarge these grains."
+    }
+  ],
+  "normal_relief": {
+    "status": "illustrative",
+    "parameters": {
+      "bands": [
+        {
+          "periodM": 0.18,
+          "heightM": 0.0015,
+          "rotation": 0.43
+        },
+        {
+          "periodM": 0.047,
+          "heightM": 0.0011,
+          "rotation": 1.17
+        },
+        {
+          "periodM": 0.011,
+          "heightM": 0.00022,
+          "rotation": 2.41
+        },
+        {
+          "periodM": 0.0024,
+          "heightM": 0.000045,
+          "rotation": 0.86
+        }
+      ],
+      "fadeStartFraction": 0.1,
+      "fadeEndFraction": 0.42,
+      "albedoContrast": 0.075
+    },
+    "units": {
+      "periodM": "m; rotated noise-cell interval, not a measured wavelength or particle diameter",
+      "heightM": "m; virtual profile coefficient used only to compute shading slopes, not mesh displacement",
+      "rotation": "radians",
+      "fadeStartFraction": "screen pixel footprint / periodM",
+      "fadeEndFraction": "screen pixel footprint / periodM",
+      "albedoContrast": "dimensionless"
+    },
+    "profile": "0.65 n + 0.35 n^2 for signed quintic-interpolated value noise n; analytic gradients, fixed world-coordinate integer hash. Four independently rotated bands. Detail is omitted when fully unresolved.",
+    "physical_height_map": null,
+    "physical_height_map_missing_reason": "No calibrated microtopography was fitted. The normal relief leaves survey heights, silhouettes and contact mechanics unchanged."
+  },
+  "fine_fragments": {
+    "status": "illustrative",
+    "parameters": {
+      "cellM": 1,
+      "cellsAcross": 9,
+      "fragmentsPerCell": 48,
+      "commonRadiusM": [
+        0.001,
+        0.0045
+      ],
+      "uncommonRadiusM": [
+        0.0045,
+        0.0075
+      ],
+      "uncommonFraction": 0.04,
+      "rangeFadeStartM": 2.5,
+      "rangeFadeEndM": 3.5,
+      "pixelFadeStart": 0.7,
+      "pixelFadeEnd": 1.7,
+      "burialFraction": 0.3,
+      "normalSampleM": 0.004
+    },
+    "units": {
+      "cellM": "m",
+      "cellsAcross": "cells",
+      "fragmentsPerCell": "fragments per square metre for the adopted 1 m cells",
+      "commonRadiusM": "m; nominal pre-shape/pre-aspect radius",
+      "uncommonRadiusM": "m; nominal pre-shape/pre-aspect radius",
+      "uncommonFraction": "fraction",
+      "rangeFadeStartM": "m; Euclidean camera-to-fragment distance",
+      "rangeFadeEndM": "m",
+      "pixelFadeStart": "drawing-buffer pixels of projected bounding diameter",
+      "pixelFadeEnd": "drawing-buffer pixels",
+      "burialFraction": "fraction of vertical instance scale",
+      "normalSampleM": "m; half-step for ground-slope sampling"
+    },
+    "shape": "One 20-triangle irregular icosahedral fragment, varied yaw and axis scales; world-address seeded instances, centres partly buried.",
+    "axis_scale_multipliers": {
+      "x": [
+        0.85,
+        1.35
+      ],
+      "y": [
+        0.4,
+        0.75
+      ],
+      "z": [
+        0.8,
+        1.15
+      ]
+    },
+    "linear_grey": [
+      0.26,
+      0.41
+    ],
+    "relative_rgb": [
+      1.015,
+      1,
+      0.974
+    ],
+    "roughness": 1,
+    "maximum_instances": 3888,
+    "maximum_triangles": 77760,
+    "casts_individual_shadows": false,
+    "receives_existing_scene_shadows": true,
+    "shadow_limit": "The existing scene shadow map and 18 mm normal bias do not resolve these fragments. No individual clast cast shadows or contact-occlusion model is added.",
+    "sandbox": "Reseats on the existing deformed surface without changing the field or carried/deposited mass. Fragment collisions and displacement by boots are not simulated."
+  },
+  "preserved": [
+    "Inherited crop scale and four-sample texture blend",
+    "Survey ground and normals",
+    "Existing larger rock population",
+    "Footprint and dust transport mechanics",
+    "Artifact geometry and history",
+    "Ephemerides and thermal model",
+    "Frozen evaluations, human-review preparation and all prior visual evidence"
+  ],
+  "verification": [
+    "tools/check_surface_clasts.mjs",
+    "tools/check_surface_appearance.mjs",
+    "tools/surface_relief_render_checks.mjs",
+    "tools/surface_render_checks.mjs",
+    "tools/smoke_browser.mjs",
+    "docs/visuals/2026-12-13-soil/manifest.json"
+  ],
+  "open_calibration": [
+    "Registered surface microtopography and spatial distribution of clasts",
+    "Calibrated reflectance, roughness and coherent grain-scale self-shadowing",
+    "Original crop transform and measured texture scale",
+    "Actual-device frame time and thermal/power behavior"
+  ]
+}

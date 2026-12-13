@@ -72,6 +72,11 @@ const shots=[
   {id:'soil-macro',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0]},
   {id:'soil-grazing',width:1280,height:800,camera:[-11.95,7.15,.18,-11.35,6.4,0]},
   {id:'soil-high-sun',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0],utc:'1969-07-25T18:00:00Z'},
+  // Fine-surface pass: portrait use and a cell boundary in the moving clast pool.
+  {id:'soil-mobile',width:390,height:844,camera:[-11.65,6.78,1.65,-11.15,5.75,0]},
+  {id:'soil-close-mobile',width:390,height:844,camera:[-11.95,7.15,.32,-11.65,6.78,0]},
+  {id:'soil-tile-before',width:1280,height:800,camera:[-12.001,7.15,.32,-11.701,6.78,0]},
+  {id:'soil-tile-after',width:1280,height:800,camera:[-11.999,7.15,.32,-11.699,6.78,0]},
   {id:'reflector-sunlit',width:1280,height:800,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
   {id:'reflector-walking',width:1280,height:800,camera:[-3.1,23.1,1.65,-1.606,21.36,.22],utc:'1969-07-25T18:00:00Z'},
   {id:'reflector-mobile',width:390,height:844,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
@@ -127,6 +132,8 @@ try {
   if(process.env.MOON_CHECK_SURFACE_SAMPLING==='1') {
     const checks=await run(`import(${JSON.stringify(new URL('tools/surface_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceSampling())`);
     console.log('Production sampler checks: '+JSON.stringify(checks));
+    const relief=await run(`import(${JSON.stringify(new URL('tools/surface_relief_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceRelief())`);
+    console.log('Production relief checks: '+JSON.stringify(relief));
   }
   for(const shot of shots.filter(shot=>selected.includes(shot.id))) {
     const mobile=shot.mobile??shot.width<500;
