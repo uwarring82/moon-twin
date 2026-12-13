@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+  "title": "Moon Twin reviewed knowledge slice, v0.1",
+  "description": "Claims reference maintained evidence; schema conformance does not validate scientific truth. Additional semantic, exact-locator, source-ID and SHA-256 checks run in build_knowledge.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reviewed_against",
+    "scope",
+    "entities",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "reviewed_against": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "aliases",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_id",
+          "title",
+          "statement",
+          "keywords",
+          "evidence_type",
+          "assessment",
+          "applicability",
+          "uncertainty",
+          "limitations",
+          "evidence",
+          "related_claims"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "entity_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "evidence_type": {
+            "enum": [
+              "observation",
+              "historical-reconstruction",
+              "computed",
+              "illustrative",
+              "project-status"
+            ]
+          },
+          "assessment": {
+            "enum": [
+              "source-linked",
+              "implementation-documented",
+              "model-intercomparison",
+              "accuracy-indeterminate"
+            ]
+          },
+          "applicability": {
+            "type": "object",
+            "required": [
+              "site",
+              "valid_from",
+              "valid_until",
+              "time_basis",
+              "modes",
+              "note"
+            ],
+            "properties": {
+              "site": {
+                "type": "string",
+                "minLength": 1
+              },
+              "valid_from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "valid_until": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "time_basis": {
+                "enum": [
+                  "historical-state",
+                  "observation-coverage",
+                  "model-capability",
+                  "unspecified"
+                ]
+              },
+              "modes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "enum": [
+                    "replay",
+                    "now",
+                    "sandbox"
+                  ]
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "uncertainty": {
+            "type": "object",
+            "required": [
+              "status",
+              "note"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "unknown",
+                  "not-applicable"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "kind",
+                "locator",
+                "sha256",
+                "excerpt",
+                "source_ids",
+                "relation"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "json-pointer",
+                    "html-anchor",
+                    "text"
+                  ]
+                },
+                "locator": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "relation": {
+                  "enum": [
+                    "supports",
+                    "qualifies",
+                    "documents-implementation"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "related_claims": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

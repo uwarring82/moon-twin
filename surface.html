@@ -9,12 +9,36 @@
   <title>Tranquility Base · Moon Twin</title>
   <link rel="stylesheet" href="explorer/surface.css">
 </head>
-<body>
+<body data-scene-state="pending">
+  <a class="skip-link" href="#evidence-summary">Skip to evidence and reading routes</a>
   <header class="masthead">
     <a class="brand" href="index.html"><i class="moon-mark" aria-hidden="true"></i>Moon Twin</a>
     <span class="product">Surface explorer</span>
-    <button class="guide-button" id="sky-open">Sky &amp; time</button>
-    <button class="guide-button" id="guide-open"><span class="info-icon" aria-hidden="true">i</span> Field guide</button>
+    <button class="guide-button" id="sky-open" disabled>Sky &amp; time</button>
+    <details id="scene-evidence" class="scene-evidence">
+      <summary id="evidence-summary">Evidence &amp; access</summary>
+      <div class="evidence-sheet">
+        <h2>What supports the scene</h2>
+        <p id="evidence-context">These evidence classes apply across observing modes. The scene’s selected time will appear here when the explorer is ready.</p>
+        <dl class="evidence-classes">
+          <div data-evidence-class="survey"><dt>Survey-derived terrain</dt><dd>The local 512 m survey has height samples every 2 m; its optional orbital image has 0.5 m pixels. These are modern surveys even when you rewind. Sampling does not establish accuracy. <a href="docs/model-guide.html#terrain">Terrain sources and scale</a>.</dd></div>
+          <div data-evidence-class="reconstruction"><dt>Reconstructed hardware</dt><dd>Eagle and the instruments represent supported historical states. Their shapes and attitudes are approximate; deployment times and later condition have explicit gaps. <a href="docs/apollo11-equipment.html#time">Equipment and time</a> · <a href="docs/assumptions.html#eagle-geometry">Eagle geometry</a>.</dd></div>
+          <div data-evidence-class="calculation"><dt>Calculated quantities</dt><dd>Sky geometry, soil temperature, absorbed sunlight and equivalent argon momentum flux are model outputs. The surface gauges have no local calibration. <a href="docs/model-guide.html#soil">Surface models and limits</a> · <a href="docs/model-guide.html#sky">Sky calculation</a>.</dd></div>
+          <div data-evidence-class="observation"><dt>Dated spacecraft observations</dt><dd>NOAA supplies upstream solar-wind context; ARTEMIS replay uses a bounded spacecraft interval. Their timestamps, coverage and quality do not establish conditions measured at Eagle. <a href="docs/model-guide.html#observations">Observation evidence</a>.</dd></div>
+          <div data-evidence-class="illustration"><dt>Illustrative rocks and materials</dt><dd>Rock shapes and positions are generated. Fine soil detail repeats an unregistered Apollo photograph; surface brightness and finishes are illustrative. <a href="docs/assumptions.html#optics">Appearance assumptions</a>.</dd></div>
+          <div data-evidence-class="sandbox"><dt>Visitor Sandbox marks</dt><dd>Your bootprints, scuffs and dust use interaction time, separately from historical UTC. They are hidden in Now and Historical replay and do not reconstruct astronaut tracks. <a href="docs/assumptions.html#footprints">Experiment assumptions</a>.</dd></div>
+          <div data-evidence-class="unknown"><dt>Unresolved accuracy</dt><dd>Camera poses, detailed deployment attitudes and independent site registration still need evidence. Fine visual detail is not an uncertainty estimate. <a href="docs/model-status.html">State of the model</a>.</dd></div>
+        </dl>
+        <nav class="reading-routes" aria-label="Explore without the 3D renderer">
+          <a href="docs/apollo11-site.html">2D site plan</a>
+          <a href="docs/apollo11-equipment.html">Objects and their history</a>
+          <a href="knowledge/index.html">Claims and evidence</a>
+          <a href="docs/reuse.html">Sources and reuse</a>
+          <a href="tours/first-steps.html">Film and transcript</a>
+        </nav>
+        <button class="guide-button" id="guide-open" disabled><span class="info-icon" aria-hidden="true">i</span> Open the field guide</button>
+      </div>
+    </details>
   </header>
   <main>
     <aside id="panel" aria-label="Site and scene controls">
@@ -123,7 +147,26 @@
         <div class="height-pad" role="group" aria-label="Flight height" hidden>
           <button data-key="KeyE" aria-label="Fly higher">+</button><button data-key="KeyQ" aria-label="Fly lower">−</button>
         </div>
-        <div id="status" role="status">Loading the landing site…</div>
+        <section id="scene-fallback" class="scene-fallback" aria-labelledby="fallback-title">
+          <div class="fallback-copy">
+            <p class="eyebrow">Apollo 11 · reading and evidence</p>
+            <h1 id="fallback-title">Explore Tranquility Base without the 3D view</h1>
+            <p id="status" role="status">The site plan, historical summaries and sources below let you inspect the reconstruction without entering the scene.</p>
+            <nav class="reading-routes" aria-label="Continue without 3D">
+              <a class="primary-route" href="docs/apollo11-site.html">Open the 2D site plan</a>
+              <a href="docs/apollo11-equipment.html">Read the equipment history</a>
+              <a href="docs/model-status.html">See the state of the model</a>
+              <a href="knowledge/index.html">Browse claims and evidence</a>
+              <a href="docs/reuse.html">Inspect sources and reuse</a>
+            </nav>
+            <p>The plan follows LROC’s mapped equipment, EVA routes and photograph stations. It needs JavaScript but no WebGL. The historical guides, evidence menu, transcripts and static reference below also work with JavaScript off.</p>
+            <figure class="fallback-map">
+              <a href="docs/terrain.png"><img src="docs/terrain.png" width="1705" height="720" alt="Static terrain reference: a global LOLA height map locates Apollo 11, and a 512 metre LROC patch shows heights relative to Eagle, marked at the centre. North is up and east is right."></a>
+              <figcaption>Modern terrain reference, independent of the selected scene time. Colors represent height. <a href="docs/model-guide.html#terrain">Sampling, sources and limitations</a> · <a href="data/terrain/grids.json">Grid metadata</a>.</figcaption>
+            </figure>
+            <noscript><p>The 3D explorer needs JavaScript. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
+          </div>
+        </section>
       </div>
       <div class="readouts" aria-label="Camera position">
         <div><span>East of Eagle</span><output id="east">—</output></div>
@@ -158,20 +201,69 @@
   </dialog>
   <script>
     const loadStatus = document.getElementById('status');
+    const fallback = document.getElementById('scene-fallback');
+    const guide = document.getElementById('guide');
+    const guideButton = document.getElementById('guide-open');
+    guideButton.disabled = false;
+    guideButton.onclick = () => guide.showModal();
+    document.getElementById('guide-close').onclick = () => guide.close();
+    guide.addEventListener('click', event => {
+      if (event.target !== guide) return;
+      const box = guide.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) guide.close();
+    });
+    const evidence = document.getElementById('scene-evidence');
+    evidence.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && evidence.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        evidence.open = false;
+        evidence.querySelector('summary').focus();
+      }
+    });
+    document.querySelector('.skip-link').addEventListener('click', () => {
+      evidence.open = true;
+      evidence.querySelector('summary').focus();
+    });
+    function showFallback(message) {
+      const focused = document.activeElement;
+      const focusedSceneControl = focused?.closest('main, #sky-dialog, #sky-open')
+        && !focused.closest('#scene-fallback');
+      document.body.dataset.sceneState = 'unavailable';
+      fallback.hidden = false;
+      loadStatus.textContent = message;
+      loadStatus.hidden = false;
+      document.getElementById('sky-open').disabled = true;
+      const skyDialog = document.getElementById('sky-dialog');
+      if (skyDialog.open) skyDialog.close();
+      document.getElementById('evidence-context').textContent = 'The 3D view is unavailable. These evidence classes and reading routes remain accessible; no current scene state is displayed.';
+      if (focusedSceneControl) fallback.querySelector('a').focus();
+    }
+    window.addEventListener('moon-scene-unavailable', () => {
+      showFallback('The graphics connection was lost. Continue with the site plan and evidence below, or reload this page to restart the 3D view.');
+    });
+    document.body.dataset.sceneState = 'loading';
+    loadStatus.textContent = 'Loading the 3D explorer. The site plan and reading routes are already available.';
     if (location.protocol === 'file:') {
-      loadStatus.textContent = 'Start the local server from the Moon Twin folder with python3 -m http.server 8000 --bind 127.0.0.1, then visit ';
-      const link = document.createElement('a');
-      link.href = 'http://127.0.0.1:8000/surface.html';
-      link.textContent = 'the local explorer';
-      loadStatus.append(link, '.');
+      showFallback('The 3D explorer needs a web server. The static terrain reference and reading routes below remain available from this folder.');
     } else {
-      import('./explorer/main.js').catch(error => {
+      import('./explorer/main.js').then(() => {
+        if (document.body.dataset.sceneState === 'unavailable') return;
+        const focusedReadingRoute = document.activeElement?.closest('#scene-fallback');
+        const readingHref = document.activeElement?.getAttribute('href');
+        document.body.dataset.sceneState = 'ready';
+        fallback.hidden = true;
+        document.getElementById('sky-open').disabled = false;
+        if (focusedReadingRoute) {
+          evidence.open = true;
+          const sameRoute = [...evidence.querySelectorAll('a')].find(link => link.getAttribute('href') === readingHref);
+          (sameRoute || evidence.querySelector('summary')).focus();
+        }
+      }).catch(error => {
         console.error(error);
-        loadStatus.textContent = 'The scene could not start. Check that WebGL 2 is enabled and reload this page. ' + error.message;
-        loadStatus.hidden = false;
+        showFallback('The 3D view could not start. You can continue with the 2D site plan, historical summaries and sources below.');
       });
     }
   </script>
-  <noscript>Enable JavaScript to explore the lunar terrain.</noscript>
 </body>
 </html>

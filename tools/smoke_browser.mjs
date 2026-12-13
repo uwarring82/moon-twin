@@ -23,6 +23,7 @@ const chrome = spawn(executable, ['--headless', '--no-first-run', '--disable-syn
     : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), 'about:blank'], {stdio:'ignore'});
 
 let socket, fatal, counter = 0;
+const pausedRequests = [];
 const waiting = new Map(), errors = [];
 chrome.on('error', error => { fatal = error; });
 async function until(get, description, milliseconds = 60000) {
@@ -107,8 +108,9 @@ async function checkReadingPage(name, heading, navigationSelector = 'header nav 
     await Promise.all([...document.images].map(image => image.decode()));
   })()`);
   // Human reading paths must not silently open unrendered Markdown on Pages.
+  // Explicit alternate-format downloads are a separate machine-access path.
   assert(await run(`[...document.querySelectorAll('main a, header a')].every(a =>
-    a.origin !== location.origin || !a.pathname.endsWith('.md'))`), name+' links to raw Markdown');
+    a.origin !== location.origin || !a.pathname.endsWith('.md') || a.hasAttribute('download'))`), name+' links to raw Markdown');
   for (const [view,width,height,mobile] of [['desktop',1280,900,false],['mobile',390,844,true]]) {
     await metrics(width,height,mobile);
     await run('scrollTo(0,0); new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
@@ -255,6 +257,174 @@ async function retainScene(name) {
     await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'.png'),Buffer.from(shot.data,'base64'));
   }
 }
+async function retainViewport(name) {
+  if (!process.env.MOON_SCREENSHOT_DIR) return;
+  const shot = await command('Page.captureScreenshot');
+  await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'.png'),Buffer.from(shot.data,'base64'));
+}
+async function pressEnter() {
+  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',text:'\r',unmodifiedText:'\r',windowsVirtualKeyCode:13});
+  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+}
+async function pressEscape() {
+  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+}
+async function checkEvidenceMenu(name) {
+  await run("document.querySelector('#scene-evidence > summary').focus()");
+  await pressEnter();
+  assert(await run("document.querySelector('#scene-evidence').open"),name+' evidence opens with keyboard');
+  assert.deepEqual(await run("[...document.querySelectorAll('[data-evidence-class]')].map(node=>node.dataset.evidenceClass)"),
+    ['survey','reconstruction','calculation','observation','illustration','sandbox','unknown']);
+  assert(await run("document.querySelector('#scene-evidence a[href=\"knowledge/index.html\"]')?.checkVisibility()"),
+    name+' evidence menu exposes the shared claim index');
+  assert(await run(`(() => {
+    const sheet=document.querySelector('.evidence-sheet'), rect=sheet.getBoundingClientRect();
+    const summary=document.querySelector('#scene-evidence > summary');
+    return rect.width>0 && rect.left>=0 && rect.right<=innerWidth && rect.top>=0 && rect.bottom<=innerHeight
+      && getComputedStyle(summary).outlineStyle!=='none'
+      && [...sheet.querySelectorAll('[data-evidence-class]')].every(row=>row.querySelector('dt').textContent && row.querySelector('a[href]'));
+  })()`),name+' readable evidence and source links fit the viewport with visible keyboard focus');
+  await retainViewport(name+'-evidence');
+  await run("document.querySelector('#scene-evidence > summary').focus()");
+  await pressEnter();
+  assert(!await run("document.querySelector('#scene-evidence').open"),name+' native disclosure closes with keyboard');
+}
+async function checkRendererFallback() {
+  const path='surface.html?mode=replay&time=1969-07-21T18:00:00Z';
+  const blockedContext=await command('Page.addScriptToEvaluateOnNewDocument',{source:`
+    const nativeContext=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args) {
+      return /webgl/i.test(type) ? null : nativeContext.call(this,type,...args);
+    };`});
+  try {
+    for (const [view,width,height,mobile] of [['desktop',1280,900,false],['mobile',390,844,true]]) {
+      await metrics(width,height,mobile);
+      await visit(path);
+      await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'WebGL-unavailable reading route');
+      assert(await run(`(() => {
+        const fallback=document.querySelector('#scene-fallback');
+        return fallback.checkVisibility() && !fallback.hidden && document.querySelector('#sky-open').disabled
+          && !document.querySelector('#space').checkVisibility()
+          && fallback.querySelector('h1')?.checkVisibility()
+          && [...fallback.querySelectorAll('nav a')].length>=4
+          && document.documentElement.scrollWidth<=innerWidth;
+      })()`),'fallback must replace unusable scene controls on '+view);
+      await until(()=>run("document.querySelector('.fallback-map img').naturalWidth>0"),'static reference image');
+      await retainViewport('fallback-'+view);
+      await checkEvidenceMenu('fallback-'+view);
+      await run("document.querySelector('#scene-evidence > summary').click(); document.querySelector('#guide-open').click()");
+      assert(await run("document.querySelector('#guide').open"),'field guide remains usable without WebGL');
+      await run("document.querySelector('#guide-close').click(); document.querySelector('#scene-evidence').open=false");
+      await followLink('#scene-fallback a[href="knowledge/index.html"]','knowledge/index.html');
+      assert.equal(await run("document.querySelector('main h1').textContent"),'Explore the evidence');
+      await visit(path);
+      await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'return to renderer-independent reading route');
+      await followLink('#scene-fallback a[href="docs/apollo11-site.html"]','docs/apollo11-site.html');
+      await until(()=>run("document.querySelectorAll('#site-plan [data-feature]').length===94"),'2D map without WebGL');
+      assert.equal(await run("document.querySelectorAll('#equipment-rows tr').length"),8);
+    }
+  } finally {
+    await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:blockedContext.identifier});
+  }
+  await command('Network.setCacheDisabled',{cacheDisabled:true});
+  pausedRequests.length=0;
+  await command('Fetch.enable',{patterns:[{urlPattern:'*explorer/main.js',requestStage:'Request'}]});
+  try {
+    await visit(path);
+    const request=await until(()=>pausedRequests.shift(),'paused scene module before failure');
+    await run("document.querySelector('#scene-fallback a[href=\"docs/model-status.html\"]').focus()");
+    await command('Fetch.failRequest',{requestId:request.requestId,errorReason:'BlockedByClient'});
+    await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'module-load failure reading route');
+    assert(await run("document.querySelector('#scene-fallback').checkVisibility()"));
+    assert.equal(await run("document.activeElement.getAttribute('href')"),'docs/model-status.html',
+      'failed startup must preserve focus on a reading route that remains available');
+    await followLink('#scene-fallback a[href="docs/model-status.html"]','docs/model-status.html');
+    assert.equal(await run("document.querySelector('main h1').textContent"),'What the model can support');
+  } finally {
+    await command('Fetch.disable');
+    await command('Network.setCacheDisabled',{cacheDisabled:false});
+  }
+  await command('Emulation.setScriptExecutionDisabled',{value:true});
+  try {
+    await visit(path);
+    assert.equal(await run('document.body.dataset.sceneState'),'pending');
+    assert(await run("document.querySelector('#scene-fallback').checkVisibility() && document.querySelector('noscript').textContent.includes('reading routes')"),'script-free entry retains reading routes');
+    await checkEvidenceMenu('no-javascript-mobile');
+    await followLink('#scene-fallback a[href="knowledge/index.html"]','knowledge/index.html');
+    await followLink('a[href="entities/apollo11-flag.html"]','knowledge/entities/apollo11-flag.html');
+    assert(await run("document.querySelector('#a11-flag-pose-unresolved').textContent.includes('Uncertainty: unknown')"),
+      'script-free knowledge route retains the unresolved flag pose');
+    await retainViewport('knowledge-flag-no-javascript');
+    await visit(path);
+    await followLink('#scene-fallback a[href="docs/model-status.html"]','docs/model-status.html');
+    assert.equal(await run("document.querySelector('main h1').textContent"),'What the model can support');
+    assert.equal(await run("document.querySelectorAll('.site-evidence tbody tr').length"),6);
+    assert(await run('document.documentElement.scrollWidth<=innerWidth'),'script-free status fits phone');
+    await retainViewport('model-status-no-javascript');
+  } finally { await command('Emulation.setScriptExecutionDisabled',{value:false}); }
+  console.log('Verified renderer-independent access: no WebGL desktop/mobile, keyboard evidence menu, 2D plan, field guide, blocked module and JavaScript-disabled reading routes.');
+}
+async function checkSceneStartupAccess() {
+  await metrics(1040,700);
+  // Both pauses must be exercised even after preceding visits cached the assets.
+  await command('Network.setCacheDisabled',{cacheDisabled:true});
+  pausedRequests.length=0;
+  await command('Fetch.enable',{patterns:[{urlPattern:'*explorer/main.js',requestStage:'Request'}]});
+  try {
+    await visit('surface.html?mode=replay&time=1969-07-21T18:00:00Z');
+    const request=await until(()=>pausedRequests.shift(),'paused scene module');
+    await run("document.querySelector('#scene-fallback a').focus()");
+    assert.equal(await run("document.activeElement.getAttribute('href')"),'docs/apollo11-site.html');
+    await command('Fetch.continueRequest',{requestId:request.requestId});
+    await until(()=>run("document.body.dataset.sceneState==='ready'"),'working scene after reading-route focus');
+    assert(await run("document.querySelector('#scene-fallback').hidden && document.querySelector('#scene-evidence').open && document.activeElement.checkVisibility()"),
+      'startup must transfer reading-route focus out of the hidden fallback');
+    assert.equal(await run("document.activeElement.getAttribute('href')"),'docs/apollo11-site.html');
+    await run("document.querySelector('#scene-evidence').open=false; document.querySelector('#space').focus()");
+    await assertRenderedScene();
+    await checkEvidenceMenu('working-explorer');
+    assert(await run("document.querySelector('#evidence-context').textContent.includes('Historical replay') && document.querySelector('#evidence-context').textContent.includes('1969')"));
+    await metrics(390,844,true);
+    await run("document.querySelector('#panel-open').click(); document.querySelector('#evidence-summary').focus()");
+    await pressEnter();
+    assert(await run("document.querySelector('#panel').classList.contains('open') && document.querySelector('#scene-evidence').open"));
+    await pressEscape();
+    assert(await run("!document.querySelector('#scene-evidence').open && document.querySelector('#panel').classList.contains('open') && document.activeElement.id==='evidence-summary'"),
+      'Escape closes the focused evidence menu without also closing the phone controls or moving focus again');
+    await run("document.querySelector('#panel-close').click()");
+    await metrics(1040,700);
+    await run("document.querySelector('#space').focus(); document.querySelector('#space').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");
+    await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'context-loss reading route');
+    assert(await run("document.activeElement.closest('#scene-fallback') && document.activeElement.checkVisibility()"),'context loss moves focus to an available reading route');
+  } finally { await command('Fetch.disable'); }
+  await visit('surface.html?mode=replay&time=1969-07-21T18:00:00Z');
+  await until(()=>run("document.body.dataset.sceneState==='ready'"),'working scene before focused Sky control fails');
+  await run("document.querySelector('#sky-open').focus(); document.querySelector('#space').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");
+  await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'context loss with focused Sky control');
+  assert(await run("document.querySelector('#sky-open').disabled && document.activeElement.closest('#scene-fallback') && document.activeElement.checkVisibility()"),
+    'context loss transfers focus from the disabled Sky control to an available reading route');
+  // Hold a late model load after context creation, then lose the actual context.
+  // Finishing the import must not overwrite this failure with a false ready state.
+  pausedRequests.length=0;
+  await command('Fetch.enable',{patterns:[{urlPattern:'*explorer/assets/eagle-landed.glb',requestStage:'Request'}]});
+  try {
+    await visit('surface.html?mode=replay&time=1969-07-21T06:00:00Z');
+    const request=await until(()=>pausedRequests.shift(),'paused model asset');
+    await run("document.querySelector('#scene-fallback a[href=\"docs/model-status.html\"]').focus()");
+    await run("document.querySelector('#space').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");
+    await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'context loss during initialization');
+    assert.equal(await run("document.activeElement.getAttribute('href')"),'docs/model-status.html',
+      'context loss during loading preserves an available reading-route focus');
+    await command('Fetch.continueRequest',{requestId:request.requestId});
+    await run("import('./explorer/main.js')");
+    assert(await run("document.body.dataset.sceneState==='unavailable' && !document.querySelector('#scene-fallback').hidden && !document.querySelector('#status').hidden"),
+      'asynchronous scene completion must preserve the early graphics failure');
+    assert(await run("document.querySelector('#evidence-context').textContent.includes('unavailable')"));
+  } finally { await command('Fetch.disable'); }
+  await command('Network.setCacheDisabled',{cacheDisabled:false});
+  console.log('Verified working-scene evidence, startup and failure focus, phone Escape handling, and real graphics-context loss during and after initialization.');
+}
 async function checkSite() {
   const port = await until(async () => {
     try {return (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0];}
@@ -267,6 +437,7 @@ async function checkSite() {
     const message = JSON.parse(data);
     if (waiting.has(message.id)) {waiting.get(message.id)(message); waiting.delete(message.id);}
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+    if (message.method === 'Fetch.requestPaused') pausedRequests.push(message.params);
     if (message.method === 'Network.responseReceived') {
       const {url,status} = message.params.response;
       if (url.startsWith(base.href) && status >= 400) errors.push(status + ' ' + url);
@@ -282,7 +453,39 @@ async function checkSite() {
     const shot = await command('Page.captureScreenshot');
     await writeFile(process.env.MOON_SITE_SCREENSHOT,Buffer.from(shot.data,'base64'));
   }
-  await checkReadingPage('home','The Moon,layer by layer.');
+  await checkReadingPage('home','The Moon, layer by layer.');
+  const accessibleTree=await command('Accessibility.getFullAXTree');
+  assert(accessibleTree.nodes.some(node=>node.role?.value==='heading' && node.name?.value==='The Moon, layer by layer.'),
+    'homepage heading has the same word boundaries in accessible and extracted text');
+  await followLink('a[href="docs/model-status.html"]','docs/model-status.html');
+  await checkReadingPage('model-status','What the model can support');
+  await checkRendererFallback();
+  await visit('index.html');
+  await followLink('a[href="knowledge/index.html"]','knowledge/index.html');
+  await checkReadingPage('knowledge','Explore the evidence');
+  const knowledge = await run(`(async () => {
+    const manifest = await (await fetch('manifest.json')).json();
+    const graph = await (await fetch('graph.jsonld')).json();
+    return {snapshot:manifest.snapshot_id,claims:manifest.counts.claims,
+      entities:manifest.counts.entities,graphClaims:graph['@graph'].filter(node=>node['@type']==='Claim').length};
+  })()`);
+  assert.equal(knowledge.claims,21);
+  assert.equal(knowledge.entities,6);
+  assert.equal(knowledge.graphClaims,knowledge.claims);
+  assert(knowledge.snapshot.startsWith('sha256:'));
+  await followLink('a[href="entities/apollo11-flag.html"]','knowledge/entities/apollo11-flag.html');
+  await checkReadingPage('knowledge-flag','Apollo 11 flag');
+  const flagEvidence = await run(`(async () => {
+    const entity = await (await fetch('apollo11-flag.json')).json();
+    const claim = entity.claims.find(row=>row.id==='a11-flag-pose-unresolved');
+    return {snapshot:entity.snapshot_id,uncertainty:claim.uncertainty.status,
+      limitations:claim.limitations.length,evidence:claim.evidence.length,
+      visible:document.getElementById(claim.id).textContent.includes(claim.statement)};
+  })()`);
+  assert.equal(flagEvidence.snapshot,knowledge.snapshot);
+  assert.equal(flagEvidence.uncertainty,'unknown');
+  assert(flagEvidence.limitations>0 && flagEvidence.evidence>0 && flagEvidence.visible);
+  await followLink('header nav a[href="../../index.html"]','index.html');
   await followLink('header nav a[href="docs/model-guide.html"]','docs/model-guide.html');
   await checkReadingPage('model-guide','How Moon Twin works');
   await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
@@ -294,6 +497,8 @@ async function checkSite() {
       transcripts.length+' transcripts ('+transcripts.join(', ')+') with English captions, seeking and current-guide backlinks. WebGL/3D not exercised.');
     return;
   }
+  await checkSceneStartupAccess();
+  await visit('docs/apollo11.html');
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
   await followLink('a[href="apollo11-engineering.html"]','docs/apollo11-engineering.html');
