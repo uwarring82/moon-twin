@@ -46,12 +46,11 @@ export function makeSoilMesh(scene,terrain,surface,field) {
     shader.fragmentShader='varying float packedSoil;\n'+shader.fragmentShader
       .replace('#include <color_fragment>',`#include <color_fragment>
         float pressed=max(0.,packedSoil), loose=max(0.,-packedSoil);
-        float aggregate=texture2D(soil,cropUV).r;
+        float aggregate=grains;
         diffuseColor.rgb*=(1.-.14*pressed-.08*loose)*(1.+.24*loose*surfaceDetailWeight*(aggregate-.5));`)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor-=.15*pressed;')
-      .replace('#include <normal_fragment_maps>',`vec3 reliefNormal=normal;
-        #include <normal_fragment_maps>
-        normal=normalize(mix(reliefNormal,normal,1.-.65*pressed+.4*loose));`);
+      .replace('// surface-detail-normal',`
+        normal=normalize(mix(surfaceBaseNormal,normal,1.-.65*pressed+.4*loose));`);
   };
   const visible=new Map(), dirty=new Set();
   let initialized=false;

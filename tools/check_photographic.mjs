@@ -1,16 +1,24 @@
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import * as T from '../explorer/vendor/three.module.min.js';
-import {createEquipmentModel} from '../explorer/equipment.mjs';
+import {createEquipmentModel as createLiveEquipmentModel} from '../explorer/equipment.mjs';
 import {fitPlanarHomography,projectPlanarPoint,evaluatePlanarLandmarks} from '../benchmarks/photographic.mjs';
-import {extractProductionLrrrLayout,extractLrrrLayoutFromModel} from '../benchmarks/photographic-layout.mjs';
-import {runPhotographicCase,jpegDimensions} from '../benchmarks/photographic-case.mjs';
 import {run} from '../benchmarks/run.mjs';
-import {reproduceFrozenPhotographic,reflectorFingerprint,requirePreservedPhotographicInputs} from './reproduce_frozen_photographic.mjs';
+import {reproduceFrozenPhotographic,reflectorFingerprint,requirePreservedPhotographicInputs,PHOTOGRAPHIC_SOURCE_COMMIT} from './reproduce_frozen_photographic.mjs';
+import {loadArchivedLrrr} from './lrrr_contract.mjs';
+
+// The v1 operator is frozen. Its synthetic/software tests execute its exact
+// archived constructor, rather than relabeling live v2 optics as v1 raised discs.
+const archived=await loadArchivedLrrr(PHOTOGRAPHIC_SOURCE_COMMIT,{photographicCase:true,
+  expectedHashes:JSON.parse(readFileSync(new URL('../benchmarks/results/2026-12-12-apollo11-photo.json',import.meta.url))).sha256});
+after(()=>archived.cleanup());
+const {createEquipmentModel}=archived.equipment;
+const {extractProductionLrrrLayout,extractLrrrLayoutFromModel}=archived.layout;
+const {runPhotographicCase,jpegDimensions}=archived.photographic;
 
 const truth=[[1800,120,800],[100,1300,500],[.25,-.1,1]];
 const corners=[[0,0],[1,0],[1,1],[0,1]];
@@ -110,7 +118,7 @@ test('projection and panel diagnostics reject a horizon crossing the modeled pan
 });
 
 const modelManifest=JSON.parse(readFileSync(new URL('../data/models/apollo11-equipment/manifest.json',import.meta.url)));
-const modelSpec=modelManifest.models.find(row=>row.id==='lrrr');
+const liveModelSpec=modelManifest.models.find(row=>row.id==='lrrr'),modelSpec=archived.spec;
 
 test('three panel corners and a declared interior production control determine registration',()=>{
   const layout=extractProductionLrrrLayout(modelSpec);
@@ -125,7 +133,7 @@ test('three panel corners and a declared interior production control determine r
   assert.equal(fitted.diagnostics.algebraic_degrees_of_freedom,0);
 });
 
-test('production adapter extracts all rendered centres and exposes the dropped height',()=>{
+test('archived v1 production adapter extracts all rendered centres and exposes the dropped height',()=>{
   const layout=extractProductionLrrrLayout(modelSpec);
   assert.equal(layout.aperture_count,100);assert.equal(layout.features.length,100);
   assert.deepEqual(layout.panel_corners.map(row=>row.id),['panel-u0-v0','panel-u1-v0','panel-u1-v1','panel-u0-v1']);
@@ -138,7 +146,7 @@ test('production adapter extracts all rendered centres and exposes the dropped h
   assert.match(layout.projection_note,/cannot establish panel dimensions/);
 });
 
-test('adapter responds to an actual renderer instance change instead of copying a pitch formula',()=>{
+test('archived v1 adapter responds to an actual renderer instance change instead of copying a pitch formula',()=>{
   const model=createEquipmentModel(modelSpec),before=extractLrrrLayoutFromModel(model,modelSpec);
   const apertures=model.getObjectByName('lrrr-corner-cubes'),matrix=new T.Matrix4();
   apertures.getMatrixAt(44,matrix);matrix.elements[12]+=.01;apertures.setMatrixAt(44,matrix);
@@ -166,7 +174,7 @@ function syntheticFixture() {
   writeJson(photoFolder+'/manifest.json',manifest);
   const production={};
   for(const path of ['explorer/equipment.mjs','data/models/apollo11-equipment/manifest.json']) {
-    const bytes=readFileSync(new URL('../'+path,import.meta.url));write(path,bytes);production[path]=digest(bytes);
+    const bytes=archived.files.get(path);write(path,bytes);production[path]=digest(bytes);
   }
   const layout=extractProductionLrrrLayout(modelSpec),calibration=[...layout.panel_corners.filter(row=>row.id!=='panel-u0-v0'),layout.features.find(row=>row.id==='r4-c2')];
   const checkFeatures=[0,4,5,9].flatMap(row=>[0,4,5,9].map(column=>({id:`r${row}-c${column}`,row,column})));
@@ -266,8 +274,10 @@ test('declared unusable corners remain missing and optional annotation roles can
 
 test('frozen real-image case replays its original constructor with source identity and honest coverage',async()=>{
   const {suite,provenance}=await reproduceFrozenPhotographic(),report=suite.cases[0];
-  assert.equal(provenance.live_reflector_correspondence.length,2);
-  assert(provenance.live_reflector_correspondence.every(row=>row.apertures===100));
+  assert.equal(provenance.verification_contract_version,'2.0.0');
+  assert.equal(provenance.historical_reflector_correspondence.profiles.length,2);
+  assert(provenance.historical_reflector_correspondence.profiles.every(row=>row.apertures===100));
+  assert.equal(provenance.superseded_live_equality.current_live_geometry_validated_by_this_replay,false);
   assert.equal(suite.comparison_kind,'observational_planar_diagnostic');assert.equal(suite.status,'indeterminate');
   assert.equal(suite.coverage.photographic_frames,1);assert.equal(suite.coverage.photographic_check_features,16);
   assert.equal(suite.coverage.photographic_measured_features,12);
@@ -317,7 +327,7 @@ test('reflector fingerprint detects support, instance and material changes outsi
   for(const alter of [model=>{model.getObjectByName('lrrr-support').position.x+=.001;},
     model=>{model.getObjectByName('lrrr-corner-cubes').instanceMatrix.array[12]+=.001;},
     model=>{model.getObjectByName('lrrr-panel').material.roughness=.123;}]) {
-    const model=createEquipmentModel(modelSpec),before=reflectorFingerprint(model);
+    const model=createLiveEquipmentModel(liveModelSpec),before=reflectorFingerprint(model);
     alter(model);assert.notEqual(reflectorFingerprint(model).sha256,before.sha256);
   }
 });

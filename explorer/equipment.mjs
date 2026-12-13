@@ -104,51 +104,126 @@ function television(model,ground) {
 
 function reflector(model,ground) {
   const g=model.geometry, group=new T.Group(), panel=new T.Group();
-  const white=makeMaterial(0xdddcca,.65,.25), metal=makeMaterial(0xa6a7a5,.5,.5), black=makeMaterial(0x202426,.72);
-  const tilt=radians(g.panel_tilt_deg);
+  const white=makeMaterial(0xd8d7ce,.86,.04), metal=makeMaterial(0xb9bab7,.48,.62);
+  const wall=makeMaterial(0x858681,.65,.25); wall.side=T.BackSide;
+  const teflon=makeMaterial(0xd3d2c8,.9,0), optical=makeMaterial(0x758087,.3,.16);
+  // These are actual opaque thin surfaces. Cast from either side rather than
+  // the default reversed face, which can leak light to hidden internal ribs.
+  const frontMetal=metal.clone(); frontMetal.shadowSide=T.DoubleSide;
+  teflon.shadowSide=optical.shadowSide=T.DoubleSide;
+  const tilt=radians(g.panel_tilt_deg),top=g.panel_thickness_m/2;
+  const back=top-g.web_depth_m,mid=(top+back)/2;
+  const radius=g.cube_diameter_m/2,inner=g.mouth_diameter_m/2,outer=g.retainer_outer_diameter_m/2;
+  const pitchX=g.panel_width_m/(g.columns+1),pitchZ=g.panel_depth_m/(g.rows+1);
+  const count=g.rows*g.columns,segments=g.radial_segments;
   panel.name='lrrr-array-panel'; panel.rotation.x=-tilt;
+  // Retain the v1 panel-frame transform. panel_thickness_m is now a historical
+  // registration parameter, NOT the thickness of a solid slab or finished part.
   panel.position.y=g.lower_edge_height_m+Math.sin(tilt)*g.panel_depth_m/2+g.panel_thickness_m/2;
   group.add(panel);
-  box(panel,'lrrr-panel',white,0,0,0,g.panel_width_m,g.panel_thickness_m,g.panel_depth_m);
-  const rim=g.panel_thickness_m*.45;
-  for(const x of [-1,1]) box(panel,'lrrr-side-frame',metal,x*(g.panel_width_m-rim)/2,g.panel_thickness_m*.58,0,rim,rim,g.panel_depth_m);
-  for(const z of [-1,1]) box(panel,'lrrr-end-frame',metal,0,g.panel_thickness_m*.58,z*(g.panel_depth_m-rim)/2,g.panel_width_m,rim,rim);
+  group.userData.modelRevision=model.model_revision;
+  panel.userData.frontDatumM=top;
 
-  // Circular entrance apertures represent the 100 corner cubes. The three
-  // tinted sectors are a geometric motif; no retroreflection is simulated.
-  const count=g.rows*g.columns, depth=g.panel_thickness_m*.14, radius=g.cube_diameter_m/2;
-  const holderGeometry=new T.CylinderGeometry(radius*1.07,radius*1.07,depth,16);
-  const holders=new T.InstancedMesh(holderGeometry,black,count);
-  holders.name='lrrr-corner-cube-holders'; holders.castShadow=holders.receiveShadow=true; panel.add(holders);
-  const apertureGeometry=new T.CircleGeometry(radius,18); apertureGeometry.rotateX(-Math.PI/2);
-  const apertures=new T.InstancedMesh(apertureGeometry,makeMaterial(0xa9bbc0,.18,.38),count);
-  apertures.name='lrrr-corner-cubes'; apertures.userData.component='corner-cube-apertures';
-  apertures.castShadow=apertures.receiveShadow=true; panel.add(apertures);
-  const transform=new T.Object3D();
+  // The actual visible face is perforated. There is no hidden solid box or
+  // cylinder cap across an entrance. SP-282 says the separate lightening holes
+  // were plugged; EASEP says side/back insulation covered the structural webs.
+  const shape=new T.Shape();
+  shape.moveTo(-g.panel_width_m/2,-g.panel_depth_m/2);
+  shape.lineTo(g.panel_width_m/2,-g.panel_depth_m/2);
+  shape.lineTo(g.panel_width_m/2,g.panel_depth_m/2);
+  shape.lineTo(-g.panel_width_m/2,g.panel_depth_m/2); shape.closePath();
+  const centers=[];
   for(let row=0;row<g.rows;row++) for(let col=0;col<g.columns;col++) {
-    const i=row*g.columns+col;
-    const x=(col-(g.columns-1)/2)*g.panel_width_m/(g.columns+1);
-    const z=(row-(g.rows-1)/2)*g.panel_depth_m/(g.rows+1);
-    transform.position.set(x,g.panel_thickness_m/2+depth/2,z); transform.updateMatrix(); holders.setMatrixAt(i,transform.matrix);
-    transform.position.y=g.panel_thickness_m/2+depth+.0001; transform.updateMatrix(); apertures.setMatrixAt(i,transform.matrix);
+    const x=(col-(g.columns-1)/2)*pitchX,z=(row-(g.rows-1)/2)*pitchZ;
+    centers.push([x,z]);
+    const hole=new T.Path();
+    // Use the very same polygon vertices as RingGeometry and CylinderGeometry.
+    // ShapeGeometry's curve sampling otherwise creates a second rim tessellation.
+    for(let i=0;i<segments;i++) {
+      const a=2*Math.PI*i/segments,px=x+outer*Math.cos(a),py=-z+outer*Math.sin(a);
+      if(i) hole.lineTo(px,py); else hole.moveTo(px,py);
+    }
+    hole.closePath(); shape.holes.push(hole);
   }
-  holders.instanceMatrix.needsUpdate=apertures.instanceMatrix.needsUpdate=true;
-  for(let sector=0;sector<3;sector++) {
-    const face=new T.CircleGeometry(radius*.96,6,sector*2*Math.PI/3,2*Math.PI/3); face.rotateX(-Math.PI/2);
-    const facets=new T.InstancedMesh(face,makeMaterial([0xc3ced0,0x748e9d,0x9aa9b5][sector],.24,.35),count);
-    facets.name='lrrr-schematic-facet-'+sector; facets.receiveShadow=true;
-    for(let i=0;i<count;i++) { apertures.getMatrixAt(i,transform.matrix); transform.matrix.elements[13]+=.0002; facets.setMatrixAt(i,transform.matrix); }
-    facets.instanceMatrix.needsUpdate=true; panel.add(facets);
+  const faceGeometry=new T.ShapeGeometry(shape); faceGeometry.rotateX(-Math.PI/2);
+  faceGeometry.parameters={width:g.panel_width_m,depth:g.panel_depth_m,frontDatumM:top};
+  const face=addMesh(panel,'lrrr-panel',faceGeometry,frontMetal); face.position.y=top;
+  face.userData.boundary='visible perforated front surface; not a solid panel box';
+
+  // Internal orthogonal ribs divide the retained 10x10 grid into four-mount
+  // cells. Their chosen spacing is 2*pitch, not the source's nominal 3.5 in.
+  // Leave rib ends open so the front/back sheets close them without coplanar faces.
+  const webGeometry=new T.BoxGeometry(1,1,1);
+  const webIndex=Array.from(webGeometry.index.array),normals=webGeometry.attributes.normal;
+  webGeometry.setIndex(webIndex.filter((_,i)=>Math.abs(normals.getY(webIndex[i-i%3]))<.5));
+  const ribTransforms=[],webXs=Array.from({length:g.columns/2+1},(_,i)=>(i-g.columns/4)*2*pitchX);
+  const webZs=Array.from({length:g.rows/2+1},(_,i)=>(i-g.rows/4)*2*pitchZ);
+  const w=g.web_thickness_m,cover=g.thermal_cover_thickness_m;
+  for(const x of webXs) ribTransforms.push({p:[x,mid,0],s:[w,g.web_depth_m,g.panel_depth_m-2*cover]});
+  const xEdges=[-g.panel_width_m/2+cover,...webXs,g.panel_width_m/2-cover];
+  for(const z of webZs) for(let j=0;j<xEdges.length-1;j++) {
+    const a=xEdges[j]+(j? w/2:0),b=xEdges[j+1]-(j<xEdges.length-2?w/2:0);
+    ribTransforms.push({p:[(a+b)/2,mid,z],s:[b-a,g.web_depth_m,w]});
   }
+  const webs=new T.InstancedMesh(webGeometry,metal,ribTransforms.length),transform=new T.Object3D();
+  webs.name='lrrr-internal-webs'; webs.castShadow=webs.receiveShadow=true;
+  ribTransforms.forEach(({p,s},i)=>{transform.position.set(...p);transform.scale.set(...s);transform.updateMatrix();webs.setMatrixAt(i,transform.matrix);});
+  webs.instanceMatrix.needsUpdate=true; panel.add(webs); transform.scale.set(1,1,1);
+  box(panel,'lrrr-midplane-diaphragm',metal,0,mid,0,g.panel_width_m-2*cover,g.diaphragm_thickness_m,g.panel_depth_m-2*cover);
+  const coverBox=(name,x,z,width,depth)=>{
+    const part=box(panel,name,white,x,mid,z,width,g.web_depth_m,depth);
+    const indices=Array.from(part.geometry.index.array),normals=part.geometry.attributes.normal;
+    part.geometry.setIndex(indices.filter((_,i)=>Math.abs(normals.getY(indices[i-i%3]))<.5));
+  };
+  for(const sign of [-1,1]) {
+    coverBox('lrrr-side-insulation',sign*(g.panel_width_m-cover)/2,0,cover,g.panel_depth_m);
+    coverBox('lrrr-end-insulation',0,sign*(g.panel_depth_m-cover)/2,g.panel_width_m-2*cover,cover);
+  }
+  const backCover=new T.PlaneGeometry(g.panel_width_m,g.panel_depth_m); backCover.rotateX(Math.PI/2);
+  const backMaterial=white.clone(); backMaterial.shadowSide=T.DoubleSide;
+  const backSheet=addMesh(panel,'lrrr-back-insulation',backCover,backMaterial); backSheet.position.y=back;
+
+  const addInstances=(name,geometry,material,y)=>{
+    const mesh=new T.InstancedMesh(geometry,material,count);
+    mesh.name=name; mesh.castShadow=mesh.receiveShadow=true;
+    centers.forEach(([x,z],i)=>{transform.position.set(x,y,z);transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);});
+    mesh.instanceMatrix.needsUpdate=true; panel.add(mesh); return mesh;
+  };
+  const ring=(r0,r1)=>{const geometry=new T.RingGeometry(r0,r1,segments);geometry.rotateX(-Math.PI/2);return geometry;};
+  addInstances('lrrr-retainer-mouths',ring(inner,outer),frontMetal,top);
+  // Cylinder azimuths are offset by pi/2 from RingGeometry. With segments a
+  // multiple of four their vertex sets coincide, so no slit appears at the rim.
+  const wellBottom=mid+g.diaphragm_thickness_m/2,wellHeight=top-wellBottom;
+  addInstances('lrrr-cavity-walls',new T.CylinderGeometry(inner,inner,wellHeight,segments,1,true),wall,(top+wellBottom)/2);
+  const opticalY=top-g.optical_recess_m;
+  addInstances('lrrr-upper-mount-rings',ring(radius,inner),teflon,opticalY);
+  addInstances('lrrr-lower-mount-rings',ring(radius,inner),teflon,opticalY-g.mount_ring_separation_m);
+  const entrance=new T.CircleGeometry(radius,segments); entrance.rotateX(-Math.PI/2);
+  const apertures=addInstances('lrrr-corner-cubes',entrance,optical,opticalY);
+  apertures.userData.component='recessed-optical-entrance-surfaces';
+  apertures.userData.optics='opaque entrance-face proxy; no solid prism or retroreflection solver';
+
+  // Four rear mounting interfaces are supported by the engineering topology;
+  // pad sizes, rib-intersection coordinates and the retained stand are chosen.
+  // Foot top anchors keep the support cylinders out of the soil.
+  const halfPad=g.mount_pad_width_m/2;
   for(const xSign of [-1,1]) for(const zSign of [-1,1]) {
-    const x=xSign*g.base_width_m/2,z=zSign*g.base_depth_m/2, bottom=ground(x,z);
-    const local=new T.Vector3(xSign*g.panel_width_m*.42,-g.panel_thickness_m/2,zSign*g.panel_depth_m*.4);
-    local.applyEuler(panel.rotation).add(panel.position);
-    rod(group,'lrrr-support',metal,[x,bottom,z],local.toArray(),g.panel_thickness_m*.14);
-    box(group,'lrrr-foot',white,x,bottom+g.panel_thickness_m*.12,z,g.panel_thickness_m*1.8,g.panel_thickness_m*.24,g.panel_thickness_m*1.8);
+    const x=xSign*g.base_width_m/2,z=zSign*g.base_depth_m/2,bottom=ground(x,z);
+    const footHeight=g.panel_thickness_m*.24,footWidth=g.panel_thickness_m*1.8;
+    const foot=box(group,'lrrr-foot',white,x,bottom+footHeight/2,z,footWidth,footHeight,footWidth);
+    const vertices=foot.geometry.attributes.position;
+    for(let i=0;i<vertices.count;i++) {
+      const vx=vertices.getX(i),vz=vertices.getZ(i),upper=vertices.getY(i)>0;
+      vertices.setY(i,ground(x+vx,z+vz)-bottom-footHeight/2+(upper?footHeight:0));
+    }
+    vertices.needsUpdate=true; foot.geometry.computeVertexNormals();
+    const px=xSign*webXs.at(-1),pz=zSign*webZs.at(-1);
+    box(panel,'lrrr-rear-mount-pad',metal,px,back-halfPad/2,pz,g.mount_pad_width_m,halfPad,g.mount_pad_width_m);
+    const local=new T.Vector3(px,back-halfPad,pz).applyEuler(panel.rotation).add(panel.position);
+    rod(group,'lrrr-support',metal,[x,bottom+footHeight,z],local.toArray(),g.panel_thickness_m*.14);
   }
-  rod(group,'lrrr-carry-handle',metal,[-g.panel_width_m*.24,g.lower_edge_height_m,g.base_depth_m*.53],
-    [g.panel_width_m*.24,g.lower_edge_height_m,g.base_depth_m*.53],g.panel_thickness_m*.16);
+  // The old isolated carry-bar was not connected to the base. Omit it: this
+  // pass does not reconstruct the full aiming-handle/pallet mechanism.
   return group;
 }
 
@@ -345,7 +420,7 @@ function flag(model,ground) {
 const constructors={'tv-camera':television,lrrr:reflector,psep:seismometer,flag};
 const requiredParameters={
   'tv-camera':['body_width_m','body_lower_width_m','body_height_m','body_rear_height_m','body_depth_m','tripod_height_m','tripod_radius_m','leg_radius_m','lens_radius_m','lens_length_m'],
-  lrrr:['panel_width_m','panel_depth_m','panel_thickness_m','rows','columns','cube_diameter_m','panel_tilt_deg','lower_edge_height_m','base_width_m','base_depth_m'],
+  lrrr:['panel_width_m','panel_depth_m','panel_thickness_m','rows','columns','cube_diameter_m','panel_tilt_deg','lower_edge_height_m','base_width_m','base_depth_m','web_depth_m','web_thickness_m','diaphragm_thickness_m','mouth_diameter_m','retainer_outer_diameter_m','optical_recess_m','mount_ring_separation_m','thermal_cover_thickness_m','mount_pad_width_m','radial_segments'],
   psep:['shroud_diameter_m','shroud_height_m','base_width_m','base_depth_m','base_height_m','panel_length_m','panel_width_m','panel_top_separation_m','panel_bottom_separation_m','lower_edge_height_m','panels_per_wing','solar_cell_columns','solar_cell_rows','antenna_pivot_height_m','antenna_tilt_deg','antenna_helix_length_m','antenna_helix_diameter_m','antenna_ground_plane_diameter_m','antenna_skirt_depth_m','blanket_width_m','blanket_depth_m'],
   flag:['cloth_width_m','cloth_height_m','pole_height_m','pole_radius_m','crossbar_length_m','fold_amplitude_m','pole_tilt_west_deg'],
 };
@@ -357,7 +432,16 @@ export function createEquipmentModel(model,{groundOffset=()=>0}={}) {
     if(!Number.isFinite(value)||(!key.includes('tilt')&&value<=0)) throw new RangeError('Invalid geometry parameter: '+model.id+'.'+key);
   }
   if(!Number.isFinite(model.placement?.yaw_deg)) throw new RangeError('Equipment display yaw must be explicit');
-  if(model.id==='lrrr'&&(!Number.isInteger(model.geometry.rows)||!Number.isInteger(model.geometry.columns))) throw new RangeError('Reflector rows and columns must be integers');
+  if(model.id==='lrrr') {
+    const g=model.geometry;
+    if(model.model_revision!=='apollo11-lrrr-construction-v2') throw new RangeError('Reflector requires explicit construction revision v2');
+    if([g.rows,g.columns].some(n=>!Number.isInteger(n)||n%2)) throw new RangeError('Reflector rows and columns must be positive even integers');
+    if(!Number.isInteger(g.radial_segments)||g.radial_segments<16||g.radial_segments%4) throw new RangeError('Reflector radial segments must be a multiple of four, at least 16');
+    const pitch=Math.min(g.panel_width_m/(g.columns+1),g.panel_depth_m/(g.rows+1));
+    if(!(g.cube_diameter_m<g.mouth_diameter_m&&g.mouth_diameter_m<g.retainer_outer_diameter_m&&g.retainer_outer_diameter_m+g.web_thickness_m<pitch)) throw new RangeError('Reflector mouths, optics and webs must have nonintersecting nested dimensions');
+    if(!(g.optical_recess_m+g.mount_ring_separation_m<(g.web_depth_m-g.diaphragm_thickness_m)/2)) throw new RangeError('Reflector mounted optics must remain above the diaphragm');
+    if(g.thermal_cover_thickness_m>=g.web_thickness_m||g.mount_pad_width_m>=pitch) throw new RangeError('Reflector cover and mounting pads must fit their structural bays');
+  }
   if(model.id==='tv-camera'&&(model.geometry.body_lower_width_m>model.geometry.body_width_m||model.geometry.body_rear_height_m>model.geometry.body_height_m)) throw new RangeError('Camera taper must stay inside its nominal outline');
   if(model.id==='psep'&&(model.geometry.blanket_width_m<=model.geometry.base_width_m||model.geometry.blanket_depth_m<=model.geometry.base_depth_m)) throw new RangeError('PSEP shroud brim must extend beyond the mounting plate');
   if(model.id==='psep'&&['panels_per_wing','solar_cell_columns','solar_cell_rows'].some(key=>!Number.isInteger(model.geometry[key]))) throw new RangeError('Panel and cell layout counts must be integers');

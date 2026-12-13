@@ -661,6 +661,8 @@ async function checkSite() {
 
   await visit('surface.html?time=1969-07-20T20:17:39Z');
   await until(() => run("!!document.querySelector('#status[hidden]')"), 'rendered surface');
+  const surfaceSampling=await run(`import(${JSON.stringify(new URL('tools/surface_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceSampling())`);
+  console.log('Production surface sampler checks: '+JSON.stringify(surfaceSampling));
   const label = () => run("document.querySelector('[data-site=eagle] span').textContent");
   const geometry = () => run("document.querySelector('#space').dataset.eagleGeometry");
   assert.equal(await label(), 'Future Eagle landing site');

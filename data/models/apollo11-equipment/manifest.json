@@ -15,7 +15,7 @@
   "source_policy": "Numerical source facts and source links are retained. The renderer creates original simplified geometry; no external mesh, image texture or source figure is copied.",
   "visibility_policy": "Use registry intervals. Hide geometry when surface_present is false or null. Flag mesh requires the explicit standing-before-ascent state; left-behind presence after ascent does not resolve its pose.",
   "terrain_policy": "Mapped horizontal anchors use existing LM-relative registration. Mesh anchors sample the display terrain. TV/reflector feet conform to it. Rigid PSEP hardware is raised by the minimum nonnegative vertex-clearance correction, preserving source panel dimensions and tilt. Its flexible shroud brim covers the raised mounting plate with an illustrative 3 mm seam overlap and drapes continuously toward the terrain; support feet meet ground. This derived display seating is not a surveyed equipment height, attitude, contact surface or covariance.",
-  "appearance_policy": "Nominal TV housing taper and finish, PSEP covered-sensor envelope and supported white antenna tube now follow identified engineering sources. The remaining small supports, strap/fastener positions, foil wrinkles, colors, roughness, metallic response, cell row/column arrangement, flag pattern and folds are visual choices, not calibrated reflectance, complete fabrication detail or aging models.",
+  "appearance_policy": "Nominal TV housing taper and finish, PSEP covered-sensor envelope and supported white antenna tube now follow identified engineering sources. The remaining small supports, strap/fastener positions, foil wrinkles, colors, roughness, metallic response, cell row/column arrangement, flag pattern and folds are visual choices, not calibrated reflectance, complete fabrication detail or aging models. Reflector v2 separates uncalibrated retainer/cavity, opaque entrance-face, mount-ring and thermal-cover appearances; its unapplied source nominal depth/spacing and illustrative construction dimensions are recorded separately.",
   "sources": [
     {
       "id": "a11-tv-design",
@@ -28,7 +28,7 @@
     {
       "id": "a11-lrrr-design",
       "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
-      "title": "ILRS: Apollo and Luna Reflectors \u2014 Reflector Information",
+      "title": "ILRS: Apollo and Luna Reflectors — Reflector Information",
       "locator": "RetroReflector Array characteristics; Apollo 11 and Apollo 14",
       "kind": "instrument-operator-description",
       "used_for": "Panel width 0.46 m, 100 fused-silica corner cubes, diameter 0.038 m."
@@ -69,7 +69,7 @@
     {
       "id": "a11-flag-history",
       "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
-      "title": "John Uri, NASA JSC: Flag Day \u2014 Flying High",
+      "title": "John Uri, NASA JSC: Flag Day — Flying High",
       "locator": "Apollo 11 flag construction and paragraph comparing the six Apollo flags, 13 June 2019",
       "kind": "institutional-mission-history",
       "used_for": "Flag was left behind; Aldrin reported toppling at ascent; later upright state is not established."
@@ -77,7 +77,7 @@
     {
       "id": "a11-predeparture-photography",
       "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
-      "title": "NASA: 50 Years Ago: Apollo 11 \u2014 The Journey Home",
+      "title": "NASA: 50 Years Ago: Apollo 11 — The Journey Home",
       "locator": "Predeparture window photographs and discussion of flag changing orientation",
       "kind": "institutional-mission-history",
       "used_for": "Flag and TV camera at the site before ascent; flag orientation changed overnight."
@@ -102,17 +102,33 @@
       "id": "a11-engineering-science-easep-mt01",
       "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
       "title": "EASEP-MT-01 Flight System Familiarization Manual, 25 April 1969",
-      "locator": "Table 2-1 p. 2-4 (PDF 25), \u00a72-15 p. 2-6 (PDF 27), Table 2-2 p. 2-9 (PDF 30), \u00a72-26 p. 2-15 (PDF 36), \u00a72-28 p. 2-16 (PDF 37), \u00a72-59/Fig. 2-38 p. 2-63 (PDF 84), Table 2-14 p. 2-64 (PDF 85). Scan identity: data/engineering/apollo11/registry.json, science-easep-mt01.",
+      "locator": "Table 2-1 p. 2-4 (PDF 25), §2-15 p. 2-6 (PDF 27), Table 2-2 p. 2-9 (PDF 30), §2-26 p. 2-15 (PDF 36), §2-28 p. 2-16 (PDF 37), §2-59/Fig. 2-38 p. 2-63 (PDF 84), Table 2-14 p. 2-64 (PDF 85). Scan identity: data/engineering/apollo11/registry.json, science-easep-mt01. LRRR §§3-6–3-9/Figs.3-2–3-4 pp.3-4–3-6 (PDF113–115).",
       "kind": "apollo11-nominal-preflight-engineering",
-      "used_for": "Central-station assembly envelope; sensor assembly including thermal shroud; two three-panel wings with 420 cells/panel; supported, white-coated axial-helix tube and launcher. Source dimensions do not specify as-deployed placement, flexible brim or wrinkle field."
+      "used_for": "Central-station assembly envelope; sensor assembly including thermal shroud; two three-panel wings with 420 cells/panel; supported, white-coated axial-helix tube and launcher. Source dimensions do not specify as-deployed placement, flexible brim or wrinkle field. LRRR recess/retainer and covered-side/back construction topology; finished mount dimensions remain unknown."
     },
     {
       "id": "a11-engineering-equip-stowage-apollo11",
       "url": "https://transcription.si.edu/projects/air-and-space/7825",
       "title": "Apollo 11 As Flown Composite Stowage List",
-      "locator": "List B pp. 44\u201345; retained searchable scan PDF 12, flight-tv in data/engineering/apollo11/registry.json.",
+      "locator": "List B pp. 44–45; retained searchable scan PDF 12, flight-tv in data/engineering/apollo11/registry.json.",
       "kind": "mission-flight-configuration-filter",
       "used_for": "Confirms monochrome camera 607R962 and lunar-day/wide-angle lens families; does not establish revision equivalence of generic manual lens outlines."
+    },
+    {
+      "id": "a11-engineering-science-mccullough-sp282",
+      "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf",
+      "title": "McCullough: The Apollo 11 Laser Ranging Retro-Reflector Array, NASA SP-282 (1971)",
+      "locator": "§III and Fig.1 p.172 (PDF168); §IV pp.173–174/Fig.2 (PDF169–170); §V pp.173–174. Exact scan identity: data/engineering/apollo11/registry.json, science-mccullough-sp282.",
+      "kind": "apollo11-designer-mechanical-description",
+      "used_for": "Internal web/diaphragm topology, plugged front lightening holes, separate retainer and Teflon mount rings, four pallet interfaces. Source nominal web depth/spacing remain explicitly unapplied; no drawing scale is used."
+    },
+    {
+      "id": "a11-engineering-science-apollo11-sp214",
+      "url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf",
+      "title": "Apollo 11 Preliminary Science Report, NASA SP-214 (1969)",
+      "locator": "Ch.7 p.165/Fig.7-1 (PDF173), p.166 flight-hardware identification (PDF174), p.167/Fig.7-6 (PDF175). Exact scan identity: data/engineering/apollo11/registry.json, science-apollo11-sp214.",
+      "kind": "apollo11-mission-science-report",
+      "used_for": "Recess/mount topology, nominal 38 mm optical diameter, flight-applicable perforated-front and covered-side appearance. Images are not treated as dimensioned manufacturing drawings."
     }
   ],
   "models": [
@@ -150,7 +166,7 @@
             "a11-engineering-equip-stowage-apollo11"
           ],
           "uncertainty": null,
-          "note": "Fig.2-2: top width 6.500 in, lower front width 3.84 in, front height 3.44 in, rear height 2.84 in and axial housing length 10.62 in. Exact 0.0254 m/in conversion. Top-width drawing tolerance is \u00b10.020 in, not an as-flown measurement uncertainty. Linear interpolation between front/back outlines, edge bevels, paint thickness and detail positions are display approximations. The matched camera part family is 607R962."
+          "note": "Fig.2-2: top width 6.500 in, lower front width 3.84 in, front height 3.44 in, rear height 2.84 in and axial housing length 10.62 in. Exact 0.0254 m/in conversion. Top-width drawing tolerance is ±0.020 in, not an as-flown measurement uncertainty. Linear interpolation between front/back outlines, edge bevels, paint thickness and detail positions are display approximations. The matched camera part family is 607R962."
         },
         {
           "parameters": [
@@ -163,7 +179,7 @@
             "a11-engineering-equip-stowage-apollo11"
           ],
           "uncertainty": null,
-          "note": "Fig.2-7 lunar-day lens nominal overall diameter 1.50 in and axial length 1.560 in; source axial drawing tolerance \u00b10.005 in. Radius = 0.01905 m and length 0.039624 m. Only the lunar-day/wide-angle families are mission-confirmed; manual 578R159-3 and flight 618R376-G01 revision equivalence remains unresolved. A stepped barrel uses illustrative fractions inside this nominal family envelope, not exact flight metrology."
+          "note": "Fig.2-7 lunar-day lens nominal overall diameter 1.50 in and axial length 1.560 in; source axial drawing tolerance ±0.005 in. Radius = 0.01905 m and length 0.039624 m. Only the lunar-day/wide-angle families are mission-confirmed; manual 578R159-3 and flight 618R376-G01 revision equivalence remains unresolved. A stepped barrel uses illustrative fractions inside this nominal family envelope, not exact flight metrology."
         },
         {
           "parameters": [
@@ -207,7 +223,17 @@
         "panel_tilt_deg": 23.5,
         "lower_edge_height_m": 0.075,
         "base_width_m": 0.5,
-        "base_depth_m": 0.5
+        "base_depth_m": 0.5,
+        "web_depth_m": 0.06,
+        "web_thickness_m": 0.001,
+        "diaphragm_thickness_m": 0.00127,
+        "mouth_diameter_m": 0.039,
+        "retainer_outer_diameter_m": 0.0404,
+        "optical_recess_m": 0.019,
+        "mount_ring_separation_m": 0.004,
+        "thermal_cover_thickness_m": 0.0008,
+        "mount_pad_width_m": 0.012,
+        "radial_segments": 24
       },
       "placement": {
         "yaw_deg": 90
@@ -258,13 +284,80 @@
           "evidence": "illustrative",
           "source_ids": [],
           "uncertainty": null,
-          "note": "Pallet thickness, stand and terrain seating are display choices. Cube spacing is derived from panel size and count."
+          "note": "Retained 30 mm historical registration parameter preserves the original panel-group transform and front datum at +15 mm; it no longer defines a solid slab or finished thickness. Existing 75 mm lower-edge display parameter and 0.5 m stand footprint are retained. The footprint is not the EASEP pallet envelope. Aperture pitch remains panel_width/(columns+1) and panel_depth/(rows+1), not a measured engineering layout."
+        },
+        {
+          "parameters": [
+            "diaphragm_thickness_m"
+          ],
+          "evidence": "documented-nominal-structure",
+          "source_ids": [
+            "a11-engineering-science-mccullough-sp282"
+          ],
+          "uncertainty": null,
+          "note": "SP-282, McCullough §III p.172 (PDF168), Fig.1: mid-height diaphragm 0.05 in = 0.00127 m by exact unit conversion. This nominal structural statement is not a finished thickness measurement or tolerance."
+        },
+        {
+          "parameters": [
+            "web_depth_m",
+            "web_thickness_m"
+          ],
+          "evidence": "illustrative-partial-construction",
+          "source_ids": [
+            "a11-engineering-science-mccullough-sp282"
+          ],
+          "uncertainty": null,
+          "note": "SP-282 §III p.172 (PDF168), Fig.1 supports internal orthogonal webs and four reflectors per cell; it reports about 4 in depth (0.1016 m nominal) and 3.5 in web spacing (0.0889 m). Those two axial/layout constraints remain unapplied in this bounded revision: rendered web depth is 0.060 m to retain existing panel transform and terrain clearance, thickness 0.001 m, and spacing 2*existing adopted aperture pitch (about 0.08364 m). No claim of finished axial dimensional correspondence. The separate 4-in machining-stock statement is not used as a finished-panel dimension."
+        },
+        {
+          "parameters": [
+            "mouth_diameter_m",
+            "retainer_outer_diameter_m",
+            "optical_recess_m",
+            "mount_ring_separation_m"
+          ],
+          "evidence": "source-supported-topology-illustrative-datums",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01",
+            "a11-engineering-science-mccullough-sp282",
+            "a11-engineering-science-apollo11-sp214"
+          ],
+          "uncertainty": null,
+          "note": "EASEP §§3-7/9, Figs.3-3/4 (PDF114/115); SP-282 §IV, Fig.2 (PDF169/170); SP-214 ch7 Fig.7-1 (PDF173) support separate aluminium retainer, upper/lower Teflon mount rings and recessed optical entrance. Display chooses 39 mm mouth, 40.4 mm outer retainer, 19 mm mouth-to-optical separation, 4 mm between ring planes. Source nominal half-face-diameter recess motivates the 19 mm example but does not establish exact visible-rim or optical datums or full bore depth. Physical mouth diameters, finished ring dimensions and exact mouth/optical separation remain null in the revision record. Rendered well ends at diaphragm top (29.365 mm below mouth), not at the nominal half-diameter distance. The optical face is an opaque 38 mm entrance proxy; solid corner-cube body, mounting tabs and optical response are not simulated."
+        },
+        {
+          "parameters": [
+            "thermal_cover_thickness_m",
+            "mount_pad_width_m"
+          ],
+          "evidence": "source-supported-assembly-illustrative-details",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01",
+            "a11-engineering-science-mccullough-sp282",
+            "a11-engineering-science-apollo11-sp214"
+          ],
+          "uncertainty": null,
+          "note": "EASEP §§3-6/7 (PDF113/114) identifies side/back multilayer insulation and Dacron cover; SP-282 §V (PDF169/170) identifies four panel-pallet interfaces; SP-214 Fig.7-6 (PDF175, identified as flight hardware on printed166) supports covered sides and perforated front. Cover thickness 0.8 mm and rear mount-pad width 12 mm (depth 6 mm, centroid 3 mm below the rear datum) are visual choices. Four stand feet retain their anchors and conform locally to terrain; support rods now connect to rear mount pads. The former floating carry-bar is removed. Full pallet/aiming mechanism remains unreconstructed. The source front lightening holes were plugged; the renderer omits their individual covered outlines rather than leaving open holes."
+        },
+        {
+          "parameters": [
+            "radial_segments"
+          ],
+          "evidence": "illustrative-rendering-resolution",
+          "source_ids": [],
+          "uncertainty": null,
+          "note": "24 angular segments per mouth, well and optical entrance; ring and perforated-front vertex sets coincide. Tessellation, opaque optical proxy, white insulation, metal/diffuse tones and roughness/metalness are uncalibrated appearance choices, not optical finish or retroreflection measurements."
         }
       ],
       "limitations": [
-        "The visible circular facets identify the array; they do not simulate retroreflection, thermal deformation, dust or return efficiency.",
+        "Partial construction revision v2: separate open mouths, recessed entrance proxies, two mount-ring planes, perforated front surface and covered internal webs. Nominal 0.46 m outline, 10x10 layout, 38 mm optical diameter, adopted pitch, mapped location and panel-frame transform are retained.",
+        "Source nominal web depth about 0.1016 m and web spacing 0.0889 m remain unapplied. Rendered 0.060 m internal depth and 2*pitch ribs preserve current placement and clearance. Finished axial dimensions, tolerances, visible mouth datums and complete pallet/aiming construction remain unresolved; this is not a complete flight-geometry reconstruction.",
+        "The opaque circular entrance proxies and uncalibrated materials do not simulate solid corner-cube optics, retroreflection, thermal deformation, dust or return efficiency. Source half-diameter recess does not establish the chosen visible-rim datum or full bore depth.",
+        "B008 and its archived v1 constructor remain unchanged and indeterminate. Their planar optical-origin operator is not applied to, and does not validate, v2 geometry. No photograph is newly selected, annotated or fitted.",
         "A historically deployed instrument is distinct from a measured present optical condition."
-      ]
+      ],
+      "model_revision": "apollo11-lrrr-construction-v2",
+      "construction_record": "data/models/apollo11-equipment/lrrr-construction-v2.json"
     },
     {
       "id": "psep",
@@ -345,7 +438,7 @@
             "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "\u00a72-15 states six solar panels in two groups of three. Existing wing envelopes are divided into three visual bays; exact hinge spacing is unresolved."
+          "note": "§2-15 states six solar panels in two groups of three. Existing wing envelopes are divided into three visual bays; exact hinge spacing is unresolved."
         },
         {
           "parameters": [
@@ -357,7 +450,7 @@
             "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "Table 2-2 specifies 420 cells/panel.30 columns \u00d7 14 rows is an illustrative rectangular arrangement matching that count; source does not establish this row/column map or bus-bar layout. Front cell texture and plain metallic rear are visual approximations."
+          "note": "Table 2-2 specifies 420 cells/panel.30 columns × 14 rows is an illustrative rectangular arrangement matching that count; source does not establish this row/column map or bus-bar layout. Front cell texture and plain metallic rear are visual approximations."
         },
         {
           "parameters": [
@@ -371,7 +464,7 @@
             "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "\u00a72-26:23 in \u00d7 1.5 in supported axial helix,5 in ground plane,2 in wide cylindrical skirt. Exact conversions 0.5842, 0.0381, 0.127, 0.0508 m. Conductor bonded to fiberglass-epoxy tube, whole antenna white thermal paint; no exposed-coil motif. Omit the non-flight pin in handling-model Fig. 2-12. Tube/launcher proportions are nominal, not as-built metrology."
+          "note": "§2-26:23 in × 1.5 in supported axial helix,5 in ground plane,2 in wide cylindrical skirt. Exact conversions 0.5842, 0.0381, 0.127, 0.0508 m. Conductor bonded to fiberglass-epoxy tube, whole antenna white thermal paint; no exposed-coil motif. Omit the non-flight pin in handling-model Fig. 2-12. Tube/launcher proportions are nominal, not as-built metrology."
         },
         {
           "parameters": [
@@ -383,7 +476,7 @@
             "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "Pivot 0.68 m above assembly origin and 23.5 degree westward tilt from vertical are explicit display choices. \u00a72-28 supports manual Earthward pointing but does not determine the final lunar attitude, pivot height or mast dimensions."
+          "note": "Pivot 0.68 m above assembly origin and 23.5 degree westward tilt from vertical are explicit display choices. §2-28 supports manual Earthward pointing but does not determine the final lunar attitude, pivot height or mast dimensions."
         },
         {
           "parameters": [
@@ -396,7 +489,7 @@
             "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "Retained schematic 1.5 m square uses approximate 0.75 m shroud radial extent. EASEP \u00a72-59/Fig. 2-38 states that the flat-crowned thermal shroud brim is secured to the mounting plate. The continuous display sheet covers that plate 3 mm above its nominal top, overlaps the opaque crown and then smoothly drapes to the terrain. Flexible outline, attachment coordinates, 3 mm overlap, folds and uncalibrated bump shading are unmeasured choices; panel and rigid-hardware dimensions are unchanged."
+          "note": "Retained schematic 1.5 m square uses approximate 0.75 m shroud radial extent. EASEP §2-59/Fig. 2-38 states that the flat-crowned thermal shroud brim is secured to the mounting plate. The continuous display sheet covers that plate 3 mm above its nominal top, overlaps the opaque crown and then smoothly drapes to the terrain. Flexible outline, attachment coordinates, 3 mm overlap, folds and uncalibrated bump shading are unmeasured choices; panel and rigid-hardware dimensions are unchanged."
         },
         {
           "parameters": [

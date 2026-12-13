@@ -3,7 +3,7 @@ import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
-import {surfaceAppearance as appearance,surfaceUV} from './surface-appearance.mjs';
+import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL} from './surface-appearance.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -56,6 +56,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform float regionSpan;
       uniform float surveyHalf;
       uniform bool imageryEnabled;
+      ${soilSamplingGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       // The north-up image is flipped on upload. North is negative scene Z.
       vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
@@ -68,9 +69,9 @@ function makeSurface(terrain, ortho, regional, soil) {
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
-      float flecks = texture2D(soil, siteXZ / ${appearance.aggregatePeriodM} + .31).r;
+      float flecks = soilSample(siteXZ / ${appearance.aggregatePeriodM} + .31);
       vec2 cropUV=siteXZ*vec2(1.,-1.)/vec2(${appearance.cropWidthM},${appearance.cropDepthM});
-      float grains = texture2D(soil, cropUV).r;
+      float grains = soilSample(cropUV);
       vec2 wideUV = (siteXZ - regionCentre) * vec2(1., -1.) / regionSpan + .5;
       // The regional browse mosaic is independently contrast-stretched. Match its median
       // to the close image while retaining its mapped surface markings.
@@ -83,8 +84,12 @@ function makeSurface(terrain, ortho, regional, soil) {
         (1.+${appearance.broadContrast}*(broad-.5)+${appearance.aggregateContrast}*aggregateWeight*(flecks-.5)+
           ${appearance.grainContrast}*surfaceDetailWeight*(grains-.5));
     `).replace('#include <normal_fragment_maps>',`vec3 surfaceBaseNormal=normal;
-      #include <normal_fragment_maps>
-      normal=normalize(mix(surfaceBaseNormal,normal,surfaceDetailWeight));`);
+      // Colour and bump use the same blended height sample. Screen derivatives
+      // avoid twelve additional texture reads for forward-difference bump taps.
+      normal=perturbNormalArb(-vViewPosition,normal,
+        bumpScale*vec2(dFdx(grains),dFdy(grains)),faceDirection);
+      normal=normalize(mix(surfaceBaseNormal,normal,surfaceDetailWeight));
+      // surface-detail-normal`);
   };
   const mesh = new T.Mesh(geo, mat);
   mesh.receiveShadow = mesh.castShadow = true;

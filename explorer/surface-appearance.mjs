@@ -18,10 +18,39 @@ export const surfaceAppearance=Object.freeze({
   detailFadeEndMPerPixel:.003,
   aggregateFadeStartMPerPixel:.004,
   aggregateFadeEndMPerPixel:.03,
+  // Four translated samples blend over one adopted crop in each direction.
+  // No rescaling, grain enlargement, histogram reconstruction or physical fit.
+  patchBlendSpanCrops:1,
 });
 
 // Keep relief, colour and footprint tiles on exactly the same metre-based UVs.
 export const surfaceUV=(x,z)=>[x/surfaceAppearance.cropWidthM,-z/surfaceAppearance.cropDepthM];
+
+// Continuous, world-anchored patch blending. Explicit pre-hash gradients keep
+// mip selection independent of the discrete patch indices at their borders.
+// Integer hashing is deterministic on WebGL2; no camera/time seed is involved.
+// This simple convex blend reduces contrast; it does not preserve the source
+// histogram or claim to synthesize a measured grain population.
+export const soilSamplingGLSL=`
+  vec2 soilPatchOffset(ivec2 cell) {
+    uvec2 p=uvec2(cell);
+    uint h=(p.x*1664525u+p.y*1013904223u)^2246822519u;
+    h=(h^(h>>16u))*2246822519u; h=(h^(h>>13u))*3266489917u;
+    uint k=(h^(h>>16u))*668265263u;
+    return 2.*vec2(h&16777215u,k&16777215u)/16777216.;
+  }
+  float soilSample(vec2 uv) {
+    vec2 dx=dFdx(uv),dy=dFdy(uv);
+    vec2 patchUV=uv/${surfaceAppearance.patchBlendSpanCrops.toFixed(1)};
+    ivec2 cell=ivec2(floor(patchUV));
+    vec2 f=fract(patchUV);f=f*f*(3.-2.*f);
+    float a=textureGrad(soil,uv+soilPatchOffset(cell),dx,dy).r;
+    float b=textureGrad(soil,uv+soilPatchOffset(cell+ivec2(1,0)),dx,dy).r;
+    float c=textureGrad(soil,uv+soilPatchOffset(cell+ivec2(0,1)),dx,dy).r;
+    float d=textureGrad(soil,uv+soilPatchOffset(cell+ivec2(1,1)),dx,dy).r;
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+  }
+`;
 
 // The simulation transports representative equal-mass packets. A smaller glyph
 // must not shrink its deposited mass or change its deposition kernel. These
