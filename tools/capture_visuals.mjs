@@ -64,6 +64,8 @@ const shots=[
   {id:'sandbox-footprint',width:1280,height:800,camera:[-11.95,7.15,.55,-11.65,6.78,0],experiment:true},
   {id:'eagle-mobile',width:390,height:844,camera:[-12.4,7.2,1.65,.7,-.5,1.9]},
   {id:'psep-mobile',width:390,height:844,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
+  {id:'psep-tablet',width:820,height:1180,mobile:true,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
+  {id:'eagle-return-desktop',width:1280,height:800,camera:[-12.4,7.2,1.65,.7,-.5,1.9]},
 ];
 const selected=onlyShots?onlyShots.split(','):shots.map(shot=>shot.id);
 assert(selected.length&&new Set(selected).size===selected.length&&selected.every(id=>shots.some(shot=>shot.id===id)),'Unknown or duplicate shot ID');
@@ -104,11 +106,13 @@ try {
     world.setEvidence({experiment:false,orbitalImagery:false});world.adapt(sky,120);
     window.visualReview={terrain,world,sky,canvas,marked:false};
     const gl=canvas.getContext('webgl2'),debug=gl.getExtension('WEBGL_debug_renderer_info');
-    return{load_ms:performance.now()-started,webgl_vendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):null,webgl_renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null};
+    return{load_ms:performance.now()-started,max_texture_size:gl.getParameter(gl.MAX_TEXTURE_SIZE),webgl_vendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):null,webgl_renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null};
   })()`);
   const results=[];
   for(const shot of shots.filter(shot=>selected.includes(shot.id))) {
-    await command('Emulation.setDeviceMetricsOverride',{width:shot.width,height:shot.height,deviceScaleFactor:1,mobile:shot.width<500});
+    const mobile=shot.mobile??shot.width<500;
+    await command('Emulation.setDeviceMetricsOverride',{width:shot.width,height:shot.height,deviceScaleFactor:1,mobile});
+    await command('Emulation.setTouchEmulationEnabled',{enabled:mobile});
     const result=await run(`(()=>{
       const {terrain,world,sky,canvas}=visualReview,shot=${JSON.stringify(shot)};
       world.resize(shot.width,shot.height);world.setEvidence({experiment:!!shot.experiment,orbitalImagery:false});
@@ -119,12 +123,13 @@ try {
       const gl=canvas.getContext('webgl2');gl.finish();
       const start=performance.now();
       for(let i=0;i<5;i++){world.draw(view,sky);gl.finish();}
-      return{camera:view,cpu_draw_submission_ms_mean:(performance.now()-start)/5,dataset:{...canvas.dataset}};
+      return{camera:view,coarse_pointer:matchMedia('(pointer:coarse)').matches,cpu_draw_submission_ms_mean:(performance.now()-start)/5,dataset:{...canvas.dataset}};
     })()`);
     assert.equal(result.dataset.equipmentAvailability,'ready','all equipment constructors must load');
     assert.equal(result.dataset.equipmentVisible,'lrrr,psep,tv-camera','post-ascent historical equipment');
     assert.equal(result.dataset.flagGeometry,'unresolved','post-ascent flag pose must stay unresolved');
     assert.equal(result.dataset.eagleGeometry,'descent','post-ascent vehicle state');
+    if(result.dataset.shadowMapSize!==undefined) assert.equal(Number(result.dataset.shadowMapSize),Math.min(setup.max_texture_size,shot.width<700||result.coarse_pointer?2048:4096),'shadow map must follow current viewport/pointer budget');
     const screenshot=await command('Page.captureScreenshot',{captureBeyondViewport:false});
     const bytes=Buffer.from(screenshot.data,'base64'),file=shot.id+'.png';
     await writeFile(join(output,file),bytes);

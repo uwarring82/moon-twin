@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "126890ec5bdd75e1e4ddd2d4da14dea92220798fc4c1952a58ca29761a1169f8"
+      "sha256": "723339b1f79f4e6021068d1994d0078329a88659eb205e4f7cf9a564f1511d77"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "b187cbee1b7b0aff2a3c1d68af5530c831ef69b96860e80533302b8a19079cde"
+      "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -283,7 +283,7 @@
         {
           "title": "Dust · ballistic principle and illustrative packets",
           "paragraphs": [
-            "Packets follow constant downward acceleration of 1.62 m/s². First contact with the deformed terrain transfers their carried mass into a normalized loose deposit. Walking uses 18 equal-mass packets and a scuff uses 78. The displayed clump radii are 1.5–4.5 mm. The launch patch spans 0.11 m, centred 0.10 m toward the toe and 8 mm above ground. A scuff samples 0.12–1.07 m/s horizontally and 0.18–1.13 m/s vertically, within ±0.85 rad of the heading. Walking scales these speeds by 0.58 and 0.60 and spans ±2 rad. The landing radius is 18 mm plus twice the displayed radius. Sizes, weights, speeds, spread and seed are illustrative. Visual clumps represent many particles. A 384-instance display cap leaves the mass of all packets in the calculation. Packet sampling and landing · Apollo observations of kicked material"
+            "Packets follow constant downward acceleration of 1.62 m/s². First contact with the deformed terrain transfers their carried mass into a normalized loose deposit. Walking uses 18 equal-mass packets and a scuff uses 78. The displayed glyph radii are 0.15–0.50 mm, with axis factors 1.25, 0.8 and 1. These markers represent many particles; their geometric volume does not set the packet mass. The launch patch spans 0.11 m, centred 0.10 m toward the toe and 8 mm above ground. A scuff samples 0.12–1.07 m/s horizontally and 0.18–1.13 m/s vertically, within ±0.85 rad of the heading. Walking scales these speeds by 0.58 and 0.60 and spans ±2 rad. The deposition-kernel radius remains 21–27 mm, derived from the same random size variate as before but kept separate from the smaller display glyph. Sizes, weights, speeds, spread and seed are illustrative. A 384-instance display cap leaves the mass of all packets in the calculation. Packet sampling and landing · Separate glyph and deposit sizes · Actual rendered packets and returned-mass checks · Apollo observations of kicked material"
           ],
           "parameters": [],
           "links": [
@@ -291,6 +291,16 @@
               "href": "../explorer/tracks.js",
               "label": "Packet sampling and landing",
               "path": "explorer/tracks.js"
+            },
+            {
+              "href": "../explorer/surface-appearance.mjs",
+              "label": "Separate glyph and deposit sizes",
+              "path": "explorer/surface-appearance.mjs"
+            },
+            {
+              "href": "../tools/check_surface_appearance.mjs",
+              "label": "Actual rendered packets and returned-mass checks",
+              "path": "tools/check_surface_appearance.mjs"
             },
             {
               "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
@@ -302,13 +312,15 @@
             "apollo11-prints"
           ],
           "repository_links": [
-            "explorer/tracks.js"
+            "explorer/tracks.js",
+            "explorer/surface-appearance.mjs",
+            "tools/check_surface_appearance.mjs"
           ]
         },
         {
           "title": "Relief, shading and persistence · numerical and display settings",
           "paragraphs": [
-            "Tiles are 0.25 m wide with 64 subdivisions per side, giving a 3.90625 mm grid. Adjacent tiles share edge values. The detailed triangles replace the survey surface in the visible and shadow passes near the observer. The ground-contact sampler uses the same triangle diagonal. Normals resolve the tread. The directional shadow map spans at least 68 m with up to 2,048 texels across, so shadows below about 33 mm are under-resolved at walking height. The near-field rendering window spans 32 m and recentres in 4 m steps. Replaying a tile’s stored contacts and landings restores its relief on return. Session history starts with a fresh page. The UTC thermal model samples the surveyed terrain; boot-scale changes in heat conduction and argon exchange have no local calibration.",
+            "Tiles are 0.25 m wide with 64 subdivisions per side, giving a 3.90625 mm grid. Adjacent tiles share edge values. The detailed triangles replace the survey surface in the visible and shadow passes near the observer. The ground-contact sampler uses the same triangle diagonal. Normals resolve the tread. The directional shadow map spans at least 68 m. Larger fine-pointer views use up to 4,096 texels across; viewports narrower than 700 CSS pixels or using a coarse pointer use up to 2,048, each capped by the GPU texture limit. At the minimum field width that is approximately 17 mm or 33 mm per texel, so smaller shadows remain under-resolved. The existing normalized depth bias −0.00012 and normal offset 0.018 scene units are retained; they are rendering settings, not measured contact geometry. The near-field rendering window spans 32 m and recentres in 4 m steps. Replaying a tile’s stored contacts and landings restores its relief on return. Session history starts with a fresh page. The UTC thermal model samples the surveyed terrain; boot-scale changes in heat conduction and argon exchange have no local calibration.",
             "The terrain texture continues across the mark. Bulk density and loose surface cover control relative reflectance, roughness and grain contrast. A 1.5 mm loose coating fully masks the substrate optically. This inferred display thickness is tracked independently of the conserved column mass. The coefficients in the shader are display choices. Apollo soil exposed by kicking sometimes appeared darker. No calibrated reflectance map or pressure image exists for this footprint. Mesh, normals, masking and material response · SP-214, disturbed surface appearance"
           ],
           "parameters": [
@@ -407,6 +419,16 @@
           "href": "../explorer/tracks.js",
           "label": "Packet sampling and landing",
           "path": "explorer/tracks.js"
+        },
+        {
+          "href": "../explorer/surface-appearance.mjs",
+          "label": "Separate glyph and deposit sizes",
+          "path": "explorer/surface-appearance.mjs"
+        },
+        {
+          "href": "../tools/check_surface_appearance.mjs",
+          "label": "Actual rendered packets and returned-mass checks",
+          "path": "tools/check_surface_appearance.mjs"
         },
         {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/as11psr.pdf#page=45",
@@ -1666,13 +1688,17 @@
         {
           "title": "Apollo 11 instruments · mixed source constraints and declared geometry choices",
           "paragraphs": [
-            "The TV body follows the nominal 10.6 × 6.5 × 3.4 inch flight-design envelope (0.26924 × 0.16510 × 0.08636 m using the exact inch conversion); the optical-axis assignment is unvalidated. LRRR uses a nominal 0.46 m square panel with 10 × 10 circular 0.038 m corner-cube apertures. PSEP uses published lunar photogrammetric panel dimensions 1.866 × 0.328 m with upper/lower edge separations 1.463/1.793 m; the resulting inclination is about 30° from vertical. A 0.23 m diameter, 0.29 m high sensor enclosure is taken from a qualification-hardware description, not a direct measurement of the lunar unit. Pustynski and Jones’s photogrammetric values are adopted inputs, not an independent Moon Twin fit. Their reported digits do not imply millimetre accuracy. Horizontal coordinates inherit the single-LM LROC translation; vertical placement follows the local display terrain. Flight-design camera dimensions, printed p. 77 · ILRS reflector dimensions · 10 × 10 array · Pustynski and Jones §4.1 · Smithsonian qualification hardware · All parameters, evidence classes and uncertainty gaps · Geometry implementation · Dimensions, orientation and visibility checks"
+            "The TV body now follows the Westinghouse camera-family outline in figure 2-2: top width 6.500 in, lower-front width 3.84 in, front/rear heights 3.44/2.84 in and axial housing length 10.62 in. With the exact 0.0254 m/in conversion these are 0.1651, 0.097536, 0.087376, 0.072136 and 0.269748 m. These replace the press kit’s rounded envelope. Camera part family 607R962 matches the Apollo 11 inventory; interpolated side planes, detail locations and finish response remain approximations. The drawing’s ±0.020 in top-width tolerance is not an uncertainty on the deployed camera. LRRR uses a nominal 0.46 m square panel with 10 × 10 circular 0.038 m corner-cube apertures. PSEP uses published lunar photogrammetric panel dimensions 1.866 × 0.328 m with upper/lower edge separations 1.463/1.793 m; the resulting inclination is about 30° from vertical. The PSEP outer sensor assembly now follows EASEP-MT-01 table 2-14, explicitly including the thermal shroud: 11.75 in diameter × 15.25 in height (0.29845 × 0.38735 m). This replaces the exposed qualification-analogue sensor cylinder; the assembly-to-mounting-plate datum is still a display choice. Pustynski and Jones’s photogrammetric values are adopted inputs, not an independent Moon Twin fit. Their reported digits do not imply millimetre accuracy. Horizontal coordinates inherit the single-LM LROC translation; vertical placement follows the local display terrain. Westinghouse camera outline, fig. 2-2 (PDF p. 15) · EASEP-MT-01, table 2-14 (PDF p. 85) · ILRS reflector dimensions · 10 × 10 array · Pustynski and Jones §4.1 · Smithsonian qualification hardware · All parameters, evidence classes and uncertainty gaps · Geometry implementation · Dimensions, orientation and visibility checks"
           ],
           "parameters": [],
           "links": [
             {
-              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf#page=83",
-              "label": "Flight-design camera dimensions, printed p. 77"
+              "href": "https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15",
+              "label": "Westinghouse camera outline, fig. 2-2 (PDF p. 15)"
+            },
+            {
+              "href": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=85",
+              "label": "EASEP-MT-01, table 2-14 (PDF p. 85)"
             },
             {
               "href": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
@@ -1712,7 +1738,8 @@
             "a11-lrrr-design",
             "a11-lrrr-grid",
             "a11-psep-qualification",
-            "a11-tv-design"
+            "url-76296dcdae5edea42e1c",
+            "url-cde296ca985a1d50733b"
           ],
           "repository_links": [
             "data/models/apollo11-equipment/manifest.json",
@@ -1723,10 +1750,14 @@
         {
           "title": "Instrument appearance · schematic supports, placement and materials",
           "paragraphs": [
-            "Illustrative TV dimensions are tripod height 1.10 m, footprint radius 0.42 m, leg radius 0.012 m, lens radius/length 0.032/0.065 m; yaw −140° aims approximately toward the LM. The reflector’s 23.5° westward panel tilt approximates the mean Earth direction (scene yaw +90°), with a 0.03 m panel thickness, 0.075 m lower-edge clearance and 0.50 × 0.50 m base. PSEP uses an illustrative 0.46 × 0.40 m base, 0.04 m panel clearance, 1.25 m antenna and 1.50 × 1.50 m blanket; yaw +90° places its long panel axes north–south. Supports, cell subdivisions, thermal-blanket shape, colours, roughness and metallic appearance are schematic. Procedural rocks remain an unregistered display population. No surveyed equipment attitude, fine contact geometry, material-aging model, calibrated reflectance, seismic response or laser-return calculation is claimed. Open calibration work is to fit local pose and image features with independent views. Parameter-by-parameter source/illustration distinction · Shape and material choices · Finite geometry and physical dimension checks · Rendered desktop/mobile views and missing-data behavior"
+            "Illustrative TV dimensions are tripod height 1.10 m, footprint radius 0.42 m and upper-leg radius 0.006 m; yaw −140° aims approximately toward the LM. The adopted lunar-day lens family envelope is 1.50 in diameter × 1.560 in length (radius 0.01905 m, length 0.039624 m; manual fig. 2-7, PDF p. 20). Manual part 578R159-3 and flown 618R376-G01 revision equivalence is unresolved; this is a family analogue, not exact flight metrology. The drawing’s ±0.005 in length tolerance does not resolve that configuration difference. Top white paint, reflective silver sides, a rear strap and an underside cable grip follow §2.1.1 and fig. 2-2; their display reflectance and small dimensions are uncalibrated. The reflector’s 23.5° westward panel tilt approximates the mean Earth direction (scene yaw +90°), with a 0.03 m panel thickness, 0.075 m lower-edge clearance and 0.50 × 0.50 m base. PSEP’s central-station assembly envelope follows table 2-1: width 27.37 in, length 26.75 in and height 6.87 in (local X/Z/Y: 0.695198/0.67945/0.174498 m), including structure, plates, electronics and thermal bag. Their internal arrangement is simplified. Panel clearance 0.04 m and a 1.50 × 1.50 m blanket remain illustrative; yaw +90° places the long wing axes north–south. Each wing has three visual bays, following the documented six-panel arrangement; a chosen 30 × 14 cell map matches the reported 420 cells per panel without claiming its actual wiring or row layout. The white enclosed axial-helix antenna follows §2-26: length 23 in, diameter 1.5 in, ground plane 5 in diameter and skirt 2 in deep (0.5842/0.0381/0.127/0.0508 m). Its pivot height 0.68 m and westward tilt 23.5° from vertical remain display choices; Earthward pointing is documented, final attitude is not fitted. The non-flight handling pin is excluded. Supports, shroud folds, blanket outline, colours, roughness and metallic appearance remain schematic. Procedural rocks remain an unregistered display population. No surveyed equipment attitude, fine contact geometry, material-aging model, calibrated reflectance, seismic response or laser-return calculation is claimed. Open calibration work is to fit local pose and image features with independent views. EASEP tables 2-1/2-2 and §2-26, PDF pp. 25/30/36 · Parameter-by-parameter source/illustration distinction · Shape and material choices · Finite geometry and physical dimension checks · Rendered desktop/mobile views and missing-data behavior"
           ],
           "parameters": [],
           "links": [
+            {
+              "href": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=25",
+              "label": "EASEP tables 2-1/2-2 and §2-26, PDF pp. 25/30/36"
+            },
             {
               "href": "../data/models/apollo11-equipment/manifest.json",
               "label": "Parameter-by-parameter source/illustration distinction",
@@ -1749,7 +1780,9 @@
             }
           ],
           "id": "optics:1b9894a1a4d2",
-          "source_ids": [],
+          "source_ids": [
+            "url-cde296ca985a1d50733b"
+          ],
           "repository_links": [
             "data/models/apollo11-equipment/manifest.json",
             "explorer/equipment.mjs",
@@ -1760,7 +1793,7 @@
         {
           "title": "Equipment seating · derived display correction",
           "paragraphs": [
-            "TV/reflector feet and the PSEP blanket sample the existing display terrain. PSEP’s rigid hardware receives the minimum nonnegative vertical lift needed to keep its vertices above that surface; panel lengths and angles are preserved, and support feet meet the ground. The lift is derived in metres from the specific mesh and terrain, recorded as terrainSeatingLiftM, and is not an observational equipment-height or tilt estimate. Fine contact geometry remains unvalidated. Seating policy · Derived correction · Actual-terrain clearance check",
+            "TV/reflector feet and the PSEP blanket outer edge sample the existing display terrain. The PSEP thermal brim covers the raised mounting plate and meets the sensor shroud before draping toward that edge, following EASEP §2-59 and fig. 2-38. A 3 mm plate overlap, 32 × 32 sheet subdivisions, fold field and interpolation across the drape are display choices, not measured attachment or cloth mechanics. Shroud/blanket bumpScale coefficients are 0.0006/0.0008 with a deterministic synthetic motif. These are uncalibrated shader strengths, not metric displacement amplitudes. PSEP’s rigid hardware receives the minimum nonnegative vertical lift needed to keep its vertices above that surface; panel lengths and angles are preserved, and support feet meet the ground. The lift is derived in metres from the specific mesh and terrain, recorded as terrainSeatingLiftM, and is not an observational equipment-height or tilt estimate. Fine contact geometry remains unvalidated. Seating policy · Derived correction · Actual-terrain clearance check",
             "The engineering archive survey records additional candidate dimensions, component definitions and configuration conflicts in a separate source register. They have not been applied to these production parameters. Preserve this baseline when evaluating future revisions; original design documents alone do not validate the deployed mesh."
           ],
           "parameters": [],
@@ -1851,7 +1884,7 @@
         {
           "title": "Surface imagery and objects · observations and reconstructions",
           "paragraphs": [
-            "Local texture uses the 0.5 m/pixel Apollo 11 orthophoto, regional mosaic and a repeating 66 × 53 mm crop of Apollo stereo photograph AS11-45-6700. Orbital images retain illumination from acquisition. Extra texture scales, bump/roughness and colour mixing are display choices. Eagle uses the complete NASA geometry while landed and the earlier simplified descent derivative after ascent, with approximate ground fitting and material treatment; the exposed deck is a display reconstruction. Four sets of 1,100 seeded rocks illustrate the terrain. Their shapes and positions lack a survey identification. LROC orthophoto · Apollo stereo image roll · NASA Lunar Module model · Rendering parameters and material recipes"
+            "Local texture uses the 0.5 m/pixel Apollo 11 orthophoto, regional mosaic and a repeated crop of Apollo stereo photograph AS11-45-6700 at the inherited, adopted 66 × 53 mm display scale. Orbital images retain illumination from acquisition. At that scale, the 384 × 308 texels represent nominally 0.17 mm per texel, so they cannot resolve the finest soil particles. The original crop-coordinate transform is not retained; this scale is not newly verified metrology. The same metre-based crop coordinates now drive surface and footprint colour and bump; the adopted Three.js bumpScale coefficient is 0.00018 (previously 0.008). It changes shading normals without displacing vertices and is not a height in metres. Grain contrast fades as the projected ground footprint grows from 0.45 to 3 mm per pixel; aggregate contrast fades from 4 to 30 mm per pixel. Texture mipmaps and anisotropic filtering support minification. These scales, the 27.1 m broad and 0.22 m aggregate repeats, contrast coefficients 0.12/0.18/0.36 and multiplier 1.16 are display choices, not a particle-size distribution or calibrated lunar reflectance. Eagle uses the complete NASA geometry while landed and the earlier simplified descent derivative after ascent, with approximate ground fitting and material treatment; the exposed deck is a display reconstruction. Four sets of 1,100 seeded rocks illustrate the terrain. Their shapes, sizes and positions lack a survey identification. LROC orthophoto · Apollo stereo image roll · NASA Lunar Module model · Rendering parameters and material recipes"
           ],
           "parameters": [],
           "links": [
@@ -1881,6 +1914,42 @@
           ],
           "repository_links": [
             "explorer/scene.js"
+          ]
+        },
+        {
+          "title": "Fine regolith · sample evidence and unresolved detail",
+          "paragraphs": [
+            "The sample-10084 compendium reports a phi-scale mean converted to 51 µm and approximately 14% by mass below 10 µm for its sieved submillimetre material, drawing on Basu, Wentworth and McKay. Different sample preparation methods gave different distributions. This constrains the interpretation of fine soil; it does not determine every scene pixel, boulder or dust packet. Unresolved fines contribute to a rough, matte material rather than enlarged visible grains. The crop brightness is reused for bump, not measured as a height map. The seeded rock recipe uses r = 0.004 + 0.11u⁵ m within the near square extending ±33 m on each axis (66 m per side) and r = 0.008 + 0.30u⁵ m elsewhere, for uniform u. Axis multipliers span 1–1.8, 0.35–0.75 and 1, with centres buried 0.25r. Rock brightness spans 0.30–0.48 with relative RGB factors 1, 0.986 and 0.964; the rock bumpScale coefficient is 0.0006, again an uncalibrated shading strength. These are illustrative clasts, not an observed rock-size distribution. Footprint loose-grain contrast uses coefficient 0.24 and the same projected-detail fade; the density response remains as recorded above. Open work includes reflectance calibration, resolved grain statistics and registered rock inventories. Sample 10084, pp. 1–2 and fig. 6 · Basu et al., LPSC XXXI, abstract 1306 · Display parameters · Scale and transport regressions"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1",
+              "label": "Sample 10084, pp. 1–2 and fig. 6"
+            },
+            {
+              "href": "https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf",
+              "label": "Basu et al., LPSC XXXI, abstract 1306"
+            },
+            {
+              "href": "../explorer/surface-appearance.mjs",
+              "label": "Display parameters",
+              "path": "explorer/surface-appearance.mjs"
+            },
+            {
+              "href": "../tools/check_surface_appearance.mjs",
+              "label": "Scale and transport regressions",
+              "path": "tools/check_surface_appearance.mjs"
+            }
+          ],
+          "id": "optics:3c47105a9473",
+          "source_ids": [
+            "soil-10084",
+            "url-82f126da4af3833ee5ad"
+          ],
+          "repository_links": [
+            "explorer/surface-appearance.mjs",
+            "tools/check_surface_appearance.mjs"
           ]
         },
         {
@@ -2088,8 +2157,12 @@
           "path": "benchmarks/results/2026-12-12-apollo11-photo.json"
         },
         {
-          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf#page=83",
-          "label": "Flight-design camera dimensions, printed p. 77"
+          "href": "https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15",
+          "label": "Westinghouse camera outline, fig. 2-2 (PDF p. 15)"
+        },
+        {
+          "href": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=85",
+          "label": "EASEP-MT-01, table 2-14 (PDF p. 85)"
         },
         {
           "href": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
@@ -2121,6 +2194,10 @@
           "href": "../tools/check_equipment.mjs",
           "label": "Dimensions, orientation and visibility checks",
           "path": "tools/check_equipment.mjs"
+        },
+        {
+          "href": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=25",
+          "label": "EASEP tables 2-1/2-2 and §2-26, PDF pp. 25/30/36"
         },
         {
           "href": "../data/models/apollo11-equipment/manifest.json",
@@ -2212,6 +2289,24 @@
           "path": "explorer/scene.js"
         },
         {
+          "href": "https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1",
+          "label": "Sample 10084, pp. 1–2 and fig. 6"
+        },
+        {
+          "href": "https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf",
+          "label": "Basu et al., LPSC XXXI, abstract 1306"
+        },
+        {
+          "href": "../explorer/surface-appearance.mjs",
+          "label": "Display parameters",
+          "path": "explorer/surface-appearance.mjs"
+        },
+        {
+          "href": "../tools/check_surface_appearance.mjs",
+          "label": "Scale and transport regressions",
+          "path": "tools/check_surface_appearance.mjs"
+        },
+        {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
           "label": "Product identities and acquisition context"
         },
@@ -2269,15 +2364,18 @@
         "a11-photography-index",
         "a11-predeparture-photography",
         "a11-psep-qualification",
-        "a11-tv-design",
         "lroc-apollo11-spatiotemporal",
         "nasa-apollo-lunar-module",
         "opencv-planar-homography",
+        "soil-10084",
         "url-0656584a649d8f09cad2",
         "url-214aa49e1fac8ff8f24a",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
+        "url-76296dcdae5edea42e1c",
+        "url-82f126da4af3833ee5ad",
         "url-8593f6f7563ded0ec463",
+        "url-cde296ca985a1d50733b",
         "url-d392ed050537837b234d"
       ]
     },

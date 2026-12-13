@@ -1,0 +1,699 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Moon Twin surface and equipment visual comparison, 13 December 2026",
+  "purpose": "Matched visitor-camera implementation comparison; not a photographic fit, lunar observation or physical accuracy estimate.",
+  "simulation_utc": "1969-07-21T18:00:00Z",
+  "image_processing": "PNG screenshots copied verbatim; no crop, retouching or generated imagery.",
+  "baseline": {
+    "schema_version": "1.0.0",
+    "baseline_commit": "60344ab09a68e0bef83244cba04522d750923fd6",
+    "source_identity_method": "Retrospective augmentation of the original baseline capture. Requested code, model/data and renderer-asset paths come from retained local HTTP logs. Byte identities verified against the clean detached baseline checkout and its immutable Git commit. Unlike final captures, original baseline response bodies and exact harness bytes were not retained.",
+    "simulation_utc": "1969-07-21T18:00:00Z",
+    "capture_started_utc": null,
+    "capture_started_utc_missing_reason": "Exact wall-clock capture bounds were not recorded by the original harness; HTTP request logs retain their own request timestamps.",
+    "harness_sha256": null,
+    "harness_sha256_missing_reason": "Harness gained provenance fields after these original captures; its earlier exact bytes were not saved as a file. Cameras and viewport settings are retained in each original capture.json.",
+    "chromium": {
+      "product": "Chromium 140.0.7339.0",
+      "evidence": "Version output verified before capture; same executable used for baseline and candidate"
+    },
+    "setup": {
+      "load_ms": 733.6999999992549,
+      "webgl_vendor": "Google Inc. (Google)",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "orbital_imagery": false,
+    "device_scale_factor": 1,
+    "errors": [],
+    "loaded_source_files": [
+      {
+        "path": "data/body.json",
+        "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+        "byte_length": 2754,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "data/missions/artifacts.json",
+        "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+        "byte_length": 19991,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "data/models/apollo11-equipment/manifest.json",
+        "sha256": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e",
+        "byte_length": 16192,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "data/terrain/apollo11-regional.i16",
+        "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+        "byte_length": 51842,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "data/terrain/apollo11-relief.i16",
+        "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+        "byte_length": 132098,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "data/terrain/grids.json",
+        "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+        "byte_length": 2296,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/apollo11-region.webp",
+        "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+        "byte_length": 1600886,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/apollo11-regolith.webp",
+        "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+        "byte_length": 63776,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/eagle-descent.glb",
+        "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+        "byte_length": 644504,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/eagle-foil.png",
+        "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+        "byte_length": 32856,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/eagle-landed.glb",
+        "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+        "byte_length": 3344368,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/earth-cloud-reference.webp",
+        "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+        "byte_length": 593356,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/earth.webp",
+        "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+        "byte_length": 49060,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/milchstrasse.webp",
+        "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+        "byte_length": 218874,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/stars-xhip.bin",
+        "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+        "byte_length": 30684,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/assets/tranquility.webp",
+        "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+        "byte_length": 123224,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/eagle-model.mjs",
+        "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+        "byte_length": 795,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/ephemeris.mjs",
+        "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+        "byte_length": 13464,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/equipment.mjs",
+        "sha256": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7",
+        "byte_length": 19211,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/footsteps.mjs",
+        "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+        "byte_length": 1337,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/history.mjs",
+        "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+        "byte_length": 2092,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/regolith.mjs",
+        "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+        "byte_length": 6538,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/scene.js",
+        "sha256": "6b6e5e489df8f658da7db6b91b7e72c63042aa4c53db724def7581bdcdd0206f",
+        "byte_length": 17767,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/site-marker.js",
+        "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+        "byte_length": 1143,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/sky.js",
+        "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+        "byte_length": 7144,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/soil-mesh.js",
+        "sha256": "747d7e88c3edfc6a27e3aaefd2e328d05899eacbc27901b649479ccca1259ddb",
+        "byte_length": 6946,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/stars.js",
+        "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+        "byte_length": 742,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/terrain.js",
+        "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+        "byte_length": 4852,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/tracks.js",
+        "sha256": "6fca49741da2e427d7710616f3eaa73ef46bf31cabb68a51dacee5a16ecfc5c2",
+        "byte_length": 2584,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/vendor/GLTFLoader-r170.mjs",
+        "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+        "byte_length": 46883,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/vendor/astronomy-2.1.19.mjs",
+        "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+        "byte_length": 55322,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/vendor/three.module.min.js",
+        "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "byte_length": 691648,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/vision.mjs",
+        "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+        "byte_length": 572,
+        "evidence": "requested path in contemporaneous HTTP log; bytes retrospectively verified against clean baseline checkout and immutable Git commit"
+      },
+      {
+        "path": "explorer/surface-appearance.mjs",
+        "presence": "absent",
+        "evidence": "clean baseline checkout and immutable Git tree"
+      }
+    ],
+    "capture_completed_utc": null,
+    "capture_completed_utc_missing_reason": "Exact wall-clock capture bounds were not recorded by the original harness; HTTP request logs retain their own request timestamps."
+  },
+  "revised": {
+    "schema_version": "1.0.0",
+    "simulation_utc": "1969-07-21T18:00:00Z",
+    "capture_started_utc": "2026-12-13T17:32:21.053Z",
+    "capture_completed_utc": "2026-12-13T17:34:44.727Z",
+    "orbital_imagery": false,
+    "device_scale_factor": 1,
+    "source": "production renderer; fixed visitor cameras, not an observational validation",
+    "source_identity_method": "SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim",
+    "harness": {
+      "path": "tools/capture_visuals.mjs",
+      "sha256": "2820ecdab004c197ae7cc60b8af0522b5b01192cd9cc0769c840ab019aece292"
+    },
+    "chromium": {
+      "protocolVersion": "1.3",
+      "product": "HeadlessChrome/140.0.7339.0",
+      "revision": "@27be8b77710f4405fdfeb4ee946fcabb0f6c92b2",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.0 Safari/537.36",
+      "jsVersion": "14.0.365"
+    },
+    "timing_scope": "CPU submission of five repeated static frames including WebGL finish; not a measured animation frame rate or real-device performance benchmark",
+    "setup": {
+      "load_ms": 943.1000000014901,
+      "max_texture_size": 8192,
+      "webgl_vendor": "Google Inc. (Google)",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "errors": [],
+    "loaded_source_files": [
+      {
+        "path": "data/body.json",
+        "status": 200,
+        "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+        "byte_length": 2754,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "data/missions/artifacts.json",
+        "status": 200,
+        "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+        "byte_length": 19991,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "data/models/apollo11-equipment/manifest.json",
+        "status": 200,
+        "sha256": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238",
+        "byte_length": 24559,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "data/terrain/apollo11-regional.i16",
+        "status": 200,
+        "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+        "byte_length": 51842,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "data/terrain/apollo11-relief.i16",
+        "status": 200,
+        "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+        "byte_length": 132098,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "data/terrain/grids.json",
+        "status": 200,
+        "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+        "byte_length": 2296,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/apollo11-region.webp",
+        "status": 200,
+        "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+        "byte_length": 1600886,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/apollo11-regolith.webp",
+        "status": 200,
+        "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+        "byte_length": 63776,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/eagle-descent.glb",
+        "status": 200,
+        "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+        "byte_length": 644504,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/eagle-foil.png",
+        "status": 200,
+        "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+        "byte_length": 32856,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/eagle-landed.glb",
+        "status": 200,
+        "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+        "byte_length": 3344368,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/earth-cloud-reference.webp",
+        "status": 200,
+        "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+        "byte_length": 593356,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/earth.webp",
+        "status": 200,
+        "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+        "byte_length": 49060,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/milchstrasse.webp",
+        "status": 200,
+        "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+        "byte_length": 218874,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/stars-xhip.bin",
+        "status": 200,
+        "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+        "byte_length": 30684,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/assets/tranquility.webp",
+        "status": 200,
+        "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+        "byte_length": 123224,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/eagle-model.mjs",
+        "status": 200,
+        "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+        "byte_length": 795,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/ephemeris.mjs",
+        "status": 200,
+        "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+        "byte_length": 13464,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/equipment.mjs",
+        "status": 200,
+        "sha256": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39",
+        "byte_length": 26793,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/footsteps.mjs",
+        "status": 200,
+        "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+        "byte_length": 1337,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/history.mjs",
+        "status": 200,
+        "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+        "byte_length": 2092,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/regolith.mjs",
+        "status": 200,
+        "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+        "byte_length": 6538,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/scene.js",
+        "status": 200,
+        "sha256": "948351d023284ab08cecb0e2611b95f41e297f9b12e935061bbeca8d21e3246b",
+        "byte_length": 19988,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/site-marker.js",
+        "status": 200,
+        "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+        "byte_length": 1143,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/sky.js",
+        "status": 200,
+        "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+        "byte_length": 7144,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/soil-mesh.js",
+        "status": 200,
+        "sha256": "95d0ae3f5f5f52c538ee00a0fd7fd82dbd1b043a691a906e6df626cc389901f0",
+        "byte_length": 7007,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/stars.js",
+        "status": 200,
+        "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+        "byte_length": 742,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/surface-appearance.mjs",
+        "status": 200,
+        "sha256": "d427a3c7560284734819e21a0e3af2ec2d8d55a091f1a248b48be6e4baa9e39d",
+        "byte_length": 1579,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/terrain.js",
+        "status": 200,
+        "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+        "byte_length": 4852,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/tracks.js",
+        "status": 200,
+        "sha256": "58dd5e12fe2e19dead641710ec061270adeb0d910fef2d7b0392a265ce10eb76",
+        "byte_length": 2687,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/vendor/astronomy-2.1.19.mjs",
+        "status": 200,
+        "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+        "byte_length": 55322,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/vendor/GLTFLoader-r170.mjs",
+        "status": 200,
+        "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+        "byte_length": 46883,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/vendor/three.module.min.js",
+        "status": 200,
+        "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "byte_length": 691648,
+        "evidence": "actual browser response body"
+      },
+      {
+        "path": "explorer/vision.mjs",
+        "status": 200,
+        "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+        "byte_length": 572,
+        "evidence": "actual browser response body"
+      }
+    ],
+    "served_from": "local HTTP checkout using the production renderer",
+    "source_checkpoint": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+    "source_checkpoint_verification": "All 34 actual browser-loaded source/asset response hashes equal this immutable Git checkpoint. The capture harness is identified separately by its exact SHA-256."
+  },
+  "comparisons": [
+    {
+      "id": "ground",
+      "capture_view": "ground-close",
+      "before": {
+        "id": "ground-close",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": -11.95,
+          "z": 7.15,
+          "height": 0.32,
+          "heading": 0.6812982252878471,
+          "pitch": -0.561137472073423,
+          "zoom": 1
+        },
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "ground-before.png",
+          "sha256": "608fcb1cae260eeb74349251f85c480a899311dcee0bf222bec84317e204cbff",
+          "byte_length": 881827
+        }
+      },
+      "after": {
+        "id": "ground-close",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": -11.95,
+          "z": 7.15,
+          "height": 0.32,
+          "heading": 0.6812982252878471,
+          "pitch": -0.561137472073423,
+          "zoom": 1
+        },
+        "coarse_pointer": false,
+        "cpu_draw_submission_ms_mean": 0.3400000002235174,
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "shadowMapSize": "4096",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "ground-after.png",
+          "sha256": "3c302023f23abb51129884baacf188d3c666d12f1547f812dcd75dcf58f47758",
+          "byte_length": 737173
+        }
+      }
+    },
+    {
+      "id": "psep",
+      "capture_view": "psep-sunlit",
+      "before": {
+        "id": "psep-sunlit",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": 3.275,
+          "z": 30.823,
+          "height": 1.3,
+          "heading": -0.7665324773757776,
+          "pitch": -0.14371754982966883,
+          "zoom": 1
+        },
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "psep-before.png",
+          "sha256": "5511343c7b5050b579fc9f2af28def7bdd2b8a4e3fff1d3b10c74038f70d0bdd",
+          "byte_length": 658558
+        }
+      },
+      "after": {
+        "id": "psep-sunlit",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": 3.275,
+          "z": 30.823,
+          "height": 1.3,
+          "heading": -0.7665324773757776,
+          "pitch": -0.14371754982966883,
+          "zoom": 1
+        },
+        "coarse_pointer": false,
+        "cpu_draw_submission_ms_mean": 2.7600000001490117,
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "shadowMapSize": "4096",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "psep-after.png",
+          "sha256": "78f3d23c33dd30f2fe28502f4abacb34ef7e156a7db59b807ebae183bb562b33",
+          "byte_length": 359414
+        }
+      }
+    },
+    {
+      "id": "tv",
+      "capture_view": "tv-camera-side",
+      "before": {
+        "id": "tv-camera-side",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": -13.426,
+          "z": -19.9,
+          "height": 1.45,
+          "heading": -1.9295669970654683,
+          "pitch": -0.06579135517250956,
+          "zoom": 1.6
+        },
+        "zoom": 1.6,
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "tv-before.png",
+          "sha256": "9b1f445cb82e0df1db278b8ab84b184065b7e9e4207d1da04855b8ee5cd748a9",
+          "byte_length": 612612
+        }
+      },
+      "after": {
+        "id": "tv-camera-side",
+        "width": 1280,
+        "height": 800,
+        "camera": {
+          "x": -13.426,
+          "z": -19.9,
+          "height": 1.45,
+          "heading": -1.9295669970654683,
+          "pitch": -0.06579135517250956,
+          "zoom": 1.6
+        },
+        "zoom": 1.6,
+        "coarse_pointer": false,
+        "cpu_draw_submission_ms_mean": 0.9600000001490117,
+        "dataset": {
+          "engine": "three.js r170",
+          "equipmentAvailability": "ready",
+          "equipmentVisible": "lrrr,psep,tv-camera",
+          "flagGeometry": "unresolved",
+          "shadowMapSize": "4096",
+          "eagleGeometry": "descent"
+        },
+        "screenshot": {
+          "file": "tv-after.png",
+          "sha256": "5ad8a0d225f60a1191c5afa8cd7ef066ffc5136c36e448ade8027a03abc93c8f",
+          "byte_length": 291458
+        }
+      }
+    }
+  ],
+  "rendering_checks": {
+    "browser_errors": [],
+    "final_capture_frame_count": 13,
+    "desktop_shadow_map_size": 4096,
+    "phone_shadow_map_size": 2048,
+    "coarse_tablet_shadow_map_size": 2048,
+    "return_desktop_shadow_map_size": 4096,
+    "desktop_return_screenshot_identical": true,
+    "scope": "Software-rendered viewport/pointer emulation; not a physical mobile-device performance benchmark."
+  },
+  "remaining_limitations": [
+    "Original baseline wall-clock capture bounds and exact capture-harness bytes were not retained; source identities are retrospectively verified against its clean immutable checkout.",
+    "Scene grain texture scale is adopted from the existing 66 by 53 mm crop convention; its original crop transform is not retained.",
+    "Subpixel soil grains are represented through shading. Texture bump strength is not a measured physical displacement.",
+    "Equipment envelopes use cited engineering documents, while assembly datums, small details, deployment attitudes and finishes retain the qualifications in the equipment guide and assumptions register."
+  ]
+}

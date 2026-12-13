@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SHA-256 of ASCII moon-twin-sealed-sample-v1 followed by one NUL byte, 32 secret salt bytes and exact sample-file bytes. No canonicalization. Publication receipt is a separate record. Content identity is not proof of blindness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "sample_id", "corpus", "algorithm", "sample_bytes", "digest"],
+  "properties": {
+    "schema_version": {"const": "moon-twin-sealed-commitment/1"},
+    "kind": {"enum": ["human-sealed", "fictional-toy"]},
+    "sample_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "index_sha256", "manifest_sha256"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "index_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "algorithm": {"const": "sha256-domain-salt-exact-bytes-v1"},
+    "sample_bytes": {"type": "integer", "minimum": 1},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

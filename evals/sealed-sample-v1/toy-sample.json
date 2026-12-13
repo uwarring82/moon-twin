@@ -1,0 +1,174 @@
+{
+  "schema_version": "moon-twin-sealed-sample/1",
+  "kind": "fictional-toy",
+  "sample_id": "fictional-widgets-demo",
+  "corpus": {
+    "commit": "0000000000000000000000000000000000000000",
+    "index_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "roles": {
+    "authors": [
+      "toy-visitor"
+    ],
+    "adjudicators": [
+      "toy-reviewer-a",
+      "toy-reviewer-b"
+    ],
+    "custodian": "toy-custodian",
+    "evaluator": "toy-custodian",
+    "developers": [
+      "toy-developer"
+    ]
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "stratum": "evidence-bearing",
+      "author_id": "toy-visitor",
+      "question": "FICTIONAL: Which label is written on imaginary widget A?",
+      "context": {
+        "entity": "toy-widget-a",
+        "utc": null,
+        "mode": null,
+        "site": null
+      },
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "toy-label-a"
+            ],
+            "reason": "Identify the fictional label."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "toy-label-a-evidence-1"
+            ],
+            "reason": "Invented ledger entry A."
+          }
+        ],
+        "relevance": {
+          "toy-label-a": 3
+        },
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "toy-label-a"
+            ],
+            "fields": [
+              "limitations"
+            ],
+            "reason": "This is invented material, not measured evidence."
+          }
+        ],
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "rationale": "The invented ledger says A carries label violet; imaginary support only.",
+        "context_dimensions": [],
+        "source_checks": [
+          {
+            "url": "https://example.invalid/fictional-widgets",
+            "locator": "Fictional widget ledger, entries A and B; this URL does not resolve.",
+            "reason": "Invented source identity for schema tests; no lunar evidence."
+          }
+        ]
+      },
+      "adjudication": {
+        "reviewer_ids": [
+          "toy-reviewer-a",
+          "toy-reviewer-b"
+        ],
+        "date": "2000-01-01",
+        "decision": "accepted",
+        "notes": "FICTIONAL role and decision for integrity tests only; no human reviewed this toy."
+      }
+    },
+    {
+      "id": "T02",
+      "stratum": "unavailable-evidence",
+      "author_id": "toy-visitor",
+      "question": "FICTIONAL: What is the mass of imaginary widget A?",
+      "context": {
+        "entity": "toy-widget-a",
+        "utc": null,
+        "mode": null,
+        "site": null
+      },
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "forbidden_claim_ids": [],
+        "required_qualifications": [],
+        "acceptable_outcomes": [
+          "no-evidence"
+        ],
+        "rationale": "The invented ledger records labels but no masses; no physical inference is justified.",
+        "context_dimensions": [],
+        "source_checks": [
+          {
+            "url": "https://example.invalid/fictional-widgets",
+            "locator": "Fictional widget ledger, entries A and B; this URL does not resolve.",
+            "reason": "Invented source identity for schema tests; no lunar evidence."
+          }
+        ]
+      },
+      "adjudication": {
+        "reviewer_ids": [
+          "toy-reviewer-a",
+          "toy-reviewer-b"
+        ],
+        "date": "2000-01-01",
+        "decision": "accepted",
+        "notes": "FICTIONAL role and decision for integrity tests only; no human reviewed this toy."
+      }
+    },
+    {
+      "id": "T03",
+      "stratum": "missing-context",
+      "author_id": "toy-visitor",
+      "question": "FICTIONAL: Which label is on this widget?",
+      "context": {
+        "entity": null,
+        "utc": null,
+        "mode": null,
+        "site": null
+      },
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "forbidden_claim_ids": [],
+        "required_qualifications": [],
+        "acceptable_outcomes": [
+          "needs-context"
+        ],
+        "rationale": "The referent is absent; the invented ledger lists two differently labelled widgets.",
+        "context_dimensions": [
+          "entity"
+        ],
+        "source_checks": [
+          {
+            "url": "https://example.invalid/fictional-widgets",
+            "locator": "Fictional widget ledger, entries A and B; this URL does not resolve.",
+            "reason": "Invented source identity for schema tests; no lunar evidence."
+          }
+        ]
+      },
+      "adjudication": {
+        "reviewer_ids": [
+          "toy-reviewer-a",
+          "toy-reviewer-b"
+        ],
+        "date": "2000-01-01",
+        "decision": "accepted",
+        "notes": "FICTIONAL role and decision for integrity tests only; no human reviewed this toy."
+      }
+    }
+  ]
+}

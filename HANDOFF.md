@@ -2,6 +2,62 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Surface and artifact fidelity
+
+The [visual comparison](docs/visual-fidelity.html) and
+[dated handoff](docs/handoffs/2026-12-13-visual-fidelity.md) record the finer
+surface material, smaller representative dust glyphs and engineering-based
+TV/PSEP detail. Physical grain sizes, uncalibrated bump shading and source-defined
+component envelopes are kept distinct. The reflector, flag, mapped locations and
+historical state rules retain their previous geometry and behavior.
+
+Original B008 and retrieval evaluations are reproduced from their immutable Git
+sources, while explicit live-reflector correspondence and current source-hash
+checks cover this revision. The current knowledge graph only refreshes provenance;
+all 21 claims retain their search/scientific fields. No photographic fit or
+retrieval optimization is performed. The pull request records final checks and
+publication; the broader scientific issues remain open. PR #19's merged
+preparation work is preserved without adding human judgments or a new sample.
+
+## Independently reviewed human-review preparation
+
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) was independently
+reviewed with no blocking finding and merged with history preserved at
+`19ba2b443e23e3d1dc1703e2b1df2927f4e0d7a0`.
+The [dated review and integration handoff](docs/handoffs/2026-12-13-human-adjudication-review.md)
+records packet fidelity, prospective-protocol and commitment findings, exact
+reviewed/merged identities and CI/publication evidence. This is agent review
+of preparation; actual human adjudication, visitor collection and both
+prospective freezes remain pending. The frozen v1 findings and PR #20's
+reflector audit are preserved. #1/#11's unresolved objectives remain open.
+
+## Human adjudication and sealed-sample preparation
+
+The [human review packet](evals/human-review-v1/README.md) provides separate
+28-case production and four-case fictional worksheets, with original agent
+expectations and pending human decisions. The [prospective protocol](evals/sealed-sample-v1/README.md)
+prepares 14 visitor-authored questions held privately by a human custodian;
+only blank templates, schemas and fictional commitment tests are present.
+No human review or fresh sample has been claimed. The original lexical baseline,
+18 development fixtures and all frozen v1 materials remain unchanged.
+The [dated preparation handoff](docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md)
+records validation, publication identities and the remaining human actions.
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) was independently reviewed
+and merged at `19ba2b443e23e3d1dc1703e2b1df2927f4e0d7a0`. The visual revision preserves
+its worksheets and sealed-sample preparation and reproduces the worksheets from
+their original frozen corpus. #1/#11 remain open.
+
+## Independently reviewed Apollo 11 reflector audit
+
+[PR #20](https://github.com/uwarring82/moon-twin/pull/20) was independently
+reviewed with no blocking finding and merged with history preserved at
+`60344ab09a68e0bef83244cba04522d750923fd6`.
+The [dated review and integration handoff](docs/handoffs/2026-12-13-apollo11-lrrr-review.md)
+records exact reviewed/merged identities, source and implementation findings,
+CI/publication evidence and the historical checker's future-skip limitation.
+Production geometry, B008 and frozen retrieval inputs remain unchanged.
+PR #19 was separate at that audit checkpoint; #1/#11's unresolved objectives remain open.
+
 ## Apollo 11 reflector parameter/source audit
 
 The [dated audit handoff](docs/handoffs/2026-12-13-apollo11-lrrr-audit.md)
@@ -13,8 +69,8 @@ The [readable explanation](docs/apollo11-lrrr-parameter-audit.md) and
 the actual constructor/B008 extractor to reinspected engineering definitions.
 Finished dimensions, pitch, margins and physical entrance-plane datums remain
 unknown where the evidence does not establish them. Production geometry, B008
-and retrieval inputs are unchanged. PR #19 remains separate; no merge or
-geometry fitting is part of this contribution. Exact publication/CI references
+and retrieval inputs are unchanged. PR #19 remained separate; no merge or
+geometry fitting was part of that authoring checkpoint. Exact publication/CI references
 and the single later hypothesis are in the dated handoff.
 
 ## Retrieval validation checkpoint
@@ -122,6 +178,8 @@ python3 -B tools/check_knowledge_query.py
 python3 -B tools/check_retrieval_evaluation.py
 python3 -B tools/check_frozen_retrieval.py
 python3 -B tools/reproduce_frozen_retrieval.py
+python3 -B tools/reproduce_frozen_retrieval.py --human-review
+python3 -B tools/check_sealed_sample.py
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py
