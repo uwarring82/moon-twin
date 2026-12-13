@@ -4,6 +4,7 @@ import {makeMap} from './map.js';
 import {makeObservationPanel} from './observations-panel.js';
 import {loadApollo11Site,mappedFeature,mappedFeatureStatus} from './site-data.mjs';
 import {artifactStateAt} from './history.mjs';
+import {artifactView} from './artifact-inspector.mjs';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#space'), panel = $('#panel'), stage = $('#stage');
@@ -12,6 +13,7 @@ const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 const rad = Math.PI / 180;
 const eye = 1.65;
 const featureOnEntry=new URLSearchParams(location.search).get('feature');
+const artifactOnEntry=new URLSearchParams(location.search).get('artifact');
 const locations = {
   eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
   crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
@@ -32,6 +34,10 @@ let selectedReference=null;
 let selected, dirty = true, hudDue = true;
 let evidenceMode, imageryChoice;
 let lost = false;
+let inspectionId=null,inspectionReturnFocus=null;
+const inspectionPointers=new Map();
+const surfaceLabel=canvas.getAttribute('aria-label');
+canvas.dataset.inspectedArtifact='';
 // Capture context loss throughout the asynchronous asset-loading phase too.
 canvas.addEventListener('webglcontextlost', () => {
   lost = true;
@@ -60,7 +66,7 @@ fullscreen.onclick = async () => {
   } catch { fullscreen.hidden = true; }
 };
 
-const [terrain,siteData,artifactRegistry,equipmentManifest] = await Promise.all([
+const [terrain,siteData,artifactRegistry,equipmentManifest,hasselbladManifest] = await Promise.all([
   loadTerrain(),
   loadApollo11Site().catch(()=>null),
   fetch(new URL('../data/missions/artifacts.json',import.meta.url)).then(response=>{
@@ -71,13 +77,18 @@ const [terrain,siteData,artifactRegistry,equipmentManifest] = await Promise.all(
     if(!response.ok) throw new Error('Equipment reconstruction unavailable');
     return response.json();
   }).catch(()=>null),
+  fetch(new URL('../data/models/hasselblad/manifest.json',import.meta.url)).then(response=>{
+    if(!response.ok) throw new Error('Hasselblad reference unavailable');
+    return response.json();
+  }).catch(()=>null),
 ]);
 const {makeScene}=await import('./scene.js');
-const scene = await makeScene(canvas, terrain,{artifactRegistry,equipmentManifest});
+const scene = await makeScene(canvas, terrain,{artifactRegistry,equipmentManifest,hasselbladManifest});
 const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
 const stride=makeStride();
 const updateSoil=makeSoilPanel(terrain,scene.gravity);
 const drawMap = makeMap($('#map'), terrain, scene, (x,z) => {
+  closeInspection(false);
   stride.reset();
   setPosition(x, z, true);
   leaveViewpoint();
@@ -125,6 +136,7 @@ function selectMode(mode, resetHeight) {
   dirty = hudDue = true;
 }
 function chooseSite(key) {
+  closeInspection(false);
   selectedReference=null;
   scene.setReferencePoint(null);
   $('#site-feature').value='';
@@ -164,6 +176,7 @@ if(siteData) {
   $('#reference-status').textContent='Mapped locations are unavailable. The terrain and historical vehicle remain accessible.';
 }
 function chooseReference(id) {
+  closeInspection(false);
   const point=mappedFeature(siteData,id);
   selectedReference=point;
   $('#site-feature').value=point?.id || '';
@@ -194,6 +207,86 @@ function syncReferenceURL(point) {
   history.replaceState(null,'',url);
 }
 $('#site-feature').onchange=()=>{chooseReference($('#site-feature').value);canvas.focus({preventScroll:true});};
+
+function syncInspectionURL(id) {
+  const url=new URL(location.href);
+  if(id) url.searchParams.set('artifact',id); else url.searchParams.delete('artifact');
+  history.replaceState(null,'',url);
+}
+function clearInspectionPointers() {
+  for(const id of inspectionPointers.keys()) {
+    if(canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+  }
+  inspectionPointers.clear();
+}
+function openInspection(id,{focus=true}={}) {
+  const entry=artifactView(id);
+  if(!entry) return false;
+  try { if(!scene.inspector.select(id)) return false; }
+  catch {
+    for(const node of document.querySelectorAll(`[data-artifact="${id}"], #artifact-select option[value="${id}"]`)) node.disabled=true;
+    return false;
+  }
+  if(!inspectionId) inspectionReturnFocus=document.activeElement;
+  held.clear(); clearInspectionPointers(); stride.reset();
+  inspectionId=id;
+  canvas.dataset.inspectedArtifact=id;
+  document.body.dataset.inspection='active';
+  stage.classList.add('inspecting');
+  $('#inspection-toolbar').hidden=$('#artifact-inspector').hidden=false;
+  $('#inspection-title').textContent=entry.title;
+  $('#inspection-status').textContent=entry.status;
+  $('#inspection-description').textContent=entry.description;
+  $('#inspection-source').href=entry.source;
+  $('#inspection-visit').hidden=!mappedFeature(siteData,entry.mapId);
+  $('#artifact-select').value=id;
+  for(const button of document.querySelectorAll('[data-artifact]')) button.setAttribute('aria-pressed',String(button.dataset.artifact===id));
+  canvas.setAttribute('aria-label',entry.title+'. Reference model. Drag or use arrow keys to rotate, plus and minus to zoom. Escape returns to the surface.');
+  canvas.setAttribute('aria-describedby','inspection-status');
+  syncInspectionURL(id);
+  showPanel(false);
+  resize(); dirty=hudDue=true;
+  if(focus) canvas.focus({preventScroll:true});
+  return true;
+}
+function closeInspection(focus=true) {
+  if(!inspectionId) return;
+  scene.inspector.close(); inspectionId=null;
+  held.clear(); clearInspectionPointers(); stride.reset();
+  canvas.dataset.inspectedArtifact=''; document.body.dataset.inspection='';
+  stage.classList.remove('inspecting');
+  $('#inspection-toolbar').hidden=$('#artifact-inspector').hidden=true;
+  canvas.setAttribute('aria-label',surfaceLabel); canvas.removeAttribute('aria-describedby');
+  for(const button of document.querySelectorAll('[data-artifact]')) button.setAttribute('aria-pressed','false');
+  syncInspectionURL(null); resize(); dirty=hudDue=true;
+  if(focus) {
+    const target=inspectionReturnFocus?.isConnected && inspectionReturnFocus.getClientRects().length && !inspectionReturnFocus.disabled ?
+      inspectionReturnFocus : $('#artifacts-open');
+    target.focus({preventScroll:true});
+  }
+}
+for(const node of document.querySelectorAll('[data-artifact], #artifact-select option')) {
+  const id=node.dataset.artifact || node.value;
+  if(!scene.inspector.availableIds.includes(id)) {
+    node.disabled=true;
+    node.textContent+=' (model unavailable)';
+  }
+}
+for(const button of document.querySelectorAll('[data-artifact]')) button.onclick=()=>openInspection(button.dataset.artifact);
+$('#artifacts-open').onclick=()=>openInspection(scene.inspector.availableIds[0]);
+$('#artifact-select').onchange=()=>openInspection($('#artifact-select').value);
+$('#inspection-close').onclick=()=>closeInspection();
+$('#inspection-visit').onclick=()=>{
+  const point=artifactView(inspectionId)?.mapId;
+  if(point) { chooseReference(point);canvas.focus({preventScroll:true}); }
+};
+$('#inspection-reset').onclick=()=>{scene.inspector.reset();dirty=true;};
+$('#inspection-zoom-in').onclick=()=>{scene.inspector.changeZoom(1.2);dirty=true;};
+$('#inspection-zoom-out').onclick=()=>{scene.inspector.changeZoom(1/1.2);dirty=true;};
+for(const button of document.querySelectorAll('[data-inspection-orbit]')) button.onclick=()=>{
+  const steps={left:[-.3,0],right:[.3,0],up:[0,.2],down:[0,-.2]};
+  scene.inspector.orbit(...steps[button.dataset.inspectionOrbit]);dirty=true;
+};
 for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => {
   if (b.dataset.mode !== view.mode) { leaveViewpoint(); selectMode(b.dataset.mode,true); }
   canvas.focus({preventScroll:true});
@@ -217,6 +310,7 @@ function pointAtTarget() {
   leaveViewpoint(); dirty=true;
 }
 function watch() {
+  closeInspection(false);
   pointAtTarget(); skyDialog.close(); showPanel(false);
   canvas.focus({preventScroll:true});
 }
@@ -224,12 +318,28 @@ $('#sight').onclick=$('#watch-sky').onclick=watch;
 
 let drag;
 canvas.addEventListener('pointerdown', event => {
+  if(inspectionId) {
+    if(event.button!==0) return;
+    canvas.focus({preventScroll:true});
+    inspectionPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    canvas.setPointerCapture(event.pointerId);event.preventDefault();return;
+  }
   if (event.button !== 0 || drag) return;
   canvas.focus({preventScroll:true});
   drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener('pointermove', event => {
+  if(inspectionId) {
+    const previous=inspectionPointers.get(event.pointerId);
+    if(!previous) return;
+    const other=[...inspectionPointers].find(([id])=>id!==event.pointerId)?.[1];
+    if(other) {
+      const before=Math.hypot(previous.x-other.x,previous.y-other.y),after=Math.hypot(event.clientX-other.x,event.clientY-other.y);
+      if(before>2&&after>2) scene.inspector.changeZoom(after/before);
+    } else scene.inspector.orbit(-(event.clientX-previous.x)*.008,(event.clientY-previous.y)*.008);
+    inspectionPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});dirty=true;return;
+  }
   if (drag?.id !== event.pointerId) return;
   tracking=false;
   view.heading += (event.clientX-drag.x)*.004/view.zoom;
@@ -237,9 +347,21 @@ canvas.addEventListener('pointermove', event => {
   drag.x = event.clientX; drag.y = event.clientY;
   dirty = true;
 });
-canvas.addEventListener('lostpointercapture', () => { drag = null; });
+canvas.addEventListener('lostpointercapture', event => { drag = null;inspectionPointers.delete(event.pointerId); });
+canvas.addEventListener('wheel',event=>{
+  if(!inspectionId) return;
+  event.preventDefault();scene.inspector.changeZoom(Math.exp(-event.deltaY*.001));dirty=true;
+},{passive:false});
 window.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && panel.classList.contains('open')) { showPanel(false); $('#panel-open').focus(); }
+  if(event.key==='Escape'&&panel.classList.contains('open')) {
+    event.preventDefault();showPanel(false);(inspectionId?canvas:$('#panel-open')).focus();return;
+  }
+  if(inspectionId&&!guide.open&&!skyDialog.open) {
+    if(event.key==='Escape') {event.preventDefault();closeInspection();return;}
+    if(document.activeElement===canvas&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&['+','=','-','_'].includes(event.key)) {
+      event.preventDefault();scene.inspector.changeZoom(['+','='].includes(event.key)?1.2:1/1.2);dirty=true;return;
+    }
+  }
   if (guide.open || skyDialog.open || event.altKey || event.metaKey || event.ctrlKey || !moves.has(event.code) ||
       ![document.body, canvas].includes(document.activeElement)) return;
   event.preventDefault(); held.add(event.code);
@@ -291,6 +413,11 @@ $('#scuff').onclick=()=>{
 
 function advance(dt) {
   const key = code => Number(held.has(code));
+  if(inspectionId) {
+    const turn=key('ArrowRight')-key('ArrowLeft'),tilt=key('ArrowUp')-key('ArrowDown');
+    if(turn||tilt) {scene.inspector.orbit(turn*dt*1.35,tilt*dt);dirty=true;}
+    return;
+  }
   const fwd = key('KeyW')-key('KeyS'), right = key('KeyD')-key('KeyA');
   const turn = key('ArrowRight')-key('ArrowLeft'), tilt = key('ArrowUp')-key('ArrowDown');
   const climb = view.mode === 'fly' ? key('KeyE')-key('KeyQ') : 0;
@@ -336,10 +463,11 @@ function updateHud() {
   drawMap(view,selectedReference);
 }
 function resize() {
-  scene.resize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight));
+  scene.resize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight));
   dirty = hudDue = true;
 }
 new ResizeObserver(resize).observe(stage);
+new ResizeObserver(resize).observe(canvas);
 new ResizeObserver(() => { dirty = hudDue = true; }).observe($('#map'));
 chooseSite('eagle');
 const aimOnEntry=new URLSearchParams(location.search).has('target');
@@ -413,6 +541,7 @@ const clock=observe($('#observation'),(state,kind)=>{
 },{frameDriven:true});
 if(aimOnEntry) pointAtTarget();
 if(featureOnEntry && mappedFeature(siteData,featureOnEntry)) chooseReference(featureOnEntry);
+if(artifactOnEntry&&!openInspection(artifactOnEntry,{focus:false})) syncInspectionURL(null);
 resize();
 let previous, lastHud = -Infinity, hudPending = true;
 function frame(now) {
