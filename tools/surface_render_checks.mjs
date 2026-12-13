@@ -1,7 +1,7 @@
 // Browser-only regressions of the production GLSL sampler. Synthetic material
 // input isolates seams, periodicity and filtering from terrain/lighting changes.
 import * as T from '../explorer/vendor/three.module.min.js';
-import {soilSamplingGLSL} from '../explorer/surface-appearance.mjs';
+import {soilSamplingGLSL,surfaceAppearance} from '../explorer/surface-appearance.mjs';
 
 export function checkSurfaceSampling() {
   const require=(condition,message)=>{if(!condition)throw Error(message);};
@@ -17,21 +17,30 @@ export function checkSurfaceSampling() {
   texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
   texture.generateMipmaps=true;texture.needsUpdate=true;
   const material=new T.RawShaderMaterial({glslVersion:T.GLSL3,uniforms:{
-    soil:{value:texture},centre:{value:new T.Vector2()},span:{value:0},blended:{value:true},
+    soil:{value:texture},centre:{value:new T.Vector2()},span:{value:0},blended:{value:true},fadeMode:{value:0},
   },vertexShader:`precision highp float;in vec3 position;out vec2 vUV;
     void main(){vUV=position.xy*.5+.5;gl_Position=vec4(position,1.);}`,
   fragmentShader:`precision highp float;precision highp int;
     in vec2 vUV;out vec4 colour;uniform sampler2D soil;
-    uniform vec2 centre;uniform float span;uniform bool blended;
+    uniform vec2 centre;uniform float span;uniform bool blended;uniform int fadeMode;
     ${soilSamplingGLSL}
     void main(){vec2 uv=centre+span*(vUV-.5);
       float h=blended?soilSample(uv):textureGrad(soil,uv,dFdx(uv),dFdy(uv)).r;
+      if(fadeMode>0) {
+        vec2 dx=dFdx(uv),dy=dFdy(uv);
+        float weight=1.-smoothstep(${surfaceAppearance.detailFadeStartMPerPixel},${surfaceAppearance.detailFadeEndMPerPixel},${surfaceAppearance.detailFadeEndMPerPixel}*(.1+vUV.x*1.1));
+        h=.5;
+        if(fadeMode==1||weight>0.)h=soilSampleGrad(uv,dx,dy);
+        vec2 slope=vec2(dFdx(h),dFdy(h))*weight;
+        colour=vec4(mix(.5,h,weight),.5+slope.x,.5+slope.y,1.);return;
+      }
       colour=vec4(h,h,h,1.);}`});
   const geometry=new T.PlaneGeometry(2,2),mesh=new T.Mesh(geometry,material),scene=new T.Scene();scene.add(mesh);
   const target=new T.WebGLRenderTarget(32,32,{depthBuffer:false,stencilBuffer:false});
   const camera=new T.Camera(),buffer=new Uint8Array(32*32*4);
-  function render(x,y,span=0,blended=true) {
+  function render(x,y,span=0,blended=true,fadeMode=0) {
     material.uniforms.centre.value.set(x,y);material.uniforms.span.value=span;material.uniforms.blended.value=blended;
+    material.uniforms.fadeMode.value=fadeMode;
     renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,0,0,32,32,buffer);
     return Uint8Array.from(buffer);
   }
@@ -59,9 +68,15 @@ export function checkSurfaceSampling() {
     const minifiedRange=Math.max(...grey)-Math.min(...grey);
     require(minifiedRange<=1,'Subpixel patch selection changes the minified texture mean');
     require(grey[0]>100&&grey[0]<150,'Synthetic mip mean is not retained');
+    const always=render(-1.3,.7,.5,true,1),branched=render(-1.3,.7,.5,true,2);
+    const fadeDifference=Math.max(...always.map((v,i)=>Math.abs(v-branched[i])));
+    require(fadeDifference<=1,'Skipping fully faded taps changes visible colour or derivative shading at the branch boundary');
+    require(branched.some((v,i)=>i%4===0&&Math.abs(v-128)>3),'Fade control must include resolved material');
+    for(let y=0;y<32;y++)for(let x=28;x<32;x++)for(let channel=0;channel<3;channel++)
+      require(Math.abs(branched[4*(y*32+x)+channel]-128)<=1,'Fully faded material is not neutral');
     require(renderer.getContext().getError()===0,'Surface sampler WebGL error');
     return {largest_seam_step_8bit:largestSeamStep,nonrepeating_pairs:changedPairs,
-      minified_range_8bit:minifiedRange,camera_return_byte_identical:true,
+      minified_range_8bit:minifiedRange,camera_return_byte_identical:true,fade_branch_difference_8bit:fadeDifference,
       scope:'Production GLSL on synthetic texture; software rendering regression, not lunar reflectance validation'};
   } finally {
     geometry.dispose();material.dispose();texture.dispose();target.dispose();renderer.dispose();renderer.forceContextLoss();

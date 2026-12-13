@@ -69,9 +69,13 @@ function makeSurface(terrain, ortho, regional, soil) {
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
-      float flecks = soilSample(siteXZ / ${appearance.aggregatePeriodM} + .31);
+      float flecks = texture2D(soil, siteXZ / ${appearance.aggregatePeriodM} + .31).r;
       vec2 cropUV=siteXZ*vec2(1.,-1.)/vec2(${appearance.cropWidthM},${appearance.cropDepthM});
-      float grains = soilSample(cropUV);
+      // Gradients must be computed outside the fade branch. Once the fine
+      // material is fully unresolved, avoid its four translated texture taps.
+      vec2 cropDX=dFdx(cropUV),cropDY=dFdy(cropUV);
+      float grains=.5;
+      if(surfaceDetailWeight>0.) grains=soilSampleGrad(cropUV,cropDX,cropDY);
       vec2 wideUV = (siteXZ - regionCentre) * vec2(1., -1.) / regionSpan + .5;
       // The regional browse mosaic is independently contrast-stretched. Match its median
       // to the close image while retaining its mapped surface markings.

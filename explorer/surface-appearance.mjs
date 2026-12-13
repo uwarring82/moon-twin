@@ -39,8 +39,7 @@ export const soilSamplingGLSL=`
     uint k=(h^(h>>16u))*668265263u;
     return 2.*vec2(h&16777215u,k&16777215u)/16777216.;
   }
-  float soilSample(vec2 uv) {
-    vec2 dx=dFdx(uv),dy=dFdy(uv);
+  float soilSampleGrad(vec2 uv,vec2 dx,vec2 dy) {
     vec2 patchUV=uv/${surfaceAppearance.patchBlendSpanCrops.toFixed(1)};
     ivec2 cell=ivec2(floor(patchUV));
     vec2 f=fract(patchUV);f=f*f*(3.-2.*f);
@@ -49,6 +48,9 @@ export const soilSamplingGLSL=`
     float c=textureGrad(soil,uv+soilPatchOffset(cell+ivec2(0,1)),dx,dy).r;
     float d=textureGrad(soil,uv+soilPatchOffset(cell+ivec2(1,1)),dx,dy).r;
     return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+  }
+  float soilSample(vec2 uv) {
+    return soilSampleGrad(uv,dFdx(uv),dFdy(uv));
   }
 `;
 
