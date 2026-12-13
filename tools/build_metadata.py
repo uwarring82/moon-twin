@@ -12,6 +12,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import io
+import ipaddress
 import json
 from pathlib import Path
 import re
@@ -21,13 +22,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = ("data/metadata/sources.json", "data/metadata/assumptions.json",
            "data/metadata/inventory.json", "ro-crate-metadata.json", "CITATION.cff")
 TEXT_SUFFIXES = {".md", ".html", ".json", ".csv", ".tsv", ".xml", ".lbl", ".txt", ".cff", ".history"}
-PROJECT_DIRS = {"data", "docs", "explorer", "tools", "tours", "archive", "schemas", ".github", "benchmarks"}
+PROJECT_DIRS = {"data", "docs", "explorer", "tools", "tours", "archive", "schemas", ".github", "benchmarks", "knowledge", "evals"}
 MIME = {".mjs": "text/javascript", ".js": "text/javascript", ".py": "text/x-python",
         ".md": "text/markdown", ".tsv": "text/tab-separated-values",
         ".cff": "application/yaml", ".i16": "application/octet-stream",
         ".img": "application/octet-stream", ".lbl": "text/plain",
         ".vtt": "text/vtt", ".glb": "model/gltf-binary", ".bin": "application/octet-stream",
-        ".json": "application/json", ".xml": "application/xml", ".gz": "application/gzip",
+        ".json": "application/json", ".jsonld": "application/ld+json", ".jsonl": "application/x-ndjson",
+        ".xml": "application/xml", ".gz": "application/gzip",
         ".html": "text/html", ".css": "text/css", ".csv": "text/csv", ".txt": "text/plain",
         ".yml": "application/yaml", ".yaml": "application/yaml", ".png": "image/png",
         ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4",
@@ -80,6 +82,19 @@ def normalize_url(value):
     return urldefrag(html.unescape(value))[0]
 
 
+def loopback_url(value):
+    """Recognize local reproduction hosts without resolving external names."""
+    host = (urlsplit(value).hostname or "").lower().rstrip(".")
+    if host == "localhost" or host.endswith(".localhost"):
+        return True
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    mapped = getattr(address, "ipv4_mapped", None)
+    return address.is_loopback or (mapped is not None and mapped.is_loopback)
+
+
 def external_urls(text):
     for match in re.finditer(r"https?://[^\s<>\"`\\]+", html.unescape(text)):
         value = match.group().rstrip(".,;:*|\\")
@@ -89,7 +104,7 @@ def external_urls(text):
                 break
             value = value[:-1]
         value = value.rstrip("'")
-        if value and urlsplit(value).netloc:
+        if value and urlsplit(value).netloc and not loopback_url(value):
             yield value
 
 
@@ -211,11 +226,16 @@ def source_export(paths, catalogue, assets):
     for path in paths:
         if path in OUTPUTS or path.startswith("data/metadata/") and path != "data/metadata/project.json":
             continue
+        # Knowledge outputs repeat maintained citations; they are not new
+        # scientific source occurrences. Evaluation fixtures are tests.
+        if path.startswith(("knowledge/", "evals/")) or path in {"llms.txt", "sitemap.xml"}:
+            continue
         is_implementation = Path(path).suffix in {".py", ".mjs", ".js"}
         if Path(path).suffix not in TEXT_SUFFIXES and not is_implementation:
             continue
         if is_implementation and (path.startswith("explorer/vendor/") or Path(path).name.startswith("check_") or
-                                  Path(path).name in {"build_metadata.py", "smoke_browser.mjs", "record_tour.mjs"}):
+                                  Path(path).name in {"build_metadata.py", "build_knowledge.py", "query_knowledge.py",
+                                                     "smoke_browser.mjs", "record_tour.mjs"}):
             continue
         inputs.add(path)
         for line_number, line in reference_lines(path):
@@ -246,7 +266,7 @@ def source_export(paths, catalogue, assets):
         if record["doi"] is None:
             record["metadata_gaps"]["doi"] = "No DOI is identified by this registered URL; one may exist elsewhere."
     document = metadata_document("sources", inputs)
-    document["scope"] = "HTTP(S) citations in project prose, native text labels and data registries, plus literal source URLs in project implementation. Test harnesses, generated exports and vendor source internals are excluded; their distributed source/rights records remain indexed. Dynamically assembled requests must be retained in the observation manifests. Archive citations remain historical, unverified references."
+    document["scope"] = "HTTP(S) citations in project prose, native text labels and data registries, plus literal source URLs in project implementation. Automatically extracted localhost and loopback URLs are local reproduction routes, not source citations, and are excluded. Test harnesses, generated exports and vendor source internals are excluded; their distributed source/rights records remain indexed. Dynamically assembled requests must be retained in the observation manifests. Archive citations remain historical, unverified references."
     document["records"] = sorted(records.values(), key=lambda row: row["id"])
     return document, {url: row["id"] for url, row in records.items()}
 
@@ -527,10 +547,13 @@ def inventory_export(paths, url_ids, catalogue, assets):
     terrain_records = {"data/terrain/" + row["file"]: row for row in terrain["grids"].values()}
     terrain_records["data/terrain/" + terrain["label"]["file"]] = terrain["label"]
     linked_records = manifest_records(paths)
+    knowledge = read_json("knowledge/manifest.json") if "knowledge/manifest.json" in paths else None
+    knowledge_sources = declared_source_ids(read_json("data/knowledge/apollo11.json"), aliases) if knowledge else set()
     selected = [p for p in paths if (p.startswith("data/") and not p.startswith("data/metadata/")) or p in asset_map or p == "explorer/equipment.mjs" or
-                p.startswith(("benchmarks/fixtures/", "benchmarks/cases/", "benchmarks/results/")) or p == "benchmarks/references.json"]
+                p.startswith(("benchmarks/fixtures/", "benchmarks/cases/", "benchmarks/results/", "knowledge/", "evals/")) or
+                p in {"benchmarks/references.json", "llms.txt", "sitemap.xml"}]
     document = metadata_document("inventory", selected)
-    document["scope"] = "Bundled scientific inputs, generated data, benchmark references/cases/results, visual assets, vendor modules and historical dossiers. Computed references and historical result hashes are distinguished from instrument observations. Native metadata are retained, and unavailable metadata are explicit."
+    document["scope"] = "Bundled scientific inputs, generated data and knowledge resources, retrieval evaluation fixtures, benchmark references/cases/results, visual assets, vendor modules and historical dossiers. Computed references, curated claims and historical result hashes are distinguished from instrument observations. Native metadata are retained, and unavailable metadata are explicit."
     document["records"] = []
     for path in selected:
         source = ROOT / path
@@ -637,6 +660,19 @@ def inventory_export(paths, url_ids, catalogue, assets):
                 if match:
                     record["units"].append({"quantity": column[:match.start()].strip(), "unit": match.group(1), "status": "verbatim column label"})
         apollo_product_metadata(record, path, url_ids)
+        if knowledge and (path.startswith("knowledge/") or path in {"llms.txt", "sitemap.xml"}):
+            record["source_ids"].extend(knowledge_sources)
+            record["native_metadata"].append({
+                "path": "knowledge/manifest.json", "pointer": "/inputs",
+                "record": {"snapshot_id": knowledge["snapshot_id"],
+                           "reviewed_against": knowledge["reviewed_against"],
+                           "input_hashes": knowledge["inputs"],
+                           "meaning": "Reviewed source baseline and actual producer/input bytes; no claim that the review baseline contains these generated files."},
+                "is_based_on": [item["path"] for item in knowledge["inputs"]],
+            })
+            record["metadata_gaps"]["observation_time"] = "Generated evidence access, not an instrument observation. Individual claims retain applicability intervals and their meaning."
+            record["rights"] = {"reference": "docs/reuse.html", "scope": "generated knowledge representation",
+                                "terms": "Existing component terms apply; no general downstream licence is inferred."}
         record["source_ids"] = sorted(set(record["source_ids"]))
         for key in ("coordinate_frame", "observation_time", "retrieved", "rights"):
             if record[key] is None and key not in record["metadata_gaps"]:

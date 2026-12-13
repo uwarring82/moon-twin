@@ -56,8 +56,24 @@ test('missing, corrupt and out-of-order numerical rows cannot become zero or pas
   assert.throws(()=>parseHorizons(changed(firstLine.replace('18:00:00.000','18:00:00.0000'))),/calendar/);
   assert.throws(()=>parseHorizons(changed(firstLine+'\n'+firstLine)),/nonmonotonic/);
   assert.throws(()=>parseHorizons(changed(firstLine.replace('*,i','*,?'))),/flags/);
-  assert.equal(parseHorizons(changed(firstLine.replace('88.888877874','88.8889'))).metadata.printed_resolution.azimuth_deg,1e-4);
-  assert.equal(parseHorizons(changed(firstLine.replace('88.888877874','8.8888877874e1'))).metadata.printed_resolution.azimuth_deg,1e-9);
+});
+
+test('printed increments preserve decimal and exponent precision across number formats',()=>{
+  const firstLine = fixture.result.split('$$SOE')[1].split('$$EOE')[0].trim().split('\n')[0];
+  for (const [printed,value,step] of [
+    ['88.8889',88.8889,0.0001],
+    ['8.88889e+1',88.8889,0.0001],
+    ['888889E-4',88.8889,0.0001],
+    ['88.88890',88.8889,0.00001],
+    ['88.',88,1],
+    ['8.8888877874e1',88.888877874,0.000000001],
+  ]) {
+    const changed = {...fixture,result:fixture.result.replace(firstLine,firstLine.replace('88.888877874',printed))};
+    const parsed = parseHorizons(changed);
+    assert.equal(parsed.rows[0].azimuth_deg,value,printed);
+    assert.equal(parsed.metadata.printed_resolution.azimuth_deg,step,printed);
+    assert.match(parsed.metadata.resolution_note,/not physical accuracy or standard uncertainty/);
+  }
 });
 
 test('full archived snapshot is hash-verified and covers exact predeclared epochs',()=>{

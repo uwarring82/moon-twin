@@ -31,6 +31,12 @@ let eaglePresent, eaglePhase, landerClearance=4.5;
 let selectedReference=null;
 let selected, dirty = true, hudDue = true;
 let evidenceMode, imageryChoice;
+let lost = false;
+// Capture context loss throughout the asynchronous asset-loading phase too.
+canvas.addEventListener('webglcontextlost', () => {
+  lost = true;
+  window.dispatchEvent(new Event('moon-scene-unavailable'));
+});
 const updateObservations=makeObservationPanel($('#observation-feed'));
 const held = new Set();
 const moves = new Set(['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp',
@@ -43,12 +49,8 @@ function showPanel(open) {
 }
 $('#panel-open').onclick = () => showPanel(true);
 $('#panel-close').onclick = () => { showPanel(false); canvas.focus(); };
-$('#guide-open').onclick = () => { held.clear(); guide.showModal(); };
-$('#guide-close').onclick = () => guide.close();
-guide.addEventListener('click', event => { if (event.target === guide) {
-  const box = guide.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) guide.close();
-}});
+$('#guide-open').addEventListener('click', () => held.clear());
+$('#scene-evidence').addEventListener('toggle', () => held.clear());
 const fullscreen = $('#fullscreen');
 if (!document.documentElement.requestFullscreen) fullscreen.hidden = true;
 fullscreen.onclick = async () => {
@@ -346,6 +348,10 @@ function resolvedArtifacts(ms) {
   try { return artifactStateAt(ms,artifactRegistry); } catch { return null; }
 }
 function updateEvidence(state) {
+  if(document.body.dataset.sceneState!=='unavailable') {
+    $('#evidence-context').textContent=(state.mode==='now'?'Now':state.mode==='sandbox'?'Sandbox experiment':'Historical replay')+
+      ' · '+utcStamp(state.date)+'. Evidence classes describe support; the selected UTC controls historical visibility.';
+  }
   if(evidenceMode!==state.mode) {
     evidenceMode=state.mode;
     imageryChoice=state.mode!=='replay';
@@ -408,7 +414,7 @@ const clock=observe($('#observation'),(state,kind)=>{
 if(aimOnEntry) pointAtTarget();
 if(featureOnEntry && mappedFeature(siteData,featureOnEntry)) chooseReference(featureOnEntry);
 resize();
-let previous, lastHud = -Infinity, hudPending = true, lost = false;
+let previous, lastHud = -Infinity, hudPending = true;
 function frame(now) {
   if (lost) return;
   const elapsed=(now-(previous ?? now))/1000;
@@ -434,10 +440,5 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-canvas.addEventListener('webglcontextlost', () => {
-  lost = true;
-  $('#status').textContent = 'Graphics context lost. Reload the page to restart the explorer.';
-  $('#status').hidden = false;
-});
 frame(performance.now());
-$('#status').hidden = true;
+if(!lost) $('#status').hidden = true;
