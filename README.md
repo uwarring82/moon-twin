@@ -71,6 +71,14 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 
 ## Use the data
 
+The first [knowledge-access slice](knowledge/index.html) makes 21 Apollo 11
+claims available as readable pages, JSON and a provenance graph. Each carries
+exact source excerpts, applicability and limitations. The offline query
+returns evidence records; it does not generate answers or infer current
+measurements. See [the architecture and commands](docs/knowledge-access.md),
+[snapshot manifest](knowledge/manifest.json) and
+[roadmap #11](https://github.com/uwarring82/moon-twin/issues/11).
+
 Run these commands from a checkout with Python 3.9 or newer. The reference queries and checks use only the standard library and the bundled files.
 
 ```sh

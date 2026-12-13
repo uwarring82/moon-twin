@@ -1,0 +1,86 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@base": "https://uwarring82.github.io/moon-twin/",
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "mt": "https://uwarring82.github.io/moon-twin/knowledge/vocabulary.html#",
+    "Dataset": "schema:Dataset",
+    "CreativeWork": "schema:CreativeWork",
+    "LunarEntity": "mt:LunarEntity",
+    "Claim": "mt:Claim",
+    "EvidenceRecord": "mt:EvidenceRecord",
+    "Applicability": "mt:Applicability",
+    "name": "schema:name",
+    "description": "schema:description",
+    "alternateName": "schema:alternateName",
+    "statement": "schema:text",
+    "keywords": "schema:keywords",
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "hasClaim": {
+      "@id": "mt:hasClaim",
+      "@type": "@id"
+    },
+    "scope": {
+      "@id": "mt:scope",
+      "@type": "@id"
+    },
+    "relatedClaim": {
+      "@id": "mt:relatedClaim",
+      "@type": "@id"
+    },
+    "supportingEvidence": {
+      "@id": "mt:supportingEvidence",
+      "@type": "@id"
+    },
+    "qualifyingEvidence": {
+      "@id": "mt:qualifyingEvidence",
+      "@type": "@id"
+    },
+    "implementationEvidence": {
+      "@id": "mt:implementationEvidence",
+      "@type": "@id"
+    },
+    "record": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "versionUrl": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "cites": {
+      "@id": "schema:citation",
+      "@type": "@id"
+    },
+    "knowledgeSnapshot": "mt:knowledgeSnapshot",
+    "reviewedAgainst": "mt:reviewedAgainst",
+    "evidenceType": "mt:evidenceType",
+    "assessment": "mt:assessment",
+    "limitations": "mt:limitations",
+    "uncertaintyStatus": "mt:uncertaintyStatus",
+    "uncertaintyNote": "mt:uncertaintyNote",
+    "site": "mt:site",
+    "timeBasis": "mt:timeBasis",
+    "mode": "mt:mode",
+    "note": "mt:note",
+    "boundsMeaning": "mt:boundsMeaning",
+    "locatorKind": "mt:locatorKind",
+    "locator": "mt:locator",
+    "sha256": "mt:sha256",
+    "excerpt": "mt:excerpt",
+    "sourceIdentifier": "mt:sourceIdentifier",
+    "validFrom": {
+      "@id": "mt:validFrom",
+      "@type": "xsd:dateTime"
+    },
+    "validUntil": {
+      "@id": "mt:validUntil",
+      "@type": "xsd:dateTime"
+    }
+  }
+}

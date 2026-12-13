@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "634a5f332d6ec3adc0bd99b9b3675adbe1fbc1ca3ea059503b45e0d81d73b630"
+    "sha256": "91858a94908561d573e7a01ff772bd905c024719b47dd338c793e913ccaaa80a"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "HANDOFF.md",
-      "sha256": "f11d777774ce909109d6582206c1196c4e7ab336d6e24a39c3423d8fb9481672"
+      "sha256": "338ad53ccad92105efbedd720e1009009f20709ec53be26c68dad8bfa936ec2b"
     },
     {
       "path": "README.md",
-      "sha256": "03e0cb2becdc0fe2060291fd6634a7987adbec1edcde451e7510df7235c25cb3"
+      "sha256": "b7a01c747f6aab77c7db1cb5c396a1bd7027969c8674c115f437d19d4f51b695"
     },
     {
       "path": "archive/moonshots/apollo/DOSSIER.md",
@@ -279,6 +279,10 @@
       "sha256": "81a42d8103f0dc3a3ee0f90b80b1e935778ecb603efcd7f71018644c4e2d49e3"
     },
     {
+      "path": "data/knowledge/apollo11.json",
+      "sha256": "abca03f92e181659c2764a76afe706627209f4ba84141d9cbfcc451e43d2a6aa"
+    },
+    {
       "path": "data/metadata/project.json",
       "sha256": "762ca01c5a1ae2ba086acaea36cb5385f0902bc9b1ff45b2d1123acc01d15ae7"
     },
@@ -415,6 +419,10 @@
       "sha256": "23a0072b39989318cc7f4068caebc83a6636f9aedfabef9c2ed80399f758d95b"
     },
     {
+      "path": "docs/handoffs/2026-12-12-knowledge-access.md",
+      "sha256": "ddfbc4560d4c7f64cd88bde22006c28eedc30c43356a8ce076a093042f94d6a9"
+    },
+    {
       "path": "docs/handoffs/2026-12-12-science-fair-observations.md",
       "sha256": "5f3313a044c3f9dfe5c8a8746236c570614e2397504fe77be5988412d9be4a75"
     },
@@ -425,6 +433,10 @@
     {
       "path": "docs/handoffs/2026-12-13-visitor-documentation.md",
       "sha256": "0572790a7d0e5a0136f11785c0aa489d5f0512f3633374ff67223f782f9bd308"
+    },
+    {
+      "path": "docs/knowledge-access.md",
+      "sha256": "920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc"
     },
     {
       "path": "docs/lunar-weather.md",
@@ -580,7 +592,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "c5d9b27b99ddbbf94bc94b2ec6010504a2a9e8ac090bd154fe371c34e24d0d3c"
+      "sha256": "05acbe4e7703cb765ba8ffef077929049af8772b1f84bbe83a59fb0d6b35364d"
     },
     {
       "path": "lunar_weather.py",
@@ -597,6 +609,10 @@
     {
       "path": "schemas/inventory.schema.json",
       "sha256": "d832a8ea0aedbeec0e07d597384f0d5c35cc4b3c287e1957ee6c034c32dc45ae"
+    },
+    {
+      "path": "schemas/knowledge-claim.schema.json",
+      "sha256": "5e6cde6155adf803b805f7e7b8362711137067c1b5669519dfe3a121a0ea297c"
     },
     {
       "path": "schemas/sources.schema.json",
@@ -8555,6 +8571,33 @@
       }
     },
     {
+      "id": "url-02ad74cdb0c9081ff689",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 185,
+          "url": "https://arxiv.org/abs/2005.11401",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-02ba0b1755f31ff93210",
       "url": "https://cdaweb.gsfc.nasa.gov/",
       "catalogue_entries": [],
@@ -9266,6 +9309,51 @@
       }
     },
     {
+      "id": "url-152a270abc7c8f28c36e",
+      "url": "https://github.com/uwarring82/moon-twin/issues/11",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "HANDOFF.md",
+          "line": 19,
+          "url": "https://github.com/uwarring82/moon-twin/issues/11",
+          "context": "repository_reference"
+        },
+        {
+          "path": "README.md",
+          "line": 80,
+          "url": "https://github.com/uwarring82/moon-twin/issues/11",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/handoffs/2026-12-12-knowledge-access.md",
+          "line": 3,
+          "url": "https://github.com/uwarring82/moon-twin/issues/11",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 4,
+          "url": "https://github.com/uwarring82/moon-twin/issues/11",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-156bac9397d007897b5f",
       "url": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1D00.xsd",
       "catalogue_entries": [],
@@ -9401,6 +9489,33 @@
       }
     },
     {
+      "id": "url-1b0e5bb5cda607726d94",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 185,
+          "url": "https://arxiv.org/abs/2404.16130",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-1bb07e1e8be76f8561e8",
       "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Apollo%2011/feature_highlights",
       "catalogue_entries": [],
@@ -9506,6 +9621,12 @@
         },
         {
           "path": "schemas/inventory.schema.json",
+          "line": 2,
+          "url": "https://json-schema.org/draft/2020-12/schema",
+          "context": "repository_reference"
+        },
+        {
+          "path": "schemas/knowledge-claim.schema.json",
           "line": 2,
           "url": "https://json-schema.org/draft/2020-12/schema",
           "context": "repository_reference"
@@ -10556,7 +10677,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 31,
+          "line": 40,
           "url": "https://github.com/uwarring82/moon-twin/pull/2",
           "context": "repository_reference"
         },
@@ -11030,7 +11151,7 @@
         },
         {
           "path": "index.html",
-          "line": 112,
+          "line": 114,
           "url": "https://github.com/uwarring82/moon-twin",
           "context": "repository_reference"
         },
@@ -11357,7 +11478,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 31,
+          "line": 40,
           "url": "https://github.com/uwarring82/moon-twin/pull/3",
           "context": "repository_reference"
         },
@@ -12296,7 +12417,7 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 72,
+          "line": 81,
           "url": "http://127.0.0.1:8000/",
           "context": "repository_reference"
         },
@@ -13103,6 +13224,60 @@
       }
     },
     {
+      "id": "url-6e48bcc4a04d13b7b3eb",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 181,
+          "url": "https://www.w3.org/TR/prov-o/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-6e6f293d07aa413e876c",
+      "url": "https://llmstxt.org/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 183,
+          "url": "https://llmstxt.org/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-70b95120583bc3a4f5ae",
       "url": "https://hdl.handle.net/20.500.11753/678",
       "catalogue_entries": [],
@@ -13534,6 +13709,60 @@
           "path": "HANDOFF.md",
           "line": 3,
           "url": "https://uwarring82.github.io/moon-twin/atlas.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-7c74d56165ba3e0f12e8",
+      "url": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "schemas/knowledge-claim.schema.json",
+          "line": 3,
+          "url": "https://uwarring82.github.io/moon-twin/schemas/knowledge-claim.schema.json",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-7cc8f651b5a29c295458",
+      "url": "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 184,
+          "url": "https://modelcontextprotocol.io/specification/latest/server/resources",
           "context": "repository_reference"
         }
       ],
@@ -14875,19 +15104,19 @@
         },
         {
           "path": "index.html",
-          "line": 82,
+          "line": 84,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
         {
           "path": "index.html",
-          "line": 92,
+          "line": 94,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
         {
           "path": "index.html",
-          "line": 102,
+          "line": 104,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
@@ -16138,6 +16367,33 @@
       }
     },
     {
+      "id": "url-b5ff9d7bfc71b5166009",
+      "url": "https://www.researchobject.org/ro-crate/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 182,
+          "url": "https://www.researchobject.org/ro-crate/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-b600900f5644bf938e57",
       "url": "https://apollojournals.org/alsj/a11/A11_MissionOpReport.pdf",
       "catalogue_entries": [],
@@ -16786,13 +17042,13 @@
       "occurrences": [
         {
           "path": "HANDOFF.md",
-          "line": 31,
+          "line": 40,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
         {
           "path": "HANDOFF.md",
-          "line": 81,
+          "line": 90,
           "url": "https://github.com/uwarring82/moon-twin/issues/1",
           "context": "repository_reference"
         },
@@ -17271,6 +17527,33 @@
           "path": "docs/lunar-weather.md",
           "line": 15,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a12/as12psr.pdf#page=100",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-caedf4b2d8e0ffde894d",
+      "url": "https://www.w3.org/TR/json-ld11/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 181,
+          "url": "https://www.w3.org/TR/json-ld11/",
           "context": "repository_reference"
         }
       ],
@@ -17904,6 +18187,33 @@
       }
     },
     {
+      "id": "url-d8241fbf52d8b5f1d82e",
+      "url": "https://arxiv.org/abs/2403.10131",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 185,
+          "url": "https://arxiv.org/abs/2403.10131",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-db4678a799d1f2891358",
       "url": "https://en.wikipedia.org/wiki/Apollo_11",
       "catalogue_entries": [],
@@ -18420,7 +18730,7 @@
         },
         {
           "path": "README.md",
-          "line": 93,
+          "line": 101,
           "url": "http://127.0.0.1:8000/atlas.html",
           "context": "repository_reference"
         },
@@ -18515,6 +18825,33 @@
           "path": "data/environment/observations.json",
           "line": 11,
           "url": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv?time%3E%3D2025-03-01&time%3C2025-04-01",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-eaac2dada590eb28e365",
+      "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/knowledge-access.md",
+          "line": 184,
+          "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
           "context": "repository_reference"
         }
       ],
