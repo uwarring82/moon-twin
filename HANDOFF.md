@@ -2,11 +2,17 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Reviewed visitor and knowledge integration
+
+This checkpoint combines the independently reviewed visitor-access contribution from [PR #16](https://github.com/uwarring82/moon-twin/pull/16) with the knowledge-access contribution from [PR #12](https://github.com/uwarring82/moon-twin/pull/12), preserving both histories on [integration/visitor-knowledge-review](https://github.com/uwarring82/moon-twin/tree/integration/visitor-knowledge-review). The [integration handoff](docs/handoffs/2026-12-13-visitor-knowledge-integration.md) records the exact review heads, three reproduced keyboard-focus failures and their fixes, all 21 claim/55 excerpt checks, generator reconciliation and independently executed verification. Publication remains subject to review; this handoff does not assert that the branch has merged or deployed.
+
+The explorer's reading routes and dated status page now open the same static claim index. All pinned evidence still matches scientific source revision `62c2a3e`; the older handoffs' statements about a pending model-guide re-pin describe their historical checkpoints. Source descriptions for Horizons and the complete landed vehicle are corrected without changing their source IDs, external URLs, physical inputs or historical boundaries. The next retrieval task is to reserve and independently adjudicate held-out questions before changing ranking or adding answer generation.
+
 ## Explorer evidence and access
 
 The explorer's **Evidence & access** menu names the seven kinds of support and links their sources and limits. A static reading route remains available while the scene loads, after graphics/module failure, and with JavaScript disabled. The interactive 2D plan needs JavaScript but no WebGL; the guides, equipment history and new [state of the model](docs/model-status.html) also work without JavaScript. The latter is dated to the reviewed scientific baseline, keeping implemented capabilities, demonstrated comparisons and unresolved accuracy distinct.
 
-The [visitor-access handoff](docs/handoffs/2026-12-13-visitor-evidence-and-access.md) records the observed mobile failure, keyboard and failure-path checks, the source-index/decimal fixes, remaining accessibility limits and integration with the open knowledge-access PR. No physical parameter or observational accuracy claim changes in this increment.
+The [visitor-access handoff](docs/handoffs/2026-12-13-visitor-evidence-and-access.md) records the original mobile failure, keyboard and failure-path checks, source-index/decimal fixes and remaining accessibility limits. Its integration paragraph is a dated checkpoint; use the newer integration handoff above for the combined state. No physical parameter or observational accuracy claim changes in this increment.
 
 ## Visitor documentation and recording snapshots
 
@@ -74,6 +80,9 @@ The joint eclipse/terrain mask is corrected, exact Horizons responses support a 
 Run from the repository root. Science and FAIR checks use Python 3.9+; use Node.js 24 for the complete check suite, matching CI. The film check also uses ffprobe. The browser harness itself needs Chrome and Node.js 22+ against the running site. Pull requests run these checks and verified pushes to main deploy the site.
 
 ```sh
+python3 -B tools/build_knowledge.py --check
+python3 -B tools/check_knowledge.py
+python3 -B tools/check_knowledge_query.py
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py
