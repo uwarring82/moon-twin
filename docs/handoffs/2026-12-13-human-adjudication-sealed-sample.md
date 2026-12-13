@@ -1,7 +1,8 @@
 # Human adjudication and sealed-sample preparation · 13 December 2026
 
 Branch: `eval/human-adjudication-sealed-sample`. One preparation contribution
-for [issue #11](https://github.com/uwarring82/moon-twin/issues/11); do not merge
+for [issue #11](https://github.com/uwarring82/moon-twin/issues/11), published as
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19); do not merge
 without independent review or continue into retrieval optimization.
 
 ## Starting state and preservation
@@ -58,19 +59,40 @@ are the already reviewed v1 findings, not new prospective measurements.
 
 ## Validation and publication
 
-Preparation checks pass: both worksheets regenerate exactly, 14 fictional
-integrity tests pass, and the retained toy commitment verifies. A scoped
+Local checks pass: **131 Python tests and 106 Node tests**, deterministic
+knowledge/FAIR generation, frozen v1 result reproduction, source checks,
+transcript/media/publication checks and `git diff --check`. Both worksheets
+regenerate exactly; 14 of the Python tests cover fictional sealed-sample
+integrity, and the retained toy commitment verifies. A scoped
 same-model review assessed the prospective protocol/commitment and identified
 one chronology clarification: precollection recruitment fields are published
 first; final author IDs/log hashes/sample commitment are appended after private
 collection and adjudication. This was corrected. No human adjudication is
 claimed by this development review.
 
-The final publication record will identify the exact source/documentation heads
-and complete GitHub CI. Do not treat the prior merged-main run above as CI for
-this new contribution. A later update to this handoff will record the completed
-source checkpoint and link the PR's final-head validation record without
-inventing a self-referential commit hash.
+| Published source checkpoint | Exact reference |
+| --- | --- |
+| Source head | `44a3eb0bed3d8dc3b3ddf96b0999bd3887fed254` |
+| Checked source tree | `7828e1ea18b6b3351f54b8b01d5276c8aa83a3ac` |
+| Complete source CI | [49130625436](https://github.com/uwarring82/moon-twin/actions/runs/49130625436), passed |
+| CI test merge | `5420b2c3544b576327ca92baac382a4bb32a21f0` (same tree as source head) |
+
+CI logs independently show the 131 Python/106 Node tests, frozen reproduction,
+all source/publication gates and the complete Chromium/WebGL workflow passed.
+The source CI is evidence for the source head above. The
+[publication verification record](https://github.com/uwarring82/moon-twin/pull/19#issuecomment-7675465378)
+identifies this later documentation checkpoint's exact head and fresh full CI;
+check that record for final-head verification. This avoids inventing the hash
+of a commit inside its own contents. This follow-up changes only handoff
+documentation and regenerated metadata; the worksheets, utility and frozen
+baseline retain their source-checkpoint bytes.
+
+Local Git had no push credentials. Publication used the connected GitHub API,
+with every uploaded blob and the complete remote tree compared to local Git
+object IDs; fetching confirmed identical bytes and preserved parent history.
+Browser evidence is from GitHub CI; no new local/physical-device browser review
+or Pages deployment is claimed. PR deployment is skipped as intended. No
+generated metadata was hand-edited.
 
 ```sh
 python3 -B tools/build_human_review_packet.py --check

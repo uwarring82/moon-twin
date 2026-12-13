@@ -13,7 +13,8 @@ No human review or fresh sample has been claimed. The original lexical baseline,
 18 development fixtures and all frozen v1 materials remain unchanged.
 The [dated preparation handoff](docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md)
 records validation, publication identities and the remaining human actions.
-This contribution requires independent review; #1/#11 remain open.
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) requests independent
+review; its verification record identifies the final head/CI. #1/#11 remain open.
 
 ## Retrieval validation checkpoint
 
