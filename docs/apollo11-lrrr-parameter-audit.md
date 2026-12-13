@@ -62,6 +62,10 @@ visually inspected; no dimensions were inferred by scaling the pictures.
 | McCullough, printed 173–174 / PDF 169–170, §§IV–V and Fig. 2 | Aluminium retainer, upper/lower Teflon rings, optical element and four pallet interfaces | Retainer clearance is a thermal mount detail, not cavity depth or entrance-plane uncertainty. |
 | [NASA SP-214, 1969](https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf#page=173), ch. 7, printed 165–167 / PDF 173–175, Figs. 7-1 and 7-6 | Recess/mount construction; 3.8 cm nominal optical diameter; printed p.166 explicitly identifies Fig. 7-6 as flight hardware | Flight applicability supports topology, without making the photograph a dimensioned manufacturing drawing. |
 
+The full mounting cavity contains the optic and supports. The half-diameter
+description concerns the front optical recess, not the full bore depth, and
+does not establish an exact visible-rim datum.
+
 For example, the manual's gross array envelope converts exactly to
 0.4826 × 0.4953 × 0.20955 m using **1 in = 0.0254 m**. The pallet envelope
 converts to 0.6604 × 0.69215 × 0.08255 m. Neither replaces W, L or t.

@@ -2,6 +2,21 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Apollo 11 reflector parameter/source audit
+
+The [dated audit handoff](docs/handoffs/2026-12-13-apollo11-lrrr-audit.md)
+records one bounded contribution for issue #1 on
+`audit/apollo11-lrrr-parameters`, published as
+[PR #20](https://github.com/uwarring82/moon-twin/pull/20).
+The [readable explanation](docs/apollo11-lrrr-parameter-audit.md) and
+[parameter mapping](data/engineering/apollo11/lrrr-parameter-audit.json) connect
+the actual constructor/B008 extractor to reinspected engineering definitions.
+Finished dimensions, pitch, margins and physical entrance-plane datums remain
+unknown where the evidence does not establish them. Production geometry, B008
+and retrieval inputs are unchanged. PR #19 remains separate; no merge or
+geometry fitting is part of this contribution. Exact publication/CI references
+and the single later hypothesis are in the dated handoff.
+
 ## Retrieval validation checkpoint
 
 The [independent retrieval review](docs/handoffs/2026-12-13-retrieval-review.md)
