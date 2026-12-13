@@ -2,6 +2,12 @@
 
 Edition 1.0, 2026-12-11. English narration by Moon Twin project with Codex. Playback intervals below are elapsed film time. Each shot also records its observing time in UTC. [Machine-readable cues](cues.json) · [Review record](review.md) · [Credits and reuse](../docs/reuse.html)
 
+## Recording snapshot and current model
+
+**Earlier model snapshot.** Film edition 1.0, 2026-12-11. [Original publication 0b936b3](https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4) preserves these films and their review records; it is not a verified rendering checkout. The exact recording time and model revision are unknown. Simulated UTC below is separate from the edition date and elapsed film time. [Recording provenance and original file checksums](recordings.json).
+
+The [current reconstruction](../docs/apollo11.html#evidence) includes the complete landed NASA vehicle and mapped TV camera, reflector, seismometer and pre-ascent flag geometry. Registration and poses remain approximate; deployment times and the flag’s later pose remain unresolved. Post-ascent shots correctly show the lower stage. Visitor bootprints now belong to Sandbox. Film gauges and fine surface detail remain illustrative; use the [current scientific guide](../docs/model-guide.html) for subsequent model changes and limitations. The narration, shot times and simulated UTC below are the original edition.
+
 ## A place to put your foot
 
 First-time visitors · 30 seconds. [Watch or read the transcript](first-steps.html)

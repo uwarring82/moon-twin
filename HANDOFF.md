@@ -1,6 +1,10 @@
-# Moon Twin handoff · 12 December 2026
+# Moon Twin handoff · 13 December 2026
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
+
+## Visitor documentation and recording snapshots
+
+The current homepage and scientific/Apollo 11 guides now agree on the complete landed vehicle, the descent derivative after ascent and mapped equipment. Approximate registration, unresolved deployment times and poses, and the distinction between historical presence and operation remain explicit. All six film players identify the earlier edition beside the player. [Recording provenance](tours/recordings.json) retains the original publication revision and file hashes while declaring the exact recording time and rendering checkout unknown. Generated transcripts, cue-sheet framing and homepage notices preserve the original narration and simulated UTC. The [visitor-documentation handoff](docs/handoffs/2026-12-13-visitor-documentation.md) records verification and the remaining scope of [issue #9](https://github.com/uwarring82/moon-twin/issues/9).
 
 ## Apollo 11 engineering archives
 
@@ -14,13 +18,13 @@ The next measurable increment is [B008’s reflector comparison](docs/apollo11-p
 
 The next increment adds source-constrained procedural TV camera/tripod, LRRR and PSEP geometry, plus the standing flag before ascent. It preserves unknown deployment times and later condition. The flag remains historically recorded as left behind after ascent, with pose unresolved; PSEP's dated end of response is separate from physical presence. Start with the [equipment guide](docs/apollo11-equipment.html) and [equipment handoff](docs/handoffs/2026-12-12-apollo11-equipment.md) for sources, display assumptions, regression coverage and next calibration work.
 
-The [Apollo 11 site plan](docs/apollo11-site.html) now imports eight equipment points, 453 route segments and 86 photograph stations from a pinned LROC archive. Every location can open a cyan reference cursor in the explorer. The plan is a whole-EVA spatial reference; equipment state and unknown deployment times are resolved separately. PSEP/LRRR mapped positions now appear in the artifact registry, with positional uncertainty still unknown.
+The [Apollo 11 site plan](docs/apollo11-site.html) imports eight equipment points, 453 route segments and 86 photograph stations from a pinned LROC archive. Every location can open a cyan reference cursor in the explorer. The plan is a whole-EVA spatial reference; equipment state and unknown deployment times are represented separately. TV camera, flag, PSEP and LRRR mapped positions appear in the artifact registry, with positional uncertainty still unknown.
 
 The complete NASA lunar-module model is rendered during the landed interval, replacing the former missing ascent geometry; the earlier descent derivative remains after ascent. Native model bytes, an offline decoder, material/image preservation checks and the inherited display-registration choices are retained. Read the [reconstruction handoff](docs/handoffs/2026-12-12-apollo11-reconstruction.md) for reproduction, verification and the next photographic registration work.
 
 ## Visitor introduction and Apollo 11 entry
 
-The welcome page now explains the project’s evidence layers, observing modes and comparison process. Two rendered web guides provide deeper reading: [How Moon Twin works](docs/model-guide.html) and [Begin at Tranquility Base](docs/apollo11.html). Their technical sections open on demand, with routes into the existing assumptions, source records and research code. The main entry is explicitly after ascent at `1969-07-21T18:00:00Z`, matching the available descent-stage geometry. The [visitor-page handoff](docs/handoffs/2026-12-12-welcome-and-apollo11.md) records the scope, browser coverage and proposed reconstruction sequence.
+The welcome page explains the project’s evidence layers, observing modes and comparison process. Two rendered web guides provide deeper reading: [How Moon Twin works](docs/model-guide.html) and [Begin at Tranquility Base](docs/apollo11.html). Their technical sections open on demand, with routes into the existing assumptions, source records and research code. The main entry selects the historical state after ascent at `1969-07-21T18:00:00Z`; the complete vehicle is available at landed epochs. The [original visitor-page handoff](docs/handoffs/2026-12-12-welcome-and-apollo11.md) is a dated record of the earlier geometry and proposed reconstruction sequence, not a description of current capabilities.
 
 ## Combined scientific foundation
 
@@ -33,7 +37,7 @@ The [combined benchmark report](benchmarks/results/2026-12-12-combined.md) recor
 
 Their statements about then-open branches and earlier test counts describe those pinned checkpoints. Use the combined handoff and current Actions status for the integrated state.
 
-The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s descent structure appears at reconstructed touchdown. Each film has a UTC cue sheet, a reproducible camera path and timed captions. [Tour scripts](tours/scripts.md) · [Review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
+The checkout includes the surface explorer, three narrated films, scene-aligned transcripts and the science data. The atlas and explorer share UTC. The embedded NASA Eyes viewer uses the internet. Eagle’s complete vehicle appears at reconstructed touchdown; the descent derivative remains after the adopted ascent proxy. Each film preserves an earlier model snapshot with its original UTC cue sheet, camera path and timed captions; exact capture provenance remains incomplete. [Tour scripts](tours/scripts.md) · [Original review status](tours/review.md) · [Credits, citation and FAIR access](docs/reuse.html)
 
 ## Scientific implementation following issue #1
 

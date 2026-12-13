@@ -52,10 +52,10 @@
               <thead><tr><th scope="col">Evidence type</th><th scope="col">Example in Moon Twin</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Measured</th><td>Spacecraft observations underlying terrain surveys, and magnetic-field samples taken at a spacecraft.</td></tr>
-                <tr><th scope="row">Reconstructed</th><td>Eagle’s descent-stage geometry and historical event intervals assembled from source records.</td></tr>
+                <tr><th scope="row">Reconstructed</th><td>Eagle’s complete landed vehicle and remaining descent stage, equipment shapes and historical event intervals assembled from source records.</td></tr>
                 <tr><th scope="row">Computed</th><td>Sun and Earth directions at a selected time; JPL reference predictions are calculations too.</td></tr>
                 <tr><th scope="row">Illustrative</th><td>Uncalibrated surface temperatures, visitor bootprints, generated rocks and display brightness.</td></tr>
-                <tr><th scope="row">Unknown</th><td>Unregistered instrument positions, missing measurement uncertainties and unresolved physical accuracy.</td></tr>
+                <tr><th scope="row">Unknown</th><td>Instrument deployment times and detailed poses, mapped-position uncertainties and unresolved physical accuracy.</td></tr>
               </tbody>
             </table>
           </div>
@@ -77,10 +77,12 @@
 
         <section class="chapter" id="history">
           <h2>3. Historical state</h2>
-          <p>The scene clock determines which historical state is supported. Eagle’s descent stage appears at the adopted touchdown instant, 20 July 1969 at 20:17:39.9 UTC. Its ascent transition uses the reported engine ignition the following day. Rewinding crosses the same boundaries. <a href="assumptions.html#touchdown">Touchdown evidence</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">NASA chronology</a>.</p>
-          <p>During the landed interval the ascent stage was attached, but its geometry is currently missing. Instrument records also retain unresolved deployment times and positions. The site therefore combines documented events with incomplete reconstruction. The <a href="apollo11.html">Apollo 11 guide</a> connects this history to places and activities in the explorer.</p>
+          <p>The scene clock determines which historical state is supported. The complete NASA lunar-module model, including Eagle’s attached ascent stage, appears at the adopted touchdown instant, 20 July 1969 at 20:17:39.9 UTC. At the reported ascent-engine ignition the following day, the remaining descent-stage derivative replaces the complete landed vehicle. Rewinding crosses the same boundaries. <a href="assumptions.html#touchdown">Touchdown evidence</a> · <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm">NASA chronology</a>.</p>
+          <p>Both vehicle states use approximate display registration. Scale, terrain seating, attitude and mission-specific configuration still need independent constraints; no landing or ascent trajectory is simulated. <a href="assumptions.html#eagle-geometry">Geometry evidence and limits</a> · <a href="../data/models/eagle/manifest.json">Retained models and transformations — machine-readable JSON</a>.</p>
+          <p>The TV camera and tripod, laser reflector, seismometer and standing flag have approximate geometry at LROC’s mapped locations. Exact deployment times remain unresolved within the EVA, so the models appear only after deployment is certain. The upright flag is shown before ascent; the flag remains recorded as left behind afterward, with its later pose unresolved. The <a href="apollo11-equipment.html">equipment guide</a> explains their shapes and historical states, and the <a href="apollo11.html">Apollo 11 guide</a> provides entry points into the explorer.</p>
           <details class="technical">
             <summary>Intervals, uncertainty and visitor activity</summary>
+            <p>Equipment locations use a single lunar-module anchor. Positional covariance and an independent terrain/frame tie remain unavailable; detailed display geometry does not establish location accuracy. <a href="apollo11-site.html#registration">Mapping and registration limits</a> · <a href="../data/models/apollo11-equipment/manifest.json">Equipment dimensions and pose assumptions — machine-readable JSON</a>.</p>
             <p>State intervals include their start and exclude their end. Ascent engine ignition is a departure proxy, with no resolved pad-clearance delay. Reported digits are not timing error bars. Visitor footprints and dust run on interaction time in Sandbox; they are not astronaut tracks or events at the displayed historical date. <a href="assumptions.html#time">Clock conventions</a> · <a href="../data/missions/artifacts.json">Artifact states — machine-readable JSON</a>.</p>
           </details>
         </section>

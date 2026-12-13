@@ -7,7 +7,13 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 
-const base = new URL(process.argv[2] || 'http://127.0.0.1:8000/');
+// The explicit publication-only route remains separate from the default full
+// regression suite, which still requires a working WebGL 2 renderer.
+const args = process.argv.slice(2);
+const visitorOnly = args.includes('--visitor-only');
+const addresses = args.filter(arg => arg !== '--visitor-only');
+assert(addresses.length <= 1, 'Usage: node tools/smoke_browser.mjs [URL] [--visitor-only]');
+const base = new URL(addresses[0] || 'http://127.0.0.1:8000/');
 const profile = await mkdtemp(join(tmpdir(), 'moon-site-'));
 const executable = process.env.CHROME_BIN || (process.platform === 'darwin'
   ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
@@ -66,7 +72,35 @@ async function metrics(width,height,mobile=false) {
   await command('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile});
   await command('Emulation.setTouchEmulationEnabled', {enabled:mobile});
 }
-async function checkReadingPage(name, heading) {
+async function checkPlayerNotices(name) {
+  const players = await run(`(() => {
+    const visible = node => {
+      if (!node) return false;
+      const style = getComputedStyle(node), rect = node.getBoundingClientRect();
+      return !node.closest('[hidden]') && style.display !== 'none' && style.visibility !== 'hidden'
+        && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0
+        && rect.left >= 0 && rect.right <= innerWidth;
+    };
+    return [...document.querySelectorAll('video')].map(video => {
+      const ids = (video.getAttribute('aria-describedby') || '').split(/\\s+/).filter(Boolean);
+      const nodes = ids.map(id => document.getElementById(id));
+      const notice = nodes.find(node => node?.classList.contains('recording-note'));
+      return {id: video.querySelector('source').getAttribute('src').split('/').pop().replace('.mp4',''),
+        recording: notice?.dataset.recording, text: notice?.textContent,
+        descriptionsVisible: nodes.length > 0 && nodes.every(visible),
+        adjacent: notice?.previousElementSibling === video || notice?.nextElementSibling === video,
+        hasGuide: nodes.some(node => [...node.querySelectorAll('a')].some(a =>
+          a.pathname.endsWith('/docs/apollo11.html') || a.pathname.endsWith('/docs/model-guide.html')))};
+    });
+  })()`);
+  for (const player of players) {
+    assert.equal(player.recording, player.id, name+' identifies each recording');
+    assert.match(player.text, /earlier model snapshot/i, name+' visible snapshot warning');
+    assert(player.descriptionsVisible && player.adjacent, name+' snapshot descriptions are hidden or detached');
+    assert(player.hasGuide, name+' snapshot needs a route to the current model');
+  }
+}
+async function checkReadingPage(name, heading, navigationSelector = 'header nav a') {
   assert.equal(await run("document.querySelector('main h1')?.textContent"),heading);
   await run(`(async () => {
     await document.fonts.ready;
@@ -82,11 +116,12 @@ async function checkReadingPage(name, heading) {
     assert(await run(`[...document.querySelectorAll('.table-scroll')].every(table =>
       table.scrollWidth <= table.clientWidth)`),name+' '+view+' evidence table hides columns');
     assert(await run(`(() => {
-      const links=[...document.querySelectorAll('header nav a')];
+      const links=[...document.querySelectorAll(${JSON.stringify(navigationSelector)})];
       const rects=links.map(a=>a.getBoundingClientRect());
       return links.length>0 && rects.every(r=>r.width>0 && r.height>0 && r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight)
         && rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top));
     })()`),name+' '+view+' navigation is clipped or overlapping');
+    await checkPlayerNotices(name+' '+view);
     if (await run("!!document.querySelector('details.technical')")) {
       await run("document.querySelector('details.technical summary').click()");
       assert(await run("document.querySelector('details.technical').open"),name+' technical detail must open');
@@ -116,6 +151,62 @@ async function checkReadingPage(name, heading) {
       }
     }
   }
+}
+async function checkTourTranscripts() {
+  const tours = (await (await fetch(new URL('tours/cues.json', base))).json()).tours;
+  assert.equal(tours.length, 3, 'all three published transcripts must be exercised');
+  for (const tour of tours) {
+    await visit('index.html');
+    await followLink(`a[href="tours/${tour.id}.html"]`, `tours/${tour.id}.html`);
+    await until(() => run("document.querySelector('video')?.readyState >= 1"), tour.id+' player');
+    await checkReadingPage(tour.id+'-transcript',tour.title,'main > nav a');
+    assert.equal(await run("document.querySelector('video').duration"),tour.duration);
+    assert(await run("document.querySelector('video').getAttribute('aria-describedby').split(/\\s+/).includes('recording-snapshot')"));
+    const trackSelector = 'video track[kind="captions"][srclang="en"]';
+    await run(`document.querySelector(${JSON.stringify(trackSelector)}).track.mode = 'showing'`);
+    await until(() => run(`(() => {
+      const element = document.querySelector(${JSON.stringify(trackSelector)});
+      return element.readyState === 2 && element.track.cues?.length > 0;
+    })()`), tour.id+' English captions');
+    const shot = tour.cues[tour.id === 'eclipse' ? 2 : 1];
+    await run(`document.querySelector('video').muted = true;
+      document.querySelector('[data-start="${shot.start}"]').click()`);
+    // currentTime changes synchronously when a seek starts. Wait for decoded
+    // playback and an active English cue in this shot before claiming success.
+    // One real narration-link seek exercises both playback and displayed text.
+    let caption;
+    try {
+      caption = await until(() => run(`(() => {
+        const player = document.querySelector('video');
+        const track = document.querySelector(${JSON.stringify(trackSelector)}).track;
+        if (player.seeking || player.readyState < 2 || player.paused
+            || player.currentTime < ${shot.start} || player.currentTime >= ${shot.end}) return null;
+        const cue = [...(track.activeCues || [])].find(cue =>
+          cue.startTime >= ${shot.start} && cue.endTime <= ${shot.end});
+        return cue ? {text:cue.text,time:player.currentTime,language:track.language,kind:track.kind,mode:track.mode} : null;
+      })()`), tour.id+' completed seek and active English caption');
+    } catch (error) {
+      const state = await run(`(() => {
+        const player = document.querySelector('video');
+        const track = document.querySelector(${JSON.stringify(trackSelector)}).track;
+        return {time:player.currentTime,seeking:player.seeking,paused:player.paused,
+          readyState:player.readyState,networkState:player.networkState,error:player.error?.message,
+          captionMode:track.mode,cueCount:track.cues?.length,
+          activeCues:[...(track.activeCues || [])].map(cue => ({start:cue.startTime,end:cue.endTime,text:cue.text}))};
+      })()`);
+      throw new Error(error.message+'; player state: '+JSON.stringify(state), {cause:error});
+    }
+    await run("document.querySelector('video').pause()");
+    assert.equal(caption.language,'en');
+    assert.equal(caption.kind,'captions');
+    assert.equal(caption.mode,'showing');
+    assert(caption.time >= shot.start && caption.time < shot.end,tour.id+' seek selects the requested shot');
+    assert(shot.voice.includes(caption.text.replace(/\s+/g,' ')),tour.id+' displayed caption matches narration');
+    await followLink('a[href^="../docs/apollo11.html"]','docs/apollo11.html');
+    assert.equal(await run("document.querySelector('main h1').textContent"),'Begin at Tranquility Base');
+    console.log('Verified transcript '+tour.id+': desktop/mobile snapshot notices, English captions and seeking, current-guide backlink.');
+  }
+  return tours.map(tour => tour.id);
 }
 async function setTime(utc) {
   await run(`{ const input = document.querySelector('[data-date]'); input.value = ${JSON.stringify(utc)};
@@ -164,7 +255,7 @@ async function retainScene(name) {
     await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'.png'),Buffer.from(shot.data,'base64'));
   }
 }
-try {
+async function checkSite() {
   const port = await until(async () => {
     try {return (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0];}
     catch (error) {if (error.code !== 'ENOENT') throw error;}
@@ -196,6 +287,13 @@ try {
   await checkReadingPage('model-guide','How Moon Twin works');
   await followLink('header nav a[href="apollo11.html"]','docs/apollo11.html');
   await checkReadingPage('apollo11','Begin at Tranquility Base');
+  if (visitorOnly) {
+    const transcripts = await checkTourTranscripts();
+    assert.deepEqual(errors, []);
+    console.log('Verified visitor-only UI: homepage, scientific and Apollo 11 guides, desktop/mobile navigation and all 6 snapshot notices; '+
+      transcripts.length+' transcripts ('+transcripts.join(', ')+') with English captions, seeking and current-guide backlinks. WebGL/3D not exercised.');
+    return;
+  }
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
   await followLink('a[href="apollo11-engineering.html"]','docs/apollo11-engineering.html');
@@ -345,11 +443,8 @@ try {
 
   await visit('docs/apollo11-site.html');
   await followLink('header a[href="../index.html"]','index.html');
+  await checkTourTranscripts();
   await metrics(1040,700);
-  await visit('tours/eclipse.html');
-  await until(() => run("document.querySelector('video')?.readyState >= 1"), 'eclipse player');
-  await run("document.querySelector('video').muted = true; document.querySelector('[data-start=\"35\"]').click()");
-  await until(() => run('document.querySelector("video").currentTime >= 35 && !document.querySelector("video").paused'), 'transcript seeking');
 
   await visit('surface.html?time=1969-07-20T20:17:39Z');
   await until(() => run("!!document.querySelector('#status[hidden]')"), 'rendered surface');
@@ -480,7 +575,10 @@ try {
   await visit(atlas);
   await until(() => run("!!document.querySelector('#atlas-settings:not([hidden])')"), 'sky atlas');
   assert.deepEqual(errors, []);
-  console.log('Verified welcome and guides, desktop/mobile navigation and disclosures, mapped site layers and reference navigation, instrument views and deployment/flag geometry boundaries, films, WebGL touchdown/ascent/rewind, unresolved equipment deployment, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
+  console.log('Verified welcome and guides, desktop/mobile navigation and disclosures, all 6 snapshot notices, all 3 transcripts with caption loading/seeking and current-guide links, mapped site layers and reference navigation, instrument views and deployment/flag geometry boundaries, films, WebGL touchdown/ascent/rewind, unresolved equipment deployment, Sandbox isolation, dated observations, raw evidence export, Now resume, outage preservation and atlas UTC/mode handoff.');
+}
+try {
+  await checkSite();
 } finally {
   socket?.close();
   if (chrome.exitCode === null) {
