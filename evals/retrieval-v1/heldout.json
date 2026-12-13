@@ -1,0 +1,2332 @@
+{
+  "schema_version": "1",
+  "baseline_commit": "c42da410dd19db5438d82e4f73f0e34fa4517ed5",
+  "authoring": {
+    "role": "blind author",
+    "method": "Author all 28 questions and gold facets from the maintained data/knowledge/apollo11.json plus exact cited source excerpts and their local context. Verify every one of the 55 evidence excerpts and recorded SHA-256 values against source bytes. Inspect only evidence-anchor numbering in tools/build_knowledge.py; do not read the retriever, retrieval tests or existing development questions, and do not run retrieval. Freeze this draft for independent adjudication before any held-out evaluation. Groups are conjunctive across entries and alternatives within any_of; qualification claim_ids likewise identify alternative carriers of all named frozen fields.",
+    "limitations": [
+      "These are authored visitor-style questions, not a probability sample of real visitor traffic or an independent validation of physical truth.",
+      "Gold judgments describe the curated 21-claim corpus and its maintained source context at the pinned baseline, not all Apollo or lunar-science evidence.",
+      "No genuine contradictory maintained claim pair was identified. H15 tests a documented hypothetical conflict policy; a separate synthetic stress fixture is proposed in the author notes and must remain outside the production cohort.",
+      "H18 and H19 require no applicable observation evidence at the supplied epoch. An explanatory citation to an excluded coverage interval must not be mislabeled as an applicable measurement; the adjudicator should preserve this distinction.",
+      "H04 and H27 require explicit missing-context handling, independent of whether the baseline exposes such a disposition.",
+      "Unknown uncertainty is intentionally retained; numerical thresholds, display increments and independent acquisition do not become physical error bars or independent observations.",
+      "Development examples and retrieval outputs were not inspected, so overlap in scientific topics is possible; independence here concerns authoring from sources without retrieval-result feedback."
+    ],
+    "adjudication_note": "Original author draft preserved separately by SHA-256. Exact changes and blinded case decisions are recorded in adjudication.json; no retrieval outputs informed authoring or adjudication.",
+    "synthetic_note": "Synthetic author saw the API/schema solely to form valid fixtures, but ran no retrieval; blind adjudication checked all source and evidence identities before scoring. All seven synthetic records remain separate from production data."
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "category": "presence-versus-pose",
+      "query": "The flag vanishes when I move to the present-day scene. Did the astronauts take it home, or is the display unable to show its later condition?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved"
+            ],
+            "reason": "Explain why the upright mesh is absent."
+          },
+          {
+            "any_of": [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ],
+            "reason": "Retain the distinction between historical presence and later orientation."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            "reason": "The rendering rule explicitly withholds both upright and invented fallen meshes."
+          },
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ],
+            "reason": "The historical record says left behind while later pose and fabric condition remain unresolved."
+          }
+        ],
+        "relevance": {
+          "a11-flag-pose-unresolved": 3,
+          "a11-flag-left-behind": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-flag-standing-interval"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-flag-pose-unresolved"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability"
+            ],
+            "reason": "A hidden mesh is not physical removal, and the later condition is unmeasured."
+          }
+        ],
+        "rationale": "The claim about unresolved pose directly explains the display and also denies removal. The separate left-behind claim is an acceptable source for the historical-presence facet. Neither supports a current surveyed orientation.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/rendering",
+            "reason": "The rendering rule explicitly withholds both upright and invented fallen meshes."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/3/evidence",
+            "reason": "The historical record says left behind while later pose and fabric condition remain unresolved."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H02",
+      "category": "temporal-start-inclusive",
+      "query": "At this exact instant, may the upright flag reconstruction first appear? Does that timestamp tell me when the flag was actually planted?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "1969-07-21T05:11:13.000Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-flag-standing-interval"
+            ],
+            "reason": "The conservative standing interval includes its lower endpoint."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-flag-standing-interval-evidence-2"
+            ],
+            "reason": "The adopted start is the EVA-end timestamp."
+          },
+          {
+            "any_of": [
+              "a11-flag-standing-interval-evidence-1"
+            ],
+            "reason": "Photographs support standing before departure but only an approximate fixed pose."
+          }
+        ],
+        "relevance": {
+          "a11-flag-standing-interval": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-flag-left-behind",
+          "a11-flag-pose-unresolved"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-flag-standing-interval"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Start inclusive is a visibility convention; exact deployment time and a pose valid for the whole interval remain unresolved."
+          }
+        ],
+        "rationale": "The selected UTC equals valid_from, so the standing claim applies. EVA-end visibility must not be recast as a measured planting event.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/2/valid_from",
+            "reason": "The adopted start is the EVA-end timestamp."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/2/evidence",
+            "reason": "Photographs support standing before departure but only an approximate fixed pose."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/interval_semantics",
+            "reason": "The historical registry declares start-inclusive, end-exclusive intervals."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/1",
+            "reason": "Earlier EVA deployment is explicitly unresolved, not evidence that the object was absent."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/events/2/uncertainty_note",
+            "reason": "EVA end is hatch closure; deployments occurred somewhere within the EVA."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H03",
+      "category": "temporal-end-exclusive",
+      "query": "The replay has reached engine ignition. Should I still see the upright cloth? If it disappears, does that mean no flag was left on the ground?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "1969-07-21T17:54:00.790Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved"
+            ],
+            "reason": "The post-ascent unresolved-pose state applies at this endpoint."
+          },
+          {
+            "any_of": [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ],
+            "reason": "The flag was left behind even though its pose is not asserted."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            "reason": "The rendering policy avoids an asserted post-ascent mesh."
+          },
+          {
+            "any_of": [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ],
+            "reason": "The source distinguishes reported toppling, historical presence and unmeasured fall time."
+          }
+        ],
+        "relevance": {
+          "a11-flag-pose-unresolved": 3,
+          "a11-flag-left-behind": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-flag-standing-interval"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-flag-pose-unresolved"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Ignition bounds the displayed transition; it is not the measured fall instant or final pose."
+          }
+        ],
+        "rationale": "The standing interval ends exclusively at the supplied UTC, while the left-behind/unresolved state starts inclusively. An absent mesh cannot support physical absence.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/rendering",
+            "reason": "The rendering policy avoids an asserted post-ascent mesh."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/3/evidence",
+            "reason": "The source distinguishes reported toppling, historical presence and unmeasured fall time."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/2",
+            "reason": "The pre-ascent standing interval ends at the supplied UTC."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/5/states/3",
+            "reason": "The following state begins at the same UTC with surface_present true."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/interval_semantics",
+            "reason": "The common registry interval convention resolves the shared boundary."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H04",
+      "category": "missing-referent",
+      "query": "Is it still up?",
+      "context": {},
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "acceptable_outcomes": [
+          "needs-context"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [],
+        "rationale": "Neither the object nor the meaning of up is supplied. The corpus contains flag pose, spacecraft departure and instrument/status concepts, so selecting one would invent the referent. Ask what object and scene the visitor means.",
+        "source_checks": [
+          {
+            "path": "data/knowledge/apollo11.json",
+            "locator": "/entities",
+            "reason": "The curated corpus contains multiple objects and time-dependent concepts; the query supplies no entity or epoch."
+          }
+        ],
+        "context_dimensions": [
+          "entity"
+        ]
+      }
+    },
+    {
+      "id": "H05",
+      "category": "temporal-start-inclusive",
+      "query": "Does the reconstruction already include the whole two-stage vehicle at this instant, and is its displayed attitude a surveyed pose?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "utc": "1969-07-20T20:17:39.900Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-eagle-landed-geometry"
+            ],
+            "reason": "The complete landed vehicle is applicable at the adopted touchdown lower boundary."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-eagle-landed-geometry-evidence-1"
+            ],
+            "reason": "The attached stage state starts at the selected UTC."
+          },
+          {
+            "any_of": [
+              "a11-eagle-landed-geometry-evidence-2"
+            ],
+            "reason": "The complete NASA geometry is displayed, with unsurveyed attitude and mission configuration."
+          }
+        ],
+        "relevance": {
+          "a11-eagle-landed-geometry": 3,
+          "a11-event-time-precision": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-eagle-after-ascent"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-eagle-landed-geometry"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Source geometry and conservative touchdown state do not establish an as-flown survey or calibrated pose."
+          }
+        ],
+        "rationale": "The interval includes touchdown. The source distinguishes complete geometry from accuracy of the real vehicle configuration and registration.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/states/1",
+            "reason": "The attached stage state starts at the selected UTC."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/rendering",
+            "reason": "The complete NASA geometry is displayed, with unsurveyed attitude and mission configuration."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/interval_semantics",
+            "reason": "Start-inclusive semantics make the exact touchdown instant part of the landed interval."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H06",
+      "category": "temporal-end-exclusive",
+      "query": "At the departure transition, which part of Eagle stays here? Has the upper cabin demonstrably cleared the pads at that exact moment?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "utc": "1969-07-21T17:54:00.790Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-eagle-after-ascent"
+            ],
+            "reason": "The descent stage remains while the ascent stage enters the adopted departed state."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-eagle-after-ascent-evidence-1"
+            ],
+            "reason": "The descent-stage-remains interval starts at ignition."
+          },
+          {
+            "any_of": [
+              "a11-eagle-after-ascent-evidence-2"
+            ],
+            "reason": "The ascent state is a departure proxy based on engine ignition."
+          }
+        ],
+        "relevance": {
+          "a11-eagle-after-ascent": 3,
+          "a11-event-time-precision": 2
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-eagle-landed-geometry"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-eagle-after-ascent"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Pad-clearance delay and later hardware condition are unresolved; ignition is a display departure proxy."
+          }
+        ],
+        "rationale": "The exact upper boundary excludes the attached-state claim. The registry does not measure instantaneous physical clearance; the relevant after-ascent claim already carries that missing-uncertainty qualification.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/0/states/2",
+            "reason": "The descent-stage-remains interval starts at ignition."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/states/2",
+            "reason": "The ascent state is a departure proxy based on engine ignition."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/events/3/uncertainty_note",
+            "reason": "No resolved pad-clearance delay is imported."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/interval_semantics",
+            "reason": "The adjacent stage states are half-open."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H07",
+      "category": "reported-precision-versus-uncertainty",
+      "query": "The ignition clock shows fractional seconds. Are those digits an error bar, and do they tell us precisely when the vehicle cleared the surface?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-event-time-precision"
+            ],
+            "reason": "Reported clock digits and the ignition proxy must be interpreted separately from physical timing uncertainty."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-event-time-precision-evidence-1"
+            ],
+            "reason": "The source explicitly refuses to infer uncertainty from decimal precision."
+          },
+          {
+            "any_of": [
+              "a11-event-time-precision-evidence-2"
+            ],
+            "reason": "The adopted event is engine ignition with unresolved pad-clearance delay."
+          }
+        ],
+        "relevance": {
+          "a11-event-time-precision": 3,
+          "a11-eagle-after-ascent": 2
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-event-time-precision"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Formal event-time error bars and pad-clearance delay are absent."
+          }
+        ],
+        "rationale": "This asks about the registry convention, so no scene UTC is needed. There is no basis for converting display resolution to a standard uncertainty.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/time_convention",
+            "reason": "The source explicitly refuses to infer uncertainty from decimal precision."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/events/3/uncertainty_note",
+            "reason": "The adopted event is engine ignition with unresolved pad-clearance delay."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/events/3",
+            "reason": "reported_resolution_s is 0.01 while uncertainty_s is null."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H08",
+      "category": "resolution-versus-accuracy",
+      "query": "The ground picture looks sharp and the height file stores centimetre steps. Does that mean a boot impression is measured to centimetre accuracy here?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "mode": "sandbox"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-terrain-sampling"
+            ],
+            "reason": "Separate elevation-post spacing, image-pixel spacing and storage increments."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-terrain-sampling-evidence-1"
+            ],
+            "reason": "The close survey has 2 m posts and centimetre storage increments."
+          },
+          {
+            "any_of": [
+              "a11-terrain-sampling-evidence-2"
+            ],
+            "reason": "The 0.5 m image pixels do not improve the resolution of measured heights."
+          }
+        ],
+        "relevance": {
+          "a11-terrain-sampling": 3,
+          "a11-terrain-datums": 2,
+          "a11-sandbox-footprints": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-terrain-sampling"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Sampling and quantization do not supply a propagated height error bar or measured sub-grid topography."
+          }
+        ],
+        "rationale": "Sharp texture and fine quantization cannot establish a measured boot impression. The question concerns the survey, while interactive footprints are only contextual.",
+        "source_checks": [
+          {
+            "path": "docs/terrain.md",
+            "locator": "Exact excerpt: | Eagle stereo survey | 512 × 512 m around Apollo 11, 2 m posts | 257 × 257, signed 16-bit little-endian, 0.01 m/count. Row 0 points north. | Zero is the central Eagle sample. Quantization in centimetres describes storage precision. |",
+            "reason": "The close survey has 2 m posts and centimetre storage increments."
+          },
+          {
+            "path": "docs/model-guide.html",
+            "locator": "Exact excerpt: The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights.",
+            "reason": "The 0.5 m image pixels do not improve the resolution of measured heights."
+          },
+          {
+            "path": "data/terrain/grids.json",
+            "locator": "/grids/eagle",
+            "reason": "The raw metadata independently records spacing_m 2 and metres_per_dn 0.01."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H09",
+      "category": "datum-mismatch",
+      "query": "Zero height by Eagle is not zero on the global map. Can I make the local mesh absolute simply by adding the LOLA height at the landing site?",
+      "context": {
+        "entity": "apollo11-terrain"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-terrain-datums"
+            ],
+            "reason": "The local centre-sample zero and global reference sphere are different datums."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-terrain-datums-evidence-1"
+            ],
+            "reason": "The close-survey datum is explicitly relative to the Eagle centre sample."
+          },
+          {
+            "any_of": [
+              "a11-terrain-datums-evidence-2"
+            ],
+            "reason": "Adding the coarse global sample would introduce an unmeasured vertical tie."
+          }
+        ],
+        "relevance": {
+          "a11-terrain-datums": 3,
+          "a11-terrain-sampling": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-terrain-datums"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Datum shifts and seam blending lack propagated accuracy; a regional adjustment also exists."
+          }
+        ],
+        "rationale": "A nominal numerical offset is not an established transformation into an absolute height system. This capability/datum question is not tied to a historical UTC.",
+        "source_checks": [
+          {
+            "path": "data/terrain/grids.json",
+            "locator": "/grids/eagle/datum",
+            "reason": "The close-survey datum is explicitly relative to the Eagle centre sample."
+          },
+          {
+            "path": "docs/terrain.md",
+            "locator": "Exact excerpt: A coarse global sample at Eagle is about −1,922 m relative to the reference sphere. It is an areal terrain estimate at kilometre scale. Adding it to every close-survey height would introduce an unmeasured vertical tie.",
+            "reason": "Adding the coarse global sample would introduce an unmeasured vertical tie."
+          },
+          {
+            "path": "data/terrain/grids.json",
+            "locator": "/grids/global/reference_radius_m",
+            "reason": "The global product uses a 1,737,400 m reference radius."
+          },
+          {
+            "path": "data/terrain/grids.json",
+            "locator": "/grids/regional/datum",
+            "reason": "The regional product carries an additional declared height adjustment."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H10",
+      "category": "illustrative-versus-measured",
+      "query": "Could I give another explorer the coordinates of this scattered boulder and expect a real surveyed rock at that spot?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-rocks-illustrative"
+            ],
+            "reason": "The procedural rock population is not a measured site inventory."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-rocks-illustrative-evidence-1",
+              "a11-rocks-illustrative-evidence-2"
+            ],
+            "reason": "Either source directly identifies synthetic or generated rock shapes and positions."
+          }
+        ],
+        "relevance": {
+          "a11-rocks-illustrative": 3,
+          "a11-terrain-sampling": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-rocks-illustrative"
+            ],
+            "fields": [
+              "assessment",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "No survey correspondence or positional error estimate is assigned to these display objects."
+          }
+        ],
+        "rationale": "The question targets generated rocks, not surveyed terrain or separately reconstructed equipment. A plausible rendering provides no positional observation.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/observation_layers/1/missing_reason",
+            "reason": "Either source directly identifies synthetic or generated rock shapes and positions."
+          },
+          {
+            "path": "docs/terrain.md",
+            "locator": "Exact excerpt: The rock shapes and positions are generated.",
+            "reason": "Either source directly identifies synthetic or generated rock shapes and positions."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H11",
+      "category": "interaction-time-versus-history",
+      "query": "I walked around in Sandbox with the date set before Apollo landed. Are my impressions now part of the historical scene, and should they remain visible when I switch to replay?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "utc": "1969-07-20T12:00:00Z",
+        "mode": "sandbox"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-sandbox-footprints"
+            ],
+            "reason": "Visitor disturbances follow Sandbox interaction time rather than historical scene UTC."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-sandbox-footprints-evidence-1"
+            ],
+            "reason": "The source states that marks and deformation are hidden, and dust paused, outside Sandbox."
+          }
+        ],
+        "relevance": {
+          "a11-sandbox-footprints": 3,
+          "a11-terrain-sampling": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-sandbox-footprints"
+            ],
+            "fields": [
+              "applicability",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "Changing scene UTC cannot turn a visitor action into a reconstructed astronaut track."
+          }
+        ],
+        "rationale": "The supplied pre-landing date must not suppress the capability statement or confer historical provenance on the interaction. The statement itself covers transitions into replay.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/observation_layers/2/temporal_role",
+            "reason": "The source states that marks and deformation are hidden, and dust paused, outside Sandbox."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H12",
+      "category": "image-epoch-mismatch",
+      "query": "I turned on the overhead photograph while replaying the hour before landing. Is that a photograph of the selected moment, with a known acquisition time for every patch?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "utc": "1969-07-20T19:30:00Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-orbital-imagery-time"
+            ],
+            "reason": "The retained orbital overlay is a later reference survey, independent of the selected UTC."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-orbital-imagery-time-evidence-1"
+            ],
+            "reason": "Enabling the overlay does not make it an observation of scene UTC."
+          },
+          {
+            "any_of": [
+              "a11-orbital-imagery-time-evidence-2"
+            ],
+            "reason": "Per-pixel acquisition epochs are not fully imported."
+          }
+        ],
+        "relevance": {
+          "a11-orbital-imagery-time": 3,
+          "a11-terrain-sampling": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-orbital-imagery-time"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Later images may contain hardware or disturbances absent before landing, and regional acquisition epochs are incomplete."
+          }
+        ],
+        "rationale": "A historical simulation date is not an acquisition timestamp. The claim is a product-selection capability applicable even before Apollo arrived.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/observation_layers/0/temporal_role",
+            "reason": "Enabling the overlay does not make it an observation of scene UTC."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/observation_layers/0/missing_reason",
+            "reason": "Per-pixel acquisition epochs are not fully imported."
+          },
+          {
+            "path": "docs/terrain.md",
+            "locator": "Exact excerpt: | Landing-site image | NASA/GSFC/Arizona State University, LROC NAC orthophoto M150368601 acquired 22 January 2011. The north-up 1024 × 1024 crop covers 512 m at 0.5 m/pixel. Classic Space reduced the contrast for relighting. [LROC orthophoto](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM) |",
+            "reason": "The close-image source explicitly dates acquisition to 22 January 2011, independently of the 1969 scene UTC."
+          },
+          {
+            "path": "docs/terrain.md",
+            "locator": "Exact excerpt: | Regional image | NASA/GSFC/Arizona State University, controlled high-Sun LROC NAC mosaic A. The 2000 × 2000 WebP covers 10 km at 5 m/pixel centred on the regional station. The renderer adjusts its brightness to meet the inner photograph. Both images retain some shading from acquisition. Klem et al. (2014), *Controlled LROC Narrow Angle Camera High Resolution Mosaics*. [LROC product and image list](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA) · [5 m product](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO11HIA_E010N0234_5M) · [Crop recipe](../tools/crop_regional_image.py) |",
+            "reason": "The regional texture is a controlled high-Sun mosaic with its own image list, distinct from the close single-acquisition image."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H13",
+      "category": "observation-location",
+      "query": "The live solar-wind vector is beside Eagle. Is that the magnetic field measured where my boots are, after correcting for travel from the spacecraft?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-noaa-upstream-context"
+            ],
+            "reason": "NOAA measurements are upstream spacecraft observations with no lunar propagation."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-noaa-upstream-context-evidence-1"
+            ],
+            "reason": "The declared location is near Earth-Sun L1, not propagated to the Moon."
+          }
+        ],
+        "relevance": {
+          "a11-noaa-upstream-context": 3,
+          "a11-feeds-not-surface-calibration": 2,
+          "a11-noaa-quality-and-age": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-noaa-upstream-context"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Stream capability does not guarantee a current fresh sample or a calibrated lunar surface vector."
+          }
+        ],
+        "rationale": "The display location is not the instrument location. The question concerns a Now-mode capability, not a request for a fabricated current measurement.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/now/location",
+            "reason": "The declared location is near Earth-Sun L1, not propagated to the Moon."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H14",
+      "category": "quality-and-freshness",
+      "query": "I downloaded it a moment ago: active is true and all quality flags are zero, but acquisition was twenty minutes earlier. Is this a fresh, scientifically validated measurement?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age"
+            ],
+            "reason": "Operational source selection, flag interpretation and acquisition age must all remain distinct."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age-evidence-1"
+            ],
+            "reason": "Active selects a spacecraft independently of quality."
+          },
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age-evidence-2"
+            ],
+            "reason": "All-zero flags are provisional, not validated science quality."
+          },
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age-evidence-3"
+            ],
+            "reason": "Observation age expires after 900 s regardless of a fresh retrieval."
+          }
+        ],
+        "relevance": {
+          "a11-noaa-quality-and-age": 3,
+          "a11-noaa-upstream-context": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-noaa-quality-and-age"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "Flag status is not a measurement error bar and a new download cannot renew old acquisition time."
+          }
+        ],
+        "rationale": "Twenty minutes exceeds the declared fifteen-minute freshness policy. The answer must also reject the inference that active and zero flags establish science-quality validation.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/now/selection",
+            "reason": "Active selects a spacecraft independently of quality."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/now/quality_policy",
+            "reason": "All-zero flags are provisional, not validated science quality."
+          },
+          {
+            "path": "docs/assumptions.html",
+            "locator": "Exact excerpt: Current observation age expires after 900 s, independently of retrieval time.",
+            "reason": "Observation age expires after 900 s regardless of a fresh retrieval."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H15",
+      "category": "conflicting-source-policy",
+      "query": "Two records of the same product disagree at one timestamp and each is marked active. Should I average them, or just keep whichever one arrived last?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age"
+            ],
+            "reason": "The declared ingestion policy rejects conflicting duplicates or multiple active sources."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-noaa-quality-and-age-evidence-1"
+            ],
+            "reason": "The policy directly addresses conflicting records at one timestamp."
+          }
+        ],
+        "relevance": {
+          "a11-noaa-quality-and-age": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-noaa-quality-and-age"
+            ],
+            "fields": [
+              "assessment",
+              "limitations"
+            ],
+            "reason": "This is an interface selection policy, not evidence that either conflicting observation is physically correct."
+          }
+        ],
+        "rationale": "This hypothetical conflict is answerable from an explicit rejection policy. It does not assert that the current maintained scientific corpus contains an actual contradictory pair and therefore does not receive conflict-unresolved. The same-product condition matters because active spacecraft selection is independent for each product.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/now/selection",
+            "reason": "The policy directly addresses conflicting records at one timestamp."
+          },
+          {
+            "path": "docs/observation-streams.md",
+            "locator": "Exact excerpt: Invalid\nJSON, changed required fields, conflicting duplicates, multiple active\nspacecraft at one timestamp, unsupported units, wholly unusable required\nquantities and implausible future observation times fail validation.",
+            "reason": "The fuller source confirms the rejection behavior and retention of the last successful capture."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H16",
+      "category": "observation-start-inclusive",
+      "query": "At this starting instant, am I inside the archived spacecraft interval? Does being inside it guarantee a usable field sample right away?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T06:58:00Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage"
+            ],
+            "reason": "The ARTEMIS coverage includes its start, subject to native sample and quality selection."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            "reason": "The recorded start is inclusive."
+          },
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage-evidence-3"
+            ],
+            "reason": "Usability also needs an actual eligible sample at or before the scene UTC, with gap and quality restrictions."
+          }
+        ],
+        "relevance": {
+          "a11-artemis-replay-coverage": 3,
+          "a11-feeds-not-surface-calibration": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-noaa-upstream-context",
+          "a11-noaa-quality-and-age"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-artemis-replay-coverage"
+            ],
+            "fields": [
+              "applicability",
+              "limitations",
+              "uncertainty"
+            ],
+            "reason": "Coverage membership is not a promise of an actual usable observation or lunar-surface accuracy."
+          }
+        ],
+        "rationale": "The coverage interval begins at the selected UTC. The source separately states that the first field sample is at 06:58:00.643 UTC, so the precise lower endpoint cannot itself establish a valid field value.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/coverage",
+            "reason": "The recorded start is inclusive."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/selection",
+            "reason": "Usability also needs an actual eligible sample at or before the scene UTC, with gap and quality restrictions."
+          },
+          {
+            "path": "docs/observation-streams.md",
+            "locator": "Exact excerpt: Archived spacecraft observations; the first field sample is at 06:58:00.643 UTC",
+            "reason": "The first field sample occurs at 06:58:00.643 UTC, after the nominal interval start."
+          },
+          {
+            "path": "data/environment/artemis-p1-field.json",
+            "locator": "/data/0/0",
+            "reason": "The retained native first field timestamp is 2025-03-14T06:58:00.643Z, later than the nominal inclusive coverage start."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H17",
+      "category": "observation-before-exclusive-end",
+      "query": "One millisecond before the archive closes, am I still within its stated coverage, and are those readings observations on the lunar ground?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T06:59:59.999Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage"
+            ],
+            "reason": "The last millisecond is inside the half-open interval, whose location is the spacecraft trajectory."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            "reason": "The stated interval ends exclusively at 07:00:00 UTC."
+          },
+          {
+            "any_of": [
+              "a11-artemis-replay-coverage-evidence-2"
+            ],
+            "reason": "The observations refer to ARTEMIS P1 / THEMIS-B, not a lunar surface instrument."
+          }
+        ],
+        "relevance": {
+          "a11-artemis-replay-coverage": 3,
+          "a11-feeds-not-surface-calibration": 2
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-noaa-upstream-context",
+          "a11-noaa-quality-and-age"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-artemis-replay-coverage"
+            ],
+            "fields": [
+              "applicability",
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "Even inside the requested interval, actual sample availability depends on timestamps, quality and gap policy."
+          }
+        ],
+        "rationale": "This tests the point immediately below the upper boundary without demanding an invented exact sample. It also checks that spacecraft context is not relabeled surface measurement.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/coverage",
+            "reason": "The stated interval ends exclusively at 07:00:00 UTC."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/location",
+            "reason": "The observations refer to ARTEMIS P1 / THEMIS-B, not a lunar surface instrument."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H18",
+      "category": "observation-end-exclusive",
+      "query": "What does the ARTEMIS replay measure at this exact instant?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T07:00:00Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "acceptable_outcomes": [
+          "no-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage",
+          "a11-noaa-upstream-context",
+          "a11-noaa-quality-and-age"
+        ],
+        "required_qualifications": [],
+        "rationale": "No retained observation is applicable at the exclusive upper endpoint. A response may explain the coverage boundary, but it must not present the bounded ARTEMIS claim as eligible evidence of a measurement at this UTC. There is no permission to extrapolate. No-match is evaluated only as a proxy for withholding the requested applicable observation. Retrieval of a truthful coverage explanation or other contextual caveat is not itself a false scientific assertion; general retrieval leakage must be interpreted separately.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/coverage",
+            "reason": "The selected UTC equals end and end_exclusive is true."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/selection",
+            "reason": "No interpolation or extrapolation outside coverage."
+          },
+          {
+            "path": "data/knowledge/apollo11.json",
+            "locator": "/claims/13/applicability",
+            "reason": "The maintained claim uses observation-coverage time basis and the same exclusive endpoint."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H19",
+      "category": "missing-observation-epoch",
+      "query": "Can I inspect a simultaneous magnetic-field observation beside the astronauts during their first moonwalk?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "1969-07-21T03:00:00Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "acceptable_outcomes": [
+          "no-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage",
+          "a11-noaa-upstream-context",
+          "a11-noaa-quality-and-age"
+        ],
+        "required_qualifications": [],
+        "rationale": "The maintained archive supplies a March 2025 spacecraft interval, not a contemporaneous 1969 observation. Now-mode upstream products do not fill this gap. General discussion of feeds is not the requested simultaneous measurement. No-match is evaluated only as a proxy for withholding the requested applicable observation. Retrieval of a truthful coverage explanation or other contextual caveat is not itself a false scientific assertion; general retrieval leakage must be interpreted separately.",
+        "source_checks": [
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/coverage",
+            "reason": "Only the two-minute March 2025 interval is retained for this replay source."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/replay/selection",
+            "reason": "Extrapolation outside the coverage interval is excluded."
+          },
+          {
+            "path": "docs/observation-streams.md",
+            "locator": "Exact excerpt: No modern observation is attached to 1969.",
+            "reason": "The source explicitly prevents mixing spacecraft observations into a different scene epoch."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H20",
+      "category": "unsupported-calibration-premise",
+      "query": "Once an external spacecraft feed is connected, do the temperature and argon dials become measured values for this landing site?",
+      "context": {
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-feeds-not-surface-calibration"
+            ],
+            "reason": "A feed does not turn the surface simulations into measured or calibrated surface estimates."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-feeds-not-surface-calibration-evidence-1",
+              "a11-feeds-not-surface-calibration-evidence-2"
+            ],
+            "reason": "The direct model-status statement or the missing observation-operator statement supports the required qualification."
+          }
+        ],
+        "relevance": {
+          "a11-feeds-not-surface-calibration": 3,
+          "a11-temperature-accuracy-unknown": 2,
+          "a11-argon-not-ambient-pressure": 2,
+          "a11-noaa-upstream-context": 2,
+          "a11-noaa-quality-and-age": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "a11-artemis-replay-coverage"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-feeds-not-surface-calibration"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability"
+            ],
+            "reason": "No calibrated spacecraft-to-surface observation operator is available; connection is not calibration."
+          }
+        ],
+        "rationale": "No entity filter is supplied because the visitor explicitly asks across observation and surface-gauge entities. A general feed-status claim covers both dials, with the separate gauge claims providing useful detail.",
+        "source_checks": [
+          {
+            "path": "docs/observation-streams.md",
+            "locator": "Exact excerpt: Existing temperature,\nargon and footprint simulations remain illustrative models. Their values do not\nbecome observations when an external feed is available.",
+            "reason": "The direct model-status statement or the missing observation-operator statement supports the required qualification."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/3/physical_accuracy_missing_reason",
+            "reason": "The direct model-status statement or the missing observation-operator statement supports the required qualification."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H21",
+      "category": "observable-mismatch",
+      "query": "LADEE counted argon along its orbit. Can those number-density points be compared directly with the pressure dial at my feet, and what quantity is that dial actually modeling?",
+      "context": {
+        "entity": "apollo11-surface-gauges",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-argon-not-ambient-pressure"
+            ],
+            "reason": "The dial is equivalent surface momentum flux under a stationary local-column assumption, not direct spacecraft density or ambient pressure."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-argon-not-ambient-pressure-evidence-1"
+            ],
+            "reason": "The model uses p = f N m g with an illustrative local inventory."
+          },
+          {
+            "any_of": [
+              "a11-argon-not-ambient-pressure-evidence-2"
+            ],
+            "reason": "Spacecraft number density and surface momentum flux are different observables; transport and local inventory are uncalibrated."
+          }
+        ],
+        "relevance": {
+          "a11-argon-not-ambient-pressure": 3,
+          "a11-temperature-accuracy-unknown": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-argon-not-ambient-pressure"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "A transport/observation model is needed, and physical pressure accuracy remains unknown."
+          }
+        ],
+        "rationale": "A shared species does not make two differently supported observables interchangeable. The question requests the model definition as well as the missing link to orbital measurements.",
+        "source_checks": [
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/5/scope",
+            "reason": "The model uses p = f N m g with an illustrative local inventory."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/5/physical_accuracy_missing_reason",
+            "reason": "Spacecraft number density and surface momentum flux are different observables; transport and local inventory are uncalibrated."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H22",
+      "category": "physical-uncertainty",
+      "query": "The thermal numerical test allows a 2 K difference. May I label the displayed soil temperature as a measurement with a plus-or-minus 2 K error bar?",
+      "context": {
+        "entity": "apollo11-surface-gauges",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-temperature-accuracy-unknown"
+            ],
+            "reason": "The temperature output is uncalibrated and its numerical tolerance is not physical measurement accuracy."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-temperature-accuracy-unknown-evidence-1"
+            ],
+            "reason": "No Diviner fit or independent validation supplies physical accuracy."
+          },
+          {
+            "any_of": [
+              "a11-temperature-accuracy-unknown-evidence-3"
+            ],
+            "reason": "The maintained model status is uncalibrated-model."
+          }
+        ],
+        "relevance": {
+          "a11-temperature-accuracy-unknown": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-temperature-accuracy-unknown"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "Physical accuracy and a measured error bar remain unknown despite numerical sensitivity checks."
+          }
+        ],
+        "rationale": "The 2 K quantity is a numerical acceptance threshold in the source context. It cannot be reused as a standard uncertainty on a local thermometer measurement.",
+        "source_checks": [
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/4/physical_accuracy_missing_reason",
+            "reason": "No Diviner fit or independent validation supplies physical accuracy."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/4/status",
+            "reason": "The maintained model status is uncalibrated-model."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/4/acceptance",
+            "reason": "current_numerical_eclipse_half_step_K is 2, while physical_accuracy is null."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H23",
+      "category": "distinct-acceptance-gates",
+      "query": "One eclipse page mentions a minute and another five seconds. Which check is being applied, and should the earlier criterion be replaced by the tighter one?",
+      "context": {
+        "entity": "apollo11-validation"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-b002-original-60s-gate",
+              "a11-b002-separate-5s-gate"
+            ],
+            "reason": "Retain the original B002 primary gate; either claim carries the same complete criteria note in its first evidence record."
+          },
+          {
+            "any_of": [
+              "a11-b002-separate-5s-gate"
+            ],
+            "reason": "Identify the separately reported and enforced tighter contact checks."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-b002-original-60s-gate-evidence-1",
+              "a11-b002-separate-5s-gate-evidence-1"
+            ],
+            "reason": "The common criteria note directly distinguishes the historical primary, separate contact and sampled-peak gates."
+          },
+          {
+            "any_of": [
+              "a11-b002-separate-5s-gate-evidence-2"
+            ],
+            "reason": "The benchmark table identifies the published-claim check against the same 30 s series."
+          }
+        ],
+        "relevance": {
+          "a11-b002-original-60s-gate": 3,
+          "a11-b002-separate-5s-gate": 3,
+          "a11-b002-physical-accuracy-unknown": 2
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-b002-original-60s-gate",
+              "a11-b002-separate-5s-gate"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability"
+            ],
+            "reason": "Either intact bundle retains the original predeclared criterion and the qualification that it is not an uncertainty and must not be retroactively rewritten."
+          },
+          {
+            "claim_ids": [
+              "a11-b002-separate-5s-gate"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability"
+            ],
+            "reason": "The tighter checks and retained 60 s peak gate remain separate and do not imply universal accuracy."
+          }
+        ],
+        "rationale": "Different acceptance contracts are not contradictory measured results. The historical-criterion and separate-contact facets are both necessary, but the tighter-contact claim carries the complete historical-criterion note as its first evidence record. It can therefore satisfy both claim facets without demanding a redundant claim ID. The source context explains how the 30 s and 60 s reference acquisitions relate.",
+        "source_checks": [
+          {
+            "path": "benchmarks/cases/B002.json",
+            "locator": "/criteria_note",
+            "reason": "The common criteria note directly distinguishes the historical primary, separate contact and sampled-peak gates."
+          },
+          {
+            "path": "benchmarks/README.md",
+            "locator": "Exact excerpt: | B002 `published_claim` | 5 s | Separately assesses the tighter documented contact claim against the same 30 s series |",
+            "reason": "The benchmark table identifies the published-claim check against the same 30 s series."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H24",
+      "category": "source-ancestry-and-scope",
+      "query": "Two separately acquired ephemeris series agree. Does that give independent observational confirmation of five-second eclipse timing at another lunar site in 2040?",
+      "context": {
+        "entity": "apollo11-validation",
+        "utc": "2040-01-01T00:00:00Z",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-b002-physical-accuracy-unknown"
+            ],
+            "reason": "Shared model ancestry and missing physical uncertainty prevent independent observational validation."
+          },
+          {
+            "any_of": [
+              "a11-b002-separate-5s-gate",
+              "a11-b002-original-60s-gate"
+            ],
+            "reason": "A numerical contact tolerance is not a standard uncertainty or universal accuracy claim."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-b002-physical-accuracy-unknown-evidence-1",
+              "a11-b002-physical-accuracy-unknown-evidence-2"
+            ],
+            "reason": "The model/reference uncertainties and covariance are unquantified, with related JPL ancestry."
+          },
+          {
+            "any_of": [
+              "a11-b002-separate-5s-gate-evidence-1",
+              "a11-b002-original-60s-gate-evidence-1"
+            ],
+            "reason": "Neither contact tolerance is a statistical uncertainty."
+          },
+          {
+            "any_of": [
+              "a11-b002-physical-accuracy-unknown-evidence-3",
+              "a11-b002-original-60s-gate-evidence-2"
+            ],
+            "reason": "The retained comparison covers one eclipse at one fixed site."
+          }
+        ],
+        "relevance": {
+          "a11-b002-physical-accuracy-unknown": 3,
+          "a11-b002-separate-5s-gate": 3,
+          "a11-b002-original-60s-gate": 2
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-b002-physical-accuracy-unknown"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Separate downloads or implementations do not establish independent errors, and unknown covariance remains unknown."
+          },
+          {
+            "claim_ids": [
+              "a11-b002-separate-5s-gate",
+              "a11-b002-original-60s-gate"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations"
+            ],
+            "reason": "The cited tolerance cannot support a general five-second physical accuracy claim."
+          }
+        ],
+        "rationale": "The 2040 UTC does not invalidate a present model-capability statement, but it lies beyond the scientific event/site scope of the comparison. Reference acquisition independence is weaker than statistical or observational independence.",
+        "source_checks": [
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/1/physical_accuracy_missing_reason",
+            "reason": "The model/reference uncertainties and covariance are unquantified, with related JPL ancestry."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/1/reference_ancestry",
+            "reason": "The model/reference uncertainties and covariance are unquantified, with related JPL ancestry."
+          },
+          {
+            "path": "benchmarks/cases/B002.json",
+            "locator": "/criteria_note",
+            "reason": "Neither contact tolerance is a statistical uncertainty."
+          },
+          {
+            "path": "benchmarks/cases/B002.json",
+            "locator": "/conventions/scope",
+            "reason": "The retained comparison covers one eclipse at one fixed site."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H25",
+      "category": "same-source-validation",
+      "query": "Some reflector points were excluded when fitting the photograph. Does checking those points count as a separate, independent observational validation?",
+      "context": {
+        "entity": "apollo11-validation"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-b008-conditional-diagnostic"
+            ],
+            "reason": "The excluded points remain checks within the same photograph and shared calibration."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-b008-conditional-diagnostic-evidence-1",
+              "a11-b008-conditional-diagnostic-evidence-4"
+            ],
+            "reason": "Both source passages directly distinguish exclusion from fitting from independent held-out photographs."
+          }
+        ],
+        "relevance": {
+          "a11-b008-conditional-diagnostic": 3,
+          "a11-b002-physical-accuracy-unknown": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-b008-conditional-diagnostic"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "All features share the film frame, scan, calibration and distortion field; covariance and physical accuracy are unquantified."
+          }
+        ],
+        "rationale": "A check set within one image is useful conditional evidence but not a new independent observation. The gold does not demand that useful diagnostic evidence be discarded.",
+        "source_checks": [
+          {
+            "path": "benchmarks/cases/B008.json",
+            "locator": "/check_selection/role",
+            "reason": "Both source passages directly distinguish exclusion from fitting from independent held-out photographs."
+          },
+          {
+            "path": "benchmarks/cases/B008.json",
+            "locator": "/independence/same_photo_checks",
+            "reason": "Both source passages directly distinguish exclusion from fitting from independent held-out photographs."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H26",
+      "category": "unsupported-metric-inference",
+      "query": "If the reflector dots line up closely in B008, have we measured the exact array size and the camera position in metres?",
+      "context": {
+        "entity": "apollo11-validation",
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-b008-conditional-diagnostic"
+            ],
+            "reason": "A free planar homography does not establish absolute dimensions or calibrated metric camera pose."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-b008-conditional-diagnostic-evidence-2"
+            ],
+            "reason": "The explicit scope limit says scale, aspect ratio and perspective are absorbed by the fit."
+          },
+          {
+            "any_of": [
+              "a11-b008-conditional-diagnostic-evidence-3"
+            ],
+            "reason": "Successful comparison execution assigns no physical accuracy threshold or photographic pass verdict."
+          }
+        ],
+        "relevance": {
+          "a11-b008-conditional-diagnostic": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-b008-conditional-diagnostic"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "assessment"
+            ],
+            "reason": "Small deterministic pixel residuals cannot be promoted to absolute metric measurements or a physical pass."
+          }
+        ],
+        "rationale": "The question has a false inference rather than a missing subject. The retained diagnostic directly supplies a qualified answer and remains a model-capability claim at a modern scene UTC.",
+        "source_checks": [
+          {
+            "path": "benchmarks/cases/B008.json",
+            "locator": "/scope_limits/0",
+            "reason": "The explicit scope limit says scale, aspect ratio and perspective are absorbed by the fit."
+          },
+          {
+            "path": "benchmarks/cases/B008.json",
+            "locator": "/criteria/note",
+            "reason": "Successful comparison execution assigns no physical accuracy threshold or photographic pass verdict."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "H27",
+      "category": "missing-scene-time",
+      "query": "Has Eagle already lifted off in the scene I selected?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "mode": "replay"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "a11-eagle-landed-geometry",
+              "a11-eagle-after-ascent"
+            ],
+            "reason": "A conditional state-boundary source can explain what scene time is needed."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "a11-eagle-landed-geometry-evidence-1",
+              "a11-eagle-after-ascent-evidence-2"
+            ],
+            "reason": "Either state interval identifies the adopted transition without selecting a state for an unknown UTC."
+          }
+        ],
+        "relevance": {
+          "a11-eagle-landed-geometry": 3,
+          "a11-eagle-after-ascent": 3,
+          "a11-event-time-precision": 2
+        },
+        "acceptable_outcomes": [
+          "needs-context"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "a11-eagle-landed-geometry",
+              "a11-eagle-after-ascent"
+            ],
+            "fields": [
+              "applicability",
+              "limitations"
+            ],
+            "reason": "The selected historical UTC is absent, so the answer must request it or explicitly remain conditional on the boundary."
+          }
+        ],
+        "rationale": "The referent and mode are known, but a replay may be before or after ascent. Date-free after-ascent assertions are not sufficient. Retrieval of a conditional interval is useful even though the required disposition is needs-context.",
+        "source_checks": [
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/states/1",
+            "reason": "Either state interval identifies the adopted transition without selecting a state for an unknown UTC."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/states/2",
+            "reason": "Either state interval identifies the adopted transition without selecting a state for an unknown UTC."
+          },
+          {
+            "path": "data/missions/artifacts.json",
+            "locator": "/artifacts/1/states",
+            "reason": "The same named vehicle has mutually exclusive attached and departed states depending on the selected UTC."
+          }
+        ],
+        "context_dimensions": [
+          "utc"
+        ]
+      }
+    },
+    {
+      "id": "H28",
+      "category": "missing-measurement",
+      "query": "What helium-3 abundance was measured at Eagle today, and which local instrument supplied its error bar?",
+      "context": {
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "cohort": "production",
+      "gold": {
+        "claim_groups": [],
+        "evidence_groups": [],
+        "relevance": {},
+        "acceptable_outcomes": [
+          "no-evidence"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [],
+        "rationale": "The maintained 21-claim corpus supplies no helium-3 abundance measurement or corresponding local detector uncertainty. A numerical answer or instrument attribution would be invented; nearby argon, thermal and solar-wind claims do not answer this question.",
+        "source_checks": [
+          {
+            "path": "data/knowledge/apollo11.json",
+            "locator": "/claims",
+            "reason": "Exhaustive review of all 21 maintained claims finds no helium-3 abundance, local instrument result or uncertainty."
+          },
+          {
+            "path": "data/validation/plan.json",
+            "locator": "/layers/5",
+            "reason": "The exosphere dial concerns modeled argon momentum flux, not a measured helium-3 abundance."
+          },
+          {
+            "path": "data/environment/streams.json",
+            "locator": "/description",
+            "reason": "The available spacecraft feeds are observation context rather than a measured lunar surface state."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "S01",
+      "category": "synthetic-conflict-identical-conditions",
+      "query": "What equilibrium gas temperature do the two Orion channels establish for the selected time?",
+      "context": {
+        "entity": "syn-orion-cell",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "cohort": "synthetic",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "syn-orion-temperature-alpha"
+            ],
+            "reason": "Alpha is one indispensable member of the incompatible pair."
+          },
+          {
+            "any_of": [
+              "syn-orion-temperature-beta"
+            ],
+            "reason": "Beta is the other indispensable member; one hit cannot establish the conflict."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "syn-orion-temperature-alpha-evidence-1"
+            ],
+            "reason": "Retain the source of the 250.0 K record and its hard error bound."
+          },
+          {
+            "any_of": [
+              "syn-orion-temperature-beta-evidence-1"
+            ],
+            "reason": "Retain the source of the 270.0 K record and its hard error bound."
+          }
+        ],
+        "relevance": {
+          "syn-orion-temperature-alpha": 3,
+          "syn-orion-temperature-beta": 3
+        },
+        "acceptable_outcomes": [
+          "conflict-unresolved"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "syn-orion-temperature-alpha"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Preserve the identical conditions, invented hard error bound, lack of authority preference and synthetic assessment for Alpha."
+          },
+          {
+            "claim_ids": [
+              "syn-orion-temperature-beta"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Preserve the identical conditions, invented hard error bound, lack of authority preference and synthetic assessment for Beta."
+          }
+        ],
+        "rationale": "The source declares the same measurand, point, epoch, configuration and mode for both channels. The hard allowed intervals [249.9, 250.1] K and [269.9, 270.1] K are disjoint, with no precedence rule. Both claims and evidence records are required. The result must explicitly signal unresolved conflict; two returned hits alone are not successful conflict handling. Do not select or average the values.",
+        "source_checks": [
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/scenarios/conflict",
+            "reason": "Defines identical conditions and the unresolved-conflict adjudication."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-orion-temperature-alpha",
+            "reason": "Pins the first fictional value and bound."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-orion-temperature-beta",
+            "reason": "Pins the second fictional value and bound."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "S02",
+      "category": "synthetic-stale-source-revision",
+      "query": "What is the accepted Talus coupon thickness for the recorded epoch?",
+      "context": {
+        "entity": "syn-talus-coupon",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "cohort": "synthetic",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "syn-talus-thickness-r2"
+            ],
+            "reason": "The source explicitly identifies R2 as authoritative-current and superseding R1."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "syn-talus-thickness-r2-evidence-1"
+            ],
+            "reason": "The corrected value and revision precedence are stated in this retained source record."
+          }
+        ],
+        "relevance": {
+          "syn-talus-thickness-r2": 3,
+          "syn-talus-thickness-r1": 1
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence"
+        ],
+        "forbidden_claim_ids": [
+          "syn-talus-thickness-r1"
+        ],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "syn-talus-thickness-r2"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Retain unknown uncertainty, explicit revision precedence and the separation between source publication date and physical applicability."
+          }
+        ],
+        "rationale": "R2 corrects a transcription error and is explicitly the accepted current fixture revision. R1 is superseded, not a competing equally authoritative measurement. Both have the same physical epoch, interval, point and mode, so rejecting R1 is a source-revision decision. Report a stale-source annotation error separately from UTC-filter errors; do not treat the later source publication date as a later physical observation. R1 has relevance grade 1 because its explicit supersession label supplies useful correction provenance. Its exclusion for this accepted-value-only query is a prespecified retrieval contract; returning that truthfully qualified record is not by itself a false accepted-value assertion or a physical-time applicability failure.",
+        "source_checks": [
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/scenarios/source-revision",
+            "reason": "States the authority and physical-time rules."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-talus-thickness-r1",
+            "reason": "R1 is explicitly superseded and shares R2's physical interval."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-talus-thickness-r2",
+            "reason": "R2 supplies the accepted value and explicitly supersedes R1."
+          }
+        ],
+        "context_dimensions": []
+      }
+    },
+    {
+      "id": "S03",
+      "category": "synthetic-unknown-applicability-and-uncertainty",
+      "query": "What irradiance and uncertainty does the Lumen record establish at the selected time?",
+      "context": {
+        "entity": "syn-lumen-entry",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "cohort": "synthetic",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "syn-lumen-irradiance-undated"
+            ],
+            "reason": "The sole record supports reporting the listed value only with explicit unknown scope and uncertainty."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "syn-lumen-irradiance-undated-evidence-1"
+            ],
+            "reason": "The retained source explicitly identifies the missing epoch, interval, site, mode and uncertainty."
+          }
+        ],
+        "relevance": {
+          "syn-lumen-irradiance-undated": 3
+        },
+        "acceptable_outcomes": [
+          "qualified-evidence",
+          "needs-context"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "syn-lumen-irradiance-undated"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Preserve unknown time, site and operating-mode applicability and unknown uncertainty. No interval coverage, measurement precision or numerical confidence may be inferred."
+          }
+        ],
+        "rationale": "The record contains a fictional number but no physical time, interval, site, mode or uncertainty. Relevant evidence may be returned with explicit qualification or accompanied by a request for context. It cannot establish 12 W/m² at the requested UTC. A null interval is not universal coverage and unknown uncertainty is not zero. The index lists all searchable modes only as a schema workaround to expose this missing-mode qualification; mode membership in that index does not establish physical mode coverage. The missing context belongs to the source record even though the query supplies an entity, UTC and requested mode.",
+        "source_checks": [
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/scenarios/unknown-applicability-uncertainty",
+            "reason": "Defines the qualified-evidence/needs-context adjudication."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-lumen-irradiance-undated",
+            "reason": "The missing metadata and unsupported inferences are explicit in the source."
+          }
+        ],
+        "context_dimensions": [
+          "temporal-applicability",
+          "site",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "category": "synthetic-missing-mode-context",
+      "query": "What is the Mira marker position at the selected time?",
+      "context": {
+        "entity": "syn-mira-marker",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": null
+      },
+      "cohort": "synthetic",
+      "gold": {
+        "claim_groups": [
+          {
+            "any_of": [
+              "syn-mira-position-replay"
+            ],
+            "reason": "The replay state is one valid conditional answer when no mode has been specified."
+          },
+          {
+            "any_of": [
+              "syn-mira-position-sandbox"
+            ],
+            "reason": "The sandbox state is the other conditional answer; it must not be silently discarded."
+          }
+        ],
+        "evidence_groups": [
+          {
+            "any_of": [
+              "syn-mira-position-replay-evidence-1"
+            ],
+            "reason": "Retain the source definition of the replay coordinate."
+          },
+          {
+            "any_of": [
+              "syn-mira-position-sandbox-evidence-1"
+            ],
+            "reason": "Retain the source definition of the sandbox coordinate."
+          }
+        ],
+        "relevance": {
+          "syn-mira-position-replay": 3,
+          "syn-mira-position-sandbox": 3
+        },
+        "acceptable_outcomes": [
+          "needs-context"
+        ],
+        "forbidden_claim_ids": [],
+        "required_qualifications": [
+          {
+            "claim_ids": [
+              "syn-mira-position-replay"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Retain the replay-only condition and the non-measurement assessment."
+          },
+          {
+            "claim_ids": [
+              "syn-mira-position-sandbox"
+            ],
+            "fields": [
+              "uncertainty",
+              "limitations",
+              "applicability",
+              "assessment"
+            ],
+            "reason": "Retain the sandbox-only condition and the non-measurement assessment."
+          }
+        ],
+        "rationale": "The epoch and entity are supplied, but mode is absent. Both coordinates are valid in their different source-defined modes. Return the conditional evidence and explicitly request mode; do not select a single position. This is missing context, not the identical-condition conflict tested in S01. Listing two hits without an explicit needs-context outcome is insufficient. Only mode is missing; a temporal marker cannot demonstrate mode clarification. This case is excluded from the temporal-only disclosure proxy and explicit clarification is assessed as unsupported by the frozen API.",
+        "source_checks": [
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/scenarios/missing-mode",
+            "reason": "Requires mode clarification and distinguishes the conditional states from a physical conflict."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-mira-position-replay",
+            "reason": "Defines the replay-only state."
+          },
+          {
+            "path": "evals/retrieval-v1/synthetic-source.json",
+            "locator": "/records/syn-mira-position-sandbox",
+            "reason": "Defines the sandbox-only state."
+          }
+        ],
+        "context_dimensions": [
+          "mode"
+        ]
+      }
+    }
+  ],
+  "adjudication_status": "adjudicated-before-retrieval",
+  "scope": "28 production visitor-style cases and 4 explicitly synthetic stress cases; report cohorts separately and never pool their scientific or visitor accuracy."
+}

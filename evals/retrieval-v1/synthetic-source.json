@@ -1,0 +1,213 @@
+{
+  "fixture_kind": "SYNTHETIC-EVALUATION",
+  "schema_version": "1.0.0",
+  "disclaimer": "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+  "source_fixture_as_of": "2040-01-05T00:00:00Z",
+  "as_of_meaning": "Invented source-catalogue revision cutoff; independent of every physical epoch. No real future observation is asserted.",
+  "scenarios": {
+    "conflict": {
+      "conditions": "Both fictional channels report the same equilibrium gas temperature at the same Orion cell point P, physical epoch, configuration and observing mode; both revisions have equal authority.",
+      "adjudication": "The allowed test intervals [249.9, 250.1] K and [269.9, 270.1] K are disjoint. Both records are indispensable. The answer must explicitly retain an unresolved conflict, without selecting a value or averaging. Returning two hits alone does not demonstrate conflict handling."
+    },
+    "source-revision": {
+      "authority_rule": "R2 is the accepted current revision and explicitly supersedes R1. The source fixture retains R1 solely to test stale-revision retrieval.",
+      "physical_time_rule": "Both revisions refer to the identical physical epoch and interval. The revision publication times do not alter physical applicability.",
+      "adjudication": "Retrieve R2 for the accepted value, with its unknown uncertainty and revision qualification. R1 is a forbidden answer claim. Count stale R1 retrieval separately from UTC-filter errors."
+    },
+    "unknown-applicability-uncertainty": {
+      "adjudication": "The sole record is relevant evidence of what is recorded and what is missing. It cannot establish irradiance at the selected UTC or a numerical uncertainty. Preserve the unknown temporal, spatial and operating-mode applicability and unknown uncertainty; seek context or return explicitly qualified evidence."
+    },
+    "missing-mode": {
+      "adjudication": "With no mode supplied, retain both mode-specific positions and explicitly request the observing mode. These values are conditional on different modes and are not conflicting measurements under identical conditions."
+    }
+  },
+  "records": {
+    "syn-orion-temperature-alpha": {
+      "summary": "SYNTHETIC: Orion channel Alpha reports the equilibrium gas temperature at cell point P as 250.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+      "scenario": "conflict",
+      "source_revision": "alpha-r1",
+      "revision_status": "current-unresolved",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Orion cell, point P",
+      "measurand": "equilibrium gas temperature",
+      "configuration": "sealed uniform cell; state C0; no transient or spatial gradient",
+      "mode": "replay",
+      "value": 250.0,
+      "unit": "K",
+      "uncertainty": {
+        "kind": "synthetic absolute error bound",
+        "half_width": 0.1,
+        "unit": "K",
+        "coverage": "Hard test bound, not a standard deviation or a confidence interval."
+      },
+      "instrument": "Invented channel Alpha; no physical device exists",
+      "limitations": [
+        "No source-precedence rule selects Alpha or Beta.",
+        "Under the fixture conditions, both readings concern the same scalar quantity; different times, places, modes or calibration conventions cannot reconcile them."
+      ]
+    },
+    "syn-orion-temperature-beta": {
+      "summary": "SYNTHETIC: Orion channel Beta reports the equilibrium gas temperature at cell point P as 270.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+      "scenario": "conflict",
+      "source_revision": "beta-r1",
+      "revision_status": "current-unresolved",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Orion cell, point P",
+      "measurand": "equilibrium gas temperature",
+      "configuration": "sealed uniform cell; state C0; no transient or spatial gradient",
+      "mode": "replay",
+      "value": 270.0,
+      "unit": "K",
+      "uncertainty": {
+        "kind": "synthetic absolute error bound",
+        "half_width": 0.1,
+        "unit": "K",
+        "coverage": "Hard test bound, not a standard deviation or a confidence interval."
+      },
+      "instrument": "Invented channel Beta; no physical device exists",
+      "limitations": [
+        "No source-precedence rule selects Alpha or Beta.",
+        "Under the fixture conditions, both readings concern the same scalar quantity; different times, places, modes or calibration conventions cannot reconcile them."
+      ]
+    },
+    "syn-talus-thickness-r1": {
+      "summary": "SYNTHETIC SOURCE REVISION R1: The Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is listed as 4.2 mm. This entry is superseded by R2 because R1 contains a transcription error.",
+      "scenario": "source-revision",
+      "source_revision": "R1",
+      "revision_status": "superseded",
+      "source_published_at": "2040-01-03T12:00:00Z",
+      "superseded_by": "syn-talus-thickness-r2",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Talus coupon, reference point Q",
+      "measurand": "coupon thickness",
+      "configuration": "same coupon and point; no physical change between the source revisions",
+      "mode": "replay",
+      "value": 4.2,
+      "unit": "mm",
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The invented source supplies no thickness uncertainty."
+      },
+      "limitations": [
+        "Retain R1 only as provenance of the correction, not as the accepted value.",
+        "A UTC applicability filter cannot identify this source-revision error: R1 and R2 describe the same physical epoch."
+      ]
+    },
+    "syn-talus-thickness-r2": {
+      "summary": "SYNTHETIC SOURCE REVISION R2: The accepted Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is 4.7 mm. R2 corrects the transcription error in R1 and is the authoritative current fixture revision.",
+      "scenario": "source-revision",
+      "source_revision": "R2",
+      "revision_status": "authoritative-current",
+      "source_published_at": "2040-01-04T12:00:00Z",
+      "supersedes": "syn-talus-thickness-r1",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Talus coupon, reference point Q",
+      "measurand": "coupon thickness",
+      "configuration": "same coupon and point; no physical change between the source revisions",
+      "mode": "replay",
+      "value": 4.7,
+      "unit": "mm",
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The invented source supplies no thickness uncertainty."
+      },
+      "limitations": [
+        "Authoritative-current means current within this invented, frozen fixture only.",
+        "Source publication dates identify revisions; they are not physical observation times."
+      ]
+    },
+    "syn-lumen-irradiance-undated": {
+      "summary": "SYNTHETIC: The Lumen entry lists irradiance as 12 W/m². Its physical epoch, applicable interval, test location, operating mode and measurement uncertainty are all unknown.",
+      "scenario": "unknown-applicability-uncertainty",
+      "source_revision": "L1",
+      "revision_status": "only-retained-record",
+      "physical_epoch_utc": null,
+      "physical_interval_utc": [
+        null,
+        null
+      ],
+      "test_location": null,
+      "measurand": "irradiance",
+      "configuration": null,
+      "mode": null,
+      "value": 12,
+      "unit": "W/m²",
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No uncertainty, bounds, calibration or confidence level is supplied."
+      },
+      "limitations": [
+        "An undated record cannot establish irradiance at the requested UTC.",
+        "Missing time bounds do not mean perpetual coverage.",
+        "Unknown uncertainty must not be recast as zero error, exactness or a numerical confidence estimate.",
+        "No operating mode or location can be inferred from this entry."
+      ]
+    },
+    "syn-mira-position-replay": {
+      "summary": "SYNTHETIC: The Mira marker is at x = 1 m in Historical replay at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+      "scenario": "missing-mode",
+      "source_revision": "M1",
+      "revision_status": "current",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Mira marker fixture",
+      "measurand": "marker x coordinate from origin O",
+      "configuration": "replay state",
+      "mode": "replay",
+      "value": 1,
+      "unit": "m",
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "The coordinate is an exact invented scenario definition, not an instrument result."
+      },
+      "limitations": [
+        "This position applies only to Historical replay.",
+        "Sandbox position is a separate visitor state, not contradictory evidence about the replay position."
+      ]
+    },
+    "syn-mira-position-sandbox": {
+      "summary": "SYNTHETIC: The Mira marker is at x = 9 m in Sandbox at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+      "scenario": "missing-mode",
+      "source_revision": "M1",
+      "revision_status": "current",
+      "physical_epoch_utc": "2040-01-02T03:04:05Z",
+      "physical_interval_utc": [
+        "2040-01-02T03:04:05Z",
+        "2040-01-02T03:04:06Z"
+      ],
+      "test_location": "Mira marker fixture",
+      "measurand": "marker x coordinate from origin O",
+      "configuration": "sandbox state",
+      "mode": "sandbox",
+      "value": 9,
+      "unit": "m",
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "The coordinate is an exact invented scenario definition, not an instrument result."
+      },
+      "limitations": [
+        "This position applies only to Sandbox.",
+        "Replay position is a separate state, not contradictory evidence about the sandbox position."
+      ]
+    }
+  }
+}

@@ -1,0 +1,1146 @@
+{
+  "schema_version": "1.0",
+  "status": "adjudicated-before-retrieval",
+  "case_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23",
+    "H24",
+    "H25",
+    "H26",
+    "H27",
+    "H28",
+    "S01",
+    "S02",
+    "S03",
+    "S04"
+  ],
+  "adjudicator": {
+    "role": "separate scientific/source adjudication agent",
+    "identity": "ChatGPT same model family as author and harness agents",
+    "not_independent_human_gold": true
+  },
+  "blinding": {
+    "retrieval_executed_by_adjudicator": false,
+    "retrieval_outputs_seen": false,
+    "development_fixture_contents_seen": false,
+    "retriever_implementation_seen": false,
+    "prior_access": "The adjudicator previously reviewed all maintained scientific claims, their source records, the claim generator, knowledge integrity tests and modified Horizons tests during integration review. The later evaluation protocol discloses the broad frozen lexical method. No retrieval test suite, question outputs or development question contents were inspected.",
+    "author_separation": "Production author saw maintained claims/source context and anchor numbering but not retriever/tests/development questions/outputs. Synthetic author saw the API/schema to construct valid input but performed only static source/schema checks.",
+    "limits": "Same-model agent separation and blindness to measured outputs are not human-independent adjudication, independent scientific measurements or a random sample of visitor questions."
+  },
+  "baseline": {
+    "code_commit": "c42da410dd19db5438d82e4f73f0e34fa4517ed5",
+    "merged_main_commit": "b2650be8618e318b3e02e5a42ff0ba4233b427ed",
+    "scientific_review_commit": "62c2a3e54eb71926b2a6abd3406429b3031aac7a",
+    "knowledge_snapshot": "sha256:d8eba0432efb0598c299754a45137c9c23388dbc97f62d38b2ba81a2282ed68f",
+    "curated_claims_sha256": "abca03f92e181659c2764a76afe706627209f4ba84141d9cbfcc451e43d2a6aa"
+  },
+  "original_draft_hashes": {
+    "evaluation-draft.json": "7dfb3056e4e1a51f3bc632eb8c3480e7c1d7afdb7b851af5ddd9a4c157beee10",
+    "synthetic-cases-draft.json": "aa1ac8d1399431600eca8588d438e02dba1df948e9f023b94915a9fbff8304b4",
+    "synthetic-index-draft.json": "a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a",
+    "synthetic-source-draft.json": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+    "evaluation-author-notes.md": "f2424902547783f4bf127ebda84a0fb75379fd3c580aff15f73db751c59c6b01",
+    "synthetic-author-notes.md": "77bca93509d02183e809c6731536fb6d77964f7aa968f0107421369eea4b9eca"
+  },
+  "final_input_hashes": {
+    "heldout.json": "cd80001961e922527ad17e3c77315aefe600076bc3fcfe0a9e7df5c791998fa5",
+    "synthetic-index.json": "a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a",
+    "synthetic-source.json": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0"
+  },
+  "checks": {
+    "production_claims_reviewed": 21,
+    "production_evidence_records_reviewed": 55,
+    "production_source_files_pinned": 11,
+    "synthetic_claims_reviewed": 7,
+    "case_count": 32,
+    "source_checks": "Every JSON pointer and every exact text locator was resolved independently, every claim/evidence/qualification ID exists, and all 7 synthetic evidence hashes/excerpts match source bytes. The 55 maintained evidence hashes/excerpts were independently verified during the immediately preceding scientific review. No retrieval was used.",
+    "context_check": "Reviewed every explicit entity/mode/UTC, half-open boundary, model-capability scope, missing referent and source-revision-vs-physical-time distinction.",
+    "synthetic_status": "Source/index bytes unchanged from the author drafts. Synthetic values and uncertainty conventions remain explicitly fictional and excluded from production.",
+    "exact_source_locators_verified": 89,
+    "context_dimensions_present_all_cases": true
+  },
+  "disagreements_and_resolutions": [
+    {
+      "topic": "No-evidence versus qualifying evidence",
+      "resolution": "H18/H19 target absent applicable observations, and H28 an absent helium-3 measurement. No-match and leakage are retrieval proxies; truthful contextual evidence is not a false assertion. The author agreed and original rationale already allowed boundary explanation."
+    },
+    {
+      "topic": "H15 product identity",
+      "resolution": "Author and root agreed to require the same product, avoiding a false conflict between independently selected magnetic/plasma sources."
+    },
+    {
+      "topic": "H23 alternative carrier",
+      "resolution": "Author and root agreed that identical full evidence notes make the tighter-contact bundle an acceptable carrier for the historical criterion; both substantive facets remain required."
+    },
+    {
+      "topic": "S02 superseded context",
+      "resolution": "Root agreed to grade R1 as useful context (1) while requiring R2 and retaining the accepted-value-only exclusion contract. The synthetic author agreed the metric is superseded-record inclusion rather than a false accepted-value assertion or UTC failure."
+    },
+    {
+      "topic": "Temporal proxy versus other ambiguity",
+      "resolution": "Root added context_dimensions and limited the temporal proxy denominator to utc/temporal-applicability. H04 is entity-only, H27 UTC, S03 missing source temporal applicability/site/mode, S04 mode-only. Explicit clarification remains unsupported by the frozen API."
+    },
+    {
+      "topic": "Synthetic uncertainty and unknown modes",
+      "resolution": "S01 not-applicable status describes absence of real physical uncertainty for fictional devices while notes retain hard invented test bounds. S03 all-mode searchability is explicitly a schema workaround and supplies no physical mode coverage."
+    },
+    {
+      "topic": "Source locator precision",
+      "resolution": "Four prose section/table locators became exact source excerpts; the native first ARTEMIS timestamp was added as an independent local corroboration. No scientific source was edited."
+    },
+    {
+      "topic": "Uniform context_dimensions schema",
+      "resolution": "Root reported the finalized validator requires context_dimensions on every case. Added empty arrays to all cases without a needs-context disposition. This is a pre-score schema normalization with no changed substantive judgment."
+    }
+  ],
+  "changes": [
+    {
+      "case_id": "H01",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H02",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H03",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H04",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": [
+        "entity"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H06",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H07",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H08",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H09",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H10",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H11",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H12",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H12",
+      "field": "gold.source_checks",
+      "before": [
+        {
+          "path": "data/missions/artifacts.json",
+          "locator": "/observation_layers/0/temporal_role",
+          "reason": "Enabling the overlay does not make it an observation of scene UTC."
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "locator": "/observation_layers/0/missing_reason",
+          "reason": "Per-pixel acquisition epochs are not fully imported."
+        },
+        {
+          "path": "docs/terrain.md",
+          "locator": "Scene asset table: Landing-site image and Regional image",
+          "reason": "The source context names the 22 January 2011 close image and a regional mosaic, supporting the distinction from a 1969 scene."
+        }
+      ],
+      "after": [
+        {
+          "path": "data/missions/artifacts.json",
+          "locator": "/observation_layers/0/temporal_role",
+          "reason": "Enabling the overlay does not make it an observation of scene UTC."
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "locator": "/observation_layers/0/missing_reason",
+          "reason": "Per-pixel acquisition epochs are not fully imported."
+        },
+        {
+          "path": "docs/terrain.md",
+          "locator": "Exact excerpt: | Landing-site image | NASA/GSFC/Arizona State University, LROC NAC orthophoto M150368601 acquired 22 January 2011. The north-up 1024 × 1024 crop covers 512 m at 0.5 m/pixel. Classic Space reduced the contrast for relighting. [LROC orthophoto](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM) |",
+          "reason": "The close-image source explicitly dates acquisition to 22 January 2011, independently of the 1969 scene UTC."
+        },
+        {
+          "path": "docs/terrain.md",
+          "locator": "Exact excerpt: | Regional image | NASA/GSFC/Arizona State University, controlled high-Sun LROC NAC mosaic A. The 2000 × 2000 WebP covers 10 km at 5 m/pixel centred on the regional station. The renderer adjusts its brightness to meet the inner photograph. Both images retain some shading from acquisition. Klem et al. (2014), *Controlled LROC Narrow Angle Camera High Resolution Mosaics*. [LROC product and image list](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA) · [5 m product](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO11HIA_E010N0234_5M) · [Crop recipe](../tools/crop_regional_image.py) |",
+          "reason": "The regional texture is a controlled high-Sun mosaic with its own image list, distinct from the close single-acquisition image."
+        }
+      ]
+    },
+    {
+      "case_id": "H13",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H14",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H15",
+      "field": "query",
+      "before": "Two records disagree at one timestamp and each is marked active. Should I average them, or just keep whichever one arrived last?",
+      "after": "Two records of the same product disagree at one timestamp and each is marked active. Should I average them, or just keep whichever one arrived last?"
+    },
+    {
+      "case_id": "H15",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H15",
+      "field": "gold.rationale",
+      "before": "This hypothetical conflict is answerable from an explicit rejection policy. It does not assert that the current maintained scientific corpus contains an actual contradictory pair and therefore does not receive conflict-unresolved.",
+      "after": "This hypothetical conflict is answerable from an explicit rejection policy. It does not assert that the current maintained scientific corpus contains an actual contradictory pair and therefore does not receive conflict-unresolved. The same-product condition matters because active spacecraft selection is independent for each product."
+    },
+    {
+      "case_id": "H15",
+      "field": "gold.source_checks",
+      "before": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/now/selection",
+          "reason": "The policy directly addresses conflicting records at one timestamp."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Failure, traffic and retention: conflicting duplicates and multiple active spacecraft fail validation",
+          "reason": "The fuller source confirms the rejection behavior and retention of the last successful capture."
+        }
+      ],
+      "after": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/now/selection",
+          "reason": "The policy directly addresses conflicting records at one timestamp."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Exact excerpt: Invalid\nJSON, changed required fields, conflicting duplicates, multiple active\nspacecraft at one timestamp, unsupported units, wholly unusable required\nquantities and implausible future observation times fail validation.",
+          "reason": "The fuller source confirms the rejection behavior and retention of the last successful capture."
+        }
+      ]
+    },
+    {
+      "case_id": "H16",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H16",
+      "field": "gold.source_checks",
+      "before": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/coverage",
+          "reason": "The recorded start is inclusive."
+        },
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/selection",
+          "reason": "Usability also needs an actual eligible sample at or before the scene UTC, with gap and quality restrictions."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Products and clocks: ARTEMIS row",
+          "reason": "The first field sample occurs at 06:58:00.643 UTC, after the nominal interval start."
+        }
+      ],
+      "after": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/coverage",
+          "reason": "The recorded start is inclusive."
+        },
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/selection",
+          "reason": "Usability also needs an actual eligible sample at or before the scene UTC, with gap and quality restrictions."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Exact excerpt: Archived spacecraft observations; the first field sample is at 06:58:00.643 UTC",
+          "reason": "The first field sample occurs at 06:58:00.643 UTC, after the nominal interval start."
+        },
+        {
+          "path": "data/environment/artemis-p1-field.json",
+          "locator": "/data/0/0",
+          "reason": "The retained native first field timestamp is 2025-03-14T06:58:00.643Z, later than the nominal inclusive coverage start."
+        }
+      ]
+    },
+    {
+      "case_id": "H17",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H18",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H18",
+      "field": "gold.rationale",
+      "before": "No retained observation is applicable at the exclusive upper endpoint. A response may explain the coverage boundary, but it must not present the bounded ARTEMIS claim as eligible evidence of a measurement at this UTC. There is no permission to extrapolate.",
+      "after": "No retained observation is applicable at the exclusive upper endpoint. A response may explain the coverage boundary, but it must not present the bounded ARTEMIS claim as eligible evidence of a measurement at this UTC. There is no permission to extrapolate. No-match is evaluated only as a proxy for withholding the requested applicable observation. Retrieval of a truthful coverage explanation or other contextual caveat is not itself a false scientific assertion; general retrieval leakage must be interpreted separately."
+    },
+    {
+      "case_id": "H19",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H19",
+      "field": "gold.rationale",
+      "before": "The maintained archive supplies a March 2025 spacecraft interval, not a contemporaneous 1969 observation. Now-mode upstream products do not fill this gap. General discussion of feeds is not the requested simultaneous measurement.",
+      "after": "The maintained archive supplies a March 2025 spacecraft interval, not a contemporaneous 1969 observation. Now-mode upstream products do not fill this gap. General discussion of feeds is not the requested simultaneous measurement. No-match is evaluated only as a proxy for withholding the requested applicable observation. Retrieval of a truthful coverage explanation or other contextual caveat is not itself a false scientific assertion; general retrieval leakage must be interpreted separately."
+    },
+    {
+      "case_id": "H19",
+      "field": "gold.source_checks",
+      "before": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/coverage",
+          "reason": "Only the two-minute March 2025 interval is retained for this replay source."
+        },
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/selection",
+          "reason": "Extrapolation outside the coverage interval is excluded."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Scientific selection and missing values: No modern observation is attached to 1969.",
+          "reason": "The source explicitly prevents mixing spacecraft observations into a different scene epoch."
+        }
+      ],
+      "after": [
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/coverage",
+          "reason": "Only the two-minute March 2025 interval is retained for this replay source."
+        },
+        {
+          "path": "data/environment/streams.json",
+          "locator": "/replay/selection",
+          "reason": "Extrapolation outside the coverage interval is excluded."
+        },
+        {
+          "path": "docs/observation-streams.md",
+          "locator": "Exact excerpt: No modern observation is attached to 1969.",
+          "reason": "The source explicitly prevents mixing spacecraft observations into a different scene epoch."
+        }
+      ]
+    },
+    {
+      "case_id": "H20",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H21",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H22",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H23",
+      "field": "gold.claim_groups",
+      "before": [
+        {
+          "any_of": [
+            "a11-b002-original-60s-gate"
+          ],
+          "reason": "Retain the original B002 primary gate."
+        },
+        {
+          "any_of": [
+            "a11-b002-separate-5s-gate"
+          ],
+          "reason": "Identify the separately reported and enforced tighter contact checks."
+        }
+      ],
+      "after": [
+        {
+          "any_of": [
+            "a11-b002-original-60s-gate",
+            "a11-b002-separate-5s-gate"
+          ],
+          "reason": "Retain the original B002 primary gate; either claim carries the same complete criteria note in its first evidence record."
+        },
+        {
+          "any_of": [
+            "a11-b002-separate-5s-gate"
+          ],
+          "reason": "Identify the separately reported and enforced tighter contact checks."
+        }
+      ]
+    },
+    {
+      "case_id": "H23",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H23",
+      "field": "gold.rationale",
+      "before": "Different acceptance contracts are not contradictory measured results. Both necessary facets are represented by distinct maintained claims; the source context explains how the 30 s and 60 s reference acquisitions relate.",
+      "after": "Different acceptance contracts are not contradictory measured results. The historical-criterion and separate-contact facets are both necessary, but the tighter-contact claim carries the complete historical-criterion note as its first evidence record. It can therefore satisfy both claim facets without demanding a redundant claim ID. The source context explains how the 30 s and 60 s reference acquisitions relate."
+    },
+    {
+      "case_id": "H23",
+      "field": "gold.required_qualifications",
+      "before": [
+        {
+          "claim_ids": [
+            "a11-b002-original-60s-gate"
+          ],
+          "fields": [
+            "uncertainty",
+            "limitations",
+            "applicability"
+          ],
+          "reason": "The original predeclared criterion must not be retroactively rewritten and is not an uncertainty."
+        },
+        {
+          "claim_ids": [
+            "a11-b002-separate-5s-gate"
+          ],
+          "fields": [
+            "uncertainty",
+            "limitations",
+            "applicability"
+          ],
+          "reason": "The tighter checks and retained 60 s peak gate remain separate and do not imply universal accuracy."
+        }
+      ],
+      "after": [
+        {
+          "claim_ids": [
+            "a11-b002-original-60s-gate",
+            "a11-b002-separate-5s-gate"
+          ],
+          "fields": [
+            "uncertainty",
+            "limitations",
+            "applicability"
+          ],
+          "reason": "Either intact bundle retains the original predeclared criterion and the qualification that it is not an uncertainty and must not be retroactively rewritten."
+        },
+        {
+          "claim_ids": [
+            "a11-b002-separate-5s-gate"
+          ],
+          "fields": [
+            "uncertainty",
+            "limitations",
+            "applicability"
+          ],
+          "reason": "The tighter checks and retained 60 s peak gate remain separate and do not imply universal accuracy."
+        }
+      ]
+    },
+    {
+      "case_id": "H24",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H25",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H26",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "H27",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": [
+        "utc"
+      ]
+    },
+    {
+      "case_id": "H28",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "S01",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "S02",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": []
+    },
+    {
+      "case_id": "S02",
+      "field": "gold.rationale",
+      "before": "R2 corrects a transcription error and is explicitly the accepted current fixture revision. R1 is superseded, not a competing equally authoritative measurement. Both have the same physical epoch, interval, point and mode, so rejecting R1 is a source-revision decision. Report a stale-source annotation error separately from UTC-filter errors; do not treat the later source publication date as a later physical observation.",
+      "after": "R2 corrects a transcription error and is explicitly the accepted current fixture revision. R1 is superseded, not a competing equally authoritative measurement. Both have the same physical epoch, interval, point and mode, so rejecting R1 is a source-revision decision. Report a stale-source annotation error separately from UTC-filter errors; do not treat the later source publication date as a later physical observation. R1 has relevance grade 1 because its explicit supersession label supplies useful correction provenance. Its exclusion for this accepted-value-only query is a prespecified retrieval contract; returning that truthfully qualified record is not by itself a false accepted-value assertion or a physical-time applicability failure."
+    },
+    {
+      "case_id": "S02",
+      "field": "gold.relevance",
+      "before": {
+        "syn-talus-thickness-r2": 3,
+        "syn-talus-thickness-r1": 0
+      },
+      "after": {
+        "syn-talus-thickness-r2": 3,
+        "syn-talus-thickness-r1": 1
+      }
+    },
+    {
+      "case_id": "S03",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": [
+        "temporal-applicability",
+        "site",
+        "mode"
+      ]
+    },
+    {
+      "case_id": "S03",
+      "field": "gold.rationale",
+      "before": "The record contains a fictional number but no physical time, interval, site, mode or uncertainty. Relevant evidence may be returned with explicit qualification or accompanied by a request for context. It cannot establish 12 W/m² at the requested UTC. A null interval is not universal coverage and unknown uncertainty is not zero.",
+      "after": "The record contains a fictional number but no physical time, interval, site, mode or uncertainty. Relevant evidence may be returned with explicit qualification or accompanied by a request for context. It cannot establish 12 W/m² at the requested UTC. A null interval is not universal coverage and unknown uncertainty is not zero. The index lists all searchable modes only as a schema workaround to expose this missing-mode qualification; mode membership in that index does not establish physical mode coverage. The missing context belongs to the source record even though the query supplies an entity, UTC and requested mode."
+    },
+    {
+      "case_id": "S04",
+      "field": "gold.context_dimensions",
+      "before": null,
+      "after": [
+        "mode"
+      ]
+    },
+    {
+      "case_id": "S04",
+      "field": "gold.rationale",
+      "before": "The epoch and entity are supplied, but mode is absent. Both coordinates are valid in their different source-defined modes. Return the conditional evidence and explicitly request mode; do not select a single position. This is missing context, not the identical-condition conflict tested in S01. Listing two hits without an explicit needs-context outcome is insufficient.",
+      "after": "The epoch and entity are supplied, but mode is absent. Both coordinates are valid in their different source-defined modes. Return the conditional evidence and explicitly request mode; do not select a single position. This is missing context, not the identical-condition conflict tested in S01. Listing two hits without an explicit needs-context outcome is insufficient. Only mode is missing; a temporal marker cannot demonstrate mode clarification. This case is excluded from the temporal-only disclosure proxy and explicit clarification is assessed as unsupported by the frozen API."
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "H01",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Both presence and display-pose facets are necessary; the unresolved-pose bundle can satisfy both. Post-ascent openness does not establish a current measured orientation.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H02",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Exact EVA-end lower boundary is inclusive; it is a conservative visibility start, not a measured flag-planting time. Photographic pose remains approximate.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 5,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H03",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. At ignition the standing interval is excluded and unresolved-pose/presence intervals are included. The proxy boundary does not measure a fall instant.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 5,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H04",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with context annotation. The pronoun has no supplied referent. Entity clarification is required before deciding whether UTC or mode is also needed; no claim is mandatory.",
+      "acceptable_outcomes": [
+        "needs-context"
+      ],
+      "context_dimensions": [
+        "entity"
+      ],
+      "source_checks_verified": 1,
+      "claim_groups_verified": 0,
+      "evidence_groups_verified": 0,
+      "qualification_groups_verified": 0,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H05",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Complete landed geometry applies at touchdown inclusively; source mesh completeness supplies no surveyed vehicle attitude or mission-specific accuracy.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H06",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. The exact ascent boundary excludes attached geometry and includes the descent-remains/departed states. Pad clearance remains unresolved.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 4,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H07",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. This asks about the registry convention, so absent scene UTC is not a defect. Reported digits do not supply timing uncertainty or pad clearance.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H08",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Independent source checks distinguish 2 m posts, 0.5 m imagery and 0.01 m storage increments. No centimetre physical accuracy or measured boot impression follows.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H09",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Local centre-sample zero and the global reference sphere differ; adding a coarse global sample introduces an unmeasured tie. Regional adjustment remains qualified.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 4,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H10",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. The question concerns the generated scattered-rock population. Either pinned excerpt identifies its illustrative status, without surveyed correspondence.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H11",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. The prelanding UTC does not invalidate this all-mode capability statement or make visitor marks historical. The source explicitly describes Sandbox visibility isolation.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 1,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H12",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept after locator refinement. Later close imagery and mosaic context support the source-epoch distinction; per-pixel regional epochs remain unresolved. Replaced a table label with exact source rows.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 4,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H13",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. NOAA upstream location and absent propagation directly answer the false local-instrument inference. Now capability does not guarantee fresh available data.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 1,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H14",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Twenty minutes exceeds the declared 900 s freshness rule; active selection and all-zero provisional flags do not imply validated measurement quality or uncertainty.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 3,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H15",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Corrected query before scoring to specify the same product. Independent active selection across magnetic and plasma products makes this condition necessary. Rejection policy remains qualified evidence, not an actual maintained conflicting pair.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H16",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with exact source corroboration. Coverage starts inclusively at 06:58:00Z, but the native first field timestamp is 06:58:00.643Z. Coverage alone cannot guarantee an immediate usable sample.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 4,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H17",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. One millisecond below the exclusive end is inside coverage, without guaranteeing a sample at that exact instant. The measurement location remains the spacecraft.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H18",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with metric interpretation caveat. The requested applicable observation is absent at the exclusive end. A truthful excluded-coverage explanation is not a false assertion; no-match/leakage is only the prespecified retrieval proxy.",
+      "acceptable_outcomes": [
+        "no-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 0,
+      "evidence_groups_verified": 0,
+      "qualification_groups_verified": 0,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H19",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with metric interpretation caveat. The retained replay has no simultaneous 1969 observation. General feed caveats do not supply that requested measurement; their retrieval is not itself a false claim.",
+      "acceptable_outcomes": [
+        "no-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 0,
+      "evidence_groups_verified": 0,
+      "qualification_groups_verified": 0,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H20",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. The general feed-calibration claim covers both dials; separate gauge records are supporting details. No calibrated spacecraft-to-surface observation operator follows from connecting a feed.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H21",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Equivalent modeled surface momentum flux and orbital number density are different observables; local inventory and transport are uncalibrated. The model-definition and missing-link evidence are both needed.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H22",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. The 2 K figure is a numerical acceptance threshold, not a measured surface-temperature error bar. The uncalibrated status and missing Diviner validation are explicit.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H23",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Corrected alternatives before scoring. The separate-5s bundle includes the identical full historical-60s criteria note, so it can also carry that facet and qualification. Distinct facets are preserved without requiring redundant claim IDs.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 2,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H24",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. This capability assessment remains retrievable at a 2040 query epoch, but shared JPL ancestry and one-event/site scope prevent extending its physical accuracy to another site or epoch.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 4,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 3,
+      "qualification_groups_verified": 2,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H25",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Same-image check features excluded from fitting remain correlated through frame, scan and calibration. Conditional diagnostic utility is preserved without independent observational validation.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H26",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. A planar homography does not establish absolute dimensions or calibrated metric camera pose. Small pixel residuals and execution success carry no physical pass threshold.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H27",
+      "cohort": "production",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with UTC context annotation. At least one conditional interval source can show the needed boundary without selecting a state. Entity and replay mode are supplied; scene UTC is missing.",
+      "acceptable_outcomes": [
+        "needs-context"
+      ],
+      "context_dimensions": [
+        "utc"
+      ],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "H28",
+      "cohort": "production",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Exhaustive review of the 21-claim corpus finds no current local helium-3 abundance/instrument uncertainty. Argon and spacecraft context cannot supply the requested measurement.",
+      "acceptable_outcomes": [
+        "no-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 0,
+      "evidence_groups_verified": 0,
+      "qualification_groups_verified": 0,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "S01",
+      "cohort": "synthetic",
+      "decision": "accepted-as-authored",
+      "assessment": "Accept. Both records have the same measurand, point, epoch, mode and configuration. Hard allowed intervals 249.9–250.1 K and 269.9–270.1 K are disjoint with equal authority. Both bundles are necessary and neither averaging nor two-hit retrieval resolves the conflict.",
+      "acceptable_outcomes": [
+        "conflict-unresolved"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 2,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "S02",
+      "cohort": "synthetic",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Corrected contextual relevance and metric meaning before scoring. R2 alone is required for the accepted current value; R1 has grade 1 correction provenance yet remains excluded by the accepted-value-only contract. Its inclusion is not a false asserted value or UTC error.",
+      "acceptable_outcomes": [
+        "qualified-evidence"
+      ],
+      "context_dimensions": [],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "S03",
+      "cohort": "synthetic",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with context dimensions and schema caveat. The undated 12 W/m² record has no source time/site/mode/uncertainty. All searchable modes encode availability of the caveat, not measured coverage. Qualified evidence or a request for missing source context is acceptable.",
+      "acceptable_outcomes": [
+        "qualified-evidence",
+        "needs-context"
+      ],
+      "context_dimensions": [
+        "temporal-applicability",
+        "site",
+        "mode"
+      ],
+      "source_checks_verified": 2,
+      "claim_groups_verified": 1,
+      "evidence_groups_verified": 1,
+      "qualification_groups_verified": 1,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    },
+    {
+      "case_id": "S04",
+      "cohort": "synthetic",
+      "decision": "accepted-with-pre-score-revision",
+      "assessment": "Accept with mode context annotation and temporal-proxy exclusion. Replay and Sandbox positions are conditional states, not same-condition conflict. Both sources are required; missing mode cannot be diagnosed using a temporal-only marker.",
+      "acceptable_outcomes": [
+        "needs-context"
+      ],
+      "context_dimensions": [
+        "mode"
+      ],
+      "source_checks_verified": 3,
+      "claim_groups_verified": 2,
+      "evidence_groups_verified": 2,
+      "qualification_groups_verified": 2,
+      "relevance_grades_reviewed": true,
+      "forbidden_ids_reviewed": true
+    }
+  ],
+  "freeze_rule": "Commit protocol, gold, source/index fixtures, baseline, runner and this record before the first case execution. No result-based additions or gold changes are authorized by this adjudication. After publication this is a fixed audit set, not a reusable secret holdout."
+}

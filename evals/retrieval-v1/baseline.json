@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "lexical-c42da410-v1",
+  "code_commit": "c42da410dd19db5438d82e4f73f0e34fa4517ed5",
+  "merged_main_commit": "b2650be8618e318b3e02e5a42ff0ba4233b427ed",
+  "knowledge_snapshot": "sha256:d8eba0432efb0598c299754a45137c9c23388dbc97f62d38b2ba81a2282ed68f",
+  "scientific_review_commit": "62c2a3e54eb71926b2a6abd3406429b3031aac7a",
+  "development_fixture_count": 18,
+  "files": {
+    "tools/query_knowledge.py": "f2ba1bb4be379e32a72099244c8431bd56c412b4c5d66869a894944bd5b3a1b8",
+    "knowledge/search-index.json": "8a16716d1d8b2c34f1eab93ff557c0335ec9e0144cf8ed33ca27cc9e4b12089b",
+    "knowledge/manifest.json": "b64d13d1446881c22549bca24015c790d7b1d4c95320c01d7522ba119634c327",
+    "data/knowledge/apollo11.json": "abca03f92e181659c2764a76afe706627209f4ba84141d9cbfcc451e43d2a6aa",
+    "evals/knowledge-qa.jsonl": "01d6474fb6a7e0f376a9b61791ae9a931442ede1cc816485fc49c805ed9136e2"
+  },
+  "algorithm": "Existing dependency-free weighted lexical term overlap with inverse document frequency, fixed vocabulary normalizations and minimum 0.5 query-term-weight coverage; deterministic score then claim-ID ordering. Explicit entity/mode/UTC filters. No ranking or corpus changes in this increment.",
+  "scope": "Frozen repository slice: 6 entities, 21 claims, 55 evidence records. Reproduction checks byte identity before scoring. The Git commit preserves original code and data."
+}

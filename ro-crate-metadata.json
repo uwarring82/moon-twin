@@ -453,6 +453,12 @@
           "@id": "docs/handoffs/2026-12-12-welcome-and-apollo11.md"
         },
         {
+          "@id": "docs/handoffs/2026-12-13-retrieval-review.md"
+        },
+        {
+          "@id": "docs/handoffs/2026-12-13-retrieval-validation.md"
+        },
+        {
           "@id": "docs/handoffs/2026-12-13-visitor-documentation.md"
         },
         {
@@ -483,7 +489,13 @@
           "@id": "docs/research.md"
         },
         {
+          "@id": "docs/retrieval-validation.md"
+        },
+        {
           "@id": "docs/reuse.html"
+        },
+        {
+          "@id": "docs/reviews/2026-12-13-integration-review.md"
         },
         {
           "@id": "docs/science.md"
@@ -505,6 +517,39 @@
         },
         {
           "@id": "evals/knowledge-qa.jsonl"
+        },
+        {
+          "@id": "evals/retrieval-v1/adjudication.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/adjudication.md"
+        },
+        {
+          "@id": "evals/retrieval-v1/baseline.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/diagnostics.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/execution.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/freeze.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/heldout.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/protocol.md"
+        },
+        {
+          "@id": "evals/retrieval-v1/results.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/synthetic-index.json"
+        },
+        {
+          "@id": "evals/retrieval-v1/synthetic-source.json"
         },
         {
           "@id": "explorer/assets/CREDITS.milchstrasse.txt"
@@ -831,6 +876,9 @@
           "@id": "tools/check_regolith.mjs"
         },
         {
+          "@id": "tools/check_retrieval_evaluation.py"
+        },
+        {
           "@id": "tools/check_site_reference.mjs"
         },
         {
@@ -844,6 +892,9 @@
         },
         {
           "@id": "tools/crosscheck_photographic_svd.py"
+        },
+        {
+          "@id": "tools/evaluate_retrieval.py"
         },
         {
           "@id": "tools/fetch_benchmark_horizons.py"
@@ -1622,6 +1673,9 @@
           "@id": "https://ntrs.nasa.gov/api/citations/19940008327/downloads/19940008327.pdf"
         },
         {
+          "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49122833102"
+        },
+        {
           "@id": "http://lroc.sese.asu.edu/posts/1131"
         },
         {
@@ -1808,6 +1862,9 @@
           "@id": "https://science.nasa.gov/image-article/apod-2025-march-19-blue-ghost-s-diamond-ring/"
         },
         {
+          "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313"
+        },
+        {
           "@id": "https://uwarring82.github.io/moon-twin/docs/model-guide.html"
         },
         {
@@ -1898,6 +1955,9 @@
           "@id": "https://science.nasa.gov/mission/lunar-orbiter-4/"
         },
         {
+          "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49116858602"
+        },
+        {
           "@id": "https://en.wikipedia.org/wiki/Sergei_Korolev"
         },
         {
@@ -1949,6 +2009,9 @@
           "@id": "https://commons.wikimedia.org/wiki/Category:Artemis_program"
         },
         {
+          "@id": "https://github.com/uwarring82/moon-twin/pull/17"
+        },
+        {
           "@id": "https://www.lroc.asu.edu/posts/1358"
         },
         {
@@ -1974,6 +2037,9 @@
         },
         {
           "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%275%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27"
+        },
+        {
+          "@id": "https://github.com/uwarring82/moon-twin/pull/18"
         },
         {
           "@id": "https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1D00.sch"
@@ -2490,9 +2556,9 @@
       "@type": "File",
       "name": ".github/workflows/publish.yml",
       "encodingFormat": "application/yaml",
-      "contentSize": "3277",
+      "contentSize": "3484",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-c17456c666f3f40708db38ca25fc32c077477a32f94ee1582dc747cbccf1d5ae"
+        "@id": "#sha256-9dd401500afe47976137598be4275cd6d2064ff01482c596d85bd6d7fe640a76"
       }
     },
     {
@@ -2530,9 +2596,9 @@
       "@type": "File",
       "name": "HANDOFF.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "14274",
+      "contentSize": "15688",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-7bf52aedcfaa6242fd7108bf25db1656e8dfe68b989b32a2081a86c62409aaa0"
+        "@id": "#sha256-56a74bf6513a6aa7b3a34e3d88a78bb57618d7b1d94ff76c885a90d0427d0bae"
       }
     },
     {
@@ -4645,9 +4711,9 @@
       "@type": "File",
       "name": "data/metadata/inventory.json",
       "encodingFormat": "application/json",
-      "contentSize": "622667",
+      "contentSize": "638950",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-72d28048c289ac3d7647d0199906562cdabfa9958b9f03bce8aa8a8d890292ba"
+        "@id": "#sha256-287b149f199cc924df3be8d9dd04ac4291ec051245f5e55ba6f290cd51109cf1"
       }
     },
     {
@@ -4665,9 +4731,9 @@
       "@type": "File",
       "name": "data/metadata/sources.json",
       "encodingFormat": "application/json",
-      "contentSize": "901575",
+      "contentSize": "910077",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-a10e8099001993e17af820f27d6654ca67f1f7cf32e88a8548d55ee4715f1fe0"
+        "@id": "#sha256-6747353b5cbfb201d78a13d2e422f903e4ac3c8088e083798367a4237ab39efd"
       }
     },
     {
@@ -6388,6 +6454,26 @@
       }
     },
     {
+      "@id": "docs/handoffs/2026-12-13-retrieval-review.md",
+      "@type": "File",
+      "name": "docs/handoffs/2026-12-13-retrieval-review.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "9327",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-bcb86af407e034b29e88b712423cfbaea67c43093add2e5f7572d69ddae4dbac"
+      }
+    },
+    {
+      "@id": "docs/handoffs/2026-12-13-retrieval-validation.md",
+      "@type": "File",
+      "name": "docs/handoffs/2026-12-13-retrieval-validation.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7302",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-c557eec9498d069af823cee972c58d5a4d1aad77b6560456451cd3bb5775bc67"
+      }
+    },
+    {
       "@id": "docs/handoffs/2026-12-13-visitor-documentation.md",
       "@type": "File",
       "name": "docs/handoffs/2026-12-13-visitor-documentation.md",
@@ -6422,9 +6508,9 @@
       "@type": "File",
       "name": "docs/knowledge-access.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "9957",
+      "contentSize": "10580",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc"
+        "@id": "#sha256-5c96a5174a3114044a730c5d02f78b06ad158b6975034eb415af03a3499dbba4"
       }
     },
     {
@@ -6488,6 +6574,16 @@
       }
     },
     {
+      "@id": "docs/retrieval-validation.md",
+      "@type": "File",
+      "name": "docs/retrieval-validation.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "8311",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-a7612437596ccdbc01d02c387b962b7de555ad1a98e16a6e8bcf37e58c302083"
+      }
+    },
+    {
       "@id": "docs/reuse.html",
       "@type": [
         "File",
@@ -6498,6 +6594,16 @@
       "contentSize": "10221",
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-d0ab0df001c5794c780ab5b06e76bced00ea2194346c07a43aa9fdcd69480efd"
+      }
+    },
+    {
+      "@id": "docs/reviews/2026-12-13-integration-review.md",
+      "@type": "File",
+      "name": "docs/reviews/2026-12-13-integration-review.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "4972",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-6c18f1ca8749173df0f9ca9d7c726bd8105e5a61f4cef829874c8e2fc76e9d67"
       }
     },
     {
@@ -6578,6 +6684,147 @@
       "contentSize": "6543",
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-01d6474fb6a7e0f376a9b61791ae9a931442ede1cc816485fc49c805ed9136e2"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/adjudication.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/adjudication.json",
+      "encodingFormat": "application/json",
+      "contentSize": "48916",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-d3ec881d3ac280315f840dd8b812a1b4025e4664e7c13d4357a4387d41ff9f13"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO11HIA_E010N0234_5M"
+        }
+      ]
+    },
+    {
+      "@id": "evals/retrieval-v1/adjudication.md",
+      "@type": "File",
+      "name": "evals/retrieval-v1/adjudication.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "10102",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-6be069f6a79a1a976de9db320b4fe0fb291256b44563ed48190374855c048c3b"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/baseline.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/baseline.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1420",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-1c6a008dc1c972fdb8475295d004069a1ce63d8c8a17a6b3cbaead692b89d6a7"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/diagnostics.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/diagnostics.json",
+      "encodingFormat": "application/json",
+      "contentSize": "429438",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-e5779cae74d78ab57c6f2d7bccc3109ff9008f6a9c007e27c9f939ea041c95ef"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/execution.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/execution.json",
+      "encodingFormat": "application/json",
+      "contentSize": "782",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-f873977676fb58dd75c724ca0ee551af39e6fd3d4613ee726afcd6cc769b853f"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/freeze.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/freeze.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1365",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-c09243a22b3af78d95dfa79faf6bc23d716c6f70f9f93994d5d392f07bf3777c"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/heldout.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/heldout.json",
+      "encodingFormat": "application/json",
+      "contentSize": "91690",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-cd80001961e922527ad17e3c77315aefe600076bc3fcfe0a9e7df5c791998fa5"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM"
+        },
+        {
+          "@id": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_ROI_APOLLO11HIA_E010N0234_5M"
+        }
+      ]
+    },
+    {
+      "@id": "evals/retrieval-v1/protocol.md",
+      "@type": "File",
+      "name": "evals/retrieval-v1/protocol.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "11040",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-36a30be78dabd123579e548c2039dcb6e5cba3f1f8c0a62d8621bf27ede66d9b"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/results.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/results.json",
+      "encodingFormat": "application/json",
+      "contentSize": "83002",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-fc8d4eee46f37def335b976768c1eae8bb6c0b2df95da86fb721e2d7f8325cb2"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/synthetic-index.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/synthetic-index.json",
+      "encodingFormat": "application/json",
+      "contentSize": "22269",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a"
+      },
+      "isBasedOn": []
+    },
+    {
+      "@id": "evals/retrieval-v1/synthetic-source.json",
+      "@type": "File",
+      "name": "evals/retrieval-v1/synthetic-source.json",
+      "encodingFormat": "application/json",
+      "contentSize": "10575",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0"
       },
       "isBasedOn": []
     },
@@ -10977,6 +11224,19 @@
       }
     },
     {
+      "@id": "tools/check_retrieval_evaluation.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/check_retrieval_evaluation.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "18677",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-876beb5109cde3941c67efe7eaf8d3a14f67983a3e303c007240a35de1ab550b"
+      }
+    },
+    {
       "@id": "tools/check_site_reference.mjs",
       "@type": [
         "File",
@@ -11039,6 +11299,19 @@
       "contentSize": "4568",
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-04c677721bb68058322d922a041a8e8195f4a6a10ef18c10e9757aadc5852b91"
+      }
+    },
+    {
+      "@id": "tools/evaluate_retrieval.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "tools/evaluate_retrieval.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": "23606",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-7979e3c1a83245303ba8d263a260f60fdd639f610cbeb8677ed28e81952a55e0"
       }
     },
     {
@@ -11906,6 +12179,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
     },
     {
+      "@id": "#sha256-1c6a008dc1c972fdb8475295d004069a1ce63d8c8a17a6b3cbaead692b89d6a7",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "1c6a008dc1c972fdb8475295d004069a1ce63d8c8a17a6b3cbaead692b89d6a7"
+    },
+    {
       "@id": "#sha256-1ccb5a26364013d6925ec7cde2e7cf777df60cad96b41b4e8bd1a74cc0ea0396",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -12034,6 +12315,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "285ab97bb74a068a494db34c84414381febe00b5f65a869b00b4a81b1f03de1e"
     },
     {
+      "@id": "#sha256-287b149f199cc924df3be8d9dd04ac4291ec051245f5e55ba6f290cd51109cf1",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "287b149f199cc924df3be8d9dd04ac4291ec051245f5e55ba6f290cd51109cf1"
+    },
+    {
       "@id": "#sha256-290ba483acb714c16a0b6393eab572d7879090888db5ea0ae3714a98c1508144",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -12152,6 +12441,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f"
+    },
+    {
+      "@id": "#sha256-36a30be78dabd123579e548c2039dcb6e5cba3f1f8c0a62d8621bf27ede66d9b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "36a30be78dabd123579e548c2039dcb6e5cba3f1f8c0a62d8621bf27ede66d9b"
     },
     {
       "@id": "#sha256-374226771a875c542157fbf627936a076ea3d86b5f014043c70796704384756b",
@@ -12426,6 +12723,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "566e508938633c880d9278f6f3a853dee214a8ce1c4119bba69725641541a69c"
     },
     {
+      "@id": "#sha256-56a74bf6513a6aa7b3a34e3d88a78bb57618d7b1d94ff76c885a90d0427d0bae",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "56a74bf6513a6aa7b3a34e3d88a78bb57618d7b1d94ff76c885a90d0427d0bae"
+    },
+    {
       "@id": "#sha256-56bbc4dd56cf4ccdc62ae97351837cf02a715c45e4afc9768a148b9bf2b37b47",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -12440,6 +12745,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "585d599c53267ec6817c423945790e1bcf7f29c84759219a2514c8eaa2438b1b"
+    },
+    {
+      "@id": "#sha256-5c96a5174a3114044a730c5d02f78b06ad158b6975034eb415af03a3499dbba4",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "5c96a5174a3114044a730c5d02f78b06ad158b6975034eb415af03a3499dbba4"
     },
     {
       "@id": "#sha256-5cd178bfdca969e0c37fa474dd055a1fc29dd62335db6c3f4695be843f48eaac",
@@ -12562,6 +12875,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "674486ea073093299f8edd30c4994c180dca523cf961d8b02feb8a08683c53ea"
     },
     {
+      "@id": "#sha256-6747353b5cbfb201d78a13d2e422f903e4ac3c8088e083798367a4237ab39efd",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "6747353b5cbfb201d78a13d2e422f903e4ac3c8088e083798367a4237ab39efd"
+    },
+    {
       "@id": "#sha256-6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -12642,12 +12963,28 @@
       "http://spdx.org/rdf/terms#checksumValue": "6b6e5e489df8f658da7db6b91b7e72c63042aa4c53db724def7581bdcdd0206f"
     },
     {
+      "@id": "#sha256-6be069f6a79a1a976de9db320b4fe0fb291256b44563ed48190374855c048c3b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "6be069f6a79a1a976de9db320b4fe0fb291256b44563ed48190374855c048c3b"
+    },
+    {
       "@id": "#sha256-6c013551d87fd833ac28f40daea7e95ebe8ee4def5965fe6938017384dd32ff0",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "6c013551d87fd833ac28f40daea7e95ebe8ee4def5965fe6938017384dd32ff0"
+    },
+    {
+      "@id": "#sha256-6c18f1ca8749173df0f9ca9d7c726bd8105e5a61f4cef829874c8e2fc76e9d67",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "6c18f1ca8749173df0f9ca9d7c726bd8105e5a61f4cef829874c8e2fc76e9d67"
     },
     {
       "@id": "#sha256-6d492c487b2edf70c2e9851067eb1de43f3752d134e602fb901a3b57b7a48ac0",
@@ -12680,14 +13017,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "70f84442610799daa6b5bc7fe51094a9113251f4f1bb25bcda40c4d7d7a64abf"
-    },
-    {
-      "@id": "#sha256-72d28048c289ac3d7647d0199906562cdabfa9958b9f03bce8aa8a8d890292ba",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "72d28048c289ac3d7647d0199906562cdabfa9958b9f03bce8aa8a8d890292ba"
     },
     {
       "@id": "#sha256-7312305fddd2ff5e8423b86664ef6c2c82fea68e87e8d01f7204c7168b6bdd54",
@@ -12778,6 +13107,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "795066a6674cc2958354733c2427a3082984709c5de64d14d1aece15e14eb233"
     },
     {
+      "@id": "#sha256-7979e3c1a83245303ba8d263a260f60fdd639f610cbeb8677ed28e81952a55e0",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "7979e3c1a83245303ba8d263a260f60fdd639f610cbeb8677ed28e81952a55e0"
+    },
+    {
       "@id": "#sha256-799b2c74df2cf9c0b0971441b871f84ec16499c1542d925c0612e13ea6bb1b0a",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -12816,14 +13153,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "7be361c6c718cf049f1d86d6e56540e1ebe3329109c1342c455501bfe2aa7c78"
-    },
-    {
-      "@id": "#sha256-7bf52aedcfaa6242fd7108bf25db1656e8dfe68b989b32a2081a86c62409aaa0",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "7bf52aedcfaa6242fd7108bf25db1656e8dfe68b989b32a2081a86c62409aaa0"
     },
     {
       "@id": "#sha256-7c0eeae9debeb7d313529ec448fa3e47049600d98e755df58b72eae4dfa45239",
@@ -12952,6 +13281,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "864c32751892e9ac9b4bf1408861206e3da4d97ad95c9a361600bb857d824d8d"
+    },
+    {
+      "@id": "#sha256-876beb5109cde3941c67efe7eaf8d3a14f67983a3e303c007240a35de1ab550b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "876beb5109cde3941c67efe7eaf8d3a14f67983a3e303c007240a35de1ab550b"
     },
     {
       "@id": "#sha256-87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
@@ -13106,14 +13443,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "91afc023d348f13712e1564dc14c83853dde7f30d2d87d32984d1640ca8e8b61"
     },
     {
-      "@id": "#sha256-920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "920fd6464a030a02bd1ea82f04bc613465534cb5fa256750092689bd78e087fc"
-    },
-    {
       "@id": "#sha256-9368fd8ad2a860324a21e0fc0515f86b1d9161b863ec4ed5321fafa51fe492ae",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -13186,6 +13515,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43"
     },
     {
+      "@id": "#sha256-9dd401500afe47976137598be4275cd6d2064ff01482c596d85bd6d7fe640a76",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "9dd401500afe47976137598be4275cd6d2064ff01482c596d85bd6d7fe640a76"
+    },
+    {
       "@id": "#sha256-9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -13210,14 +13547,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "a0cbf32bd6651e344bc48ed0cc10a68ce465c429c2a7564f981efb5b93eded62"
     },
     {
-      "@id": "#sha256-a10e8099001993e17af820f27d6654ca67f1f7cf32e88a8548d55ee4715f1fe0",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "a10e8099001993e17af820f27d6654ca67f1f7cf32e88a8548d55ee4715f1fe0"
-    },
-    {
       "@id": "#sha256-a218c3f3d449b58cd8fbf10160529d161b8e296c9a918e6af49670b2ecb475e6",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -13232,6 +13561,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "a341af71d537120b226fd4533b99312102da03b06613aaf893440fd1d09c9bca"
+    },
+    {
+      "@id": "#sha256-a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a"
     },
     {
       "@id": "#sha256-a58865dc34fb8444e23b89e51a0cff8c9cc9f694a993f4e155da79ea954661b8",
@@ -13264,6 +13601,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "a6f5acf42a6994c14a0927ae1c6b73f4c061603641bca8f3059c534d44e765d2"
+    },
+    {
+      "@id": "#sha256-a7612437596ccdbc01d02c387b962b7de555ad1a98e16a6e8bcf37e58c302083",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "a7612437596ccdbc01d02c387b962b7de555ad1a98e16a6e8bcf37e58c302083"
     },
     {
       "@id": "#sha256-a8c79239001ad4bea243d1796b85084e1fc39309c5c5a663930a1b46320254c6",
@@ -13458,6 +13803,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "bc9a59e3a832a97b5eed1b3cd53dde018e37965cfe2724db7f67aaaa78ef0b7a"
     },
     {
+      "@id": "#sha256-bcb86af407e034b29e88b712423cfbaea67c43093add2e5f7572d69ddae4dbac",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "bcb86af407e034b29e88b712423cfbaea67c43093add2e5f7572d69ddae4dbac"
+    },
+    {
       "@id": "#sha256-bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -13538,20 +13891,20 @@
       "http://spdx.org/rdf/terms#checksumValue": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476"
     },
     {
+      "@id": "#sha256-c09243a22b3af78d95dfa79faf6bc23d716c6f70f9f93994d5d392f07bf3777c",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "c09243a22b3af78d95dfa79faf6bc23d716c6f70f9f93994d5d392f07bf3777c"
+    },
+    {
       "@id": "#sha256-c167fe9605a886985817961fce6ef74ea0d34d6e33211cd899af7edf10d79781",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "c167fe9605a886985817961fce6ef74ea0d34d6e33211cd899af7edf10d79781"
-    },
-    {
-      "@id": "#sha256-c17456c666f3f40708db38ca25fc32c077477a32f94ee1582dc747cbccf1d5ae",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "c17456c666f3f40708db38ca25fc32c077477a32f94ee1582dc747cbccf1d5ae"
     },
     {
       "@id": "#sha256-c273fb056d88d13796d1598c2369dc8a02ab7bd66b1d54ec4cec26785aa7b18e",
@@ -13594,6 +13947,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "c4500e7bcb3384458dbe936c5c9ad466c04197e4acf4046c23e8118457b68a58"
     },
     {
+      "@id": "#sha256-c557eec9498d069af823cee972c58d5a4d1aad77b6560456451cd3bb5775bc67",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "c557eec9498d069af823cee972c58d5a4d1aad77b6560456451cd3bb5775bc67"
+    },
+    {
       "@id": "#sha256-c5beddc2916195db47cd2b97e06ed3f2a4c8b3957c9c2432d4a9d05a6d27038a",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -13632,6 +13993,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "ccb05c5937025c868697299c845e49efa175ad27fb8aefd5b26eef83bc34568b"
+    },
+    {
+      "@id": "#sha256-cd80001961e922527ad17e3c77315aefe600076bc3fcfe0a9e7df5c791998fa5",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "cd80001961e922527ad17e3c77315aefe600076bc3fcfe0a9e7df5c791998fa5"
     },
     {
       "@id": "#sha256-ced70df13e4b7d7209ec100129ec356b97ded3413c68f17bb96f28f71500bf8e",
@@ -13688,6 +14057,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f"
+    },
+    {
+      "@id": "#sha256-d3ec881d3ac280315f840dd8b812a1b4025e4664e7c13d4357a4387d41ff9f13",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "d3ec881d3ac280315f840dd8b812a1b4025e4664e7c13d4357a4387d41ff9f13"
     },
     {
       "@id": "#sha256-d44cfe4b574685b999aad979a93f2e49ffaf90e809353d4dbfc405360a056bc1",
@@ -13906,6 +14283,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "e55e7b74e6577233405912bc4eff4b19cafa6df7b24cf3ecd9312b56e365b3a4"
     },
     {
+      "@id": "#sha256-e5779cae74d78ab57c6f2d7bccc3109ff9008f6a9c007e27c9f939ea041c95ef",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "e5779cae74d78ab57c6f2d7bccc3109ff9008f6a9c007e27c9f939ea041c95ef"
+    },
+    {
       "@id": "#sha256-e58b0b5cecc8a2ef3074da3484439b14197480c543edac32f34d96636d0b5ace",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -14058,6 +14443,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668"
     },
     {
+      "@id": "#sha256-f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0"
+    },
+    {
       "@id": "#sha256-f6b449ad9ca49b7d43adfeedf9c17f6092a77587a7f63e2c1fb1092236e069a9",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -14090,6 +14483,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "f85160ab999516d599340a5712ac04a13c09c919290ff781e95c1e8d3e717fe0"
     },
     {
+      "@id": "#sha256-f873977676fb58dd75c724ca0ee551af39e6fd3d4613ee726afcd6cc769b853f",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "f873977676fb58dd75c724ca0ee551af39e6fd3d4613ee726afcd6cc769b853f"
+    },
+    {
       "@id": "#sha256-f93903844c5d79f60b27e3be616492febfc972e8dae30e489558b10688a7adfe",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -14112,6 +14513,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "fb0853a2f4f6a7d79e2356f3d763f64ab98c56bdb9a3d12c5102cede2e5dc2f2"
+    },
+    {
+      "@id": "#sha256-fc8d4eee46f37def335b976768c1eae8bb6c0b2df95da86fb721e2d7f8325cb2",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "fc8d4eee46f37def335b976768c1eae8bb6c0b2df95da86fb721e2d7f8325cb2"
     },
     {
       "@id": "#sha256-fcad6720d87a806327c1b0679b917c1aba5a238697c43a3c7afdce866dd95afa",
@@ -15617,6 +16026,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49122833102",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/actions/runs/49122833102",
+      "identifier": "https://github.com/uwarring82/moon-twin/actions/runs/49122833102",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "http://lroc.sese.asu.edu/posts/1131",
       "@type": "CreativeWork",
       "name": "http://lroc.sese.asu.edu/posts/1131",
@@ -16051,6 +16467,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313",
+      "identifier": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://uwarring82.github.io/moon-twin/docs/model-guide.html",
       "@type": "CreativeWork",
       "name": "https://uwarring82.github.io/moon-twin/docs/model-guide.html",
@@ -16261,6 +16684,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://github.com/uwarring82/moon-twin/actions/runs/49116858602",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/actions/runs/49116858602",
+      "identifier": "https://github.com/uwarring82/moon-twin/actions/runs/49116858602",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://en.wikipedia.org/wiki/Sergei_Korolev",
       "@type": "CreativeWork",
       "name": "https://en.wikipedia.org/wiki/Sergei_Korolev",
@@ -16373,6 +16803,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://github.com/uwarring82/moon-twin/pull/17",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/pull/17",
+      "identifier": "https://github.com/uwarring82/moon-twin/pull/17",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://www.lroc.asu.edu/posts/1358",
       "@type": "CreativeWork",
       "name": "https://www.lroc.asu.edu/posts/1358",
@@ -16433,6 +16870,13 @@
       "@type": "CreativeWork",
       "name": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%275%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
       "identifier": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%275%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://github.com/uwarring82/moon-twin/pull/18",
+      "@type": "CreativeWork",
+      "name": "https://github.com/uwarring82/moon-twin/pull/18",
+      "identifier": "https://github.com/uwarring82/moon-twin/pull/18",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {

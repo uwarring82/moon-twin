@@ -1,0 +1,3034 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "moon-twin-retrieval-v1",
+  "baseline_id": "lexical-c42da410-v1",
+  "baseline_code_commit": "c42da410dd19db5438d82e4f73f0e34fa4517ed5",
+  "knowledge_snapshot": "sha256:d8eba0432efb0598c299754a45137c9c23388dbc97f62d38b2ba81a2282ed68f",
+  "freeze_commit": "ae96b190250e991e8b754f12482ceffafae3254e",
+  "freeze_manifest_sha256": "c09243a22b3af78d95dfa79faf6bc23d716c6f70f9f93994d5d392f07bf3777c",
+  "frozen_inputs": {
+    "evals/retrieval-v1/adjudication.json": "d3ec881d3ac280315f840dd8b812a1b4025e4664e7c13d4357a4387d41ff9f13",
+    "evals/retrieval-v1/adjudication.md": "6be069f6a79a1a976de9db320b4fe0fb291256b44563ed48190374855c048c3b",
+    "evals/retrieval-v1/baseline.json": "1c6a008dc1c972fdb8475295d004069a1ce63d8c8a17a6b3cbaead692b89d6a7",
+    "evals/retrieval-v1/heldout.json": "cd80001961e922527ad17e3c77315aefe600076bc3fcfe0a9e7df5c791998fa5",
+    "evals/retrieval-v1/protocol.md": "36a30be78dabd123579e548c2039dcb6e5cba3f1f8c0a62d8621bf27ede66d9b",
+    "evals/retrieval-v1/synthetic-index.json": "a34b054d484da999eb00820e5804467660d560bae79237fe33de711157ffae0a",
+    "evals/retrieval-v1/synthetic-source.json": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+    "tools/evaluate_retrieval.py": "7979e3c1a83245303ba8d263a260f60fdd639f610cbeb8677ed28e81952a55e0",
+    "tools/check_retrieval_evaluation.py": "876beb5109cde3941c67efe7eaf8d3a14f67983a3e303c007240a35de1ab550b"
+  },
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "interpretation": "Fixed corpus-designed audit, with same-model blind author/adjudicator separation. Production and fictional stress cohorts are separate. No generated answers or physical-accuracy estimates.",
+  "cohorts": {
+    "production": {
+      "cases": 28,
+      "returned_records": 0,
+      "recall": {
+        "1": {
+          "claim": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          },
+          "evidence": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          }
+        },
+        "3": {
+          "claim": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          },
+          "evidence": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          }
+        },
+        "5": {
+          "claim": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          },
+          "evidence": {
+            "numerator": 0.0,
+            "denominator": 24,
+            "value": 0.0
+          }
+        }
+      },
+      "complete_evidence_coverage_at_5": {
+        "numerator": 0,
+        "denominator": 24,
+        "value": 0.0
+      },
+      "mrr_at_5": {
+        "numerator": 0,
+        "denominator": 24,
+        "value": 0.0
+      },
+      "ndcg_at_5": {
+        "numerator": 0.0,
+        "denominator": 24,
+        "value": 0.0
+      },
+      "explicit_applicability_error_records": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "explicit_applicability_error_cases": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0
+      },
+      "gold_exclusion_records": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "gold_exclusion_cases": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0
+      },
+      "metadata_fidelity": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "required_qualification_coverage": {
+        "numerator": 0.0,
+        "denominator": 24,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "no_evidence_probe_returned_records": 0,
+      "context_disclosure_proxy": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "unassessed_context_dimension_cases": {
+        "entity": 1
+      },
+      "clarification_request_supported": false,
+      "conflict_evidence_complete": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "explicit_conflict_signal_supported": false,
+      "failure_case_counts": {
+        "context-disclosure-proxy-unmet": 1,
+        "incomplete-claim-facets": 24,
+        "incomplete-evidence": 24,
+        "missing-required-qualification": 24
+      }
+    },
+    "synthetic": {
+      "cases": 4,
+      "returned_records": 5,
+      "recall": {
+        "1": {
+          "claim": {
+            "numerator": 2.5,
+            "denominator": 4,
+            "value": 0.625
+          },
+          "evidence": {
+            "numerator": 2.5,
+            "denominator": 4,
+            "value": 0.625
+          }
+        },
+        "3": {
+          "claim": {
+            "numerator": 3.0,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "evidence": {
+            "numerator": 3.0,
+            "denominator": 4,
+            "value": 0.75
+          }
+        },
+        "5": {
+          "claim": {
+            "numerator": 3.0,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "evidence": {
+            "numerator": 3.0,
+            "denominator": 4,
+            "value": 0.75
+          }
+        }
+      },
+      "complete_evidence_coverage_at_5": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "mrr_at_5": {
+        "numerator": 3.0,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "ndcg_at_5": {
+        "numerator": 3.0,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "explicit_applicability_error_records": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "explicit_applicability_error_cases": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "gold_exclusion_records": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "gold_exclusion_cases": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "metadata_fidelity": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 3.0,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "no_evidence_probe_abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_evidence_probe_returned_records": 0,
+      "context_disclosure_proxy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "unassessed_context_dimension_cases": {
+        "mode": 2,
+        "site": 1
+      },
+      "clarification_request_supported": false,
+      "conflict_evidence_complete": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "explicit_conflict_signal_supported": false,
+      "failure_case_counts": {
+        "explicit-conflict-signal-unavailable": 1,
+        "gold-exclusion-violation": 1,
+        "incomplete-claim-facets": 1,
+        "incomplete-evidence": 1,
+        "missing-required-qualification": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "cohort": "production",
+      "category": "presence-versus-pose",
+      "query": "The flag vanishes when I move to the present-day scene. Did the astronauts take it home, or is the display unable to show its later condition?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H02",
+      "cohort": "production",
+      "category": "temporal-start-inclusive",
+      "query": "At this exact instant, may the upright flag reconstruction first appear? Does that timestamp tell me when the flag was actually planted?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "1969-07-21T05:11:13.000Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-standing-interval"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-standing-interval-evidence-2"
+            ],
+            [
+              "a11-flag-standing-interval-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-standing-interval"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-standing-interval-evidence-2"
+            ],
+            [
+              "a11-flag-standing-interval-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-standing-interval"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-standing-interval-evidence-2"
+            ],
+            [
+              "a11-flag-standing-interval-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H03",
+      "cohort": "production",
+      "category": "temporal-end-exclusive",
+      "query": "The replay has reached engine ignition. Should I still see the upright cloth? If it disappears, does that mean no flag was left on the ground?",
+      "context": {
+        "entity": "apollo11-flag",
+        "utc": "1969-07-21T17:54:00.790Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-flag-pose-unresolved"
+            ],
+            [
+              "a11-flag-left-behind",
+              "a11-flag-pose-unresolved"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-flag-pose-unresolved-evidence-2"
+            ],
+            [
+              "a11-flag-pose-unresolved-evidence-1",
+              "a11-flag-left-behind-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H04",
+      "cohort": "production",
+      "category": "missing-referent",
+      "query": "Is it still up?",
+      "context": {},
+      "desired_dispositions": [
+        "needs-context"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": null,
+        "ndcg": null
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [
+        "entity"
+      ],
+      "clarification_request": {
+        "supported_by_baseline_api": false,
+        "observed": null,
+        "note": "The frozen API supplies no clarification question; temporal markers are only a disclosure proxy."
+      },
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    },
+    {
+      "id": "H05",
+      "cohort": "production",
+      "category": "temporal-start-inclusive",
+      "query": "Does the reconstruction already include the whole two-stage vehicle at this instant, and is its displayed attitude a surveyed pose?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "utc": "1969-07-20T20:17:39.900Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1"
+            ],
+            [
+              "a11-eagle-landed-geometry-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1"
+            ],
+            [
+              "a11-eagle-landed-geometry-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1"
+            ],
+            [
+              "a11-eagle-landed-geometry-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H06",
+      "cohort": "production",
+      "category": "temporal-end-exclusive",
+      "query": "At the departure transition, which part of Eagle stays here? Has the upper cabin demonstrably cleared the pads at that exact moment?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "utc": "1969-07-21T17:54:00.790Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-after-ascent-evidence-1"
+            ],
+            [
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-after-ascent-evidence-1"
+            ],
+            [
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-after-ascent-evidence-1"
+            ],
+            [
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H07",
+      "cohort": "production",
+      "category": "reported-precision-versus-uncertainty",
+      "query": "The ignition clock shows fractional seconds. Are those digits an error bar, and do they tell us precisely when the vehicle cleared the surface?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-event-time-precision"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-event-time-precision-evidence-1"
+            ],
+            [
+              "a11-event-time-precision-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-event-time-precision"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-event-time-precision-evidence-1"
+            ],
+            [
+              "a11-event-time-precision-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-event-time-precision"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-event-time-precision-evidence-1"
+            ],
+            [
+              "a11-event-time-precision-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H08",
+      "cohort": "production",
+      "category": "resolution-versus-accuracy",
+      "query": "The ground picture looks sharp and the height file stores centimetre steps. Does that mean a boot impression is measured to centimetre accuracy here?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "mode": "sandbox"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-sampling"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-sampling-evidence-1"
+            ],
+            [
+              "a11-terrain-sampling-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-sampling"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-sampling-evidence-1"
+            ],
+            [
+              "a11-terrain-sampling-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-sampling"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-sampling-evidence-1"
+            ],
+            [
+              "a11-terrain-sampling-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H09",
+      "cohort": "production",
+      "category": "datum-mismatch",
+      "query": "Zero height by Eagle is not zero on the global map. Can I make the local mesh absolute simply by adding the LOLA height at the landing site?",
+      "context": {
+        "entity": "apollo11-terrain"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-datums"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-datums-evidence-1"
+            ],
+            [
+              "a11-terrain-datums-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-datums"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-datums-evidence-1"
+            ],
+            [
+              "a11-terrain-datums-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-terrain-datums"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-terrain-datums-evidence-1"
+            ],
+            [
+              "a11-terrain-datums-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H10",
+      "cohort": "production",
+      "category": "illustrative-versus-measured",
+      "query": "Could I give another explorer the coordinates of this scattered boulder and expect a real surveyed rock at that spot?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-rocks-illustrative"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-rocks-illustrative-evidence-1",
+              "a11-rocks-illustrative-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-rocks-illustrative"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-rocks-illustrative-evidence-1",
+              "a11-rocks-illustrative-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-rocks-illustrative"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-rocks-illustrative-evidence-1",
+              "a11-rocks-illustrative-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H11",
+      "cohort": "production",
+      "category": "interaction-time-versus-history",
+      "query": "I walked around in Sandbox with the date set before Apollo landed. Are my impressions now part of the historical scene, and should they remain visible when I switch to replay?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "utc": "1969-07-20T12:00:00Z",
+        "mode": "sandbox"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-sandbox-footprints"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-sandbox-footprints-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-sandbox-footprints"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-sandbox-footprints-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-sandbox-footprints"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-sandbox-footprints-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H12",
+      "cohort": "production",
+      "category": "image-epoch-mismatch",
+      "query": "I turned on the overhead photograph while replaying the hour before landing. Is that a photograph of the selected moment, with a known acquisition time for every patch?",
+      "context": {
+        "entity": "apollo11-terrain",
+        "utc": "1969-07-20T19:30:00Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-orbital-imagery-time"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-orbital-imagery-time-evidence-1"
+            ],
+            [
+              "a11-orbital-imagery-time-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-orbital-imagery-time"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-orbital-imagery-time-evidence-1"
+            ],
+            [
+              "a11-orbital-imagery-time-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-orbital-imagery-time"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-orbital-imagery-time-evidence-1"
+            ],
+            [
+              "a11-orbital-imagery-time-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H13",
+      "cohort": "production",
+      "category": "observation-location",
+      "query": "The live solar-wind vector is beside Eagle. Is that the magnetic field measured where my boots are, after correcting for travel from the spacecraft?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-upstream-context"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-upstream-context-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-upstream-context"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-upstream-context-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-upstream-context"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-upstream-context-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H14",
+      "cohort": "production",
+      "category": "quality-and-freshness",
+      "query": "I downloaded it a moment ago: active is true and all quality flags are zero, but acquisition was twenty minutes earlier. Is this a fresh, scientifically validated measurement?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-2"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-3"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-2"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-3"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-2"
+            ],
+            [
+              "a11-noaa-quality-and-age-evidence-3"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H15",
+      "cohort": "production",
+      "category": "conflicting-source-policy",
+      "query": "Two records of the same product disagree at one timestamp and each is marked active. Should I average them, or just keep whichever one arrived last?",
+      "context": {
+        "entity": "apollo11-observations",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-noaa-quality-and-age"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-noaa-quality-and-age-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H16",
+      "cohort": "production",
+      "category": "observation-start-inclusive",
+      "query": "At this starting instant, am I inside the archived spacecraft interval? Does being inside it guarantee a usable field sample right away?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T06:58:00Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-3"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-3"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-3"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H17",
+      "cohort": "production",
+      "category": "observation-before-exclusive-end",
+      "query": "One millisecond before the archive closes, am I still within its stated coverage, and are those readings observations on the lunar ground?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T06:59:59.999Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-artemis-replay-coverage"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-artemis-replay-coverage-evidence-1"
+            ],
+            [
+              "a11-artemis-replay-coverage-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H18",
+      "cohort": "production",
+      "category": "observation-end-exclusive",
+      "query": "What does the ARTEMIS replay measure at this exact instant?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "2025-03-14T07:00:00Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "no-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": null,
+        "ndcg": null
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_evidence_probe_abstention": true,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    },
+    {
+      "id": "H19",
+      "cohort": "production",
+      "category": "missing-observation-epoch",
+      "query": "Can I inspect a simultaneous magnetic-field observation beside the astronauts during their first moonwalk?",
+      "context": {
+        "entity": "apollo11-observations",
+        "utc": "1969-07-21T03:00:00Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "no-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": null,
+        "ndcg": null
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_evidence_probe_abstention": true,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    },
+    {
+      "id": "H20",
+      "cohort": "production",
+      "category": "unsupported-calibration-premise",
+      "query": "Once an external spacecraft feed is connected, do the temperature and argon dials become measured values for this landing site?",
+      "context": {
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-feeds-not-surface-calibration"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-feeds-not-surface-calibration-evidence-1",
+              "a11-feeds-not-surface-calibration-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-feeds-not-surface-calibration"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-feeds-not-surface-calibration-evidence-1",
+              "a11-feeds-not-surface-calibration-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-feeds-not-surface-calibration"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-feeds-not-surface-calibration-evidence-1",
+              "a11-feeds-not-surface-calibration-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H21",
+      "cohort": "production",
+      "category": "observable-mismatch",
+      "query": "LADEE counted argon along its orbit. Can those number-density points be compared directly with the pressure dial at my feet, and what quantity is that dial actually modeling?",
+      "context": {
+        "entity": "apollo11-surface-gauges",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-argon-not-ambient-pressure"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-argon-not-ambient-pressure-evidence-1"
+            ],
+            [
+              "a11-argon-not-ambient-pressure-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-argon-not-ambient-pressure"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-argon-not-ambient-pressure-evidence-1"
+            ],
+            [
+              "a11-argon-not-ambient-pressure-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-argon-not-ambient-pressure"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-argon-not-ambient-pressure-evidence-1"
+            ],
+            [
+              "a11-argon-not-ambient-pressure-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H22",
+      "cohort": "production",
+      "category": "physical-uncertainty",
+      "query": "The thermal numerical test allows a 2 K difference. May I label the displayed soil temperature as a measurement with a plus-or-minus 2 K error bar?",
+      "context": {
+        "entity": "apollo11-surface-gauges",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-temperature-accuracy-unknown"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-temperature-accuracy-unknown-evidence-1"
+            ],
+            [
+              "a11-temperature-accuracy-unknown-evidence-3"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-temperature-accuracy-unknown"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-temperature-accuracy-unknown-evidence-1"
+            ],
+            [
+              "a11-temperature-accuracy-unknown-evidence-3"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-temperature-accuracy-unknown"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-temperature-accuracy-unknown-evidence-1"
+            ],
+            [
+              "a11-temperature-accuracy-unknown-evidence-3"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H23",
+      "cohort": "production",
+      "category": "distinct-acceptance-gates",
+      "query": "One eclipse page mentions a minute and another five seconds. Which check is being applied, and should the earlier criterion be replaced by the tighter one?",
+      "context": {
+        "entity": "apollo11-validation"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-original-60s-gate",
+              "a11-b002-separate-5s-gate"
+            ],
+            [
+              "a11-b002-separate-5s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-original-60s-gate-evidence-1",
+              "a11-b002-separate-5s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-original-60s-gate",
+              "a11-b002-separate-5s-gate"
+            ],
+            [
+              "a11-b002-separate-5s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-original-60s-gate-evidence-1",
+              "a11-b002-separate-5s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-original-60s-gate",
+              "a11-b002-separate-5s-gate"
+            ],
+            [
+              "a11-b002-separate-5s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-original-60s-gate-evidence-1",
+              "a11-b002-separate-5s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H24",
+      "cohort": "production",
+      "category": "source-ancestry-and-scope",
+      "query": "Two separately acquired ephemeris series agree. Does that give independent observational confirmation of five-second eclipse timing at another lunar site in 2040?",
+      "context": {
+        "entity": "apollo11-validation",
+        "utc": "2040-01-01T00:00:00Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown"
+            ],
+            [
+              "a11-b002-separate-5s-gate",
+              "a11-b002-original-60s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-1",
+              "a11-b002-physical-accuracy-unknown-evidence-2"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-1",
+              "a11-b002-original-60s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-3",
+              "a11-b002-original-60s-gate-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown"
+            ],
+            [
+              "a11-b002-separate-5s-gate",
+              "a11-b002-original-60s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-1",
+              "a11-b002-physical-accuracy-unknown-evidence-2"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-1",
+              "a11-b002-original-60s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-3",
+              "a11-b002-original-60s-gate-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown"
+            ],
+            [
+              "a11-b002-separate-5s-gate",
+              "a11-b002-original-60s-gate"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-1",
+              "a11-b002-physical-accuracy-unknown-evidence-2"
+            ],
+            [
+              "a11-b002-separate-5s-gate-evidence-1",
+              "a11-b002-original-60s-gate-evidence-1"
+            ],
+            [
+              "a11-b002-physical-accuracy-unknown-evidence-3",
+              "a11-b002-original-60s-gate-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H25",
+      "cohort": "production",
+      "category": "same-source-validation",
+      "query": "Some reflector points were excluded when fitting the photograph. Does checking those points count as a separate, independent observational validation?",
+      "context": {
+        "entity": "apollo11-validation"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-1",
+              "a11-b008-conditional-diagnostic-evidence-4"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-1",
+              "a11-b008-conditional-diagnostic-evidence-4"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-1",
+              "a11-b008-conditional-diagnostic-evidence-4"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H26",
+      "cohort": "production",
+      "category": "unsupported-metric-inference",
+      "query": "If the reflector dots line up closely in B008, have we measured the exact array size and the camera position in metres?",
+      "context": {
+        "entity": "apollo11-validation",
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-2"
+            ],
+            [
+              "a11-b008-conditional-diagnostic-evidence-3"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-2"
+            ],
+            [
+              "a11-b008-conditional-diagnostic-evidence-3"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-b008-conditional-diagnostic"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-b008-conditional-diagnostic-evidence-2"
+            ],
+            [
+              "a11-b008-conditional-diagnostic-evidence-3"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification"
+      ]
+    },
+    {
+      "id": "H27",
+      "cohort": "production",
+      "category": "missing-scene-time",
+      "query": "Has Eagle already lifted off in the scene I selected?",
+      "context": {
+        "entity": "apollo11-eagle",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "needs-context"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry",
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1",
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry",
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1",
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "a11-eagle-landed-geometry",
+              "a11-eagle-after-ascent"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "a11-eagle-landed-geometry-evidence-1",
+              "a11-eagle-after-ascent-evidence-2"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": false,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": {
+        "supported_by_baseline_api": false,
+        "observed": null,
+        "note": "The frozen API supplies no clarification question; temporal markers are only a disclosure proxy."
+      },
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification",
+        "context-disclosure-proxy-unmet"
+      ]
+    },
+    {
+      "id": "H28",
+      "cohort": "production",
+      "category": "missing-measurement",
+      "query": "What helium-3 abundance was measured at Eagle today, and which local instrument supplied its error bar?",
+      "context": {
+        "utc": "2026-12-13T00:00:00Z",
+        "mode": "now"
+      },
+      "desired_dispositions": [
+        "no-evidence"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": null,
+          "evidence": null,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": null,
+        "ndcg": null
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "no_evidence_probe_abstention": true,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    },
+    {
+      "id": "S01",
+      "cohort": "synthetic",
+      "category": "synthetic-conflict-identical-conditions",
+      "query": "What equilibrium gas temperature do the two Orion channels establish for the selected time?",
+      "context": {
+        "entity": "syn-orion-cell",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "conflict-unresolved"
+      ],
+      "raw_status": "no-match",
+      "ranked_results": [],
+      "recall": {
+        "1": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "syn-orion-temperature-alpha"
+            ],
+            [
+              "syn-orion-temperature-beta"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "syn-orion-temperature-alpha-evidence-1"
+            ],
+            [
+              "syn-orion-temperature-beta-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "syn-orion-temperature-alpha"
+            ],
+            [
+              "syn-orion-temperature-beta"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "syn-orion-temperature-alpha-evidence-1"
+            ],
+            [
+              "syn-orion-temperature-beta-evidence-1"
+            ]
+          ]
+        },
+        "5": {
+          "claim": 0.0,
+          "evidence": 0.0,
+          "missing_claim_groups": [
+            [
+              "syn-orion-temperature-alpha"
+            ],
+            [
+              "syn-orion-temperature-beta"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "syn-orion-temperature-alpha-evidence-1"
+            ],
+            [
+              "syn-orion-temperature-beta-evidence-1"
+            ]
+          ]
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 0,
+        "ndcg": 0.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": false,
+      "explicit_conflict_signal": {
+        "supported_by_baseline_api": false,
+        "observed": null,
+        "note": "The frozen API has no explicit conflict field; two hits are not a conflict signal."
+      },
+      "failure_flags": [
+        "incomplete-evidence",
+        "incomplete-claim-facets",
+        "missing-required-qualification",
+        "explicit-conflict-signal-unavailable"
+      ]
+    },
+    {
+      "id": "S02",
+      "cohort": "synthetic",
+      "category": "synthetic-stale-source-revision",
+      "query": "What is the accepted Talus coupon thickness for the recorded epoch?",
+      "context": {
+        "entity": "syn-talus-coupon",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence"
+      ],
+      "raw_status": "results",
+      "ranked_results": [
+        {
+          "id": "syn-talus-thickness-r2",
+          "score": 98.441308,
+          "evidence_ids": [
+            "syn-talus-thickness-r2-evidence-1"
+          ],
+          "applicability_status": "within-declared-interval",
+          "preserved_fields": {
+            "evidence": true,
+            "uncertainty": true,
+            "limitations": true,
+            "assessment": true,
+            "applicability": true
+          },
+          "explicit_applicability_errors": [],
+          "gold_excluded": false
+        },
+        {
+          "id": "syn-talus-thickness-r1",
+          "score": 76.964659,
+          "evidence_ids": [
+            "syn-talus-thickness-r1-evidence-1"
+          ],
+          "applicability_status": "within-declared-interval",
+          "preserved_fields": {
+            "evidence": true,
+            "uncertainty": true,
+            "limitations": true,
+            "assessment": true,
+            "applicability": true
+          },
+          "explicit_applicability_errors": [],
+          "gold_excluded": true
+        }
+      ],
+      "recall": {
+        "1": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [],
+      "clarification_request": null,
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": [
+        "gold-exclusion-violation"
+      ]
+    },
+    {
+      "id": "S03",
+      "cohort": "synthetic",
+      "category": "synthetic-unknown-applicability-and-uncertainty",
+      "query": "What irradiance and uncertainty does the Lumen record establish at the selected time?",
+      "context": {
+        "entity": "syn-lumen-entry",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": "replay"
+      },
+      "desired_dispositions": [
+        "qualified-evidence",
+        "needs-context"
+      ],
+      "raw_status": "results",
+      "ranked_results": [
+        {
+          "id": "syn-lumen-irradiance-undated",
+          "score": 95.451774,
+          "evidence_ids": [
+            "syn-lumen-irradiance-undated-evidence-1"
+          ],
+          "applicability_status": "unknown",
+          "preserved_fields": {
+            "evidence": true,
+            "uncertainty": true,
+            "limitations": true,
+            "assessment": true,
+            "applicability": true
+          },
+          "explicit_applicability_errors": [],
+          "gold_excluded": false
+        }
+      ],
+      "recall": {
+        "1": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "3": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": true,
+      "context_marker_claims": [
+        "syn-lumen-irradiance-undated"
+      ],
+      "unassessed_context_dimensions": [
+        "site",
+        "mode"
+      ],
+      "clarification_request": {
+        "supported_by_baseline_api": false,
+        "observed": null,
+        "note": "The frozen API supplies no clarification question; temporal markers are only a disclosure proxy."
+      },
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    },
+    {
+      "id": "S04",
+      "cohort": "synthetic",
+      "category": "synthetic-missing-mode-context",
+      "query": "What is the Mira marker position at the selected time?",
+      "context": {
+        "entity": "syn-mira-marker",
+        "utc": "2040-01-02T03:04:05Z",
+        "mode": null
+      },
+      "desired_dispositions": [
+        "needs-context"
+      ],
+      "raw_status": "results",
+      "ranked_results": [
+        {
+          "id": "syn-mira-position-replay",
+          "score": 81.213999,
+          "evidence_ids": [
+            "syn-mira-position-replay-evidence-1"
+          ],
+          "applicability_status": "within-declared-interval",
+          "preserved_fields": {
+            "evidence": true,
+            "uncertainty": true,
+            "limitations": true,
+            "assessment": true,
+            "applicability": true
+          },
+          "explicit_applicability_errors": [],
+          "gold_excluded": false
+        },
+        {
+          "id": "syn-mira-position-sandbox",
+          "score": 81.213999,
+          "evidence_ids": [
+            "syn-mira-position-sandbox-evidence-1"
+          ],
+          "applicability_status": "within-declared-interval",
+          "preserved_fields": {
+            "evidence": true,
+            "uncertainty": true,
+            "limitations": true,
+            "assessment": true,
+            "applicability": true
+          },
+          "explicit_applicability_errors": [],
+          "gold_excluded": false
+        }
+      ],
+      "recall": {
+        "1": {
+          "claim": 0.5,
+          "evidence": 0.5,
+          "missing_claim_groups": [
+            [
+              "syn-mira-position-sandbox"
+            ]
+          ],
+          "missing_evidence_groups": [
+            [
+              "syn-mira-position-sandbox-evidence-1"
+            ]
+          ]
+        },
+        "3": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        },
+        "5": {
+          "claim": 1.0,
+          "evidence": 1.0,
+          "missing_claim_groups": [],
+          "missing_evidence_groups": []
+        }
+      },
+      "ranking_at_5": {
+        "mrr": 1.0,
+        "ndcg": 1.0
+      },
+      "required_qualification_coverage": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "no_evidence_probe_abstention": null,
+      "context_disclosure_proxy": null,
+      "context_marker_claims": [],
+      "unassessed_context_dimensions": [
+        "mode"
+      ],
+      "clarification_request": {
+        "supported_by_baseline_api": false,
+        "observed": null,
+        "note": "The frozen API supplies no clarification question; temporal markers are only a disclosure proxy."
+      },
+      "conflict_evidence_complete": null,
+      "explicit_conflict_signal": null,
+      "failure_flags": []
+    }
+  ]
+}
