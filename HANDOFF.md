@@ -2,6 +2,18 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Independently reviewed human-review preparation
+
+[PR #19](https://github.com/uwarring82/moon-twin/pull/19) was independently
+reviewed with no blocking finding and merged with history preserved at
+`19ba2b443e23e3d1dc1703e2b1df2927f4e0d7a0`.
+The [dated review and integration handoff](docs/handoffs/2026-12-13-human-adjudication-review.md)
+records packet fidelity, prospective-protocol and commitment findings, exact
+reviewed/merged identities and CI/publication evidence. This is agent review
+of preparation; actual human adjudication, visitor collection and both
+prospective freezes remain pending. The frozen v1 findings and PR #20's
+reflector audit are preserved. #1/#11's unresolved objectives remain open.
+
 ## Human adjudication and sealed-sample preparation
 
 The [human review packet](evals/human-review-v1/README.md) provides separate
@@ -13,8 +25,8 @@ No human review or fresh sample has been claimed. The original lexical baseline,
 18 development fixtures and all frozen v1 materials remain unchanged.
 The [dated preparation handoff](docs/handoffs/2026-12-13-human-adjudication-sealed-sample.md)
 records validation, publication identities and the remaining human actions.
-[PR #19](https://github.com/uwarring82/moon-twin/pull/19) requests independent
-review; its verification record identifies the final head/CI. #1/#11 remain open.
+Its original verification record identifies the authoring head/CI. The
+independent review and merge are recorded above. #1/#11 remain open.
 
 ## Independently reviewed Apollo 11 reflector audit
 
@@ -25,7 +37,8 @@ The [dated review and integration handoff](docs/handoffs/2026-12-13-apollo11-lrr
 records exact reviewed/merged identities, source and implementation findings,
 CI/publication evidence and the historical checker's future-skip limitation.
 Production geometry, B008 and frozen retrieval inputs remain unchanged.
-PR #19 stays separate; #1/#11's unresolved objectives remain open.
+At that audit checkpoint, PR #19 remained separate; #1/#11's unresolved
+objectives remain open.
 
 ## Apollo 11 reflector parameter/source audit
 
