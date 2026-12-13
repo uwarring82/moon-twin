@@ -16,6 +16,32 @@ records validation, publication identities and the remaining human actions.
 [PR #19](https://github.com/uwarring82/moon-twin/pull/19) requests independent
 review; its verification record identifies the final head/CI. #1/#11 remain open.
 
+## Independently reviewed Apollo 11 reflector audit
+
+[PR #20](https://github.com/uwarring82/moon-twin/pull/20) was independently
+reviewed with no blocking finding and merged with history preserved at
+`60344ab09a68e0bef83244cba04522d750923fd6`.
+The [dated review and integration handoff](docs/handoffs/2026-12-13-apollo11-lrrr-review.md)
+records exact reviewed/merged identities, source and implementation findings,
+CI/publication evidence and the historical checker's future-skip limitation.
+Production geometry, B008 and frozen retrieval inputs remain unchanged.
+PR #19 stays separate; #1/#11's unresolved objectives remain open.
+
+## Apollo 11 reflector parameter/source audit
+
+The [dated audit handoff](docs/handoffs/2026-12-13-apollo11-lrrr-audit.md)
+records one bounded contribution for issue #1 on
+`audit/apollo11-lrrr-parameters`, published as
+[PR #20](https://github.com/uwarring82/moon-twin/pull/20).
+The [readable explanation](docs/apollo11-lrrr-parameter-audit.md) and
+[parameter mapping](data/engineering/apollo11/lrrr-parameter-audit.json) connect
+the actual constructor/B008 extractor to reinspected engineering definitions.
+Finished dimensions, pitch, margins and physical entrance-plane datums remain
+unknown where the evidence does not establish them. Production geometry, B008
+and retrieval inputs are unchanged. PR #19 remained separate; no merge or
+geometry fitting was part of that authoring checkpoint. Exact publication/CI references
+and the single later hypothesis are in the dated handoff.
+
 ## Retrieval validation checkpoint
 
 The [independent retrieval review](docs/handoffs/2026-12-13-retrieval-review.md)
