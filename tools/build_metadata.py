@@ -497,6 +497,17 @@ def apollo_product_metadata(record, path, url_ids):
     site_manifest = "data/sites/apollo11/manifest.json"
     model_manifest = "data/models/eagle/manifest.json"
     equipment_manifest = "data/models/apollo11-equipment/manifest.json"
+    if path == "data/models/apollo11-equipment/lrrr-v1-correspondence.json":
+        # This is a historical software result, not a current equipment input.
+        # Its old constructor/specification hashes apply at correspondence_commit;
+        # attaching today's /models record would falsely give v1 live-v2 lineage.
+        receipt = read_json(path)
+        record["metadata_gaps"]["observation_time"] = "Historical software correspondence and archival reproduction; the recording date is not a lunar observation epoch."
+        record["metadata_gaps"]["coordinate_frame"] = "The receipt retains geometry/layout fingerprints at its stated historical commits; it does not define a current scene coordinate product."
+        record["native_metadata"].append({"path": path, "pointer": "/", "record": receipt,
+            "is_based_on": [receipt["preserved_output"]["retained_result_path"]],
+            "note": "Historical input_sha256 applies only at correspondence_commit. The photographic source and result commits, preserved output and superseded live-equality scope remain verbatim. No dependency on the current equipment manifest or revised live geometry is asserted."})
+        return
     if path.startswith("data/sites/apollo11/"):
         manifest = read_json(site_manifest)
         record["source_ids"].extend(source_ids_for(manifest["source_url"], url_ids))

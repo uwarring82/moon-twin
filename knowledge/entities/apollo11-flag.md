@@ -4,8 +4,8 @@ Historical presence, supported standing interval and unresolved post-ascent pose
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391
-Review baseline: 21d1539a4a33068e78ce526a8bc550c0d608d57e
+Knowledge snapshot: sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5
+Review baseline: 8ff3cea3105897b252d07bd6eb3d76e999c3eb51
 
 ## The flag was left on the Moon
 
@@ -26,11 +26,11 @@ Uncertainty: unknown; Current physical condition is unresolved; there is no nume
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/evidence.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/evidence.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.
   Source a11-flag-history: [John Uri, NASA JSC: Flag Day — Flying High](https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/)
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/surface_present.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/surface_present.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: true
   Source a11-flag-history: [John Uri, NASA JSC: Flag Day — Flying High](https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/)
@@ -56,11 +56,11 @@ Uncertainty: unknown; Later orientation, fabric condition and exact fall time ar
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/evidence.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/3/evidence.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: flag left behind; Aldrin reported toppling during liftoff, but film does not independently record it. Current pose and fabric condition unresolved. Ignition time bounds the display transition, not a measured fall instant.
   Source a11-flag-history: [John Uri, NASA JSC: Flag Day — Flying High](https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/)
-- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/rendering.
+- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/rendering.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Approximate upright flag only before ascent when standing is documented. After ascent the original mapped position can be annotated, but no upright or arbitrary fallen mesh is asserted; the flag was left on the Moon.
 
@@ -85,16 +85,16 @@ Uncertainty: unknown; The exact deployment time and a pose valid throughout the 
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/evidence.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/evidence.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: photographs establish a standing flag before departure; pose changed overnight, so the fixed modeled pose is approximate
   Source a11-equipment-photogrammetry: [Pustynski and Jones: Photogrammetric Analysis of Apollo 11 Imagery](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html)
   Source a11-predeparture-photography: [NASA: 50 Years Ago: Apollo 11 — The Journey Home](https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/)
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/valid_from.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/valid_from.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: 1969-07-21T05:11:13.000Z
   Source a11-report: [Apollo 11 Mission Report, MSC-00171](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/valid_until.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /artifacts/5/states/2/valid_until.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: 1969-07-21T17:54:00.790Z
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)

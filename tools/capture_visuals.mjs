@@ -17,6 +17,7 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'Serve the revi
 const output=resolve(outputDirectory),profile=await mkdtemp(join(tmpdir(),'moon-visual-'));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const startedAt=new Date().toISOString();
+const synchronousCost=process.env.MOON_MEASURE_COST==='1';
 const harness={path:'tools/capture_visuals.mjs',sha256:digest(await readFile(new URL(import.meta.url)))};
 await mkdir(output,{recursive:true});
 const chrome=spawn(process.env.CHROME_BIN||'chromium',[
@@ -66,6 +67,20 @@ const shots=[
   {id:'psep-mobile',width:390,height:844,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
   {id:'psep-tablet',width:820,height:1180,mobile:true,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
   {id:'eagle-return-desktop',width:1280,height:800,camera:[-12.4,7.2,1.65,.7,-.5,1.9]},
+  // Second-pass cameras. The macro view resolves the adopted crop, while the
+  // walking/grazing views test its transition to subpixel material appearance.
+  {id:'soil-macro',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0]},
+  {id:'soil-grazing',width:1280,height:800,camera:[-11.95,7.15,.18,-11.35,6.4,0]},
+  {id:'soil-high-sun',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0],utc:'1969-07-25T18:00:00Z'},
+  {id:'reflector-sunlit',width:1280,height:800,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
+  {id:'reflector-walking',width:1280,height:800,camera:[-3.1,23.1,1.65,-1.606,21.36,.22],utc:'1969-07-25T18:00:00Z'},
+  {id:'reflector-mobile',width:390,height:844,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
+  {id:'reflector-tablet',width:820,height:1180,mobile:true,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
+  // A fixed UTC and world-anchored lateral path, followed by an exact return.
+  ...Array.from({length:9},(_,i)=>({id:'soil-motion-'+String(i).padStart(2,'0'),width:1280,height:800,
+    camera:[-11.78+i*.005,6.94,.13,-11.65+i*.005,6.78,0],motion_frame:i})),
+  {id:'soil-motion-return',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0]},
+  {id:'reflector-return-desktop',width:1280,height:800,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
 ];
 const selected=onlyShots?onlyShots.split(','):shots.map(shot=>shot.id);
 assert(selected.length&&new Set(selected).size===selected.length&&selected.every(id=>shots.some(shot=>shot.id===id)),'Unknown or duplicate shot ID');
@@ -101,31 +116,52 @@ try {
       fetch(base+'data/missions/artifacts.json').then(r=>r.json()),fetch(base+'data/models/apollo11-equipment/manifest.json').then(r=>r.json())]);
     const started=performance.now(),terrain=await loadTerrain(),canvas=document.querySelector('canvas');
     const world=await makeScene(canvas,terrain,{artifactRegistry:registry,equipmentManifest:manifest});
-    const sky=skyAt(new Date(${JSON.stringify(utc)}));
+      const sky=skyAt(new Date(${JSON.stringify(utc)}));
     world.setArtifactStates(artifactStateAt(Date.parse(${JSON.stringify(utc)}),registry));
     world.setEvidence({experiment:false,orbitalImagery:false});world.adapt(sky,120);
-    window.visualReview={terrain,world,sky,canvas,marked:false};
+    window.visualReview={terrain,world,sky,skyAt,artifactStateAt,registry,canvas,marked:false};
     const gl=canvas.getContext('webgl2'),debug=gl.getExtension('WEBGL_debug_renderer_info');
     return{load_ms:performance.now()-started,max_texture_size:gl.getParameter(gl.MAX_TEXTURE_SIZE),webgl_vendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):null,webgl_renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null};
   })()`);
   const results=[];
+  if(process.env.MOON_CHECK_SURFACE_SAMPLING==='1') {
+    const checks=await run(`import(${JSON.stringify(new URL('tools/surface_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceSampling())`);
+    console.log('Production sampler checks: '+JSON.stringify(checks));
+  }
   for(const shot of shots.filter(shot=>selected.includes(shot.id))) {
     const mobile=shot.mobile??shot.width<500;
     await command('Emulation.setDeviceMetricsOverride',{width:shot.width,height:shot.height,deviceScaleFactor:1,mobile});
     await command('Emulation.setTouchEmulationEnabled',{enabled:mobile});
     const result=await run(`(()=>{
-      const {terrain,world,sky,canvas}=visualReview,shot=${JSON.stringify(shot)};
+      const {terrain,world,canvas,skyAt,artifactStateAt,registry}=visualReview,shot=${JSON.stringify(shot)};
+      const simulationUTC=shot.utc||${JSON.stringify(utc)},sky=skyAt(new Date(simulationUTC));
+      world.setArtifactStates(artifactStateAt(Date.parse(simulationUTC),registry));world.adapt(sky,120);
       world.resize(shot.width,shot.height);world.setEvidence({experiment:!!shot.experiment,orbitalImagery:false});
       if(shot.experiment&&!visualReview.marked){world.tracks.stamp(-11.65,6.78,1.12,1,true);world.tracks.tick(2);visualReview.marked=true;}
       const [x,z,height,tx,tz,targetHeight]=shot.camera;
       const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1};
       for(let i=0;i<3;i++)world.draw(view,sky);
-      const gl=canvas.getContext('webgl2');gl.finish();
-      const start=performance.now();
-      for(let i=0;i<5;i++){world.draw(view,sky);gl.finish();}
-      return{camera:view,coarse_pointer:matchMedia('(pointer:coarse)').matches,cpu_draw_submission_ms_mean:(performance.now()-start)/5,dataset:{...canvas.dataset}};
+      const gl=canvas.getContext('webgl2'),costReadback=new Uint8Array(4);
+      // readPixels provides an observable completion barrier. gl.finish alone
+      // can leave browser/driver command scheduling in CPU submission timings.
+      const complete=()=>${synchronousCost}?
+        gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,costReadback):gl.finish();
+      complete();
+      const submission=[],synchronized=[];
+      for(let i=0;i<7;i++) {
+        const start=performance.now();world.draw(view,sky);const submitted=performance.now();complete();
+        submission.push(submitted-start);synchronized.push(performance.now()-start);
+      }
+      const fov=2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,shot.width/shot.height));
+      return{camera:view,simulation_utc:simulationUTC,illumination:{sun_direction:sky.bodies.Sun.direction,earth_direction:sky.bodies.Earth.direction,sunlight:sky.sunlight,earthlight:sky.earthlight,refracted:sky.refracted},
+        exposure:{adaptation_seconds:120,target_gain:sky.gain,tone_mapping:'Three.js default NoToneMapping',tone_mapping_exposure:1},
+        camera_projection:{vertical_fov_degrees:fov*180/Math.PI,effective_vertical_fov_degrees:2*Math.atan(Math.tan(fov/2)/view.zoom)*180/Math.PI,near_m:.075,far_m:16000},
+        coarse_pointer:matchMedia('(pointer:coarse)').matches,timing_completion:${JSON.stringify(synchronousCost?'one RGBA pixel readback':'gl.finish call')},cpu_draw_submission_ms:submission,synchronized_draw_ms:synchronized,
+        cpu_draw_submission_ms_mean:submission.reduce((a,b)=>a+b)/submission.length,
+        synchronized_draw_ms_mean:synchronized.reduce((a,b)=>a+b)/synchronized.length,dataset:{...canvas.dataset}};
     })()`);
     assert.equal(result.dataset.equipmentAvailability,'ready','all equipment constructors must load');
+    assert.deepEqual(errors,[],'no shader or browser errors before retaining a frame');
     assert.equal(result.dataset.equipmentVisible,'lrrr,psep,tv-camera','post-ascent historical equipment');
     assert.equal(result.dataset.flagGeometry,'unresolved','post-ascent flag pose must stay unresolved');
     assert.equal(result.dataset.eagleGeometry,'descent','post-ascent vehicle state');
@@ -153,7 +189,7 @@ try {
     sources.push(response.status===404?{path:optional,status:404,presence:'absent',evidence:'postcapture loopback probe; no browser import'}:
       {path:optional,status:200,presence:'present but not imported',sha256:digest(Buffer.from(await response.arrayBuffer())),evidence:'postcapture loopback probe; not a loaded module'});
   }
-  await writeFile(join(output,'capture.json'),JSON.stringify({schema_version:'1.0.0',site:base.href,simulation_utc:utc,capture_started_utc:startedAt,capture_completed_utc:new Date().toISOString(),orbital_imagery:false,device_scale_factor:1,source:'production renderer; fixed visitor cameras, not an observational validation',source_identity_method:'SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim',harness,chromium,timing_scope:'CPU submission of five repeated static frames including WebGL finish; not a measured animation frame rate or real-device performance benchmark',setup,errors,loaded_source_files:sources,shots:results},null,2)+'\n');
+  await writeFile(join(output,'capture.json'),JSON.stringify({schema_version:'2.0.0',site:base.href,default_simulation_utc:utc,capture_started_utc:startedAt,capture_completed_utc:new Date().toISOString(),orbital_imagery:false,device_scale_factor:1,source:'production renderer; fixed visitor cameras and deterministic movement sequence, not an observational validation',source_identity_method:'SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim',harness,chromium,timing_scope:synchronousCost?'Seven repeated frames per shot with one RGBA pixel readback after each draw; CPU submission and completed draw plus readback are recorded separately. Includes browser scheduling and readback overhead on software WebGL; not a measured GPU animation frame rate or real-device benchmark.':'Seven repeated frames per shot: JS CPU draw submission and draw plus gl.finish call recorded separately. Browser/driver scheduling can remain in these timings; not a measured GPU animation frame rate or real-device benchmark.',setup,errors,loaded_source_files:sources,shots:results},null,2)+'\n');
   console.log('Saved '+results.length+' production-renderer frames to '+output);
 } finally {
   socket?.close();chrome.kill();

@@ -1,0 +1,1586 @@
+{
+  "schema_version": "2.0.0",
+  "title": "Second bounded Moon Twin visual-fidelity contribution, 13 December 2026",
+  "purpose": "Source-constrained partial reflector construction and illustrative material appearance; no new photographic or retrieval evaluation.",
+  "image_processing": "Original PNG capture bytes copied verbatim; no crop, retouching, contrast adjustment or generated imagery.",
+  "baseline": {
+    "commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+    "tree": "5a683a864820efc139e7c90c97cab86cb18a221a"
+  },
+  "candidate": {
+    "source_commit": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
+    "tree": "e1671854c0ff7018df6ff5eb5cc31e4ff01484c7",
+    "local_capture_checkout": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
+    "identity_note": "Clean checkout of the remote immutable source commit; every actual loaded input is independently hashed against that commit."
+  },
+  "capture_records": {
+    "before": {
+      "path": "before/capture.json",
+      "sha256": "6cf9a3cc345ee9da619ccd06e435c99e086a4edc1c2ab655449c72f13683b736",
+      "source_commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+      "harness_commit": "5d2b942043bfe0dc223d2270c972d98aa0a79663",
+      "loaded_source_count": 34
+    },
+    "after": {
+      "path": "after/capture.json",
+      "sha256": "e725516d1c7fdfce49118f5961cb157a8fc1ac478aa2f858f9aae7249aecbf75",
+      "source_commit": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
+      "harness_commit": "d3d8f1d2de3e6956b2c1df31d01c3545e4e9aa46",
+      "loaded_source_count": 35
+    }
+  },
+  "comparisons": [
+    {
+      "id": "ground-eye",
+      "before": {
+        "path": "before/ground-eye.png",
+        "sha256": "c6b3c8cd77cb3e5dafc8dec38b02fc7cbcaafb952c488d5c701175262165a916",
+        "byte_length": 610439
+      },
+      "after": {
+        "path": "after/ground-eye.png",
+        "sha256": "eea80faad59e05665a821b272014206bff4e38f4ae1e35aee4da7271def857b7",
+        "byte_length": 607457
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.65,
+          "z": 6.78,
+          "height": 1.65,
+          "heading": 0.4519293953984119,
+          "pitch": -0.9463678078177262,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.049645182291666666,
+        "fraction_of_pixels_with_any_rgb_change": 0.110783203125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.5
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        }
+      }
+    },
+    {
+      "id": "reflector",
+      "before": {
+        "path": "before/reflector.png",
+        "sha256": "9f0bb726eed67840d16eae0183cddc6c3ef95b3238c7b4c8bec310b36aa7c49f",
+        "byte_length": 630758
+      },
+      "after": {
+        "path": "after/reflector.png",
+        "sha256": "442d6b964c2da895acc6c0790929b288b60244d4f5b749209b4ba630f779bff3",
+        "byte_length": 605252
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 29.6829986816328,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 3.5900397135416666,
+        "fraction_of_pixels_with_any_rgb_change": 0.304453125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.6000000014901161,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 1.199999999254942,
+          "draw_plus_gl_finish_ms_median": 1.199999999254942
+        }
+      }
+    },
+    {
+      "id": "sandbox-footprint",
+      "before": {
+        "path": "before/sandbox-footprint.png",
+        "sha256": "d95d2b80804d20316d4fcce2f846c4d5025db0078f29a630a4c331da63881fa3",
+        "byte_length": 822139
+      },
+      "after": {
+        "path": "after/sandbox-footprint.png",
+        "sha256": "cfbb9ed7b44356ee2d89b86d015af5be988eff687eba1321e8b8056e5652e532",
+        "byte_length": 806325
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.95,
+          "z": 7.15,
+          "height": 0.55,
+          "heading": 0.6812982252878471,
+          "pitch": -0.8561040346949795,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.5435826822916666,
+        "fraction_of_pixels_with_any_rgb_change": 0.6103330078125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5999999977648258,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.8000000007450581,
+          "draw_plus_gl_finish_ms_median": 0.8000000007450581
+        }
+      }
+    },
+    {
+      "id": "soil-macro",
+      "before": {
+        "path": "before/soil-macro.png",
+        "sha256": "1c3097f72e5349a2f7ea8b85bd4ea6dc65b003c37254ca17d4098f8027e6a46f",
+        "byte_length": 808587
+      },
+      "after": {
+        "path": "after/soil-macro.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.78,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9983509114583333,
+        "fraction_of_pixels_with_any_rgb_change": 0.7011171875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.5
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.3999999985098839,
+          "draw_plus_gl_finish_ms_median": 0.3999999985098839
+        }
+      }
+    },
+    {
+      "id": "soil-grazing",
+      "before": {
+        "path": "before/soil-grazing.png",
+        "sha256": "dbcd25de7143585c8abff7e445bb36388cc61e2d2c31bc95a48addb7c988f7e0",
+        "byte_length": 483823
+      },
+      "after": {
+        "path": "after/soil-grazing.png",
+        "sha256": "9618e4e5986bf7d239bfc4fa6ce3bace3b989155ca64c5ba36a4f6f95b4ad4ee",
+        "byte_length": 472819
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.95,
+          "z": 7.15,
+          "height": 0.18,
+          "heading": 0.6747409422235523,
+          "pitch": -0.14269627004875482,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.2661442057291667,
+        "fraction_of_pixels_with_any_rgb_change": 0.26749609375,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 1.1000000014901161,
+          "draw_plus_gl_finish_ms_median": 1.2000000029802322
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.8000000007450581,
+          "draw_plus_gl_finish_ms_median": 0.8000000007450581
+        }
+      }
+    },
+    {
+      "id": "soil-high-sun",
+      "before": {
+        "path": "before/soil-high-sun.png",
+        "sha256": "4f27114d99a7f27e704009c40fb19024ec7b543938133ff7d637c9263d7a07e8",
+        "byte_length": 910271
+      },
+      "after": {
+        "path": "after/soil-high-sun.png",
+        "sha256": "93ded1e199b5812f9477e45860d3eaf68677298f6065a6aa18fe3f281098b44f",
+        "byte_length": 876809
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.78,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 1.4694423828125,
+        "fraction_of_pixels_with_any_rgb_change": 0.7598984375,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.3999999985098839,
+          "draw_plus_gl_finish_ms_median": 0.3999999985098839
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.5999999977648258,
+          "draw_plus_gl_finish_ms_median": 0.5999999977648258
+        }
+      }
+    },
+    {
+      "id": "reflector-sunlit",
+      "before": {
+        "path": "before/reflector-sunlit.png",
+        "sha256": "433566000b39b4060cff94e7e1227713e33372f1758034b00eec40fe1a62d033",
+        "byte_length": 775271
+      },
+      "after": {
+        "path": "after/reflector-sunlit.png",
+        "sha256": "ce5c2fa15440563fbce8f987737561d0a0d3b0af19963f5f2274c8a694702d9e",
+        "byte_length": 750619
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 29.6829986816328,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 6.571744466145834,
+        "fraction_of_pixels_with_any_rgb_change": 0.3210078125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.6999999992549419,
+          "draw_plus_gl_finish_ms_median": 0.7000000029802322
+        }
+      }
+    },
+    {
+      "id": "reflector-walking",
+      "before": {
+        "path": "before/reflector-walking.png",
+        "sha256": "7e23a2b95f9659e4b91adc365d855b14a144dff8e6ba4b032c4b0a40c2c165da",
+        "byte_length": 603939
+      },
+      "after": {
+        "path": "after/reflector-walking.png",
+        "sha256": "1ae6a56ade4531986f2197c84fced90d10bb3410feffece408466ba1b80b37c6",
+        "byte_length": 601418
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -3.1,
+          "z": 23.1,
+          "height": 1.65,
+          "heading": 0.7094775772568637,
+          "pitch": -0.5616746941179568,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.83484375,
+        "fraction_of_pixels_with_any_rgb_change": 0.029734375,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.6999999992549419,
+          "draw_plus_gl_finish_ms_median": 0.6999999992549419
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.8000000007450581,
+          "draw_plus_gl_finish_ms_median": 0.8000000007450581
+        }
+      }
+    },
+    {
+      "id": "reflector-mobile",
+      "before": {
+        "path": "before/reflector-mobile.png",
+        "sha256": "1b3843c38126ed18a346378dba439b6fc7133678d9066b67d0d26aac89b630c9",
+        "byte_length": 219939
+      },
+      "after": {
+        "path": "after/reflector-mobile.png",
+        "sha256": "8df00819f0d7ea9a8bbc56b34084cad0e5946b8d8c5ea450a05aa2acbe580f68",
+        "byte_length": 214180
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 91.81686957818948,
+          "effective_vertical_fov_degrees": 59.664899872668975,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 390,
+        "height": 844,
+        "coarse_pointer": true
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 2048,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 4.5532982946490055,
+        "fraction_of_pixels_with_any_rgb_change": 0.20679608700935714,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.4000000022351742,
+          "draw_plus_gl_finish_ms_median": 0.4000000022351742
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.5999999977648258
+        }
+      }
+    },
+    {
+      "id": "reflector-tablet",
+      "before": {
+        "path": "before/reflector-tablet.png",
+        "sha256": "fda9fb3af401b13b993831d70054eb9e25d892852d77b9e4003bbc28bf80aef0",
+        "byte_length": 698882
+      },
+      "after": {
+        "path": "after/reflector-tablet.png",
+        "sha256": "c4f9aa8a76d15e818c9e0e24ef6bb765e80b7f2d193d57307527445468637272",
+        "byte_length": 677136
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 68.92980524310397,
+          "effective_vertical_fov_degrees": 41.745889241793186,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 820,
+        "height": 1180,
+        "coarse_pointer": true
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 2048,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 7.269816384180791,
+        "fraction_of_pixels_with_any_rgb_change": 0.39710210830921866,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.5
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.7000000029802322,
+          "draw_plus_gl_finish_ms_median": 0.7999999970197678
+        }
+      }
+    },
+    {
+      "id": "soil-motion-00",
+      "before": {
+        "path": "before/soil-motion-00.png",
+        "sha256": "1c3097f72e5349a2f7ea8b85bd4ea6dc65b003c37254ca17d4098f8027e6a46f",
+        "byte_length": 808587
+      },
+      "after": {
+        "path": "after/soil-motion-00.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.78,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9983509114583333,
+        "fraction_of_pixels_with_any_rgb_change": 0.7011171875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.5,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.3999999985098839
+        }
+      }
+    },
+    {
+      "id": "soil-motion-01",
+      "before": {
+        "path": "before/soil-motion-01.png",
+        "sha256": "1b21b10b6bdb64fbe0b7b5cb33ec2c4dfa49a1c289f5922d06c139f260a59b6e",
+        "byte_length": 806670
+      },
+      "after": {
+        "path": "after/soil-motion-01.png",
+        "sha256": "af3e32a5e7511ef5d437d0c31ad807fbf5110ba8b20be0a08d406c6f21d456c3",
+        "byte_length": 763538
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.774999999999999,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9981871744791667,
+        "fraction_of_pixels_with_any_rgb_change": 0.7007958984375,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.30000000074505806
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.19999999925494194
+        }
+      }
+    },
+    {
+      "id": "soil-motion-02",
+      "before": {
+        "path": "before/soil-motion-02.png",
+        "sha256": "ec74bb76760412f64d1474a0e73052fa15d11dadff1ae64ad3a0622ffb22d4e9",
+        "byte_length": 806798
+      },
+      "after": {
+        "path": "after/soil-motion-02.png",
+        "sha256": "995c92dbba672d1f9528419190783220354cfa088b1793233591f97f86598f57",
+        "byte_length": 765282
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.77,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9995979817708334,
+        "fraction_of_pixels_with_any_rgb_change": 0.701248046875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.29999999701976776
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.29999999701976776
+        }
+      }
+    },
+    {
+      "id": "soil-motion-03",
+      "before": {
+        "path": "before/soil-motion-03.png",
+        "sha256": "a6ed8140393245a3c17aa3fc81c2579c97b495a663e0644914b38d8ad7483a89",
+        "byte_length": 806977
+      },
+      "after": {
+        "path": "after/soil-motion-03.png",
+        "sha256": "77a779f3209ffe02ab256d9c66c70d22d85ff4eb0bab21f35e1d60a535b2a558",
+        "byte_length": 767217
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.764999999999999,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 1.0004860026041666,
+        "fraction_of_pixels_with_any_rgb_change": 0.70151171875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.20000000298023224,
+          "draw_plus_gl_finish_ms_median": 0.29999999701976776
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.19999999925494194
+        }
+      }
+    },
+    {
+      "id": "soil-motion-04",
+      "before": {
+        "path": "before/soil-motion-04.png",
+        "sha256": "82ae1e1bc1d5293bc59d964540a7e37a085603f4bbf9e98dbbb5374c0fe429b8",
+        "byte_length": 807621
+      },
+      "after": {
+        "path": "after/soil-motion-04.png",
+        "sha256": "c1fb6ea314d86b41fb78fdfa740d1bbab8f10141080d5f23641e3ca73933d700",
+        "byte_length": 765391
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.76,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 1.000212890625,
+        "fraction_of_pixels_with_any_rgb_change": 0.701466796875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.19999999925494194
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.30000000074505806
+        }
+      }
+    },
+    {
+      "id": "soil-motion-05",
+      "before": {
+        "path": "before/soil-motion-05.png",
+        "sha256": "f5fa23b32d76066f8f549154593191a9cd97b943cab082b1cdc23eb60df34692",
+        "byte_length": 807257
+      },
+      "after": {
+        "path": "after/soil-motion-05.png",
+        "sha256": "a6d60c25bdfcb20e2eadc72e5f60b101ed89c966e7e3096e91b60c8d139f265f",
+        "byte_length": 767717
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.754999999999999,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9977086588541667,
+        "fraction_of_pixels_with_any_rgb_change": 0.70220703125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.3999999985098839,
+          "draw_plus_gl_finish_ms_median": 0.5
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.30000000074505806
+        }
+      }
+    },
+    {
+      "id": "soil-motion-06",
+      "before": {
+        "path": "before/soil-motion-06.png",
+        "sha256": "9c79e6eba46294aea60caae7880c6a9e8262aa3b99519a4689ae01deaba7c9c3",
+        "byte_length": 806585
+      },
+      "after": {
+        "path": "after/soil-motion-06.png",
+        "sha256": "3e52258c11ee0d392b1576c77ec55fb90dcbbb8c510fdf1d0511b833d9498ff5",
+        "byte_length": 767392
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.75,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9969420572916666,
+        "fraction_of_pixels_with_any_rgb_change": 0.7017861328125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.19999999925494194
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.20000000298023224,
+          "draw_plus_gl_finish_ms_median": 0.20000000298023224
+        }
+      }
+    },
+    {
+      "id": "soil-motion-07",
+      "before": {
+        "path": "before/soil-motion-07.png",
+        "sha256": "c5ca266e221f4a5310e8f0b3ac7acbf56ca632e6b09a3aece31dd528053ce5ba",
+        "byte_length": 806214
+      },
+      "after": {
+        "path": "after/soil-motion-07.png",
+        "sha256": "90e5af146837aaa199c44ff45fa547f18c5bbf94df9d8c48a2e5f0de6dcac6c8",
+        "byte_length": 766633
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.745,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9947574869791667,
+        "fraction_of_pixels_with_any_rgb_change": 0.7021953125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.19999999925494194
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.30000000074505806
+        }
+      }
+    },
+    {
+      "id": "soil-motion-08",
+      "before": {
+        "path": "before/soil-motion-08.png",
+        "sha256": "c986cbcc54904b8ce50bc77cc729141c2b386fce918434c50fdc1c06c2b1b762",
+        "byte_length": 807284
+      },
+      "after": {
+        "path": "after/soil-motion-08.png",
+        "sha256": "9982051dd1ec670a4aced69672a880c5591a46ab078dec8e28610848054bcba3",
+        "byte_length": 767304
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.74,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.5311138077608522,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9947457682291667,
+        "fraction_of_pixels_with_any_rgb_change": 0.7015673828125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.29999999701976776,
+          "draw_plus_gl_finish_ms_median": 0.29999999701976776
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.30000000074505806,
+          "draw_plus_gl_finish_ms_median": 0.30000000074505806
+        }
+      }
+    },
+    {
+      "id": "soil-motion-return",
+      "before": {
+        "path": "before/soil-motion-return.png",
+        "sha256": "1c3097f72e5349a2f7ea8b85bd4ea6dc65b003c37254ca17d4098f8027e6a46f",
+        "byte_length": 808587
+      },
+      "after": {
+        "path": "after/soil-motion-return.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -11.78,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 0.9983509114583333,
+        "fraction_of_pixels_with_any_rgb_change": 0.7011171875,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 0.19999999925494194,
+          "draw_plus_gl_finish_ms_median": 0.20000000298023224
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.6000000014901161,
+          "draw_plus_gl_finish_ms_median": 0.6000000014901161
+        }
+      }
+    },
+    {
+      "id": "reflector-return-desktop",
+      "before": {
+        "path": "before/reflector-return-desktop.png",
+        "sha256": "433566000b39b4060cff94e7e1227713e33372f1758034b00eec40fe1a62d033",
+        "byte_length": 775271
+      },
+      "after": {
+        "path": "after/reflector-return-desktop.png",
+        "sha256": "ce5c2fa15440563fbce8f987737561d0a0d3b0af19963f5f2274c8a694702d9e",
+        "byte_length": 750619
+      },
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 29.6829986816328,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "shadow_map_size": 4096,
+      "pixel_comparison": {
+        "mean_absolute_rgb_difference_8bit": 6.571744466145834,
+        "fraction_of_pixels_with_any_rgb_change": 0.3210078125,
+        "scope": "Renderer change detector only; not a lunar image fit or accuracy metric"
+      },
+      "timing": {
+        "before": {
+          "cpu_draw_submission_ms_median": 3,
+          "draw_plus_gl_finish_ms_median": 3
+        },
+        "after": {
+          "cpu_draw_submission_ms_median": 0.8000000007450581,
+          "draw_plus_gl_finish_ms_median": 0.8000000007450581
+        }
+      }
+    }
+  ],
+  "movement": {
+    "ids": [
+      "soil-motion-00",
+      "soil-motion-01",
+      "soil-motion-02",
+      "soil-motion-03",
+      "soil-motion-04",
+      "soil-motion-05",
+      "soil-motion-06",
+      "soil-motion-07",
+      "soil-motion-08"
+    ],
+    "translation_m_per_frame": 0.005,
+    "total_translation_m": 0.04,
+    "simulation_utc": "1969-07-21T18:00:00Z",
+    "return_checks": {
+      "before": {
+        "macro_equals_first_motion_frame": true,
+        "motion_return_byte_identical": true,
+        "desktop_return_after_narrow_and_coarse_byte_identical": true
+      },
+      "after": {
+        "macro_equals_first_motion_frame": true,
+        "motion_return_byte_identical": true,
+        "desktop_return_after_narrow_and_coarse_byte_identical": true
+      }
+    },
+    "interpretation": "Fixed-UTC camera translation snapshots and exact returns test world anchoring. Visual inspection is qualitative, not a calibrated shimmer metric or measured display frame rate."
+  },
+  "rendering_cost": {
+    "completed_frame_record": {
+      "path": "performance.json",
+      "sha256": "4c46ddef4ebfba174516fcce39c2c00ce59c18168921910e9b8c9e538106d269"
+    },
+    "scope": "Same Chromium 140 / ANGLE SwiftShader software backend, viewport, pixel ratio, cameras and lighting. Seven static repetitions per view; CPU submission and draw plus gl.finish are retained separately. Timer quantization, scheduling and software rendering limit comparisons. These are not real-device timings or measured GPU animation frame rates.",
+    "reflector_geometry": {
+      "baseline": {
+        "triangles": 10308,
+        "mesh_objects": 19,
+        "instances": 500
+      },
+      "candidate": {
+        "triangles": 24888,
+        "mesh_objects": 25,
+        "instances": 548
+      },
+      "note": "Rendered triangle count includes all instances; mesh objects are not a measured total scene draw-call count."
+    }
+  },
+  "scientific_limits": [
+    "Source nominal webs about 101.6 mm deep and 88.9 mm apart remain unapplied; 60 mm depth and 2*pitch ribs are explicit model choices.",
+    "Physical mouth/optical datums, full finished assembly dimensions and reflectance remain unresolved.",
+    "Archived B008 reproduction remains indeterminate and does not validate live v2 geometry.",
+    "Texture crop registration is inherited; convex patch blending reduces contrast and is not grain metrology."
+  ],
+  "verification": [
+    "tools/check_visual_fidelity.mjs",
+    "tools/check_lrrr_construction.mjs",
+    "tools/surface_render_checks.mjs",
+    "tools/smoke_browser.mjs"
+  ]
+}

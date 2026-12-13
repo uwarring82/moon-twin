@@ -2,22 +2,41 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
-## Surface and artifact fidelity
+## Second surface and reflector fidelity pass
 
-The [visual comparison](docs/visual-fidelity.html) and
-[dated handoff](docs/handoffs/2026-12-13-visual-fidelity.md) record the finer
+The [new dated handoff](docs/handoffs/2026-12-13-visual-fidelity-v2.md) records
+`feat/surface-reflector-fidelity-v2`, starting at `fb883a5`, with final rendering
+source checkpoint `8ff3cea`. The [comparison guide](docs/visual-fidelity.html)
+shows less regular close soil texture and the reflector's separate open mouths,
+recessed optical proxies and covered structure. The adopted texture scale,
+physical transport, optical-center layout, mapped location and attitude remain.
+Source web depth about 101.6 mm and spacing 88.9 mm remain explicitly unapplied;
+the 60 mm working depth is an illustrative partial-construction choice.
+
+The live reflector now uses verification contract 2.0.0. Original B008 and the
+previous complete v1 correspondence reproduce from authenticated historical
+sources; live v2 has separate construction and invariant checks. Archived
+reproduction does not validate revised geometry. Frozen retrieval and human
+preparation remain intact. The dated handoff records the independent completion
+review and the corrected visitor-documentation links. [PR #22](https://github.com/uwarring82/moon-twin/pull/22)
+holds the commit-pinned final review, complete workflow, history-preserving
+integration and live publication receipt.
+
+## First surface and artifact fidelity pass — historical checkpoint
+
+[PR #21](https://github.com/uwarring82/moon-twin/pull/21) introduced the finer
 surface material, smaller representative dust glyphs and engineering-based
-TV/PSEP detail. Physical grain sizes, uncalibrated bump shading and source-defined
-component envelopes are kept distinct. The reflector, flag, mapped locations and
-historical state rules retain their previous geometry and behavior.
+TV/PSEP detail. Its [dated handoff](docs/handoffs/2026-12-13-visual-fidelity.md)
+and six original comparison images remain unchanged historical records. That
+first pass preserved the reflector, flag, mapped locations and history rules.
+Its live-reflector equality statement described v1 at that checkpoint; the
+second-pass contract above explicitly supersedes equality of current geometry
+while preserving the full historical correspondence.
 
-Original B008 and retrieval evaluations are reproduced from their immutable Git
-sources, while explicit live-reflector correspondence and current source-hash
-checks cover this revision. The current knowledge graph only refreshes provenance;
-all 21 claims retain their search/scientific fields. No photographic fit or
-retrieval optimization is performed. The pull request records final checks and
-publication; the broader scientific issues remain open. PR #19's merged
-preparation work is preserved without adding human judgments or a new sample.
+The first pass refreshed current knowledge provenance while retaining all 21
+claims' scientific/search fields and preserving PR #19's preparation. Its
+publication is complete. These earlier records do not claim new photographic
+calibration, human judgments or retrieval optimization.
 
 ## Independently reviewed human-review preparation
 

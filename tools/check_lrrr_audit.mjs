@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync,existsSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {loadArchivedLrrr,releaseModel} from './lrrr_contract.mjs';
 
 const root=new URL('../',import.meta.url),read=path=>readFileSync(new URL(path,root));
 const json=path=>JSON.parse(read(path));
@@ -11,7 +11,6 @@ const registry=json(audit.source_registry),manifest=json('data/models/apollo11-e
 const catalogue=new Set(read('data/sources.tsv').toString().trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')[0]));
 const text=value=>typeof value==='string'&&value.trim().length>0;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
-const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const pathValid=path=>text(path)&&!path.startsWith('/')&&!path.split('/').includes('..')&&existsSync(new URL(path,root));
 const factors={in:.0254,cm:.01,ft:.3048};
 function index(rows,key='id') {
@@ -106,13 +105,14 @@ export function validateLrrrAudit(data) {
 
 test('LRRR audit preserves source identity, exact units and explicit unknown boundaries',()=>validateLrrrAudit(audit));
 
-test('LRRR audit quantities correspond to the actual constructor and B008 extractor',async t=>{
-  // This is a historical audit, not a permanent freeze on future model revisions.
-  const changed=audit.baseline.files.filter(f=>f.repository_path!==audit.source_registry&&digest(read(f.repository_path))!==f.sha256);
-  if(changed.length) { t.skip('Historical audit inputs differ: '+changed.map(f=>f.repository_path).join(', ')+'; retain this audit and add a new revision.');return; }
-  const [{createEquipmentModel},{extractLrrrLayoutFromModel},T]=await Promise.all([
-    import('../explorer/equipment.mjs'),import('../benchmarks/photographic-layout.mjs'),import('../explorer/vendor/three.module.min.js')]);
-  const spec=manifest.models.find(row=>row.id==='lrrr'),model=createEquipmentModel(spec),layout=extractLrrrLayoutFromModel(model,spec);
+test('LRRR historical audit quantities reproduce against their authenticated constructor and B008 extractor',async()=>{
+  // The audit remains a dated record. Execute its exact original source even
+  // after live rendering changes, rather than skipping its correspondence test.
+  const archived=await loadArchivedLrrr(audit.baseline.commit,{expectedHashes:
+    Object.fromEntries(audit.baseline.files.map(row=>[row.repository_path,row.sha256]))});
+  const T=await import('../explorer/vendor/three.module.min.js');
+  const spec=archived.spec,model=archived.equipment.createEquipmentModel(spec);
+  const layout=archived.layout.extractLrrrLayoutFromModel(model,spec);
   const value=id=>audit.quantities.find(row=>row.id===id).current.nominal_value;
   const near=(a,b)=>assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8,`${a} != ${b} (numerical tolerance only)`);
   const body=model.getObjectByName('lrrr-panel'),discs=model.getObjectByName('lrrr-corner-cubes'),holders=model.getObjectByName('lrrr-corner-cube-holders');
@@ -153,7 +153,7 @@ test('LRRR audit quantities correspond to the actual constructor and B008 extrac
     }
     for(const corner of layout.panel_corners) near(corner.local_xyz_m[1],bounds.max.y);
     assert.deepEqual(json('benchmarks/cases/B008.json').calibration_controls.map(row=>row.id),audit.b008.calibration_controls);
-  } finally { model.traverse(part=>{part.geometry?.dispose();if(part.material) for(const material of Array.isArray(part.material)?part.material:[part.material]) material.dispose();}); }
+  } finally {releaseModel(model);archived.cleanup();}
 });
 
 function rejects(mutate,pattern) { const changed=structuredClone(audit);mutate(changed);assert.throws(()=>validateLrrrAudit(changed),pattern); }

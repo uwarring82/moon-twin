@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "id": "apollo11-lrrr-v1-historical-correspondence",
+  "status": "historical-evidence",
+  "recorded_on": "2026-12-13",
+  "correspondence_commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+  "correspondence_tree": "5a683a864820efc139e7c90c97cab86cb18a221a",
+  "command": "node tools/reproduce_frozen_photographic.mjs",
+  "input_sha256": {
+    "tools/reproduce_frozen_photographic.mjs": "540d4f5ffad1ff35e0d6fb3dfb6cd746111444a91bef4135213c1312526f0975",
+    "explorer/equipment.mjs": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39",
+    "data/models/apollo11-equipment/manifest.json": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238",
+    "benchmarks/photographic-layout.mjs": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c",
+    "explorer/vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+  },
+  "scope": "Exact output of the v1 archival reproduction and then-live equality contract at the stated commit. The live wording inside preserved_output refers only to that historical checkpoint; this does not certify revised live construction.",
+  "preserved_output": {
+    "reproduction": "verified",
+    "source_commit": "c5d05b14a3c221d5082608fa5e6e17346934b37f",
+    "retained_result_commit": "60344ab09a68e0bef83244cba04522d750923fd6",
+    "retained_result_path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+    "retained_result_sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b",
+    "scope": "Archived B008 reproduction plus live LRRR software correspondence; no new photographic validation or physical-accuracy claim.",
+    "live_reflector_correspondence": [
+      {
+        "ground_profile": "flat",
+        "geometry": {
+          "sha256": "72e3b3d25f7a4d0b6260edb04e12c2d37ccfeaef6d4ba80ee0e08ab0c4fa62c5",
+          "objects": 21,
+          "meshes": 19
+        },
+        "layout_sha256": "600846427cfb6461b5973465526510797328d219a8f649ff5bbc4a381dff2fba",
+        "apertures": 100
+      },
+      {
+        "ground_profile": "uneven-synthetic",
+        "geometry": {
+          "sha256": "88bad9f49d513014ffa306b712b43f7497cdd58af6320701668765b319cdd9c1",
+          "objects": 21,
+          "meshes": 19
+        },
+        "layout_sha256": "600846427cfb6461b5973465526510797328d219a8f649ff5bbc4a381dff2fba",
+        "apertures": 100
+      }
+    ],
+    "archived_status": "indeterminate",
+    "archived_counts": {
+      "pass": 0,
+      "fail": 0,
+      "indeterminate": 16
+    }
+  },
+  "superseded_live_assertion": "Complete equality of live geometry, materials, transforms and specification to B008 v1 is superseded for the intentionally revised live model by tools/check_lrrr_construction.mjs. Exact equality still executes against this historical checkpoint; B008 integrity and result remain mandatory."
+}

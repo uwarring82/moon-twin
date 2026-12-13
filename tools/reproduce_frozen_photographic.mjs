@@ -1,5 +1,7 @@
-// Replay B008 with its original production constructor after other equipment
-// changes. Never relax the original operator's whole-file integrity gates.
+// Replay B008 with its original production constructor. The complete v1
+// correspondence contract now executes against its authenticated historical
+// checkpoint. Live v2 construction has a separate, explicit verification
+// contract; archived B008 does not validate it. No original integrity gate is relaxed.
 import assert from 'node:assert/strict';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -7,8 +9,8 @@ import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve,relative,isAbsolute} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {createEquipmentModel} from '../explorer/equipment.mjs';
-import {extractLrrrLayoutFromModel} from '../benchmarks/photographic-layout.mjs';
+import {loadArchivedLrrr,HISTORICAL_LRRR_COMMIT,LRRR_CONTRACT_VERSION,
+  LRRR_GROUND_PROFILES,releaseModel} from './lrrr_contract.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 export const PHOTOGRAPHIC_SOURCE_COMMIT='c5d05b14a3c221d5082608fa5e6e17346934b37f';
@@ -55,16 +57,6 @@ export function reflectorFingerprint(model) {
   return {sha256:hash(JSON.stringify(rows)),objects:rows.length,meshes:rows.filter(row=>row.geometry).length};
 }
 
-function release(model) {
-  const geometries=new Set(),materials=new Set();
-  model.traverse(part=>{
-    if(part.geometry) geometries.add(part.geometry);
-    if(part.material) for(const material of Array.isArray(part.material)?part.material:[part.material]) materials.add(material);
-  });
-  for(const geometry of geometries) geometry.dispose();
-  for(const material of materials) material.dispose();
-}
-
 export async function reproduceFrozenPhotographic({caseIds=['B008']}={}) {
   assert.deepEqual(caseIds,caseIds.length===1?['B008']:['B001','B002','B008'],'Choose B008 alone or the complete archived suite');
   const retainedBytes=git('show',REVIEWED_COMMIT+':'+REPORT);
@@ -104,23 +96,44 @@ export async function reproduceFrozenPhotographic({caseIds=['B008']}={}) {
     const frozenModule=await import(pathToFileURL(join(snapshot,'explorer/equipment.mjs')).href);
     const frozenLayout=await import(pathToFileURL(join(snapshot,'benchmarks/photographic-layout.mjs')).href);
     const frozenSpec=JSON.parse(files.get(MODEL_MANIFEST)).models.find(row=>row.id==='lrrr');
-    const liveSpec=JSON.parse(readFileSync(join(ROOT,MODEL_MANIFEST))).models.find(row=>row.id==='lrrr');
-    assert.deepEqual(liveSpec,frozenSpec,'Current reflector specification differs from the frozen baseline');
-    const correspondence=[];
-    for(const [name,groundOffset] of [['flat',()=>0],['uneven-synthetic',(x,z)=>.03*x-.02*z+.005*Math.sin(3*x+2*z)]]) {
-      const oldModel=frozenModule.createEquipmentModel(frozenSpec,{groundOffset}),currentModel=createEquipmentModel(liveSpec,{groundOffset});
-      try {
-        const oldGeometry=reflectorFingerprint(oldModel),currentGeometry=reflectorFingerprint(currentModel);
-        assert.deepEqual(currentGeometry,oldGeometry,'Current reflector mesh/material/transform buffers differ on '+name);
-        const oldLayout=frozenLayout.extractLrrrLayoutFromModel(oldModel,frozenSpec),currentLayout=extractLrrrLayoutFromModel(currentModel,liveSpec);
-        assert.deepEqual(currentLayout,oldLayout,'Current reflector photographic layout differs on '+name);
-        correspondence.push({ground_profile:name,geometry:currentGeometry,layout_sha256:hash(JSON.stringify(currentLayout)),apertures:currentLayout.aperture_count});
-      } finally {release(oldModel);release(currentModel);}
-    }
-    return {suite,provenance:{source_commit:PHOTOGRAPHIC_SOURCE_COMMIT,retained_result_commit:REVIEWED_COMMIT,
-      retained_result_path:REPORT,retained_result_sha256:hash(retainedBytes),
-      scope:'Archived B008 reproduction plus live LRRR software correspondence; no new photographic validation or physical-accuracy claim.',
-      live_reflector_correspondence:correspondence}};
+    const receiptPath='data/models/apollo11-equipment/lrrr-v1-correspondence.json';
+    const receiptBytes=readFileSync(join(ROOT,receiptPath)),receipt=JSON.parse(receiptBytes);
+    assert.equal(receipt.id,'apollo11-lrrr-v1-historical-correspondence');
+    assert.equal(receipt.status,'historical-evidence');
+    assert.equal(receipt.correspondence_commit,HISTORICAL_LRRR_COMMIT);
+    assert.equal(git('rev-parse',HISTORICAL_LRRR_COMMIT+'^{tree}').toString().trim(),receipt.correspondence_tree);
+    assert.equal(receipt.preserved_output.source_commit,PHOTOGRAPHIC_SOURCE_COMMIT);
+    assert.equal(receipt.preserved_output.retained_result_sha256,hash(retainedBytes));
+    assert.equal(receipt.preserved_output.archived_status,suite.status);
+    assert.deepEqual(receipt.preserved_output.archived_counts,suite.cases.find(row=>row.case_id==='B008').counts);
+    const historical=await loadArchivedLrrr(HISTORICAL_LRRR_COMMIT,{expectedHashes:receipt.input_sha256});
+    try {
+      assert.deepEqual(historical.spec,frozenSpec,'Historical reflector specification differs from the frozen baseline');
+      const correspondence=[];
+      for(const [name,groundOffset] of LRRR_GROUND_PROFILES) {
+        const oldModel=frozenModule.createEquipmentModel(frozenSpec,{groundOffset});
+        const historicalModel=historical.equipment.createEquipmentModel(historical.spec,{groundOffset});
+        try {
+          const oldGeometry=reflectorFingerprint(oldModel),historicalGeometry=reflectorFingerprint(historicalModel);
+          assert.deepEqual(historicalGeometry,oldGeometry,'Historical reflector mesh/material/transform buffers differ on '+name);
+          const oldLayout=frozenLayout.extractLrrrLayoutFromModel(oldModel,frozenSpec);
+          const historicalLayout=historical.layout.extractLrrrLayoutFromModel(historicalModel,historical.spec);
+          assert.deepEqual(historicalLayout,oldLayout,'Historical reflector photographic layout differs on '+name);
+          correspondence.push({ground_profile:name,geometry:historicalGeometry,layout_sha256:hash(JSON.stringify(historicalLayout)),apertures:historicalLayout.aperture_count});
+        } finally {releaseModel(oldModel);releaseModel(historicalModel);}
+      }
+      assert.deepEqual(correspondence,receipt.preserved_output.live_reflector_correspondence,
+        'Authenticated historical correspondence differs from the preserved v1 receipt');
+      return {suite,provenance:{verification_contract_version:LRRR_CONTRACT_VERSION,
+        source_commit:PHOTOGRAPHIC_SOURCE_COMMIT,retained_result_commit:REVIEWED_COMMIT,
+        retained_result_path:REPORT,retained_result_sha256:hash(retainedBytes),
+        scope:'Exact archived B008 reproduction and authenticated historical v1 correspondence only. No current live geometry or photographic accuracy is validated.',
+        historical_reflector_correspondence:{commit:HISTORICAL_LRRR_COMMIT,
+          receipt_path:receiptPath,receipt_sha256:hash(receiptBytes),profiles:correspondence},
+        superseded_live_equality:{reason:'Intentional, explicitly versioned construction revision; complete v1 equality remains required at the historical checkpoint.',
+          replacement:'tools/check_lrrr_construction.mjs',model_record:'data/models/apollo11-equipment/lrrr-construction-v2.json',
+          current_live_geometry_validated_by_this_replay:false}}};
+    } finally {historical.cleanup();}
   } finally {rmSync(snapshot,{recursive:true,force:true});}
 }
 

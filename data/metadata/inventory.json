@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+    "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
   },
   "inputs": [
     {
@@ -252,7 +252,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+      "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
     },
     {
       "path": "data/knowledge/context.jsonld",
@@ -279,8 +279,16 @@
       "sha256": "ee194751a6ede7fc1cea8386d4cd8e73823858fc4af0e50d5343155f7b8d3986"
     },
     {
+      "path": "data/models/apollo11-equipment/lrrr-construction-v2.json",
+      "sha256": "1b4dd3ea52d8a6b85229f825d6acbbc2e52bef599c0f3db33ba196577565dc6a"
+    },
+    {
+      "path": "data/models/apollo11-equipment/lrrr-v1-correspondence.json",
+      "sha256": "0692b55f79f58186d97df9d1a046c301b2bc3e888a92f49538eaac26f53fe61f"
+    },
+    {
       "path": "data/models/apollo11-equipment/manifest.json",
-      "sha256": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238"
+      "sha256": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811"
     },
     {
       "path": "data/models/eagle/README.md",
@@ -293,6 +301,10 @@
     {
       "path": "data/models/eagle/manifest.json",
       "sha256": "38d31c4631d89094de595e8066ab48e7d75f27927d6cecfa5595f9098abd50dc"
+    },
+    {
+      "path": "data/models/surface-appearance-v2.json",
+      "sha256": "131211af1dca2c2c2c38a010c9e8360f12b3d5021a98a45fd41ddbaffa79ad7c"
     },
     {
       "path": "data/sites/apollo11/manifest.json",
@@ -572,7 +584,7 @@
     },
     {
       "path": "explorer/equipment.mjs",
-      "sha256": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39"
+      "sha256": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3"
     },
     {
       "path": "explorer/vendor/GLTFLoader-r170.mjs",
@@ -592,91 +604,91 @@
     },
     {
       "path": "knowledge/entities/apollo11-eagle.html",
-      "sha256": "3bbba4b306d9b8965d9a9b13e564c3a8eb8e2fd21bd02595270c0acafea62456"
+      "sha256": "64c87d650621a841efbf01aa9f54117662d4f2e277c22b3a98bea99f6198ea34"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.json",
-      "sha256": "459e397e0328b636e75df6669c42b3a80a8c346d8c36699fdbecab296014d0f3"
+      "sha256": "f4d1eb17d27187d664073bf3c1c523fd05795b5ac0dc9821f208934f1a8f6a7e"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.md",
-      "sha256": "1ac1baee7d9d1f729554770328eb9133c9e405e28d48b8a27a8e0d1368465f6b"
+      "sha256": "d828b986ebaac0496e0189be92b8741a06eb537946624c3923ff72ce76d7230f"
     },
     {
       "path": "knowledge/entities/apollo11-flag.html",
-      "sha256": "15f6117aa150634621882546b0f6473ac47c55fb914af3c65e049be6e9ccdf5c"
+      "sha256": "b97ffcb24ec1abc0061cb90f81be96336fc7932db3873de6d026fc23195cd9e0"
     },
     {
       "path": "knowledge/entities/apollo11-flag.json",
-      "sha256": "3f5c2436a72d8a0e7eaa07c4f3fbfa5383fb77b811ffaf483f002782da80e7ce"
+      "sha256": "bac20fa9b9518c4a2aaa47665906616c62d77124dfdfbc4dc4328c4f27dbe36d"
     },
     {
       "path": "knowledge/entities/apollo11-flag.md",
-      "sha256": "807a430a508712c2643941cd02ba282376898ce00a4b58a505ebad68dd3a0b0b"
+      "sha256": "0ab7f6a740374310982e380b3683c960d78ae806dd7e2d2992684b37d8b860fb"
     },
     {
       "path": "knowledge/entities/apollo11-observations.html",
-      "sha256": "7ca5711597fa39a5238fd70fb57e16d26ffe6ec8e4194cd5668e6a27fbeed679"
+      "sha256": "449bcfc9a06a128171d254d14ccd3bc519386217bd8bfb99aeab04636a82e52f"
     },
     {
       "path": "knowledge/entities/apollo11-observations.json",
-      "sha256": "d8770a13a84a4f2e045a323c21cc79c33718747ec1038cdd83c2e4d491183743"
+      "sha256": "706de468b93a55d944689436eaea24fd9e1271767d8165b36de71b94f6295be4"
     },
     {
       "path": "knowledge/entities/apollo11-observations.md",
-      "sha256": "be0c0c068da04a06d3d5cc20223794e32ac86490774d4ecd8e2b0bc4f68fd890"
+      "sha256": "d2f55b93015674796fe2e1aa3a65402476b64f8d2117a956fa0b64f7cac695d8"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.html",
-      "sha256": "f6ce9caac408a6b8f60f95afa0d56d0d8187395c120943bc0849230f6e20e6fb"
+      "sha256": "42435df03587c5cf9d93b11d5e4bfac451e7c5364b5a127d04bcbe9ea9076af2"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.json",
-      "sha256": "2269484e9d996922649b89fff70a2d514c7ebadc8ba34152a5d8bbde6664fa71"
+      "sha256": "f3e29053d7524c5702cc6a7973eb9d30056e45274398d2737c7bd273e5ef5f3a"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.md",
-      "sha256": "e4bfd70e1d572f16db5d5b6a474952271789998c92a187eea6e573b5de1a823a"
+      "sha256": "8fe7fa7ca02ca388c20c4faec52630a553a506c18c6e8971dd59d9df23d4037c"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.html",
-      "sha256": "40e30919591c52a67f82d00b6f7f23adc5770fbc5b6cc2c554f4743fd7ea1084"
+      "sha256": "3e80e943eda0e2e03f2cbaa0cd4c0c4da02d462d8ff02d633c19fe2cec38dfe0"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.json",
-      "sha256": "27cff1458d46d837358c38504d5b4fb84c6dc02ecd5f8939091abe093d093a5e"
+      "sha256": "b793dff0a5c1d1e3b703a3b904875d2872ca6d6a74bd465ecd4c243ad665ef0e"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.md",
-      "sha256": "ebdb37d314d65bfbc39ece8d06d99f1910d530a1edd3fe9535657bc880eb3adb"
+      "sha256": "f935893a5928e6c45aee00df8b2f94a94010d77ddcdf73b0dd2cb4ebddfbc636"
     },
     {
       "path": "knowledge/entities/apollo11-validation.html",
-      "sha256": "e94b8f9a10ae831db57b678ddd1b224d5643bc21883cb96ec3c4a6d663771065"
+      "sha256": "6720e61c4f4ab0902762786040fa9cb3b4d3e7c8bc5c81ba2d5aa9c35716fc35"
     },
     {
       "path": "knowledge/entities/apollo11-validation.json",
-      "sha256": "61c64dd6bba1b888fea88de8d8e008b743b9d039b122cea3e48ee315cbd9967b"
+      "sha256": "a0e6ebd24c79f02e1e1c01d2a7454a37e6b7af6289721c2b7c62b17fed8fa926"
     },
     {
       "path": "knowledge/entities/apollo11-validation.md",
-      "sha256": "9e5e80777768356e6870cf8d9fec861b07b2e27c34202b1ba34b6ce3658f9ca1"
+      "sha256": "7367673047a727866973423b676731966abe2ceb36dca012fb90277956132163"
     },
     {
       "path": "knowledge/graph.jsonld",
-      "sha256": "3176f223574d6929c28fc7da3fe0c1f2c4176b3ea5bb5a5b618f98f2e8ae6b93"
+      "sha256": "2221d1e822b8ead6456628326ce6a88a392bdc13c9e4f58b3f98096ae89e18ff"
     },
     {
       "path": "knowledge/index.html",
-      "sha256": "98a473d4ec6bb3cb886349c1b907564978b911253984d1a9f03138c10bc41dfc"
+      "sha256": "c28e632a9b8e848555282803ad00ae3b1faacbecd360c4c8a372dd155d5abe46"
     },
     {
       "path": "knowledge/manifest.json",
-      "sha256": "29918d7335edae363b98ca17fc26a0040f95dbb4237c0d8a860b6db27aa82bf9"
+      "sha256": "ba3df92ad7a4b669f02a6119bc73927ef46e5d014f63658a02365c5f1e9027e3"
     },
     {
       "path": "knowledge/search-index.json",
-      "sha256": "0d06a60a32abde0d9f9bb18dd0fc707f02b81134b7f707073e50ba97af5cc1c6"
+      "sha256": "003ad9d7ef1d4c4330550ab5ceee398fb3360aacdd91b918f76ee39a5557953c"
     },
     {
       "path": "knowledge/vocabulary.html",
@@ -5520,7 +5532,7 @@
     {
       "id": "data/knowledge/apollo11.json",
       "path": "data/knowledge/apollo11.json",
-      "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025",
+      "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8",
       "size_bytes": 64227,
       "media_type": "application/json",
       "source_ids": [
@@ -6108,7 +6120,9 @@
         "a11-psep-history",
         "a11-psep-qualification",
         "a11-tv-design",
-        "lroc-apollo11-spatiotemporal"
+        "lroc-apollo11-spatiotemporal",
+        "url-0b512d95befb0ab09876",
+        "url-f615b45d5345032598f1"
       ],
       "native_metadata": [
         {
@@ -6211,7 +6225,17 @@
                 "panel_tilt_deg": 23.5,
                 "lower_edge_height_m": 0.075,
                 "base_width_m": 0.5,
-                "base_depth_m": 0.5
+                "base_depth_m": 0.5,
+                "web_depth_m": 0.06,
+                "web_thickness_m": 0.001,
+                "diaphragm_thickness_m": 0.00127,
+                "mouth_diameter_m": 0.039,
+                "retainer_outer_diameter_m": 0.0404,
+                "optical_recess_m": 0.019,
+                "mount_ring_separation_m": 0.004,
+                "thermal_cover_thickness_m": 0.0008,
+                "mount_pad_width_m": 0.012,
+                "radial_segments": 24
               },
               "placement": {
                 "yaw_deg": 90
@@ -6262,13 +6286,80 @@
                   "evidence": "illustrative",
                   "source_ids": [],
                   "uncertainty": null,
-                  "note": "Pallet thickness, stand and terrain seating are display choices. Cube spacing is derived from panel size and count."
+                  "note": "Retained 30 mm historical registration parameter preserves the original panel-group transform and front datum at +15 mm; it no longer defines a solid slab or finished thickness. Existing 75 mm lower-edge display parameter and 0.5 m stand footprint are retained. The footprint is not the EASEP pallet envelope. Aperture pitch remains panel_width/(columns+1) and panel_depth/(rows+1), not a measured engineering layout."
+                },
+                {
+                  "parameters": [
+                    "diaphragm_thickness_m"
+                  ],
+                  "evidence": "documented-nominal-structure",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282, McCullough §III p.172 (PDF168), Fig.1: mid-height diaphragm 0.05 in = 0.00127 m by exact unit conversion. This nominal structural statement is not a finished thickness measurement or tolerance."
+                },
+                {
+                  "parameters": [
+                    "web_depth_m",
+                    "web_thickness_m"
+                  ],
+                  "evidence": "illustrative-partial-construction",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282 §III p.172 (PDF168), Fig.1 supports internal orthogonal webs and four reflectors per cell; it reports about 4 in depth (0.1016 m nominal) and 3.5 in web spacing (0.0889 m). Those two axial/layout constraints remain unapplied in this bounded revision: rendered web depth is 0.060 m to retain existing panel transform and terrain clearance, thickness 0.001 m, and spacing 2*existing adopted aperture pitch (about 0.08364 m). No claim of finished axial dimensional correspondence. The separate 4-in machining-stock statement is not used as a finished-panel dimension."
+                },
+                {
+                  "parameters": [
+                    "mouth_diameter_m",
+                    "retainer_outer_diameter_m",
+                    "optical_recess_m",
+                    "mount_ring_separation_m"
+                  ],
+                  "evidence": "source-supported-topology-illustrative-datums",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-7/9, Figs.3-3/4 (PDF114/115); SP-282 §IV, Fig.2 (PDF169/170); SP-214 ch7 Fig.7-1 (PDF173) support separate aluminium retainer, upper/lower Teflon mount rings and recessed optical entrance. Display chooses 39 mm mouth, 40.4 mm outer retainer, 19 mm mouth-to-optical separation, 4 mm between ring planes. Source nominal half-face-diameter recess motivates the 19 mm example but does not establish exact visible-rim or optical datums or full bore depth. Physical mouth diameters, finished ring dimensions and exact mouth/optical separation remain null in the revision record. Rendered well ends at diaphragm top (29.365 mm below mouth), not at the nominal half-diameter distance. The optical face is an opaque 38 mm entrance proxy; solid corner-cube body, mounting tabs and optical response are not simulated."
+                },
+                {
+                  "parameters": [
+                    "thermal_cover_thickness_m",
+                    "mount_pad_width_m"
+                  ],
+                  "evidence": "source-supported-assembly-illustrative-details",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-6/7 (PDF113/114) identifies side/back multilayer insulation and Dacron cover; SP-282 §V (PDF169/170) identifies four panel-pallet interfaces; SP-214 Fig.7-6 (PDF175, identified as flight hardware on printed166) supports covered sides and perforated front. Cover thickness 0.8 mm and rear mount-pad width 12 mm (depth 6 mm, centroid 3 mm below the rear datum) are visual choices. Four stand feet retain their anchors and conform locally to terrain; support rods now connect to rear mount pads. The former floating carry-bar is removed. Full pallet/aiming mechanism remains unreconstructed. The source front lightening holes were plugged; the renderer omits their individual covered outlines rather than leaving open holes."
+                },
+                {
+                  "parameters": [
+                    "radial_segments"
+                  ],
+                  "evidence": "illustrative-rendering-resolution",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "24 angular segments per mouth, well and optical entrance; ring and perforated-front vertex sets coincide. Tessellation, opaque optical proxy, white insulation, metal/diffuse tones and roughness/metalness are uncalibrated appearance choices, not optical finish or retroreflection measurements."
                 }
               ],
               "limitations": [
-                "The visible circular facets identify the array; they do not simulate retroreflection, thermal deformation, dust or return efficiency.",
+                "Partial construction revision v2: separate open mouths, recessed entrance proxies, two mount-ring planes, perforated front surface and covered internal webs. Nominal 0.46 m outline, 10x10 layout, 38 mm optical diameter, adopted pitch, mapped location and panel-frame transform are retained.",
+                "Source nominal web depth about 0.1016 m and web spacing 0.0889 m remain unapplied. Rendered 0.060 m internal depth and 2*pitch ribs preserve current placement and clearance. Finished axial dimensions, tolerances, visible mouth datums and complete pallet/aiming construction remain unresolved; this is not a complete flight-geometry reconstruction.",
+                "The opaque circular entrance proxies and uncalibrated materials do not simulate solid corner-cube optics, retroreflection, thermal deformation, dust or return efficiency. Source half-diameter recess does not establish the chosen visible-rim datum or full bore depth.",
+                "B008 and its archived v1 constructor remain unchanged and indeterminate. Their planar optical-origin operator is not applied to, and does not validate, v2 geometry. No photograph is newly selected, annotated or fitted.",
                 "A historically deployed instrument is distinct from a measured present optical condition."
-              ]
+              ],
+              "model_revision": "apollo11-lrrr-construction-v2",
+              "construction_record": "data/models/apollo11-equipment/lrrr-construction-v2.json"
             },
             {
               "id": "psep",
@@ -6507,15 +6598,17 @@
       }
     },
     {
-      "id": "data/models/apollo11-equipment/manifest.json",
-      "path": "data/models/apollo11-equipment/manifest.json",
-      "sha256": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238",
-      "size_bytes": 24559,
+      "id": "data/models/apollo11-equipment/lrrr-construction-v2.json",
+      "path": "data/models/apollo11-equipment/lrrr-construction-v2.json",
+      "sha256": "1b4dd3ea52d8a6b85229f825d6acbbc2e52bef599c0f3db33ba196577565dc6a",
+      "size_bytes": 35555,
       "media_type": "application/json",
       "source_ids": [
         "a11-engineering-equip-stowage-apollo11",
         "a11-engineering-equip-tv-manual-1968",
+        "a11-engineering-science-apollo11-sp214",
         "a11-engineering-science-easep-mt01",
+        "a11-engineering-science-mccullough-sp282",
         "a11-equipment-photogrammetry",
         "a11-flag-history",
         "a11-lrrr-design",
@@ -6524,7 +6617,592 @@
         "a11-psep-history",
         "a11-psep-qualification",
         "a11-tv-design",
-        "lroc-apollo11-spatiotemporal"
+        "lroc-apollo11-spatiotemporal",
+        "url-0b512d95befb0ab09876",
+        "url-7625568fd1e2fbac9533",
+        "url-f615b45d5345032598f1"
+      ],
+      "native_metadata": [
+        {
+          "path": "data/models/apollo11-equipment/manifest.json",
+          "pointer": "/models",
+          "is_based_on": [
+            "data/models/apollo11-equipment/manifest.json",
+            "data/sites/apollo11/site.json",
+            "data/missions/artifacts.json"
+          ],
+          "record": [
+            {
+              "id": "tv-camera",
+              "artifact_id": "apollo11-tv-camera",
+              "name": "Lunar surface television camera",
+              "geometry": {
+                "body_width_m": 0.1651,
+                "body_height_m": 0.087376,
+                "body_depth_m": 0.269748,
+                "tripod_height_m": 1.1,
+                "tripod_radius_m": 0.42,
+                "leg_radius_m": 0.006,
+                "lens_radius_m": 0.01905,
+                "lens_length_m": 0.039624,
+                "body_lower_width_m": 0.097536,
+                "body_rear_height_m": 0.072136
+              },
+              "placement": {
+                "yaw_deg": -140
+              },
+              "parameter_evidence": [
+                {
+                  "parameters": [
+                    "body_width_m",
+                    "body_lower_width_m",
+                    "body_height_m",
+                    "body_rear_height_m",
+                    "body_depth_m"
+                  ],
+                  "evidence": "documented-camera-family-design",
+                  "source_ids": [
+                    "a11-engineering-equip-tv-manual-1968",
+                    "a11-engineering-equip-stowage-apollo11"
+                  ],
+                  "uncertainty": null,
+                  "note": "Fig.2-2: top width 6.500 in, lower front width 3.84 in, front height 3.44 in, rear height 2.84 in and axial housing length 10.62 in. Exact 0.0254 m/in conversion. Top-width drawing tolerance is ±0.020 in, not an as-flown measurement uncertainty. Linear interpolation between front/back outlines, edge bevels, paint thickness and detail positions are display approximations. The matched camera part family is 607R962."
+                },
+                {
+                  "parameters": [
+                    "lens_radius_m",
+                    "lens_length_m"
+                  ],
+                  "evidence": "camera-family-nominal-analogue",
+                  "source_ids": [
+                    "a11-engineering-equip-tv-manual-1968",
+                    "a11-engineering-equip-stowage-apollo11"
+                  ],
+                  "uncertainty": null,
+                  "note": "Fig.2-7 lunar-day lens nominal overall diameter 1.50 in and axial length 1.560 in; source axial drawing tolerance ±0.005 in. Radius = 0.01905 m and length 0.039624 m. Only the lunar-day/wide-angle families are mission-confirmed; manual 578R159-3 and flight 618R376-G01 revision equivalence remains unresolved. A stepped barrel uses illustrative fractions inside this nominal family envelope, not exact flight metrology."
+                },
+                {
+                  "parameters": [
+                    "tripod_height_m",
+                    "tripod_radius_m",
+                    "leg_radius_m"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Tripod 1.1 m high and 0.42 m footprint radius are retained display choices. Upper leg radius is reduced to 0.006 m; telescoping lower tubes and collars use illustrative fractions. No tripod dimensions or deployment pose have been measured."
+                },
+                {
+                  "parameters": [
+                    "placement.yaw_deg"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Aim approximately southeast toward the LM. Actual camera attitude, field of view and changes during the EVA have not been fitted."
+                }
+              ],
+              "limitations": [
+                "Camera silhouette and thermal finish follow the nominal Westinghouse camera family. Tripod, small fittings, rear strap, switch and cable grip are source-informed display approximations.",
+                "Lunar-day lens envelope comes from the 1968 manual; equivalence to the Apollo 11 flight lens revision remains unresolved. No optical response or photographic calibration is claimed.",
+                "This is the Westinghouse black-and-white TV camera, distinct from the Hasselblad still camera and 16 mm film camera.",
+                "No live television feed or surviving functional condition is asserted."
+              ]
+            },
+            {
+              "id": "lrrr",
+              "artifact_id": "apollo11-lrrr",
+              "name": "Laser Ranging Retroreflector",
+              "geometry": {
+                "panel_width_m": 0.46,
+                "panel_depth_m": 0.46,
+                "panel_thickness_m": 0.03,
+                "rows": 10,
+                "columns": 10,
+                "cube_diameter_m": 0.038,
+                "panel_tilt_deg": 23.5,
+                "lower_edge_height_m": 0.075,
+                "base_width_m": 0.5,
+                "base_depth_m": 0.5,
+                "web_depth_m": 0.06,
+                "web_thickness_m": 0.001,
+                "diaphragm_thickness_m": 0.00127,
+                "mouth_diameter_m": 0.039,
+                "retainer_outer_diameter_m": 0.0404,
+                "optical_recess_m": 0.019,
+                "mount_ring_separation_m": 0.004,
+                "thermal_cover_thickness_m": 0.0008,
+                "mount_pad_width_m": 0.012,
+                "radial_segments": 24
+              },
+              "placement": {
+                "yaw_deg": 90
+              },
+              "parameter_evidence": [
+                {
+                  "parameters": [
+                    "panel_width_m",
+                    "panel_depth_m",
+                    "cube_diameter_m"
+                  ],
+                  "evidence": "documented-design",
+                  "source_ids": [
+                    "a11-lrrr-design"
+                  ],
+                  "uncertainty": null,
+                  "note": "Nominal panel and corner-cube dimensions; no as-deployed dimensional covariance supplied."
+                },
+                {
+                  "parameters": [
+                    "rows",
+                    "columns"
+                  ],
+                  "evidence": "documented-design",
+                  "source_ids": [
+                    "a11-lrrr-grid"
+                  ],
+                  "uncertainty": null,
+                  "note": "100 corner cubes in a ten-by-ten arrangement."
+                },
+                {
+                  "parameters": [
+                    "panel_tilt_deg",
+                    "placement.yaw_deg"
+                  ],
+                  "evidence": "derived-display-approximation",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Panel normal points west and upward. A 23.5-degree panel tilt approximates the mean Earth direction at the site longitude; no surveyed attitude, libration alignment, optical ray tracing or calibration fit is claimed."
+                },
+                {
+                  "parameters": [
+                    "panel_thickness_m",
+                    "lower_edge_height_m",
+                    "base_width_m",
+                    "base_depth_m"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Retained 30 mm historical registration parameter preserves the original panel-group transform and front datum at +15 mm; it no longer defines a solid slab or finished thickness. Existing 75 mm lower-edge display parameter and 0.5 m stand footprint are retained. The footprint is not the EASEP pallet envelope. Aperture pitch remains panel_width/(columns+1) and panel_depth/(rows+1), not a measured engineering layout."
+                },
+                {
+                  "parameters": [
+                    "diaphragm_thickness_m"
+                  ],
+                  "evidence": "documented-nominal-structure",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282, McCullough §III p.172 (PDF168), Fig.1: mid-height diaphragm 0.05 in = 0.00127 m by exact unit conversion. This nominal structural statement is not a finished thickness measurement or tolerance."
+                },
+                {
+                  "parameters": [
+                    "web_depth_m",
+                    "web_thickness_m"
+                  ],
+                  "evidence": "illustrative-partial-construction",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282 §III p.172 (PDF168), Fig.1 supports internal orthogonal webs and four reflectors per cell; it reports about 4 in depth (0.1016 m nominal) and 3.5 in web spacing (0.0889 m). Those two axial/layout constraints remain unapplied in this bounded revision: rendered web depth is 0.060 m to retain existing panel transform and terrain clearance, thickness 0.001 m, and spacing 2*existing adopted aperture pitch (about 0.08364 m). No claim of finished axial dimensional correspondence. The separate 4-in machining-stock statement is not used as a finished-panel dimension."
+                },
+                {
+                  "parameters": [
+                    "mouth_diameter_m",
+                    "retainer_outer_diameter_m",
+                    "optical_recess_m",
+                    "mount_ring_separation_m"
+                  ],
+                  "evidence": "source-supported-topology-illustrative-datums",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-7/9, Figs.3-3/4 (PDF114/115); SP-282 §IV, Fig.2 (PDF169/170); SP-214 ch7 Fig.7-1 (PDF173) support separate aluminium retainer, upper/lower Teflon mount rings and recessed optical entrance. Display chooses 39 mm mouth, 40.4 mm outer retainer, 19 mm mouth-to-optical separation, 4 mm between ring planes. Source nominal half-face-diameter recess motivates the 19 mm example but does not establish exact visible-rim or optical datums or full bore depth. Physical mouth diameters, finished ring dimensions and exact mouth/optical separation remain null in the revision record. Rendered well ends at diaphragm top (29.365 mm below mouth), not at the nominal half-diameter distance. The optical face is an opaque 38 mm entrance proxy; solid corner-cube body, mounting tabs and optical response are not simulated."
+                },
+                {
+                  "parameters": [
+                    "thermal_cover_thickness_m",
+                    "mount_pad_width_m"
+                  ],
+                  "evidence": "source-supported-assembly-illustrative-details",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-6/7 (PDF113/114) identifies side/back multilayer insulation and Dacron cover; SP-282 §V (PDF169/170) identifies four panel-pallet interfaces; SP-214 Fig.7-6 (PDF175, identified as flight hardware on printed166) supports covered sides and perforated front. Cover thickness 0.8 mm and rear mount-pad width 12 mm (depth 6 mm, centroid 3 mm below the rear datum) are visual choices. Four stand feet retain their anchors and conform locally to terrain; support rods now connect to rear mount pads. The former floating carry-bar is removed. Full pallet/aiming mechanism remains unreconstructed. The source front lightening holes were plugged; the renderer omits their individual covered outlines rather than leaving open holes."
+                },
+                {
+                  "parameters": [
+                    "radial_segments"
+                  ],
+                  "evidence": "illustrative-rendering-resolution",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "24 angular segments per mouth, well and optical entrance; ring and perforated-front vertex sets coincide. Tessellation, opaque optical proxy, white insulation, metal/diffuse tones and roughness/metalness are uncalibrated appearance choices, not optical finish or retroreflection measurements."
+                }
+              ],
+              "limitations": [
+                "Partial construction revision v2: separate open mouths, recessed entrance proxies, two mount-ring planes, perforated front surface and covered internal webs. Nominal 0.46 m outline, 10x10 layout, 38 mm optical diameter, adopted pitch, mapped location and panel-frame transform are retained.",
+                "Source nominal web depth about 0.1016 m and web spacing 0.0889 m remain unapplied. Rendered 0.060 m internal depth and 2*pitch ribs preserve current placement and clearance. Finished axial dimensions, tolerances, visible mouth datums and complete pallet/aiming construction remain unresolved; this is not a complete flight-geometry reconstruction.",
+                "The opaque circular entrance proxies and uncalibrated materials do not simulate solid corner-cube optics, retroreflection, thermal deformation, dust or return efficiency. Source half-diameter recess does not establish the chosen visible-rim datum or full bore depth.",
+                "B008 and its archived v1 constructor remain unchanged and indeterminate. Their planar optical-origin operator is not applied to, and does not validate, v2 geometry. No photograph is newly selected, annotated or fitted.",
+                "A historically deployed instrument is distinct from a measured present optical condition."
+              ],
+              "model_revision": "apollo11-lrrr-construction-v2",
+              "construction_record": "data/models/apollo11-equipment/lrrr-construction-v2.json"
+            },
+            {
+              "id": "psep",
+              "artifact_id": "apollo11-psep",
+              "name": "Passive Seismic Experiment Package",
+              "geometry": {
+                "base_width_m": 0.695198,
+                "base_depth_m": 0.67945,
+                "panel_length_m": 1.866,
+                "panel_width_m": 0.328,
+                "panel_top_separation_m": 1.463,
+                "panel_bottom_separation_m": 1.793,
+                "lower_edge_height_m": 0.04,
+                "blanket_width_m": 1.5,
+                "blanket_depth_m": 1.5,
+                "shroud_diameter_m": 0.29845,
+                "shroud_height_m": 0.38735,
+                "base_height_m": 0.174498,
+                "panels_per_wing": 3,
+                "solar_cell_columns": 30,
+                "solar_cell_rows": 14,
+                "antenna_pivot_height_m": 0.68,
+                "antenna_tilt_deg": 23.5,
+                "antenna_helix_length_m": 0.5842,
+                "antenna_helix_diameter_m": 0.0381,
+                "antenna_ground_plane_diameter_m": 0.127,
+                "antenna_skirt_depth_m": 0.0508
+              },
+              "placement": {
+                "yaw_deg": 90
+              },
+              "parameter_evidence": [
+                {
+                  "parameters": [
+                    "shroud_diameter_m",
+                    "shroud_height_m"
+                  ],
+                  "evidence": "documented-design",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "Table 2-14 defines the sensor assembly INCLUDING thermal shroud: 11.75 in diameter and 15.25 in height. Exact 0.0254 m/in conversion gives 0.29845 m and 0.38735 m. This replaces the earlier exposed bare-sensor analogue; the flexible brim, placement on the mounting plate and small level/compass details are schematic."
+                },
+                {
+                  "parameters": [
+                    "base_width_m",
+                    "base_depth_m",
+                    "base_height_m"
+                  ],
+                  "evidence": "documented-assembly-envelope",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "Table 2-1 central station assembly: length 26.75 in, width 27.37 in, height 6.87 in, including structure, mounting/thermal plates, electronics, thermal bag. Converted to local Z 0.67945 m, local X 0.695198 m, Y 0.174498 m. Display frame and bag occupy this envelope; exact attachment positions and sensor mounting datum are not established."
+                },
+                {
+                  "parameters": [
+                    "panel_length_m",
+                    "panel_width_m",
+                    "panel_top_separation_m",
+                    "panel_bottom_separation_m"
+                  ],
+                  "evidence": "published-photogrammetric-reconstruction",
+                  "source_ids": [
+                    "a11-equipment-photogrammetry"
+                  ],
+                  "uncertainty": null,
+                  "note": "Retained deployed wing dimensions from section 4.1. Reported digits do not establish millimetre accuracy. Tilt derives from wing width and edge separations (about 30 degrees from vertical). These are wing envelopes, not dimensions of each of the six hinged panels."
+                },
+                {
+                  "parameters": [
+                    "panels_per_wing"
+                  ],
+                  "evidence": "documented-design",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "§2-15 states six solar panels in two groups of three. Existing wing envelopes are divided into three visual bays; exact hinge spacing is unresolved."
+                },
+                {
+                  "parameters": [
+                    "solar_cell_columns",
+                    "solar_cell_rows"
+                  ],
+                  "evidence": "count-constrained-illustration",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "Table 2-2 specifies 420 cells/panel.30 columns × 14 rows is an illustrative rectangular arrangement matching that count; source does not establish this row/column map or bus-bar layout. Front cell texture and plain metallic rear are visual approximations."
+                },
+                {
+                  "parameters": [
+                    "antenna_helix_length_m",
+                    "antenna_helix_diameter_m",
+                    "antenna_ground_plane_diameter_m",
+                    "antenna_skirt_depth_m"
+                  ],
+                  "evidence": "documented-design",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "§2-26:23 in × 1.5 in supported axial helix,5 in ground plane,2 in wide cylindrical skirt. Exact conversions 0.5842, 0.0381, 0.127, 0.0508 m. Conductor bonded to fiberglass-epoxy tube, whole antenna white thermal paint; no exposed-coil motif. Omit the non-flight pin in handling-model Fig. 2-12. Tube/launcher proportions are nominal, not as-built metrology."
+                },
+                {
+                  "parameters": [
+                    "antenna_pivot_height_m",
+                    "antenna_tilt_deg"
+                  ],
+                  "evidence": "illustrative-earthward-attitude",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "Pivot 0.68 m above assembly origin and 23.5 degree westward tilt from vertical are explicit display choices. §2-28 supports manual Earthward pointing but does not determine the final lunar attitude, pivot height or mast dimensions."
+                },
+                {
+                  "parameters": [
+                    "blanket_width_m",
+                    "blanket_depth_m"
+                  ],
+                  "evidence": "analogue-informed-illustration",
+                  "source_ids": [
+                    "a11-psep-qualification",
+                    "a11-engineering-science-easep-mt01"
+                  ],
+                  "uncertainty": null,
+                  "note": "Retained schematic 1.5 m square uses approximate 0.75 m shroud radial extent. EASEP §2-59/Fig. 2-38 states that the flat-crowned thermal shroud brim is secured to the mounting plate. The continuous display sheet covers that plate 3 mm above its nominal top, overlaps the opaque crown and then smoothly drapes to the terrain. Flexible outline, attachment coordinates, 3 mm overlap, folds and uncalibrated bump shading are unmeasured choices; panel and rigid-hardware dimensions are unchanged."
+                },
+                {
+                  "parameters": [
+                    "placement.yaw_deg"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Long panel axes set north-south, arrays on east/west sides. Exact orientation and leveling residuals are uncalibrated."
+                },
+                {
+                  "parameters": [
+                    "lower_edge_height_m"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Panel lower clearance 0.04 m is retained. Support geometry and attachment positions remain approximate."
+                }
+              ],
+              "limitations": [
+                "Two solar wings, each with three panel bays, are modeled; Apollo 11 used solar electric power and radioisotope heaters, not a radioisotope power generator.",
+                "Covered-sensor and central-station nominal envelopes replace the previous bare-sensor/small-pallet motif. A continuous flexible brim covers the mounting plate and drapes toward the ground; its outline, mounting seam, wrinkles and fine geometry remain illustrative.",
+                "Antenna tube and launcher dimensions follow EASEP; mast height and pointing remain display approximations. No gain, power or telemetry response is simulated.",
+                "Materials and chosen solar-cell arrangement are visual approximations. The instrument ceased responding in August 1969; continuing geometry does not mean continuing operation."
+              ]
+            },
+            {
+              "id": "flag",
+              "artifact_id": "apollo11-flag",
+              "name": "United States flag",
+              "geometry": {
+                "cloth_width_m": 1.18,
+                "cloth_height_m": 0.83,
+                "pole_height_m": 2.17,
+                "pole_radius_m": 0.012,
+                "crossbar_length_m": 1.18,
+                "fold_amplitude_m": 0.035,
+                "pole_tilt_west_deg": 2
+              },
+              "placement": {
+                "yaw_deg": -24
+              },
+              "parameter_evidence": [
+                {
+                  "parameters": [
+                    "cloth_width_m",
+                    "cloth_height_m",
+                    "pole_height_m",
+                    "crossbar_length_m",
+                    "pole_tilt_west_deg",
+                    "placement.yaw_deg"
+                  ],
+                  "evidence": "published-photogrammetric-reconstruction",
+                  "source_ids": [
+                    "a11-equipment-photogrammetry"
+                  ],
+                  "uncertainty": null,
+                  "note": "Section 4.4: visible crossbar span 1.18 m, cloth height 0.83 m, above-ground staff 2.17 m, approximate westward lean 2 degrees and crossbar 24 degrees south of east. Visible width is the bunched span, not the inferred total cloth length."
+                },
+                {
+                  "parameters": [
+                    "pole_radius_m",
+                    "fold_amplitude_m"
+                  ],
+                  "evidence": "illustrative",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "Pole thickness and static folds are display choices; no wind, cloth dynamics, measured wrinkle field or aging model."
+                }
+              ],
+              "limitations": [
+                "An approximate upright flag is shown only in the documented pre-ascent standing interval. Its orientation changed before departure, so a fixed EVA-derived pose remains approximate.",
+                "After ascent the historical record retains the flag as left behind, probably toppled; no arbitrary fallen pose is synthesized. The original mapped anchor remains available as a reference annotation.",
+                "No modern color, fabric integrity, survival of specific components or present pose is established."
+              ]
+            }
+          ],
+          "note": "Source-constrained procedural geometry; per-parameter evidence classes and unknown uncertainties are retained. The renderer is not an independent photogrammetric validation."
+        }
+      ],
+      "units": [
+        {
+          "quantity": "length",
+          "unit": "metre"
+        },
+        {
+          "quantity": "angle",
+          "unit": "degree"
+        },
+        {
+          "quantity": "count",
+          "unit": "integer"
+        }
+      ],
+      "coordinate_frame": "Scene X east, Y up, Z south. Model-local Y up; yaw is right-handed around +Y. TV lens points local -Z; reflector normal tilts toward local -Z; panel long axes and flag crossbar use local +X.",
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "observation_time": "Mixed mission design, published photogrammetry and explicitly illustrative geometry; no single observing instant or current condition measurement.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred."
+      }
+    },
+    {
+      "id": "data/models/apollo11-equipment/lrrr-v1-correspondence.json",
+      "path": "data/models/apollo11-equipment/lrrr-v1-correspondence.json",
+      "sha256": "0692b55f79f58186d97df9d1a046c301b2bc3e888a92f49538eaac26f53fe61f",
+      "size_bytes": 2886,
+      "media_type": "application/json",
+      "source_ids": [],
+      "native_metadata": [
+        {
+          "path": "data/models/apollo11-equipment/lrrr-v1-correspondence.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "id": "apollo11-lrrr-v1-historical-correspondence",
+            "status": "historical-evidence",
+            "recorded_on": "2026-12-13",
+            "correspondence_commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+            "correspondence_tree": "5a683a864820efc139e7c90c97cab86cb18a221a",
+            "command": "node tools/reproduce_frozen_photographic.mjs",
+            "input_sha256": {
+              "tools/reproduce_frozen_photographic.mjs": "540d4f5ffad1ff35e0d6fb3dfb6cd746111444a91bef4135213c1312526f0975",
+              "explorer/equipment.mjs": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39",
+              "data/models/apollo11-equipment/manifest.json": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238",
+              "benchmarks/photographic-layout.mjs": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c",
+              "explorer/vendor/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+            },
+            "scope": "Exact output of the v1 archival reproduction and then-live equality contract at the stated commit. The live wording inside preserved_output refers only to that historical checkpoint; this does not certify revised live construction.",
+            "preserved_output": {
+              "reproduction": "verified",
+              "source_commit": "c5d05b14a3c221d5082608fa5e6e17346934b37f",
+              "retained_result_commit": "60344ab09a68e0bef83244cba04522d750923fd6",
+              "retained_result_path": "benchmarks/results/2026-12-12-apollo11-photo.json",
+              "retained_result_sha256": "9e17a1b515adc54e921d98a27286ace35586c59dc2d7145d4c4be6d6c733220b",
+              "scope": "Archived B008 reproduction plus live LRRR software correspondence; no new photographic validation or physical-accuracy claim.",
+              "live_reflector_correspondence": [
+                {
+                  "ground_profile": "flat",
+                  "geometry": {
+                    "sha256": "72e3b3d25f7a4d0b6260edb04e12c2d37ccfeaef6d4ba80ee0e08ab0c4fa62c5",
+                    "objects": 21,
+                    "meshes": 19
+                  },
+                  "layout_sha256": "600846427cfb6461b5973465526510797328d219a8f649ff5bbc4a381dff2fba",
+                  "apertures": 100
+                },
+                {
+                  "ground_profile": "uneven-synthetic",
+                  "geometry": {
+                    "sha256": "88bad9f49d513014ffa306b712b43f7497cdd58af6320701668765b319cdd9c1",
+                    "objects": 21,
+                    "meshes": 19
+                  },
+                  "layout_sha256": "600846427cfb6461b5973465526510797328d219a8f649ff5bbc4a381dff2fba",
+                  "apertures": 100
+                }
+              ],
+              "archived_status": "indeterminate",
+              "archived_counts": {
+                "pass": 0,
+                "fail": 0,
+                "indeterminate": 16
+              }
+            },
+            "superseded_live_assertion": "Complete equality of live geometry, materials, transforms and specification to B008 v1 is superseded for the intentionally revised live model by tools/check_lrrr_construction.mjs. Exact equality still executes against this historical checkpoint; B008 integrity and result remain mandatory."
+          },
+          "is_based_on": [
+            "benchmarks/results/2026-12-12-apollo11-photo.json"
+          ],
+          "note": "Historical input_sha256 applies only at correspondence_commit. The photographic source and result commits, preserved output and superseded live-equality scope remain verbatim. No dependency on the current equipment manifest or revised live geometry is asserted."
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "observation_time": "Historical software correspondence and archival reproduction; the recording date is not a lunar observation epoch.",
+        "coordinate_frame": "The receipt retains geometry/layout fingerprints at its stated historical commits; it does not define a current scene coordinate product.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "data/models/apollo11-equipment/manifest.json",
+      "path": "data/models/apollo11-equipment/manifest.json",
+      "sha256": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811",
+      "size_bytes": 32629,
+      "media_type": "application/json",
+      "source_ids": [
+        "a11-engineering-equip-stowage-apollo11",
+        "a11-engineering-equip-tv-manual-1968",
+        "a11-engineering-science-apollo11-sp214",
+        "a11-engineering-science-easep-mt01",
+        "a11-engineering-science-mccullough-sp282",
+        "a11-equipment-photogrammetry",
+        "a11-flag-history",
+        "a11-lrrr-design",
+        "a11-lrrr-grid",
+        "a11-predeparture-photography",
+        "a11-psep-history",
+        "a11-psep-qualification",
+        "a11-tv-design",
+        "lroc-apollo11-spatiotemporal",
+        "url-0b512d95befb0ab09876",
+        "url-f615b45d5345032598f1"
       ],
       "native_metadata": [
         {
@@ -6626,7 +7304,17 @@
                 "panel_tilt_deg": 23.5,
                 "lower_edge_height_m": 0.075,
                 "base_width_m": 0.5,
-                "base_depth_m": 0.5
+                "base_depth_m": 0.5,
+                "web_depth_m": 0.06,
+                "web_thickness_m": 0.001,
+                "diaphragm_thickness_m": 0.00127,
+                "mouth_diameter_m": 0.039,
+                "retainer_outer_diameter_m": 0.0404,
+                "optical_recess_m": 0.019,
+                "mount_ring_separation_m": 0.004,
+                "thermal_cover_thickness_m": 0.0008,
+                "mount_pad_width_m": 0.012,
+                "radial_segments": 24
               },
               "placement": {
                 "yaw_deg": 90
@@ -6677,13 +7365,80 @@
                   "evidence": "illustrative",
                   "source_ids": [],
                   "uncertainty": null,
-                  "note": "Pallet thickness, stand and terrain seating are display choices. Cube spacing is derived from panel size and count."
+                  "note": "Retained 30 mm historical registration parameter preserves the original panel-group transform and front datum at +15 mm; it no longer defines a solid slab or finished thickness. Existing 75 mm lower-edge display parameter and 0.5 m stand footprint are retained. The footprint is not the EASEP pallet envelope. Aperture pitch remains panel_width/(columns+1) and panel_depth/(rows+1), not a measured engineering layout."
+                },
+                {
+                  "parameters": [
+                    "diaphragm_thickness_m"
+                  ],
+                  "evidence": "documented-nominal-structure",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282, McCullough §III p.172 (PDF168), Fig.1: mid-height diaphragm 0.05 in = 0.00127 m by exact unit conversion. This nominal structural statement is not a finished thickness measurement or tolerance."
+                },
+                {
+                  "parameters": [
+                    "web_depth_m",
+                    "web_thickness_m"
+                  ],
+                  "evidence": "illustrative-partial-construction",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282 §III p.172 (PDF168), Fig.1 supports internal orthogonal webs and four reflectors per cell; it reports about 4 in depth (0.1016 m nominal) and 3.5 in web spacing (0.0889 m). Those two axial/layout constraints remain unapplied in this bounded revision: rendered web depth is 0.060 m to retain existing panel transform and terrain clearance, thickness 0.001 m, and spacing 2*existing adopted aperture pitch (about 0.08364 m). No claim of finished axial dimensional correspondence. The separate 4-in machining-stock statement is not used as a finished-panel dimension."
+                },
+                {
+                  "parameters": [
+                    "mouth_diameter_m",
+                    "retainer_outer_diameter_m",
+                    "optical_recess_m",
+                    "mount_ring_separation_m"
+                  ],
+                  "evidence": "source-supported-topology-illustrative-datums",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-7/9, Figs.3-3/4 (PDF114/115); SP-282 §IV, Fig.2 (PDF169/170); SP-214 ch7 Fig.7-1 (PDF173) support separate aluminium retainer, upper/lower Teflon mount rings and recessed optical entrance. Display chooses 39 mm mouth, 40.4 mm outer retainer, 19 mm mouth-to-optical separation, 4 mm between ring planes. Source nominal half-face-diameter recess motivates the 19 mm example but does not establish exact visible-rim or optical datums or full bore depth. Physical mouth diameters, finished ring dimensions and exact mouth/optical separation remain null in the revision record. Rendered well ends at diaphragm top (29.365 mm below mouth), not at the nominal half-diameter distance. The optical face is an opaque 38 mm entrance proxy; solid corner-cube body, mounting tabs and optical response are not simulated."
+                },
+                {
+                  "parameters": [
+                    "thermal_cover_thickness_m",
+                    "mount_pad_width_m"
+                  ],
+                  "evidence": "source-supported-assembly-illustrative-details",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-6/7 (PDF113/114) identifies side/back multilayer insulation and Dacron cover; SP-282 §V (PDF169/170) identifies four panel-pallet interfaces; SP-214 Fig.7-6 (PDF175, identified as flight hardware on printed166) supports covered sides and perforated front. Cover thickness 0.8 mm and rear mount-pad width 12 mm (depth 6 mm, centroid 3 mm below the rear datum) are visual choices. Four stand feet retain their anchors and conform locally to terrain; support rods now connect to rear mount pads. The former floating carry-bar is removed. Full pallet/aiming mechanism remains unreconstructed. The source front lightening holes were plugged; the renderer omits their individual covered outlines rather than leaving open holes."
+                },
+                {
+                  "parameters": [
+                    "radial_segments"
+                  ],
+                  "evidence": "illustrative-rendering-resolution",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "24 angular segments per mouth, well and optical entrance; ring and perforated-front vertex sets coincide. Tessellation, opaque optical proxy, white insulation, metal/diffuse tones and roughness/metalness are uncalibrated appearance choices, not optical finish or retroreflection measurements."
                 }
               ],
               "limitations": [
-                "The visible circular facets identify the array; they do not simulate retroreflection, thermal deformation, dust or return efficiency.",
+                "Partial construction revision v2: separate open mouths, recessed entrance proxies, two mount-ring planes, perforated front surface and covered internal webs. Nominal 0.46 m outline, 10x10 layout, 38 mm optical diameter, adopted pitch, mapped location and panel-frame transform are retained.",
+                "Source nominal web depth about 0.1016 m and web spacing 0.0889 m remain unapplied. Rendered 0.060 m internal depth and 2*pitch ribs preserve current placement and clearance. Finished axial dimensions, tolerances, visible mouth datums and complete pallet/aiming construction remain unresolved; this is not a complete flight-geometry reconstruction.",
+                "The opaque circular entrance proxies and uncalibrated materials do not simulate solid corner-cube optics, retroreflection, thermal deformation, dust or return efficiency. Source half-diameter recess does not establish the chosen visible-rim datum or full bore depth.",
+                "B008 and its archived v1 constructor remain unchanged and indeterminate. Their planar optical-origin operator is not applied to, and does not validate, v2 geometry. No photograph is newly selected, annotated or fitted.",
                 "A historically deployed instrument is distinct from a measured present optical condition."
-              ]
+              ],
+              "model_revision": "apollo11-lrrr-construction-v2",
+              "construction_record": "data/models/apollo11-equipment/lrrr-construction-v2.json"
             },
             {
               "id": "psep",
@@ -7038,6 +7793,29 @@
       },
       "metadata_gaps": {
         "observation_time": "Nominal visualization model, not an instrument observation or surveyed Eagle pose.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "data/models/surface-appearance-v2.json",
+      "path": "data/models/surface-appearance-v2.json",
+      "sha256": "131211af1dca2c2c2c38a010c9e8360f12b3d5021a98a45fd41ddbaffa79ad7c",
+      "size_bytes": 3889,
+      "media_type": "application/json",
+      "source_ids": [
+        "url-d392ed050537837b234d"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
       }
     },
@@ -9960,8 +10738,8 @@
     {
       "id": "explorer/equipment.mjs",
       "path": "explorer/equipment.mjs",
-      "sha256": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39",
-      "size_bytes": 26793,
+      "sha256": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3",
+      "size_bytes": 32681,
       "media_type": "text/javascript",
       "source_ids": [
         "a11-engineering-equip-stowage-apollo11",
@@ -9975,7 +10753,9 @@
         "a11-psep-history",
         "a11-psep-qualification",
         "a11-tv-design",
-        "lroc-apollo11-spatiotemporal"
+        "lroc-apollo11-spatiotemporal",
+        "url-0b512d95befb0ab09876",
+        "url-f615b45d5345032598f1"
       ],
       "native_metadata": [
         {
@@ -10078,7 +10858,17 @@
                 "panel_tilt_deg": 23.5,
                 "lower_edge_height_m": 0.075,
                 "base_width_m": 0.5,
-                "base_depth_m": 0.5
+                "base_depth_m": 0.5,
+                "web_depth_m": 0.06,
+                "web_thickness_m": 0.001,
+                "diaphragm_thickness_m": 0.00127,
+                "mouth_diameter_m": 0.039,
+                "retainer_outer_diameter_m": 0.0404,
+                "optical_recess_m": 0.019,
+                "mount_ring_separation_m": 0.004,
+                "thermal_cover_thickness_m": 0.0008,
+                "mount_pad_width_m": 0.012,
+                "radial_segments": 24
               },
               "placement": {
                 "yaw_deg": 90
@@ -10129,13 +10919,80 @@
                   "evidence": "illustrative",
                   "source_ids": [],
                   "uncertainty": null,
-                  "note": "Pallet thickness, stand and terrain seating are display choices. Cube spacing is derived from panel size and count."
+                  "note": "Retained 30 mm historical registration parameter preserves the original panel-group transform and front datum at +15 mm; it no longer defines a solid slab or finished thickness. Existing 75 mm lower-edge display parameter and 0.5 m stand footprint are retained. The footprint is not the EASEP pallet envelope. Aperture pitch remains panel_width/(columns+1) and panel_depth/(rows+1), not a measured engineering layout."
+                },
+                {
+                  "parameters": [
+                    "diaphragm_thickness_m"
+                  ],
+                  "evidence": "documented-nominal-structure",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282, McCullough §III p.172 (PDF168), Fig.1: mid-height diaphragm 0.05 in = 0.00127 m by exact unit conversion. This nominal structural statement is not a finished thickness measurement or tolerance."
+                },
+                {
+                  "parameters": [
+                    "web_depth_m",
+                    "web_thickness_m"
+                  ],
+                  "evidence": "illustrative-partial-construction",
+                  "source_ids": [
+                    "a11-engineering-science-mccullough-sp282"
+                  ],
+                  "uncertainty": null,
+                  "note": "SP-282 §III p.172 (PDF168), Fig.1 supports internal orthogonal webs and four reflectors per cell; it reports about 4 in depth (0.1016 m nominal) and 3.5 in web spacing (0.0889 m). Those two axial/layout constraints remain unapplied in this bounded revision: rendered web depth is 0.060 m to retain existing panel transform and terrain clearance, thickness 0.001 m, and spacing 2*existing adopted aperture pitch (about 0.08364 m). No claim of finished axial dimensional correspondence. The separate 4-in machining-stock statement is not used as a finished-panel dimension."
+                },
+                {
+                  "parameters": [
+                    "mouth_diameter_m",
+                    "retainer_outer_diameter_m",
+                    "optical_recess_m",
+                    "mount_ring_separation_m"
+                  ],
+                  "evidence": "source-supported-topology-illustrative-datums",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-7/9, Figs.3-3/4 (PDF114/115); SP-282 §IV, Fig.2 (PDF169/170); SP-214 ch7 Fig.7-1 (PDF173) support separate aluminium retainer, upper/lower Teflon mount rings and recessed optical entrance. Display chooses 39 mm mouth, 40.4 mm outer retainer, 19 mm mouth-to-optical separation, 4 mm between ring planes. Source nominal half-face-diameter recess motivates the 19 mm example but does not establish exact visible-rim or optical datums or full bore depth. Physical mouth diameters, finished ring dimensions and exact mouth/optical separation remain null in the revision record. Rendered well ends at diaphragm top (29.365 mm below mouth), not at the nominal half-diameter distance. The optical face is an opaque 38 mm entrance proxy; solid corner-cube body, mounting tabs and optical response are not simulated."
+                },
+                {
+                  "parameters": [
+                    "thermal_cover_thickness_m",
+                    "mount_pad_width_m"
+                  ],
+                  "evidence": "source-supported-assembly-illustrative-details",
+                  "source_ids": [
+                    "a11-engineering-science-easep-mt01",
+                    "a11-engineering-science-mccullough-sp282",
+                    "a11-engineering-science-apollo11-sp214"
+                  ],
+                  "uncertainty": null,
+                  "note": "EASEP §§3-6/7 (PDF113/114) identifies side/back multilayer insulation and Dacron cover; SP-282 §V (PDF169/170) identifies four panel-pallet interfaces; SP-214 Fig.7-6 (PDF175, identified as flight hardware on printed166) supports covered sides and perforated front. Cover thickness 0.8 mm and rear mount-pad width 12 mm (depth 6 mm, centroid 3 mm below the rear datum) are visual choices. Four stand feet retain their anchors and conform locally to terrain; support rods now connect to rear mount pads. The former floating carry-bar is removed. Full pallet/aiming mechanism remains unreconstructed. The source front lightening holes were plugged; the renderer omits their individual covered outlines rather than leaving open holes."
+                },
+                {
+                  "parameters": [
+                    "radial_segments"
+                  ],
+                  "evidence": "illustrative-rendering-resolution",
+                  "source_ids": [],
+                  "uncertainty": null,
+                  "note": "24 angular segments per mouth, well and optical entrance; ring and perforated-front vertex sets coincide. Tessellation, opaque optical proxy, white insulation, metal/diffuse tones and roughness/metalness are uncalibrated appearance choices, not optical finish or retroreflection measurements."
                 }
               ],
               "limitations": [
-                "The visible circular facets identify the array; they do not simulate retroreflection, thermal deformation, dust or return efficiency.",
+                "Partial construction revision v2: separate open mouths, recessed entrance proxies, two mount-ring planes, perforated front surface and covered internal webs. Nominal 0.46 m outline, 10x10 layout, 38 mm optical diameter, adopted pitch, mapped location and panel-frame transform are retained.",
+                "Source nominal web depth about 0.1016 m and web spacing 0.0889 m remain unapplied. Rendered 0.060 m internal depth and 2*pitch ribs preserve current placement and clearance. Finished axial dimensions, tolerances, visible mouth datums and complete pallet/aiming construction remain unresolved; this is not a complete flight-geometry reconstruction.",
+                "The opaque circular entrance proxies and uncalibrated materials do not simulate solid corner-cube optics, retroreflection, thermal deformation, dust or return efficiency. Source half-diameter recess does not establish the chosen visible-rim datum or full bore depth.",
+                "B008 and its archived v1 constructor remain unchanged and indeterminate. Their planar optical-origin operator is not applied to, and does not validate, v2 geometry. No photograph is newly selected, annotated or fitted.",
                 "A historically deployed instrument is distinct from a measured present optical condition."
-              ]
+              ],
+              "model_revision": "apollo11-lrrr-construction-v2",
+              "construction_record": "data/models/apollo11-equipment/lrrr-construction-v2.json"
             },
             {
               "id": "psep",
@@ -10529,12 +11386,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -10550,7 +11407,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -10574,7 +11431,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -10598,7 +11455,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -10653,7 +11510,7 @@
     {
       "id": "knowledge/entities/apollo11-eagle.html",
       "path": "knowledge/entities/apollo11-eagle.html",
-      "sha256": "3bbba4b306d9b8965d9a9b13e564c3a8eb8e2fd21bd02595270c0acafea62456",
+      "sha256": "64c87d650621a841efbf01aa9f54117662d4f2e277c22b3a98bea99f6198ea34",
       "size_bytes": 11019,
       "media_type": "text/html",
       "source_ids": [
@@ -10680,12 +11537,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -10701,7 +11558,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -10725,7 +11582,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -10749,7 +11606,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -10804,7 +11661,7 @@
     {
       "id": "knowledge/entities/apollo11-eagle.json",
       "path": "knowledge/entities/apollo11-eagle.json",
-      "sha256": "459e397e0328b636e75df6669c42b3a80a8c346d8c36699fdbecab296014d0f3",
+      "sha256": "f4d1eb17d27187d664073bf3c1c523fd05795b5ac0dc9821f208934f1a8f6a7e",
       "size_bytes": 12884,
       "media_type": "application/json",
       "source_ids": [
@@ -10831,12 +11688,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -10852,7 +11709,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -10876,7 +11733,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -10900,7 +11757,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -10955,7 +11812,7 @@
     {
       "id": "knowledge/entities/apollo11-eagle.md",
       "path": "knowledge/entities/apollo11-eagle.md",
-      "sha256": "1ac1baee7d9d1f729554770328eb9133c9e405e28d48b8a27a8e0d1368465f6b",
+      "sha256": "d828b986ebaac0496e0189be92b8741a06eb537946624c3923ff72ce76d7230f",
       "size_bytes": 7646,
       "media_type": "text/markdown",
       "source_ids": [
@@ -10982,12 +11839,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11003,7 +11860,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11027,7 +11884,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11051,7 +11908,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11106,7 +11963,7 @@
     {
       "id": "knowledge/entities/apollo11-flag.html",
       "path": "knowledge/entities/apollo11-flag.html",
-      "sha256": "15f6117aa150634621882546b0f6473ac47c55fb914af3c65e049be6e9ccdf5c",
+      "sha256": "b97ffcb24ec1abc0061cb90f81be96336fc7932db3873de6d026fc23195cd9e0",
       "size_bytes": 10655,
       "media_type": "text/html",
       "source_ids": [
@@ -11133,12 +11990,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11154,7 +12011,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11178,7 +12035,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11202,7 +12059,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11257,7 +12114,7 @@
     {
       "id": "knowledge/entities/apollo11-flag.json",
       "path": "knowledge/entities/apollo11-flag.json",
-      "sha256": "3f5c2436a72d8a0e7eaa07c4f3fbfa5383fb77b811ffaf483f002782da80e7ce",
+      "sha256": "bac20fa9b9518c4a2aaa47665906616c62d77124dfdfbc4dc4328c4f27dbe36d",
       "size_bytes": 12715,
       "media_type": "application/json",
       "source_ids": [
@@ -11284,12 +12141,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11305,7 +12162,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11329,7 +12186,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11353,7 +12210,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11408,7 +12265,7 @@
     {
       "id": "knowledge/entities/apollo11-flag.md",
       "path": "knowledge/entities/apollo11-flag.md",
-      "sha256": "807a430a508712c2643941cd02ba282376898ce00a4b58a505ebad68dd3a0b0b",
+      "sha256": "0ab7f6a740374310982e380b3683c960d78ae806dd7e2d2992684b37d8b860fb",
       "size_bytes": 7585,
       "media_type": "text/markdown",
       "source_ids": [
@@ -11435,12 +12292,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11456,7 +12313,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11480,7 +12337,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11504,7 +12361,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11559,7 +12416,7 @@
     {
       "id": "knowledge/entities/apollo11-observations.html",
       "path": "knowledge/entities/apollo11-observations.html",
-      "sha256": "7ca5711597fa39a5238fd70fb57e16d26ffe6ec8e4194cd5668e6a27fbeed679",
+      "sha256": "449bcfc9a06a128171d254d14ccd3bc519386217bd8bfb99aeab04636a82e52f",
       "size_bytes": 15128,
       "media_type": "text/html",
       "source_ids": [
@@ -11586,12 +12443,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11607,7 +12464,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11631,7 +12488,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11655,7 +12512,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11710,7 +12567,7 @@
     {
       "id": "knowledge/entities/apollo11-observations.json",
       "path": "knowledge/entities/apollo11-observations.json",
-      "sha256": "d8770a13a84a4f2e045a323c21cc79c33718747ec1038cdd83c2e4d491183743",
+      "sha256": "706de468b93a55d944689436eaea24fd9e1271767d8165b36de71b94f6295be4",
       "size_bytes": 19102,
       "media_type": "application/json",
       "source_ids": [
@@ -11737,12 +12594,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11758,7 +12615,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11782,7 +12639,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11806,7 +12663,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -11861,7 +12718,7 @@
     {
       "id": "knowledge/entities/apollo11-observations.md",
       "path": "knowledge/entities/apollo11-observations.md",
-      "sha256": "be0c0c068da04a06d3d5cc20223794e32ac86490774d4ecd8e2b0bc4f68fd890",
+      "sha256": "d2f55b93015674796fe2e1aa3a65402476b64f8d2117a956fa0b64f7cac695d8",
       "size_bytes": 11226,
       "media_type": "text/markdown",
       "source_ids": [
@@ -11888,12 +12745,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -11909,7 +12766,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -11933,7 +12790,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -11957,7 +12814,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12012,7 +12869,7 @@
     {
       "id": "knowledge/entities/apollo11-surface-gauges.html",
       "path": "knowledge/entities/apollo11-surface-gauges.html",
-      "sha256": "f6ce9caac408a6b8f60f95afa0d56d0d8187395c120943bc0849230f6e20e6fb",
+      "sha256": "42435df03587c5cf9d93b11d5e4bfac451e7c5364b5a127d04bcbe9ea9076af2",
       "size_bytes": 8461,
       "media_type": "text/html",
       "source_ids": [
@@ -12039,12 +12896,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12060,7 +12917,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12084,7 +12941,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12108,7 +12965,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12163,7 +13020,7 @@
     {
       "id": "knowledge/entities/apollo11-surface-gauges.json",
       "path": "knowledge/entities/apollo11-surface-gauges.json",
-      "sha256": "2269484e9d996922649b89fff70a2d514c7ebadc8ba34152a5d8bbde6664fa71",
+      "sha256": "f3e29053d7524c5702cc6a7973eb9d30056e45274398d2737c7bd273e5ef5f3a",
       "size_bytes": 9642,
       "media_type": "application/json",
       "source_ids": [
@@ -12190,12 +13047,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12211,7 +13068,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12235,7 +13092,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12259,7 +13116,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12314,7 +13171,7 @@
     {
       "id": "knowledge/entities/apollo11-surface-gauges.md",
       "path": "knowledge/entities/apollo11-surface-gauges.md",
-      "sha256": "e4bfd70e1d572f16db5d5b6a474952271789998c92a187eea6e573b5de1a823a",
+      "sha256": "8fe7fa7ca02ca388c20c4faec52630a553a506c18c6e8971dd59d9df23d4037c",
       "size_bytes": 5575,
       "media_type": "text/markdown",
       "source_ids": [
@@ -12341,12 +13198,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12362,7 +13219,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12386,7 +13243,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12410,7 +13267,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12465,7 +13322,7 @@
     {
       "id": "knowledge/entities/apollo11-terrain.html",
       "path": "knowledge/entities/apollo11-terrain.html",
-      "sha256": "40e30919591c52a67f82d00b6f7f23adc5770fbc5b6cc2c554f4743fd7ea1084",
+      "sha256": "3e80e943eda0e2e03f2cbaa0cd4c0c4da02d462d8ff02d633c19fe2cec38dfe0",
       "size_bytes": 15158,
       "media_type": "text/html",
       "source_ids": [
@@ -12492,12 +13349,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12513,7 +13370,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12537,7 +13394,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12561,7 +13418,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12616,7 +13473,7 @@
     {
       "id": "knowledge/entities/apollo11-terrain.json",
       "path": "knowledge/entities/apollo11-terrain.json",
-      "sha256": "27cff1458d46d837358c38504d5b4fb84c6dc02ecd5f8939091abe093d093a5e",
+      "sha256": "b793dff0a5c1d1e3b703a3b904875d2872ca6d6a74bd465ecd4c243ad665ef0e",
       "size_bytes": 19768,
       "media_type": "application/json",
       "source_ids": [
@@ -12643,12 +13500,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12664,7 +13521,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12688,7 +13545,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12712,7 +13569,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12767,7 +13624,7 @@
     {
       "id": "knowledge/entities/apollo11-terrain.md",
       "path": "knowledge/entities/apollo11-terrain.md",
-      "sha256": "ebdb37d314d65bfbc39ece8d06d99f1910d530a1edd3fe9535657bc880eb3adb",
+      "sha256": "f935893a5928e6c45aee00df8b2f94a94010d77ddcdf73b0dd2cb4ebddfbc636",
       "size_bytes": 11143,
       "media_type": "text/markdown",
       "source_ids": [
@@ -12794,12 +13651,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12815,7 +13672,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12839,7 +13696,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -12863,7 +13720,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -12918,7 +13775,7 @@
     {
       "id": "knowledge/entities/apollo11-validation.html",
       "path": "knowledge/entities/apollo11-validation.html",
-      "sha256": "e94b8f9a10ae831db57b678ddd1b224d5643bc21883cb96ec3c4a6d663771065",
+      "sha256": "6720e61c4f4ab0902762786040fa9cb3b4d3e7c8bc5c81ba2d5aa9c35716fc35",
       "size_bytes": 15994,
       "media_type": "text/html",
       "source_ids": [
@@ -12945,12 +13802,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -12966,7 +13823,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -12990,7 +13847,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13014,7 +13871,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13069,7 +13926,7 @@
     {
       "id": "knowledge/entities/apollo11-validation.json",
       "path": "knowledge/entities/apollo11-validation.json",
-      "sha256": "61c64dd6bba1b888fea88de8d8e008b743b9d039b122cea3e48ee315cbd9967b",
+      "sha256": "a0e6ebd24c79f02e1e1c01d2a7454a37e6b7af6289721c2b7c62b17fed8fa926",
       "size_bytes": 19925,
       "media_type": "application/json",
       "source_ids": [
@@ -13096,12 +13953,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13117,7 +13974,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13141,7 +13998,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13165,7 +14022,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13220,7 +14077,7 @@
     {
       "id": "knowledge/entities/apollo11-validation.md",
       "path": "knowledge/entities/apollo11-validation.md",
-      "sha256": "9e5e80777768356e6870cf8d9fec861b07b2e27c34202b1ba34b6ce3658f9ca1",
+      "sha256": "7367673047a727866973423b676731966abe2ceb36dca012fb90277956132163",
       "size_bytes": 11708,
       "media_type": "text/markdown",
       "source_ids": [
@@ -13247,12 +14104,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13268,7 +14125,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13292,7 +14149,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13316,7 +14173,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13371,7 +14228,7 @@
     {
       "id": "knowledge/graph.jsonld",
       "path": "knowledge/graph.jsonld",
-      "sha256": "3176f223574d6929c28fc7da3fe0c1f2c4176b3ea5bb5a5b618f98f2e8ae6b93",
+      "sha256": "2221d1e822b8ead6456628326ce6a88a392bdc13c9e4f58b3f98096ae89e18ff",
       "size_bytes": 127980,
       "media_type": "application/ld+json",
       "source_ids": [
@@ -13398,12 +14255,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13419,7 +14276,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13443,7 +14300,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13467,7 +14324,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13522,7 +14379,7 @@
     {
       "id": "knowledge/index.html",
       "path": "knowledge/index.html",
-      "sha256": "98a473d4ec6bb3cb886349c1b907564978b911253984d1a9f03138c10bc41dfc",
+      "sha256": "c28e632a9b8e848555282803ad00ae3b1faacbecd360c4c8a372dd155d5abe46",
       "size_bytes": 4935,
       "media_type": "text/html",
       "source_ids": [
@@ -13550,12 +14407,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13571,7 +14428,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13595,7 +14452,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13619,7 +14476,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13674,7 +14531,7 @@
     {
       "id": "knowledge/manifest.json",
       "path": "knowledge/manifest.json",
-      "sha256": "29918d7335edae363b98ca17fc26a0040f95dbb4237c0d8a860b6db27aa82bf9",
+      "sha256": "ba3df92ad7a4b669f02a6119bc73927ef46e5d014f63658a02365c5f1e9027e3",
       "size_bytes": 11340,
       "media_type": "application/json",
       "source_ids": [
@@ -13701,12 +14558,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13722,7 +14579,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13746,7 +14603,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13770,7 +14627,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -13825,7 +14682,7 @@
     {
       "id": "knowledge/search-index.json",
       "path": "knowledge/search-index.json",
-      "sha256": "0d06a60a32abde0d9f9bb18dd0fc707f02b81134b7f707073e50ba97af5cc1c6",
+      "sha256": "003ad9d7ef1d4c4330550ab5ceee398fb3360aacdd91b918f76ee39a5557953c",
       "size_bytes": 89862,
       "media_type": "application/json",
       "source_ids": [
@@ -13852,12 +14709,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -13873,7 +14730,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -13897,7 +14754,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -13921,7 +14778,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -14003,12 +14860,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -14024,7 +14881,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -14048,7 +14905,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -14072,7 +14929,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -14155,12 +15012,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -14176,7 +15033,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -14200,7 +15057,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -14224,7 +15081,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",
@@ -14308,12 +15165,12 @@
           "path": "knowledge/manifest.json",
           "pointer": "/inputs",
           "record": {
-            "snapshot_id": "sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391",
-            "reviewed_against": "21d1539a4a33068e78ce526a8bc550c0d608d57e",
+            "snapshot_id": "sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5",
+            "reviewed_against": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
             "input_hashes": [
               {
                 "path": "benchmarks/README.md",
-                "sha256": "6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a"
+                "sha256": "52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65"
               },
               {
                 "path": "benchmarks/cases/B002.json",
@@ -14329,7 +15186,7 @@
               },
               {
                 "path": "data/knowledge/apollo11.json",
-                "sha256": "8b7e9387e863bc33852bc7fe5b4c654763bbdfc4f49edf058579ffd10f444025"
+                "sha256": "8360eab77937734e8186fe98dac53e1c8fd5389ed803208568b74f2cbafe4bb8"
               },
               {
                 "path": "data/knowledge/context.jsonld",
@@ -14353,7 +15210,7 @@
               },
               {
                 "path": "docs/assumptions.html",
-                "sha256": "5b04e892e2ad574e9413cde060c4bf71fff84896dd43734b05957536da9d1d26"
+                "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
               },
               {
                 "path": "docs/model-guide.html",
@@ -14377,7 +15234,7 @@
               },
               {
                 "path": "tools/build_metadata.py",
-                "sha256": "1b37d65782eea6e0b15c1844c6212b8737ca94faa2556f91cfbfeec8c3b221fd"
+                "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
               },
               {
                 "path": "tools/check_fair.py",

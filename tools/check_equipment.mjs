@@ -27,7 +27,11 @@ test('all equipment constructors produce finite meshes in metre-scale coordinate
       if(part.geometry.index) for(const index of part.geometry.index.array) assert(index<position.count);
       triangles+=(part.geometry.index?.count||position.count)/3*(part.isInstancedMesh?part.count:1);
     });
-    assert(triangles>100&&triangles<15000);
+    // v2 explicitly resolves 100 open retainers, two mount-ring planes and
+    // recessed faces. Keep a bounded triangle budget for that instanced
+    // construction; the unchanged artifacts retain their earlier ceiling.
+    const budget=specification.id==='lrrr'&&specification.model_revision==='apollo11-lrrr-construction-v2'?30000:15000;
+    assert(triangles>100&&triangles<budget,'equipment triangle budget exceeded');
     const bounds=new T.Box3().setFromObject(model);
     assert(bounds.min.y>=-.025,'flat-ground equipment should not disappear below ground');
     assert(bounds.max.y<3);

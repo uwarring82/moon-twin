@@ -4,8 +4,8 @@ Survey sampling, height references and image dates, with synthetic rocks and vis
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391
-Review baseline: 21d1539a4a33068e78ce526a8bc550c0d608d57e
+Knowledge snapshot: sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5
+Review baseline: 8ff3cea3105897b252d07bd6eb3d76e999c3eb51
 
 ## Orbital imagery is a later reference survey
 
@@ -26,12 +26,12 @@ Uncertainty: unknown; Acquisition epochs for every contributing regional pixel a
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /observation_layers/0/temporal_role.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /observation_layers/0/temporal_role.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Optional later orbital reference survey, disabled by default in Historical replay. Enabling it does not make it an observation of the selected UTC. The survey map remains a labeled modern reference.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
   Source nac-a11-mosaic: [Apollo 11 high-Sun controlled NAC mosaic A](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA)
-- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /observation_layers/0/missing_reason.
+- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /observation_layers/0/missing_reason.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Product-level acquisition epochs have not yet been imported for every contributing pixel.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
@@ -57,10 +57,10 @@ Uncertainty: unknown; No survey correspondence or positional error estimate is a
 
 ### Evidence records
 
-- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /observation_layers/1/missing_reason.
+- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /observation_layers/1/missing_reason.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Synthetic display objects, not a measured rock inventory.
-- documents-implementation: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/docs/terrain.md); text: (whole text).
+- documents-implementation: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/docs/terrain.md); text: (whole text).
   SHA-256: d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6
   Excerpt: The rock shapes and positions are generated.
 
@@ -85,10 +85,10 @@ Uncertainty: unknown; The interactive disturbance is an illustrative model witho
 
 ### Evidence records
 
-- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /observation_layers/2/temporal_role.
+- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /observation_layers/2/temporal_role.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim.
-- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/missions/artifacts.json); json-pointer: /observation_layers/2/missing_reason.
+- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/missions/artifacts.json); json-pointer: /observation_layers/2/missing_reason.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Interactive modeled disturbances, not observed astronaut tracks.
 
@@ -113,16 +113,16 @@ Uncertainty: unknown; Product accuracy has not been propagated through datum adj
 
 ### Evidence records
 
-- supports: [data/terrain/grids.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/terrain/grids.json); json-pointer: /grids/eagle/datum.
+- supports: [data/terrain/grids.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/terrain/grids.json); json-pointer: /grids/eagle/datum.
   SHA-256: 2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e
   Excerpt: Height relative to the Eagle centre sample.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
-- qualifies: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/docs/terrain.md); text: (whole text).
+- qualifies: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/docs/terrain.md); text: (whole text).
   SHA-256: d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6
   Excerpt: A coarse global sample at Eagle is about −1,922 m relative to the reference sphere. It is an areal terrain estimate at kilometre scale. Adding it to every close-survey height would introduce an unmeasured vertical tie.
   Source lola: [LDEM_4 V3.0, LRO-L-LOLA-4-GDR-V1.0](https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl)
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/validation/plan.json); json-pointer: /layers/8/physical_accuracy_missing_reason.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/validation/plan.json); json-pointer: /layers/8/physical_accuracy_missing_reason.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: Product accuracy has not been propagated through the local datum shift and seam blending. Encoding resolution is not an uncertainty.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
@@ -149,11 +149,11 @@ Uncertainty: unknown; Sampling and encoding increments do not supply a propagate
 
 ### Evidence records
 
-- supports: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/docs/terrain.md); text: (whole text).
+- supports: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/docs/terrain.md); text: (whole text).
   SHA-256: d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6
   Excerpt: | Eagle stereo survey | 512 × 512 m around Apollo 11, 2 m posts | 257 × 257, signed 16-bit little-endian, 0.01 m/count. Row 0 points north. | Zero is the central Eagle sample. Quantization in centimetres describes storage precision. |
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
-- qualifies: [docs/model-guide.html](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/docs/model-guide.html); text: (whole text).
+- qualifies: [docs/model-guide.html](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/docs/model-guide.html); text: (whole text).
   SHA-256: 067baf1be5a304c03a23024cc7112946585a64fb3b3135cac685030e331f9195
   Excerpt: The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)

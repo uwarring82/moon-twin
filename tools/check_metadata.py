@@ -116,6 +116,31 @@ class MetadataIntegrationTests(unittest.TestCase):
             for reference in entity.get("isBasedOn", []):
                 self.assertIn(reference["@id"], self.graph)
 
+    def test_reflector_correspondence_receipt_keeps_historical_instead_of_current_model_lineage(self):
+        path = "data/models/apollo11-equipment/lrrr-v1-correspondence.json"
+        receipt = metadata.read_json(path)
+        row = self.records[path]
+        history = next(d["record"] for d in row["native_metadata"] if d.get("path") == path)
+        self.assertEqual(history, receipt)
+        self.assertEqual(history["correspondence_commit"], "fb883a534f903869f113ea57c20d6b01b0338e4c")
+        self.assertEqual(history["preserved_output"]["source_commit"], "c5d05b14a3c221d5082608fa5e6e17346934b37f")
+        self.assertEqual({v["@id"] for v in self.graph[path]["isBasedOn"]},
+                         {receipt["preserved_output"]["retained_result_path"]})
+        self.assertFalse(any(d["path"] == "data/models/apollo11-equipment/manifest.json" for d in row["native_metadata"]))
+        self.assertIsNone(row["observation_time"])
+        self.assertIsNone(row["coordinate_frame"])
+        self.assertIn("not a lunar observation epoch", row["metadata_gaps"]["observation_time"])
+
+        # Changing or removing today's model must not alter historical lineage.
+        # Fail if the special case reaches for any other current metadata file.
+        isolated = {"source_ids": [], "native_metadata": [], "metadata_gaps": {}}
+        def historical_only(requested):
+            self.assertEqual(requested, path, "historical receipt must not read the current equipment manifest")
+            return receipt
+        with patch.object(metadata, "read_json", side_effect=historical_only):
+            metadata.apollo_product_metadata(isolated, path, {})
+        self.assertEqual(isolated["native_metadata"], row["native_metadata"])
+
     def test_native_apollo_photographs_keep_dimensions_rights_and_unknown_exposure(self):
         manifest_path = self.photographs + "manifest.json"
         manifest = metadata.read_json(manifest_path)

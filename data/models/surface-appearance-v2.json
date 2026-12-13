@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "model_revision": "surface-appearance-v2",
+  "created": "2026-12-13",
+  "baseline_commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+  "scope": "Illustrative material repetition suppression; no geometry, grain-distribution measurement, contact mechanics or photometric calibration.",
+  "implementation": [
+    "explorer/surface-appearance.mjs",
+    "explorer/scene.js",
+    "explorer/soil-mesh.js"
+  ],
+  "input": {
+    "path": "explorer/assets/apollo11-regolith.webp",
+    "source_frame": "AS11-45-6700",
+    "source_locator": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
+    "adopted_crop_extent": {
+      "value": [
+        0.066,
+        0.053
+      ],
+      "unit": "m",
+      "status": "inherited display registration, not newly verified metrology"
+    },
+    "original_crop_transform": null,
+    "original_crop_transform_missing_reason": "The inherited crop coordinates and transform were not retained.",
+    "physical_grain_distribution": null,
+    "physical_grain_distribution_missing_reason": "The reused brightness texture is neither a grain inventory nor a measured height map."
+  },
+  "choices": [
+    {
+      "id": "patch_blend_span",
+      "value": 1,
+      "unit": "adopted crop per axis",
+      "status": "illustrative",
+      "scope": "Four translated samples with Hermite weights; one crop width/depth per blend cell; no rescaling of source features."
+    },
+    {
+      "id": "patch_offsets",
+      "value": "fixed unsigned-integer hash of world patch coordinates",
+      "unit": "dimensionless crop coordinates",
+      "status": "illustrative",
+      "scope": "Translation only, fixed in world coordinates; no time/camera seed. Mirrored-repeat source texture retained."
+    },
+    {
+      "id": "bump_strength",
+      "value": 0.00018,
+      "unit": "uncalibrated shader coefficient",
+      "status": "illustrative, inherited",
+      "scope": "Screen derivatives of the same blended sample used for colour; shading normals only, not metres of displacement."
+    },
+    {
+      "id": "texture_gradients",
+      "value": "screen derivatives before discrete patch selection",
+      "unit": "UV per screen pixel",
+      "status": "rendering algorithm",
+      "scope": "Explicit textureGrad for each translated sample, retaining mipmaps and anisotropic filtering. Gradients are computed before the branch that omits fine samples when the inherited detail fade is zero."
+    },
+    {
+      "id": "fine_detail_fade",
+      "value": [
+        0.00045,
+        0.003
+      ],
+      "unit": "m per screen pixel",
+      "status": "illustrative, inherited",
+      "scope": "Resolved-to-subpixel material transition; unresolved grains are not enlarged."
+    },
+    {
+      "id": "aggregate_sampling_scale",
+      "value": 0.22,
+      "unit": "m",
+      "status": "illustrative, inherited",
+      "scope": "Unchanged original single texture sample for the aggregate layer; repetition suppression is confined to the fine crop. This is not physical aggregate metrology."
+    }
+  ],
+  "limitations": [
+    "Convex blending reduces contrast and does not preserve the source histogram.",
+    "No calibrated BRDF, measured grain height, new grain size distribution or verified original crop scale is established.",
+    "Fixed renderer captures and software-WebGL tests do not establish device performance or physical surface accuracy."
+  ],
+  "preserved": [
+    "metre-based ground/footprint UV registration",
+    "footprint relief and packing mechanics",
+    "dust transport and mass",
+    "dust glyph size and deposition kernel",
+    "clast geometry",
+    "ephemerides",
+    "thermal behavior",
+    "shadow settings"
+  ],
+  "verification": [
+    "tools/check_surface_appearance.mjs",
+    "tools/check_modes.mjs",
+    "tools/surface_render_checks.mjs",
+    "tools/smoke_browser.mjs",
+    "docs/visuals/2026-12-13-v2/manifest.json"
+  ]
+}

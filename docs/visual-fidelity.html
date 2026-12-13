@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Compare Moon Twin's finer lunar surface and source-based Apollo 11 camera and seismometer revisions at matching viewpoints.">
+  <meta name="description" content="Compare two Moon Twin rendering revisions: less repeated soil texture, recessed reflector optics, and the earlier camera and seismometer improvements.">
   <title>Surface and artifact detail · Moon Twin</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../site.css">
@@ -26,17 +26,83 @@
   <main id="main" class="reading-page">
     <div class="reading-intro">
       <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Visual reconstruction</p>
-      <p class="kicker">Appearance revision · 13 December 2026</p>
+      <p class="kicker">Two appearance revisions · 13 December 2026</p>
       <h1>A finer surface, better defined instruments</h1>
       <p class="lede">Fine lunar soil should read as a textured, powdery surface. Apollo equipment should have the recognizable forms supported by its engineering records.</p>
-      <p>This revision reduces exaggerated surface relief and improves the television camera and passive seismic package. The comparisons below use matching viewpoints, illumination and simulated time: 21 July 1969 at 18:00 UTC. They compare two renderings; they are not photographs of the Moon or an independent accuracy test.</p>
+      <p>The second pass reduces repeated soil-texture patterns and gives the laser reflector separate open mouths and recessed optics. Each before/after pair matches the camera, simulation UTC, illumination, viewport and exposure settings. Low-Sun views use 21 July 1969 at 18:00 UTC; higher-Sun views use 25 July at 18:00 UTC. These are unmodified renderer captures, not lunar photographs or an independent accuracy test. The first pass is retained below.</p>
       <a class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Walk at Tranquility Base <span aria-hidden="true">↗</span></a>
     </div>
     <div class="reading-layout">
-      <nav class="contents" aria-label="Visual chapters"><h2>In this guide</h2><ol><li><a href="#soil">Fine soil</a></li><li><a href="#psep">Seismometer</a></li><li><a href="#camera">Television camera</a></li><li><a href="#limits">Evidence and limits</a></li></ol></nav>
+      <nav class="contents" aria-label="Visual chapters"><h2>In this guide</h2><ol><li><a href="#surface-v2">Less repeated soil texture</a></li><li><a href="#reflector-v2">Recessed reflector optics</a></li><li><a href="#movement">Camera movement</a></li><li><a href="#performance">Rendering cost</a></li><li><a href="#soil">First-pass fine soil</a></li><li><a href="#psep">Seismometer</a></li><li><a href="#camera">Television camera</a></li><li><a href="#limits">Evidence and limits</a></li></ol></nav>
       <div class="chapters">
+        <section class="chapter" id="surface-v2">
+          <h2>1. Less repeated texture at close range</h2>
+          <p>At a camera height of 13 cm, the starting material shows faint repeated bands from its mirrored photographic crop. The new material blends four translated samples of the fine crop at fixed ground coordinates. The broader aggregate layer retains its original sampling. The change is deliberately subtle: features keep their adopted 66 × 53 mm scale and fade toward a smooth material when unresolved. No grains are enlarged and no new surface geometry is added.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/soil-macro.png"><img src="visuals/2026-12-13-v2/before/soil-macro.png" width="1280" height="800" alt="Before: close ground view at 13 cm camera height, 21 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Starting main.</strong> Faint regular bands in the repeated crop, under the lower Sun.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/soil-macro.png"><img src="visuals/2026-12-13-v2/after/soil-macro.png" width="1280" height="800" alt="After: close ground view at 13 cm camera height, 21 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Second pass.</strong> Less regular texture, with the same crop scale and lighting.</figcaption></figure>
+          </div>
+          <details class="technical"><summary>Higher Sun and the same footprint material</summary>
+            <p>The higher-Sun pair tests a second lighting condition. The footprint pair uses the same deterministic Sandbox imprint and settled dust. Its relief, packing and mass remain unchanged; only the shared material sampling changes.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/soil-high-sun.png"><img src="visuals/2026-12-13-v2/before/soil-high-sun.png" width="1280" height="800" alt="Before: close ground view at 13 cm camera height, 25 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Starting main.</strong> Same close camera with the higher Sun.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/soil-high-sun.png"><img src="visuals/2026-12-13-v2/after/soil-high-sun.png" width="1280" height="800" alt="After: close ground view at 13 cm camera height, 25 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Second pass.</strong> The blended pattern remains anchored to the ground.</figcaption></figure>
+          </div>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/sandbox-footprint.png"><img src="visuals/2026-12-13-v2/before/sandbox-footprint.png" width="1280" height="800" alt="Before: a single simulated boot imprint and surrounding ground, under matching lower-Sun illumination." loading="lazy"></a><figcaption><strong>Starting main.</strong> The original footprint and surrounding soil material.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/sandbox-footprint.png"><img src="visuals/2026-12-13-v2/after/sandbox-footprint.png" width="1280" height="800" alt="After: a single simulated boot imprint and surrounding ground, under matching lower-Sun illumination." loading="lazy"></a><figcaption><strong>Second pass.</strong> The same mechanical imprint, with blended soil appearance on both meshes.</figcaption></figure>
+          </div>
+          </details>
+          <p>This convex blend reduces local contrast; it does not preserve the source histogram or establish a measured grain population. Brightness still drives uncalibrated bump shading, not physical displacement. The original crop transform remains unrecorded. <a href="../data/models/surface-appearance-v2.json">Material choices and units</a> · <a href="assumptions.html#surface-material-v2">Assumptions and checks</a></p>
+          <p>Additional matching views: <a href="visuals/2026-12-13-v2/before/soil-grazing.png">grazing before</a> / <a href="visuals/2026-12-13-v2/after/soil-grazing.png">after</a>; <a href="visuals/2026-12-13-v2/before/ground-eye.png">walking before</a> / <a href="visuals/2026-12-13-v2/after/ground-eye.png">after</a>. At walking height, the fine material is mostly unresolved and the difference is correspondingly small.</p>
+        </section>
+        <section class="chapter" id="reflector-v2">
+          <h2>2. Open mouths and recessed reflector optics</h2>
+          <p>The original model used closed raised holders and flat optical discs over a solid slab. The new model separates the visible retainer mouth, an inward-facing well and the optical entrance below it. All 100 openings are actual geometry. The front remains continuous between the mounts; internal webs sit behind opaque side and rear insulation, as the engineering descriptions require.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/reflector-sunlit.png"><img src="visuals/2026-12-13-v2/before/reflector-sunlit.png" width="1280" height="800" alt="Before: Apollo 11 reflector close view under the higher Sun, 25 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Starting main.</strong> Raised closed holders and optical discs.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/reflector-sunlit.png"><img src="visuals/2026-12-13-v2/after/reflector-sunlit.png" width="1280" height="800" alt="After: Apollo 11 reflector close view under the higher Sun, 25 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Second pass.</strong> Open retainer mouths with recessed optical entrances and a covered body.</figcaption></figure>
+          </div>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/reflector-walking.png"><img src="visuals/2026-12-13-v2/before/reflector-walking.png" width="1280" height="800" alt="Before: Apollo 11 reflector at a 1.65 m walking eye height under the higher Sun." loading="lazy"></a><figcaption><strong>Starting main.</strong> Original reflector at an ordinary 1.65 m visitor eye height.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/reflector-walking.png"><img src="visuals/2026-12-13-v2/after/reflector-walking.png" width="1280" height="800" alt="After: Apollo 11 reflector at a 1.65 m walking eye height under the higher Sun." loading="lazy"></a><figcaption><strong>Second pass.</strong> The revised assembly in the same walking view.</figcaption></figure>
+          </div>
+          <details class="technical"><summary>The same close camera under the lower Sun</summary>
+            <p>The Sun lies east of the west-facing array in this view. The darker front is a lighting outcome, not a change of exposure between models. The higher-Sun pair above makes the cavity construction easier to inspect.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-v2/before/reflector.png"><img src="visuals/2026-12-13-v2/before/reflector.png" width="1280" height="800" alt="Before: Apollo 11 reflector close view, 21 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Starting main.</strong> Closed raised holders in the shaded front.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-v2/after/reflector.png"><img src="visuals/2026-12-13-v2/after/reflector.png" width="1280" height="800" alt="After: Apollo 11 reflector close view, 21 July 1969 at 18:00 UTC." loading="lazy"></a><figcaption><strong>Second pass.</strong> Separate mouths and recessed entrances under the same illumination.</figcaption></figure>
+          </div>
+          </details>
+          <p><a href="https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf#page=113">EASEP-MT-01, §§3-6–3-9</a>, <a href="https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf#page=168">SP-282, §III/Fig. 1 and §IV/Fig. 2</a>, and <a href="https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf#page=175">SP-214’s flight-hardware Fig. 7-6</a> support these construction distinctions. The plugged front lightening holes and covered sides rule out an exposed lattice.</p>
+          <p><strong>This is a partial construction revision.</strong> Source webs about 101.6 mm deep and 88.9 mm apart remain unapplied. This model uses an illustrative 60 mm internal depth and approximately 83.64 mm rib spacing to retain its existing panel frame and terrain clearance. The nominal outline, 10 × 10 optical-center layout, adopted pitch, mapped location and attitude remain. Complete pallet/aiming geometry, finished axial dimensions and mounting datums still need resolution.</p>
+          <p>The 39 mm mouth, 40.4 mm outer retainer and 19 mm visible mouth-to-optical separation are rendering choices. The source’s nominal half-diameter recess relation does not determine full bore depth or an exact visible-rim datum. Material finishes and optical-face appearance remain uncalibrated; no laser-return or photographic accuracy is established. Fine front-sheet seam/shadow marks and stepped ground-shadow edges remain visible rendering limitations. <a href="../data/models/apollo11-equipment/lrrr-construction-v2.json">Source and parameter record</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-lrrr-construction-v2.md">Construction explanation</a> · <a href="assumptions.html#lrrr-construction-v2">Assumptions and verification</a></p>
+          <p><a href="../surface.html?mode=replay&amp;time=1969-07-25T18:00:00Z&amp;feature=lrrr">Visit the reflector under the higher Sun</a></p>
+        </section>
+        <section class="chapter" id="movement">
+          <h2>3. Inspect the camera translation</h2>
+          <p>Nine captured positions translate the close camera and target together in 5 mm steps, over 40 mm, at fixed lower-Sun UTC. The controls play those original PNGs; this is a frame-sequence inspection, not a device frame-rate demonstration. Static images and source records remain accessible without JavaScript.</p>
+          <div class="visual-pair">
+            <figure><img id="motion-before" src="visuals/2026-12-13-v2/before/soil-motion-00.png" width="1280" height="800" alt="Starting renderer at the selected lateral camera position." loading="lazy"><figcaption>Starting main.</figcaption></figure>
+            <figure><img id="motion-after" src="visuals/2026-12-13-v2/after/soil-motion-00.png" width="1280" height="800" alt="Revised renderer at the same selected lateral camera position." loading="lazy"><figcaption>Second pass.</figcaption></figure>
+          </div>
+          <p><label for="motion-frame">Camera position <output id="motion-position">0 mm</output></label> <input id="motion-frame" type="range" min="0" max="8" step="1" value="0"> <button id="motion-play" type="button">Play sequence</button></p>
+          <p id="motion-note">Frames retain the same world registration as the static comparisons.</p>
+          <p>The sampler’s separate WebGL check tests boundary continuity, suppression of the two-crop mirror repeat, stable mip averaging, an exact camera return, and the transition at which unresolved fine samples are omitted. It uses a synthetic texture to isolate software behavior; it does not validate lunar soil appearance. <a href="../tools/surface_render_checks.mjs">Actual test</a> · <a href="visuals/2026-12-13-v2/manifest.json">All captures, matched settings, hashes and timing scope</a></p>
+        </section>
+        <section class="chapter" id="performance">
+          <h2>4. Rendering cost and the retained tradeoff</h2>
+          <p>Matched desktop views ran at 1280 × 800 pixels, pixel ratio 1 and a 4096-texel shadow map in Chromium 140 with the software ANGLE/SwiftShader backend. After three warmup draws, seven consecutive static draws were timed, each ending with a one-pixel RGBA readback. The elapsed time includes rendering, browser scheduling and readback overhead. It is not a measured GPU animation frame rate or real-device benchmark.</p>
+          <div class="table-scroll"><table class="site-evidence"><caption>Sample median draw + readback time, rounded to milliseconds</caption><thead><tr><th scope="col">Matched view</th><th scope="col">Starting main</th><th scope="col">Discarded first design</th><th scope="col">Final candidate</th></tr></thead><tbody>
+            <tr><th scope="row">Ground, 13 cm eye height</th><td>533 ms</td><td>939 ms</td><td>743 ms</td></tr>
+            <tr><th scope="row">Reflector, close view</th><td>575 ms</td><td>968 ms</td><td>647 ms</td></tr>
+            <tr><th scope="row">Reflector, 1.65 m walking eye height</th><td>593 ms</td><td>1225 ms</td><td>565 ms</td></tr>
+          </tbody></table></div>
+          <p>The first design applied extra blending to both the fine crop and the aggregate material. Its higher cost led to a narrower final implementation: the aggregate layer keeps its original sample, and the extra fine samples are omitted once their projected detail fades out. The closest ground view still costs about 39% more than the baseline in this run. The smaller walking-view difference does not establish a general speedup.</p>
+          <p>CPU draw submission was recorded separately, with medians around 1–2 ms. Those small values did not represent completed rendering cost. These seven-frame samples are an ordered comparison in one software environment, without a statistical uncertainty interval or controlled host load. <a href="visuals/2026-12-13-v2/performance.json">Raw samples, exact cameras, source hashes and timing definitions</a> retain the baseline, discarded design and final candidate separately.</p>
+        </section>
         <section class="chapter" id="soil">
-          <h2>1. Fine soil at walking scale</h2>
+          <h2>First pass: fine soil at walking scale</h2>
           <p>Colour and shallow surface relief now use the same adopted physical texture scale. Coarse mottling is quieter, small rocks are less prominent, and fine detail fades as it becomes too small for a screen pixel. Footprints share the surrounding ground material. In Sandbox, smaller visible dust markers retain the existing ballistic motion and transported mass.</p>
           <div class="visual-pair">
             <figure><a href="visuals/2026-12-13/ground-before.png"><img src="visuals/2026-12-13/ground-before.png" width="1280" height="800" alt="Previous low view of the simulated ground, with broad coarse relief and a prominent nearby clast." loading="lazy"></a><figcaption><strong>Previous renderer.</strong> Coarse relief and contrast amplify the texture.</figcaption></figure>
@@ -45,7 +111,7 @@
           <p>The <a href="https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1">sample 10084 compendium</a> and <a href="https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf">Basu, Wentworth and McKay’s analysis</a> describe fine material, including a reported phi-scale mean equivalent to 51 µm for the sieved submillimetre sample. That sample does not prescribe every particle or rock at the landing site. The display texture cannot resolve its smallest grains.</p>
         </section>
         <section class="chapter" id="psep">
-          <h2>2. The passive seismic package</h2>
+          <h2>First pass: the passive seismic package</h2>
           <p>The revised package has the covered sensor and connected thermal brim described in the EASEP manual. Its antenna is a white-coated tube supporting the helix, with a circular ground plane and skirt. Each solar wing has three panel bays, with cell detail on its outward face and a metallic backing.</p>
           <div class="visual-pair">
             <figure><a href="visuals/2026-12-13/psep-before.png"><img src="visuals/2026-12-13/psep-before.png" width="1280" height="800" alt="Previous simulated seismic package with a bare sensor cylinder and four-spoke antenna." loading="lazy"></a><figcaption><strong>Previous model.</strong> Simplified exposed sensor and four-spoke antenna.</figcaption></figure>
@@ -55,7 +121,7 @@
           <p><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;feature=psep">Visit the seismometer</a></p>
         </section>
         <section class="chapter" id="camera">
-          <h2>3. The Westinghouse television camera</h2>
+          <h2>First pass: the Westinghouse television camera</h2>
           <p>The housing now follows the tapered outline in the original camera manual. A white top, reflective sides, compact stepped lens, rear strap and underside cable grip make its form more specific to the lunar television system. The tripod remains a declared approximation.</p>
           <div class="visual-pair">
             <figure><a href="visuals/2026-12-13/tv-before.png"><img src="visuals/2026-12-13/tv-before.png" width="1280" height="800" alt="Previous simulated television camera with a rectangular body and oversized cylindrical lens." loading="lazy"></a><figcaption><strong>Previous model.</strong> Rectangular housing and illustrative lens.</figcaption></figure>
@@ -65,18 +131,36 @@
           <p><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;feature=tv-camera">Visit the camera</a></p>
         </section>
         <section class="chapter" id="limits">
-          <h2>4. What the additional detail establishes</h2>
+          <h2>What the additional detail establishes</h2>
           <p>The changes improve source correspondence and visual scale. They do not establish a calibrated lunar reflectance model, surveyed object poses or present-day material condition. Historical visibility and the time-dependent Sun and Earth geometry retain their existing rules.</p>
-          <p>Eagle’s NASA-derived geometry, the flag and the laser reflector remain unchanged. The reflector’s unresolved physical boundaries and original photographic diagnostic are preserved; visual detail elsewhere cannot settle those measurements.</p>
+          <p>Eagle’s NASA-derived geometry and the flag remain unchanged. The first pass left the reflector unchanged; the second pass explicitly versions its construction. Mapped locations, artifact-history rules, ephemerides, thermal behavior and existing film snapshots retain their earlier definitions.</p>
           <details class="technical"><summary>Parameters, verification and reproducible comparisons</summary>
-            <p>The <a href="assumptions.html#optics">assumptions register</a> records texture scale, bump shading strength, filtering, illustrative rock population and dust markers. The <a href="../data/models/apollo11-equipment/manifest.json">equipment manifest</a> separates design dimensions, camera-family analogues and display choices. The <a href="visuals/2026-12-13/manifest.json">comparison record</a> identifies the views, source bytes and images.</p>
-            <p>Software checks exercise actual constructed dimensions, surface continuity, conserved dust transport, historical visibility and the rendered desktop/mobile routes. The original photographic comparison is replayed with its original source files, while a separate check compares every live reflector mesh and all 100 aperture centres with that baseline. This is software correspondence, not new photographic validation.</p>
-            <p><a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-lrrr-parameter-audit.md">Reflector parameter audit</a> · <a href="apollo11-photographic.html">Original photographic diagnostic</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs">Comparison capture tool</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-13-visual-fidelity.md">Review and reproduction notes</a></p>
+            <p>The <a href="assumptions.html#optics">assumptions register</a> records texture scale, bump shading strength, filtering, illustrative rock population and dust markers. The <a href="../data/models/apollo11-equipment/manifest.json">equipment manifest</a> separates design dimensions, camera-family analogues and display choices. The <a href="visuals/2026-12-13/manifest.json">first-pass comparison record</a> remains unchanged. The <a href="visuals/2026-12-13-v2/manifest.json">second-pass record</a> identifies its new fixed checkouts, actual loaded inputs, images and rendering-cost observations.</p>
+            <p>Software checks exercise actual constructed dimensions, surface continuity, conserved dust transport, historical visibility and the rendered desktop/mobile routes. B008 is replayed with its exact original constructor, operator and evidence, retaining all 16 indeterminate results. The previous full-geometry equality now authenticates the starting main and reproduces its historical v1 correspondence record. Live v2 has a separate contract for 100 open mouths, recessed optics, layout/pose invariants, covered structure and terrain contacts. The dated audit also runs its original authenticated source, with no skip. Archived reproduction supplies no accuracy validation of the revised live model.</p>
+            <p><a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-lrrr-parameter-audit.md">Reflector parameter audit</a> · <a href="apollo11-photographic.html">Original photographic diagnostic</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs">Comparison capture tool</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-13-visual-fidelity-v2.md">Second-pass review and reproduction notes</a></p>
           </details>
         </section>
       </div>
     </div>
   </main>
   <footer><span>Moon Twin</span><a href="apollo11-equipment.html">Equipment and history</a><a href="assumptions.html">Assumptions</a><a href="reuse.html">Sources and reuse</a></footer>
+  <script type="module">
+    const slider=document.querySelector('#motion-frame'),play=document.querySelector('#motion-play');
+    const images=['before','after'].map(side=>document.querySelector('#motion-'+side));
+    const frames=Array.from({length:9},(_,i)=>['before','after'].map(side=>{
+      const image=new Image();image.src=`visuals/2026-12-13-v2/${side}/soil-motion-${String(i).padStart(2,'0')}.png`;return image;
+    }));
+    let timer=null,ready=false;
+    const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play sequence';};
+    const show=()=>{if(!ready)return;const index=Number(slider.value);
+      images.forEach((image,side)=>image.src=frames[index][side].src);
+      document.querySelector('#motion-position').value=(index*5)+' mm';};
+    slider.addEventListener('input',()=>{stop();show();});
+    play.addEventListener('click',()=>{if(timer){stop();return;}if(!ready)return;
+      play.textContent='Pause sequence';timer=setInterval(()=>{slider.value=(Number(slider.value)+1)%9;show();},160);});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+    Promise.all(frames.flat().map(image=>image.decode())).then(()=>{ready=true;show();}).catch(()=>{
+      slider.disabled=true;play.disabled=true;document.querySelector('#motion-note').textContent='The sequence could not load; the static comparisons and capture record remain available.';});
+  </script>
 </body>
 </html>

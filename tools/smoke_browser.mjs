@@ -507,7 +507,10 @@ async function checkSite() {
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
   await followLink('a[href="visual-fidelity.html"]','docs/visual-fidelity.html');
   await checkReadingPage('visual-fidelity','A finer surface, better defined instruments');
-  assert.equal(await run("document.querySelectorAll('.visual-pair img').length"),6,'three visible before/after comparisons');
+  assert.equal(await run("document.querySelectorAll('.visual-pair img').length"),20,'retained first pass, six second-pass pairs and movement pair');
+  await run("{const slider=document.querySelector('#motion-frame');slider.value='8';slider.dispatchEvent(new Event('input'));}");
+  await until(()=>run("document.querySelector('#motion-after').getAttribute('src').endsWith('soil-motion-08.png')"),'reviewable camera movement frames');
+  await run("{const slider=document.querySelector('#motion-frame');slider.value='0';slider.dispatchEvent(new Event('input'));}");
   await followLink('header nav a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await followLink('a[href="apollo11-engineering.html"]','docs/apollo11-engineering.html');
   await checkReadingPage('apollo11-engineering','From engineering archives to Apollo 11 models');
@@ -661,6 +664,8 @@ async function checkSite() {
 
   await visit('surface.html?time=1969-07-20T20:17:39Z');
   await until(() => run("!!document.querySelector('#status[hidden]')"), 'rendered surface');
+  const surfaceSampling=await run(`import(${JSON.stringify(new URL('tools/surface_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceSampling())`);
+  console.log('Production surface sampler checks: '+JSON.stringify(surfaceSampling));
   const label = () => run("document.querySelector('[data-site=eagle] span').textContent");
   const geometry = () => run("document.querySelector('#space').dataset.eagleGeometry");
   assert.equal(await label(), 'Future Eagle landing site');
