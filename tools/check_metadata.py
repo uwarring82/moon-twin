@@ -22,6 +22,13 @@ class MetadataIntegrationTests(unittest.TestCase):
         cls.horizons = "benchmarks/fixtures/horizons/v1/"
         cls.photographs = "benchmarks/fixtures/apollo11-photographs/v1/"
 
+    def test_curated_sources_survive_without_local_reproduction_citations(self):
+        sources = json.loads(self.generated["data/metadata/sources.json"])
+        urls = {row["url"] for row in sources["records"]}
+        self.assertTrue({metadata.normalize_url(row["url"]) for row in metadata.read_tsv("data/sources.tsv")} <= urls)
+        self.assertFalse(any(url.startswith("http://127.0.0.1:") for url in urls))
+        self.assertIn("https://ssd.jpl.nasa.gov/api/horizons.api", urls)
+
     def test_apollo_mapping_and_mesh_keep_native_transformation_lineage(self):
         plan = "data/sites/apollo11/site.json"
         model = "explorer/assets/eagle-landed.glb"
@@ -234,6 +241,42 @@ class MetadataIntegrationTests(unittest.TestCase):
         self.assertEqual(len(benchmark_capture), 4)
         self.assertFalse(earlier_capture & benchmark_capture)
         self.assertTrue(earlier_capture | benchmark_capture <= self.records.keys())
+
+
+class SourceCitationTests(unittest.TestCase):
+    def test_local_reproduction_hosts_are_excluded_but_remote_paths_and_queries_survive(self):
+        local = [
+            "http://127.0.0.1:8000/surface.html",
+            "https://127.10.20.30:8750/moon-twin/",
+            "http://localhost:8000/",
+            "http://LOCALHOST.:8000/",
+            "http://preview.localhost:8000/",
+            "http://[::1]:8000/",
+            "http://[0:0:0:0:0:0:0:1]:8000/",
+            "http://[::ffff:127.0.0.1]:8000/",
+        ]
+        remote = [
+            "https://ssd.jpl.nasa.gov/api/horizons.api",
+            "https://example.org/reference?example=http://127.0.0.1:8000/",
+            "https://localhost.example.org/reference",
+            "https://127.0.0.1.example.org/reference",
+            "https://example.org/localhost",
+            "https://192.0.2.1/reference",
+            "https://[2001:db8::1]/reference",
+        ]
+        prose = "\n".join(f"[Reference]({url})" for url in local + remote)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "README.md").write_text(prose, encoding="utf-8")
+            with patch.object(metadata, "ROOT", root):
+                sources, ids = metadata.source_export(["README.md"], [], [])
+        self.assertEqual({row["url"] for row in sources["records"]}, set(remote))
+        self.assertEqual(len(sources["inputs"]), 1)
+        self.assertEqual(sources["inputs"][0]["path"], "README.md")
+        self.assertEqual(metadata.source_ids_for(prose, ids), sorted(ids.values()))
+        for row in sources["records"]:
+            self.assertEqual(len(row["occurrences"]), 1)
+            self.assertEqual(row["occurrences"][0]["path"], "README.md")
 
 
 if __name__ == "__main__":

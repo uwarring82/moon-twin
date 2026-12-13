@@ -30,6 +30,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the Tranquility Base explorer](http://127.0.0.1:8000/surface.html) in a browser with WebGL 2. At the default epoch you start beside Eagle at an eye height of 1.65 m. Drag to look, use **WASD** to walk, or choose **Regional overlook** for a flyover. **E / Q** change flight height. Touch controls and a clickable survey map are also available. All scene assets ship with the checkout.
 
+**Evidence & access** in the explorer identifies surveyed terrain, reconstructed hardware, computed quantities, spacecraft observations, illustrative detail and unknowns. Its reading routes remain available if the 3D scene cannot start. The [2D site plan](docs/apollo11-site.html) needs JavaScript but no WebGL; the [scientific guide](docs/model-guide.html), [equipment history](docs/apollo11-equipment.html) and dated [state of the model](docs/model-status.html) also work without JavaScript.
+
 The 512 m landing-site survey combines 2 m elevation posts with 0.5 m orbital imagery. The surrounding 10 km uses 62.5 m elevation posts and a 5 m orbital mosaic. The descent stage and scattered rocks are reconstructions. The sky and shadow directions follow the selected UTC epoch. [Terrain, image credits and rendering assumptions](docs/terrain.md#local-3d-explorer)
 
 Beside **Observing time**, three modeled gauges show equivalent argon momentum flux, soil temperature and absorbed sunlight. The argon quantity assumes a stationary ballistic column; it is not an ambient pressure measurement. Open **Site controls** to see them on a phone. In **Sandbox experiment**, walk to leave bootprints, or open **Soil & exosphere** and choose **Try sandbox scuff** to inspect a depressed tread, compacted soil and loose deposits where the dust lands. Visitor marks and their ground deformation are hidden outside Sandbox. The thermal instrument follows the observing clock through day, night and eclipses. [Open the instrument](https://uwarring82.github.io/moon-twin/surface.html?soil=1) · [Simulation assumptions, primary evidence and verification](docs/assumptions.html)
@@ -88,7 +90,7 @@ node --test tools/check_*.mjs
 python3 -B tools/check_fair.py
 ```
 
-At the Apollo 11 coordinates, the coarse globe gives a height about 1,922 m below the LOLA sphere. Eight metres east and eight metres south of Eagle, the close survey gives a height 0.78 m below its own origin. The separate output fields identify the datum used by each query. The environment example uses 14 March 2025, when the Sun and Earth appear only about 0.316° apart from the Moon’s centre. [Terrain conventions](docs/terrain.md) · [Eclipse example](docs/solar-system.md)
+At the Apollo 11 coordinates, the coarse globe gives a height about 1,922 m below the LOLA sphere. Eight metres east and eight metres south of Eagle, the close survey gives a height 0.78 m below the Eagle reference sample used as zero in the 512 m local survey. The separate output fields identify the datum used by each query. The environment example uses 14 March 2025, when the Sun and Earth appear only about 0.316° apart from the Moon’s centre. [Terrain conventions](docs/terrain.md) · [Eclipse example](docs/solar-system.md)
 
 For a local web address, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository and open [the atlas](http://127.0.0.1:8000/atlas.html). The hosted NASA viewers use an internet connection.
 

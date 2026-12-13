@@ -12,6 +12,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import io
+import ipaddress
 import json
 from pathlib import Path
 import re
@@ -80,6 +81,19 @@ def normalize_url(value):
     return urldefrag(html.unescape(value))[0]
 
 
+def loopback_url(value):
+    """Recognize local reproduction hosts without resolving external names."""
+    host = (urlsplit(value).hostname or "").lower().rstrip(".")
+    if host == "localhost" or host.endswith(".localhost"):
+        return True
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    mapped = getattr(address, "ipv4_mapped", None)
+    return address.is_loopback or (mapped is not None and mapped.is_loopback)
+
+
 def external_urls(text):
     for match in re.finditer(r"https?://[^\s<>\"`\\]+", html.unescape(text)):
         value = match.group().rstrip(".,;:*|\\")
@@ -89,7 +103,7 @@ def external_urls(text):
                 break
             value = value[:-1]
         value = value.rstrip("'")
-        if value and urlsplit(value).netloc:
+        if value and urlsplit(value).netloc and not loopback_url(value):
             yield value
 
 
@@ -246,7 +260,7 @@ def source_export(paths, catalogue, assets):
         if record["doi"] is None:
             record["metadata_gaps"]["doi"] = "No DOI is identified by this registered URL; one may exist elsewhere."
     document = metadata_document("sources", inputs)
-    document["scope"] = "HTTP(S) citations in project prose, native text labels and data registries, plus literal source URLs in project implementation. Test harnesses, generated exports and vendor source internals are excluded; their distributed source/rights records remain indexed. Dynamically assembled requests must be retained in the observation manifests. Archive citations remain historical, unverified references."
+    document["scope"] = "HTTP(S) citations in project prose, native text labels and data registries, plus literal source URLs in project implementation. Automatically extracted localhost and loopback URLs are local reproduction routes, not source citations, and are excluded. Test harnesses, generated exports and vendor source internals are excluded; their distributed source/rights records remain indexed. Dynamically assembled requests must be retained in the observation manifests. Archive citations remain historical, unverified references."
     document["records"] = sorted(records.values(), key=lambda row: row["id"])
     return document, {url: row["id"] for url, row in records.items()}
 

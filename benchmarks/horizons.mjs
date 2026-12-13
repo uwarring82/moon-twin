@@ -46,7 +46,9 @@ function numeric(text, label) {
 
 function printStep(text) {
   const [base, exponent='0'] = text.toLowerCase().split('e');
-  return 10 ** (Number(exponent)-(base.split('.')[1]?.length ?? 0));
+  // Parse the decimal increment like the source values. Floating-point power
+  // implementations can differ by one ULP across Node/V8 versions (e.g. 1e-4).
+  return Number('1e'+(Number(exponent)-(base.split('.')[1]?.length ?? 0)));
 }
 
 function columnDefinitions(definitions) {

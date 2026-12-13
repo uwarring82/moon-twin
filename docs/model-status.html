@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="A dated account of Moon Twin's available capabilities, demonstrated comparisons, unresolved accuracy and next scientific work.">
+  <title>State of the model · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="model-guide.html">Scientific guide</a><a href="apollo11-site.html">Site plan</a><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="../index.html">Moon Twin</a> / State of the model</p>
+      <p class="kicker">Reviewed <time datetime="2026-12-13">13 December 2026</time></p>
+      <h1>What the model can support</h1>
+      <p class="lede">A working reconstruction, reproducible comparisons, and explicit limits on what they establish.</p>
+      <p>This snapshot describes the scientific capabilities at <a href="https://github.com/uwarring82/moon-twin/tree/62c2a3e54eb71926b2a6abd3406429b3031aac7a">revision 62c2a3e</a>. It is a dated summary, not a live accuracy certificate. The linked records retain their own source revisions, observation times and applicability.</p>
+      <p>You can read this page, the <a href="model-guide.html">scientific guide</a> and the <a href="apollo11-equipment.html">equipment history</a> without JavaScript or a 3D renderer. The <a href="apollo11-site.html">2D site plan</a> uses JavaScript for its interactive map.</p>
+    </div>
+
+    <section class="chapter" id="capabilities" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">Available, checked, still open</h2>
+      <p>A software check verifies an implementation. A model comparison measures agreement with a stated reference. Physical accuracy needs matched observations and an uncertainty assessment. Missing accuracy remains unknown.</p>
+      <div class="table-scroll">
+        <table class="site-evidence" role="table">
+          <caption>Scientific status at the reviewed checkpoint</caption>
+          <thead><tr><th scope="col">Layer</th><th scope="col">Available capability</th><th scope="col">Demonstrated check or comparison</th><th scope="col">Unresolved; next work</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Terrain</th>
+              <td data-label="Available capability">Modern LROC stereo terrain around Eagle, a regional survey and a global LOLA grid. Fine rocks and repeated soil texture include illustrative detail. <a href="model-guide.html#terrain">Terrain guide</a>.</td>
+              <td data-label="Demonstrated check or comparison">Retained grids, source identities and import conventions can be inspected and reproduced. <a href="../data/terrain/grids.json">Grid records</a>.</td>
+              <td data-label="Unresolved; next work">Absolute registration, local height ties and seam errors remain unvalidated. Compare independent control points and overlap, then propagate their uncertainties. <a href="assumptions.html#terrain">Assumptions</a>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Eagle and equipment</th>
+              <td data-label="Available capability">Complete landed Eagle, its remaining descent stage after ascent, and approximate camera, reflector, seismometer and pre-ascent flag shapes at mapped locations. <a href="apollo11-equipment.html">Equipment history</a>.</td>
+              <td data-label="Demonstrated check or comparison">Source-constrained dimensions, retained model bytes and forward/reverse historical transitions are checked. <a href="../data/missions/artifacts.json">Presence and operation intervals</a> remain distinct.</td>
+              <td data-label="Unresolved; next work">Deployment timing, detailed attitudes, camera poses, positional covariance and later condition remain incomplete. Reconcile <a href="apollo11-engineering.html">engineering constraints</a> and register additional photographs before refining geometry.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sky and eclipse · B001/B002</th>
+              <td data-label="Available capability">Calculated Sun/Earth directions and apparent sizes, and the March 2025 eclipse at Eagle.</td>
+              <td data-label="Demonstrated check or comparison">The retained checkpoint passes 34 primary comparisons against archived Horizons calculations at one site. <a href="https://github.com/uwarring82/moon-twin/blob/main/benchmarks/results/2026-12-12-combined.md">Result and scope</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/benchmarks/README.md#reproduce-the-comparison">Existing acceptance-criteria table</a>.</td>
+              <td data-label="Unresolved; next work">Shared JPL ancestry and unmatched frame/observer corrections limit independence. Physical uncertainty is unknown. Align conventions and reserve new cases before changing the model.</td>
+            </tr>
+            <tr>
+              <th scope="row">Reflector photograph · B008</th>
+              <td data-label="Available capability">An inspectable projection of the production reflector into a retained NASA photograph. <a href="apollo11-photographic.html">View the comparison</a>.</td>
+              <td data-label="Demonstrated check or comparison">Separate alignment controls and check features, with pixel residuals and missing features retained. The geometry was not tuned to those residuals. <a href="../benchmarks/results/2026-12-12-apollo11-photo.json">Numerical result</a>.</td>
+              <td data-label="Unresolved; next work"><strong>Physical accuracy: indeterminate.</strong> Same-image checks share calibration errors. Obtain additional views, camera constraints and repeated annotations; preserve this baseline. <a href="apollo11-photographic.html#limits">Limits</a>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Spacecraft observations</th>
+              <td data-label="Available capability">NOAA upstream context in Now; archived ARTEMIS P1 field and position inside its retained two-minute replay interval. <a href="model-guide.html#observations">Mode and coverage guide</a>.</td>
+              <td data-label="Demonstrated check or comparison">Native bytes, timestamps, quality selection, replay and last-good retention are checked. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md">Products and failure policy</a>.</td>
+              <td data-label="Unresolved; next work">These are spacecraft measurements. Transport to Eagle and local surface calibration are absent. Import matched particle distributions and trajectories, model propagation, and reserve independent intervals.</td>
+            </tr>
+            <tr>
+              <th scope="row">Surface gauges and Sandbox</th>
+              <td data-label="Available capability">Illustrative soil heating, equivalent argon momentum flux, visitor bootprints and dust. Sandbox marks remain separate from historical activity. <a href="model-guide.html#soil">Model scope</a>.</td>
+              <td data-label="Demonstrated check or comparison">Numerical sensitivity, conservation and mode isolation are checked. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md">Verification record</a>.</td>
+              <td data-label="Unresolved; next work">No demonstrated surface-temperature or pressure accuracy. Match Diviner radiances by footprint/channel; compare transported number density along LADEE's path. Upstream feeds do not calibrate these gauges.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <a href="../data/validation/plan.json">machine-readable validation plan</a> retains quantities, comparison roles, criteria and explicit missing uncertainties. The <a href="https://github.com/uwarring82/moon-twin/issues/1">scientific roadmap</a> tracks the remaining physical work; <a href="https://github.com/uwarring82/moon-twin/issues/9">visitor-access work</a> tracks how these distinctions are presented.</p>
+    </section>
+
+    <section class="chapter" id="coverage">
+      <h2>Global context, one detailed site</h2>
+      <p>The <a href="../atlas.html">atlas</a>, global terrain and mission catalogues provide wider lunar context. Apollo 11 is the first detailed local scene. A catalogue entry elsewhere does not imply a reconstructed landing site or the same spatial resolution. <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/missions.md">Mission records</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md">Grid coverage and reference frames</a>.</p>
+      <p>Before extending a detailed scene to another site, retain identifiable imagery and terrain products, declare their frames and resolution, constrain object positions and historical intervals, and define a comparison using observations reserved from fitting. Report missing geometry and uncertainty explicitly. These are the expansion requirements in the <a href="https://github.com/uwarring82/moon-twin/issues/1">scientific roadmap</a>.</p>
+    </section>
+
+    <section class="chapter" id="release">
+      <h2>Evidence, reuse and the next release</h2>
+      <p><a href="../data/metadata/inventory.json">Input records</a>, the <a href="assumptions.html">assumptions register</a> and <a href="../ro-crate-metadata.json">RO-Crate metadata</a> connect sources to the implementation. A readable catalogue or verified checksum does not validate the underlying claim.</p>
+      <p><strong>Licence and DOI decisions remain open.</strong> Original code and prose have no general downstream licence; third-party assets retain their own terms. DOI registration is deferred to an explicit release decision, and no DOI has been minted or reserved. Cite the exact revision and underlying sources in the meantime. <a href="reuse.html">Component rights and citation</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md#reuse-and-a-later-doi">Release requirements</a>.</p>
+      <p>The <a href="https://github.com/uwarring82/moon-twin/blob/main/HANDOFF.md">project handoff</a> links dated research notes and reproduction commands. Revisit this status after a scientific change; retain earlier comparison reports as evidence of what was actually tested.</p>
+    </section>
+  </main>
+  <footer><span>Moon Twin</span><a href="model-guide.html">Scientific guide</a><a href="apollo11-site.html">Site plan</a><a href="reuse.html">Sources and reuse</a></footer>
+</body>
+</html>

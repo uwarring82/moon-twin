@@ -2,6 +2,12 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Explorer evidence and access
+
+The explorer's **Evidence & access** menu names the seven kinds of support and links their sources and limits. A static reading route remains available while the scene loads, after graphics/module failure, and with JavaScript disabled. The interactive 2D plan needs JavaScript but no WebGL; the guides, equipment history and new [state of the model](docs/model-status.html) also work without JavaScript. The latter is dated to the reviewed scientific baseline, keeping implemented capabilities, demonstrated comparisons and unresolved accuracy distinct.
+
+The [visitor-access handoff](docs/handoffs/2026-12-13-visitor-evidence-and-access.md) records the observed mobile failure, keyboard and failure-path checks, the source-index/decimal fixes, remaining accessibility limits and integration with the open knowledge-access PR. No physical parameter or observational accuracy claim changes in this increment.
+
 ## Visitor documentation and recording snapshots
 
 The current homepage and scientific/Apollo 11 guides now agree on the complete landed vehicle, the descent derivative after ascent and mapped equipment. Approximate registration, unresolved deployment times and poses, and the distinction between historical presence and operation remain explicit. All six film players identify the earlier edition beside the player. [Recording provenance](tours/recordings.json) retains the original publication revision and file hashes while declaring the exact recording time and rendering checkout unknown. Generated transcripts, cue-sheet framing and homepage notices preserve the original narration and simulated UTC. The [visitor-documentation handoff](docs/handoffs/2026-12-13-visitor-documentation.md) records verification and the remaining scope of [issue #9](https://github.com/uwarring82/moon-twin/issues/9).
@@ -56,7 +62,7 @@ The joint eclipse/terrain mask is corrected, exact Horizons responses support a 
 
 ## Reproduce the checked state
 
-Run from the repository root. Science and FAIR checks use Python 3.9+ and Node.js. The film check also uses ffprobe. The browser check uses Chrome and Node.js 22+ against the running site. Pull requests run these checks and verified pushes to main deploy the site.
+Run from the repository root. Science and FAIR checks use Python 3.9+; use Node.js 24 for the complete check suite, matching CI. The film check also uses ffprobe. The browser harness itself needs Chrome and Node.js 22+ against the running site. Pull requests run these checks and verified pushes to main deploy the site.
 
 ```sh
 python3 -B tools/check.py
@@ -68,6 +74,7 @@ python3 -B tools/fetch_observations.py --check
 node --test tools/check_*.mjs
 python3 -B tools/check_fair.py
 python3 -B tours/build_transcripts.py --check
+python3 -B tools/check_publication_links.py
 python3 -B tools/check_publication.py
 node tools/smoke_browser.mjs http://127.0.0.1:8000/
 python3 -B moon.py field 7.5 301.33

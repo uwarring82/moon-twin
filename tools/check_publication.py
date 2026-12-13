@@ -55,19 +55,55 @@ class VisitorPage(HTMLParser):
         return words(" ".join(self.by_id[identifier]["text"]))
 
 
-def verify_links():
-    pages = {f: VisitorPage(f) for d in (ROOT, TOURS, ROOT / "docs") for f in d.glob("*.html")}
+def publication_target(file, link, root, website):
+    """Resolve a published project link locally, without probing external hosts."""
+    url = urlsplit(link)
+    site = urlsplit(website)
+    prefix = site.path.rstrip("/")
+    path = unquote(url.path)
+    if url.scheme or url.netloc:
+        # Other repositories on the same host are outside this publication.
+        # Scheme-relative links inherit the published HTTPS scheme.
+        scheme = url.scheme or site.scheme
+        if (scheme not in {"http", "https"} or url.hostname != site.hostname or
+                url.port not in {None, 443 if scheme == "https" else 80}):
+            return None
+        if path != prefix and not path.startswith(prefix + "/"):
+            return None
+        target = root / path[len(prefix):].lstrip("/")
+    elif path.startswith("/"):
+        # A leading slash addresses the GitHub Pages host, not the repository.
+        assert path == prefix or path.startswith(prefix + "/"), (file.name, link, "missing published project prefix")
+        target = root / path[len(prefix):].lstrip("/")
+    else:
+        target = file.parent / path if path else file
+    target = target.resolve()
+    assert target == root or root in target.parents, (file.name, link, "link escapes publication root")
+    if target.is_dir():
+        target = (target / "index.html").resolve()
+    assert root in target.parents, (file.name, link, "link escapes publication root")
+    assert target.is_file(), (file.name, link, "missing published target")
+    return target
+
+
+def verify_links(root=ROOT, website=None):
+    root = root.resolve()
+    if website is None:
+        website = json.loads((root / "data/metadata/project.json").read_text(encoding="utf-8"))["website"]
+    # Keep the existing visitor-page scope. Archived third-party HTML is not
+    # recursively crawled. Linked HTML is parsed lazily to verify its fragments.
+    pages = {f: VisitorPage(f) for d in (root, root / "tours", root / "docs") for f in d.glob("*.html")}
+    fragment_pages = dict(pages)
     for file, page in pages.items():
         for link in page.links:
-            url = urlsplit(link)
-            if url.scheme or url.netloc:
+            target = publication_target(file, link, root, website)
+            if target is None:
                 continue
-            target = (file.parent / unquote(url.path)).resolve() if url.path else file
-            if target.is_dir():
-                target /= "index.html"
-            assert target.is_file() and ROOT in target.parents, (file.name, link)
-            if url.fragment and target in pages:
-                assert unquote(url.fragment) in pages[target].ids, (file.name, link)
+            fragment = urlsplit(link).fragment
+            if fragment and target.suffix.lower() in {".html", ".htm"}:
+                if target not in fragment_pages:
+                    fragment_pages[target] = VisitorPage(target)
+                assert unquote(fragment) in fragment_pages[target].ids, (file.name, link, "missing HTML fragment")
     return pages
 
 
