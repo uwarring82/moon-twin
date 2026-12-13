@@ -4,6 +4,14 @@
 
 ## Retrieval validation checkpoint
 
+The [independent retrieval review](docs/handoffs/2026-12-13-retrieval-review.md)
+found no blocking defect at `44e91faca1e6c50c80feab80b4538896e30ad2ae` and
+reproduced all 32 complete CLI responses. It records checked alternatives,
+denominators, Git authentication limits and the next step of human review and a
+fresh sealed sample. [PR #18](https://github.com/uwarring82/moon-twin/pull/18)
+records the final documentation head, fresh CI and merge status. No tuning or
+new sample was introduced; #1/#11's unresolved objectives remain open.
+
 The [retrieval-validation handoff](docs/handoffs/2026-12-13-retrieval-validation.md)
 and [measured report](docs/retrieval-validation.md) describe the two completed
 work packages. The new work is on `eval/knowledge-retrieval-v1`; its immutable
