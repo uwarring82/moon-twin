@@ -1,0 +1,733 @@
+{
+  "schema_version": "1.0.0",
+  "id": "apollo11-lrrr-parameter-source-audit-v1",
+  "reviewed_on": "2026-12-13",
+  "scope": "Additive source-definition and existing-implementation audit only. No geometry correction, new photographic fit, new photograph selection or retrieval input change.",
+  "geometry_changed": false,
+  "source_registry": "data/engineering/apollo11/registry.json",
+  "baseline": {
+    "commit": "be648fe9fa72bb01c9065d66f7423862c3d6f997",
+    "retrieval_freeze": "ae96b190250e991e8b754f12482ceffafae3254e",
+    "files": [
+      {"repository_path": "explorer/equipment.mjs", "sha256": "2bc9250ab8998446d237422c7754821fce2d1b8bae0606935a54ad2ffa5fbbf7"},
+      {
+        "repository_path": "data/models/apollo11-equipment/manifest.json",
+        "sha256": "5f57080c03c0a0bd01d4e524270e7bd4e2fdaa08acaeaa03e66afffeda55032e"
+      },
+      {
+        "repository_path": "benchmarks/photographic-layout.mjs",
+        "sha256": "52815d7446fac401dd5c1e96140d1a17c44225a81225fdcfd48c12f485acf66c"
+      },
+      {"repository_path": "benchmarks/cases/B008.json", "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609"},
+      {
+        "repository_path": "data/engineering/apollo11/registry.json",
+        "sha256": "75881fe8701ddb4f26796c3033225d45974bcf07efdd6ac475fa12a97a1f209f"
+      }
+    ]
+  },
+  "conventions": {
+    "source_identity": "source_reviews are inspection records referring to existing registry documents and production source IDs, not a new source catalogue. Each quantity source_evidence resolves its edition/hash/applicability through source_id and its exact page/figure/table through document_id + locator_id.",
+    "frame": "Panel-local X/Z in-plane; +Y outward normal. W=panel_width_m, L=panel_depth_m, t=panel_thickness_m, D=cube_diameter_m. Pose is removed by the extractor.",
+    "status": {
+      "nominal": "Published nominal description, without manufacturing tolerance or measured uncertainty.",
+      "inferred": "Deterministically derived from current display parameters; not an engineering measurement or photographic inference.",
+      "illustrative": "Known display choice without a verified equivalent physical dimension.",
+      "unsupported": "Physical quantity or measurement boundary is not established; numerical value stays null."
+    },
+    "precision": "Current nominal_value numbers evaluate JavaScript expressions, not extra source precision. Actual mesh vertices/instance matrices use Float32; a 1e-8 m or dimensionless check tolerance is numerical only. Repeating pitches are best read as exact expressions, not measured decimal digits.",
+    "units": "Existing engineering convention: 1 in = 0.0254 m and 1 cm = 0.01 m exactly. Conversions do not create uncertainty bounds; uncertainty null means unknown.",
+    "physical_values": "physical.value means a source-supported value at the stated boundary. Null may coexist with a known nominal display value or related assembly/stock constraint. No equality is asserted between non-equivalent boundaries.",
+    "source_ancestry": "Manual, designer paper, mission report and later institutional summaries may share hardware/design ancestry. They are complementary descriptions, not independent dimensional replicates."
+  },
+  "source_reviews": [
+    {
+      "source_id": "a11-engineering-science-easep-mt01",
+      "document_id": "science-easep-mt01",
+      "edition": "EASEP-MT-01, issue dated 25 April 1969; no separate revision identifier established",
+      "revision": null,
+      "applicability": {
+        "status": "apollo11_nominal_preflight",
+        "statement": "Apollo 11 EASEP dimensions and assembly descriptions; some illustrations depict handling or training hardware."
+      },
+      "scan_sha256": "5976772a56fec480afa1442d9caa49d2c024c9bc326fbb80f48dbada481a6dc9",
+      "scan_size_bytes": 7633326,
+      "scan_pdf_pages": 173,
+      "reviewed_on": "2026-12-13",
+      "byte_identity": "download_hash_and_size_match_registry",
+      "visually_inspected_pdf_pages": [1, 3, 111, 112, 113, 114, 115, 116, 136],
+      "locators": [
+        {
+          "id": "manual-lrrr-envelope",
+          "pdf_page": 111,
+          "printed_page": "3-2",
+          "figure": "Table 3-1",
+          "role": "dimensions",
+          "note": "Pallet, array gross form factor and supports; visually checked."
+        },
+        {
+          "id": "manual-lrrr-pallet",
+          "pdf_page": 113,
+          "printed_page": "3-4",
+          "figure": "Figure 3-2",
+          "role": "assembly_topology",
+          "note": "Pallet assembly and section 3-6; text inspected, figure rendered."
+        },
+        {
+          "id": "manual-lrrr-array",
+          "pdf_page": 114,
+          "printed_page": "3-5",
+          "figure": "Figure 3-3",
+          "role": "assembly_topology",
+          "note": "Array, hinge/release brackets and aiming handle; visually checked."
+        },
+        {
+          "id": "manual-lrrr-mount",
+          "pdf_page": 115,
+          "printed_page": "3-6",
+          "figure": "Figure 3-4",
+          "role": "cutaway",
+          "note": "Reflector mount, boom attachment and rear-support descriptions; visually checked."
+        },
+        {
+          "id": "manual-lrrr-orientation",
+          "pdf_page": 116,
+          "printed_page": "3-7/3-8",
+          "figure": null,
+          "role": "deployment_mechanism",
+          "note": "Sections 3-12 to 3-14: indexed tilt, alignment, leveling and boom removal; text inspected."
+        },
+        {
+          "id": "manual-lrrr-deployed",
+          "pdf_page": 136,
+          "printed_page": "4-19",
+          "figure": "Figure 4-9",
+          "role": "ground_configuration",
+          "note": "Preflight ground demonstration; visually checked, not lunar flight photograph."
+        }
+      ],
+      "finding": "Table 3-1 distinguishes pallet and gross array envelopes; Figures 3-2/3-3/3-4 separate pallet, array, hinges, support and mount. Figure 3-1 includes a labeled holding fixture; Figure 4-9 is a ground demonstration, not lunar flight evidence.",
+      "acquired_from": "https://www.lpi.usra.edu/lunar/ALSEP/pdf/31111000651461.pdf"
+    },
+    {
+      "source_id": "a11-engineering-science-mccullough-sp282",
+      "document_id": "science-mccullough-sp282",
+      "edition": "NASA SP-282, 1971 proceedings; McCullough pp.171-175; no article revision identifier established",
+      "revision": null,
+      "applicability": {
+        "status": "apollo11_explicit",
+        "statement": "Designer describes the Apollo 11 array and its panel, reflector mounts and pallet interface."
+      },
+      "scan_sha256": "d9c1b6c0a59deeeb1f3e8f0ff491aa342f62f702e5c96e9d996632cb7317b32b",
+      "scan_size_bytes": 56102831,
+      "scan_pdf_pages": 191,
+      "reviewed_on": "2026-12-13",
+      "byte_identity": "download_hash_and_size_match_registry",
+      "visually_inspected_pdf_pages": [167, 168, 169, 170, 171],
+      "locators": [
+        {
+          "id": "mechanical-title",
+          "pdf_page": 167,
+          "printed_page": "171",
+          "figure": null,
+          "role": "identity",
+          "note": "Paper title and author inspected."
+        },
+        {
+          "id": "mechanical-panel",
+          "pdf_page": 168,
+          "printed_page": "172",
+          "figure": "Figure 1",
+          "role": "dimensions_and_construction",
+          "note": "Section III; original page visually checked. Stock size, web spacing and recess relation."
+        },
+        {
+          "id": "mechanical-mount",
+          "pdf_page": 169,
+          "printed_page": "173",
+          "figure": null,
+          "role": "mount_and_interface",
+          "note": "Sections IV/V text inspected: Teflon rings, retainer clearance and four pallet interfaces."
+        },
+        {
+          "id": "mechanical-mount-exploded",
+          "pdf_page": 170,
+          "printed_page": "174",
+          "figure": "Figure 2",
+          "role": "exploded_mount",
+          "note": "Exploded-mount page rendered; page text inspected."
+        }
+      ],
+      "finding": "Figure 1 identifies cavity mouths, lightening holes, webs, diaphragm and mounting brackets. Figure 2 separates aluminum retainer, upper/lower Teflon rings and fused-silica optical element; no dimensional ruler is inferred from drawing pixels.",
+      "acquired_from": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf"
+    },
+    {
+      "source_id": "a11-engineering-science-apollo11-sp214",
+      "document_id": "science-apollo11-sp214",
+      "edition": "NASA SP-214, 1969 Apollo 11 Preliminary Science Report, chapter 7; no revision identifier established",
+      "revision": null,
+      "applicability": {
+        "status": "apollo11_postflight",
+        "statement": "Chapter 7 distinguishes flight hardware and lunar-deployed hardware and reports optical/mechanical details."
+      },
+      "scan_sha256": "99b1984f2e0e66682d2a33331f39915447e89032055683d283620c52b2f9fdcb",
+      "scan_size_bytes": 32131355,
+      "scan_pdf_pages": 213,
+      "reviewed_on": "2026-12-13",
+      "byte_identity": "download_hash_and_size_match_registry",
+      "visually_inspected_pdf_pages": [2, 173, 174, 175],
+      "locators": [
+        {
+          "id": "sp214-mount",
+          "pdf_page": 173,
+          "printed_page": "165",
+          "figure": "Figure 7-1",
+          "role": "cutaway_and_recess",
+          "note": "Mount cutaway and half-diameter recess statement; visually checked."
+        },
+        {
+          "id": "sp214-flight-identification",
+          "pdf_page": 174,
+          "printed_page": "166",
+          "figure": null,
+          "role": "flight_applicability",
+          "note": "Text explicitly identifies Figure 7-6 as flight hardware and Figure 7-7 as lunar deployed; visually checked."
+        },
+        {
+          "id": "sp214-flight-hardware",
+          "pdf_page": 175,
+          "printed_page": "167",
+          "figure": "Figure 7-6",
+          "role": "flight_hardware_and_dimension",
+          "note": "Flight LRRR before stowage; text states 3.8-cm reflector diameter. Visually checked."
+        }
+      ],
+      "finding": "Figure 7-1 separates retainer, mounting rings and optical element. Printed p.166 identifies Figure 7-6 as flight hardware before stowage; this is applicability/topology evidence, not photogrammetric measurement.",
+      "acquired_from": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf"
+    },
+    {
+      "source_id": "a11-lrrr-design",
+      "document_id": null,
+      "edition": "Web page last modified 25 September 2018",
+      "revision": null,
+      "applicability": {"status": "apollo11_explicit", "statement": "Existing production attribution, re-read for nominal dimensions/count only."},
+      "scan_sha256": null,
+      "scan_size_bytes": null,
+      "reviewed_on": "2026-12-13",
+      "locator": "RetroReflector Array characteristics; Apollo 11 and Apollo 14",
+      "finding": "RRA characteristics paragraph gives 46 cm panel, 100 elements and 3.8 cm diameter; not a dimensioned finished-part drawing.",
+      "hash_missing_reason": "No retained page-byte hash in the existing production source record."
+    },
+    {
+      "source_id": "a11-lrrr-grid",
+      "document_id": null,
+      "edition": "JPL article dated 20 July 2004",
+      "revision": null,
+      "applicability": {"status": "apollo11_explicit", "statement": "Existing production attribution, re-read for nominal dimensions/count only."},
+      "scan_sha256": null,
+      "scan_size_bytes": null,
+      "reviewed_on": "2026-12-13",
+      "locator": "Array image caption and reflector construction paragraph, 20 July 2004",
+      "finding": "Array caption gives 10 by 10; construction paragraph gives 46-centimeter (18-inch) square panel and 3.8-centimeter (1.5-inch) elements. Paired rounded units are not exact equalities.",
+      "hash_missing_reason": "No retained page-byte hash in the existing production source record."
+    }
+  ],
+  "quantities": [
+    {
+      "id": "panel-outline",
+      "measurement_boundary": "Outer X/Z boundary of the solid lrrr-panel box, excluding pallet, feet, handle and supports. panel_depth_m is the in-plane Z extent, not physical thickness.",
+      "current": {
+        "nominal_value": {"width": 0.46, "depth": 0.46},
+        "unit": "m",
+        "expression": "W=panel_width_m; L=panel_depth_m; box extents X=+/-W/2, Z=+/-L/2",
+        "status": "nominal",
+        "implementation": [
+          {"path": "data/models/apollo11-equipment/manifest.json", "selector": "models[id=lrrr].geometry.panel_width_m, panel_depth_m"},
+          {"path": "explorer/equipment.mjs", "selector": "reflector: box(panel, lrrr-panel, ..., W, t, L)"}
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-lrrr-design",
+          "relationship": "nominal_panel_description",
+          "original": {"value": 46, "unit": "cm"},
+          "converted_si": {
+            "value": 0.46,
+            "unit": "m",
+            "exact_conversion_factor": 0.01,
+            "precision_note": "Exact unit conversion only; source precision and unknown uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-lrrr-grid",
+          "relationship": "nominal_square_panel_description",
+          "original": {"value": 46, "unit": "cm"},
+          "converted_si": {
+            "value": 0.46,
+            "unit": "m",
+            "exact_conversion_factor": 0.01,
+            "precision_note": "Exact unit conversion only; source precision and unknown uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "starting_stock_not_finished_outline",
+          "constraint_id": "science-lrrr-panel-stock",
+          "original": {"value": {"square_side": 18.0, "thickness": 4.0}, "unit": "in"},
+          "converted_si": {
+            "value": {"square_side": 0.4572, "thickness": 0.1016},
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope",
+          "relationship": "gross_assembly_not_bare_panel",
+          "constraint_id": "science-lrrr-array-envelope",
+          "original": {"value": {"length": 19.0, "width": 19.5, "height": 8.25}, "unit": "in"},
+          "converted_si": {
+            "value": {"length": 0.4826, "width": 0.4953, "height": 0.20955},
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "Finished machined outline, tolerances, edge profile and exact correspondence to the dark photographed panel boundary are unknown.",
+        "46 cm and the exactly converted 18-inch stock side (0.4572 m) refer to different definitions/precision; no 2.8 mm correction or uncertainty bound follows."
+      ],
+      "conflicts": [],
+      "b008_relationship": "The extractor normalizes by actual lrrr-panel vertex X/Z bounds; three controls use its corners. W/L scaling with unchanged dimensionless grid fractions is absorbed by normalization/projective registration."
+    },
+    {
+      "id": "panel-thickness",
+      "measurement_boundary": "Y separation of the two faces of the solid panel box; excludes perimeter trim and raised holders.",
+      "current": {
+        "nominal_value": 0.03,
+        "unit": "m",
+        "expression": "t=panel_thickness_m; body Y in [-t/2,+t/2]",
+        "status": "illustrative",
+        "implementation": [
+          {"path": "data/models/apollo11-equipment/manifest.json", "selector": "models[id=lrrr].geometry.panel_thickness_m"},
+          {"path": "explorer/equipment.mjs", "selector": "reflector: lrrr-panel BoxGeometry"}
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "starting_stock_not_finished_thickness",
+          "constraint_id": "science-lrrr-panel-stock",
+          "original": {"value": {"square_side": 18.0, "thickness": 4.0}, "unit": "in"},
+          "converted_si": {
+            "value": {"square_side": 0.4572, "thickness": 0.1016},
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "approximate_structural_web_depth_not_total_finished_envelope",
+          "original": {"value": 4, "unit": "in", "qualifier": "about; structural web depth"},
+          "converted_si": {
+            "value": 0.1016,
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion only; source precision and unknown uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-envelope",
+          "relationship": "gross_assembly_not_panel_thickness",
+          "constraint_id": "science-lrrr-array-envelope",
+          "original": {"value": {"length": 19.0, "width": 19.5, "height": 8.25}, "unit": "in"},
+          "converted_si": {
+            "value": {"length": 0.4826, "width": 0.4953, "height": 0.20955},
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "Finished panel thickness and tolerances are unknown. About 4-inch web depth is separate evidence from the 4-inch stock thickness.",
+        "The manual array height 8.25 in includes an assembly gross form factor; it is not t."
+      ],
+      "conflicts": [
+        "A 30 mm solid schematic slab does not represent the reported approximately 4-inch-deep webbed construction. These are different boundaries, not two competing measurements of t."
+      ],
+      "b008_relationship": "The extractor records body-top Y for corner metadata; its homography uses only X/Z. Current thickness also sets holder/trim decoration sizes."
+    },
+    {
+      "id": "array-count",
+      "measurement_boundary": "Number of optical-disc instances and the row/column index convention.",
+      "current": {
+        "nominal_value": {"rows": 10, "columns": 10, "count": 100},
+        "unit": "count",
+        "expression": "N=rows*columns; i=row*columns+column",
+        "status": "nominal",
+        "implementation": [
+          {"path": "data/models/apollo11-equipment/manifest.json", "selector": "models[id=lrrr].geometry.rows, columns"},
+          {"path": "explorer/equipment.mjs", "selector": "reflector: count and instance loop"}
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-lrrr-grid",
+          "relationship": "nominal_array_count",
+          "original": {"value": {"rows": 10, "columns": 10, "count": 100}, "unit": "count"},
+          "converted_si": null
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-title",
+          "relationship": "100_elements_apollo11_identity",
+          "original": {"value": 100, "unit": "count"},
+          "converted_si": null
+        }
+      ],
+      "physical": {"value": {"rows": 10, "columns": 10, "count": 100}, "unit": "count", "status": "nominal", "uncertainty": null},
+      "unknowns": ["Individual as-built centre coordinates and their covariance are unknown."],
+      "conflicts": [],
+      "b008_relationship": "B008 feature IDs r<row>-c<column> resolve to these actual instance indices."
+    },
+    {
+      "id": "aperture-pitch",
+      "measurement_boundary": "Centre-to-centre separation along panel X or Z for adjacent optical discs, not spacing between structural webs.",
+      "current": {
+        "nominal_value": {"x": 0.04181818181818182, "z": 0.04181818181818182},
+        "unit": "m",
+        "expression": "p_x=W/(columns+1); p_z=L/(rows+1); x=(column-(columns-1)/2)*p_x; z=(row-(rows-1)/2)*p_z",
+        "status": "inferred",
+        "implementation": [{"path": "explorer/equipment.mjs", "selector": "reflector: x and z in aperture instance loop"}]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "unknown_physical_aperture_pitch",
+          "constraint_id": "science-lrrr-aperture-pitch-unknown",
+          "original": {"value": null, "unit": "in"},
+          "converted_si": {
+            "value": null,
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "structural_web_spacing_not_aperture_pitch",
+          "constraint_id": "science-lrrr-web-spacing",
+          "original": {"value": 3.5, "unit": "in"},
+          "converted_si": {
+            "value": 0.0889,
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "No admissible dimensioned Apollo 11 centre layout verified.",
+        "3.5-inch webs and four reflectors per web cell do not establish 1.75-inch centre pitch."
+      ],
+      "conflicts": [],
+      "b008_relationship": "The extractor reads actual instance translations. The displayed nominal 0.46/11 m pitch is an implemented layout choice; it is not a measurement from B008."
+    },
+    {
+      "id": "edge-margins",
+      "measurement_boundary": "Distances in X/Z from the box edge to the outermost disc centre, nominal circular optical edge, or nominal holder-cylinder edge; three distinct boundaries.",
+      "current": {
+        "nominal_value": {"centre": 0.04181818181818182, "optical_edge": 0.022818181818181817, "holder_edge": 0.021488181818181816},
+        "unit": "m",
+        "expression": "m_x=W/2-(columns-1)*p_x/2=p_x; m_z=p_z; optical margin=m-D/2; holder margin=m-1.07*D/2",
+        "status": "inferred",
+        "implementation": [{"path": "explorer/equipment.mjs", "selector": "reflector: panel bounds, instance loop, radius and holderGeometry"}]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "no_dimensioned_centre_or_edge_margin",
+          "constraint_id": "science-lrrr-aperture-pitch-unknown",
+          "original": {"value": null, "unit": "in"},
+          "converted_si": {
+            "value": null,
+            "unit": "m",
+            "exact_conversion_factor": 0.0254,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-array",
+          "relationship": "assembly_topology_only"
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "Physical margins to finished panel, cavity mouth, retainer and optical face are unknown.",
+        "Circular-envelope margins are nominal rendering calculations, not extrema of the tessellated 18-segment disc."
+      ],
+      "conflicts": [],
+      "b008_relationship": "Relative centre margins affect normalized positions; the current operator never measures optical/holder edge clearance."
+    },
+    {
+      "id": "optical-face-diameter",
+      "measurement_boundary": "Nominal diameter of the circular fused-silica entrance face represented by lrrr-corner-cubes; excludes retainer/cavity mouth and mounting tabs.",
+      "current": {
+        "nominal_value": 0.038,
+        "unit": "m",
+        "expression": "D=cube_diameter_m; radius=D/2; CircleGeometry(radius,18)",
+        "status": "nominal",
+        "implementation": [
+          {"path": "data/models/apollo11-equipment/manifest.json", "selector": "models[id=lrrr].geometry.cube_diameter_m"},
+          {"path": "explorer/equipment.mjs", "selector": "reflector: apertureGeometry"}
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-apollo11-sp214",
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-flight-hardware",
+          "relationship": "nominal_optical_diameter",
+          "constraint_id": "science-lrrr-reflector-diameter",
+          "original": {"value": 3.8, "unit": "cm"},
+          "converted_si": {
+            "value": 0.038,
+            "unit": "m",
+            "exact_conversion_factor": 0.01,
+            "precision_note": "Exact unit conversion; source precision and uncertainty are unchanged."
+          }
+        },
+        {
+          "source_id": "a11-lrrr-design",
+          "relationship": "same_nominal_diameter",
+          "original": {"value": 3.8, "unit": "cm"},
+          "converted_si": {
+            "value": 0.038,
+            "unit": "m",
+            "exact_conversion_factor": 0.01,
+            "precision_note": "Exact unit conversion only; source precision and unknown uncertainty are unchanged."
+          }
+        }
+      ],
+      "physical": {"value": 0.038, "unit": "m", "status": "nominal", "uncertainty": null},
+      "unknowns": [
+        "Manufacturing tolerance, clear unvignetted aperture, edge treatment and exact rim/cavity-mouth diameters are unknown.",
+        "The 18-segment disc is a rendering approximation, not physical ellipticity."
+      ],
+      "conflicts": [],
+      "b008_relationship": "B008 extracts disc origins only; changing diameter alone does not move its model points."
+    },
+    {
+      "id": "holder-and-aperture-rim",
+      "measurement_boundary": "Closed black cylinder above the panel and its nominal radial surround outside the optical disc; not a hollow cavity or separately modeled physical retainer.",
+      "current": {
+        "nominal_value": {"outer_diameter": 0.04066, "height": 0.004200000000000001, "radial_surround": 0.00133},
+        "unit": "m",
+        "expression": "holder radius=1.07*D/2; d=0.14*t; centre Y=t/2+d/2; radial surround=0.07*D/2",
+        "status": "illustrative",
+        "implementation": [{"path": "explorer/equipment.mjs", "selector": "reflector: holderGeometry CylinderGeometry(...,16), holders instances"}]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-mount-exploded",
+          "relationship": "physical_mount_topology_not_display_radius"
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-mount",
+          "relationship": "thermal_mount_clearance_not_recess_or_rim_dimensions"
+        },
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-mount",
+          "relationship": "cutaway_not_dimensioned_rim"
+        },
+        {
+          "source_id": "a11-engineering-science-apollo11-sp214",
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-mount",
+          "relationship": "retainer_and_optical_face_are_distinct"
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "Physical cavity-mouth and retainer inner/outer diameters and their coordinate datums are unknown.",
+        "The paper retainer axial clearance is neither the optical recess nor uncertainty on entrance-plane location."
+      ],
+      "conflicts": ["The current closed raised holder is topologically different from the documented recess and retainer."],
+      "b008_relationship": "B008 does not extract holder/rim geometry. Its annotated visible upper rim/ellipse centre is only a conditional proxy for the optical-disc origin."
+    },
+    {
+      "id": "entrance-plane",
+      "measurement_boundary": "Panel-local Y of the flat optical-disc origin and its signed separation above the panel box top; not terrain height or the cavity-mouth plane.",
+      "current": {
+        "nominal_value": {"local_y": 0.0193, "above_box_top": 0.004300000000000001, "above_holder_cap": 0.0001, "facet_above_disc": 0.0002},
+        "unit": "m",
+        "expression": "Y_disc=t/2+0.14*t+0.0001; Y_disc-Y_box_top=0.14*t+0.0001; facet Y=Y_disc+0.0002",
+        "status": "illustrative",
+        "implementation": [
+          {"path": "explorer/equipment.mjs", "selector": "reflector: apertures instance position and schematic facet matrices"},
+          {"path": "benchmarks/photographic-layout.mjs", "selector": "extractLrrrLayoutFromModel: local_xyz_m, aperture_plane_offset_m"}
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-apollo11-sp214",
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-mount",
+          "relationship": "recessed_face_not_raised_disc"
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "cavity_height_relation_not_global_entrance_coordinate",
+          "constraint_id": "science-lrrr-recess-ratio",
+          "original": {"value": 0.5, "unit": "reflector_face_diameter"},
+          "converted_si": null
+        },
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-mount-exploded",
+          "relationship": "separate_mount_planes"
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "Physical optical-face Y relative to a finished-panel datum and visible rim plane is unknown.",
+        "The 0.1 mm disc lift and 0.2 mm facet lift are graphical offsets, not measured gaps or optical geometry."
+      ],
+      "conflicts": [],
+      "b008_relationship": "Actual instance origin and offset are retained as metadata. Y is dropped by the planar operator, so changing only height cannot test the proposed recess hypothesis through current B008."
+    },
+    {
+      "id": "panel-perimeter-frame",
+      "measurement_boundary": "Four decorative perimeter boxes; code variable rim names panel trim, not an individual aperture rim.",
+      "current": {
+        "nominal_value": {"width": 0.0135, "centre_y": 0.0174, "bottom_y": 0.01065, "top_y": 0.024149999999999998},
+        "unit": "m",
+        "expression": "rim=0.45*t; trim centre Y=0.58*t; height=rim; Y extrema=(0.58 +/- 0.225)*t",
+        "status": "illustrative",
+        "implementation": [{"path": "explorer/equipment.mjs", "selector": "reflector: lrrr-side-frame and lrrr-end-frame"}]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-array",
+          "relationship": "assembly_topology_only"
+        },
+        {
+          "source_id": "a11-engineering-science-apollo11-sp214",
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-flight-hardware",
+          "relationship": "flight_boundary_topology_only"
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": ["Finished edge construction and the correspondence of photographic dark boundary picks to body top or trim top are unknown."],
+      "conflicts": [],
+      "b008_relationship": "B008 corners use body-top Y=t/2, not trim-top Y=0.805*t. The trim is not included in its normalization bounds."
+    },
+    {
+      "id": "physical-cavity",
+      "measurement_boundary": "The full cylindrical mounting cavity contains the recessed optic and supports. The axial quantity considered here is its front mouth-to-optical-face recess, not full bore depth; exact boundaries and datums require a flight-applicable dimensioned section.",
+      "current": {
+        "nominal_value": null,
+        "unit": "m",
+        "expression": "No cavity mesh or cavity-depth parameter exists in reflector(); closed holders and flat discs cannot supply this quantity.",
+        "status": "unsupported",
+        "implementation": [{"path": "explorer/equipment.mjs", "selector": "reflector: solid lrrr-panel, closed holderGeometry and apertureGeometry"}]
+      },
+      "source_evidence": [
+        {
+          "source_id": "a11-engineering-science-mccullough-sp282",
+          "document_id": "science-mccullough-sp282",
+          "locator_id": "mechanical-panel",
+          "relationship": "nominal_cavity_height_ratio_only",
+          "constraint_id": "science-lrrr-recess-ratio",
+          "original": {"value": 0.5, "unit": "reflector_face_diameter"},
+          "converted_si": null
+        },
+        {
+          "source_id": "a11-engineering-science-apollo11-sp214",
+          "document_id": "science-apollo11-sp214",
+          "locator_id": "sp214-mount",
+          "relationship": "half_diameter_recess_and_mount_topology",
+          "original": {"value": 0.5, "unit": "reflector_face_diameter"},
+          "converted_si": null
+        },
+        {
+          "source_id": "a11-engineering-science-easep-mt01",
+          "document_id": "science-easep-mt01",
+          "locator_id": "manual-lrrr-mount",
+          "relationship": "mount_section_without_axial_dimensions"
+        }
+      ],
+      "physical": {"value": null, "unit": "m", "status": "unsupported", "uncertainty": null},
+      "unknowns": [
+        "No absolute cavity depth or optical-face-to-visible-rim displacement is assigned.",
+        "The nominal half-diameter relation does not establish exact coordinate datums, tolerances or which photographed boundary was picked."
+      ],
+      "conflicts": [],
+      "b008_relationship": "No physical cavity centre/plane is available to the current extractor. A later observable-specific 3D operator would be needed to test this distinction."
+    }
+  ],
+  "b008": {
+    "extractor": "benchmarks/photographic-layout.mjs::extractLrrrLayoutFromModel",
+    "model_points": "Actual lrrr-corner-cubes instance origins transformed to the lrrr-array-panel frame. u=(x-x_min)/(x_max-x_min), v=(z-z_min)/(z_max-z_min), using actual lrrr-panel vertex bounds.",
+    "corner_boundary": "Three controls are lrrr-panel box corners at its top face. The fourth is the extracted r4-c2 optical-disc origin.",
+    "calibration_controls": ["panel-u1-v0", "panel-u1-v1", "panel-u0-v1", "r4-c2"],
+    "annotation_observable": "Frozen source annotations estimate visible upper aperture/rim ellipse centres; these are not guaranteed projections of optical centres. Under perspective even an ideal circle ellipse-centre need not equal projected circle-centre; depth, occlusion and illumination add ambiguity.",
+    "dropped_coordinate": "Panel-local Y is retained as metadata but never enters model_uv or the homography.",
+    "identifiability": "Free homography absorbs planar scale/aspect/perspective; normalized grid fractions are invariant to W/L scaling in this constructor apart from Float32 effects. The internal aperture control can absorb some layout discrepancy. B008 does not establish absolute size, attitude, cavity depth or a unique cause of its residuals.",
+    "independence": "AS11-40-5950 remains excluded from the fit, not newly selected or evaluated. A second photograph is not automatically independent because the image family may already underlie model inputs.",
+    "unchanged_records": [
+      "benchmarks/cases/B008.json",
+      "docs/apollo11-photographic-protocol.md",
+      "benchmarks/fixtures/apollo11-photographs/v1/",
+      "benchmarks/results/2026-12-12-apollo11-photo.json",
+      "benchmarks/results/2026-12-12-apollo11-photo-svd.json"
+    ],
+    "validation_plan_ids": ["apollo11-equipment-geometry", "apollo11-photographic-diagnostic"]
+  },
+  "later_hypothesis": {
+    "statement": "A flight-applicable mount with a recessed optical face and separately defined visible cavity/retainer mouth will require different observable points from the current raised optical-disc origins when predicting the annotated upper-rim appearance.",
+    "status": "untested; no revised geometry or numerical fit in this audit",
+    "evidence_needed": [
+      "Apollo 11 released dimensioned panel/mount section with revision/effectivity, centre coordinates, finished edges and optical-face/mouth datums.",
+      "Human source-only review of whether each prospective annotation corresponds to cavity mouth, retainer rim or optical face, with repeatability and unresolved occlusions recorded.",
+      "Prospectively declared additional camera/scan-calibrated viewing evidence with ancestry assessed, and a separately registered 3D observable operator plus reserved checks."
+    ],
+    "test_boundary": "Do not infer recess from B008 height-insensitive UV residuals. Specify source definitions and comparison before any new mesh or photographic fit; do not overwrite B008."
+  }
+}
