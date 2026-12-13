@@ -14,11 +14,27 @@ texture repetition but added no resolved surface geometry.
 
 This contribution is on `feat/detailed-lunar-soil`. The rendering and capture
 harness checkpoint is `a34b7ab84ef12975bf96316c5c1023262458e735`, tree
-`1bf547373f05c7c94cd7bfab1826da6114516ac2`. Later documentation and generated
-metadata do not alter the captured renderer. The PR conversation for this branch
+`1bf547373f05c7c94cd7bfab1826da6114516ac2`. The images retain that exact rendering
+checkpoint, separately from the publication integration described below. The PR conversation for this branch
 records final review, exact-head CI, integration and publication receipts; this
 handoff identifies the rendering checkpoint separately from those completion
 steps. Contribution history is to be preserved on integration.
+
+## Publication integration
+
+After the user authorized merging and publication, remote main had advanced to
+`16609b8588ecdd338ad461c516b439e6da84f4b0` through PR #23's direct artifact
+inspection. Merge checkpoint `0306356170052d01fed33f2859148a5e48548c16`
+preserves both contributions. Its combined assumptions are the new knowledge
+provenance baseline; the 21 claims retain their scientific and search fields.
+
+The final scene retains the inspector's early return and pending historical
+shadow invalidation, and calls both inspector resizing and fragment viewport
+updates. Soil and footprint preparation resumes on returning to the surface.
+The original soil material, fragment implementation and all 15 matched image
+pairs remain unchanged. The integrated scene's new inspection control flow is
+covered by the combined full browser workflow; the earlier captures continue
+to identify their original source rather than claiming capture from this merge.
 
 ## What changed
 

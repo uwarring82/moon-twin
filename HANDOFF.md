@@ -14,7 +14,9 @@ The [model record](data/models/surface-detail-v3.json) separates primary closeup
 evidence from illustrative amplitudes, abundance and finish. Survey heights,
 soil mechanics, dust mass and artifact geometry/history remain unchanged.
 The dated handoff identifies the exact captured source; final review, CI and
-publication receipts belong to the PR for that branch.
+publication receipts belong to the PR for that branch. Publication integration
+includes PR #23's artifact inspection from `16609b8`, preserving both histories;
+`0306356` records the combined source before refreshing generated provenance.
 
 ## Direct artifact inspection
 
