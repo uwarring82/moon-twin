@@ -2,6 +2,17 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Direct artifact inspection
+
+The explorer now offers six isolated, rotatable reference views: the Hasselblad
+lunar camera, TV camera/tripod, laser reflector, PSEP, flag and Eagle descent
+stage. [Open the Hasselblad](https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-21T18:00:00Z&artifact=hasselblad).
+The camera is a schematic body/lens reference without the returned film magazine;
+its final location, physical scale and discard pose remain unresolved. Mapped
+objects retain a separate visit-location action and all historical visibility
+rules. The [dated handoff](docs/handoffs/2026-12-13-artifact-inspection.md)
+records scope, independent review, preserved evidence and verification.
+
 ## Second surface and reflector fidelity pass
 
 The [new dated handoff](docs/handoffs/2026-12-13-visual-fidelity-v2.md) records

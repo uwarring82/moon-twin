@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "544e4e357d675212b5d857a589c884de1049581452502f8d97f7263355942ed9"
+      "sha256": "5abe7a42a6dac0818cc2ad68b6b0ae491f250568aae836fabb573aa7dfd5066a"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -639,6 +639,152 @@
         "nac-a11",
         "nac-a11-mosaic",
         "sldem"
+      ]
+    },
+    {
+      "id": "artifact-inspection",
+      "title": "Artifact inspection reference views",
+      "entries": [
+        {
+          "title": "Isolated display, independent of physical placement and UTC",
+          "paragraphs": [
+            "The artifact inspector uses the existing renderer with a separate reference scene and camera. Each model is centered and normalized by its own bounding-sphere radius; no common physical scale or lunar coordinate is assigned to this display. The camera uses a 38° field of view along the shorter viewport dimension, a chosen distance factor of 1.18, pitch clamped to ±1.45 rad and magnification from 0.65 to 2.4. Fixed hemisphere and directional lights, background, default orientation and these navigation values are illustrative viewing choices. Existing equipment geometry is constructed on a flat reference support; Eagle is copied from the surface reconstruction. No source material or physical geometry is changed by normalization. Surface UTC, historical visibility and the visitor’s surface pose stay separate. Mapped-location navigation uses only the existing site registry. Reference scene and framing · Interaction and return behavior · Separation and framing checks · Rendered switching, controls, history, phone and failure checks."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/artifact-inspector.mjs",
+              "label": "Reference scene and framing",
+              "path": "explorer/artifact-inspector.mjs"
+            },
+            {
+              "href": "../explorer/main.js",
+              "label": "Interaction and return behavior",
+              "path": "explorer/main.js"
+            },
+            {
+              "href": "../tools/check_artifact_inspection.mjs",
+              "label": "Separation and framing checks",
+              "path": "tools/check_artifact_inspection.mjs"
+            },
+            {
+              "href": "../tools/inspection_browser_checks.mjs",
+              "label": "Rendered switching, controls, history, phone and failure checks",
+              "path": "tools/inspection_browser_checks.mjs"
+            }
+          ],
+          "id": "artifact-inspection:724ff2ba7f3d",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/artifact-inspector.mjs",
+            "explorer/main.js",
+            "tools/check_artifact_inspection.mjs",
+            "tools/inspection_browser_checks.mjs"
+          ]
+        },
+        {
+          "title": "Hasselblad identity is sourced; exterior proportions are schematic",
+          "paragraphs": [
+            "The silver lunar Hasselblad Data Camera, rear Réseau plate and Zeiss Biogon 60 mm f/5.6 lens follow Hasselblad’s history and the NASA-hosted transcription of its 1969 media material. Camera bodies/lenses were left behind and film magazines returned. The reference therefore shows a body/lens configuration with no magazine, without assigning a disposal instant, location, pose, physical scale or later condition. All lengths are arbitrary display-relative ratios with body width normalized to 1; the 60 mm focal length is retained only as an optical fact. The body outline, lower drive, barrel, control positions, rear window and cross motif are original illustrative geometry informed by linked photographs, with uncalibrated materials. Source photographs are identified by URL and hash, not copied into textures. Exact as-flown dimensions, complete inventory reconciliation and independently registered photographic agreement remain open. Manufacturer history · 1969 manufacturer material via NASA ALSJ · Facts, ratios, source locators and missing quantities · Geometry · Finite geometry and unlocated-reference checks · Visitor explanation."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
+              "label": "Manufacturer history"
+            },
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+              "label": "1969 manufacturer material via NASA ALSJ"
+            },
+            {
+              "href": "../data/models/hasselblad/manifest.json",
+              "label": "Facts, ratios, source locators and missing quantities",
+              "path": "data/models/hasselblad/manifest.json"
+            },
+            {
+              "href": "../explorer/hasselblad.mjs",
+              "label": "Geometry",
+              "path": "explorer/hasselblad.mjs"
+            },
+            {
+              "href": "../tools/check_hasselblad.mjs",
+              "label": "Finite geometry and unlocated-reference checks",
+              "path": "tools/check_hasselblad.mjs"
+            },
+            {
+              "href": "apollo11-equipment.html#hasselblad",
+              "label": "Visitor explanation",
+              "path": "docs/apollo11-equipment.html#hasselblad"
+            }
+          ],
+          "id": "artifact-inspection:7fa085560a0f",
+          "source_ids": [
+            "a11-hasselblad-1969-media",
+            "a11-hasselblad-manufacturer"
+          ],
+          "repository_links": [
+            "data/models/hasselblad/manifest.json",
+            "explorer/hasselblad.mjs",
+            "tools/check_hasselblad.mjs",
+            "docs/apollo11-equipment.html#hasselblad"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "../explorer/artifact-inspector.mjs",
+          "label": "Reference scene and framing",
+          "path": "explorer/artifact-inspector.mjs"
+        },
+        {
+          "href": "../explorer/main.js",
+          "label": "Interaction and return behavior",
+          "path": "explorer/main.js"
+        },
+        {
+          "href": "../tools/check_artifact_inspection.mjs",
+          "label": "Separation and framing checks",
+          "path": "tools/check_artifact_inspection.mjs"
+        },
+        {
+          "href": "../tools/inspection_browser_checks.mjs",
+          "label": "Rendered switching, controls, history, phone and failure checks",
+          "path": "tools/inspection_browser_checks.mjs"
+        },
+        {
+          "href": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
+          "label": "Manufacturer history"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+          "label": "1969 manufacturer material via NASA ALSJ"
+        },
+        {
+          "href": "../data/models/hasselblad/manifest.json",
+          "label": "Facts, ratios, source locators and missing quantities",
+          "path": "data/models/hasselblad/manifest.json"
+        },
+        {
+          "href": "../explorer/hasselblad.mjs",
+          "label": "Geometry",
+          "path": "explorer/hasselblad.mjs"
+        },
+        {
+          "href": "../tools/check_hasselblad.mjs",
+          "label": "Finite geometry and unlocated-reference checks",
+          "path": "tools/check_hasselblad.mjs"
+        },
+        {
+          "href": "apollo11-equipment.html#hasselblad",
+          "label": "Visitor explanation",
+          "path": "docs/apollo11-equipment.html#hasselblad"
+        }
+      ],
+      "location": "docs/assumptions.html#artifact-inspection",
+      "source_ids": [
+        "a11-hasselblad-1969-media",
+        "a11-hasselblad-manufacturer"
       ]
     },
     {
