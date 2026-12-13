@@ -120,6 +120,15 @@ not independent holdouts or a general retrieval-accuracy estimate. Compare
 future lexical, semantic and graph-assisted variants on separate held-out
 questions before making performance claims.
 
+The [first separate retrieval evaluation](retrieval-validation.md) freezes this
+implementation and preserves those 18 fixtures. It reports 28 independently
+authored/adjudicated production questions and four separate synthetic stress
+cases. All production queries returned no-match; the 24 evidence-bearing cases
+therefore have zero recall. The evidence records remain useful for direct
+inspection, but this result does not support general visitor-question retrieval
+quality. No ranking or gold-label adjustment followed the evaluation. The
+published set is now an exposed audit set; reserve fresh questions before tuning.
+
 ## Versioning, drift and source review
 
 The knowledge snapshot hashes the sorted input/producer hash manifest. It can

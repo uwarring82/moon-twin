@@ -2,11 +2,24 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
-## Reviewed visitor and knowledge integration
+## Retrieval validation checkpoint
 
-This checkpoint combines the independently reviewed visitor-access contribution from [PR #16](https://github.com/uwarring82/moon-twin/pull/16) with the knowledge-access contribution from [PR #12](https://github.com/uwarring82/moon-twin/pull/12), preserving both histories on [integration/visitor-knowledge-review](https://github.com/uwarring82/moon-twin/tree/integration/visitor-knowledge-review). The [integration handoff](docs/handoffs/2026-12-13-visitor-knowledge-integration.md) records the exact review heads, three reproduced keyboard-focus failures and their fixes, all 21 claim/55 excerpt checks, generator reconciliation and independently executed verification. Publication remains subject to review; this handoff does not assert that the branch has merged or deployed.
+The [retrieval-validation handoff](docs/handoffs/2026-12-13-retrieval-validation.md)
+and [measured report](docs/retrieval-validation.md) describe the two completed
+work packages. The new work is on `eval/knowledge-retrieval-v1`; its immutable
+pre-execution freeze is `ae96b190250e991e8b754f12482ceffafae3254e`.
+All 18 development fixtures and the lexical baseline remain unchanged. The
+separately adjudicated set contains 28 production and four fictional stress
+questions. All 28 production queries return no-match, giving zero recall on
+the 24 evidence-bearing cases; the 3/3 no-evidence no-match count does not show
+scientific discrimination. The report retains undefined denominators and
+separates synthetic behavior. No retrieval tuning or answer generation was added.
 
-The explorer's reading routes and dated status page now open the same static claim index. All pinned evidence still matches scientific source revision `62c2a3e`; the older handoffs' statements about a pending model-guide re-pin describe their historical checkpoints. Source descriptions for Horizons and the complete landed vehicle are corrected without changing their source IDs, external URLs, physical inputs or historical boundaries. The next retrieval task is to reserve and independently adjudicate held-out questions before changing ranking or adding answer generation.
+## Reviewed and merged visitor and knowledge integration
+
+The visitor-access contribution from [PR #16](https://github.com/uwarring82/moon-twin/pull/16) and knowledge contribution from [PR #12](https://github.com/uwarring82/moon-twin/pull/12) merged through [PR #17](https://github.com/uwarring82/moon-twin/pull/17) at `b2650be8618e318b3e02e5a42ff0ba4233b427ed`, preserving both histories. The [fresh independent review](docs/reviews/2026-12-13-integration-review.md) records source/software verification and inherited browser evidence. The earlier [integration handoff](docs/handoffs/2026-12-13-visitor-knowledge-integration.md) remains an unchanged historical record. The merged-main [workflow passed](https://github.com/uwarring82/moon-twin/actions/runs/49120873313). #9's scoped website items are complete; scientific objectives in #1 and the broader #11 roadmap stay open.
+
+The explorer's reading routes and dated status page open the same static claim index. All pinned evidence still matches scientific source revision `62c2a3e`; older pending-re-pin statements describe historical checkpoints. Source descriptions were corrected without changing source IDs, external URLs, physical inputs or historical boundaries. The first independent retrieval evaluation is now complete; review its failure cases and reserve a fresh sealed sample before any future tuning claim.
 
 ## Explorer evidence and access
 
@@ -83,6 +96,8 @@ Run from the repository root. Science and FAIR checks use Python 3.9+; use Node.
 python3 -B tools/build_knowledge.py --check
 python3 -B tools/check_knowledge.py
 python3 -B tools/check_knowledge_query.py
+python3 -B tools/check_retrieval_evaluation.py
+python3 -B tools/evaluate_retrieval.py --check
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py
