@@ -1,0 +1,1417 @@
+{
+  "schema_version": "2.0.0",
+  "site": "http://127.0.0.1:8761/",
+  "default_simulation_utc": "1969-07-21T18:00:00Z",
+  "capture_started_utc": "2026-12-13T20:18:24.780Z",
+  "capture_completed_utc": "2026-12-13T20:20:31.616Z",
+  "orbital_imagery": false,
+  "device_scale_factor": 1,
+  "source": "production renderer; fixed visitor cameras and deterministic movement sequence, not an observational validation",
+  "source_identity_method": "SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim",
+  "harness": {
+    "path": "tools/capture_visuals.mjs",
+    "sha256": "542f7bc36041bafe4bbae6be196aba9d3c891a50f761d53adfb24e7099a6ee09"
+  },
+  "chromium": {
+    "protocolVersion": "1.3",
+    "product": "HeadlessChrome/140.0.7339.0",
+    "revision": "@27be8b77710f4405fdfeb4ee946fcabb0f6c92b2",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.0 Safari/537.36",
+    "jsVersion": "14.0.365"
+  },
+  "timing_scope": "Seven repeated frames per shot with one RGBA pixel readback after each draw; CPU submission and completed draw plus readback are recorded separately. Includes browser scheduling and readback overhead on software WebGL; not a measured GPU animation frame rate or real-device benchmark.",
+  "setup": {
+    "load_ms": 974.5,
+    "max_texture_size": 8192,
+    "webgl_vendor": "Google Inc. (Google)",
+    "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "errors": [],
+  "loaded_source_files": [
+    {
+      "path": "data/body.json",
+      "status": 200,
+      "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+      "byte_length": 2754,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "data/missions/artifacts.json",
+      "status": 200,
+      "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+      "byte_length": 19991,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "data/models/apollo11-equipment/manifest.json",
+      "status": 200,
+      "sha256": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811",
+      "byte_length": 32629,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "data/terrain/apollo11-regional.i16",
+      "status": 200,
+      "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+      "byte_length": 51842,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "data/terrain/apollo11-relief.i16",
+      "status": 200,
+      "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+      "byte_length": 132098,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "data/terrain/grids.json",
+      "status": 200,
+      "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+      "byte_length": 2296,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/apollo11-region.webp",
+      "status": 200,
+      "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+      "byte_length": 1600886,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/apollo11-regolith.webp",
+      "status": 200,
+      "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+      "byte_length": 63776,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/eagle-descent.glb",
+      "status": 200,
+      "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+      "byte_length": 644504,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/eagle-foil.png",
+      "status": 200,
+      "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+      "byte_length": 32856,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/eagle-landed.glb",
+      "status": 200,
+      "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+      "byte_length": 3344368,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/earth-cloud-reference.webp",
+      "status": 200,
+      "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+      "byte_length": 593356,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/earth.webp",
+      "status": 200,
+      "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+      "byte_length": 49060,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/milchstrasse.webp",
+      "status": 200,
+      "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+      "byte_length": 218874,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/stars-xhip.bin",
+      "status": 200,
+      "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+      "byte_length": 30684,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/assets/tranquility.webp",
+      "status": 200,
+      "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+      "byte_length": 123224,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/eagle-model.mjs",
+      "status": 200,
+      "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+      "byte_length": 795,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/ephemeris.mjs",
+      "status": 200,
+      "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+      "byte_length": 13464,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/equipment.mjs",
+      "status": 200,
+      "sha256": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3",
+      "byte_length": 32681,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/footsteps.mjs",
+      "status": 200,
+      "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+      "byte_length": 1337,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/history.mjs",
+      "status": 200,
+      "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+      "byte_length": 2092,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/regolith.mjs",
+      "status": 200,
+      "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+      "byte_length": 6538,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/scene.js",
+      "status": 200,
+      "sha256": "5063d3a08ad56aa83a67446e9cd8acb4e839673113df898baef632e458be8c38",
+      "byte_length": 20563,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/site-marker.js",
+      "status": 200,
+      "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+      "byte_length": 1143,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/sky.js",
+      "status": 200,
+      "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+      "byte_length": 7144,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/soil-mesh.js",
+      "status": 200,
+      "sha256": "a657a756191dc0adf5a61d871c0805272909379d6dee4abc3f075e1049e7a4b1",
+      "byte_length": 6922,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/stars.js",
+      "status": 200,
+      "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+      "byte_length": 742,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/surface-appearance.mjs",
+      "status": 200,
+      "sha256": "b528e942a6b357329f17287a04555b5ff28588851a5ba8700ffa319094f27f4f",
+      "byte_length": 3074,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/terrain.js",
+      "status": 200,
+      "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+      "byte_length": 4852,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/tracks.js",
+      "status": 200,
+      "sha256": "58dd5e12fe2e19dead641710ec061270adeb0d910fef2d7b0392a265ce10eb76",
+      "byte_length": 2687,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/vendor/astronomy-2.1.19.mjs",
+      "status": 200,
+      "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+      "byte_length": 55322,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/vendor/GLTFLoader-r170.mjs",
+      "status": 200,
+      "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+      "byte_length": 46883,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/vendor/three.module.min.js",
+      "status": 200,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "byte_length": 691648,
+      "evidence": "actual browser response body"
+    },
+    {
+      "path": "explorer/vision.mjs",
+      "status": 200,
+      "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+      "byte_length": 572,
+      "evidence": "actual browser response body"
+    }
+  ],
+  "shots": [
+    {
+      "id": "eagle-overview",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -12.4,
+        "z": 7.2,
+        "height": 1.65,
+        "heading": 1.0394059265240418,
+        "pitch": 0.02069798357438577,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        4.5,
+        2.2000000029802322,
+        2,
+        2,
+        1.800000000745058,
+        2.599999997764826,
+        3
+      ],
+      "synchronized_draw_ms": [
+        1285.2999999970198,
+        1323.4000000022352,
+        1093.3999999985099,
+        1118.300000000745,
+        1103.1000000014901,
+        1239.2999999970198,
+        1108.5
+      ],
+      "cpu_draw_submission_ms_mean": 2.5857142859271596,
+      "synchronized_draw_ms_mean": 1181.61428571386,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "eagle-overview.png",
+        "sha256": "5a855a43a091d0f86c7257db05d8a284b856d7f0bfe01369c92491b385210e6c",
+        "byte_length": 202555
+      }
+    },
+    {
+      "id": "ground-eye",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.65,
+        "z": 6.78,
+        "height": 1.65,
+        "heading": 0.4519293953984119,
+        "pitch": -0.9463678078177262,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        0.8000000007450581,
+        1.8999999985098839,
+        0.6999999992549419,
+        1,
+        0.6999999992549419,
+        1.699999999254942,
+        0.5999999977648258
+      ],
+      "synchronized_draw_ms": [
+        549.5,
+        472.69999999925494,
+        471.5,
+        458.30000000074506,
+        564.8000000007451,
+        494.6000000014901,
+        490.5
+      ],
+      "cpu_draw_submission_ms_mean": 1.0571428563977991,
+      "synchronized_draw_ms_mean": 500.2714285717479,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "ground-eye.png",
+        "sha256": "eea80faad59e05665a821b272014206bff4e38f4ae1e35aee4da7271def857b7",
+        "byte_length": 607457
+      }
+    },
+    {
+      "id": "ground-close",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.95,
+        "z": 7.15,
+        "height": 0.32,
+        "heading": 0.6812982252878471,
+        "pitch": -0.561137472073423,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1,
+        1,
+        1.3999999985098839,
+        0.5999999977648258,
+        0.9000000022351742,
+        1.8999999985098839,
+        1.0999999977648258
+      ],
+      "synchronized_draw_ms": [
+        537.1000000014901,
+        659.8999999985099,
+        563,
+        789.0999999977648,
+        646.4000000022352,
+        655.1999999992549,
+        594.8999999985099
+      ],
+      "cpu_draw_submission_ms_mean": 1.1285714278263705,
+      "synchronized_draw_ms_mean": 635.0857142853949,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "ground-close.png",
+        "sha256": "337728f7daa2e350e7b2579bae4c07d71839a896a4254434d3f56e572ed723d7",
+        "byte_length": 714118
+      }
+    },
+    {
+      "id": "sandbox-footprint",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.95,
+        "z": 7.15,
+        "height": 0.55,
+        "heading": 0.6812982252878471,
+        "pitch": -0.8561040346949795,
+        "zoom": 1
+      },
+      "experiment": true,
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.5,
+        1.4000000022351742,
+        2.400000002235174,
+        1.199999999254942,
+        1.2000000029802322,
+        1.2999999970197678,
+        1.0999999977648258
+      ],
+      "synchronized_draw_ms": [
+        1516.2999999970198,
+        1493.800000000745,
+        1464,
+        1453.699999999255,
+        1575.2000000029802,
+        1461.699999999255,
+        1444.0999999977648
+      ],
+      "cpu_draw_submission_ms_mean": 1.4428571430700166,
+      "synchronized_draw_ms_mean": 1486.971428571003,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "sandbox-footprint.png",
+        "sha256": "cfbb9ed7b44356ee2d89b86d015af5be988eff687eba1321e8b8056e5652e532",
+        "byte_length": 806325
+      }
+    },
+    {
+      "id": "soil-macro",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.78,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.531113807760852,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.199999999254942,
+        1.6000000014901161,
+        2,
+        1.2999999970197678,
+        9.200000002980232,
+        1,
+        0.9000000022351742
+      ],
+      "synchronized_draw_ms": [
+        664.6999999992549,
+        583.1000000014901,
+        612.8000000007451,
+        817.2999999970198,
+        841.5,
+        632.5,
+        1056.800000000745
+      ],
+      "cpu_draw_submission_ms_mean": 2.4571428575686047,
+      "synchronized_draw_ms_mean": 744.0999999998936,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-macro.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      }
+    },
+    {
+      "id": "soil-grazing",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.95,
+        "z": 7.15,
+        "height": 0.18,
+        "heading": 0.6747409422235523,
+        "pitch": -0.14269627004875482,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.8999999985098839,
+        2.300000000745058,
+        4.099999997764826,
+        1.800000000745058,
+        2.300000000745058,
+        2.099999997764826,
+        1.5
+      ],
+      "synchronized_draw_ms": [
+        1093.699999999255,
+        1138.300000000745,
+        1118.199999999255,
+        1123.5,
+        1124,
+        1122.300000000745,
+        1106.300000000745
+      ],
+      "cpu_draw_submission_ms_mean": 2.2857142851821015,
+      "synchronized_draw_ms_mean": 1118.0428571429636,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-grazing.png",
+        "sha256": "9618e4e5986bf7d239bfc4fa6ce3bace3b989155ca64c5ba36a4f6f95b4ad4ee",
+        "byte_length": 472819
+      }
+    },
+    {
+      "id": "soil-high-sun",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.78,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.531113807760852,
+        "zoom": 1
+      },
+      "utc": "1969-07-25T18:00:00Z",
+      "simulation_utc": "1969-07-25T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.332288067574568,
+          0.9431263091569599,
+          -0.009869403402932853
+        ],
+        "earth_direction": [
+          -0.46988566295862066,
+          0.8765056586386388,
+          -0.10461975970333753
+        ],
+        "sunlight": 0.9663696309014187,
+        "earthlight": 0.000006574732155815071,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0294984714089974,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.1000000014901161,
+        1.300000000745058,
+        1,
+        1,
+        0.9000000022351742,
+        1.300000000745058,
+        1
+      ],
+      "synchronized_draw_ms": [
+        739.3000000007451,
+        631,
+        653.5,
+        634.1999999992549,
+        650,
+        636.2000000029802,
+        649.1999999992549
+      ],
+      "cpu_draw_submission_ms_mean": 1.0857142864593439,
+      "synchronized_draw_ms_mean": 656.2000000003193,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-high-sun.png",
+        "sha256": "93ded1e199b5812f9477e45860d3eaf68677298f6065a6aa18fe3f281098b44f",
+        "byte_length": 876809
+      }
+    },
+    {
+      "id": "soil-mobile",
+      "width": 390,
+      "height": 844,
+      "camera": {
+        "x": -11.65,
+        "z": 6.78,
+        "height": 1.65,
+        "heading": 0.4519293953984119,
+        "pitch": -0.9463678078177262,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 91.81686957818948,
+        "effective_vertical_fov_degrees": 91.81686957818948,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": true,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        0.9000000022351742,
+        6.100000001490116,
+        0.7999999970197678,
+        1,
+        0.8999999985098839,
+        1.5999999977648258,
+        0.8999999985098839
+      ],
+      "synchronized_draw_ms": [
+        465.5,
+        421.4000000022352,
+        391.3999999985099,
+        378.30000000074506,
+        380.5,
+        387,
+        443.69999999925494
+      ],
+      "cpu_draw_submission_ms_mean": 1.7428571422185217,
+      "synchronized_draw_ms_mean": 409.6857142858207,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "2048",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-mobile.png",
+        "sha256": "9fe526620241ae17212db6349874fbc50281aca750682a56cbdad8f9cdd40850",
+        "byte_length": 154614
+      }
+    },
+    {
+      "id": "soil-close-mobile",
+      "width": 390,
+      "height": 844,
+      "camera": {
+        "x": -11.95,
+        "z": 7.15,
+        "height": 0.32,
+        "heading": 0.6812982252878471,
+        "pitch": -0.561137472073423,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 91.81686957818948,
+        "effective_vertical_fov_degrees": 91.81686957818948,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": true,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        2.399999998509884,
+        1.4000000022351742,
+        1.300000000745058,
+        1.300000000745058,
+        1.5999999977648258,
+        1.1000000014901161,
+        1.9000000022351742
+      ],
+      "synchronized_draw_ms": [
+        608.6999999992549,
+        611.1000000014901,
+        587.3999999985099,
+        537.6000000014901,
+        536.6999999992549,
+        578.6999999992549,
+        653.1000000014901
+      ],
+      "cpu_draw_submission_ms_mean": 1.5714285719607557,
+      "synchronized_draw_ms_mean": 587.6142857143922,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "2048",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-close-mobile.png",
+        "sha256": "a81880c9e241edf68e9ffd7ce0e2b4915f2fb6bb04467399b7ba2214fce93748",
+        "byte_length": 187659
+      }
+    },
+    {
+      "id": "soil-tile-before",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -12.001,
+        "z": 7.15,
+        "height": 0.32,
+        "heading": 0.6812982252878471,
+        "pitch": -0.5611600426463929,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        0.6999999992549419,
+        0.8999999985098839,
+        0.6999999992549419,
+        1.199999999254942,
+        0.9000000022351742,
+        0.8999999985098839,
+        0.8000000007450581
+      ],
+      "synchronized_draw_ms": [
+        622,
+        577.3999999985099,
+        575.8000000007451,
+        577.1000000014901,
+        590.1000000014901,
+        599.6999999992549,
+        594
+      ],
+      "cpu_draw_submission_ms_mean": 0.8714285711092609,
+      "synchronized_draw_ms_mean": 590.8714285716414,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-tile-before.png",
+        "sha256": "e15892b2cdbbf2087abfa0db5eff76a1926d511e8b8dcb29dc261a596373cec3",
+        "byte_length": 713534
+      }
+    },
+    {
+      "id": "soil-tile-after",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.999,
+        "z": 7.15,
+        "height": 0.32,
+        "heading": 0.68129822528785,
+        "pitch": -0.5611374720734221,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        2.600000001490116,
+        0.8000000007450581,
+        2.600000001490116,
+        0.8999999985098839,
+        1,
+        0.8000000007450581,
+        1
+      ],
+      "synchronized_draw_ms": [
+        572.6999999992549,
+        642.1999999992549,
+        581.9000000022352,
+        586.3999999985099,
+        576.3000000007451,
+        603.1000000014901,
+        563
+      ],
+      "cpu_draw_submission_ms_mean": 1.3857142861400331,
+      "synchronized_draw_ms_mean": 589.3714285716414,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-tile-after.png",
+        "sha256": "1eddf92521ba36bc05409719499591b1109df9abb1af0429fa454b56b319de6f",
+        "byte_length": 713680
+      }
+    },
+    {
+      "id": "soil-motion-00",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.78,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.531113807760852,
+        "zoom": 1
+      },
+      "motion_frame": 0,
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.0999999977648258,
+        0.8000000007450581,
+        1,
+        1,
+        0.8000000007450581,
+        1.199999999254942,
+        0.8000000007450581
+      ],
+      "synchronized_draw_ms": [
+        621.5999999977648,
+        631.8999999985099,
+        601,
+        609.6999999992549,
+        601.1000000014901,
+        610.5,
+        632.8000000007451
+      ],
+      "cpu_draw_submission_ms_mean": 0.9571428570364203,
+      "synchronized_draw_ms_mean": 615.5142857139664,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-motion-00.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      }
+    },
+    {
+      "id": "soil-motion-04",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.76,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.5311138077608522,
+        "zoom": 1
+      },
+      "motion_frame": 4,
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.300000000745058,
+        1.1000000014901161,
+        0.7999999970197678,
+        2,
+        2.600000001490116,
+        0.8999999985098839,
+        2
+      ],
+      "synchronized_draw_ms": [
+        713.1000000014901,
+        661.1000000014901,
+        704.8999999985099,
+        637,
+        597.5,
+        732.6999999992549,
+        597.6999999992549
+      ],
+      "cpu_draw_submission_ms_mean": 1.5285714284649916,
+      "synchronized_draw_ms_mean": 663.4285714285714,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-motion-04.png",
+        "sha256": "c1fb6ea314d86b41fb78fdfa740d1bbab8f10141080d5f23641e3ca73933d700",
+        "byte_length": 765391
+      }
+    },
+    {
+      "id": "soil-motion-08",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.74,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.5311138077608522,
+        "zoom": 1
+      },
+      "motion_frame": 8,
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.199999999254942,
+        1.1000000014901161,
+        1.6000000014901161,
+        0.8999999985098839,
+        1.199999999254942,
+        1.5999999977648258,
+        0.9000000022351742
+      ],
+      "synchronized_draw_ms": [
+        633.1999999992549,
+        654.8000000007451,
+        603.8000000007451,
+        602.8000000007451,
+        612,
+        576.8999999985099,
+        607
+      ],
+      "cpu_draw_submission_ms_mean": 1.2142857142857142,
+      "synchronized_draw_ms_mean": 612.9285714285714,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-motion-08.png",
+        "sha256": "9982051dd1ec670a4aced69672a880c5591a46ab078dec8e28610848054bcba3",
+        "byte_length": 767304
+      }
+    },
+    {
+      "id": "soil-motion-return",
+      "width": 1280,
+      "height": 800,
+      "camera": {
+        "x": -11.78,
+        "z": 6.94,
+        "height": 0.13,
+        "heading": 0.682316554874744,
+        "pitch": -0.531113807760852,
+        "zoom": 1
+      },
+      "simulation_utc": "1969-07-21T18:00:00Z",
+      "illumination": {
+        "sun_direction": [
+          0.928588612610606,
+          0.37067255870561977,
+          -0.018028942080420773
+        ],
+        "earth_direction": [
+          -0.5152745030758786,
+          0.8560023917822501,
+          -0.04185799497077941
+        ],
+        "sunlight": 0.9695146980670605,
+        "earthlight": 0.00004103070782610208,
+        "refracted": 0
+      },
+      "exposure": {
+        "adaptation_seconds": 120,
+        "target_gain": 1.0266280822425682,
+        "tone_mapping": "Three.js default NoToneMapping",
+        "tone_mapping_exposure": 1
+      },
+      "camera_projection": {
+        "vertical_fov_degrees": 51,
+        "effective_vertical_fov_degrees": 51,
+        "near_m": 0.075,
+        "far_m": 16000
+      },
+      "coarse_pointer": false,
+      "timing_completion": "one RGBA pixel readback",
+      "cpu_draw_submission_ms": [
+        1.199999999254942,
+        1.300000000745058,
+        0.8999999985098839,
+        1.4000000022351742,
+        0.8000000007450581,
+        0.8000000007450581,
+        1.699999999254942
+      ],
+      "synchronized_draw_ms": [
+        664.3000000007451,
+        637.8000000007451,
+        859.7999999970198,
+        644,
+        585.8000000007451,
+        686.4000000022352,
+        742.8000000007451
+      ],
+      "cpu_draw_submission_ms_mean": 1.157142857355731,
+      "synchronized_draw_ms_mean": 688.7000000003193,
+      "dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "screenshot": {
+        "file": "soil-motion-return.png",
+        "sha256": "5cf02b480f0bff82970188b673664fa8178b9ae049c013ca05cd645ef7ae5f27",
+        "byte_length": 763356
+      }
+    }
+  ]
+}

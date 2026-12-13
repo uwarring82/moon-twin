@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "723339b1f79f4e6021068d1994d0078329a88659eb205e4f7cf9a564f1511d77"
+      "sha256": "ab1b716ca34b37428c027f6496d5efc6fee19618589e84db1f5294a69b1743b7"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "5abe7a42a6dac0818cc2ad68b6b0ae491f250568aae836fabb573aa7dfd5066a"
+      "sha256": "f20b388cb109c3ebf993aec6d03ae8efe6b6325fb00a85c6eab291a4104f0b3d"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2142,6 +2142,69 @@
           ]
         },
         {
+          "title": "Surface detail v3 · illustrative relief and embedded fragments",
+          "paragraphs": [
+            "Four world-anchored, rotated noise bands supply shading slopes at cell intervals 0.18/0.047/0.011/0.0024 m, with virtual height coefficients 0.0015/0.0011/0.00022/0.000045 m and rotations 0.43/1.17/2.41/0.86 rad. These coefficients describe an illustrative normal field, not measured microtopography or mesh displacement. Each signed-noise profile is 0.65n + 0.35n²; the analytic slopes follow scene illumination. A dimensionless 0.075 coefficient adds modest associated colour variation. Each band fades as the projected ground footprint grows from 0.10 to 0.42 of its cell interval per pixel. The inherited photographic crop, its scale, fine filtering and bump coefficient remain. Terrain and footprint meshes share the new shading, with the existing packing adjustment retained. The surveyed ground, collision surface, mechanical footprint relief and dust mass/transport are unchanged. Versioned parameters and units · Production noise and gradients · Actual WebGL gradient, continuity, lighting and filtering checks",
+            "A bounded pool of 3,888 instanced, 20-triangle fragments adds sparse, partly embedded geometry within 3.5 m of the camera: 48 fragments per 1 m² cell in a 9 × 9 moving window. Absolute cell coordinates determine the repeatable population. Nominal pre-shape radii are 1–4.5 mm, with 4% drawn from 4.5–7.5 mm; yaw, irregular geometry and X/Y/Z axis multipliers 0.85–1.35/0.40–0.75/0.80–1.15 vary their shapes. Centres sit below the current ground by 0.30 of their vertical scale, oriented using ground samples ±4 mm away. Linear grey is 0.26–0.41 with relative RGB 1.015/1/0.974 and roughness 1. Fragments shrink into their buried centres over 2.5–3.5 m viewing distance and 1.7–0.7 pixels of projected bounding diameter. They receive scene shadows but do not cast individual shadows: the existing 18 mm normal bias and scene shadow resolution cannot resolve them. Sandbox reseating follows the existing deformed ground without adding fragment collisions or boot-driven clast motion. These densities, shapes, burial, finish and display transitions are illustrative; no mapped inventory or abundance is inferred. Instanced construction · World anchoring, terrain seating and unchanged soil field · Matched walking, close and portrait views",
+            "Greenwood et al., NASA TM X-58077, printed pp. 2–3 (PDF pp. 4–5), describe generally smoother soil with partly buried fragments up to about 1 cm in selected generally undisturbed examples, and disturbed aggregates up to about 2.5 cm. The ALSCC field is 72 × 82.8 mm with about 85 µm resolution. These observations support the distinction between fine matrix and resolved fragments, but do not determine our procedural amplitudes or population. Exact closeup locations are uncertain. The full camera field also does not establish the original transform of the inherited 66 × 53 mm display crop. Open work includes registered microtopography, reflectance calibration, fragment self-shadowing and real-device performance. Primary closeup analysis, pp. 2–3 · Inspected PDF hash and evidence limits"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../data/models/surface-detail-v3.json",
+              "label": "Versioned parameters and units",
+              "path": "data/models/surface-detail-v3.json"
+            },
+            {
+              "href": "../explorer/surface-appearance.mjs",
+              "label": "Production noise and gradients",
+              "path": "explorer/surface-appearance.mjs"
+            },
+            {
+              "href": "../tools/surface_relief_render_checks.mjs",
+              "label": "Actual WebGL gradient, continuity, lighting and filtering checks",
+              "path": "tools/surface_relief_render_checks.mjs"
+            },
+            {
+              "href": "../explorer/surface-clasts.mjs",
+              "label": "Instanced construction",
+              "path": "explorer/surface-clasts.mjs"
+            },
+            {
+              "href": "../tools/check_surface_clasts.mjs",
+              "label": "World anchoring, terrain seating and unchanged soil field",
+              "path": "tools/check_surface_clasts.mjs"
+            },
+            {
+              "href": "visual-fidelity.html#surface-v3",
+              "label": "Matched walking, close and portrait views",
+              "path": "docs/visual-fidelity.html#surface-v3"
+            },
+            {
+              "href": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
+              "label": "Primary closeup analysis, pp. 2–3"
+            },
+            {
+              "href": "../data/models/surface-detail-v3.json",
+              "label": "Inspected PDF hash and evidence limits",
+              "path": "data/models/surface-detail-v3.json"
+            }
+          ],
+          "id": "optics:ad88196fb57d",
+          "source_ids": [
+            "url-33c4875aa74627ced84b"
+          ],
+          "repository_links": [
+            "data/models/surface-detail-v3.json",
+            "explorer/surface-appearance.mjs",
+            "tools/surface_relief_render_checks.mjs",
+            "explorer/surface-clasts.mjs",
+            "tools/check_surface_clasts.mjs",
+            "docs/visual-fidelity.html#surface-v3",
+            "data/models/surface-detail-v3.json"
+          ]
+        },
+        {
           "title": "Fine regolith · sample evidence and unresolved detail",
           "paragraphs": [
             "The sample-10084 compendium reports a phi-scale mean converted to 51 µm and approximately 14% by mass below 10 µm for its sieved submillimetre material, drawing on Basu, Wentworth and McKay. Different sample preparation methods gave different distributions. This constrains the interpretation of fine soil; it does not determine every scene pixel, boulder or dust packet. Unresolved fines contribute to a rough, matte material rather than enlarged visible grains. The crop brightness is reused for bump, not measured as a height map. The seeded rock recipe uses r = 0.004 + 0.11u⁵ m within the near square extending ±33 m on each axis (66 m per side) and r = 0.008 + 0.30u⁵ m elsewhere, for uniform u. Axis multipliers span 1–1.8, 0.35–0.75 and 1, with centres buried 0.25r. Rock brightness spans 0.30–0.48 with relative RGB factors 1, 0.986 and 0.964; the rock bumpScale coefficient is 0.0006, again an uncalibrated shading strength. These are illustrative clasts, not an observed rock-size distribution. Footprint loose-grain contrast uses coefficient 0.24 and the same projected-detail fade; the density response remains as recorded above. Open work includes reflectance calibration, resolved grain statistics and registered rock inventories. Sample 10084, pp. 1–2 and fig. 6 · Basu et al., LPSC XXXI, abstract 1306 · Display parameters · Scale and transport regressions"
@@ -2557,6 +2620,45 @@
           "path": "docs/visual-fidelity.html#surface-v2"
         },
         {
+          "href": "../data/models/surface-detail-v3.json",
+          "label": "Versioned parameters and units",
+          "path": "data/models/surface-detail-v3.json"
+        },
+        {
+          "href": "../explorer/surface-appearance.mjs",
+          "label": "Production noise and gradients",
+          "path": "explorer/surface-appearance.mjs"
+        },
+        {
+          "href": "../tools/surface_relief_render_checks.mjs",
+          "label": "Actual WebGL gradient, continuity, lighting and filtering checks",
+          "path": "tools/surface_relief_render_checks.mjs"
+        },
+        {
+          "href": "../explorer/surface-clasts.mjs",
+          "label": "Instanced construction",
+          "path": "explorer/surface-clasts.mjs"
+        },
+        {
+          "href": "../tools/check_surface_clasts.mjs",
+          "label": "World anchoring, terrain seating and unchanged soil field",
+          "path": "tools/check_surface_clasts.mjs"
+        },
+        {
+          "href": "visual-fidelity.html#surface-v3",
+          "label": "Matched walking, close and portrait views",
+          "path": "docs/visual-fidelity.html#surface-v3"
+        },
+        {
+          "href": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
+          "label": "Primary closeup analysis, pp. 2–3"
+        },
+        {
+          "href": "../data/models/surface-detail-v3.json",
+          "label": "Inspected PDF hash and evidence limits",
+          "path": "data/models/surface-detail-v3.json"
+        },
+        {
           "href": "https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1",
           "label": "Sample 10084, pp. 1–2 and fig. 6"
         },
@@ -2639,6 +2741,7 @@
         "url-0656584a649d8f09cad2",
         "url-0b512d95befb0ab09876",
         "url-214aa49e1fac8ff8f24a",
+        "url-33c4875aa74627ced84b",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
         "url-76296dcdae5edea42e1c",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Compare two Moon Twin rendering revisions: less repeated soil texture, recessed reflector optics, and the earlier camera and seismometer improvements.">
+  <meta name="description" content="Compare Moon Twin's detailed lunar soil: light-responsive fine relief, sparse embedded fragments, and matched walking, close and portrait views. Earlier artifact comparisons remain available.">
   <title>Surface and artifact detail · Moon Twin</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../site.css">
@@ -26,15 +26,42 @@
   <main id="main" class="reading-page">
     <div class="reading-intro">
       <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Visual reconstruction</p>
-      <p class="kicker">Two appearance revisions · 13 December 2026</p>
+      <p class="kicker">Three appearance revisions · 13 December 2026</p>
       <h1>A finer surface, better defined instruments</h1>
       <p class="lede">Fine lunar soil should read as a textured, powdery surface. Apollo equipment should have the recognizable forms supported by its engineering records.</p>
-      <p>The second pass reduces repeated soil-texture patterns and gives the laser reflector separate open mouths and recessed optics. Each before/after pair matches the camera, simulation UTC, illumination, viewport and exposure settings. Low-Sun views use 21 July 1969 at 18:00 UTC; higher-Sun views use 25 July at 18:00 UTC. These are unmodified renderer captures, not lunar photographs or an independent accuracy test. The first pass is retained below.</p>
+      <p>The latest pass makes the soil visibly richer at walking height and close range: shallow irregularities respond to the light, with sparse small fragments embedded in a finer matrix. Each before/after pair matches the camera, simulation UTC, illumination, viewport and exposure settings. Low-Sun views use 21 July 1969 at 18:00 UTC; higher-Sun views use 25 July at 18:00 UTC. These are unmodified renderer captures, not lunar photographs or an independent accuracy test. The earlier surface and equipment comparisons remain below.</p>
       <a class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Walk at Tranquility Base <span aria-hidden="true">↗</span></a>
     </div>
     <div class="reading-layout">
-      <nav class="contents" aria-label="Visual chapters"><h2>In this guide</h2><ol><li><a href="#surface-v2">Less repeated soil texture</a></li><li><a href="#reflector-v2">Recessed reflector optics</a></li><li><a href="#movement">Camera movement</a></li><li><a href="#performance">Rendering cost</a></li><li><a href="#soil">First-pass fine soil</a></li><li><a href="#psep">Seismometer</a></li><li><a href="#camera">Television camera</a></li><li><a href="#limits">Evidence and limits</a></li></ol></nav>
+      <nav class="contents" aria-label="Visual chapters"><h2>In this guide</h2><ol><li><a href="#surface-v3">Latest: detailed lunar soil</a></li><li><a href="#surface-v2">Earlier texture blending</a></li><li><a href="#reflector-v2">Recessed reflector optics</a></li><li><a href="#movement">Second-pass camera movement</a></li><li><a href="#performance">Second-pass rendering cost</a></li><li><a href="#soil">First-pass fine soil</a></li><li><a href="#psep">Seismometer</a></li><li><a href="#camera">Television camera</a></li><li><a href="#limits">Evidence and limits</a></li></ol></nav>
       <div class="chapters">
+        <section class="chapter" id="surface-v3">
+          <h2>Latest: detail at walking height and close range</h2>
+          <p>The second pass left the ground almost featureless from a normal 1.65 m eye height. The third pass adds several scales of light-responsive surface shading and small, partly buried fragments. The fine photographic texture retains its adopted scale; individual dust grains are not enlarged to fill the screen.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-soil/before/ground-eye.png"><img src="visuals/2026-12-13-soil/before/ground-eye.png" width="1280" height="800" alt="Before: nearly featureless soil viewed from a walking height of 1.65 metres." loading="lazy"></a><figcaption><strong>Before.</strong> The already merged second-pass material at walking height.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-soil/after/ground-eye.png"><img src="visuals/2026-12-13-soil/after/ground-eye.png" width="1280" height="800" alt="After: irregular fine relief and sparse embedded fragments at the same walking height and illumination." loading="lazy"></a><figcaption><strong>Detailed soil.</strong> Readable local slopes and sparse fragments in the same scene.</figcaption></figure>
+          </div>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13-soil/before/soil-macro.png"><img src="visuals/2026-12-13-soil/before/soil-macro.png" width="1280" height="800" alt="Before: fine photographic texture at a 13 centimetre camera height." loading="lazy"></a><figcaption><strong>Before, close view.</strong> The fine crop has texture but little resolved structure.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13-soil/after/soil-macro.png"><img src="visuals/2026-12-13-soil/after/soil-macro.png" width="1280" height="800" alt="After: fine matrix, shallow shading relief and irregular embedded fragments at the same 13 centimetre height." loading="lazy"></a><figcaption><strong>Detailed soil, close view.</strong> Four filtered shading scales and actual small fragment geometry.</figcaption></figure>
+          </div>
+          <p><a href="https://ntrs.nasa.gov/citations/19720005716">NASA's analysis of Apollo 11 stereo closeups</a> distinguishes a fine, smoother matrix from partly buried fragments and larger disturbed aggregates. It supports that distinction; the generated locations, density, shape and relief amplitudes remain illustrative. The <a href="../data/models/surface-detail-v3.json">parameter and source record</a> includes the inspected primary PDF's hash and exact pages. No photographic fit or surveyed microscopic reconstruction is claimed.</p>
+          <details class="technical"><summary>Footprints, grazing light and portrait views</summary>
+            <p>The surrounding ground and Sandbox footprints share the same world-coordinate material. Small fragments follow the existing deformed surface; the soil's mechanical imprint, carried mass and deposited dust are unchanged.</p>
+            <div class="visual-pair">
+              <figure><a href="visuals/2026-12-13-soil/before/sandbox-footprint.png"><img src="visuals/2026-12-13-soil/before/sandbox-footprint.png" width="1280" height="800" alt="Before: the original mechanical footprint with the previous surface material." loading="lazy"></a><figcaption><strong>Before.</strong> A deterministic Sandbox footprint.</figcaption></figure>
+              <figure><a href="visuals/2026-12-13-soil/after/sandbox-footprint.png"><img src="visuals/2026-12-13-soil/after/sandbox-footprint.png" width="1280" height="800" alt="After: the same footprint and conserved soil state with the added shared surface detail." loading="lazy"></a><figcaption><strong>Detailed soil.</strong> The same imprint, with coherent surrounding and disturbed material.</figcaption></figure>
+            </div>
+            <p>Additional full-resolution pairs: <a href="visuals/2026-12-13-soil/before/soil-grazing.png">grazing before</a> / <a href="visuals/2026-12-13-soil/after/soil-grazing.png">after</a>; <a href="visuals/2026-12-13-soil/before/soil-high-sun.png">higher Sun before</a> / <a href="visuals/2026-12-13-soil/after/soil-high-sun.png">after</a>; <a href="visuals/2026-12-13-soil/before/soil-mobile.png">portrait walking before</a> / <a href="visuals/2026-12-13-soil/after/soil-mobile.png">after</a>; <a href="visuals/2026-12-13-soil/before/soil-close-mobile.png">portrait close before</a> / <a href="visuals/2026-12-13-soil/after/soil-close-mobile.png">after</a>.</p>
+          </details>
+          <details class="technical"><summary>Stable detail, bounded rendering and limits</summary>
+            <p>Noise and fragments are anchored to ground coordinates. Four normal bands fade according to projected pixel size. A fixed pool contains at most 3,888 fragments, or 77,760 triangles, in one instanced draw; distant views omit that draw. The pool can still refresh its CPU-side placement while flying. Fragments shrink into their buried centres as they become distant or subpixel. They receive scene shadows but do not cast individual shadows at the current shadow-map resolution.</p>
+            <p>The new slopes are shading detail; they do not displace the measured terrain, change its silhouette or create new collision geometry. Fine fragment contact mechanics and calibrated self-shadowing remain unresolved. The <a href="visuals/2026-12-13-soil/manifest.json">15-pair capture record</a> retains camera returns, a two-millimetre crossing of a streaming-cell boundary, raw timing samples and source identities.</p>
+            <p>More detail has a rendering cost. Mean completed static draws in this software-WebGL run were approximately 500 → 926 ms for the desktop walking view, 744 → 778 ms for macro soil, and 410 → 425 ms for the portrait walking view. These seven-sample means include readback and scheduling overhead after warmup, exclude walking-related cell rebuilds and shadow refreshes, and are not real-device frame rates. Actual phone/GPU performance remains to be measured.</p>
+            <p><a href="assumptions.html#surface-detail-v3">Assumptions and verification</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-13-soil-detail.md">Review and reproduction notes</a></p>
+          </details>
+        </section>
         <section class="chapter" id="surface-v2">
           <h2>1. Less repeated texture at close range</h2>
           <p>At a camera height of 13 cm, the starting material shows faint repeated bands from its mirrored photographic crop. The new material blends four translated samples of the fine crop at fixed ground coordinates. The broader aggregate layer retains its original sampling. The change is deliberately subtle: features keep their adopted 66 × 53 mm scale and fade toward a smooth material when unresolved. No grains are enlarged and no new surface geometry is added.</p>

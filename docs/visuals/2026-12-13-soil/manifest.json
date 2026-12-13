@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-12-13",
+  "scope": "Matched production-renderer comparisons of illustrative lunar soil detail. Not observational accuracy or real-device performance.",
+  "captures": {
+    "before": {
+      "path": "before/capture.json",
+      "sha256": "a7bcc79a001bab1606415d85b84d68dc7cfcdda5da86c95de0184eb6e40edb64",
+      "source_commit": "97516eecb3ff67b8bc360b949af0e7eab585da8c",
+      "source_tree": "1fe13c102e15fceba2abe8885c6790259bd1736a",
+      "harness_commit": "0b9b9f301819ae7fe49816aa2c605751f10deb73"
+    },
+    "after": {
+      "path": "after/capture.json",
+      "sha256": "b3596f761d58409300a29db1eec0af1f5a6927f50bf6400d03c4c3db1744589f",
+      "source_commit": "0b9b9f301819ae7fe49816aa2c605751f10deb73",
+      "source_tree": "1bf547373f05c7c94cd7bfab1826da6114516ac2",
+      "harness_commit": "0b9b9f301819ae7fe49816aa2c605751f10deb73"
+    }
+  },
+  "matching": [
+    "camera",
+    "simulation_utc",
+    "illumination",
+    "exposure",
+    "camera_projection",
+    "width",
+    "height",
+    "coarse_pointer",
+    "device_scale_factor"
+  ],
+  "capture_count_per_version": 15,
+  "rendering_cost": {
+    "units": "ms",
+    "completion": "One RGBA pixel readback after each draw",
+    "samples_per_view": 7,
+    "scope": "Warmed static views; includes software rendering, browser scheduling and readback overhead. Excludes cell-window rebuild and shadow-refresh spikes. Not measured walking performance, real GPU frame rate or real-device benchmark.",
+    "selected_views": [
+      {
+        "view": "ground-eye",
+        "before": {
+          "cpu_submission_mean_ms": 1.0571428563977991,
+          "completed_static_draw_with_readback_mean_ms": 500.2714285717479
+        },
+        "after": {
+          "cpu_submission_mean_ms": 2.942857143070017,
+          "completed_static_draw_with_readback_mean_ms": 925.7428571427507
+        }
+      },
+      {
+        "view": "soil-macro",
+        "before": {
+          "cpu_submission_mean_ms": 2.4571428575686047,
+          "completed_static_draw_with_readback_mean_ms": 744.0999999998936
+        },
+        "after": {
+          "cpu_submission_mean_ms": 1.4285714285714286,
+          "completed_static_draw_with_readback_mean_ms": 777.7999999996807
+        }
+      },
+      {
+        "view": "soil-mobile",
+        "before": {
+          "cpu_submission_mean_ms": 1.7428571422185217,
+          "completed_static_draw_with_readback_mean_ms": 409.6857142858207
+        },
+        "after": {
+          "cpu_submission_mean_ms": 1.6428571423249585,
+          "completed_static_draw_with_readback_mean_ms": 424.6714285713221
+        }
+      },
+      {
+        "view": "soil-close-mobile",
+        "before": {
+          "cpu_submission_mean_ms": 1.5714285719607557,
+          "completed_static_draw_with_readback_mean_ms": 587.6142857143922
+        },
+        "after": {
+          "cpu_submission_mean_ms": 1.8714285711092609,
+          "completed_static_draw_with_readback_mean_ms": 688.2571428572493
+        }
+      },
+      {
+        "view": "eagle-overview",
+        "before": {
+          "cpu_submission_mean_ms": 2.5857142859271596,
+          "completed_static_draw_with_readback_mean_ms": 1181.61428571386
+        },
+        "after": {
+          "cpu_submission_mean_ms": 2.28571428624647,
+          "completed_static_draw_with_readback_mean_ms": 1185.728571428252
+        }
+      }
+    ]
+  },
+  "verification": "tools/check_soil_visuals.mjs",
+  "limitations": [
+    "Normal relief does not alter terrain geometry, silhouettes or contact.",
+    "Fragment abundance and locations are illustrative; no measured clast inventory.",
+    "Individual fine fragment cast shadows and contact occlusion are not resolved.",
+    "Static matched comparisons do not quantify temporal perceptual quality or actual-device performance."
+  ]
+}

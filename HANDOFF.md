@@ -2,6 +2,23 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Detailed lunar soil
+
+The [soil-detail handoff](docs/handoffs/2026-12-13-soil-detail.md) records
+`feat/detailed-lunar-soil`, starting at merged main `97516ee`, with rendering
+checkpoint `0b9b9f3`. The [latest visual comparison](docs/visual-fidelity.html#surface-v3)
+shows the new walking-height and close detail: four filtered shading scales
+and sparse, partly embedded small fragments. Their positions remain fixed in
+world coordinates, with bounded instancing and pixel/distance filtering.
+The [model record](data/models/surface-detail-v3.json) separates primary closeup
+evidence from illustrative amplitudes, abundance and finish. Survey heights,
+soil mechanics, dust mass and artifact geometry/history remain unchanged.
+The dated handoff identifies the exact captured source; final review, CI and
+publication receipts belong to the PR for that branch. Publication integration
+includes PR #23's artifact inspection from `16609b8`, preserving both histories;
+`02f212b` records the combined source before refreshing generated provenance.
+The dated handoff maps reviewed local commits to tree-identical published commits.
+
 ## Direct artifact inspection
 
 The explorer now offers six isolated, rotatable reference views: the Hasselblad
