@@ -10,6 +10,7 @@ import {fitPlanarHomography,projectPlanarPoint,evaluatePlanarLandmarks} from '..
 import {extractProductionLrrrLayout,extractLrrrLayoutFromModel} from '../benchmarks/photographic-layout.mjs';
 import {runPhotographicCase,jpegDimensions} from '../benchmarks/photographic-case.mjs';
 import {run} from '../benchmarks/run.mjs';
+import {reproduceFrozenPhotographic,reflectorFingerprint,requirePreservedPhotographicInputs} from './reproduce_frozen_photographic.mjs';
 
 const truth=[[1800,120,800],[100,1300,500],[.25,-.1,1]];
 const corners=[[0,0],[1,0],[1,1],[0,1]];
@@ -263,8 +264,10 @@ test('declared unusable corners remain missing and optional annotation roles can
   }
 });
 
-test('frozen real-image case executes through the suite with source identity and honest coverage',()=>{
-  const suite=run({caseIds:['B008']}),report=suite.cases[0];
+test('frozen real-image case replays its original constructor with source identity and honest coverage',async()=>{
+  const {suite,provenance}=await reproduceFrozenPhotographic(),report=suite.cases[0];
+  assert.equal(provenance.live_reflector_correspondence.length,2);
+  assert(provenance.live_reflector_correspondence.every(row=>row.apertures===100));
   assert.equal(suite.comparison_kind,'observational_planar_diagnostic');assert.equal(suite.status,'indeterminate');
   assert.equal(suite.coverage.photographic_frames,1);assert.equal(suite.coverage.photographic_check_features,16);
   assert.equal(suite.coverage.photographic_measured_features,12);
@@ -289,8 +292,8 @@ test('frozen real-image case executes through the suite with source identity and
   assert.equal(report.annotations.protocol_checkpoint.revision,report.protocol_revision);
 });
 
-test('default suite keeps photographic diagnostics distinct from computed model comparisons',()=>{
-  const suite=run();
+test('archived default suite keeps photographic diagnostics distinct from computed model comparisons',async()=>{
+  const {suite}=await reproduceFrozenPhotographic({caseIds:['B001','B002','B008']});
   assert.deepEqual(suite.cases.map(row=>row.case_id),['B001','B002','B008']);
   assert.equal(suite.comparison_kind,'mixed_diagnostics');
   assert.equal(suite.observational_validation,'conditional_same_image_diagnostic_accuracy_indeterminate');
@@ -304,4 +307,29 @@ test('default suite keeps photographic diagnostics distinct from computed model 
   assert.equal(suite.coverage.photographic_measured_features,photo.checks.measured_count);
   assert.equal(suite.production_model.parameters_changed,false);
   assert(suite.references.some(row=>row.kind==='observational_planar_diagnostic'&&row.source_image_id===photo.source_image_id));
+});
+
+test('live B008 integrity gate still rejects changed whole-file production containers',()=>{
+  assert.throws(()=>run({caseIds:['B008']}),/SHA-256 mismatch: explorer\/equipment.mjs/);
+});
+
+test('reflector fingerprint detects support, instance and material changes outside a planar layout',()=>{
+  for(const alter of [model=>{model.getObjectByName('lrrr-support').position.x+=.001;},
+    model=>{model.getObjectByName('lrrr-corner-cubes').instanceMatrix.array[12]+=.001;},
+    model=>{model.getObjectByName('lrrr-panel').material.roughness=.123;}]) {
+    const model=createEquipmentModel(modelSpec),before=reflectorFingerprint(model);
+    alter(model);assert.notEqual(reflectorFingerprint(model).sha256,before.sha256);
+  }
+});
+
+test('archived photographic replay rejects changed evidence and preserves explicit container exceptions',()=>{
+  const root=mkdtempSync(join(tmpdir(),'moon-archived-photo-integrity-'));
+  try {
+    const expected=Buffer.from('fictional original annotation\n'),path='annotation.json';
+    writeFileSync(join(root,path),expected);
+    const records=new Map([[path,expected],['explorer/equipment.mjs',Buffer.from('fictional original constructor')]]);
+    requirePreservedPhotographicInputs(root,records);
+    writeFileSync(join(root,path),Buffer.from('fictional changed annotation\n'));
+    assert.throws(()=>requirePreservedPhotographicInputs(root,records),/Frozen photographic input changed/);
+  } finally {rmSync(root,{recursive:true,force:true});}
 });

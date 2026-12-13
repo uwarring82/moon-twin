@@ -120,7 +120,8 @@ python3 -B tools/build_knowledge.py --check
 python3 -B tools/check_knowledge.py
 python3 -B tools/check_knowledge_query.py
 python3 -B tools/check_retrieval_evaluation.py
-python3 -B tools/evaluate_retrieval.py --check
+python3 -B tools/check_frozen_retrieval.py
+python3 -B tools/reproduce_frozen_retrieval.py
 python3 -B tools/check.py
 python3 -B tools/check_observations.py
 python3 -B tools/check_metadata.py

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Compare Moon Twin's finer lunar surface and source-based Apollo 11 camera and seismometer revisions at matching viewpoints.">
+  <title>Surface and artifact detail · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="describedby" type="application/ld+json" href="../ro-crate-metadata.json">
+  <style>
+    .visual-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.2rem 0 1.8rem; }
+    .visual-pair figure { margin:0; min-width:0; }
+    .visual-pair img { width:100%; height:auto; display:block; border-radius:.4rem; background:#141414; }
+    .visual-pair figcaption { font-size:.86rem; line-height:1.5; margin-top:.5rem; }
+    @media(max-width:700px) { .visual-pair { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="apollo11.html">Apollo 11</a><a href="apollo11-equipment.html">Equipment</a><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="breadcrumb"><a href="apollo11.html">Apollo 11</a> / Visual reconstruction</p>
+      <p class="kicker">Appearance revision · 13 December 2026</p>
+      <h1>A finer surface, better defined instruments</h1>
+      <p class="lede">Fine lunar soil should read as a textured, powdery surface. Apollo equipment should have the recognizable forms supported by its engineering records.</p>
+      <p>This revision reduces exaggerated surface relief and improves the television camera and passive seismic package. The comparisons below use matching viewpoints, illumination and simulated time: 21 July 1969 at 18:00 UTC. They compare two renderings; they are not photographs of the Moon or an independent accuracy test.</p>
+      <a class="launch" href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Walk at Tranquility Base <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="reading-layout">
+      <nav class="contents" aria-label="Visual chapters"><h2>In this guide</h2><ol><li><a href="#soil">Fine soil</a></li><li><a href="#psep">Seismometer</a></li><li><a href="#camera">Television camera</a></li><li><a href="#limits">Evidence and limits</a></li></ol></nav>
+      <div class="chapters">
+        <section class="chapter" id="soil">
+          <h2>1. Fine soil at walking scale</h2>
+          <p>Colour and shallow surface relief now use the same adopted physical texture scale. Coarse mottling is quieter, small rocks are less prominent, and fine detail fades as it becomes too small for a screen pixel. Footprints share the surrounding ground material. In Sandbox, smaller visible dust markers retain the existing ballistic motion and transported mass.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13/ground-before.png"><img src="visuals/2026-12-13/ground-before.png" width="1280" height="800" alt="Previous low view of the simulated ground, with broad coarse relief and a prominent nearby clast." loading="lazy"></a><figcaption><strong>Previous renderer.</strong> Coarse relief and contrast amplify the texture.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13/ground-after.png"><img src="visuals/2026-12-13/ground-after.png" width="1280" height="800" alt="Revised low view of the same simulated ground, showing subtle fine texture and a smaller embedded clast." loading="lazy"></a><figcaption><strong>Revised renderer.</strong> Shallow relief and smaller illustrative clasts give a finer appearance.</figcaption></figure>
+          </div>
+          <p>The <a href="https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1">sample 10084 compendium</a> and <a href="https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf">Basu, Wentworth and McKay’s analysis</a> describe fine material, including a reported phi-scale mean equivalent to 51 µm for the sieved submillimetre sample. That sample does not prescribe every particle or rock at the landing site. The display texture cannot resolve its smallest grains.</p>
+        </section>
+        <section class="chapter" id="psep">
+          <h2>2. The passive seismic package</h2>
+          <p>The revised package has the covered sensor and connected thermal brim described in the EASEP manual. Its antenna is a white tube enclosing the supported helix, with a circular ground plane and skirt. Each solar wing has three panel bays, with cell detail on its outward face and a metallic backing.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13/psep-before.png"><img src="visuals/2026-12-13/psep-before.png" width="1280" height="800" alt="Previous simulated seismic package with a bare sensor cylinder and four-spoke antenna." loading="lazy"></a><figcaption><strong>Previous model.</strong> Simplified exposed sensor and four-spoke antenna.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13/psep-after.png"><img src="visuals/2026-12-13/psep-after.png" width="1280" height="800" alt="Revised simulated seismic package with a thermal shroud, continuous draped brim, white tubular antenna and three-panel solar wings." loading="lazy"></a><figcaption><strong>Revised model.</strong> Source-supported component forms, with approximate deployment and surface materials.</figcaption></figure>
+          </div>
+          <p><a href="https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full">EASEP-MT-01, 25 April 1969</a> supplies separate nominal envelopes for the central station, sensor including shroud, and antenna. The solar-wing outlines still use the published photogrammetric reconstruction. Mounting datums, blanket folds, the final antenna attitude and fine surface finish remain approximate.</p>
+          <p><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;feature=psep">Visit the seismometer</a></p>
+        </section>
+        <section class="chapter" id="camera">
+          <h2>3. The Westinghouse television camera</h2>
+          <p>The housing now follows the tapered outline in the original camera manual. A white top, reflective sides, compact stepped lens, rear strap and underside cable grip make its form more specific to the lunar television system. The tripod remains a declared approximation.</p>
+          <div class="visual-pair">
+            <figure><a href="visuals/2026-12-13/tv-before.png"><img src="visuals/2026-12-13/tv-before.png" width="1280" height="800" alt="Previous simulated television camera with a rectangular body and oversized cylindrical lens." loading="lazy"></a><figcaption><strong>Previous model.</strong> Rectangular housing and illustrative lens.</figcaption></figure>
+            <figure><a href="visuals/2026-12-13/tv-after.png"><img src="visuals/2026-12-13/tv-after.png" width="1280" height="800" alt="Revised simulated television camera with a tapered silver housing, white top and compact lens." loading="lazy"></a><figcaption><strong>Revised model.</strong> Dimensioned camera-family outline and source-described components.</figcaption></figure>
+          </div>
+          <p><a href="https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15">Westinghouse figures 2-2 and 2-7</a> constrain the body and lunar-day lens family. Camera part-family identity is supported by the mission inventory. Equivalence of the manual’s lens revision and the flown lens remains unresolved, so the lens dimensions are a qualified analogue.</p>
+          <p><a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z&amp;feature=tv-camera">Visit the camera</a></p>
+        </section>
+        <section class="chapter" id="limits">
+          <h2>4. What the additional detail establishes</h2>
+          <p>The changes improve source correspondence and visual scale. They do not establish a calibrated lunar reflectance model, surveyed object poses or present-day material condition. Historical visibility and the time-dependent Sun and Earth geometry retain their existing rules.</p>
+          <p>Eagle’s NASA-derived geometry, the flag and the laser reflector remain unchanged. The reflector’s unresolved physical boundaries and original photographic diagnostic are preserved; visual detail elsewhere cannot settle those measurements.</p>
+          <details class="technical"><summary>Parameters, verification and reproducible comparisons</summary>
+            <p>The <a href="assumptions.html#optics">assumptions register</a> records texture scale, bump shading strength, filtering, illustrative rock population and dust markers. The <a href="../data/models/apollo11-equipment/manifest.json">equipment manifest</a> separates design dimensions, camera-family analogues and display choices. The <a href="visuals/2026-12-13/manifest.json">comparison record</a> identifies the views, source bytes and images.</p>
+            <p>Software checks exercise actual constructed dimensions, surface continuity, conserved dust transport, historical visibility and the rendered desktop/mobile routes. The original photographic comparison is replayed with its original source files, while a separate check compares every live reflector mesh and all 100 aperture centres with that baseline. This is software correspondence, not new photographic validation.</p>
+            <p><a href="https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-lrrr-parameter-audit.md">Reflector parameter audit</a> · <a href="apollo11-photographic.html">Original photographic diagnostic</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs">Comparison capture tool</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/handoffs/2026-12-13-visual-fidelity.md">Review and reproduction notes</a></p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>Moon Twin</span><a href="apollo11-equipment.html">Equipment and history</a><a href="assumptions.html">Assumptions</a><a href="reuse.html">Sources and reuse</a></footer>
+</body>
+</html>

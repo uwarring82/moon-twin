@@ -1,0 +1,156 @@
+// Reproducible visual review frames from the production terrain, renderer and
+// historical resolver. These visitor cameras are not reconstructed Apollo
+// photographic stations and the frames do not establish physical accuracy.
+// Usage: node tools/capture_visuals.mjs LOOPBACK_SITE_URL OUTPUT_DIRECTORY [SHOT_IDS]
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+
+const [address,outputDirectory,onlyShots]=process.argv.slice(2);
+assert(address&&outputDirectory,'Usage: node tools/capture_visuals.mjs LOOPBACK_SITE_URL OUTPUT_DIRECTORY [COMMA_SEPARATED_SHOT_IDS]');
+const base=new URL(address.endsWith('/')?address:address+'/');
+assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'Serve the reviewed checkout over loopback');
+const output=resolve(outputDirectory),profile=await mkdtemp(join(tmpdir(),'moon-visual-'));
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const startedAt=new Date().toISOString();
+const harness={path:'tools/capture_visuals.mjs',sha256:digest(await readFile(new URL(import.meta.url)))};
+await mkdir(output,{recursive:true});
+const chrome=spawn(process.env.CHROME_BIN||'chromium',[
+  '--headless','--no-first-run','--disable-sync','--disable-extensions',
+  '--disable-background-networking','--remote-debugging-port=0',
+  '--remote-debugging-address=127.0.0.1','--user-data-dir='+profile,
+  ...(process.platform==='darwin'?['--use-angle=metal']:['--use-angle=swiftshader','--enable-unsafe-swiftshader']),
+  'about:blank'],{stdio:'ignore'});
+let socket,counter=0,fatal;
+const pending=new Map(),errors=[],sourceRequests=new Map();
+chrome.on('error',error=>{fatal=error;});
+async function until(get,description,limit=60000) {
+  const end=Date.now()+limit;
+  while(Date.now()<end) {
+    if(fatal) throw fatal;
+    if(chrome.exitCode!==null) throw Error('Chromium exited '+chrome.exitCode);
+    const result=await get(); if(result)return result;
+    await delay(100);
+  }
+  throw Error('Timed out: '+description);
+}
+function command(method,params={}) {
+  const id=++counter;
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'));},90000);
+    pending.set(id,message=>{clearTimeout(timer);message.error?reject(Error(message.error.message)):resolve(message.result);});
+    socket.send(JSON.stringify({id,method,params}));
+  });
+}
+async function run(expression) {
+  const reply=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(reply.exceptionDetails) throw Error(reply.exceptionDetails.exception?.description||reply.exceptionDetails.text);
+  return reply.result.value;
+}
+const utc='1969-07-21T18:00:00Z';
+const shots=[
+  {id:'eagle-overview',width:1280,height:800,camera:[-12.4,7.2,1.65,.7,-.5,1.9]},
+  {id:'ground-eye',width:1280,height:800,camera:[-11.65,6.78,1.65,-11.15,5.75,0]},
+  {id:'ground-close',width:1280,height:800,camera:[-11.95,7.15,.32,-11.65,6.78,0]},
+  {id:'psep',width:1280,height:800,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
+  {id:'psep-sunlit',width:1280,height:800,camera:[3.275,30.823,1.3,.675,28.123,.60]},
+  {id:'tv-camera',width:1280,height:800,camera:[-14.426,-17.1,1.45,-15.826,-19,1.07],zoom:1.6},
+  {id:'tv-camera-side',width:1280,height:800,camera:[-13.426,-19.9,1.45,-15.826,-19,1.07],zoom:1.6},
+  {id:'reflector',width:1280,height:800,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8},
+  {id:'sandbox-footprint',width:1280,height:800,camera:[-11.95,7.15,.55,-11.65,6.78,0],experiment:true},
+  {id:'eagle-mobile',width:390,height:844,camera:[-12.4,7.2,1.65,.7,-.5,1.9]},
+  {id:'psep-mobile',width:390,height:844,camera:[-1.925,30.823,1.3,.675,28.123,.60]},
+];
+const selected=onlyShots?onlyShots.split(','):shots.map(shot=>shot.id);
+assert(selected.length&&new Set(selected).size===selected.length&&selected.every(id=>shots.some(shot=>shot.id===id)),'Unknown or duplicate shot ID');
+try {
+  const port=await until(async()=>{try{return(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];}catch(error){if(error.code!=='ENOENT')throw error;}},'debug port');
+  const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+  socket=new WebSocket(pages.find(page=>page.type==='page').webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
+  socket.onmessage=({data})=>{
+    const message=JSON.parse(data),waiter=pending.get(message.id);
+    if(waiter){pending.delete(message.id);waiter(message);}
+    if(message.method==='Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description||message.params.exceptionDetails.text);
+    if(message.method==='Runtime.consoleAPICalled'&&message.params.type==='error') errors.push(message.params.args.map(a=>a.value||a.description).join(' '));
+    if(message.method==='Network.responseReceived'&&message.params.response.url.startsWith(base.href)) {
+      const {response,requestId}=message.params;
+      if(response.status>=400) errors.push(response.status+' '+response.url);
+      else {
+        const path=response.url.slice(base.href.length).split('?')[0];
+        if(/\.(?:mjs|js|json)$/.test(path)||path.startsWith('explorer/assets/')||path.startsWith('data/terrain/'))
+          sourceRequests.set(response.url,{requestId,status:response.status});
+      }
+    }
+  };
+  await Promise.all(['Page.enable','Runtime.enable','Network.enable'].map(method=>command(method)));
+  const chromium=await command('Browser.getVersion');
+  await command('Page.navigate',{url:new URL('index.html',base).href});
+  await until(()=>run(`document.readyState==='complete'&&location.href===${JSON.stringify(new URL('index.html',base).href)}`),'document');
+  const setup=await run(`(async()=>{
+    document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="capture"></canvas></body>';
+    const base=${JSON.stringify(base.href)};
+    const [{loadTerrain},{makeScene},{skyAt},{artifactStateAt},registry,manifest]=await Promise.all([
+      import(base+'explorer/terrain.js'),import(base+'explorer/scene.js'),import(base+'explorer/ephemeris.mjs'),import(base+'explorer/history.mjs'),
+      fetch(base+'data/missions/artifacts.json').then(r=>r.json()),fetch(base+'data/models/apollo11-equipment/manifest.json').then(r=>r.json())]);
+    const started=performance.now(),terrain=await loadTerrain(),canvas=document.querySelector('canvas');
+    const world=await makeScene(canvas,terrain,{artifactRegistry:registry,equipmentManifest:manifest});
+    const sky=skyAt(new Date(${JSON.stringify(utc)}));
+    world.setArtifactStates(artifactStateAt(Date.parse(${JSON.stringify(utc)}),registry));
+    world.setEvidence({experiment:false,orbitalImagery:false});world.adapt(sky,120);
+    window.visualReview={terrain,world,sky,canvas,marked:false};
+    const gl=canvas.getContext('webgl2'),debug=gl.getExtension('WEBGL_debug_renderer_info');
+    return{load_ms:performance.now()-started,webgl_vendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):null,webgl_renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null};
+  })()`);
+  const results=[];
+  for(const shot of shots.filter(shot=>selected.includes(shot.id))) {
+    await command('Emulation.setDeviceMetricsOverride',{width:shot.width,height:shot.height,deviceScaleFactor:1,mobile:shot.width<500});
+    const result=await run(`(()=>{
+      const {terrain,world,sky,canvas}=visualReview,shot=${JSON.stringify(shot)};
+      world.resize(shot.width,shot.height);world.setEvidence({experiment:!!shot.experiment,orbitalImagery:false});
+      if(shot.experiment&&!visualReview.marked){world.tracks.stamp(-11.65,6.78,1.12,1,true);world.tracks.tick(2);visualReview.marked=true;}
+      const [x,z,height,tx,tz,targetHeight]=shot.camera;
+      const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1};
+      for(let i=0;i<3;i++)world.draw(view,sky);
+      const gl=canvas.getContext('webgl2');gl.finish();
+      const start=performance.now();
+      for(let i=0;i<5;i++){world.draw(view,sky);gl.finish();}
+      return{camera:view,cpu_draw_submission_ms_mean:(performance.now()-start)/5,dataset:{...canvas.dataset}};
+    })()`);
+    assert.equal(result.dataset.equipmentAvailability,'ready','all equipment constructors must load');
+    assert.equal(result.dataset.equipmentVisible,'lrrr,psep,tv-camera','post-ascent historical equipment');
+    assert.equal(result.dataset.flagGeometry,'unresolved','post-ascent flag pose must stay unresolved');
+    assert.equal(result.dataset.eagleGeometry,'descent','post-ascent vehicle state');
+    const screenshot=await command('Page.captureScreenshot',{captureBeyondViewport:false});
+    const bytes=Buffer.from(screenshot.data,'base64'),file=shot.id+'.png';
+    await writeFile(join(output,file),bytes);
+    results.push({...shot,...result,screenshot:{file,sha256:digest(bytes),byte_length:bytes.length}});
+    console.log('Captured '+shot.id);
+  }
+  assert.deepEqual(errors,[],'browser errors');
+  // Hash the code, model/data and asset response bodies this browser loaded. Re-fetching a
+  // mutable working tree here could incorrectly associate an earlier frame
+  // with a file written after its module was imported.
+  const sources=[];
+  for(const [url,{requestId,status}] of [...sourceRequests].sort(([a],[b])=>a.localeCompare(b))) {
+    const response=await command('Network.getResponseBody',{requestId});
+    const bytes=Buffer.from(response.body,response.base64Encoded?'base64':'utf8');
+    sources.push({path:url.slice(base.href.length),status,sha256:digest(bytes),byte_length:bytes.length,evidence:'actual browser response body'});
+  }
+  const optional='explorer/surface-appearance.mjs';
+  if(!sources.some(source=>source.path===optional)) {
+    const response=await fetch(new URL(optional,base));
+    assert([200,404].includes(response.status),'unexpected optional-module status');
+    sources.push(response.status===404?{path:optional,status:404,presence:'absent',evidence:'postcapture loopback probe; no browser import'}:
+      {path:optional,status:200,presence:'present but not imported',sha256:digest(Buffer.from(await response.arrayBuffer())),evidence:'postcapture loopback probe; not a loaded module'});
+  }
+  await writeFile(join(output,'capture.json'),JSON.stringify({schema_version:'1.0.0',site:base.href,simulation_utc:utc,capture_started_utc:startedAt,capture_completed_utc:new Date().toISOString(),orbital_imagery:false,device_scale_factor:1,source:'production renderer; fixed visitor cameras, not an observational validation',source_identity_method:'SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim',harness,chromium,timing_scope:'CPU submission of five repeated static frames including WebGL finish; not a measured animation frame rate or real-device performance benchmark',setup,errors,loaded_source_files:sources,shots:results},null,2)+'\n');
+  console.log('Saved '+results.length+' production-renderer frames to '+output);
+} finally {
+  socket?.close();chrome.kill();
+  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200}).catch(()=>{});
+}

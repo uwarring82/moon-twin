@@ -14,8 +14,8 @@
   "coordinate_convention": "Scene X east, Y up, Z south. Model-local Y up; yaw is right-handed around +Y. TV lens points local -Z; reflector normal tilts toward local -Z; panel long axes and flag crossbar use local +X.",
   "source_policy": "Numerical source facts and source links are retained. The renderer creates original simplified geometry; no external mesh, image texture or source figure is copied.",
   "visibility_policy": "Use registry intervals. Hide geometry when surface_present is false or null. Flag mesh requires the explicit standing-before-ascent state; left-behind presence after ascent does not resolve its pose.",
-  "terrain_policy": "Mapped horizontal anchors use existing LM-relative registration. Mesh anchors sample the display terrain. TV/reflector feet and the PSEP blanket conform to that terrain. The rigid PSEP hardware is raised by the minimum nonnegative vertex-clearance correction, preserving source panel dimensions and tilt; its support feet still meet the terrain. This derived display seating is not a surveyed equipment height, attitude, contact surface or covariance.",
-  "appearance_policy": "Colors, roughness, metallic response, small supports, rings, solar-cell grids, flag pattern and folds are schematic visual choices, not calibrated reflectance, engineering detail or physical response.",
+  "terrain_policy": "Mapped horizontal anchors use existing LM-relative registration. Mesh anchors sample the display terrain. TV/reflector feet conform to it. Rigid PSEP hardware is raised by the minimum nonnegative vertex-clearance correction, preserving source panel dimensions and tilt. Its flexible shroud brim covers the raised mounting plate with an illustrative 3 mm seam overlap and drapes continuously toward the terrain; support feet meet ground. This derived display seating is not a surveyed equipment height, attitude, contact surface or covariance.",
+  "appearance_policy": "Nominal TV housing taper and finish, PSEP covered-sensor envelope and supported white antenna tube now follow identified engineering sources. The remaining small supports, strap/fastener positions, foil wrinkles, colors, roughness, metallic response, cell row/column arrangement, flag pattern and folds are visual choices, not calibrated reflectance, complete fabrication detail or aging models.",
   "sources": [
     {
       "id": "a11-tv-design",
@@ -28,7 +28,7 @@
     {
       "id": "a11-lrrr-design",
       "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
-      "title": "ILRS: Apollo and Luna Reflectors — Reflector Information",
+      "title": "ILRS: Apollo and Luna Reflectors \u2014 Reflector Information",
       "locator": "RetroReflector Array characteristics; Apollo 11 and Apollo 14",
       "kind": "instrument-operator-description",
       "used_for": "Panel width 0.46 m, 100 fused-silica corner cubes, diameter 0.038 m."
@@ -69,7 +69,7 @@
     {
       "id": "a11-flag-history",
       "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
-      "title": "John Uri, NASA JSC: Flag Day — Flying High",
+      "title": "John Uri, NASA JSC: Flag Day \u2014 Flying High",
       "locator": "Apollo 11 flag construction and paragraph comparing the six Apollo flags, 13 June 2019",
       "kind": "institutional-mission-history",
       "used_for": "Flag was left behind; Aldrin reported toppling at ascent; later upright state is not established."
@@ -77,7 +77,7 @@
     {
       "id": "a11-predeparture-photography",
       "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
-      "title": "NASA: 50 Years Ago: Apollo 11 — The Journey Home",
+      "title": "NASA: 50 Years Ago: Apollo 11 \u2014 The Journey Home",
       "locator": "Predeparture window photographs and discussion of flag changing orientation",
       "kind": "institutional-mission-history",
       "used_for": "Flag and TV camera at the site before ascent; flag orientation changed overnight."
@@ -89,6 +89,30 @@
       "locator": "APOLLO_11_EQUIPMENT records 1 (flag), 3 (TV), 4 (LRRR), 6 (PSEP)",
       "kind": "mapped-surface-evidence",
       "used_for": "LM-relative equipment locations; retained source archive in data/sites/apollo11/raw."
+    },
+    {
+      "id": "a11-engineering-equip-tv-manual-1968",
+      "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
+      "title": "Westinghouse Apollo Lunar Television Camera Operations Manual, 30 August 1968",
+      "locator": "Section 2.1.1 printed p.2-2 (PDF 14); Fig.2-2 p.2-3 (PDF 15); lunar-day lens in Fig.2-7 p.2-8 (PDF 20). Scan identity and applicability: data/engineering/apollo11/registry.json, equip-tv-manual-1968.",
+      "kind": "contemporary-camera-family-engineering-manual",
+      "used_for": "Nominal tapered camera-housing outline and white-top/silver-side finish. Lunar-day lens envelope is a family approximation; manual/flight lens revision equivalence is unresolved."
+    },
+    {
+      "id": "a11-engineering-science-easep-mt01",
+      "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
+      "title": "EASEP-MT-01 Flight System Familiarization Manual, 25 April 1969",
+      "locator": "Table 2-1 p. 2-4 (PDF 25), \u00a72-15 p. 2-6 (PDF 27), Table 2-2 p. 2-9 (PDF 30), \u00a72-26 p. 2-15 (PDF 36), \u00a72-28 p. 2-16 (PDF 37), \u00a72-59/Fig. 2-38 p. 2-63 (PDF 84), Table 2-14 p. 2-64 (PDF 85). Scan identity: data/engineering/apollo11/registry.json, science-easep-mt01.",
+      "kind": "apollo11-nominal-preflight-engineering",
+      "used_for": "Central-station assembly envelope; sensor assembly including thermal shroud; two three-panel wings with 420 cells/panel; supported, white-coated axial-helix tube and launcher. Source dimensions do not specify as-deployed placement, flexible brim or wrinkle field."
+    },
+    {
+      "id": "a11-engineering-equip-stowage-apollo11",
+      "url": "https://transcription.si.edu/projects/air-and-space/7825",
+      "title": "Apollo 11 As Flown Composite Stowage List",
+      "locator": "List B pp. 44\u201345; retained searchable scan PDF 12, flight-tv in data/engineering/apollo11/registry.json.",
+      "kind": "mission-flight-configuration-filter",
+      "used_for": "Confirms monochrome camera 607R962 and lunar-day/wide-angle lens families; does not establish revision equivalence of generic manual lens outlines."
     }
   ],
   "models": [
@@ -98,13 +122,15 @@
       "name": "Lunar surface television camera",
       "geometry": {
         "body_width_m": 0.1651,
-        "body_height_m": 0.08636,
-        "body_depth_m": 0.26924,
+        "body_height_m": 0.087376,
+        "body_depth_m": 0.269748,
         "tripod_height_m": 1.1,
         "tripod_radius_m": 0.42,
-        "leg_radius_m": 0.012,
-        "lens_radius_m": 0.032,
-        "lens_length_m": 0.065
+        "leg_radius_m": 0.006,
+        "lens_radius_m": 0.01905,
+        "lens_length_m": 0.039624,
+        "body_lower_width_m": 0.097536,
+        "body_rear_height_m": 0.072136
       },
       "placement": {
         "yaw_deg": -140
@@ -113,28 +139,42 @@
         {
           "parameters": [
             "body_width_m",
+            "body_lower_width_m",
             "body_height_m",
+            "body_rear_height_m",
             "body_depth_m"
           ],
-          "evidence": "documented-design",
+          "evidence": "documented-camera-family-design",
           "source_ids": [
-            "a11-tv-design"
+            "a11-engineering-equip-tv-manual-1968",
+            "a11-engineering-equip-stowage-apollo11"
           ],
           "uncertainty": null,
-          "note": "Convert 6.5, 3.4 and 10.6 inches using exactly 0.0254 m/in. Assign long axis to optical depth; axis assignment and as-flown deviation are not independently validated."
+          "note": "Fig.2-2: top width 6.500 in, lower front width 3.84 in, front height 3.44 in, rear height 2.84 in and axial housing length 10.62 in. Exact 0.0254 m/in conversion. Top-width drawing tolerance is \u00b10.020 in, not an as-flown measurement uncertainty. Linear interpolation between front/back outlines, edge bevels, paint thickness and detail positions are display approximations. The matched camera part family is 607R962."
+        },
+        {
+          "parameters": [
+            "lens_radius_m",
+            "lens_length_m"
+          ],
+          "evidence": "camera-family-nominal-analogue",
+          "source_ids": [
+            "a11-engineering-equip-tv-manual-1968",
+            "a11-engineering-equip-stowage-apollo11"
+          ],
+          "uncertainty": null,
+          "note": "Fig.2-7 lunar-day lens nominal overall diameter 1.50 in and axial length 1.560 in; source axial drawing tolerance \u00b10.005 in. Radius = 0.01905 m and length 0.039624 m. Only the lunar-day/wide-angle families are mission-confirmed; manual 578R159-3 and flight 618R376-G01 revision equivalence remains unresolved. A stepped barrel uses illustrative fractions inside this nominal family envelope, not exact flight metrology."
         },
         {
           "parameters": [
             "tripod_height_m",
             "tripod_radius_m",
-            "leg_radius_m",
-            "lens_radius_m",
-            "lens_length_m"
+            "leg_radius_m"
           ],
           "evidence": "illustrative",
           "source_ids": [],
           "uncertainty": null,
-          "note": "Tripod and lens dimensions provide a recognizable simplified silhouette; no measured tripod/lens geometry is imported."
+          "note": "Tripod 1.1 m high and 0.42 m footprint radius are retained display choices. Upper leg radius is reduced to 0.006 m; telescoping lower tubes and collars use illustrative fractions. No tripod dimensions or deployment pose have been measured."
         },
         {
           "parameters": [
@@ -147,7 +187,8 @@
         }
       ],
       "limitations": [
-        "Camera body only follows nominal flight dimensions. Lens, tripod, controls and material response are schematic.",
+        "Camera silhouette and thermal finish follow the nominal Westinghouse camera family. Tripod, small fittings, rear strap, switch and cable grip are source-informed display approximations.",
+        "Lunar-day lens envelope comes from the 1968 manual; equivalence to the Apollo 11 flight lens revision remains unresolved. No optical response or photographic calibration is claimed.",
         "This is the Westinghouse black-and-white TV camera, distinct from the Hasselblad still camera and 16 mm film camera.",
         "No live television feed or surviving functional condition is asserted."
       ]
@@ -230,18 +271,27 @@
       "artifact_id": "apollo11-psep",
       "name": "Passive Seismic Experiment Package",
       "geometry": {
-        "sensor_radius_m": 0.115,
-        "sensor_height_m": 0.29,
-        "base_width_m": 0.46,
-        "base_depth_m": 0.4,
+        "base_width_m": 0.695198,
+        "base_depth_m": 0.67945,
         "panel_length_m": 1.866,
         "panel_width_m": 0.328,
         "panel_top_separation_m": 1.463,
         "panel_bottom_separation_m": 1.793,
         "lower_edge_height_m": 0.04,
-        "antenna_height_m": 1.25,
         "blanket_width_m": 1.5,
-        "blanket_depth_m": 1.5
+        "blanket_depth_m": 1.5,
+        "shroud_diameter_m": 0.29845,
+        "shroud_height_m": 0.38735,
+        "base_height_m": 0.174498,
+        "panels_per_wing": 3,
+        "solar_cell_columns": 30,
+        "solar_cell_rows": 14,
+        "antenna_pivot_height_m": 0.68,
+        "antenna_tilt_deg": 23.5,
+        "antenna_helix_length_m": 0.5842,
+        "antenna_helix_diameter_m": 0.0381,
+        "antenna_ground_plane_diameter_m": 0.127,
+        "antenna_skirt_depth_m": 0.0508
       },
       "placement": {
         "yaw_deg": 90
@@ -249,15 +299,28 @@
       "parameter_evidence": [
         {
           "parameters": [
-            "sensor_radius_m",
-            "sensor_height_m"
+            "shroud_diameter_m",
+            "shroud_height_m"
           ],
-          "evidence": "qualification-hardware-analogue",
+          "evidence": "documented-design",
           "source_ids": [
-            "a11-psep-qualification"
+            "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "Half of the documented 0.23 m cylinder diameter and a 0.29 m height. Exterior shroud and electronics package differ from the bare sensor envelope."
+          "note": "Table 2-14 defines the sensor assembly INCLUDING thermal shroud: 11.75 in diameter and 15.25 in height. Exact 0.0254 m/in conversion gives 0.29845 m and 0.38735 m. This replaces the earlier exposed bare-sensor analogue; the flexible brim, placement on the mounting plate and small level/compass details are schematic."
+        },
+        {
+          "parameters": [
+            "base_width_m",
+            "base_depth_m",
+            "base_height_m"
+          ],
+          "evidence": "documented-assembly-envelope",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01"
+          ],
+          "uncertainty": null,
+          "note": "Table 2-1 central station assembly: length 26.75 in, width 27.37 in, height 6.87 in, including structure, mounting/thermal plates, electronics, thermal bag. Converted to local Z 0.67945 m, local X 0.695198 m, Y 0.174498 m. Display frame and bag occupy this envelope; exact attachment positions and sensor mounting datum are not established."
         },
         {
           "parameters": [
@@ -271,7 +334,56 @@
             "a11-equipment-photogrammetry"
           ],
           "uncertainty": null,
-          "note": "Deployed dimensions from section 4.1; the source compares lunar imagery with a qualification unit. Millimetre reported digits do not establish millimetre absolute accuracy. Tilt is derived from panel width and the two edge separations (about 30 degrees from vertical)."
+          "note": "Retained deployed wing dimensions from section 4.1. Reported digits do not establish millimetre accuracy. Tilt derives from wing width and edge separations (about 30 degrees from vertical). These are wing envelopes, not dimensions of each of the six hinged panels."
+        },
+        {
+          "parameters": [
+            "panels_per_wing"
+          ],
+          "evidence": "documented-design",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01"
+          ],
+          "uncertainty": null,
+          "note": "\u00a72-15 states six solar panels in two groups of three. Existing wing envelopes are divided into three visual bays; exact hinge spacing is unresolved."
+        },
+        {
+          "parameters": [
+            "solar_cell_columns",
+            "solar_cell_rows"
+          ],
+          "evidence": "count-constrained-illustration",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01"
+          ],
+          "uncertainty": null,
+          "note": "Table 2-2 specifies 420 cells/panel.30 columns \u00d7 14 rows is an illustrative rectangular arrangement matching that count; source does not establish this row/column map or bus-bar layout. Front cell texture and plain metallic rear are visual approximations."
+        },
+        {
+          "parameters": [
+            "antenna_helix_length_m",
+            "antenna_helix_diameter_m",
+            "antenna_ground_plane_diameter_m",
+            "antenna_skirt_depth_m"
+          ],
+          "evidence": "documented-design",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01"
+          ],
+          "uncertainty": null,
+          "note": "\u00a72-26:23 in \u00d7 1.5 in supported axial helix,5 in ground plane,2 in wide cylindrical skirt. Exact conversions 0.5842, 0.0381, 0.127, 0.0508 m. Conductor bonded to fiberglass-epoxy tube, whole antenna white thermal paint; no exposed-coil motif. Omit the non-flight pin in handling-model Fig. 2-12. Tube/launcher proportions are nominal, not as-built metrology."
+        },
+        {
+          "parameters": [
+            "antenna_pivot_height_m",
+            "antenna_tilt_deg"
+          ],
+          "evidence": "illustrative-earthward-attitude",
+          "source_ids": [
+            "a11-engineering-science-easep-mt01"
+          ],
+          "uncertainty": null,
+          "note": "Pivot 0.68 m above assembly origin and 23.5 degree westward tilt from vertical are explicit display choices. \u00a72-28 supports manual Earthward pointing but does not determine the final lunar attitude, pivot height or mast dimensions."
         },
         {
           "parameters": [
@@ -280,10 +392,11 @@
           ],
           "evidence": "analogue-informed-illustration",
           "source_ids": [
-            "a11-psep-qualification"
+            "a11-psep-qualification",
+            "a11-engineering-science-easep-mt01"
           ],
           "uncertainty": null,
-          "note": "A schematic 1.5 m square uses the approximate 0.75 m shroud radial extent. The irregular as-deployed blanket footprint is not surveyed."
+          "note": "Retained schematic 1.5 m square uses approximate 0.75 m shroud radial extent. EASEP \u00a72-59/Fig. 2-38 states that the flat-crowned thermal shroud brim is secured to the mounting plate. The continuous display sheet covers that plate 3 mm above its nominal top, overlaps the opaque crown and then smoothly drapes to the terrain. Flexible outline, attachment coordinates, 3 mm overlap, folds and uncalibrated bump shading are unmeasured choices; panel and rigid-hardware dimensions are unchanged."
         },
         {
           "parameters": [
@@ -292,25 +405,23 @@
           "evidence": "illustrative",
           "source_ids": [],
           "uncertainty": null,
-          "note": "Long panel axes set north-south, with the two arrays on east/west sides. Exact orientation and leveling residuals are uncalibrated."
+          "note": "Long panel axes set north-south, arrays on east/west sides. Exact orientation and leveling residuals are uncalibrated."
         },
         {
           "parameters": [
-            "base_width_m",
-            "base_depth_m",
-            "lower_edge_height_m",
-            "antenna_height_m"
+            "lower_edge_height_m"
           ],
           "evidence": "illustrative",
           "source_ids": [],
           "uncertainty": null,
-          "note": "Pallet, ground clearance and antenna height are visual approximations. Cell subdivisions and support proportions are schematic."
+          "note": "Panel lower clearance 0.04 m is retained. Support geometry and attachment positions remain approximate."
         }
       ],
       "limitations": [
-        "Two solar arrays are modeled, not a radioisotope power generator. Apollo 11 used solar electric power and radioisotope heaters.",
-        "Materials are visual approximations; no seismic response, thermal model, power simulation or present telemetry is produced.",
-        "The instrument ceased responding in August 1969; continuing geometry does not mean continuing operation."
+        "Two solar wings, each with three panel bays, are modeled; Apollo 11 used solar electric power and radioisotope heaters, not a radioisotope power generator.",
+        "Covered-sensor and central-station nominal envelopes replace the previous bare-sensor/small-pallet motif. A continuous flexible brim covers the mounting plate and drapes toward the ground; its outline, mounting seam, wrinkles and fine geometry remain illustrative.",
+        "Antenna tube and launcher dimensions follow EASEP; mast height and pointing remain display approximations. No gain, power or telemetry response is simulated.",
+        "Materials and chosen solar-cell arrangement are visual approximations. The instrument ceased responding in August 1969; continuing geometry does not mean continuing operation."
       ]
     },
     {
@@ -363,5 +474,6 @@
         "No modern color, fabric integrity, survival of specific components or present pose is established."
       ]
     }
-  ]
+  ],
+  "revised": "2026-12-13"
 }

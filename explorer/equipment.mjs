@@ -37,32 +37,68 @@ function quad(parent,name,material,corners) {
   return addMesh(parent,name,geometry,material);
 }
 
+// The five overall dimensions come from the camera outline in the 1968
+// Westinghouse manual, fig. 2-2. Interpolated side planes and detail fractions
+// are an original approximation, not a released manufacturing solid.
+function cameraHousing(g) {
+  const W=g.body_width_m/2,B=g.body_lower_width_m/2,H=g.body_height_m/2,D=g.body_depth_m/2;
+  const points=[[-W,H,-D],[W,H,-D],[B,-H,-D],[-B,-H,-D],
+    [-W,H,D],[W,H,D],[B,H-g.body_rear_height_m,D],[-B,H-g.body_rear_height_m,D]];
+  const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];
+  const vertices=[];
+  for(const [a,b,c,d] of faces) for(const i of [a,c,b,a,d,c]) vertices.push(...points[i]);
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function television(model,ground) {
   const g=model.geometry, group=new T.Group();
-  const metal=makeMaterial(0xb8b8b2,.47,.55), dark=makeMaterial(0x171b1c,.64), white=makeMaterial(0xdad7ca,.82);
+  const metal=makeMaterial(0xbfc2c0,.34,.72), dark=makeMaterial(0x171b1c,.64), white=makeMaterial(0xe4e2d9,.74,.05);
   const y=g.tripod_height_m;
   for(let leg=0;leg<3;leg++) {
     const a=leg*2*Math.PI/3, x=Math.sin(a)*g.tripod_radius_m,z=Math.cos(a)*g.tripod_radius_m;
-    const footY=ground(x,z);
-    rod(group,'tv-tripod-leg-'+leg,metal,[0,y*.91,0],[x,footY,z],g.leg_radius_m);
+    const footY=ground(x,z),join=[x*.55,footY+(y*.91-footY)*.45,z*.55];
+    rod(group,'tv-tripod-leg-'+leg,metal,[0,y*.91,0],join,g.leg_radius_m);
+    rod(group,'tv-tripod-extension-'+leg,metal,join,[x,footY,z],g.leg_radius_m*.72);
+    rod(group,'tv-tripod-lock-'+leg,dark,[x*.535,footY+(y*.91-footY)*.465,z*.535],
+      [x*.565,footY+(y*.91-footY)*.435,z*.565],g.leg_radius_m*1.35);
     rod(group,'tv-tripod-brace-'+leg,metal,[0,y*.43,0],[x*.67,footY+(y*.91-footY)*.33,z*.67],g.leg_radius_m*.45);
-    box(group,'tv-tripod-foot-'+leg,dark,x,footY+g.leg_radius_m*.4,z,g.leg_radius_m*4,g.leg_radius_m*.8,g.leg_radius_m*4);
+    box(group,'tv-tripod-foot-'+leg,dark,x,footY+g.leg_radius_m*.4,z,g.leg_radius_m*7,g.leg_radius_m*.8,g.leg_radius_m*7);
   }
-  cylinder(group,'tv-tripod-column',metal,g.leg_radius_m*1.35,y*.19,0,y*.905,0);
-  box(group,'tv-camera-mount',dark,0,y,0,g.body_width_m*.7,g.body_height_m*.22,g.body_depth_m*.45);
+  cylinder(group,'tv-tripod-column',metal,g.leg_radius_m*2.7,y*.19,0,y*.905,0);
+  box(group,'tv-camera-mount',dark,0,y,0,g.body_lower_width_m*.7,g.body_height_m*.22,g.body_depth_m*.35);
   const head=new T.Group(); head.name='tv-camera-head'; head.position.y=y+g.body_height_m*.62; group.add(head);
-  box(head,'tv-camera-body',white,0,0,0,g.body_width_m,g.body_height_m,g.body_depth_m);
-  box(head,'tv-camera-front',metal,0,0,-g.body_depth_m*.502,g.body_width_m*.94,g.body_height_m*.94,g.body_depth_m*.015);
-  box(head,'tv-camera-back',metal,0,0,g.body_depth_m*.504,g.body_width_m*.93,g.body_height_m*.91,g.body_depth_m*.018);
-  const lens=cylinder(head,'tv-camera-lens',dark,g.lens_radius_m,g.lens_length_m,0,0,-g.body_depth_m/2-g.lens_length_m/2);
-  lens.rotation.x=Math.PI/2;
-  const glass=makeMaterial(0x35414b,.2,.3);
-  const aperture=addMesh(head,'tv-camera-aperture',new T.CircleGeometry(g.lens_radius_m*.82,28),glass);
-  aperture.rotation.y=Math.PI;
-  aperture.position.set(0,0,-g.body_depth_m/2-g.lens_length_m*1.01);
-  box(head,'tv-camera-top-panel',dark,0,g.body_height_m*.504,g.body_depth_m*.12,g.body_width_m*.59,g.body_height_m*.02,g.body_depth_m*.27);
-  rod(head,'tv-pan-handle',metal,[g.body_width_m*.46,-g.body_height_m*.2,g.body_depth_m*.15],
-    [g.body_width_m*.68,-g.body_height_m*.37,g.body_depth_m*1.2],g.leg_radius_m*.35);
+  const shell=addMesh(head,'tv-camera-body',cameraHousing(g),metal);
+  shell.userData.boundary='nominal camera housing; excludes lens, rear strap and cable grip';
+  // White top thermal-control paint and silver-plated sides are described in
+  // section 2.1.1. No measured BRDF, optical coating or weathering is claimed.
+  box(head,'tv-camera-thermal-top',white,0,g.body_height_m/2+.0005,0,g.body_width_m,.001,g.body_depth_m);
+  const lens=new T.Group(); lens.name='tv-camera-lens';
+  lens.position.set(0,-g.body_height_m*.04,-g.body_depth_m/2); lens.rotation.x=Math.PI/2; head.add(lens);
+  const R=g.lens_radius_m,L=g.lens_length_m;
+  cylinder(lens,'tv-lens-mount-flange',metal,R,L*.1,0,-L*.05,0);
+  cylinder(lens,'tv-lens-barrel',metal,R*.82,L*.8,0,-L*.5,0);
+  cylinder(lens,'tv-lens-front-ring',dark,R*.93,L*.1,0,-L*.95,0);
+  const glass=makeMaterial(0x17232b,.15,.25);
+  const aperture=addMesh(lens,'tv-camera-aperture',new T.CircleGeometry(R*.72,28),glass);
+  aperture.rotation.x=Math.PI/2; aperture.position.y=-L-.00005;
+  // Frame-rate switch, fasteners, rear carrying strap and under-body cable
+  // grip follow the manual's component topology; their detail sizes are chosen.
+  box(head,'tv-scan-switch-plate',metal,0,g.body_height_m/2+.0015,g.body_depth_m*.30,g.body_width_m*.18,.002,g.body_depth_m*.12);
+  rod(head,'tv-scan-switch',dark,[0,g.body_height_m/2+.003,g.body_depth_m*.29],
+    [g.body_width_m*.055,g.body_height_m/2+.006,g.body_depth_m*.32],.0018);
+  for(const side of [-1,1]) for(const fraction of [-.42,-.22,0,.22,.42]) {
+    cylinder(head,'tv-cover-fastener',metal,.0016,.0014,side*g.body_width_m*.46,g.body_height_m/2+.0017,fraction*g.body_depth_m);
+  }
+  const strapZ=g.body_depth_m/2+g.body_height_m*.16;
+  rod(head,'tv-rear-strap',dark,[-g.body_width_m*.31,g.body_height_m*.30,strapZ],
+    [g.body_width_m*.31,g.body_height_m*.30,strapZ],.003);
+  for(const side of [-1,1]) rod(head,'tv-strap-end',dark,[side*g.body_width_m*.31,g.body_height_m*.30,strapZ],
+    [side*g.body_width_m*.31,g.body_height_m*.24,g.body_depth_m/2],.003);
+  cylinder(head,'tv-cable-grip',metal,g.body_lower_width_m*.12,g.body_height_m*.78,0,-g.body_height_m*.82,g.body_depth_m*.14);
+  box(head,'tv-temperature-indicator',dark,0,g.body_height_m*.04,g.body_depth_m/2+.0007,g.body_lower_width_m*.30,g.body_height_m*.14,.001);
   return group;
 }
 
@@ -116,26 +152,47 @@ function reflector(model,ground) {
   return group;
 }
 
-function solarTexture() {
-  // This repeating material is a schematic cell pattern, not a counted or
-  // calibrated reproduction of the flown solar-cell layout.
-  const width=192,height=32, data=new Uint8Array(width*height*4);
+function solarTexture(g) {
+  // 420 cells per panel is documented; a 30 x 14 rectangular arrangement and
+  // bus-bar appearance are display choices, not a recovered flown cell map.
+  const columns=g.solar_cell_columns*g.panels_per_wing,rows=g.solar_cell_rows;
+  const width=columns*8,height=rows*8,data=new Uint8Array(width*height*4);
   for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
-    const edge=x%8===0||y%8===0, i=(y*width+x)*4;
-    const c=edge?[73,77,82]:[27,39,62]; data.set([...c,255],i);
+    const seam=x%(g.solar_cell_columns*8)<3,edge=x%8===0||y%8===0,bus=x%8===4;
+    const i=(y*width+x)*4;
+    const c=seam?[143,146,141]:edge?[51,60,67]:bus?[65,73,86]:[29,43,65];
+    data.set([...c,255],i);
   }
   const texture=new T.DataTexture(data,width,height,T.RGBAFormat);
-  texture.colorSpace=T.SRGBColorSpace; texture.needsUpdate=true;
+  texture.colorSpace=T.SRGBColorSpace; texture.generateMipmaps=true;
+  texture.minFilter=T.LinearMipmapLinearFilter; texture.magFilter=T.LinearFilter;
+  texture.anisotropy=4; texture.needsUpdate=true;
+  texture.userData={cellsPerPanel:columns/g.panels_per_wing*rows,panelsPerWing:g.panels_per_wing,
+    layoutStatus:'illustrative row/column arrangement; source constrains cell and panel counts'};
   return texture;
+}
+
+function foilTexture() {
+  // Deterministic bump motif with uncalibrated shader strength, not metric displacement or a measured wrinkle map.
+  const size=128,data=new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+    const value=Math.round(128+34*Math.sin(x*.71+Math.sin(y*.19)*3)+20*Math.sin(y*.93+x*.25));
+    data.set([value,value,value,255],(y*size+x)*4);
+  }
+  const texture=new T.DataTexture(data,size,size,T.RGBAFormat);
+  texture.wrapS=texture.wrapT=T.RepeatWrapping; texture.generateMipmaps=true;
+  texture.minFilter=T.LinearMipmapLinearFilter; texture.magFilter=T.LinearFilter;
+  texture.needsUpdate=true; return texture;
 }
 
 function seismometer(model,ground) {
   const g=model.geometry, group=new T.Group(), hardware=new T.Group(), feet=[];
   hardware.name='psep-rigid-hardware'; group.add(hardware);
-  const metal=makeMaterial(0xafaba2,.55,.42), gold=makeMaterial(0xbba56d,.68,.38), blanket=makeMaterial(0xc8b98d,.86,.18);
-  // The thermal blanket follows the rendered terrain; neither its folds nor
-  // the terrain seating are a measured deployment state.
-  const sheet=new T.PlaneGeometry(g.blanket_width_m,g.blanket_depth_m,12,12);
+  const metal=makeMaterial(0xbac0bf,.46,.66), gold=makeMaterial(0xaa9670,.69,.38), blanket=makeMaterial(0xc7c8c0,.75,.48);
+  const foil=foilTexture(); blanket.bumpMap=foil; blanket.bumpScale=.0008;
+  // The shroud brim covers the mounting plate before draping to the terrain.
+  // Its flexible outline, folds and attachment coordinates are illustrative.
+  const sheet=new T.PlaneGeometry(g.blanket_width_m,g.blanket_depth_m,32,32);
   sheet.rotateX(-Math.PI/2);
   const position=sheet.attributes.position;
   for(let i=0;i<position.count;i++) {
@@ -143,12 +200,28 @@ function seismometer(model,ground) {
     position.setY(i,ground(x,z)+.006+.004*(1+Math.sin(41*x+37*z)));
   }
   sheet.computeVertexNormals(); blanket.side=T.DoubleSide;
-  addMesh(group,'psep-thermal-blanket',sheet,blanket);
-  const baseHeight=g.sensor_height_m*.18;
-  box(hardware,'psep-electronics-pallet',gold,0,baseHeight/2,0,g.base_width_m,baseHeight,g.base_depth_m);
-  cylinder(hardware,'psep-seismometer',gold,g.sensor_radius_m,g.sensor_height_m,0,baseHeight+g.sensor_height_m/2,0);
-  cylinder(hardware,'psep-sensor-lid',metal,g.sensor_radius_m*1.04,g.sensor_height_m*.035,0,baseHeight+g.sensor_height_m,0);
-  const panelMaterial=makeMaterial(0xffffff,.48,.12); panelMaterial.side=T.DoubleSide; panelMaterial.map=solarTexture();
+  const brim=addMesh(group,'psep-thermal-blanket',sheet,blanket);
+  brim.userData.boundary='continuous illustrative shroud brim over mounting plate, draped toward terrain';
+  const baseHeight=g.base_height_m;
+  box(hardware,'psep-electronics-thermal-bag',gold,0,baseHeight*.50,0,g.base_width_m*.91,baseHeight*.70,g.base_depth_m*.91);
+  box(hardware,'psep-mounting-plate',metal,0,baseHeight-.001,0,g.base_width_m,.002,g.base_depth_m);
+  for(const sign of [-1,1]) {
+    box(hardware,'psep-frame-long-rail',metal,sign*(g.base_width_m-.014)/2,baseHeight*.09,0,.014,baseHeight*.18,g.base_depth_m);
+    box(hardware,'psep-frame-end-rail',metal,0,baseHeight*.09,sign*(g.base_depth_m-.014)/2,g.base_width_m,baseHeight*.18,.014);
+  }
+  const shroud=makeMaterial(0xcbd0cc,.56,.58); shroud.bumpMap=foil; shroud.bumpScale=.0006;
+  // Table 2-14 describes the sensor assembly INCLUDING the thermal shroud.
+  // The broad brim is completed after determining the rigid assembly's lift.
+  cylinder(hardware,'psep-sensor-shroud',shroud,g.shroud_diameter_m/2,g.shroud_height_m,0,baseHeight+g.shroud_height_m/2,0);
+  const crownY=baseHeight+g.shroud_height_m;
+  cylinder(hardware,'psep-shroud-crown',shroud,g.shroud_diameter_m/2,.001,0,crownY+.0005,0);
+  cylinder(hardware,'psep-ball-level',metal,g.shroud_diameter_m*.07,.008,g.shroud_diameter_m*.19,crownY+.005,0);
+  const scale=box(hardware,'psep-sun-compass',metal,0,crownY+.003,g.shroud_diameter_m*.16,g.shroud_diameter_m*.54,.004,g.shroud_diameter_m*.19);
+  scale.userData.detailStatus='source-supported component; illustrative size and marking';
+  rod(hardware,'psep-sun-compass-gnomon',metal,[0,crownY+.005,g.shroud_diameter_m*.16],
+    [0,crownY+.04,g.shroud_diameter_m*.16],.0015);
+  const panelMaterial=makeMaterial(0xffffff,.48,.12); panelMaterial.map=solarTexture(g);
+  const panelBack=makeMaterial(0xa6aca9,.69,.45); panelBack.side=T.BackSide;
   const dz=(g.panel_bottom_separation_m-g.panel_top_separation_m)/2;
   const dy=Math.sqrt(g.panel_width_m**2-dz**2);
   group.userData.panelTiltFromVerticalDeg=Math.asin(dz/g.panel_width_m)*180/Math.PI;
@@ -156,8 +229,11 @@ function seismometer(model,ground) {
     const zLow=sign*g.panel_bottom_separation_m/2,zHigh=sign*g.panel_top_separation_m/2;
     const yLow=g.lower_edge_height_m,yHigh=yLow+dy,L=g.panel_length_m;
     const corners=[[-L/2,yLow,zLow],[L/2,yLow,zLow],[L/2,yHigh,zHigh],[-L/2,yHigh,zHigh]];
-    const wing=quad(hardware,'psep-solar-panel-'+sign,panelMaterial,corners);
-    wing.userData.component='solar-panel'; wing.userData.length_m=L; wing.userData.width_m=g.panel_width_m;
+    const winding=sign>0?corners:[corners[1],corners[0],corners[3],corners[2]];
+    const wing=quad(hardware,'psep-solar-panel-'+sign,panelMaterial,winding);
+    quad(hardware,'psep-solar-panel-backing-'+sign,panelBack,winding);
+    wing.userData.component='solar-panel-wing'; wing.userData.length_m=L; wing.userData.width_m=g.panel_width_m;
+    wing.userData.panelCount=g.panels_per_wing;
     for(let k=0;k<4;k++) rod(hardware,'psep-panel-edge',metal,corners[k],corners[(k+1)%4],g.panel_width_m*.014);
     for(const split of [-1/6,1/6]) rod(hardware,'psep-panel-fold',metal,[L*split,yLow,zLow],[L*split,yHigh,zHigh],g.panel_width_m*.011);
     for(const side of [-1,1]) {
@@ -167,18 +243,24 @@ function seismometer(model,ground) {
     }
   }
   const ax=g.base_width_m*.36,az=-g.base_depth_m*.26;
-  rod(hardware,'psep-antenna-mast',metal,[ax,baseHeight,az],[ax,g.antenna_height_m,az],g.sensor_radius_m*.035);
-  const antennaRadius=g.sensor_radius_m*.55;
-  cylinder(hardware,'psep-antenna-hub',metal,antennaRadius*.24,g.sensor_height_m*.08,ax,g.antenna_height_m,az);
-  for(let i=0;i<4;i++) {
-    const angle=Math.PI*i/2;
-    rod(hardware,'psep-antenna-element',metal,[ax,g.antenna_height_m,az],
-      [ax+Math.cos(angle)*antennaRadius,g.antenna_height_m-g.sensor_height_m*.12,az+Math.sin(angle)*antennaRadius],g.sensor_radius_m*.018);
-  }
+  const white=makeMaterial(0xe1e3dc,.77,.08),pivot=g.antenna_pivot_height_m;
+  rod(hardware,'psep-antenna-mast',metal,[ax,baseHeight,az],[ax,pivot,az],.008);
+  const antenna=new T.Group(); antenna.name='psep-axial-helix-antenna';
+  antenna.position.set(ax,pivot,az); antenna.rotation.x=-radians(g.antenna_tilt_deg); hardware.add(antenna);
+  // The actual conductor is bonded to a fiberglass-epoxy tube, all painted
+  // white. Show its tube and launcher, not a free wire spring or crossed rods.
+  cylinder(antenna,'psep-antenna-tube',white,g.antenna_helix_diameter_m/2,g.antenna_helix_length_m,
+    0,g.antenna_helix_length_m/2,0);
+  cylinder(antenna,'psep-antenna-ground-plane',white,g.antenna_ground_plane_diameter_m/2,.002,0,0,0);
+  const skirt=addMesh(antenna,'psep-antenna-skirt',new T.CylinderGeometry(g.antenna_ground_plane_diameter_m/2,
+    g.antenna_ground_plane_diameter_m/2,g.antenna_skirt_depth_m,32,1,true),white);
+  skirt.position.y=-g.antenna_skirt_depth_m/2; skirt.material.side=T.DoubleSide;
+  rod(hardware,'psep-antenna-feed',metal,[ax+.012,baseHeight,az],[ax+.012,pivot-.025,az],.0025);
+  antenna.userData={construction:'white-painted supported axial helix',attitudeStatus:'nominal Earthward display approximation; no fitted pointing'};
   // Keep the published panel geometry rigid and upright. Raise only the rigid
   // assembly by the minimum vertex clearance over the display terrain; this
-  // contact adjustment is not an observed equipment height or tilt. Blanket
-  // vertices and the lower ends of support feet remain on the terrain.
+  // contact adjustment is not an observed equipment height or tilt. The shroud
+  // brim follows the raised plate before draping to terrain; feet meet ground.
   group.updateMatrixWorld(true);
   const point=new T.Vector3(); let lift=0;
   hardware.traverse(part=>{
@@ -191,6 +273,18 @@ function seismometer(model,ground) {
   });
   hardware.position.y=lift;
   group.userData.terrainSeatingLiftM=lift;
+  const plateY=baseHeight+lift+.003,halfX=g.base_width_m/2,halfZ=g.base_depth_m/2;
+  for(let i=0;i<position.count;i++) {
+    const x=position.getX(i),z=position.getZ(i);
+    const tx=Math.max(0,(Math.abs(x)-halfX)/(g.blanket_width_m/2-halfX));
+    const tz=Math.max(0,(Math.abs(z)-halfZ)/(g.blanket_depth_m/2-halfZ));
+    const t=Math.min(1,Math.max(tx,tz)),weight=1-t*t*(3-2*t);
+    const terrainY=ground(x,z)+.006+.004*(1+Math.sin(41*x+37*z));
+    // Slight overlap at the opaque crown/plate closes the visual join without
+    // asserting a measured seam. The outer edge retains ground clearance.
+    position.setY(i,terrainY+weight*(Math.max(plateY,terrainY)-terrainY));
+  }
+  sheet.computeVertexNormals();
   for(const [x,y,z] of feet) rod(group,'psep-panel-foot',metal,[x,ground(x,z),z],[x,y+lift,z],g.panel_width_m*.014);
   return group;
 }
@@ -250,9 +344,9 @@ function flag(model,ground) {
 
 const constructors={'tv-camera':television,lrrr:reflector,psep:seismometer,flag};
 const requiredParameters={
-  'tv-camera':['body_width_m','body_height_m','body_depth_m','tripod_height_m','tripod_radius_m','leg_radius_m','lens_radius_m','lens_length_m'],
+  'tv-camera':['body_width_m','body_lower_width_m','body_height_m','body_rear_height_m','body_depth_m','tripod_height_m','tripod_radius_m','leg_radius_m','lens_radius_m','lens_length_m'],
   lrrr:['panel_width_m','panel_depth_m','panel_thickness_m','rows','columns','cube_diameter_m','panel_tilt_deg','lower_edge_height_m','base_width_m','base_depth_m'],
-  psep:['sensor_radius_m','sensor_height_m','base_width_m','base_depth_m','panel_length_m','panel_width_m','panel_top_separation_m','panel_bottom_separation_m','lower_edge_height_m','antenna_height_m','blanket_width_m','blanket_depth_m'],
+  psep:['shroud_diameter_m','shroud_height_m','base_width_m','base_depth_m','base_height_m','panel_length_m','panel_width_m','panel_top_separation_m','panel_bottom_separation_m','lower_edge_height_m','panels_per_wing','solar_cell_columns','solar_cell_rows','antenna_pivot_height_m','antenna_tilt_deg','antenna_helix_length_m','antenna_helix_diameter_m','antenna_ground_plane_diameter_m','antenna_skirt_depth_m','blanket_width_m','blanket_depth_m'],
   flag:['cloth_width_m','cloth_height_m','pole_height_m','pole_radius_m','crossbar_length_m','fold_amplitude_m','pole_tilt_west_deg'],
 };
 
@@ -264,6 +358,9 @@ export function createEquipmentModel(model,{groundOffset=()=>0}={}) {
   }
   if(!Number.isFinite(model.placement?.yaw_deg)) throw new RangeError('Equipment display yaw must be explicit');
   if(model.id==='lrrr'&&(!Number.isInteger(model.geometry.rows)||!Number.isInteger(model.geometry.columns))) throw new RangeError('Reflector rows and columns must be integers');
+  if(model.id==='tv-camera'&&(model.geometry.body_lower_width_m>model.geometry.body_width_m||model.geometry.body_rear_height_m>model.geometry.body_height_m)) throw new RangeError('Camera taper must stay inside its nominal outline');
+  if(model.id==='psep'&&(model.geometry.blanket_width_m<=model.geometry.base_width_m||model.geometry.blanket_depth_m<=model.geometry.base_depth_m)) throw new RangeError('PSEP shroud brim must extend beyond the mounting plate');
+  if(model.id==='psep'&&['panels_per_wing','solar_cell_columns','solar_cell_rows'].some(key=>!Number.isInteger(model.geometry[key]))) throw new RangeError('Panel and cell layout counts must be integers');
   if(model.id==='psep'&&Math.abs(model.geometry.panel_bottom_separation_m-model.geometry.panel_top_separation_m)/2>=model.geometry.panel_width_m) throw new RangeError('Solar panel width cannot span the selected edges');
   const ground=(x,z)=>{
     const height=groundOffset(x,z);
