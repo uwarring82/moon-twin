@@ -2,6 +2,20 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Detailed lunar soil
+
+The [soil-detail handoff](docs/handoffs/2026-12-13-soil-detail.md) records
+`feat/detailed-lunar-soil`, starting at merged main `97516ee`, with rendering
+checkpoint `a34b7ab`. The [latest visual comparison](docs/visual-fidelity.html#surface-v3)
+shows the new walking-height and close detail: four filtered shading scales
+and sparse, partly embedded small fragments. Their positions remain fixed in
+world coordinates, with bounded instancing and pixel/distance filtering.
+The [model record](data/models/surface-detail-v3.json) separates primary closeup
+evidence from illustrative amplitudes, abundance and finish. Survey heights,
+soil mechanics, dust mass and artifact geometry/history remain unchanged.
+The dated handoff identifies the exact captured source; final review, CI and
+publication receipts belong to the PR for that branch.
+
 ## Second surface and reflector fidelity pass
 
 The [new dated handoff](docs/handoffs/2026-12-13-visual-fidelity-v2.md) records
