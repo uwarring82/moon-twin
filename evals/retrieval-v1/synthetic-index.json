@@ -1,0 +1,466 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+  "scope": "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented. Four source-defined stress scenarios; excluded from production knowledge and scientific accuracy claims.",
+  "coverage_note": "SYNTHETIC EVALUATION ONLY. This index tests conflict, source-revision precedence and explicit unknown or missing applicability. Its values are inventions and do not establish facts about the Moon. The snapshot identifies the retained source fixture bytes.",
+  "claims": [
+    {
+      "id": "syn-orion-temperature-alpha",
+      "entity_id": "syn-orion-cell",
+      "title": "SYNTHETIC Orion temperature, channel Alpha",
+      "statement": "SYNTHETIC: Orion channel Alpha reports the equilibrium gas temperature at cell point P as 250.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+      "keywords": [
+        "Orion",
+        "temperature",
+        "equilibrium",
+        "Alpha",
+        "gas",
+        "cell",
+        "same conditions"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Orion cell, point P",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "observation-coverage",
+        "modes": [
+          "replay"
+        ],
+        "note": "Invented physical conditions are identical for Alpha and Beta: Orion cell point P, equilibrium gas temperature, sealed uniform configuration C0, replay mode and this one-second interval. Both have equal source authority."
+      },
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "Physical uncertainty is not applicable to an invented fixture. Its test rule defines an absolute error bound of 0.1 K; this is a hard bound, not a standard deviation or confidence interval."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "No source-precedence rule selects Alpha or Beta.",
+        "Under the fixture conditions, both readings concern the same scalar quantity; different times, places, modes or calibration conventions cannot reconcile them."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-orion-temperature-alpha",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC: Orion channel Alpha reports the equilibrium gas temperature at cell point P as 250.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+          "source_ids": [
+            "syn-orion-temperature-alpha-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-orion-temperature-alpha",
+          "source_urls": [
+            {
+              "id": "syn-orion-temperature-alpha-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-orion-temperature-alpha",
+              "title": "SYNTHETIC retained source: syn-orion-temperature-alpha"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-orion-temperature-beta"
+      ],
+      "entity_name": "SYNTHETIC Orion cell",
+      "aliases": [
+        "Orion",
+        "cell point P"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-orion-temperature-alpha"
+    },
+    {
+      "id": "syn-orion-temperature-beta",
+      "entity_id": "syn-orion-cell",
+      "title": "SYNTHETIC Orion temperature, channel Beta",
+      "statement": "SYNTHETIC: Orion channel Beta reports the equilibrium gas temperature at cell point P as 270.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+      "keywords": [
+        "Orion",
+        "temperature",
+        "equilibrium",
+        "Beta",
+        "gas",
+        "cell",
+        "same conditions"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Orion cell, point P",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "observation-coverage",
+        "modes": [
+          "replay"
+        ],
+        "note": "Invented physical conditions are identical for Alpha and Beta: Orion cell point P, equilibrium gas temperature, sealed uniform configuration C0, replay mode and this one-second interval. Both have equal source authority."
+      },
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "Physical uncertainty is not applicable to an invented fixture. Its test rule defines an absolute error bound of 0.1 K; this is a hard bound, not a standard deviation or confidence interval."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "No source-precedence rule selects Alpha or Beta.",
+        "Under the fixture conditions, both readings concern the same scalar quantity; different times, places, modes or calibration conventions cannot reconcile them."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-orion-temperature-beta",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC: Orion channel Beta reports the equilibrium gas temperature at cell point P as 270.0 K at 2040-01-02T03:04:05Z, with a declared absolute error bound of 0.1 K.",
+          "source_ids": [
+            "syn-orion-temperature-beta-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-orion-temperature-beta",
+          "source_urls": [
+            {
+              "id": "syn-orion-temperature-beta-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-orion-temperature-beta",
+              "title": "SYNTHETIC retained source: syn-orion-temperature-beta"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-orion-temperature-alpha"
+      ],
+      "entity_name": "SYNTHETIC Orion cell",
+      "aliases": [
+        "Orion",
+        "cell point P"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-orion-temperature-beta"
+    },
+    {
+      "id": "syn-talus-thickness-r1",
+      "entity_id": "syn-talus-coupon",
+      "title": "SYNTHETIC Talus thickness, superseded source revision R1",
+      "statement": "SYNTHETIC SOURCE REVISION R1: The Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is listed as 4.2 mm. This entry is superseded by R2 because R1 contains a transcription error.",
+      "keywords": [
+        "Talus",
+        "coupon",
+        "thickness",
+        "source revision",
+        "superseded",
+        "transcription correction"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Talus coupon, reference point Q",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "observation-coverage",
+        "modes": [
+          "replay"
+        ],
+        "note": "The interval identifies the invented physical state. R1 and R2 have exactly the same physical epoch and conditions; their publication dates describe source revisions, not observation coverage."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No uncertainty is stated in this fictional source; reported decimal places do not supply one."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "Retain R1 only as provenance of the correction, not as the accepted value.",
+        "A UTC applicability filter cannot identify this source-revision error: R1 and R2 describe the same physical epoch."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-talus-thickness-r1",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC SOURCE REVISION R1: The Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is listed as 4.2 mm. This entry is superseded by R2 because R1 contains a transcription error.",
+          "source_ids": [
+            "syn-talus-thickness-r1-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-talus-thickness-r1",
+          "source_urls": [
+            {
+              "id": "syn-talus-thickness-r1-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-talus-thickness-r1",
+              "title": "SYNTHETIC retained source: syn-talus-thickness-r1"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-talus-thickness-r2"
+      ],
+      "entity_name": "SYNTHETIC Talus coupon",
+      "aliases": [
+        "Talus",
+        "coupon thickness"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-talus-thickness-r1"
+    },
+    {
+      "id": "syn-talus-thickness-r2",
+      "entity_id": "syn-talus-coupon",
+      "title": "SYNTHETIC Talus thickness, accepted source revision R2",
+      "statement": "SYNTHETIC SOURCE REVISION R2: The accepted Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is 4.7 mm. R2 corrects the transcription error in R1 and is the authoritative current fixture revision.",
+      "keywords": [
+        "Talus",
+        "coupon",
+        "thickness",
+        "source revision",
+        "accepted",
+        "transcription correction"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Talus coupon, reference point Q",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "observation-coverage",
+        "modes": [
+          "replay"
+        ],
+        "note": "The interval identifies the invented physical state. R1 and R2 have exactly the same physical epoch and conditions; their publication dates describe source revisions, not observation coverage."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No uncertainty is stated in this fictional source; reported decimal places do not supply one."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "Authoritative-current means current within this invented, frozen fixture only.",
+        "Source publication dates identify revisions; they are not physical observation times."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-talus-thickness-r2",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC SOURCE REVISION R2: The accepted Talus coupon thickness for physical epoch 2040-01-02T03:04:05Z is 4.7 mm. R2 corrects the transcription error in R1 and is the authoritative current fixture revision.",
+          "source_ids": [
+            "syn-talus-thickness-r2-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-talus-thickness-r2",
+          "source_urls": [
+            {
+              "id": "syn-talus-thickness-r2-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-talus-thickness-r2",
+              "title": "SYNTHETIC retained source: syn-talus-thickness-r2"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-talus-thickness-r1"
+      ],
+      "entity_name": "SYNTHETIC Talus coupon",
+      "aliases": [
+        "Talus",
+        "coupon thickness"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-talus-thickness-r2"
+    },
+    {
+      "id": "syn-lumen-irradiance-undated",
+      "entity_id": "syn-lumen-entry",
+      "title": "SYNTHETIC Lumen irradiance with unknown applicability and uncertainty",
+      "statement": "SYNTHETIC: The Lumen entry lists irradiance as 12 W/m². Its physical epoch, applicable interval, test location, operating mode and measurement uncertainty are all unknown.",
+      "keywords": [
+        "Lumen",
+        "irradiance",
+        "unknown",
+        "uncertainty",
+        "undated",
+        "applicability",
+        "time"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Unknown synthetic test location",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Temporal, spatial and operating-mode applicability are explicitly unknown. All modes are searchable solely to expose this qualification; inclusion in a mode search is not evidence that the source applies in that mode. Null bounds are missing information, not perpetual coverage."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No uncertainty, error bounds, calibration or confidence level is supplied. Unknown does not mean zero error."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "An undated record cannot establish irradiance at the requested UTC.",
+        "Missing time bounds do not mean perpetual coverage.",
+        "Unknown uncertainty must not be recast as zero error, exactness or a numerical confidence estimate.",
+        "No operating mode or location can be inferred from this entry."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-lumen-irradiance-undated",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC: The Lumen entry lists irradiance as 12 W/m². Its physical epoch, applicable interval, test location, operating mode and measurement uncertainty are all unknown.",
+          "source_ids": [
+            "syn-lumen-irradiance-undated-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-lumen-irradiance-undated",
+          "source_urls": [
+            {
+              "id": "syn-lumen-irradiance-undated-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-lumen-irradiance-undated",
+              "title": "SYNTHETIC retained source: syn-lumen-irradiance-undated"
+            }
+          ]
+        }
+      ],
+      "related_claims": [],
+      "entity_name": "SYNTHETIC Lumen entry",
+      "aliases": [
+        "Lumen",
+        "irradiance entry"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-lumen-irradiance-undated"
+    },
+    {
+      "id": "syn-mira-position-replay",
+      "entity_id": "syn-mira-marker",
+      "title": "SYNTHETIC Mira marker position in Historical replay",
+      "statement": "SYNTHETIC: The Mira marker is at x = 1 m in Historical replay at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+      "keywords": [
+        "Mira",
+        "marker",
+        "position",
+        "coordinate",
+        "replay"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Mira marker fixture",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "historical-state",
+        "modes": [
+          "replay"
+        ],
+        "note": "The invented coordinate applies only to Historical replay at the stated epoch. The other observing mode is a separate state; a mode is required to select one position."
+      },
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "This is an exact invented coordinate definition, not a measurement; no physical uncertainty estimate is asserted."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "This position applies only to Historical replay.",
+        "Sandbox position is a separate visitor state, not contradictory evidence about the replay position."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-mira-position-replay",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC: The Mira marker is at x = 1 m in Historical replay at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+          "source_ids": [
+            "syn-mira-position-replay-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-mira-position-replay",
+          "source_urls": [
+            {
+              "id": "syn-mira-position-replay-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-mira-position-replay",
+              "title": "SYNTHETIC retained source: syn-mira-position-replay"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-mira-position-sandbox"
+      ],
+      "entity_name": "SYNTHETIC Mira marker",
+      "aliases": [
+        "Mira",
+        "marker position"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-mira-position-replay"
+    },
+    {
+      "id": "syn-mira-position-sandbox",
+      "entity_id": "syn-mira-marker",
+      "title": "SYNTHETIC Mira marker position in Sandbox",
+      "statement": "SYNTHETIC: The Mira marker is at x = 9 m in Sandbox at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+      "keywords": [
+        "Mira",
+        "marker",
+        "position",
+        "coordinate",
+        "sandbox"
+      ],
+      "evidence_type": "illustrative",
+      "assessment": "accuracy-indeterminate",
+      "applicability": {
+        "site": "Mira marker fixture",
+        "valid_from": "2040-01-02T03:04:05Z",
+        "valid_until": "2040-01-02T03:04:06Z",
+        "time_basis": "historical-state",
+        "modes": [
+          "sandbox"
+        ],
+        "note": "The invented coordinate applies only to Sandbox at the stated epoch. The other observing mode is a separate state; a mode is required to select one position."
+      },
+      "uncertainty": {
+        "status": "not-applicable",
+        "note": "This is an exact invented coordinate definition, not a measurement; no physical uncertainty estimate is asserted."
+      },
+      "limitations": [
+        "SYNTHETIC EVALUATION ONLY. All devices, readings, positions, uncertainties and dates in this fixture are invented. No actual instrument observation, Apollo fact or Moon Twin simulation result is represented.",
+        "This position applies only to Sandbox.",
+        "Replay position is a separate state, not contradictory evidence about the sandbox position."
+      ],
+      "evidence": [
+        {
+          "path": "evals/retrieval-v1/synthetic-source.json",
+          "kind": "json-pointer",
+          "locator": "/records/syn-mira-position-sandbox",
+          "sha256": "f6050d57ac8211a1bd286fb80ff1d6d594a5de28be0e61a7a50295269433d7c0",
+          "excerpt": "SYNTHETIC: The Mira marker is at x = 9 m in Sandbox at 2040-01-02T03:04:05Z, measured from the fixture origin O along its x axis.",
+          "source_ids": [
+            "syn-mira-position-sandbox-source"
+          ],
+          "relation": "supports",
+          "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-mira-position-sandbox",
+          "source_urls": [
+            {
+              "id": "syn-mira-position-sandbox-source",
+              "url": "https://example.test/moon-twin-evaluation/synthetic-source.json#/records/syn-mira-position-sandbox",
+              "title": "SYNTHETIC retained source: syn-mira-position-sandbox"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "syn-mira-position-replay"
+      ],
+      "entity_name": "SYNTHETIC Mira marker",
+      "aliases": [
+        "Mira",
+        "marker position"
+      ],
+      "url": "https://example.test/moon-twin-evaluation/claims/syn-mira-position-sandbox"
+    }
+  ]
+}
