@@ -4,8 +4,8 @@ Declared comparison gates, reference ancestry and the distinction between reprod
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:26227565bb9349ba1686cbc22e83013c3629319dde040f8a9655b1dfa9c3e391
-Review baseline: 21d1539a4a33068e78ce526a8bc550c0d608d57e
+Knowledge snapshot: sha256:424e87bd84d8cea2c083d7ad581bb5beeab853a09bebc871b9ddc4134e1ce6e5
+Review baseline: 8ff3cea3105897b252d07bd6eb3d76e999c3eb51
 
 ## B002 preserves its original 60-second gate
 
@@ -26,11 +26,11 @@ Uncertainty: unknown; A pass threshold is not a standard uncertainty or a genera
 
 ### Evidence records
 
-- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B002.json); json-pointer: /criteria_note.
+- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json); json-pointer: /criteria_note.
   SHA-256: 911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667
   Excerpt: 60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
-- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B002.json); json-pointer: /conventions/scope.
+- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json); json-pointer: /conventions/scope.
   SHA-256: 911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667
   Excerpt: One eclipse at one fixed site; no claim about all events or 1900-2100 coverage
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
@@ -56,15 +56,15 @@ Uncertainty: unknown; Unknown uncertainty and covariance remain unknown rather t
 
 ### Evidence records
 
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/validation/plan.json); json-pointer: /layers/1/physical_accuracy_missing_reason.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/validation/plan.json); json-pointer: /layers/1/physical_accuracy_missing_reason.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: This compares approximate geometric models and interpolated ephemerides with shared JPL ancestry. Reference/model uncertainties and their covariance are unquantified; no measured irradiance curve or full physical error budget is available.
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/data/validation/plan.json); json-pointer: /layers/1/reference_ancestry.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/data/validation/plan.json); json-pointer: /layers/1/reference_ancestry.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: Horizons and Astronomy Engine have related JPL comparison ancestry; separate implementations and acquisitions do not establish statistically independent errors.
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
-- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B002.json); json-pointer: /conventions/scope.
+- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json); json-pointer: /conventions/scope.
   SHA-256: 911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667
   Excerpt: One eclipse at one fixed site; no claim about all events or 1900-2100 coverage
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
@@ -90,16 +90,16 @@ Uncertainty: unknown; Neither contact tolerance nor the peak tolerance is a stat
 
 ### Evidence records
 
-- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B002.json); json-pointer: /criteria_note.
+- qualifies: [benchmarks/cases/B002.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B002.json); json-pointer: /criteria_note.
   SHA-256: 911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667
   Excerpt: 60 s preserves the predeclared historical B002 primary gate from the original baseline. The separately reported 5 s claim from docs/solar-system.md is now also enforced by tools/check_sky.mjs against the separately acquired one-minute reference; its peak gate remains 60 s. Neither tolerance is a statistical uncertainty. The historical baseline and its thresholds are not rewritten.
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
-- documents-implementation: [benchmarks/README.md](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/README.md); text: (whole text).
-  SHA-256: 6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a
+- documents-implementation: [benchmarks/README.md](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/README.md); text: (whole text).
+  SHA-256: 52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65
   Excerpt: | B002 `published_claim` | 5 s | Separately assesses the tighter documented contact claim against the same 30 s series |
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
-- qualifies: [benchmarks/README.md](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/README.md); text: (whole text).
-  SHA-256: 6c6e6ddfd99b70907aacc9092773282819ad81f164808ec6dd0d1c265625bd5a
+- qualifies: [benchmarks/README.md](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/README.md); text: (whole text).
+  SHA-256: 52e454a836b2824223367da274bc7397423bd0682a6fda52285a603b72fb8a65
   Excerpt: Both captures use the same Horizons solution and are related model evidence, not independent observations.
   Source horizons: [Horizons ephemeris API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)
 
@@ -125,18 +125,18 @@ Uncertainty: unknown; Manual picking, film/scan/lens distortion, aperture depth 
 
 ### Evidence records
 
-- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B008.json); json-pointer: /check_selection/role.
+- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json); json-pointer: /check_selection/role.
   SHA-256: 2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609
   Excerpt: same-photograph features excluded from homography fitting; diagnostic checks, not independent held-out photographs
   Source a11-photo-5952-jsc: [NASA JSC Gateway: AS11-40-5952](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40)
-- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B008.json); json-pointer: /scope_limits/0.
+- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json); json-pointer: /scope_limits/0.
   SHA-256: 2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609
   Excerpt: A free planar homography absorbs panel scale, aspect ratio and perspective. This diagnostic cannot establish absolute dimensions, a metric camera pose, lens calibration, terrain registration, lunar yaw or the full three-dimensional scene.
   Source a11-photo-5952-jsc: [NASA JSC Gateway: AS11-40-5952](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40)
-- documents-implementation: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B008.json); json-pointer: /criteria/note.
+- documents-implementation: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json); json-pointer: /criteria/note.
   SHA-256: 2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609
   Excerpt: Successful execution validates the comparison machinery and coverage. No physical accuracy threshold, standard uncertainty, goodness-of-fit probability or photographic pass verdict is assigned from these residuals.
-- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/21d1539a4a33068e78ce526a8bc550c0d608d57e/benchmarks/cases/B008.json); json-pointer: /independence/same_photo_checks.
+- qualifies: [benchmarks/cases/B008.json](https://github.com/uwarring82/moon-twin/blob/8ff3cea3105897b252d07bd6eb3d76e999c3eb51/benchmarks/cases/B008.json); json-pointer: /independence/same_photo_checks.
   SHA-256: 2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609
   Excerpt: All controls and checks share one film frame, scan, calibration and distortion field. Exclusion from fitting is narrower than independent observational validation.
   Source a11-photo-5952-jsc: [NASA JSC Gateway: AS11-40-5952](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40)

@@ -1,0 +1,1850 @@
+{
+  "schema_version": "1.0.0",
+  "id": "moon-twin-visual-fidelity-v2-rendering-cost",
+  "recorded_on": "2026-12-13",
+  "scope": "Matched static desktop draw-cost observations from the production renderer on one software Chromium/ANGLE SwiftShader environment. This record distinguishes the discarded initial design from the retained final candidate. It is not a GPU frame-rate measurement or real-device performance benchmark.",
+  "timing_protocol": {
+    "harness_commit": "d3d8f1d2de3e6956b2c1df31d01c3545e4e9aa46",
+    "harness_path": "tools/capture_visuals.mjs",
+    "harness_sha256": "824b8ef71d4442e4b87a615abac8dcc5e31ced820f60859e44e487b80044b2db",
+    "command_template": "MOON_MEASURE_COST=1 node tools/capture_visuals.mjs LOOPBACK_SITE_URL OUTPUT_DIRECTORY soil-macro,reflector-sunlit,reflector-walking",
+    "units": "ms",
+    "warmup_draws_per_shot": 3,
+    "initial_completion_barrier": "one RGBA pixel readback after the warmup draws",
+    "measured_draws_per_shot": 7,
+    "completion_call": "gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))",
+    "cpu_draw_submission_ms_definition": "performance.now() immediately after world.draw minus immediately before world.draw; records JavaScript submission and any work performed during that call. It does not measure asynchronous render completion.",
+    "synchronized_draw_ms_definition": "performance.now() after the one-pixel readback minus immediately before world.draw. This draw-plus-readback interval includes software rendering, browser/driver scheduling and readback overhead; it is not an isolated GPU timer query.",
+    "summary_definition": "Median is the fourth ordered sample of seven; all raw samples, means and extrema are retained. The HTML table rounds medians to nearest whole millisecond.",
+    "sampling_design": "Seven consecutive static draws per view in a separate browser run for each version, in baseline, discarded-initial and final-candidate order. These are repeated frames within one run, not seven independent devices or randomized replicate runs.",
+    "matched_conditions": "Camera position/orientation/zoom, projection, UTC, illumination, exposure, viewport, pixel ratio, pointer mode, shadow size and visible historical scene state are identical per view across all three runs.",
+    "source_authentication": "Every recorded local renderer/model/terrain/asset response body is SHA-256 and length checked against the declared immutable source commit. The capture harness is independently checked against its declared commit. No clean-HEAD inference is needed.",
+    "limitations": [
+      "Software ANGLE SwiftShader on Linux HeadlessChrome 140.0.7339.0; no physical phone, tablet or accelerated desktop GPU measurement.",
+      "CPU submission timings alone are insufficient to establish rendering cost. Draw-plus-readback times are not animation frame rates and must not be inverted into a claimed visitor FPS.",
+      "Host CPU/load and scheduler variance are not controlled or recorded. This small, ordered single-run comparison provides no statistical uncertainty interval or general speedup claim.",
+      "The baseline-to-candidate change includes both surface sampling and reflector geometry; these observations do not separately attribute each cost component.",
+      "The 1280 by 800 viewport, pixel ratio one and 4096-texel shadow map describe this desktop comparison only."
+    ]
+  },
+  "runs": [
+    {
+      "id": "baseline",
+      "status": "comparison-baseline",
+      "description": "starting main",
+      "source_commit": "fb883a534f903869f113ea57c20d6b01b0338e4c",
+      "source_tree": "5a683a864820efc139e7c90c97cab86cb18a221a",
+      "harness_commit": "d3d8f1d2de3e6956b2c1df31d01c3545e4e9aa46",
+      "original_capture_record_sha256": "eabdd1c8b1c8120f0546003742be520b2aae70b8b9d206438593700a614c6eea",
+      "original_capture_record_byte_length": 16437,
+      "capture_record_projection": "Timing samples, cameras, environment and source response identities are copied verbatim. Screenshot objects and the loopback site URL are omitted; timing PNGs are not required or referenced. The original-capture checksum identifies the input record before this projection.",
+      "schema_version_of_capture": "2.0.0",
+      "capture_started_utc": "2026-12-13T19:28:38.909Z",
+      "capture_completed_utc": "2026-12-13T19:29:01.739Z",
+      "default_simulation_utc": "1969-07-21T18:00:00Z",
+      "orbital_imagery": false,
+      "device_scale_factor": 1,
+      "source_identity_method": "SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim",
+      "harness": {
+        "path": "tools/capture_visuals.mjs",
+        "sha256": "824b8ef71d4442e4b87a615abac8dcc5e31ced820f60859e44e487b80044b2db"
+      },
+      "chromium": {
+        "protocolVersion": "1.3",
+        "product": "HeadlessChrome/140.0.7339.0",
+        "revision": "@27be8b77710f4405fdfeb4ee946fcabb0f6c92b2",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.0 Safari/537.36",
+        "jsVersion": "14.0.365"
+      },
+      "setup": {
+        "load_ms": 676.3999999985099,
+        "max_texture_size": 8192,
+        "webgl_vendor": "Google Inc. (Google)",
+        "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "timing_scope": "Seven repeated frames per shot with one RGBA pixel readback after each draw; CPU submission and completed draw plus readback are recorded separately. Includes browser scheduling and readback overhead on software WebGL; not a measured GPU animation frame rate or real-device benchmark.",
+      "loaded_source_files": [
+        {
+          "path": "data/body.json",
+          "status": 200,
+          "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+          "byte_length": 2754,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "status": 200,
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "byte_length": 19991,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/models/apollo11-equipment/manifest.json",
+          "status": 200,
+          "sha256": "b50e09c2e2c837dae393bc0010d92bbb87f38d5feb7243f42c227fcc191f5238",
+          "byte_length": 24559,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-regional.i16",
+          "status": 200,
+          "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+          "byte_length": 51842,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-relief.i16",
+          "status": 200,
+          "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+          "byte_length": 132098,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/grids.json",
+          "status": 200,
+          "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+          "byte_length": 2296,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-region.webp",
+          "status": 200,
+          "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+          "byte_length": 1600886,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-regolith.webp",
+          "status": 200,
+          "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+          "byte_length": 63776,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-descent.glb",
+          "status": 200,
+          "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+          "byte_length": 644504,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-foil.png",
+          "status": 200,
+          "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+          "byte_length": 32856,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-landed.glb",
+          "status": 200,
+          "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+          "byte_length": 3344368,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth-cloud-reference.webp",
+          "status": 200,
+          "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+          "byte_length": 593356,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth.webp",
+          "status": 200,
+          "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+          "byte_length": 49060,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/milchstrasse.webp",
+          "status": 200,
+          "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+          "byte_length": 218874,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/stars-xhip.bin",
+          "status": 200,
+          "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+          "byte_length": 30684,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/tranquility.webp",
+          "status": 200,
+          "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+          "byte_length": 123224,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/eagle-model.mjs",
+          "status": 200,
+          "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+          "byte_length": 795,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/ephemeris.mjs",
+          "status": 200,
+          "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+          "byte_length": 13464,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/equipment.mjs",
+          "status": 200,
+          "sha256": "43eb4638ad957eacb058ac88886e2caa6b0afd604bb0f1ec4b3cce15e266ff39",
+          "byte_length": 26793,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/footsteps.mjs",
+          "status": 200,
+          "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+          "byte_length": 1337,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/history.mjs",
+          "status": 200,
+          "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+          "byte_length": 2092,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/regolith.mjs",
+          "status": 200,
+          "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+          "byte_length": 6538,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/scene.js",
+          "status": 200,
+          "sha256": "948351d023284ab08cecb0e2611b95f41e297f9b12e935061bbeca8d21e3246b",
+          "byte_length": 19988,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/site-marker.js",
+          "status": 200,
+          "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+          "byte_length": 1143,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/sky.js",
+          "status": 200,
+          "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+          "byte_length": 7144,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/soil-mesh.js",
+          "status": 200,
+          "sha256": "95d0ae3f5f5f52c538ee00a0fd7fd82dbd1b043a691a906e6df626cc389901f0",
+          "byte_length": 7007,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/stars.js",
+          "status": 200,
+          "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+          "byte_length": 742,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/surface-appearance.mjs",
+          "status": 200,
+          "sha256": "d427a3c7560284734819e21a0e3af2ec2d8d55a091f1a248b48be6e4baa9e39d",
+          "byte_length": 1579,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/terrain.js",
+          "status": 200,
+          "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+          "byte_length": 4852,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/tracks.js",
+          "status": 200,
+          "sha256": "58dd5e12fe2e19dead641710ec061270adeb0d910fef2d7b0392a265ce10eb76",
+          "byte_length": 2687,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/astronomy-2.1.19.mjs",
+          "status": 200,
+          "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+          "byte_length": 55322,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/GLTFLoader-r170.mjs",
+          "status": 200,
+          "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+          "byte_length": 46883,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/three.module.min.js",
+          "status": 200,
+          "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "byte_length": 691648,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vision.mjs",
+          "status": 200,
+          "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+          "byte_length": 572,
+          "evidence": "actual browser response body"
+        }
+      ],
+      "shots": [
+        {
+          "id": "soil-macro",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -11.78,
+            "z": 6.94,
+            "height": 0.13,
+            "heading": 0.682316554874744,
+            "pitch": -0.531113807760852,
+            "zoom": 1
+          },
+          "simulation_utc": "1969-07-21T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.928588612610606,
+              0.37067255870561977,
+              -0.018028942080420773
+            ],
+            "earth_direction": [
+              -0.5152745030758786,
+              0.8560023917822501,
+              -0.04185799497077941
+            ],
+            "sunlight": 0.9695146980670605,
+            "earthlight": 4.103070782610208e-05,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0266280822425682,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            1.0999999977648258,
+            1.4000000022351742,
+            1.1000000014901161,
+            1.0999999977648258,
+            0.6999999992549419,
+            3.699999999254942,
+            1
+          ],
+          "synchronized_draw_ms": [
+            532.7999999970198,
+            544.6000000014901,
+            499.80000000074506,
+            491.30000000074506,
+            541.6999999992549,
+            553.8999999985099,
+            528.8000000007451
+          ],
+          "cpu_draw_submission_ms_mean": 1.4428571425378323,
+          "synchronized_draw_ms_mean": 527.55714285693,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-sunlit",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -2.606,
+            "z": 22.56,
+            "height": 1.1,
+            "heading": 0.6947382761967034,
+            "pitch": -0.5174958125712592,
+            "zoom": 1.8
+          },
+          "zoom": 1.8,
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 29.6829986816328,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            1.5999999977648258,
+            1.8999999985098839,
+            1,
+            1.699999999254942,
+            3.2999999970197678,
+            1.3999999985098839,
+            1.3999999985098839
+          ],
+          "synchronized_draw_ms": [
+            574.5,
+            571.7999999970198,
+            559.2000000029802,
+            666.5,
+            573,
+            639.6999999992549,
+            581.8000000007451
+          ],
+          "cpu_draw_submission_ms_mean": 1.757142855652741,
+          "synchronized_draw_ms_mean": 595.2142857142857,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-walking",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -3.1,
+            "z": 23.1,
+            "height": 1.65,
+            "heading": 0.7094775772568637,
+            "pitch": -0.5616746941179568,
+            "zoom": 1
+          },
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            1.7999999970197678,
+            1.300000000745058,
+            1.2000000029802322,
+            1.3999999985098839,
+            2.399999998509884,
+            1.3999999985098839,
+            1
+          ],
+          "synchronized_draw_ms": [
+            587.1999999992549,
+            592.5999999977648,
+            678.7000000029802,
+            586.5,
+            679.1999999992549,
+            592.3999999985099,
+            600.5
+          ],
+          "cpu_draw_submission_ms_mean": 1.4999999994678157,
+          "synchronized_draw_ms_mean": 616.7285714282522,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discarded_initial",
+      "status": "discarded",
+      "description": "discarded design: blended fine and aggregate samples",
+      "source_commit": "5d2b942043bfe0dc223d2270c972d98aa0a79663",
+      "source_tree": "d53137f075dfdfa9122f62f3f5bfa8e7ceed7921",
+      "harness_commit": "d3d8f1d2de3e6956b2c1df31d01c3545e4e9aa46",
+      "original_capture_record_sha256": "31d7b757207e25a388678fc39ff6b5f94e5bdf85ec8c9253a252855936c796e9",
+      "original_capture_record_byte_length": 16481,
+      "capture_record_projection": "Timing samples, cameras, environment and source response identities are copied verbatim. Screenshot objects and the loopback site URL are omitted; timing PNGs are not required or referenced. The original-capture checksum identifies the input record before this projection.",
+      "schema_version_of_capture": "2.0.0",
+      "capture_started_utc": "2026-12-13T19:29:01.889Z",
+      "capture_completed_utc": "2026-12-13T19:29:39.588Z",
+      "default_simulation_utc": "1969-07-21T18:00:00Z",
+      "orbital_imagery": false,
+      "device_scale_factor": 1,
+      "source_identity_method": "SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim",
+      "harness": {
+        "path": "tools/capture_visuals.mjs",
+        "sha256": "824b8ef71d4442e4b87a615abac8dcc5e31ced820f60859e44e487b80044b2db"
+      },
+      "chromium": {
+        "protocolVersion": "1.3",
+        "product": "HeadlessChrome/140.0.7339.0",
+        "revision": "@27be8b77710f4405fdfeb4ee946fcabb0f6c92b2",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.0 Safari/537.36",
+        "jsVersion": "14.0.365"
+      },
+      "setup": {
+        "load_ms": 689.3999999985099,
+        "max_texture_size": 8192,
+        "webgl_vendor": "Google Inc. (Google)",
+        "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "timing_scope": "Seven repeated frames per shot with one RGBA pixel readback after each draw; CPU submission and completed draw plus readback are recorded separately. Includes browser scheduling and readback overhead on software WebGL; not a measured GPU animation frame rate or real-device benchmark.",
+      "loaded_source_files": [
+        {
+          "path": "data/body.json",
+          "status": 200,
+          "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+          "byte_length": 2754,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "status": 200,
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "byte_length": 19991,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/models/apollo11-equipment/manifest.json",
+          "status": 200,
+          "sha256": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811",
+          "byte_length": 32629,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-regional.i16",
+          "status": 200,
+          "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+          "byte_length": 51842,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-relief.i16",
+          "status": 200,
+          "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+          "byte_length": 132098,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/grids.json",
+          "status": 200,
+          "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+          "byte_length": 2296,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-region.webp",
+          "status": 200,
+          "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+          "byte_length": 1600886,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-regolith.webp",
+          "status": 200,
+          "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+          "byte_length": 63776,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-descent.glb",
+          "status": 200,
+          "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+          "byte_length": 644504,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-foil.png",
+          "status": 200,
+          "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+          "byte_length": 32856,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-landed.glb",
+          "status": 200,
+          "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+          "byte_length": 3344368,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth-cloud-reference.webp",
+          "status": 200,
+          "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+          "byte_length": 593356,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth.webp",
+          "status": 200,
+          "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+          "byte_length": 49060,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/milchstrasse.webp",
+          "status": 200,
+          "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+          "byte_length": 218874,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/stars-xhip.bin",
+          "status": 200,
+          "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+          "byte_length": 30684,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/tranquility.webp",
+          "status": 200,
+          "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+          "byte_length": 123224,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/eagle-model.mjs",
+          "status": 200,
+          "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+          "byte_length": 795,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/ephemeris.mjs",
+          "status": 200,
+          "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+          "byte_length": 13464,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/equipment.mjs",
+          "status": 200,
+          "sha256": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3",
+          "byte_length": 32681,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/footsteps.mjs",
+          "status": 200,
+          "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+          "byte_length": 1337,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/history.mjs",
+          "status": 200,
+          "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+          "byte_length": 2092,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/regolith.mjs",
+          "status": 200,
+          "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+          "byte_length": 6538,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/scene.js",
+          "status": 200,
+          "sha256": "f465c7ab4d274cc110bf700ad1504717bf91b9deff17000a462243dd6d407ccc",
+          "byte_length": 20290,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/site-marker.js",
+          "status": 200,
+          "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+          "byte_length": 1143,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/sky.js",
+          "status": 200,
+          "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+          "byte_length": 7144,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/soil-mesh.js",
+          "status": 200,
+          "sha256": "a657a756191dc0adf5a61d871c0805272909379d6dee4abc3f075e1049e7a4b1",
+          "byte_length": 6922,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/stars.js",
+          "status": 200,
+          "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+          "byte_length": 742,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/surface-appearance.mjs",
+          "status": 200,
+          "sha256": "257ee9487c3312761e08413c18f8052ead6fc9fce205f6de794f85b57dcb6b36",
+          "byte_length": 3005,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/terrain.js",
+          "status": 200,
+          "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+          "byte_length": 4852,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/tracks.js",
+          "status": 200,
+          "sha256": "58dd5e12fe2e19dead641710ec061270adeb0d910fef2d7b0392a265ce10eb76",
+          "byte_length": 2687,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/astronomy-2.1.19.mjs",
+          "status": 200,
+          "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+          "byte_length": 55322,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/GLTFLoader-r170.mjs",
+          "status": 200,
+          "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+          "byte_length": 46883,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/three.module.min.js",
+          "status": 200,
+          "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "byte_length": 691648,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vision.mjs",
+          "status": 200,
+          "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+          "byte_length": 572,
+          "evidence": "actual browser response body"
+        }
+      ],
+      "shots": [
+        {
+          "id": "soil-macro",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -11.78,
+            "z": 6.94,
+            "height": 0.13,
+            "heading": 0.682316554874744,
+            "pitch": -0.531113807760852,
+            "zoom": 1
+          },
+          "simulation_utc": "1969-07-21T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.928588612610606,
+              0.37067255870561977,
+              -0.018028942080420773
+            ],
+            "earth_direction": [
+              -0.5152745030758786,
+              0.8560023917822501,
+              -0.04185799497077941
+            ],
+            "sunlight": 0.9695146980670605,
+            "earthlight": 4.103070782610208e-05,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0266280822425682,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            1.300000000745058,
+            1.2999999970197678,
+            0.8999999985098839,
+            1.3999999985098839,
+            2,
+            1.4000000022351742,
+            0.8999999985098839
+          ],
+          "synchronized_draw_ms": [
+            963.7000000029802,
+            933.6999999992549,
+            919.3000000007451,
+            973.8999999985099,
+            938.6999999992549,
+            942.9000000022352,
+            892.2999999970198
+          ],
+          "cpu_draw_submission_ms_mean": 1.3142857136470931,
+          "synchronized_draw_ms_mean": 937.7857142857143,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-sunlit",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -2.606,
+            "z": 22.56,
+            "height": 1.1,
+            "heading": 0.6947382761967034,
+            "pitch": -0.5174958125712592,
+            "zoom": 1.8
+          },
+          "zoom": 1.8,
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 29.6829986816328,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            2.399999998509884,
+            2.400000002235174,
+            1.3999999985098839,
+            2.800000000745058,
+            1.800000000745058,
+            1.9000000022351742,
+            1.5
+          ],
+          "synchronized_draw_ms": [
+            1156.5999999977648,
+            963.9000000022352,
+            936.2999999970198,
+            943.3000000007451,
+            968,
+            975.1999999992549,
+            971.9000000022352
+          ],
+          "cpu_draw_submission_ms_mean": 2.028571428997176,
+          "synchronized_draw_ms_mean": 987.8857142856078,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-walking",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -3.1,
+            "z": 23.1,
+            "height": 1.65,
+            "heading": 0.7094775772568637,
+            "pitch": -0.5616746941179568,
+            "zoom": 1
+          },
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            2.600000001490116,
+            1.2000000029802322,
+            1.5999999977648258,
+            1.3999999985098839,
+            1.2000000029802322,
+            2.199999999254942,
+            1.199999999254942
+          ],
+          "synchronized_draw_ms": [
+            1241.3999999985099,
+            1224.7000000029802,
+            1323,
+            1310.2999999970198,
+            1172.6000000014901,
+            1155.300000000745,
+            1155.5
+          ],
+          "cpu_draw_submission_ms_mean": 1.6285714288907391,
+          "synchronized_draw_ms_mean": 1226.114285714392,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "final_candidate",
+      "status": "final-candidate",
+      "description": "retained design: blend only resolved fine detail; original aggregate sampling",
+      "source_commit": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
+      "source_tree": "e1671854c0ff7018df6ff5eb5cc31e4ff01484c7",
+      "harness_commit": "d3d8f1d2de3e6956b2c1df31d01c3545e4e9aa46",
+      "original_capture_record_sha256": "c2e56a58389b1b7e88edd66d5187b7189d1944df9ffc831dd2db1600bb746edb",
+      "original_capture_record_byte_length": 16427,
+      "capture_record_projection": "Timing samples, cameras, environment and source response identities are copied verbatim. Screenshot objects and the loopback site URL are omitted; timing PNGs are not required or referenced. The original-capture checksum identifies the input record before this projection.",
+      "schema_version_of_capture": "2.0.0",
+      "capture_started_utc": "2026-12-13T19:32:27.108Z",
+      "capture_completed_utc": "2026-12-13T19:32:53.336Z",
+      "default_simulation_utc": "1969-07-21T18:00:00Z",
+      "orbital_imagery": false,
+      "device_scale_factor": 1,
+      "source_identity_method": "SHA-256 of actual local JavaScript/JSON, terrain and renderer-asset browser response bodies; optional unimported file probes explicitly distinguished; no clean-HEAD claim",
+      "harness": {
+        "path": "tools/capture_visuals.mjs",
+        "sha256": "824b8ef71d4442e4b87a615abac8dcc5e31ced820f60859e44e487b80044b2db"
+      },
+      "chromium": {
+        "protocolVersion": "1.3",
+        "product": "HeadlessChrome/140.0.7339.0",
+        "revision": "@27be8b77710f4405fdfeb4ee946fcabb0f6c92b2",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.0 Safari/537.36",
+        "jsVersion": "14.0.365"
+      },
+      "setup": {
+        "load_ms": 928.3999999985099,
+        "max_texture_size": 8192,
+        "webgl_vendor": "Google Inc. (Google)",
+        "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "timing_scope": "Seven repeated frames per shot with one RGBA pixel readback after each draw; CPU submission and completed draw plus readback are recorded separately. Includes browser scheduling and readback overhead on software WebGL; not a measured GPU animation frame rate or real-device benchmark.",
+      "loaded_source_files": [
+        {
+          "path": "data/body.json",
+          "status": 200,
+          "sha256": "68a166ec258f07ac397565b452bc3b032130e855ab94a5059fc0a4e13fb45408",
+          "byte_length": 2754,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/missions/artifacts.json",
+          "status": 200,
+          "sha256": "02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2",
+          "byte_length": 19991,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/models/apollo11-equipment/manifest.json",
+          "status": 200,
+          "sha256": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811",
+          "byte_length": 32629,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-regional.i16",
+          "status": 200,
+          "sha256": "88ae597d6febbf742e0dbdc6826d798e37bc9f36bcc2975d2aca6f3f81a863f7",
+          "byte_length": 51842,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/apollo11-relief.i16",
+          "status": 200,
+          "sha256": "27861b1a37572592eec1f4dc219e7ebd7c853f3bb24165836db0dd36ab1430a2",
+          "byte_length": 132098,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "data/terrain/grids.json",
+          "status": 200,
+          "sha256": "2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e",
+          "byte_length": 2296,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-region.webp",
+          "status": 200,
+          "sha256": "9d7c93d0078d90f47692cbbead523701839b3866364974464e8d47937b665d43",
+          "byte_length": 1600886,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/apollo11-regolith.webp",
+          "status": 200,
+          "sha256": "89ad1385f08acae56be210fdd10aa26859789b0230e3f37a3e6f2850e183db1d",
+          "byte_length": 63776,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-descent.glb",
+          "status": 200,
+          "sha256": "db2fe1befe0962b523c713f4693f03618342cef28865c4201af0baee4199f143",
+          "byte_length": 644504,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-foil.png",
+          "status": 200,
+          "sha256": "a95552542f642be7f8778bf942e379f7d6d4d56dcab877466af4dac772b19ff4",
+          "byte_length": 32856,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/eagle-landed.glb",
+          "status": 200,
+          "sha256": "e6a23949d462ded725cc7e87af4da85e83b0cd72f62a1a43156dba9b7343fadf",
+          "byte_length": 3344368,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth-cloud-reference.webp",
+          "status": 200,
+          "sha256": "e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
+          "byte_length": 593356,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/earth.webp",
+          "status": 200,
+          "sha256": "d2c8e9c8674e4348f980390fb3e6451dbed616f001ec4d2d6b9cbd3a5bf78e8f",
+          "byte_length": 49060,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/milchstrasse.webp",
+          "status": 200,
+          "sha256": "21e13fcde9bda2130ae6817069ede50d521e76b1926cdaa3653ab0a4722861da",
+          "byte_length": 218874,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/stars-xhip.bin",
+          "status": 200,
+          "sha256": "26084c192416928e1a74de2ba7ea47bcfdbf093c2d64a7fadc62930c3b5bc642",
+          "byte_length": 30684,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/assets/tranquility.webp",
+          "status": 200,
+          "sha256": "d528448d3a23b145553b46bc71c9649bce0da79313e63d6f1b2ceaeb84849943",
+          "byte_length": 123224,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/eagle-model.mjs",
+          "status": 200,
+          "sha256": "f5e5f2aac1ae405ac6255ea2bba615d746f5bdfeb0e2cf9890260ef84627c668",
+          "byte_length": 795,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/ephemeris.mjs",
+          "status": 200,
+          "sha256": "b1bec1c159c457d195e5ae41e2b9cf62aa2032bf3bb1a4ce922e3f0990bd3023",
+          "byte_length": 13464,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/equipment.mjs",
+          "status": 200,
+          "sha256": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3",
+          "byte_length": 32681,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/footsteps.mjs",
+          "status": 200,
+          "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966",
+          "byte_length": 1337,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/history.mjs",
+          "status": 200,
+          "sha256": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+          "byte_length": 2092,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/regolith.mjs",
+          "status": 200,
+          "sha256": "1eb15781f6c06e368b5f8c2571c083e316dc2ddf7ae1f7ca2b1dcd155f6bdd78",
+          "byte_length": 6538,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/scene.js",
+          "status": 200,
+          "sha256": "5063d3a08ad56aa83a67446e9cd8acb4e839673113df898baef632e458be8c38",
+          "byte_length": 20563,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/site-marker.js",
+          "status": 200,
+          "sha256": "bd425ec9ab180acb08d4c960320031ec2de84cc0c9af0cde23d871a4ef89ae96",
+          "byte_length": 1143,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/sky.js",
+          "status": 200,
+          "sha256": "360fb28b02cdbf96a3b04784297c60f891bb5a04141675e3399a17acb325c26f",
+          "byte_length": 7144,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/soil-mesh.js",
+          "status": 200,
+          "sha256": "a657a756191dc0adf5a61d871c0805272909379d6dee4abc3f075e1049e7a4b1",
+          "byte_length": 6922,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/stars.js",
+          "status": 200,
+          "sha256": "9a68619cb94f254b3391b0fe3435aad9cee59ae6f5fe2f7fd1d8d6ae1c7549d3",
+          "byte_length": 742,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/surface-appearance.mjs",
+          "status": 200,
+          "sha256": "b528e942a6b357329f17287a04555b5ff28588851a5ba8700ffa319094f27f4f",
+          "byte_length": 3074,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/terrain.js",
+          "status": 200,
+          "sha256": "87dd0436e25ca36812a713bcc0d03ad7b36f2be4d787304ec43849333bd8ed4f",
+          "byte_length": 4852,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/tracks.js",
+          "status": 200,
+          "sha256": "58dd5e12fe2e19dead641710ec061270adeb0d910fef2d7b0392a265ce10eb76",
+          "byte_length": 2687,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/astronomy-2.1.19.mjs",
+          "status": 200,
+          "sha256": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+          "byte_length": 55322,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/GLTFLoader-r170.mjs",
+          "status": 200,
+          "sha256": "6b2d8626a5b3fcb2e8e2159e2421ace2494c3d7c05b3ef436cf76bb3a9b6a628",
+          "byte_length": 46883,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vendor/three.module.min.js",
+          "status": 200,
+          "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "byte_length": 691648,
+          "evidence": "actual browser response body"
+        },
+        {
+          "path": "explorer/vision.mjs",
+          "status": 200,
+          "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+          "byte_length": 572,
+          "evidence": "actual browser response body"
+        }
+      ],
+      "shots": [
+        {
+          "id": "soil-macro",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -11.78,
+            "z": 6.94,
+            "height": 0.13,
+            "heading": 0.682316554874744,
+            "pitch": -0.531113807760852,
+            "zoom": 1
+          },
+          "simulation_utc": "1969-07-21T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.928588612610606,
+              0.37067255870561977,
+              -0.018028942080420773
+            ],
+            "earth_direction": [
+              -0.5152745030758786,
+              0.8560023917822501,
+              -0.04185799497077941
+            ],
+            "sunlight": 0.9695146980670605,
+            "earthlight": 4.103070782610208e-05,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0266280822425682,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            2.300000000745058,
+            1.0999999977648258,
+            0.8999999985098839,
+            3.300000000745058,
+            0.8000000007450581,
+            0.8000000007450581,
+            1.300000000745058
+          ],
+          "synchronized_draw_ms": [
+            656.2000000029802,
+            641.5,
+            743.0999999977648,
+            732.6999999992549,
+            757.8000000007451,
+            874.3999999985099,
+            761.3000000007451
+          ],
+          "cpu_draw_submission_ms_mean": 1.5,
+          "synchronized_draw_ms_mean": 738.1428571428571,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-sunlit",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -2.606,
+            "z": 22.56,
+            "height": 1.1,
+            "heading": 0.6947382761967034,
+            "pitch": -0.5174958125712592,
+            "zoom": 1.8
+          },
+          "zoom": 1.8,
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 29.6829986816328,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            1.3999999985098839,
+            1.6000000014901161,
+            1.5,
+            1.8999999985098839,
+            1.300000000745058,
+            1.5,
+            2.399999998509884
+          ],
+          "synchronized_draw_ms": [
+            691.0999999977648,
+            694.4000000022352,
+            684.8000000007451,
+            609.3999999985099,
+            619.6000000014901,
+            627.5,
+            646.6999999992549
+          ],
+          "cpu_draw_submission_ms_mean": 1.6571428568235465,
+          "synchronized_draw_ms_mean": 653.3571428571429,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        },
+        {
+          "id": "reflector-walking",
+          "width": 1280,
+          "height": 800,
+          "camera": {
+            "x": -3.1,
+            "z": 23.1,
+            "height": 1.65,
+            "heading": 0.7094775772568637,
+            "pitch": -0.5616746941179568,
+            "zoom": 1
+          },
+          "utc": "1969-07-25T18:00:00Z",
+          "simulation_utc": "1969-07-25T18:00:00Z",
+          "illumination": {
+            "sun_direction": [
+              0.332288067574568,
+              0.9431263091569599,
+              -0.009869403402932853
+            ],
+            "earth_direction": [
+              -0.46988566295862066,
+              0.8765056586386388,
+              -0.10461975970333753
+            ],
+            "sunlight": 0.9663696309014187,
+            "earthlight": 6.574732155815071e-06,
+            "refracted": 0
+          },
+          "exposure": {
+            "adaptation_seconds": 120,
+            "target_gain": 1.0294984714089974,
+            "tone_mapping": "Three.js default NoToneMapping",
+            "tone_mapping_exposure": 1
+          },
+          "camera_projection": {
+            "vertical_fov_degrees": 51,
+            "effective_vertical_fov_degrees": 51,
+            "near_m": 0.075,
+            "far_m": 16000
+          },
+          "coarse_pointer": false,
+          "timing_completion": "one RGBA pixel readback",
+          "cpu_draw_submission_ms": [
+            2.199999999254942,
+            2.099999997764826,
+            1.7000000029802322,
+            1.300000000745058,
+            1.0999999977648258,
+            1.199999999254942,
+            1.7999999970197678
+          ],
+          "synchronized_draw_ms": [
+            560,
+            586.7999999970198,
+            599.5,
+            551.9000000022352,
+            561.5,
+            588.8000000007451,
+            564.5
+          ],
+          "cpu_draw_submission_ms_mean": 1.6285714278263705,
+          "synchronized_draw_ms_mean": 573.2857142857143,
+          "dataset": {
+            "engine": "three.js r170",
+            "equipmentAvailability": "ready",
+            "equipmentVisible": "lrrr,psep,tv-camera",
+            "flagGeometry": "unresolved",
+            "shadowMapSize": "4096",
+            "eagleGeometry": "descent"
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "soil-macro",
+      "matched_conditions": {
+        "camera": {
+          "x": -11.78,
+          "z": 6.94,
+          "height": 0.13,
+          "heading": 0.682316554874744,
+          "pitch": -0.531113807760852,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-21T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.928588612610606,
+            0.37067255870561977,
+            -0.018028942080420773
+          ],
+          "earth_direction": [
+            -0.5152745030758786,
+            0.8560023917822501,
+            -0.04185799497077941
+          ],
+          "sunlight": 0.9695146980670605,
+          "earthlight": 4.103070782610208e-05,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0266280822425682,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "matched_scene_dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "sample_summary": {
+        "baseline": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.0999999977648258,
+            "mean": 1.4428571425378323,
+            "minimum": 0.6999999992549419,
+            "maximum": 3.699999999254942
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 532.7999999970198,
+            "mean": 527.55714285693,
+            "minimum": 491.30000000074506,
+            "maximum": 553.8999999985099
+          }
+        },
+        "discarded_initial": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.300000000745058,
+            "mean": 1.3142857136470931,
+            "minimum": 0.8999999985098839,
+            "maximum": 2
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 938.6999999992549,
+            "mean": 937.7857142857143,
+            "minimum": 892.2999999970198,
+            "maximum": 973.8999999985099
+          }
+        },
+        "final_candidate": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.0999999977648258,
+            "mean": 1.5,
+            "minimum": 0.8000000007450581,
+            "maximum": 3.300000000745058
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 743.0999999977648,
+            "mean": 738.1428571428571,
+            "minimum": 641.5,
+            "maximum": 874.3999999985099
+          }
+        }
+      },
+      "final_vs_baseline": {
+        "draw_plus_readback_median_ratio": 1.3947072072108133,
+        "draw_plus_readback_median_difference_ms": 210.30000000074506,
+        "draw_plus_readback_median_percent_change": 39.470720721081335
+      }
+    },
+    {
+      "id": "reflector-sunlit",
+      "matched_conditions": {
+        "camera": {
+          "x": -2.606,
+          "z": 22.56,
+          "height": 1.1,
+          "heading": 0.6947382761967034,
+          "pitch": -0.5174958125712592,
+          "zoom": 1.8
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 29.6829986816328,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "matched_scene_dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "sample_summary": {
+        "baseline": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.5999999977648258,
+            "mean": 1.757142855652741,
+            "minimum": 1,
+            "maximum": 3.2999999970197678
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 574.5,
+            "mean": 595.2142857142857,
+            "minimum": 559.2000000029802,
+            "maximum": 666.5
+          }
+        },
+        "discarded_initial": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.9000000022351742,
+            "mean": 2.028571428997176,
+            "minimum": 1.3999999985098839,
+            "maximum": 2.800000000745058
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 968,
+            "mean": 987.8857142856078,
+            "minimum": 936.2999999970198,
+            "maximum": 1156.5999999977648
+          }
+        },
+        "final_candidate": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.5,
+            "mean": 1.6571428568235465,
+            "minimum": 1.300000000745058,
+            "maximum": 2.399999998509884
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 646.6999999992549,
+            "mean": 653.3571428571429,
+            "minimum": 609.3999999985099,
+            "maximum": 694.4000000022352
+          }
+        }
+      },
+      "final_vs_baseline": {
+        "draw_plus_readback_median_ratio": 1.1256744995635422,
+        "draw_plus_readback_median_difference_ms": 72.19999999925494,
+        "draw_plus_readback_median_percent_change": 12.567449956354215
+      }
+    },
+    {
+      "id": "reflector-walking",
+      "matched_conditions": {
+        "camera": {
+          "x": -3.1,
+          "z": 23.1,
+          "height": 1.65,
+          "heading": 0.7094775772568637,
+          "pitch": -0.5616746941179568,
+          "zoom": 1
+        },
+        "simulation_utc": "1969-07-25T18:00:00Z",
+        "illumination": {
+          "sun_direction": [
+            0.332288067574568,
+            0.9431263091569599,
+            -0.009869403402932853
+          ],
+          "earth_direction": [
+            -0.46988566295862066,
+            0.8765056586386388,
+            -0.10461975970333753
+          ],
+          "sunlight": 0.9663696309014187,
+          "earthlight": 6.574732155815071e-06,
+          "refracted": 0
+        },
+        "exposure": {
+          "adaptation_seconds": 120,
+          "target_gain": 1.0294984714089974,
+          "tone_mapping": "Three.js default NoToneMapping",
+          "tone_mapping_exposure": 1
+        },
+        "camera_projection": {
+          "vertical_fov_degrees": 51,
+          "effective_vertical_fov_degrees": 51,
+          "near_m": 0.075,
+          "far_m": 16000
+        },
+        "width": 1280,
+        "height": 800,
+        "coarse_pointer": false
+      },
+      "device_pixel_ratio": 1,
+      "matched_scene_dataset": {
+        "engine": "three.js r170",
+        "equipmentAvailability": "ready",
+        "equipmentVisible": "lrrr,psep,tv-camera",
+        "flagGeometry": "unresolved",
+        "shadowMapSize": "4096",
+        "eagleGeometry": "descent"
+      },
+      "sample_summary": {
+        "baseline": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.3999999985098839,
+            "mean": 1.4999999994678157,
+            "minimum": 1,
+            "maximum": 2.399999998509884
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 592.5999999977648,
+            "mean": 616.7285714282522,
+            "minimum": 586.5,
+            "maximum": 679.1999999992549
+          }
+        },
+        "discarded_initial": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.3999999985098839,
+            "mean": 1.6285714288907391,
+            "minimum": 1.199999999254942,
+            "maximum": 2.600000001490116
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 1224.7000000029802,
+            "mean": 1226.114285714392,
+            "minimum": 1155.300000000745,
+            "maximum": 1323
+          }
+        },
+        "final_candidate": {
+          "cpu_draw_submission_ms": {
+            "count": 7,
+            "median": 1.7000000029802322,
+            "mean": 1.6285714278263705,
+            "minimum": 1.0999999977648258,
+            "maximum": 2.199999999254942
+          },
+          "draw_plus_readback_ms": {
+            "count": 7,
+            "median": 564.5,
+            "mean": 573.2857142857143,
+            "minimum": 551.9000000022352,
+            "maximum": 599.5
+          }
+        }
+      },
+      "final_vs_baseline": {
+        "draw_plus_readback_median_ratio": 0.9525818427305589,
+        "draw_plus_readback_median_difference_ms": -28.099999997764826,
+        "draw_plus_readback_median_percent_change": -4.741815726944109
+      }
+    }
+  ],
+  "decision": {
+    "discarded_source_commit": "5d2b942043bfe0dc223d2270c972d98aa0a79663",
+    "retained_source_commit": "8ff3cea3105897b252d07bd6eb3d76e999c3eb51",
+    "change": "Remove the extra four-sample blending from the aggregate layer and omit fine blended sampling when its inherited projected-detail fade is zero. Retain the close-view fine-detail improvement and reflector construction.",
+    "observed_tradeoff": "The final candidate retains a higher close-ground median than baseline (about 533 to 743 ms including readback). The reflector close view changes about 575 to 647 ms, while walking changes about 593 to 565 ms. The latter small decrease is not evidence of a general speedup. Compared with the discarded initial design, narrowing avoids its large walking-view cost in this environment.",
+    "boundary": "This is a bounded visual-quality/cost choice, not a measured hardware performance guarantee. Future device-specific profiling remains separate."
+  }
+}
