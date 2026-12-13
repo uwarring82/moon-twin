@@ -4,8 +4,8 @@ Definitions and unresolved calibration of the illustrative thermal and equivalen
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:fb9267e5a131c20e922666a925072b3937f2ff0541c91eb446f4550d2761c719
-Review baseline: 0306356170052d01fed33f2859148a5e48548c16
+Knowledge snapshot: sha256:aa60499f3351b3bdf7b156e76e9a98c759fea775f575cee96f669337f7e83c68
+Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Argon momentum flux is not measured ambient pressure
 
@@ -26,15 +26,15 @@ Uncertainty: unknown; Local inventory and transport are uncalibrated; physical a
 
 ### Evidence records
 
-- documents-implementation: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/5/scope.
+- documents-implementation: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/5/scope.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: Stationary local column p = f N m g, with illustrative inventory N = 1e14 m^-2
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/5/physical_accuracy_missing_reason.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/5/physical_accuracy_missing_reason.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: Surface momentum flux and spacecraft number density are different quantities; transport and local inventory are not calibrated.
   Source ladee-nms: [LADEE Neutral Mass Spectrometer](https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html)
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
-- qualifies: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/docs/assumptions.html); text: (whole text).
+- qualifies: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
   SHA-256: f20b388cb109c3ebf993aec6d03ae8efe6b6325fb00a85c6eab291a4104f0b3d
   Excerpt: The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
@@ -60,15 +60,15 @@ Uncertainty: unknown; Physical temperature accuracy is unknown; no measured erro
 
 ### Evidence records
 
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/4/physical_accuracy_missing_reason.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/4/physical_accuracy_missing_reason.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: No Diviner product has yet been fitted or independently validated; the numerical tolerances do not describe measurement accuracy.
   Source diviner: [LRO Diviner RDR and gridded products](https://pds-geosciences.wustl.edu/missions/lro/diviner.htm)
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/4/observation_operator.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/4/observation_operator.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: Future: radiance per instrument channel integrated over actual footprint, geometry and time
   Source diviner: [LRO Diviner RDR and gridded products](https://pds-geosciences.wustl.edu/missions/lro/diviner.htm)
-- documents-implementation: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/4/status.
+- documents-implementation: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/4/status.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: uncalibrated-model
 

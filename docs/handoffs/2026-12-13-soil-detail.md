@@ -13,7 +13,7 @@ Its walking-height comparison was nearly featureless: that revision reduced
 texture repetition but added no resolved surface geometry.
 
 This contribution is on `feat/detailed-lunar-soil`. The rendering and capture
-harness checkpoint is `a34b7ab84ef12975bf96316c5c1023262458e735`, tree
+harness checkpoint is `0b9b9f301819ae7fe49816aa2c605751f10deb73`, tree
 `1bf547373f05c7c94cd7bfab1826da6114516ac2`. The images retain that exact rendering
 checkpoint, separately from the publication integration described below. The PR conversation for this branch
 records final review, exact-head CI, integration and publication receipts; this
@@ -24,7 +24,7 @@ steps. Contribution history is to be preserved on integration.
 
 After the user authorized merging and publication, remote main had advanced to
 `16609b8588ecdd338ad461c516b439e6da84f4b0` through PR #23's direct artifact
-inspection. Merge checkpoint `0306356170052d01fed33f2859148a5e48548c16`
+inspection. Merge checkpoint `02f212b3bf788b5d4d3770867a567c5d5101ce89`
 preserves both contributions. Its combined assumptions are the new knowledge
 provenance baseline; the 21 claims retain their scientific and search fields.
 
@@ -35,6 +35,29 @@ The original soil material, fragment implementation and all 15 matched image
 pairs remain unchanged. The integrated scene's new inspection control flow is
 covered by the combined full browser workflow; the earlier captures continue
 to identify their original source rather than claiming capture from this merge.
+
+## Published identity mapping
+
+The connected GitHub account created the published commits because the local
+Git transport had no write credentials. Each uploaded blob and complete tree
+was checked against the reviewed local Git object. Commit metadata differs;
+the file trees, commit sequence and ordered merge parents are preserved.
+The comparison manifest and current knowledge provenance now use the published
+equivalents. Raw captures, images and historical frozen records are unchanged.
+
+| Reviewed local commit | Published equivalent | Identical tree |
+| --- | --- | --- |
+| `a34b7ab84ef12975bf96316c5c1023262458e735` | `0b9b9f301819ae7fe49816aa2c605751f10deb73` | `1bf547373f05c7c94cd7bfab1826da6114516ac2` |
+| `be90f975bc00827d3f184a8dfbd32609b54e807f` | `360d1e81be3f9fbfce8782eda6ba0d8f28a3eb1c` | `d8cfcb801a55d01835d65ad7b4e590d4fa3e2029` |
+| `03584e50fa662cdf425df4058c1bf64f3ce464b3` | `3c45d31131e5fcfad9d0e0576ccbc5197d1fbac4` | `283a830d390e77409dad138f6a1ce4164c74be50` |
+| `0306356170052d01fed33f2859148a5e48548c16` | `02f212b3bf788b5d4d3770867a567c5d5101ce89` | `18cd1c9119130be17bf2360da058bfcecbee1fd1` |
+| `e779f509bce1e6bd65edfeae464a977ab4e4130d` | `f64adef05e8d83c39808c6f75ac67efaa21db4ab` | `ec9fa7d51c4e7353c9ad89f4a800f5d4ba5a6780` |
+
+Independent review of the integrated local checkpoint found no blocking issue.
+Its complete local checks passed 140 Python and 147 Node tests. The final PR
+review and CI must additionally verify the published identities and full
+Chromium/WebGL workflow before integration. This mapping does not reinterpret
+the archived captures as images of the later artifact-inspection merge.
 
 ## What changed
 

@@ -4,8 +4,8 @@ Upstream and archived spacecraft measurements, their coverage and quality polici
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:fb9267e5a131c20e922666a925072b3937f2ff0541c91eb446f4550d2761c719
-Review baseline: 0306356170052d01fed33f2859148a5e48548c16
+Knowledge snapshot: sha256:aa60499f3351b3bdf7b156e76e9a98c759fea775f575cee96f669337f7e83c68
+Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## ARTEMIS replay has a bounded observation interval
 
@@ -26,15 +26,15 @@ Uncertainty: unknown; The retained fixture does not establish lunar-surface accu
 
 ### Evidence records
 
-- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /replay/coverage.
+- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /replay/coverage.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: {"end": "2025-03-14T07:00:00Z", "end_exclusive": true, "start": "2025-03-14T06:58:00Z"}
   Source artemis-plasma: [ARTEMIS P1 and P2 merged near-Moon data](https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html)
-- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /replay/location.
+- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /replay/location.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: ARTEMIS P1 / THEMIS-B spacecraft trajectory; not a lunar surface measurement.
   Source artemis-plasma: [ARTEMIS P1 and P2 merged near-Moon data](https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html)
-- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /replay/selection.
+- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /replay/selection.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Newest sample at or before the scene UTC, within the series maximum gap and requested product coverage. A flagged or missing sample is unavailable, without silently backfilling an older good value. No interpolation or extrapolation outside coverage.
   Source artemis-plasma: [ARTEMIS P1 and P2 merged near-Moon data](https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html)
@@ -60,15 +60,15 @@ Uncertainty: unknown; No calibrated spacecraft-to-surface observation operator i
 
 ### Evidence records
 
-- documents-implementation: [docs/observation-streams.md](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/docs/observation-streams.md); text: (whole text).
+- documents-implementation: [docs/observation-streams.md](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/observation-streams.md); text: (whole text).
   SHA-256: a58865dc34fb8444e23b89e51a0cff8c9cc9f694a993f4e155da79ea954661b8
   Excerpt: Existing temperature, argon and footprint simulations remain illustrative models. Their values do not become observations when an external feed is available.
-- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/validation/plan.json); json-pointer: /layers/3/physical_accuracy_missing_reason.
+- qualifies: [data/validation/plan.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/validation/plan.json); json-pointer: /layers/3/physical_accuracy_missing_reason.
   SHA-256: 09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a
   Excerpt: These extracts supply no per-sample uncertainty and no calibrated lunar-surface observation operator. The two-minute ARTEMIS fixture contains no plasma particle distribution and is not a held-out surface-model validation.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
   Source artemis-plasma: [ARTEMIS P1 and P2 merged near-Moon data](https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html)
-- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /sandbox/description.
+- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /sandbox/description.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Existing illustrative surface and exosphere models; no observational feed is applied as a measurement or calibrated forcing.
 
@@ -93,18 +93,18 @@ Uncertainty: unknown; Absent per-sample uncertainty remains unknown; operational
 
 ### Evidence records
 
-- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /now/selection.
+- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/selection.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Retain the provider-selected active spacecraft independently for each product and timestamp. Never infer quality from active. Reject conflicting duplicates or multiple active sources at one timestamp.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
-- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /now/quality_policy.
+- documents-implementation: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/quality_policy.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
-- documents-implementation: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/docs/assumptions.html); text: (whole text).
+- documents-implementation: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
   SHA-256: f20b388cb109c3ebf993aec6d03ae8efe6b6325fb00a85c6eab291a4104f0b3d
   Excerpt: Current observation age expires after 900 s, independently of retrieval time.
-- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /now/uncertainty_reason.
+- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/uncertainty_reason.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: The operational JSON products do not supply a measurement uncertainty for each sample.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
@@ -130,11 +130,11 @@ Uncertainty: unknown; The operational products supply no per-sample measurement 
 
 ### Evidence records
 
-- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /now/location.
+- supports: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/location.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Upstream spacecraft observations near Earth-Sun L1; not propagated to the Moon.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
-- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/environment/streams.json); json-pointer: /description.
+- qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /description.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
   Excerpt: Observation context, not a measured or calibrated lunar surface state.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)

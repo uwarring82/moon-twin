@@ -4,8 +4,8 @@ Time-dependent landed and departed states, the available rendered geometry and l
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:fb9267e5a131c20e922666a925072b3937f2ff0541c91eb446f4550d2761c719
-Review baseline: 0306356170052d01fed33f2859148a5e48548c16
+Knowledge snapshot: sha256:aa60499f3351b3bdf7b156e76e9a98c759fea775f575cee96f669337f7e83c68
+Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Descent stage remains after ascent
 
@@ -26,15 +26,15 @@ Uncertainty: unknown; Pad-clearance delay and later descent-stage condition are 
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /artifacts/0/states/2.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /artifacts/0/states/2.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: {"evidence": "historical-presence; later condition unresolved", "source_ids": ["a11-chronology"], "state": "descent-stage-remains", "surface_present": true, "valid_from": "1969-07-21T17:54:00.790Z", "valid_until": null}
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /artifacts/1/states/2.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /artifacts/1/states/2.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: {"evidence": "engine-ignition proxy for departure", "source_ids": ["a11-chronology"], "state": "departed", "surface_present": false, "valid_from": "1969-07-21T17:54:00.790Z", "valid_until": null}
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)
-- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /artifacts/0/rendering.
+- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /artifacts/0/rendering.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Complete NASA lunar-module model while landed; existing descent-stage derivative after ascent. Scale and terrain seating are approximate; hardware condition is not resolved.
 
@@ -59,12 +59,12 @@ Uncertainty: unknown; Surveyed attitude, mission-specific configuration and abso
 
 ### Evidence records
 
-- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /artifacts/1/states/1.
+- supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /artifacts/1/states/1.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: {"evidence": "event-reconstruction", "source_ids": ["a11-touchdown", "a11-chronology"], "state": "attached", "surface_present": true, "valid_from": "1969-07-20T20:17:39.900Z", "valid_until": "1969-07-21T17:54:00.790Z"}
   Source a11-touchdown: [Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1](https://ntrs.nasa.gov/citations/19700014995)
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)
-- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /artifacts/1/rendering.
+- documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /artifacts/1/rendering.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Complete NASA lunar-module geometry is shown while attached, using the existing scale and pose convention. Mission-specific configuration, surveyed attitude and an ascent trajectory are unresolved.
 
@@ -88,12 +88,12 @@ Uncertainty: unknown; Formal event-time uncertainties and pad-clearance delay ar
 
 ### Evidence records
 
-- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /time_convention.
+- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /time_convention.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: NASA GMT event times displayed as UTC; decimal precision is retained, uncertainty is not inferred from it.
   Source a11-touchdown: [Apollo Mission 11 trajectory reconstruction and postflight analysis, volume 1, table 7.1](https://ntrs.nasa.gov/citations/19700014995)
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)
-- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/0306356170052d01fed33f2859148a5e48548c16/data/missions/artifacts.json); json-pointer: /events/3/uncertainty_note.
+- qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /events/3/uncertainty_note.
   SHA-256: 02b15a52a664bdacfe3fd1550a450ad8065a9b5d6431b094a8531e122144a5d2
   Excerpt: Adopted ascent-engine ignition boundary, GET 124:22:00.79 from range zero 1969-07-16T13:32:00Z; no resolved pad-clearance delay.
   Source a11-chronology: [Apollo 11 Timeline, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm)
