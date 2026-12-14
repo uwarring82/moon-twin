@@ -4,7 +4,7 @@ Survey sampling, height references and image dates, with synthetic rocks and vis
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:7cb72f8c7945415b5bd19ac2d7bc8003dd416278a7ba23c6a0d720809e0fe941
+Knowledge snapshot: sha256:1ba0c8151da54bdabe229921b101e68ced797d44a89dcfaeb2ab9f3e05041878
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Orbital imagery is a later reference survey
@@ -27,12 +27,12 @@ Uncertainty: unknown; Acquisition epochs for every contributing regional pixel a
 ### Evidence records
 
 - supports: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /observation_layers/0/temporal_role.
-  SHA-256: f83f37dad9ca688deb06c10ed7c6d2702ed4a2d89e966143709b10f7992411df
+  SHA-256: f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134
   Excerpt: Optional later orbital reference survey, disabled by default in Historical replay. Enabling it does not make it an observation of the selected UTC. The survey map remains a labeled modern reference.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
   Source nac-a11-mosaic: [Apollo 11 high-Sun controlled NAC mosaic A](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA)
 - qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /observation_layers/0/missing_reason.
-  SHA-256: f83f37dad9ca688deb06c10ed7c6d2702ed4a2d89e966143709b10f7992411df
+  SHA-256: f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134
   Excerpt: Product-level acquisition epochs have not yet been imported for every contributing pixel.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
   Source nac-a11-mosaic: [Apollo 11 high-Sun controlled NAC mosaic A](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_ROI_APOLLO11HIA)
@@ -58,7 +58,7 @@ Uncertainty: unknown; No survey correspondence or positional error estimate is a
 ### Evidence records
 
 - documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /observation_layers/1/missing_reason.
-  SHA-256: f83f37dad9ca688deb06c10ed7c6d2702ed4a2d89e966143709b10f7992411df
+  SHA-256: f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134
   Excerpt: Synthetic display objects, not a measured rock inventory.
 - documents-implementation: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/terrain.md); text: (whole text).
   SHA-256: d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6
@@ -86,10 +86,10 @@ Uncertainty: unknown; The interactive disturbance is an illustrative model witho
 ### Evidence records
 
 - documents-implementation: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /observation_layers/2/temporal_role.
-  SHA-256: f83f37dad9ca688deb06c10ed7c6d2702ed4a2d89e966143709b10f7992411df
+  SHA-256: f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134
   Excerpt: Sandbox interaction time, independent of historical UTC. Marks, dust and their terrain deformation are hidden and dust is paused outside Sandbox; no astronaut-track reconstruction claim.
 - qualifies: [data/missions/artifacts.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/missions/artifacts.json); json-pointer: /observation_layers/2/missing_reason.
-  SHA-256: f83f37dad9ca688deb06c10ed7c6d2702ed4a2d89e966143709b10f7992411df
+  SHA-256: f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134
   Excerpt: Interactive modeled disturbances, not observed astronaut tracks.
 
 Related claim IDs: a11-terrain-sampling, a11-rocks-illustrative, a11-feeds-not-surface-calibration

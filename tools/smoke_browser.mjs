@@ -614,7 +614,7 @@ async function checkSite() {
   await run("{const select=document.querySelector('#site-feature');select.value='lrrr';select.dispatchEvent(new Event('change'));}");
   assert(await run("document.querySelector('#reference-status').textContent.includes('Historical presence recorded')"));
   await setTime('1969-07-21T04:00:00');
-  await assertEquipment([],'unresolved');
+  await assertEquipment(['flag'],'standing');
   assert.equal(await run("document.querySelector('#space').dataset.referenceFeature"),'lrrr');
   assert(await run("document.querySelector('#reference-status').textContent.includes('Deployment time unresolved')"),
     'mapped location must not turn an unresolved EVA deployment into a historical presence claim');
@@ -628,15 +628,19 @@ async function checkSite() {
   // Keep the selected instrument viewpoint but remove the annotation so a
   // changing cyan mast cannot stand in for rendered equipment in this check.
   await selectReference('');
-  await setTime('1969-07-21T05:11:12');
-  await assertEquipment([],'unresolved');
+  await setTime('1969-07-21T04:38:34');
+  await assertEquipment(['flag'],'standing');
   const undeployedInstrumentView=await landerImage();
+  await setTime('1969-07-21T04:38:35');
+  await assertEquipment(['flag','lrrr','psep'],'standing');
+  assert.notEqual(await landerImage(),undeployedInstrumentView,'the known-deployed instrument must affect rendered pixels');
+  await setTime('1969-07-21T04:38:34');
+  await assertEquipment(['flag'],'standing');
+  assert.equal(await landerImage(),undeployedInstrumentView,'rewind removes future equipment and restores its shadows');
+  await setTime('1969-07-21T05:11:12');
+  await assertEquipment(['flag','lrrr','psep'],'standing');
   await setTime('1969-07-21T05:11:13');
   await assertEquipment(['flag','lrrr','psep','tv-camera'],'standing');
-  assert.notEqual(await landerImage(),undeployedInstrumentView,'the known-deployed instrument must affect rendered pixels');
-  await setTime('1969-07-21T05:11:12');
-  await assertEquipment([],'unresolved');
-  assert.equal(await landerImage(),undeployedInstrumentView,'rewind removes future equipment and restores its shadows');
   await setTime('1969-07-21T06:00:00');
   for(const id of ['tv-camera','lrrr','psep','flag']) {
     await selectReference(id);
