@@ -9,8 +9,8 @@ export const foilAppearance = Object.freeze({
   normalScale: .9,
   metalness: .85,
   roughness: .32,
-  gold: 0xe8b552,
-  amber: 0xb4621f,
+  gold: 0xc47c34,
+  amber: 0x8c3a16,
   // Radiance of the lit ground the foil mirrors, relative to the scene white.
   groundRadiance: .42,
 });
