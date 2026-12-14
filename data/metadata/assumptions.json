@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c06a8b6ee0b6825a85337101ebb1ec287274525d84083a03ff705a659834beb8"
+      "sha256": "c7cdea2480eeefee9aeca96252362f8b1747c614d33fddaae45beed2268c840d"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "f384701d18aab9ea1284f857c9b8a5b5176051ff22609b88795dec746759011c"
+      "sha256": "e3d277a36838477cef5d75a2de51b0d0198aae250256d8b75d487dbbab9cf6b6"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2986,10 +2986,18 @@
         {
           "title": "Equipment deployment and operation · conservative event bounds",
           "paragraphs": [
-            "The TV camera, LRRR, PSEP and flag are unresolved at their deployed surface locations throughout the EVA interval, 02:39:33–05:11:13 UTC on 21 July 1969. Their meshes are hidden until the upper bound; simultaneous appearance at the bound is a visibility rule, not simultaneous deployment. Stowed/hand-carried configurations are outside this layer. Geometry changes on every simulated animation frame, including accelerated rewind. The flag’s mesh is limited to the known pre-ascent standing interval. The other three objects continue as deployed-shape reconstructions with later physical condition unknown. PSEP’s separate ceased-response state begins at the recorded 25 August 1969, 04:00 UT boundary (reported minute resolution; timing uncertainty unprovided), retaining physical presence. No live telemetry or optical response is inferred. Missing registry or geometry inputs hide equipment and show an explicit unavailable status; the independent mapped reference remains usable. Mission report EVA bounds · PSEP cessation history · Dated registry · Clock and geometry integration · Boundary checks · Rendered history and outage checks"
+            "Within the EVA interval, 02:39:33–05:11:13 UTC on 21 July 1969, deployment instants are unresolved. Each mesh appears at an upper bound: the flag at 03:43:51 (AS11-40-5874 shows it standing), PSEP and LRRR at 04:38:35 (AS11-40-5948 shows both), and the TV camera at the end of the EVA. These are the photo-station elapsed times of the LROC layer, which cover groups of frames and may differ from the exposure by minutes. Appearing together is a visibility rule, not simultaneous deployment. Stowed/hand-carried configurations are outside this layer. Geometry changes on every simulated animation frame, including accelerated rewind. The flag’s mesh is limited to the known pre-ascent standing interval. The other three objects continue as deployed-shape reconstructions with later physical condition unknown. PSEP’s separate ceased-response state begins at the recorded 25 August 1969, 04:00 UT boundary (reported minute resolution; timing uncertainty unprovided), retaining physical presence. No live telemetry or optical response is inferred. Missing registry or geometry inputs hide equipment and show an explicit unavailable status; the independent mapped reference remains usable. Mission report EVA bounds · PSEP cessation history · Dated registry · Clock and geometry integration · Boundary checks · Rendered history and outage checks"
           ],
           "parameters": [],
           "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5874",
+              "label": "AS11-40-5874"
+            },
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5948",
+              "label": "AS11-40-5948"
+            },
             {
               "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
               "label": "Mission report EVA bounds"
@@ -3021,6 +3029,8 @@
           ],
           "id": "time:43da4e4ec229",
           "source_ids": [
+            "a11-frame-5874",
+            "a11-frame-5948",
             "a11-psep-history",
             "a11-report"
           ],
@@ -3143,6 +3153,14 @@
           "path": "tools/check_history.mjs"
         },
         {
+          "href": "https://images.nasa.gov/details/as11-40-5874",
+          "label": "AS11-40-5874"
+        },
+        {
+          "href": "https://images.nasa.gov/details/as11-40-5948",
+          "label": "AS11-40-5948"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "label": "Mission report EVA bounds"
         },
@@ -3212,6 +3230,8 @@
       "location": "docs/assumptions.html#time",
       "source_ids": [
         "a11-chronology",
+        "a11-frame-5874",
+        "a11-frame-5948",
         "a11-psep-history",
         "a11-report",
         "url-253c049f9fb1fdaadc49",

@@ -67,7 +67,7 @@ presence, deployment knowledge and hardware condition:
 | Interval | TV camera, LRRR and PSEP at their mapped positions | Flag |
 |---|---|---|
 | Before EVA hatch opening | No deployed mesh. Stowed hardware is outside this geometry layer. | No deployed mesh. |
-| EVA, 02:39:33–05:11:13 UTC on 21 July 1969 | Exact deployment times have not been imported; presence stays `null` and the physical meshes remain hidden. | The same conservative unknown deployment interval. |
+| EVA, 02:39:33–05:11:13 UTC on 21 July 1969 | Exact deployment times have not been imported. Flag from 03:43:51 (AS11-40-5874), PSEP and LRRR from 04:38:35 (AS11-40-5948) are present; before those bounds, and for the TV camera, presence stays `null` and meshes remain hidden. | The same conservative unknown deployment interval. |
 | After EVA closure, before ascent | Approximate deployed geometry. | Approximate standing geometry. |
 | After the adopted ascent-ignition boundary, 17:54:00.790 UTC | Nominal historical geometry remains; later condition is unresolved. | Recorded as left behind, probably toppled. An upright or arbitrary fallen mesh is not shown. |
 
