@@ -33,11 +33,16 @@ def get_seconds(text):
     return hours * 3600 + minutes * 60 + (seconds[0] if seconds else 0)
 
 
-def utterances(path):
-    """Transcript start times in GET seconds, keeping only the moonwalk day."""
+def utterances(path, lines):
+    """Transcript start times in GET seconds, from the moonwalk pages only.
+
+    The day digits are too garbled to filter on, and other days reach the same
+    clock hours, so the caller names the line range of the moonwalk day.
+    """
+    first, last = (int(part) for part in lines.split(":"))
     found = []
     with open(path, encoding="utf-8", errors="replace") as handle:
-        for line in handle:
+        for line in list(handle)[first - 1:last]:
             match = LINE.match(line)
             if not match:
                 continue
@@ -93,13 +98,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("audio", help="mono 8 kHz signed 16-bit raw audio")
     parser.add_argument("transcript", help="pdftotext -layout output of AS11_TEC.pdf")
+    parser.add_argument("--lines", default="19879:24700",
+                        help="transcript lines of GET 104-119 in the pdftotext output")
     parser.add_argument("--first-guess", required=True, help="GET HH:MM of the file start")
     parser.add_argument("--span", type=float, default=600, help="search half-width in seconds")
     parser.add_argument("--window", type=float, default=900, help="length of the per-window check")
     parser.add_argument("--min-count", type=int, default=15, help="transcript times a window needs")
     args = parser.parse_args()
 
-    rise, times = onsets(args.audio), utterances(args.transcript)
+    rise, times = onsets(args.audio), utterances(args.transcript, args.lines)
     start, top, rival, count = best(rise, times, get_seconds(args.first_guess), args.span)
     length = len(rise) * STEP
     print(f"file length {length:.0f} s; {count} transcript times inside")
@@ -111,7 +118,7 @@ def main():
             at, value, other, used = best(rise, inside, start, 60)
             print(f"  from {offset / 60:5.0f} min: shift {at - start:+6.1f} s  "
                   f"score {value:.3f} / {other:.3f}  n={used}")
-            if value >= CLEAR * other:
+            if value > 0 and value >= CLEAR * other:
                 anchors.append((statistics.fmean(t - at for t in inside), at - start))
         offset += args.window
     if len(anchors) >= 3:

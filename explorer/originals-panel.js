@@ -101,6 +101,7 @@ async function init() {
   const follow = panel.querySelector("#originals-radio-follow");
   const radioStatus = panel.querySelector("#originals-radio-status");
   const radioIntro = radioStatus.textContent;
+  let radioAvailability = radioIntro;
   const radioLinks = panel.querySelector("#originals-radio-links");
 
   const slider = panel.querySelector("#originals-time");
@@ -155,8 +156,12 @@ async function init() {
     if (!data) return;
     const at = radioAt(data.radio.tracks, sliderTime());
     play.hidden = !at;
-    radioStatus.textContent = at || !player.hidden ? radioIntro
+    const availability = at || !player.hidden ? radioIntro
       : "No recording is indexed for this time.";
+    // Written only when it changes, so that a playback message stays readable.
+    if (availability !== radioAvailability) {
+      radioStatus.textContent = radioAvailability = availability;
+    }
   }
 
   function render() {
@@ -201,18 +206,31 @@ async function init() {
     player.currentTime = at.position;
     player.hidden = false;
     follow.closest("label").hidden = false;
-    player.play().catch(() => {
+    // Bring the scene to the recording's time before it starts to follow.
+    if (follow.checked) {
+      window.dispatchEvent(new CustomEvent("moon:set-utc", {
+        detail: { utc: new Date(sliderTime()).toISOString() },
+      }));
+    }
+    player.play().catch((error) => {
+      if (error.name === "AbortError") return;
       radioStatus.textContent = "The recording did not start. Use the player, or the link below.";
     });
   });
 
   player.addEventListener("error", () => {
+    delete player.dataset.track;
     radioStatus.textContent = "The recording could not be loaded from the Internet Archive.";
   });
 
   player.addEventListener("timeupdate", () => {
     if (!follow.checked || player.paused || editing) return;
     const track = data.radio.tracks.find(({ id }) => id === player.dataset.track);
+    if (!track) return;
+    if (player.currentTime < track.from_s) {
+      radioStatus.textContent = "This part of the tape is not placed in time, so the scene does not follow it.";
+      return;
+    }
     const ms = radioTime(track, player.currentTime);
     if (!insideMoonwalk(ms) ||
         Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
@@ -222,6 +240,18 @@ async function init() {
     window.dispatchEvent(new CustomEvent("moon:set-utc", {
       detail: { utc: new Date(ms).toISOString() },
     }));
+  });
+
+  // The next tape takes over where this one ends.
+  player.addEventListener("ended", () => {
+    const tracks = data.radio.tracks;
+    const next = tracks[tracks.findIndex(({ id }) => id === player.dataset.track) + 1];
+    if (!next) return;
+    const ended = tracks[tracks.indexOf(next) - 1];
+    player.src = next.url;
+    player.dataset.track = next.id;
+    player.currentTime = radioAt([next], radioTime(ended, ended.duration_s))?.position ?? 0;
+    player.play().catch(() => {});
   });
 
   showAll.addEventListener("click", () => {
@@ -262,6 +292,12 @@ async function init() {
     const utc = event.detail?.utc;
     if (typeof utc !== "string") return;
     const ms = Date.parse(utc);
+    if (!player.paused && follow.checked) {
+      const track = data?.radio.tracks.find(({ id }) => id === player.dataset.track);
+      if (track && Math.abs(radioTime(track, player.currentTime) - ms) > 3 * MINUTE) {
+        follow.checked = false;
+      }
+    }
     if (editing || !insideMoonwalk(ms) ||
         Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
     setSlider(ms);
@@ -289,13 +325,15 @@ async function init() {
       const [photoData, documentData, radioData] = await Promise.all([
         fetchJSON("../data/originals/apollo11-photos.json"),
         fetchJSON("../data/originals/apollo11-documents.json"),
-        fetchJSON("../data/originals/apollo11-radio.json"),
+        fetchJSON("../data/originals/apollo11-radio.json").catch(() => null),
       ]);
-      data = { photos: photoData.photos, documents: documentData.documents, radio: radioData };
-      radioLinks.replaceChildren(
-        externalLink(radioData.collection_url, "Recordings at the Internet Archive"), " · ",
-        externalLink(radioData.transcript_url, "Air-to-ground transcript (PDF)"),
-      );
+      data = { photos: photoData.photos, documents: documentData.documents, radio: radioData ?? { tracks: [] } };
+      if (radioData) {
+        radioLinks.replaceChildren(
+          externalLink(radioData.collection_url, "Recordings at the Internet Archive"), " · ",
+          externalLink(radioData.transcript_url, "Air-to-ground transcript (PDF)"),
+        );
+      }
       render();
     } catch {
       status.textContent = "Could not load the original photographs and documents.";

@@ -15,10 +15,10 @@
 
 ## Limits
 
-- Nobody has listened to check the fitted times. File 175-AAA is good to about 2 s,
-  file 174-AAA (first 24 minutes of the moonwalk) only to about 10 s.
+- Nobody has listened to check the fitted times. Estimated scatter is about 2 s for
+  file 175-AAA and 5 s for file 174-AAA (first 24 minutes of the moonwalk).
 - The loop includes the mission commentator. The transcript is linked as a whole,
-  not shown line by line.
+  not shown line by line, and does not contain the commentary.
 - 16 mm film and television are not included yet.
 
 ## Next
