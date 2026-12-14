@@ -15,8 +15,22 @@
     <a class="brand" href="index.html"><i class="moon-mark" aria-hidden="true"></i>Moon Twin</a>
     <span class="product">Surface explorer</span>
     <button class="guide-button" id="sky-open" disabled>Sky &amp; time</button>
+    <details id="originals" class="scene-evidence originals">
+      <summary><span class="originals-long">Original p</span><span class="originals-short">P</span>hotos</summary>
+      <div class="evidence-sheet">
+        <h2>Originals from the moonwalk</h2>
+        <p>Photographs and documents at their NASA sources. Choose a time, or an object to see what names it.</p>
+        <label class="originals-control">Time <input id="originals-time" type="range"></label>
+        <output id="originals-clock" for="originals-time"></output>
+        <label class="originals-control">Object <select id="originals-object"><option value="">No particular object</option></select></label>
+        <p id="originals-status" role="status">The original photographs load with JavaScript. Without it, see the <a href="docs/apollo11-site.html">2D site plan</a>.</p>
+        <ul id="originals-photos" class="originals-photos"></ul>
+        <h3>Documents</h3>
+        <ul id="originals-documents" class="originals-documents"></ul>
+      </div>
+    </details>
     <details id="scene-evidence" class="scene-evidence">
-      <summary id="evidence-summary">Evidence &amp; access</summary>
+      <summary id="evidence-summary">Evidence<span class="originals-long"> &amp; access</span></summary>
       <div class="evidence-sheet">
         <h2>What supports the scene</h2>
         <p id="evidence-context">These evidence classes apply across observing modes. The scene’s selected time will appear here when the explorer is ready.</p>
@@ -204,6 +218,7 @@
             <p id="status" role="status">The site plan, historical summaries and sources below let you inspect the reconstruction without entering the scene.</p>
             <nav class="reading-routes" aria-label="Continue without 3D">
               <a class="primary-route" href="docs/apollo11-site.html">Open the 2D site plan</a>
+              <button type="button" class="guide-button" data-open-originals>Original photographs and documents</button>
               <a href="docs/apollo11-equipment.html">Read the equipment history</a>
               <a href="docs/model-status.html">See the state of the model</a>
               <a href="knowledge/index.html">Browse claims and evidence</a>
@@ -317,5 +332,6 @@
       });
     }
   </script>
+  <script type="module" src="explorer/originals-panel.js"></script>
 </body>
 </html>

@@ -159,5 +159,5 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     tick(now,now-lastReport<200);
     return true;
   }
-  return {state,select,setMode,advanceFrame};
+  return {state,select,setMode,advanceFrame,jump:ms=>jump(ms)};
 }
