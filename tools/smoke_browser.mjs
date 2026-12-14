@@ -509,7 +509,8 @@ async function checkSite() {
   await followLink('a[href="visual-fidelity.html"]','docs/visual-fidelity.html');
   await checkReadingPage('visual-fidelity','A finer surface, better defined instruments');
   assert.equal(await run("document.querySelectorAll('#surface-v3 .visual-pair img').length"),6,'three new soil comparison pairs');
-  assert.equal(await run("document.querySelectorAll('.visual-pair img').length-document.querySelectorAll('#surface-v3 .visual-pair img').length"),20,'retained first pass, six second-pass pairs and movement pair');
+  assert.equal(await run("document.querySelectorAll('#apollo-frames .visual-pair img').length"),6,'three photograph and render pairs');
+  assert.equal(await run("document.querySelectorAll('.visual-pair img').length-document.querySelectorAll('#surface-v3 .visual-pair img, #apollo-frames .visual-pair img').length"),20,'retained first pass, six second-pass pairs and movement pair');
   await run("{const slider=document.querySelector('#motion-frame');slider.value='8';slider.dispatchEvent(new Event('input'));}");
   await until(()=>run("document.querySelector('#motion-after').getAttribute('src').endsWith('soil-motion-08.png')"),'reviewable camera movement frames');
   await run("{const slider=document.querySelector('#motion-frame');slider.value='0';slider.dispatchEvent(new Event('input'));}");
