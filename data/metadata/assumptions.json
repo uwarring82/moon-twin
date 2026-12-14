@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c06a8b6ee0b6825a85337101ebb1ec287274525d84083a03ff705a659834beb8"
+      "sha256": "c7cdea2480eeefee9aeca96252362f8b1747c614d33fddaae45beed2268c840d"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "b72631bf455b1a59103edb0216b3dd2656628b982579d9840aafedb445dea121"
+      "sha256": "668d4d9fd93fb29c08f11e1ba8b53c2fd33ae5c80a4ba30c767f33f01fc98f38"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2399,6 +2399,41 @@
           ]
         },
         {
+          "title": "Eagle thermal blankets · illustrative appearance",
+          "paragraphs": [
+            "The blanket surfaces of the NASA model are shaded as metallised foil: metalness 0.85, roughness 0.32, gold and amber tints, and a repeatable normal pattern of flat facets in two sizes (4 and 19 cells across a texture about 0.9 m wide, tilts up to 0.34 and 0.24 rad). They reflect a two-tone surrounding, black above and grey below at 0.42 of scene white, scaled with sunlight. This reflected surrounding is not blocked by local shadows, so shaded blanket panels are brighter than they should be. Colours and creasing were chosen by eye against AS11-40-5927; no reflectance, wrinkle survey or blanket layout is measured. Geometry is unchanged. Implementation; check; photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5927",
+              "label": "AS11-40-5927"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
+              "label": "Implementation"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
+              "label": "check"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:6c331d31aa52",
+          "source_ids": [
+            "a11-frame-5927",
+            "url-cf31e95bc7c3ea9808c0",
+            "url-dff82f9457b2788e6907"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
           "title": "Photograph comparison poses · inferred camera, chosen aim",
           "paragraphs": [
             "Three visitor cameras resemble AS11-40-5927, 5948 and 5878. Ground position comes from the imported LROC photo-station layer, simulation UTC from each station's ground elapsed time after launch at 1969-07-16T13:32:00Z, and the square field of view (46.9°) from a nominal 60 mm lens and 52 mm of imaged film, read from the 10 mm reseau spacing on AS11-40-5878 as published. Height (1.3 m), aim and exposure are chosen by eye. Capture definitions; comparison. Not a resection: the frames' exterior orientation is unresolved."
@@ -2835,6 +2870,23 @@
           "path": "docs/visual-fidelity.html#apollo-frames"
         },
         {
+          "href": "https://images.nasa.gov/details/as11-40-5927",
+          "label": "AS11-40-5927"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
+          "label": "Implementation"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
+          "label": "check"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "label": "60 mm lens"
         },
@@ -2852,6 +2904,7 @@
       "source_ids": [
         "a11-equipment-photogrammetry",
         "a11-flag-history",
+        "a11-frame-5927",
         "a11-hasselblad-1969-media",
         "a11-lrrr-design",
         "a11-lrrr-grid",
@@ -2875,7 +2928,9 @@
         "url-8593f6f7563ded0ec463",
         "url-c01e738e8cb762431139",
         "url-cde296ca985a1d50733b",
+        "url-cf31e95bc7c3ea9808c0",
         "url-d392ed050537837b234d",
+        "url-dff82f9457b2788e6907",
         "url-e0d58bedecd30ee75445",
         "url-f2a64a071ff75f9582c8",
         "url-f615b45d5345032598f1",
@@ -2929,12 +2984,20 @@
           ]
         },
         {
-          "title": "Equipment deployment and operation · conservative event bounds",
+          "title": "Equipment deployment and operation · display thresholds",
           "paragraphs": [
-            "The TV camera, LRRR, PSEP and flag are unresolved at their deployed surface locations throughout the EVA interval, 02:39:33–05:11:13 UTC on 21 July 1969. Their meshes are hidden until the upper bound; simultaneous appearance at the bound is a visibility rule, not simultaneous deployment. Stowed/hand-carried configurations are outside this layer. Geometry changes on every simulated animation frame, including accelerated rewind. The flag’s mesh is limited to the known pre-ascent standing interval. The other three objects continue as deployed-shape reconstructions with later physical condition unknown. PSEP’s separate ceased-response state begins at the recorded 25 August 1969, 04:00 UT boundary (reported minute resolution; timing uncertainty unprovided), retaining physical presence. No live telemetry or optical response is inferred. Missing registry or geometry inputs hide equipment and show an explicit unavailable status; the independent mapped reference remains usable. Mission report EVA bounds · PSEP cessation history · Dated registry · Clock and geometry integration · Boundary checks · Rendered history and outage checks"
+            "Within the EVA interval, 02:39:33–05:11:13 UTC on 21 July 1969, deployment instants are unresolved. Each mesh appears at a display threshold: the flag at 03:43:51 (AS11-40-5874 shows it standing), PSEP and LRRR at 04:38:35 (AS11-40-5948 shows both), and the TV camera at the end of the EVA. These are the photo-station elapsed times of the LROC layer, which cover groups of frames and may differ from the exposure by minutes in either direction, so they are not strict bounds on deployment. Appearing together is a visibility rule, not simultaneous deployment. Stowed/hand-carried configurations are outside this layer. Geometry changes on every simulated animation frame, including accelerated rewind. The flag’s mesh is limited to the known pre-ascent standing interval. The other three objects continue as deployed-shape reconstructions with later physical condition unknown. PSEP’s separate ceased-response state begins at the recorded 25 August 1969, 04:00 UT boundary (reported minute resolution; timing uncertainty unprovided), retaining physical presence. No live telemetry or optical response is inferred. Missing registry or geometry inputs hide equipment and show an explicit unavailable status; the independent mapped reference remains usable. Mission report EVA bounds · PSEP cessation history · Dated registry · Clock and geometry integration · Boundary checks · Rendered history and outage checks"
           ],
           "parameters": [],
           "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5874",
+              "label": "AS11-40-5874"
+            },
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5948",
+              "label": "AS11-40-5948"
+            },
             {
               "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
               "label": "Mission report EVA bounds"
@@ -2964,8 +3027,10 @@
               "path": "tools/smoke_browser.mjs"
             }
           ],
-          "id": "time:43da4e4ec229",
+          "id": "time:512998a00f8b",
           "source_ids": [
+            "a11-frame-5874",
+            "a11-frame-5948",
             "a11-psep-history",
             "a11-report"
           ],
@@ -3088,6 +3153,14 @@
           "path": "tools/check_history.mjs"
         },
         {
+          "href": "https://images.nasa.gov/details/as11-40-5874",
+          "label": "AS11-40-5874"
+        },
+        {
+          "href": "https://images.nasa.gov/details/as11-40-5948",
+          "label": "AS11-40-5948"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "label": "Mission report EVA bounds"
         },
@@ -3157,6 +3230,8 @@
       "location": "docs/assumptions.html#time",
       "source_ids": [
         "a11-chronology",
+        "a11-frame-5874",
+        "a11-frame-5948",
         "a11-psep-history",
         "a11-report",
         "url-253c049f9fb1fdaadc49",

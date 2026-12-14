@@ -70,6 +70,16 @@
       "id": "a11-predeparture-photography",
       "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
       "locator": "Predeparture window photographs and discussion of flag changing orientation"
+    },
+    {
+      "id": "a11-frame-5874",
+      "url": "https://images.nasa.gov/details/as11-40-5874",
+      "locator": "Flag standing; station elapsed time 110:11:51 from the LROC photo-station layer"
+    },
+    {
+      "id": "a11-frame-5948",
+      "url": "https://images.nasa.gov/details/as11-40-5948",
+      "locator": "Seismometer and reflector deployed; station elapsed time 111:06:35 from the LROC photo-station layer"
     }
   ],
   "events": [
@@ -250,12 +260,22 @@
         },
         {
           "valid_from": "1969-07-21T02:39:33.000Z",
-          "valid_until": "1969-07-21T05:11:13.000Z",
+          "valid_until": "1969-07-21T04:38:35.000Z",
           "state": "deployment-time-unresolved",
           "surface_present": null,
           "evidence": "deployment bounded by EVA; exact time not imported",
           "source_ids": [
             "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T04:38:35.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployed; operating-status-unresolved",
+          "surface_present": true,
+          "evidence": "deployed in AS11-40-5948; station time of that frame, used as a display threshold; not a strict bound",
+          "source_ids": [
+            "a11-frame-5948"
           ]
         },
         {
@@ -315,12 +335,22 @@
         },
         {
           "valid_from": "1969-07-21T02:39:33.000Z",
-          "valid_until": "1969-07-21T05:11:13.000Z",
+          "valid_until": "1969-07-21T04:38:35.000Z",
           "state": "deployment-time-unresolved",
           "surface_present": null,
           "evidence": "deployment bounded by EVA; exact time not imported",
           "source_ids": [
             "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T04:38:35.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "deployed; optical-condition-unresolved",
+          "surface_present": true,
+          "evidence": "deployed in AS11-40-5948; station time of that frame, used as a display threshold; not a strict bound",
+          "source_ids": [
+            "a11-frame-5948"
           ]
         },
         {
@@ -425,12 +455,22 @@
         },
         {
           "valid_from": "1969-07-21T02:39:33.000Z",
-          "valid_until": "1969-07-21T05:11:13.000Z",
+          "valid_until": "1969-07-21T03:43:51.000Z",
           "state": "deployment-time-unresolved",
           "surface_present": null,
           "evidence": "deployment bounded conservatively by EVA; exact transition not imported",
           "source_ids": [
             "a11-report"
+          ]
+        },
+        {
+          "valid_from": "1969-07-21T03:43:51.000Z",
+          "valid_until": "1969-07-21T05:11:13.000Z",
+          "state": "standing-before-ascent",
+          "surface_present": true,
+          "evidence": "standing in AS11-40-5874; station time of that frame, used as a display threshold; not a strict bound",
+          "source_ids": [
+            "a11-frame-5874"
           ]
         },
         {

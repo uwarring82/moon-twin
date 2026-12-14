@@ -222,8 +222,13 @@ test('mapped positions use east and minus north without changing the source coor
 test('known deployments and uncertain flag attitude survive forward and reverse history',()=>{
   const equipment=makeEquipment(flat,registry,manifest);
   const evaStart=Date.parse('1969-07-21T02:39:33Z'),evaEnd=Date.parse('1969-07-21T05:11:13Z');
+  const flagSeen=Date.parse('1969-07-21T03:43:51Z'),easepSeen=Date.parse('1969-07-21T04:38:35Z');
   const cases=[
-    [evaStart-1,[],'absent'],[evaStart,[],'unresolved'],[evaEnd-1,[],'unresolved'],
+    [evaStart-1,[],'absent'],[evaStart,[],'unresolved'],
+    // Upper bounds from the first photograph showing each object (station time).
+    [flagSeen-1,[],'unresolved'],[flagSeen,['flag'],'standing'],
+    [easepSeen-1,['flag'],'standing'],[easepSeen,['flag','lrrr','psep'],'standing'],
+    [evaEnd-1,['flag','lrrr','psep'],'standing'],
     [evaEnd,['flag','lrrr','psep','tv-camera'],'standing'],
     [eagleAscent,['lrrr','psep','tv-camera'],'unresolved'],
     [eagleAscent-1,['flag','lrrr','psep','tv-camera'],'standing'],

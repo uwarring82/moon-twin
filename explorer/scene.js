@@ -7,6 +7,7 @@ import {addSurfaceClasts} from './surface-clasts.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
 import {applyLunarPhotometry} from './photometry.mjs';
+import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -196,7 +197,7 @@ function exposedDeck(foil) {
   return group;
 }
 
-function seatEagle(model, terrain, foil, complete=false) {
+function seatEagle(model, terrain, foil, blanketLook, complete=false) {
   const pose=EAGLE_PLACEMENT;
   model.scale.setScalar(pose.scale);
   model.rotation.y = pose.yawRadians;
@@ -224,17 +225,11 @@ function seatEagle(model, terrain, foil, complete=false) {
         }
       }
       mesh.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-      mesh.material.bumpMap = foil;
-      mesh.material.bumpScale = .028;
-      mesh.material.color.setHex(mesh.material.name.startsWith('blinn1SG') ? 0xe1b26c : 0xa9713e);
-      mesh.material.onBeforeCompile = shader => {
-        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
-          #include <map_fragment>
-          diffuseColor.rgb *= .78 + .38 * texture2D(bumpMap, vBumpMapUv).r;
-        `);
-      };
-      mesh.material.metalness = .26;
-      mesh.material.roughness = .55;
+      const gold=mesh.material.name.startsWith('blinn1SG');
+      Object.assign(mesh.material, blanketLook.material);
+      mesh.material.color.setHex(gold ? foilAppearance.gold : foilAppearance.amber);
+      mesh.material.needsUpdate = true;
+      blanketLook.users.push(mesh.material);
     }
     for (let i=0; i<position.count; i++) {
       const east = -pose.scale*position.getZ(i), south = pose.scale*position.getX(i);
@@ -283,8 +278,14 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   canvas.dataset.surfaceClastCapacity=String(surfaceClasts.stats.fragments);
   canvas.dataset.surfaceClastTriangles=String(surfaceClasts.stats.triangles);
   addRocks(scene, terrain, soil);
-  seatEagle(eagle.scene, terrain, foil);
-  seatEagle(completeEagle.scene, terrain, foil, true);
+  const crinkle=new T.DataTexture(crinkleNormals(),foilAppearance.textureSize,foilAppearance.textureSize);
+  crinkle.wrapS=crinkle.wrapT=T.RepeatWrapping;
+  crinkle.magFilter=T.LinearFilter; crinkle.minFilter=T.LinearMipmapLinearFilter;
+  crinkle.generateMipmaps=true; crinkle.needsUpdate=true;
+  const blanketLook={users:[],material:{normalMap:crinkle,normalScale:new T.Vector2(foilAppearance.normalScale,foilAppearance.normalScale),
+    envMap:makeFoilEnvironment(T,renderer),metalness:foilAppearance.metalness,roughness:foilAppearance.roughness}};
+  seatEagle(eagle.scene, terrain, foil, blanketLook);
+  seatEagle(completeEagle.scene, terrain, foil, blanketLook, true);
   const lander = new T.Group();
   lander.name='eagle-descent';
   completeEagle.scene.name='eagle-landed';
@@ -363,6 +364,9 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     // Historical transitions can occur while the reference scene is drawn.
     // Keep their shadow invalidation until the next surface render.
     evidenceChanged ||= landerChanged;
+    // The reflected ground is only as bright as the sunlight on it.
+    const reflected=sky.sunlight*gain*Math.min(1,Math.max(0,sky.bodies.Sun.direction[1])*4);
+    for(const material of blanketLook.users) material.envMapIntensity=reflected;
     if(inspector.draw(renderer)) return;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);

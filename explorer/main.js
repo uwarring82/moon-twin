@@ -506,10 +506,12 @@ function updateEvidence(state) {
   if(canvas.dataset.equipmentAvailability==='unavailable') {
     equipmentStatus.textContent='Equipment reconstruction unavailable. Mapped reference locations remain separate from historical presence.';
   } else {
-    const known=equipmentState.visibleIds.filter(id=>id!=='flag').length;
-    equipmentStatus.textContent=known ? 'TV camera, reflector and seismometer: approximate deployed geometry; later condition unknown.' :
+    const shown=[['tv-camera','TV camera'],['lrrr','reflector'],['psep','seismometer']]
+      .filter(([id])=>equipmentState.visibleIds.includes(id)).map(([,name])=>name);
+    const list=shown.join(', ').replace(/, ([^,]+)$/,' and $1');
+    equipmentStatus.textContent=shown.length ? list[0].toUpperCase()+list.slice(1)+': approximate deployed geometry; later condition unknown.' :
       states?.some(row=>['apollo11-tv-camera','apollo11-lrrr','apollo11-psep'].includes(row.id) && row.surface_present===null) ?
-        'Equipment deployment times are unresolved within this EVA interval. Meshes appear once deployment is certain.' :
+        'Deployment instants are unresolved in this moonwalk. Each object appears once a photograph or the end of the EVA shows it in place.' :
         'Surface instruments have not yet been deployed at this UTC.';
     if(equipmentState.flagGeometry==='standing') equipmentStatus.textContent+=' The flag is shown before ascent.';
     else if(states?.find(row=>row.id==='apollo11-flag')?.surface_present===true) {

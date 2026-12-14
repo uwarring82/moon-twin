@@ -1,5 +1,7 @@
 # Moon Twin handoff · 13 December 2026
 
+**14 December 2026:** work on photograph-matched realism and original sources continues from [docs/handoffs/2026-12-14-resume.md](docs/handoffs/2026-12-14-resume.md).
+
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
 ## Detailed lunar soil

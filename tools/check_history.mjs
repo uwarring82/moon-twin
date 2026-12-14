@@ -56,7 +56,8 @@ test('mapped instruments retain unknown deployment within EVA and documented pre
     assert(row,artifactId+' has a historical record');
     assert.equal(before.find(artifact=>artifact.id===artifactId).surface_present,false);
     assert.equal(during.find(artifact=>artifact.id===artifactId).surface_present,null);
-    assert.equal(lastUnknown.find(artifact=>artifact.id===artifactId).surface_present,null);
+    // A photograph bounds flag, seismometer and reflector; the camera has no bound yet.
+    assert.equal(lastUnknown.find(artifact=>artifact.id===artifactId).surface_present,id==='tv-camera'?null:true);
     assert.equal(row.surface_present,true);
     assert.equal(row.position.local_east_m,mapped.east_m);
     assert.equal(row.position.local_north_m,mapped.north_m);
