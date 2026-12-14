@@ -18,6 +18,7 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'Serve the revi
 const throttle=Number(process.env.MOON_CPU_THROTTLE||4);
 const ratio=Number(process.env.MOON_PIXEL_RATIO||3);
 const frames=Number(process.env.MOON_FRAMES||90);
+if(!Number.isInteger(frames)||frames<1) throw Error('MOON_FRAMES must be a positive whole number');
 const size={width:390,height:844};
 // Positions match the visitor cameras in tools/capture_visuals.mjs.
 const views=[
@@ -90,7 +91,7 @@ try {
     world.resize(${size.width},${size.height});
     window.timing={terrain,world,skyAt,artifactStateAt,registry,canvas};
     const gl=canvas.getContext('webgl2'),debug=gl.getExtension('WEBGL_debug_renderer_info');
-    return{load_ms:Math.round(performance.now()-started),coarse_pointer:matchMedia('(pointer: coarse)').matches,
+    return{scene_build_ms:Math.round(performance.now()-started),coarse_pointer:matchMedia('(pointer: coarse)').matches,
       device_pixel_ratio:devicePixelRatio,buffer:[canvas.width,canvas.height],
       renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null};
   })()`);
@@ -125,10 +126,17 @@ try {
   }
   assert.deepEqual(errors,[],'browser errors');
   const report={measured_utc:new Date().toISOString(),viewport:size,cpu_throttle:throttle,frames,setup,
-    scope:'draw plus one-pixel readback on the host GPU at phone size; not a device frame rate',views:results};
+    scope:'draw plus one-pixel readback at phone size, '+(process.platform==='darwin'?'on the host GPU':'in software rendering (SwiftShader)')+'; not a device frame rate',views:results};
   if(outputFile) await writeFile(outputFile,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report));
 } finally {
-  socket?.close();chrome.kill();
-  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200}).catch(()=>{});
+  socket?.close();
+  if(chrome.pid&&chrome.exitCode===null&&chrome.signalCode===null) {
+    const gone=new Promise(done=>chrome.once('exit',done));
+    chrome.kill();
+    const force=setTimeout(()=>chrome.kill('SIGKILL'),5000);
+    await gone;clearTimeout(force);
+  }
+  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200})
+    .catch(error=>console.error('Browser profile not removed: '+error.message));
 }

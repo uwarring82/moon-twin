@@ -31,3 +31,8 @@ Four rendered frames (AS11-40-5878 and 5927 cameras, `ground-close`, `sandbox-fo
 The budget set for tonight was a median of 8 ms on this stand-in, about the level before #36. **It is not met** (9.7–11.0 ms). The remaining cost is the soil relief and crater shading that make the ground look like the photographs, so it was not cut without a device measurement.
 
 The next lever is a lower pixel ratio on touch devices (1.5: about 2.3 ms less, visibly softer ground). Whether that is needed depends on a trial on a real phone. A walk on the live site on one phone, noting whether it is smooth, would settle it.
+
+## Limits of the timing (review, night of 14 December)
+
+- The page's own explorer is loaded first and only its document is replaced, so its timers or animation callbacks may still compete with the timed frames.
+- Some headless browsers left over from earlier work were running on the machine during the night. The timings may be skewed by them.
