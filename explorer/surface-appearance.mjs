@@ -73,7 +73,10 @@ export const surfaceRelief=Object.freeze({
 // A boot compacts and smooths the soil: inside the nearest prints the added
 // relief keeps only this fraction. Ellipse axes follow the drawn print outline.
 export const printSmoothing=Object.freeze({
-  count:24,
+  count:48,
+  // The effect fades out from this share of the set's radius, so that a print
+  // entering or leaving the nearest set does not change the picture abruptly.
+  fadeFrom:.7,
   halfWidthM:.085,
   halfLengthM:.175,
   retained:.1,
@@ -102,7 +105,7 @@ export const surfaceReliefGLSL=`
   vec3 soilReliefNoise(vec2 p) {
     const float skew=.3660254037844386, unskew=.21132486540518713;
     // Short leading part, so that its product with a cell index is exact.
-    const float unskewHi=1731./8192., unskewLo=.000021115405187133;
+    const float unskewHi=1731./8192., unskewLo=.000021154467687134;
     ivec2 c=ivec2(floor(p+(p.x+p.y)*skew));
     float cells=float(c.x+c.y);
     vec2 d=(p-vec2(c)+cells*unskewHi)+cells*unskewLo;

@@ -46,11 +46,13 @@ function makeSurface(terrain, ortho, regional, soil) {
   mat.userData.imageryEnabled=imageryEnabled;
   const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
   const printCount={value:0};
-  mat.userData.prints={frames:printFrames,count:printCount};
+  const printSet={value:new T.Vector3(0,0,1e4)}; // Centre x, z and radius.
+  mat.userData.prints={frames:printFrames,count:printCount,set:printSet};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
     shader.uniforms.printFrames=printFrames;
     shader.uniforms.printCount=printCount;
+    shader.uniforms.printSet=printSet;
     shader.uniforms.aerial = {value: ortho};
     shader.uniforms.regional = {value: regional};
     shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
@@ -68,6 +70,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform bool imageryEnabled;
       uniform vec4 printFrames[${printSmoothing.count}];
       uniform int printCount;
+      uniform vec3 printSet;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -86,7 +89,8 @@ function makeSurface(terrain, ortho, regional, soil) {
         if(dot(d,d)>.06)continue;
         vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
         float r=length(local/vec2(${printSmoothing.halfWidthM},${printSmoothing.halfLengthM}));
-        compacted=max(compacted,1.-smoothstep(.95,1.2,r));
+        float member=1.-smoothstep(${printSmoothing.fadeFrom}*printSet.z,printSet.z,distance(printFrames[i].xy,printSet.xy));
+        compacted=max(compacted,member*(1.-smoothstep(.95,1.2,r)));
       }
       mesoRelief*=mix(1.,${printSmoothing.retained},compacted);
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
@@ -418,8 +422,11 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
       footprints.setSun(...Sun.direction);
       footprints.setTime(sky.utcMs);
       // Centre the smoothed set a little ahead of the camera.
-      const {frames,count}=surface.material.userData.prints;
-      count.value=footprints.nearest(view.x+1.5*Math.sin(view.heading),view.z-1.5*Math.cos(view.heading),frames.value);
+      const {frames,count,set}=surface.material.userData.prints;
+      const x=view.x+1.5*Math.sin(view.heading), z=view.z-1.5*Math.cos(view.heading);
+      const nearest=footprints.nearest(x,z,frames.value);
+      count.value=nearest.count;
+      set.value.set(x,z,nearest.radius);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
@@ -452,7 +459,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     drawSky(renderer,camera,sky,view.height,visibilityForGain(gain));
     renderer.clearDepth();
     renderer.shadowMap.needsUpdate = refresh;
-    // Exposure applies to the sunlit ground view only, not to sky or Earth.
+    // Exposure applies to everything lit in the surface scene, not to the sky.
     const exposure=earthKey ? 1 : cameraExposure(Sun.direction,
       camera.getWorldDirection(forward).toArray());
     canvas.dataset.cameraExposure=exposure.toFixed(3);
