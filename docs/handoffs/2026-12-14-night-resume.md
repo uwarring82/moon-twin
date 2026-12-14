@@ -6,13 +6,13 @@ Claude Sonnet 5.5 session `moon-twin-lead-1214e`. This follows [the earlier resu
 
 **Start here.** PR #39 is merged and verified on the live site: 539 of 540 files identical (the one missing file is a hidden tool setting that is not served), browser smoke test passed.
 
-Three local branches wait for the owner's approval to push. Each starts from `e0af357` or from this note's base and none depends on another:
+Three local branches wait for the owner's approval to push. No code in one depends on another:
 
 1. `docs/resume-1214d`: the two resume notes.
 2. `feat/phone-frame-time` (`1d4331e`): cheaper boot-print shading, same picture, and `tools/measure_frame_time.mjs`. Its handoff is `2026-12-14-phone-frame-time.md`.
 3. `docs/before-after-1214` (`aa13980`): the three Apollo viewpoints before and after the surface passes. Its handoff is `2026-12-15-before-after.md`.
 
-Branches 2 and 3 both regenerate the metadata files, so the second one merged needs `tools/build_knowledge.py` and `tools/build_metadata.py` run again on the merged tree.
+All three regenerate the metadata files and conflict there with each other. After the first is merged, merge main into the next, rerun `tools/build_knowledge.py` and `tools/build_metadata.py`, and run the checks before offering it.
 
 **Not measured or judged**
 
