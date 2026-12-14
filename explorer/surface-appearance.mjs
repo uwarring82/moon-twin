@@ -101,8 +101,11 @@ export const surfaceReliefGLSL=`
   }
   vec3 soilReliefNoise(vec2 p) {
     const float skew=.3660254037844386, unskew=.21132486540518713;
+    // Short leading part, so that its product with a cell index is exact.
+    const float unskewHi=1731./8192., unskewLo=.000021115405187133;
     ivec2 c=ivec2(floor(p+(p.x+p.y)*skew));
-    vec2 d=p-vec2(c)+float(c.x+c.y)*unskew;
+    float cells=float(c.x+c.y);
+    vec2 d=(p-vec2(c)+cells*unskewHi)+cells*unskewLo;
     ivec2 o=d.x>d.y?ivec2(1,0):ivec2(0,1);
     // The factor brings the value range close to -1..1.
     return 99.*(soilReliefCorner(c,d)+

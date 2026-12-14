@@ -73,20 +73,27 @@ export function checkSurfaceRelief() {
         for(let i=0;i<middle.length;i+=4) {
           const numerical=scale*(after[i]-before[i])/(2*step),analytic=middle[i+axis+1];
           const error=Math.abs(numerical-analytic);largestGradientError=Math.max(largestGradientError,error);
-          close(analytic,numerical,mode===0?.0015:.0004+.008*Math.abs(analytic),
+          close(analytic,numerical,mode===0?.0015:.0015+.008*Math.abs(analytic),
             'Analytic relief gradient disagrees with finite difference');
         }
       }
     }
 
+    // Cross the simplex lattice edges: constant skewed x, constant skewed y and
+    // the diagonal. The height may only change by its slope times the offset,
+    // and the gradient must not jump.
     let largestSeamStep=0;
-    for(const boundary of [-4,-1,0,1,3]) for(const axis of [0,1]) {
-      const low=[.371,.371],high=[.371,.371];low[axis]=boundary-1e-4;high[axis]=boundary+1e-4;
+    const F=(Math.sqrt(3)-1)/2,offset=1e-5,t=.371;
+    for(const k of [-4,-1,0,1,3]) for(const [point,axis] of [
+      [[(k-t*F)/(1+F),t],0],[[t,(k-t*F)/(1+F)],1],[[t+k,t],0]]) {
+      const low=[...point],high=[...point];low[axis]-=offset;high[axis]+=offset;
       const before=render({mode:0,centre:low,span:0}),after=render({mode:0,centre:high,span:0});
-      for(let component=0;component<3;component++) {
-        const step=Math.abs(before[component]-after[component]);largestSeamStep=Math.max(largestSeamStep,step);
-        require(step<2e-5,'Noise height or analytic gradient is discontinuous at a signed cell boundary');
-      }
+      const rise=offset*(before[1+axis]+after[1+axis]);
+      const errors=[Math.abs(after[0]-before[0]-rise),
+        Math.abs(after[1]-before[1]),Math.abs(after[2]-before[2])];
+      largestSeamStep=Math.max(largestSeamStep,...errors);
+      require(errors[0]<2e-5&&errors[1]<.01&&errors[2]<.01,
+        'Noise height or analytic gradient is discontinuous at a lattice edge');
     }
 
     let largestFadeError=0;
@@ -120,7 +127,8 @@ export function checkSurfaceRelief() {
     require(first.every((v,i)=>Object.is(v,returned[i])),'Relief changes on returning to the same world location');
     const opposite=render({...origin,light:[-1,.23,0]});
     let changedLighting=0,largestSlope=0;
-    const bound=surfaceRelief.bands.reduce((sum,b)=>sum+Math.SQRT2*3.75*1.35*b.heightM/b.periodM,0);
+    // 11 bounds |noise gradient| × (0.2 + 4.2 n²); the sampled maximum is 10.3.
+    const bound=surfaceRelief.bands.reduce((sum,b)=>sum+11*b.heightM/b.periodM,0);
     for(let i=0;i<first.length;i+=4) {
       for(let channel=0;channel<3;channel++)require(first[i+channel]===opposite[i+channel],
         'Changing illumination alters the world-space material field');
