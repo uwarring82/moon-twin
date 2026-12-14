@@ -7,7 +7,7 @@ import {addSurfaceClasts,middleClastAppearance} from './surface-clasts.mjs';
 import {addFootprints} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
-import {applyLunarPhotometry} from './photometry.mjs';
+import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import * as T from './vendor/three.module.min.js';
 
@@ -251,6 +251,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
+  // Linear tone mapping only multiplies by the exposure, then clips as before.
+  renderer.toneMapping = T.LinearToneMapping;
   const scene = new T.Scene();
   renderer.autoClear = false;
   renderer.setClearColor(0x010102);
@@ -322,6 +324,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   scene.add(sun, sun.target);
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
+  const forward = new T.Vector3();
   let visitorFov=51;
   let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false,referencePoint=null;
   let equipmentState={visibleIds:[],flagGeometry:'unresolved'};
@@ -430,7 +433,13 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     drawSky(renderer,camera,sky,view.height,visibilityForGain(gain));
     renderer.clearDepth();
     renderer.shadowMap.needsUpdate = refresh;
+    // Exposure applies to the sunlit ground view only, not to sky or Earth.
+    const exposure=earthKey ? 1 : cameraExposure(Sun.direction,
+      camera.getWorldDirection(forward).toArray());
+    canvas.dataset.cameraExposure=exposure.toFixed(3);
+    renderer.toneMappingExposure = exposure;
     renderer.render(scene, camera);
+    renderer.toneMappingExposure = 1;
     evidenceChanged=false;
   }
   function resize(w,h) {

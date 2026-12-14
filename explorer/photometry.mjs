@@ -149,6 +149,38 @@ export function lunarRelative(mu0, mu, cosG) {
   return hapkeReflectance(mu0, mu, cosG) * relativeScale;
 }
 
+// Camera-like display exposure. It is a viewing choice, not a photometric
+// quantity: a camera opens up where the sunlit ground is darker. It meters the
+// Hapke value of flat ground along the view, at least 20 degrees below the
+// horizon, and compensates part of the difference from the reference value.
+// See docs/assumptions.html#camera-exposure. Check: tools/check_photometry.mjs.
+export const CAMERA_EXPOSURE = Object.freeze({
+  referenceRelative: 0.65, // Value of the AS11-40-5927 viewing geometry.
+  compensation: 0.7,       // Share of the difference, in stops.
+  min: 0.8,
+  max: 2.3,
+  minDepressionDeg: 20,
+  fullSunElevationSine: 0.1,
+});
+
+// Directions are unit vectors with y up; forward points from camera into scene.
+export function cameraExposure(sun, forward, params = CAMERA_EXPOSURE) {
+  const weight = Math.min(1, Math.max(0, sun[1] / params.fullSunElevationSine));
+  if (weight === 0) return 1;
+  const depression = Math.max(params.minDepressionDeg * DEG,
+    Math.asin(clampCos(-forward[1])));
+  const azimuthLength = Math.hypot(forward[0], forward[2]);
+  const flat = azimuthLength > 1e-9
+    ? [forward[0] / azimuthLength, forward[2] / azimuthLength] : [1, 0];
+  // Unit vector from the metered ground point back to the camera.
+  const mu = Math.sin(depression), h = Math.cos(depression);
+  const cosG = -sun[0] * flat[0] * h + sun[1] * mu - sun[2] * flat[1] * h;
+  const relative = lunarRelative(sun[1], mu, cosG);
+  const exposure = Math.min(params.max, Math.max(params.min,
+    (params.referenceRelative / Math.max(TINY, relative)) ** params.compensation));
+  return 1 + (exposure - 1) * weight;
+}
+
 // Scientific notation always produces a GLSL float literal.
 const glFloat = x => x.toExponential(16);
 

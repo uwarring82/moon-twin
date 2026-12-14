@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {LUNAR_PHOTOMETRY,hapkeReflectance,lunarRelative,lunarPhotometryGLSL,applyLunarPhotometry} from '../explorer/photometry.mjs';
+import {LUNAR_PHOTOMETRY,hapkeReflectance,lunarRelative,lunarPhotometryGLSL,applyLunarPhotometry,CAMERA_EXPOSURE,cameraExposure} from '../explorer/photometry.mjs';
 
 const rad=degrees=>degrees*Math.PI/180;
 // Geometry from incidence, emission and azimuth between the two planes.
@@ -42,4 +42,29 @@ test('the shader patch replaces direct lighting once and fails loudly',()=>{
   assert.match(shader.fragmentShader,/#define RE_Direct RE_Direct_Lunar/);
   assert.ok(lunarPhotometryGLSL.includes('lunarRelative'));
   assert.throws(()=>applyLunarPhotometry({fragmentShader:'nothing'}),/missing/);
+});
+
+test('camera exposure opens up where the sunlit ground is darker',()=>{
+  // Sun 15 degrees up in the +x direction, as during the moonwalk.
+  const sun=[Math.cos(rad(15)),Math.sin(rad(15)),0];
+  const view=(azimuth,depression)=>[Math.cos(rad(depression))*Math.cos(rad(azimuth)),
+    -Math.sin(rad(depression)),Math.cos(rad(depression))*Math.sin(rad(azimuth))];
+  const downSun=cameraExposure(sun,view(180,20)),cross=cameraExposure(sun,view(90,20));
+  const upSun=cameraExposure(sun,view(0,20));
+  assert.ok(downSun<cross&&cross<=upSun,`${downSun} ${cross} ${upSun}`);
+  // Looking straight ahead or above the horizon meters the same ground.
+  assert.equal(cameraExposure(sun,view(90,0)),cross);
+  assert.equal(cameraExposure(sun,view(90,-30)),cross);
+  for(const azimuth of [0,45,90,135,180])for(const depression of [0,45,89,90]) {
+    const value=cameraExposure(sun,view(azimuth,depression));
+    assert.ok(value>=CAMERA_EXPOSURE.min&&value<=CAMERA_EXPOSURE.max,`${azimuth} ${depression}: ${value}`);
+  }
+});
+
+test('camera exposure is neutral without the Sun and fades in at sunrise',()=>{
+  const forward=[0,-.3,Math.sqrt(1-.09)];
+  assert.equal(cameraExposure([1,0,0],forward),1);
+  assert.equal(cameraExposure([Math.cos(rad(-5)),Math.sin(rad(-5)),0],forward),1);
+  const low=cameraExposure([Math.sqrt(1-1e-6),1e-3,0],forward);
+  assert.ok(Math.abs(low-1)<.02,`${low}`);
 });
