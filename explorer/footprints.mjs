@@ -402,7 +402,8 @@ export function addFootprints(scene, terrain, traverses) {
 
     // Frames (x, z, sin heading, cos heading) of the visible prints nearest a
     // ground point. The ground shader flattens its shading relief inside them.
-    // The radius is the distance covered by a full set, else unbounded.
+    // The radius is the distance covered by a full set, else unbounded. Nothing
+    // farther than reach from the point lies inside any returned print.
     nearest(x, z, frames) {
       const best = [];
       const count = mesh.visible ? mesh.count : 0;
@@ -421,6 +422,8 @@ export function addFootprints(scene, terrain, traverses) {
       return {
         count: best.length,
         radius: best.length === frames.length ? Math.sqrt(best.at(-1)[0]) : 1e4,
+        // The margin exceeds the longest half axis of a print's faded ellipse.
+        reach: best.length ? Math.sqrt(best.at(-1)[0]) + .25 : 0,
       };
     },
 

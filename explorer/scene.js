@@ -9,6 +9,8 @@ import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL,printSmoothing} from './surface-appearance.mjs';
 import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
+import {panelAppearance,panelTextures,panelTone} from './panels.mjs';
+import {drapeAppearance,eagleDrapes,drapeVertices} from './drapes.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -46,7 +48,7 @@ function makeSurface(terrain, ortho, regional, soil) {
   mat.userData.imageryEnabled=imageryEnabled;
   const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
   const printCount={value:0};
-  const printSet={value:new T.Vector3(0,0,1e4)}; // Centre x, z and radius.
+  const printSet={value:new T.Vector4(0,0,1e4,0)}; // Centre x, z, fade radius, reach.
   mat.userData.prints={frames:printFrames,count:printCount,set:printSet};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
@@ -70,7 +72,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform bool imageryEnabled;
       uniform vec4 printFrames[${printSmoothing.count}];
       uniform int printCount;
-      uniform vec3 printSet;
+      uniform vec4 printSet;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -84,7 +86,9 @@ function makeSurface(terrain, ortho, regional, soil) {
       float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
       vec3 mesoRelief=soilReliefAt(siteXZ,surfacePixelM);
       float compacted=0.;
-      for(int i=0;i<printCount;i++){
+      // Most ground pixels lie outside every print and skip the scan.
+      int printsHere=distance(siteXZ,printSet.xy)<printSet.w?printCount:0;
+      for(int i=0;i<printsHere;i++){
         vec2 d=siteXZ-printFrames[i].xy;
         if(dot(d,d)>.06)continue;
         vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
@@ -218,7 +222,7 @@ function exposedDeck(foil) {
   return group;
 }
 
-function seatEagle(model, terrain, foil, blanketLook, complete=false) {
+function seatEagle(model, terrain, foil, blanketLook, panelLook, complete=false) {
   const pose=EAGLE_PLACEMENT;
   model.scale.setScalar(pose.scale);
   model.rotation.y = pose.yawRadians;
@@ -228,9 +232,11 @@ function seatEagle(model, terrain, foil, blanketLook, complete=false) {
     if (!mesh.isMesh) return;
     mesh.receiveShadow = mesh.castShadow = true;
     const blanket = /^blinn(1|9)SG/.test(mesh.material.name);
-    if (blanket && mesh.geometry.index) mesh.geometry = mesh.geometry.toNonIndexed();
+    const tone = panelTone(mesh.material.name), skin = tone !== undefined;
+    if ((blanket || skin) && mesh.geometry.index) mesh.geometry = mesh.geometry.toNonIndexed();
     const {position} = mesh.geometry.attributes;
-    if (blanket) {
+    if (blanket || skin) {
+      const repeat = blanket ? 1.6 : panelAppearance.uvPerUnit;
       // Project each triangle in its own plane. Choosing a UV plane separately
       // at each shared vertex would stretch the foil across the octagonal body.
       const uv = [], a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
@@ -241,11 +247,18 @@ function seatEagle(model, terrain, foil, blanketLook, complete=false) {
         const n = b.cross(c).normalize();
         for (let k=i; k<i+3; k++) {
           const x = position.getX(k), y = position.getY(k), z = position.getZ(k);
-          if (Math.abs(n.y) > .75) uv.push(x*1.6,z*1.6);
-          else uv.push((Math.abs(n.x)>Math.abs(n.z) ? z : x)*1.6, y*1.6);
+          if (Math.abs(n.y) > .75) uv.push(x*repeat,z*repeat);
+          else uv.push((Math.abs(n.x)>Math.abs(n.z) ? z : x)*repeat, y*repeat);
         }
       }
       mesh.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    }
+    if (skin) {
+      Object.assign(mesh.material, panelLook);
+      mesh.material.color.setHex(tone);
+      mesh.material.needsUpdate = true;
+    }
+    if (blanket) {
       const gold=mesh.material.name.startsWith('blinn1SG');
       Object.assign(mesh.material, blanketLook.material);
       mesh.material.color.setHex(gold ? foilAppearance.gold : foilAppearance.amber);
@@ -315,8 +328,32 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   crinkle.generateMipmaps=true; crinkle.needsUpdate=true;
   const blanketLook={users:[],material:{normalMap:crinkle,normalScale:new T.Vector2(foilAppearance.normalScale,foilAppearance.normalScale),
     envMap:makeFoilEnvironment(T,renderer),metalness:foilAppearance.metalness,roughness:foilAppearance.roughness}};
-  seatEagle(eagle.scene, terrain, foil, blanketLook);
-  seatEagle(completeEagle.scene, terrain, foil, blanketLook, true);
+  const skin=panelTextures();
+  const skinMap=data=>{
+    const texture=new T.DataTexture(data,panelAppearance.textureSize,panelAppearance.textureSize);
+    texture.wrapS=texture.wrapT=T.RepeatWrapping;
+    texture.magFilter=T.LinearFilter; texture.minFilter=T.LinearMipmapLinearFilter;
+    texture.generateMipmaps=true; texture.anisotropy=ortho.anisotropy; texture.needsUpdate=true;
+    return texture;
+  };
+  // The skin is faceted: flat shading keeps the model's faces distinct.
+  const panelLook={map:skinMap(skin.tone),normalMap:skinMap(skin.normal),flatShading:true,
+    metalness:panelAppearance.metalness,roughness:panelAppearance.roughness,
+    envMap:blanketLook.material.envMap};
+  seatEagle(eagle.scene, terrain, foil, blanketLook, panelLook);
+  seatEagle(completeEagle.scene, terrain, foil, blanketLook, panelLook, true);
+  const drapeMaterial=new T.MeshStandardMaterial({color:drapeAppearance.colour,roughness:drapeAppearance.roughness,
+    metalness:drapeAppearance.metalness,flatShading:true,side:T.DoubleSide});
+  for(const model of [eagle.scene,completeEagle.scene]) for(const placed of eagleDrapes) {
+    const {positions,uvs}=drapeVertices({...drapeAppearance,...placed});
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.BufferAttribute(positions,3));
+    geometry.setAttribute('uv',new T.BufferAttribute(uvs,2));
+    geometry.computeVertexNormals();
+    const drape=new T.Mesh(geometry,drapeMaterial);
+    drape.name='eagle-drape'; drape.castShadow=drape.receiveShadow=true;
+    model.add(drape);
+  }
   const lander = new T.Group();
   lander.name='eagle-descent';
   completeEagle.scene.name='eagle-landed';
@@ -426,7 +463,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
       const x=view.x+1.5*Math.sin(view.heading), z=view.z-1.5*Math.cos(view.heading);
       const nearest=footprints.nearest(x,z,frames.value);
       count.value=nearest.count;
-      set.value.set(x,z,nearest.radius);
+      set.value.set(x,z,nearest.radius,nearest.reach);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
