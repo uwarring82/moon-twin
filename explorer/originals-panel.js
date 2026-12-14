@@ -175,7 +175,7 @@ async function init() {
       }
     }
 
-    function render() {
+    function renderTape() {
       if (!data) return;
       const at = radioAt(tracks(), sliderTime());
       const next = at ? null : upcoming();
@@ -217,6 +217,7 @@ async function init() {
 
     // The players' own controls can start one while the other runs.
     player.addEventListener("play", () => {
+      if (player.paused) return;
       for (const other of tapes) if (other.player !== player) other.player.pause();
     });
 
@@ -234,6 +235,9 @@ async function init() {
         }
         return;
       }
+      // Clears a notice left over from a stretch that is not placed in time.
+      const title = track.title ?? introText;
+      if (message.textContent !== title) say(shown = title);
       const ms = radioTime(track, player.currentTime);
       if (!insideMoonwalk(ms) ||
           Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
@@ -258,7 +262,7 @@ async function init() {
 
     return {
       player,
-      render,
+      render: renderTape,
       fill(source, linkList) {
         if (source) links.replaceChildren(...linkList);
       },

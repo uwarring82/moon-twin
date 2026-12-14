@@ -321,6 +321,16 @@ async function checkRendererFallback() {
       await until(()=>run("!document.querySelector('#originals-radio-play').hidden && document.querySelectorAll('#originals-photos li').length>0"),'photographs and radio for the default time');
       assert(await run("document.querySelector('#originals-radio').hidden && !document.querySelector('#originals-radio').src"),'no recording is fetched before it is asked for');
       assert(await run("document.querySelector('#originals-tv').hidden && !document.querySelector('#originals-tv').src && !document.querySelector('#originals-tv-play').hidden"),'television is offered but not fetched');
+      // A playing recording moves the whole panel, not only the clock. Faked, so that nothing streams.
+      const before=await run("document.querySelector('#originals-photos').textContent");
+      await run(`fetch('data/originals/apollo11-television.json').then(response=>response.json()).then(({tracks})=>{
+        const video=document.querySelector('#originals-tv'); video.dataset.url=tracks[0].url;
+        Object.defineProperty(video,'paused',{value:false,configurable:true});
+        Object.defineProperty(video,'currentTime',{value:2400,writable:true,configurable:true});
+        video.dispatchEvent(new Event('timeupdate'));
+      })`);
+      assert(await run(`document.querySelector('#originals-photos').textContent!==${JSON.stringify(before)} && document.querySelector('#originals-tv-status').textContent.startsWith('Scene 10')`),'photographs and scene title follow the television');
+      await run("const video=document.querySelector('#originals-tv'); delete video.paused; delete video.currentTime; delete video.dataset.url");
       await run("document.querySelector('#originals').open=false");
       await checkEvidenceMenu('fallback-'+view);
       await run("document.querySelector('#scene-evidence > summary').click(); document.querySelector('#guide-open').click()");
