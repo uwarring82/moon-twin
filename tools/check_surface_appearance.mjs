@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from '../explorer/vendor/three.module.min.js';
 import {packetAppearance,surfaceUV,surfaceRelief} from '../explorer/surface-appearance.mjs';
-import {surfaceClastAppearance} from '../explorer/surface-clasts.mjs';
+import {surfaceClastAppearance,middleClastAppearance} from '../explorer/surface-clasts.mjs';
 import {addTracks} from '../explorer/tracks.js';
 import {soilGrid,material} from '../explorer/regolith.mjs';
 
@@ -11,6 +11,7 @@ test('declared soil detail parameters match the active renderer without claiming
   const record=JSON.parse(readFileSync(new URL('../data/models/surface-detail-v4.json',import.meta.url)));
   assert.deepEqual(record.normal_relief.parameters,surfaceRelief);
   assert.deepEqual(record.fine_fragments.parameters,surfaceClastAppearance);
+  assert.deepEqual(record.middle_fragments.parameters,middleClastAppearance);
   assert.equal(record.normal_relief.physical_height_map,null);
   assert(record.normal_relief.physical_height_map_missing_reason);
   assert.equal(record.fine_fragments.casts_individual_shadows,true);
