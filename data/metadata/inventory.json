@@ -160,7 +160,7 @@
     },
     {
       "path": "data/asset-provenance.tsv",
-      "sha256": "d117b1470331050923d540e7f6c70d073540302cbdd0fb4b74807b92d1d6433b"
+      "sha256": "d099d54b216f77f61d4b5d863c7820025c580a7fb5ad7d51c239610848eda226"
     },
     {
       "path": "data/body.json",
@@ -465,6 +465,14 @@
     {
       "path": "docs/visuals/2026-12-13/tv-before.png",
       "sha256": "9b1f445cb82e0df1db278b8ab84b184065b7e9e4207d1da04855b8ee5cd748a9"
+    },
+    {
+      "path": "docs/visuals/2026-12-14-default-view/after.webp",
+      "sha256": "0a481247a0e47b30bbf658d42f27ef06ce70add7a73dd001ea932ba4192d4d57"
+    },
+    {
+      "path": "docs/visuals/2026-12-14-default-view/before.webp",
+      "sha256": "bcac31760c88197e67a7834c0cda7b2318697b733d609f1538e2524f56b1de1e"
     },
     {
       "path": "docs/visuals/2026-12-14-frames/as11-40-5878.jpg",
@@ -4009,8 +4017,8 @@
     {
       "id": "data/asset-provenance.tsv",
       "path": "data/asset-provenance.tsv",
-      "sha256": "d117b1470331050923d540e7f6c70d073540302cbdd0fb4b74807b92d1d6433b",
-      "size_bytes": 28907,
+      "sha256": "d099d54b216f77f61d4b5d863c7820025c580a7fb5ad7d51c239610848eda226",
+      "size_bytes": 29621,
       "media_type": "text/tab-separated-values",
       "source_ids": [
         "nasa-apollo-lunar-module",
@@ -10205,6 +10213,88 @@
       "retrieved": null,
       "rights": {
         "terms": "Project rendering with scene asset credits",
+        "reference": "docs/reuse.html",
+        "scope": "this bundled derivative"
+      },
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "docs/visuals/2026-12-14-default-view/after.webp",
+      "path": "docs/visuals/2026-12-14-default-view/after.webp",
+      "sha256": "0a481247a0e47b30bbf658d42f27ef06ce70add7a73dd001ea932ba4192d4d57",
+      "size_bytes": 58370,
+      "media_type": "image/webp",
+      "source_ids": [],
+      "native_metadata": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "key": "docs/visuals/2026-12-14-default-view/after.webp",
+          "record": {
+            "path": "docs/visuals/2026-12-14-default-view/after.webp",
+            "sha256": "0a481247a0e47b30bbf658d42f27ef06ce70add7a73dd001ea932ba4192d4d57",
+            "credit": "Moon Twin render",
+            "product": "Starting view of the explorer with the Sun behind the visitor",
+            "source": "explorer/main.js",
+            "processing": "Headless Chrome screenshot at 1969-07-21 04:00 UTC, re-encoded as WebP",
+            "rights": "Project image; scene asset credits as listed in this table",
+            "rights_reference": "docs/reuse.html",
+            "upstream_revision_and_path": "none"
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": {
+        "terms": "Project image; scene asset credits as listed in this table",
+        "reference": "docs/reuse.html",
+        "scope": "this bundled derivative"
+      },
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "docs/visuals/2026-12-14-default-view/before.webp",
+      "path": "docs/visuals/2026-12-14-default-view/before.webp",
+      "sha256": "bcac31760c88197e67a7834c0cda7b2318697b733d609f1538e2524f56b1de1e",
+      "size_bytes": 55742,
+      "media_type": "image/webp",
+      "source_ids": [],
+      "native_metadata": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "key": "docs/visuals/2026-12-14-default-view/before.webp",
+          "record": {
+            "path": "docs/visuals/2026-12-14-default-view/before.webp",
+            "sha256": "bcac31760c88197e67a7834c0cda7b2318697b733d609f1538e2524f56b1de1e",
+            "credit": "Moon Twin render",
+            "product": "Previous starting view of the explorer, facing the Sun",
+            "source": "explorer/main.js",
+            "processing": "Headless Chrome screenshot at 1969-07-21 04:00 UTC, re-encoded as WebP",
+            "rights": "Project image; scene asset credits as listed in this table",
+            "rights_reference": "docs/reuse.html",
+            "upstream_revision_and_path": "none"
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": {
+        "terms": "Project image; scene asset credits as listed in this table",
         "reference": "docs/reuse.html",
         "scope": "this bundled derivative"
       },

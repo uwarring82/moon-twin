@@ -15,7 +15,9 @@ const eye = 1.65;
 const featureOnEntry=new URLSearchParams(location.search).get('feature');
 const artifactOnEntry=new URLSearchParams(location.search).get('artifact');
 const locations = {
-  eagle: {x: -12.4, z: 7.2, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
+  // East of the lander, with the Sun behind the visitor during the crew's stay, near
+  // where AS11-40-5927 was taken. A visitor framing, not a reconstructed pose.
+  eagle: {x: 13.3, z: 5.8, height: eye, target: [.7,-.5,3.0], mode: 'walk'},
   crater: {x: 54, z: 1, height: eye, target: [72,-9,0], mode: 'walk'},
   regional: {x: 350, z: 710, height: 620, target: [0,20,0], mode: 'fly'},
 };
