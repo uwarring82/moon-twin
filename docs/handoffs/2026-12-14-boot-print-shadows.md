@@ -1,0 +1,18 @@
+# Boot prints that shade themselves (2026-12-14, night)
+
+Local branch `feat/boot-print-depth`, from `main` e0af357. Not pushed.
+
+## What changed
+- `explorer/footprints.mjs`: each route print now follows a line toward the Sun through its own height field
+  (16 steps), so the walls and tread ribs cast shadows. The tread has flat ridges and grooves over 40 % of the
+  rib spacing, box-filtered when small on screen. Depth (17 mm) and rib height (6.5 mm) are unchanged: the
+  cast shadow supplies the depth seen in the photograph, within the reported 3 to 30 mm.
+- The fill light inside the shadow (0.012) is chosen by eye against AS11-40-5878; it is not a measurement.
+- Comparison image for AS11-40-5878, register entry, range check.
+
+## Not done or not checked
+- The ribs read fainter than in the photograph: at this pose the Sun runs nearly along them.
+- The broken, lumpy margin of the photographed print is missing. Small stones still lie inside prints.
+- Frame time was not measured. The march runs only on prints large enough on screen, so near views on phones
+  carry the added cost.
+- Seen only in one local render (Chrome, macOS, Metal) and the browser smoke test.

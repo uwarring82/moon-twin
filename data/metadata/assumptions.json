@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "3ead4580a34ebc0865d37d0bf824636cb473c1a1468b487118d930d5f67dd1d2"
+      "sha256": "11834865c747e2f53721b2c01b490acda3d10eb3564cc52fe74ffc5efc89766f"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -3406,10 +3406,25 @@
         {
           "title": "Boot prints along the mapped routes · illustrative prints",
           "paragraphs": [
-            "In the historical view, boot prints follow the two astronauts’ routes of the LROC spatiotemporal map, which combines imagery, photogrammetry and mission records and supplies a start time for each route segment but no individual prints and no positional uncertainty. The prints are chosen: 0.55 m between successive prints, 0.11 m to either side of the route, sole 0.3302 × 0.16 m with ten ribs, depth 17 mm, ribs 6.5 mm, compacted soil 8 % darker, each placed at 0.6 m/s from its segment’s start. Nothing is drawn before an astronaut’s first contact (109:24:15 and 109:43:11 ground elapsed time) or in a 1.6 m wide strip under the ladder. The prints only modulate the lit ground; terrain, contact and soil mass are unchanged, and the Sandbox hides them. Within 10 m of the lunar module, where the crew turned and worked, three further prints are scattered within 0.7 m of each mapped-route print with random headings; this density is chosen by eye from the photographs, not counted. What the ascent engine did to the prints is not modelled. LROC map · method (Gonzales et al. 2019) · implementation · check · photograph comparison."
+            "In the historical view, boot prints follow the two astronauts’ routes of the LROC spatiotemporal map, which combines imagery, photogrammetry and mission records and supplies a start time for each route segment but no individual prints and no positional uncertainty. The prints are chosen: 0.55 m between successive prints, 0.11 m to either side of the route, sole 0.3302 × 0.16 m with ten ribs, depth 17 mm, ribs 6.5 mm with flat tops and grooves over 40 % of the rib spacing, compacted soil 8 % darker, each placed at 0.6 m/s from its segment’s start. Nothing is drawn before an astronaut’s first contact (109:24:15 and 109:43:11 ground elapsed time) or in a 1.6 m wide strip under the ladder. The prints only modulate the lit ground; terrain, contact and soil mass are unchanged, and the Sandbox hides them. Seen close enough, each print also shades itself: from every point of the sole a line is followed toward the Sun through the print’s own shape, so walls and ribs cast shadows. The fill light left in that shadow, 0.012 against 0.1 for open ground (relative to direct sunlight, before display encoding), is chosen to resemble the near-black shadow in AS11-40-5878 and is not a photometric measurement. Where a screen pixel covers more than a few millimetres of ground, the shadow fades out and only slope shading remains. Implementation · Check · Comparison with the photograph. Within 10 m of the lunar module, where the crew turned and worked, three further prints are scattered within 0.7 m of each mapped-route print with random headings; this density is chosen by eye from the photographs, not counted. What the ascent engine did to the prints is not modelled. LROC map · method (Gonzales et al. 2019) · implementation · check · photograph comparison."
           ],
           "parameters": [],
           "links": [
+            {
+              "href": "../explorer/footprints.mjs",
+              "label": "Implementation",
+              "path": "explorer/footprints.mjs"
+            },
+            {
+              "href": "../tools/check_footprints.mjs",
+              "label": "Check",
+              "path": "tools/check_footprints.mjs"
+            },
+            {
+              "href": "visual-fidelity.html",
+              "label": "Comparison with the photograph",
+              "path": "docs/visual-fidelity.html"
+            },
             {
               "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
               "label": "LROC map"
@@ -3440,6 +3455,9 @@
             "url-8593f6f7563ded0ec463"
           ],
           "repository_links": [
+            "explorer/footprints.mjs",
+            "tools/check_footprints.mjs",
+            "docs/visual-fidelity.html",
             "explorer/footprints.mjs",
             "tools/check_footprints.mjs",
             "docs/visual-fidelity.html#apollo-frames"
@@ -3639,6 +3657,21 @@
         {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "label": "check"
+        },
+        {
+          "href": "../explorer/footprints.mjs",
+          "label": "Implementation",
+          "path": "explorer/footprints.mjs"
+        },
+        {
+          "href": "../tools/check_footprints.mjs",
+          "label": "Check",
+          "path": "tools/check_footprints.mjs"
+        },
+        {
+          "href": "visual-fidelity.html",
+          "label": "Comparison with the photograph",
+          "path": "docs/visual-fidelity.html"
         },
         {
           "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
