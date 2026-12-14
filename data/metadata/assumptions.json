@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "a4468c151f6c947eed1863b79b2d19606b4e74f45aaf23e0f3e98a57329fdb8c"
+      "sha256": "c660ae3325a30a1ec31e77169c338cb33a6781a427b4a5a63a448c87394216e2"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "6af5f03125cca1133d1cbc4912047185a1cb9a65865a4d8b6e35aa3dc80191aa"
+      "sha256": "e869ccdb867e27497217f3219823ebe36630840c352484a2c13a17041fc7284e"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -3111,6 +3111,34 @@
           "repository_links": []
         },
         {
+          "title": "Moonwalk television · matched scene times",
+          "paragraphs": [
+            "The television is NASA Kennedy’s partially restored copy of the broadcast, a 58 min file with fourteen titled scenes, streamed from NASA. It carries no time code. Each scene has one start time, found by matching the loudness of its sound, in 40 s windows every 20 s, against the two timed radio recordings above; within a scene the offsets of the matching windows agree to about 0.5 s. The absolute accuracy is that of the radio fits, so 5 s is quoted. Scenes 1, 6, 8 and 14 fall on the flight-journal times of the first step, the flag, the President’s call and the final climb into the lunar module. In scene 1 the two radio files give start times 4.2 s apart, which suggests an error of that order in the fit of file 174-AAA; the value from file 175-AAA is used. Nobody has compared picture and clock frame by frame. Following the television moves the scene’s time with these values. NASA record · values · check."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+              "label": "NASA record"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
+              "label": "values"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+              "label": "check"
+            }
+          ],
+          "id": "time:ab9948714054",
+          "source_ids": [
+            "a11-ksc-restored-television",
+            "url-378929df126476e74868",
+            "url-80c457b5350ba86ce17a"
+          ],
+          "repository_links": []
+        },
+        {
           "title": "Eagle on the surface · historical event",
           "paragraphs": [
             "The Apollo 11 postflight reconstruction dates touchdown to 20 July 1969 at 20:17:39.9 GMT, mission elapsed time 102:45:39.9. The explorer uses that instant on its UTC clock for the complete landed vehicle, shadow and collision geometry. Time travel in either direction crosses the same boundary. The reconstructed deck represents the surviving lower stage. During the crew’s surface stay an ascent stage was attached. The orbital survey used for the ground and map was acquired decades later. NASA trajectory reconstruction, table 7.1 · Mission chronology · Event threshold · Boundary test"
@@ -3278,6 +3306,18 @@
           "label": "check"
         },
         {
+          "href": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+          "label": "NASA record"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
+          "label": "values"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+          "label": "check"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "label": "NASA trajectory reconstruction, table 7.1"
         },
@@ -3322,12 +3362,14 @@
         "a11-frame-5874",
         "a11-frame-5948",
         "a11-jsc-audio",
+        "a11-ksc-restored-television",
         "a11-psep-history",
         "a11-report",
         "a11-tec-transcript",
         "url-253c049f9fb1fdaadc49",
         "url-378929df126476e74868",
         "url-7e0189dbedb2dd69ff00",
+        "url-80c457b5350ba86ce17a",
         "url-8f1ee74dc7e4d2f20782",
         "url-bcf7a4d755377869f496"
       ]

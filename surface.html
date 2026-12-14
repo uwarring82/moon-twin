@@ -19,10 +19,16 @@
       <summary><span class="originals-long">Original p</span><span class="originals-short">P</span>hotos</summary>
       <div class="evidence-sheet">
         <h2>Originals from the moonwalk</h2>
-        <p>Photographs and documents at their NASA sources. Choose a time, or an object to see what names it.</p>
+        <p>Television, radio, photographs and documents from their archives. Choose a time, or an object to see what names it.</p>
         <label class="originals-control">Time <input id="originals-time" type="range"></label>
         <output id="originals-clock" for="originals-time"></output>
         <label class="originals-control">Object <select id="originals-object"><option value="">No particular object</option></select></label>
+        <h3>Television</h3>
+        <p id="originals-tv-status" role="status">NASA’s partially restored copy of the live television from the Moon, in fourteen scenes. It streams from NASA when you press play.</p>
+        <button type="button" id="originals-tv-play" class="originals-play" hidden>Play television from this time</button>
+        <video id="originals-tv" controls preload="none" playsinline width="640" height="360" hidden></video>
+        <label class="originals-follow" hidden><input type="checkbox" id="originals-tv-follow" checked> Move the scene with the television</label>
+        <p id="originals-tv-links" class="originals-radio-links"></p>
         <h3>Radio</h3>
         <p id="originals-radio-status" role="status">NASA’s recording of the public-affairs loop: the air-to-ground radio with the mission commentator. It loads from the Internet Archive when you press play.</p>
         <button type="button" id="originals-radio-play" class="originals-play" hidden>Play from this time</button>

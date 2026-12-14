@@ -284,7 +284,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "51566e659f4104628dfabbadf104837b20df1c16f355267c9c4f4c3f20eb5b12"
+      "sha256": "f0d3acc27a219e4424f1bf62625ccdb0377d5516c90514d4608dd1184c934ffb"
     },
     {
       "path": "data/metadata/project.json",
@@ -359,6 +359,10 @@
       "sha256": "bccb0f2956d37dd060fa7e90b4aab9d02cc146ba673085e703162ed59181c975"
     },
     {
+      "path": "data/originals/apollo11-television.json",
+      "sha256": "ce0ef5c605fc26300302335aebbd3e3a73d1c2b1f2a5100ef739cb4099bb5d38"
+    },
+    {
       "path": "data/sites/apollo11/manifest.json",
       "sha256": "bd47ab062a1e91447fdc866def4f7d3b4439a5e6305ecd13a4741cd7183f06a8"
     },
@@ -368,7 +372,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "a4468c151f6c947eed1863b79b2d19606b4e74f45aaf23e0f3e98a57329fdb8c"
+      "sha256": "c660ae3325a30a1ec31e77169c338cb33a6781a427b4a5a63a448c87394216e2"
     },
     {
       "path": "data/terrain/grids.json",
@@ -436,7 +440,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "6af5f03125cca1133d1cbc4912047185a1cb9a65865a4d8b6e35aa3dc80191aa"
+      "sha256": "e869ccdb867e27497217f3219823ebe36630840c352484a2c13a17041fc7284e"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -545,6 +549,10 @@
     {
       "path": "docs/handoffs/2026-12-14-originals-radio.md",
       "sha256": "57e163ff8f96758ca29e2d532512a7725cd97d4048db3e1a43c432054067f38e"
+    },
+    {
+      "path": "docs/handoffs/2026-12-14-originals-television.md",
+      "sha256": "09699f3f386a798182e76c4c3d09c02e767aeeea8d75436d24931fed05e39f33"
     },
     {
       "path": "docs/handoffs/2026-12-14-resume.md",
@@ -720,7 +728,7 @@
     },
     {
       "path": "explorer/originals-panel.js",
-      "sha256": "f12b926975d8bfff1b95e137784dbf65ef5868ce3035d440ea15107946e2ed19"
+      "sha256": "9cda83a73a6d25bd4c1ffd1f26f71381b9908ae824bc30143532afcfbe87a105"
     },
     {
       "path": "explorer/originals.mjs",
@@ -824,7 +832,7 @@
     },
     {
       "path": "surface.html",
-      "sha256": "d5e212ebb0ecf17de6145ee103a60294ae712726bd592b4c4128d6563a00ea16"
+      "sha256": "cdeef93e01cb2430da4e7d4a8ffde90778fda056aced1321ac49f9bb300a7de5"
     },
     {
       "path": "tools/align_apollo11_radio.py",
@@ -2882,6 +2890,54 @@
       }
     },
     {
+      "id": "a11-ksc-restored-television",
+      "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+      "catalogue_entries": [
+        {
+          "id": "a11-ksc-restored-television",
+          "category": "history",
+          "publisher": "NASA Kennedy Space Center",
+          "product": "Apollo 11 Restored Moonwalk (KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795), 640 x 360 rendition, SHA-1 6da0dc225bea9b3358c4844282701de5e52faeae",
+          "evidence": "restored television broadcast published by NASA",
+          "coverage_and_use": "Moonwalk television in fourteen titled scenes. Streamed from NASA, not copied here.",
+          "limitation": "Partially restored picture, not the signal as received. An edited selection with title cards. Scene times are matched from the sound, not from a time code.",
+          "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 6,
+          "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 132,
+          "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 217,
+          "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Kennedy Space Center",
+      "title": "Apollo 11 Restored Moonwalk (KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795), 640 x 360 rendition, SHA-1 6da0dc225bea9b3358c4844282701de5e52faeae",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "a11-lrrr-design",
       "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
       "catalogue_entries": [
@@ -4413,7 +4469,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 239,
+          "line": 241,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -4872,7 +4928,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 239,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -5069,7 +5125,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 229,
+          "line": 231,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -5277,7 +5333,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 239,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -5372,7 +5428,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 231,
+          "line": 233,
           "url": "https://ssd.jpl.nasa.gov/astro_par.html",
           "context": "repository_reference"
         },
@@ -7516,7 +7572,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 245,
+          "line": 247,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -7564,7 +7620,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 239,
+          "line": 241,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -9366,7 +9422,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 239,
+          "line": 241,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -10462,7 +10518,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 249,
+          "line": 251,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
           "context": "repository_reference"
         },
@@ -11775,7 +11831,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 217,
+          "line": 219,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "context": "repository_reference"
         },
@@ -12929,6 +12985,12 @@
         {
           "path": "docs/assumptions.html",
           "line": 215,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 217,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         }
@@ -18076,7 +18138,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 217,
+          "line": 219,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
           "context": "repository_reference"
         }
@@ -18246,6 +18308,33 @@
           "path": "data/validation/horizons-2025-03-14-sun.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/email_list.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-80c457b5350ba86ce17a",
+      "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 217,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
           "context": "repository_reference"
         }
       ],
@@ -18442,7 +18531,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 258,
+          "line": 260,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "context": "repository_reference"
         },
@@ -19036,6 +19125,111 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-8c7e68bdc4f7d3ed0f24",
+      "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 16,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 26,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 36,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 46,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 56,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 66,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 76,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 86,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 96,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 106,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 116,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 126,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 136,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-television.json",
+          "line": 146,
+          "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -22524,7 +22718,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 249,
+          "line": 251,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
           "context": "repository_reference"
         },

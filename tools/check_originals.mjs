@@ -69,3 +69,29 @@ test('the recordings cover the moonwalk from its start to the end of the second 
   const [first,second]=radio.tracks;
   assert.ok(Math.abs(radioTime(first,first.duration_s)-Date.parse(second.start_utc))<=10000);
 });
+
+const television=JSON.parse(await read('data/originals/apollo11-television.json'));
+
+test('television scenes are ordered stretches of one NASA file inside the moonwalk',()=>{
+  const scenes=television.tracks;
+  assert.equal(scenes.length,14);
+  assert.match(scenes[0].url,/^https:\/\/images-assets\.nasa\.gov\//);
+  scenes.forEach((scene,i)=>{
+    assert.equal(scene.url,scenes[0].url);
+    assert.ok(scene.duration_s>scene.from_s);
+    assert.ok(radioTime(scene,scene.from_s)>=MOONWALK.start&&radioTime(scene,scene.duration_s)<=MOONWALK.end,scene.id);
+    if(!i)return;
+    const before=scenes[i-1];
+    assert.ok(scene.from_s>=before.duration_s,scene.id+' follows in the file');
+    // Neighbouring scenes may overlap on the clock only within the stated uncertainty.
+    assert.ok(radioTime(scene,scene.from_s)>radioTime(before,before.duration_s)-2000*scene.uncertainty_s,scene.id);
+  });
+});
+
+test('television scenes hold the events their titles name, by the mission timeline',()=>{
+  // Ground elapsed times of the flight journals; launch 1969-07-16 13:32 UTC.
+  const at=(hours,minutes,seconds)=>Date.parse('1969-07-16T13:32:00Z')+((hours*60+minutes)*60+seconds)*1000;
+  for(const [event,id] of [[at(109,24,15),'scene-01'],[at(110,9,50),'scene-06'],[at(110,16,30),'scene-08'],[at(111,37,32),'scene-14']]) {
+    assert.equal(radioAt(television.tracks,event)?.track.id,id);
+  }
+});
