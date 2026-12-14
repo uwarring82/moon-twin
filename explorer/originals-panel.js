@@ -139,6 +139,7 @@ async function init() {
     clock.textContent =
       `${iso.slice(8, 10)} ${MONTHS[date.getUTCMonth()]} ` +
       `${date.getUTCFullYear()} ${iso.slice(11, 16)} UTC · GET ${getLabel(ms)}`;
+    slider.setAttribute("aria-valuetext", clock.textContent);
   }
 
   function render() {
@@ -174,13 +175,22 @@ async function init() {
   showAll.addEventListener("click", () => {
     const fragment = document.createDocumentFragment();
     for (const photo of remainingPhotos) fragment.append(photoItem(photo));
+    const first = fragment.firstChild?.querySelector("a");
     photoList.append(fragment);
     remainingPhotos = [];
+    first?.focus();
     showAll.hidden = true;
   });
 
-  slider.addEventListener("input", updateClock);
+  // While the visitor drags, the explorer's running clock must not move the slider.
+  let editing = false;
+  slider.addEventListener("input", () => {
+    editing = true;
+    updateClock();
+  });
+  slider.addEventListener("blur", () => { editing = false; });
   slider.addEventListener("change", () => {
+    editing = false;
     updateClock();
     render();
     window.dispatchEvent(new CustomEvent("moon:set-utc", {
@@ -194,7 +204,8 @@ async function init() {
     const utc = event.detail?.utc;
     if (typeof utc !== "string") return;
     const ms = Date.parse(utc);
-    if (!insideMoonwalk(ms) || Math.abs(ms - sliderTime()) < MINUTE) return;
+    if (editing || !insideMoonwalk(ms) ||
+        Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
     setSlider(ms);
     updateClock();
     render();
@@ -209,20 +220,29 @@ async function init() {
 
   setSlider(insideMoonwalk(requestedTime) ? requestedTime : DEFAULT_TIME);
   updateClock();
-  status.textContent = "Loading original photographs and documents…";
-
-  try {
-    const [photoData, documentData] = await Promise.all([
-      fetchJSON("../data/originals/apollo11-photos.json"),
-      fetchJSON("../data/originals/apollo11-documents.json"),
-    ]);
-    data = { photos: photoData.photos, documents: documentData.documents };
-  } catch {
-    status.textContent = "Could not load the original photographs and documents.";
-    return;
+  // Data is fetched when the menu is first opened, to keep it out of the 3D
+  // view's start-up requests. A failed load is retried on the next opening.
+  let loading = false;
+  async function load() {
+    if (!panel.open || data || loading) return;
+    loading = true;
+    status.textContent = "Loading original photographs and documents…";
+    try {
+      const [photoData, documentData] = await Promise.all([
+        fetchJSON("../data/originals/apollo11-photos.json"),
+        fetchJSON("../data/originals/apollo11-documents.json"),
+      ]);
+      data = { photos: photoData.photos, documents: documentData.documents };
+      render();
+    } catch {
+      status.textContent = "Could not load the original photographs and documents.";
+    } finally {
+      loading = false;
+    }
   }
 
-  render();
+  panel.addEventListener("toggle", load);
+  load();
 }
 
 if (document.readyState === "loading") {
