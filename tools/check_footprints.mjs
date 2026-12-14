@@ -24,12 +24,16 @@ function offRoute(print) {
 test('boot prints follow the mapped routes, in time order and within the moonwalk',()=>{
   assert.equal(boot.length,footprintAppearance.length);
   assert.equal(boot.ribs,footprintAppearance.ribs);
-  assert(list.length>1500&&list.length<3000,list.length+' prints');
+  const walked=list.filter(p=>!p.trampled),extra=list.filter(p=>p.trampled);
+  assert(walked.length>1500&&walked.length<3000,walked.length+' route prints');
+  assert(extra.length>300&&extra.length<4000,extra.length+' extra prints');
+  const reach=footprintAppearance.trampleReach+footprintAppearance.trampleSpread*Math.SQRT2;
+  for(const print of extra) assert(Math.hypot(print.x,print.z)<reach,'extra prints stay near the lander');
   assert.deepEqual(footprintList(site.traverses),list,'the same prints every time');
   for(let i=1;i<list.length;i++) assert(list[i].utcMs>=list[i-1].utcMs);
   assert(!list.some(p=>p.x<0&&p.x>-3.6&&Math.abs(p.z)<.8),'no print under the ladder');
   assert(list[0].utcMs>=at('109:24:15')&&list.at(-1).utcMs<=at('111:40:00'));
-  for(const print of list) assert(offRoute(print)<.2,'a print strays from its route');
+  for(const print of walked) assert(offRoute(print)<.2,'a print strays from its route');
   assert(!list.some(p=>p.astronaut==='LMP'&&p.utcMs<at('109:43:11')),'Aldrin leaves no print before reaching the surface');
 });
 

@@ -11,6 +11,12 @@ export const footprintAppearance = Object.freeze({
   surfaceGet: Object.freeze({CDR: '109:24:15', LMP: '109:43:11'}),
   ladderReach: 3.6,
   ladderHalfWidth: 0.8,
+  // Around the lander the crew turned, waited and worked, which a route line does
+  // not record: extra prints beside each mapped print within this distance.
+  trampleReach: 10,
+  trampleExtra: 3,
+  trampleSpread: 0.7,
+  trampleSeed: 0x11eb1969,
   stride: 0.55,
   lateralOffset: 0.11,
   joinDistance: 0.5,
@@ -41,8 +47,8 @@ export const footprintAppearance = Object.freeze({
   ribFeather: 0.75,
   depthBase: 0.89,
   depthEndGain: 0.11,
-  ribFadeStart: 0.2, // Cycles per pixel.
-  ribFadeEnd: 0.7,
+  ribFadeStart: 0.12, // Cycles per pixel.
+  ribFadeEnd: 0.4,
   gradientStep: 0.00065,
   ambient: 0.24,
   minLightRatio: 0.25,
@@ -157,8 +163,22 @@ export function footprintList(traverses) {
   }
 
   const contact = {CDR: getUtcMs(A.surfaceGet.CDR), LMP: getUtcMs(A.surfaceGet.LMP)};
-  return prints.filter(print => print.utcMs >= contact[print.astronaut])
-    .sort((a, b) => a.utcMs - b.utcMs);
+  const walked = prints.filter(print => print.utcMs >= contact[print.astronaut]);
+  const scatter = signedRandom(A.trampleSeed);
+  const trampled = [];
+  for (const print of walked) {
+    if (Math.hypot(print.x, print.z) >= A.trampleReach) continue;
+    for (let n = 0; n < A.trampleExtra; n++) {
+      const x = print.x + A.trampleSpread * scatter();
+      const z = print.z + A.trampleSpread * scatter();
+      const heading = print.heading + Math.PI * scatter();
+      const side = scatter() < 0 ? -1 : 1;
+      if (x < 0 && x > -A.ladderReach && Math.abs(z) < A.ladderHalfWidth) continue;
+      trampled.push({x, z, heading, side, utcMs: print.utcMs,
+        astronaut: print.astronaut, trampled: true});
+    }
+  }
+  return walked.concat(trampled).sort((a, b) => a.utcMs - b.utcMs);
 }
 
 const vertexShader = /* glsl */ `
