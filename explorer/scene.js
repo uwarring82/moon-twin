@@ -383,6 +383,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     earthColor.lerp(eclipseTint,sky.refracted/Math.max(1e-14,sky.earthlight+sky.refracted));
     // Keep the depth map while the shadow direction moves less than ~0.08 degrees.
     const soilChanged=tracks.prepare(view);
+    surfaceClasts.setSun(...Sun.direction);
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
     canvas.dataset.surfaceClastsVisible=String(surfaceClasts.stats.visible);
     const refresh = evidenceChanged || landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||

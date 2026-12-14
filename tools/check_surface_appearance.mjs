@@ -8,12 +8,12 @@ import {addTracks} from '../explorer/tracks.js';
 import {soilGrid,material} from '../explorer/regolith.mjs';
 
 test('declared soil detail parameters match the active renderer without claiming measured relief',()=>{
-  const record=JSON.parse(readFileSync(new URL('../data/models/surface-detail-v3.json',import.meta.url)));
+  const record=JSON.parse(readFileSync(new URL('../data/models/surface-detail-v4.json',import.meta.url)));
   assert.deepEqual(record.normal_relief.parameters,surfaceRelief);
   assert.deepEqual(record.fine_fragments.parameters,surfaceClastAppearance);
   assert.equal(record.normal_relief.physical_height_map,null);
   assert(record.normal_relief.physical_height_map_missing_reason);
-  assert.equal(record.fine_fragments.casts_individual_shadows,false);
+  assert.equal(record.fine_fragments.casts_individual_shadows,true);
   assert(record.evidence.every(source=>source.supports&&source.limits));
 });
 

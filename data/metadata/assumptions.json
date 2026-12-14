@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c7cdea2480eeefee9aeca96252362f8b1747c614d33fddaae45beed2268c840d"
+      "sha256": "0192903e7fed2531134996f2f0a3576b0a011326b4a39900bb84b5bf9764238e"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "668d4d9fd93fb29c08f11e1ba8b53c2fd33ae5c80a4ba30c767f33f01fc98f38"
+      "sha256": "f9915428f71180dda648cab5e6d71563ee220cf2191b4c0e1fb5103f9c1d47dd"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2165,7 +2165,7 @@
           "title": "Surface detail v3 · illustrative relief and embedded fragments",
           "paragraphs": [
             "Four world-anchored, rotated noise bands supply shading slopes at cell intervals 0.18/0.047/0.011/0.0024 m, with virtual height coefficients 0.0015/0.0011/0.00022/0.000045 m and rotations 0.43/1.17/2.41/0.86 rad. These coefficients describe an illustrative normal field, not measured microtopography or mesh displacement. Each signed-noise profile is 0.65n + 0.35n²; the analytic slopes follow scene illumination. A dimensionless 0.075 coefficient adds modest associated colour variation. Each band fades as the projected ground footprint grows from 0.10 to 0.42 of its cell interval per pixel. The inherited photographic crop, its scale, fine filtering and bump coefficient remain. Terrain and footprint meshes share the new shading, with the existing packing adjustment retained. The surveyed ground, collision surface, mechanical footprint relief and dust mass/transport are unchanged. Versioned parameters and units · Production noise and gradients · Actual WebGL gradient, continuity, lighting and filtering checks",
-            "A bounded pool of 3,888 instanced, 20-triangle fragments adds sparse, partly embedded geometry within 3.5 m of the camera: 48 fragments per 1 m² cell in a 9 × 9 moving window. Absolute cell coordinates determine the repeatable population. Nominal pre-shape radii are 1–4.5 mm, with 4% drawn from 4.5–7.5 mm; yaw, irregular geometry and X/Y/Z axis multipliers 0.85–1.35/0.40–0.75/0.80–1.15 vary their shapes. Centres sit below the current ground by 0.30 of their vertical scale, oriented using ground samples ±4 mm away. Linear grey is 0.26–0.41 with relative RGB 1.015/1/0.974 and roughness 1. Fragments shrink into their buried centres over 2.5–3.5 m viewing distance and 1.7–0.7 pixels of projected bounding diameter. They receive scene shadows but do not cast individual shadows: the existing 18 mm normal bias and scene shadow resolution cannot resolve them. Sandbox reseating follows the existing deformed ground without adding fragment collisions or boot-driven clast motion. These densities, shapes, burial, finish and display transitions are illustrative; no mapped inventory or abundance is inferred. Instanced construction · World anchoring, terrain seating and unchanged soil field · Matched walking, close and portrait views",
+            "Stones (surface detail v4). Their number by diameter follows the Surveyor 1 fit of NASA SP-184, table 3-11: N(≥D) = 5×10⁵ D−2.11 per 100 m² with D in millimetres, drawn here from 4 to 40 mm, about 266 per m². This is another mare site; the authors give probable errors of about a factor of two on the prefactor and 0.2 on the exponent, and the Apollo 11 report finds coarse fragments at Eagle about as abundant as, or somewhat more abundant than, at Surveyor 1. Positions (world-anchored in a 9 × 9 window of 1 m cells), shapes, linear grey 0.42–0.64, burial by 0.30 of the half-height and the fade over 2.5–3.5 m are illustrative. Each stone casts a flat, soft, tapered shadow away from the Sun, its length set by stone height and solar elevation and capped at 0.25 m, opacity 0.75; these shadows do not follow relief or fall on other stones. No collision or transport is simulated. NASA SP-184 · Apollo 11 report, figure 3-9 · values · implementation · check · photograph comparison.",
             "Greenwood et al., NASA TM X-58077, printed pp. 2–3 (PDF pp. 4–5), describe generally smoother soil with partly buried fragments up to about 1 cm in selected generally undisturbed examples, and disturbed aggregates up to about 2.5 cm. The ALSCC field is 72 × 82.8 mm with about 85 µm resolution. These observations support the distinction between fine matrix and resolved fragments, but do not determine our procedural amplitudes or population. Exact closeup locations are uncertain. The full camera field also does not establish the original transform of the inherited 66 × 53 mm display crop. Open work includes registered microtopography, reflectance calibration, fragment self-shadowing and real-device performance. Primary closeup analysis, pp. 2–3 · Inspected PDF hash and evidence limits"
           ],
           "parameters": [],
@@ -2186,19 +2186,32 @@
               "path": "tools/surface_relief_render_checks.mjs"
             },
             {
+              "href": "https://ntrs.nasa.gov/citations/19690027073",
+              "label": "NASA SP-184"
+            },
+            {
+              "href": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
+              "label": "Apollo 11 report, figure 3-9"
+            },
+            {
+              "href": "../data/models/surface-detail-v4.json",
+              "label": "values",
+              "path": "data/models/surface-detail-v4.json"
+            },
+            {
               "href": "../explorer/surface-clasts.mjs",
-              "label": "Instanced construction",
+              "label": "implementation",
               "path": "explorer/surface-clasts.mjs"
             },
             {
               "href": "../tools/check_surface_clasts.mjs",
-              "label": "World anchoring, terrain seating and unchanged soil field",
+              "label": "check",
               "path": "tools/check_surface_clasts.mjs"
             },
             {
-              "href": "visual-fidelity.html#surface-v3",
-              "label": "Matched walking, close and portrait views",
-              "path": "docs/visual-fidelity.html#surface-v3"
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
             },
             {
               "href": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
@@ -2212,15 +2225,18 @@
           ],
           "id": "optics:ad88196fb57d",
           "source_ids": [
-            "url-33c4875aa74627ced84b"
+            "a11-surveyor-fragments-sp184",
+            "url-33c4875aa74627ced84b",
+            "url-4790c0d651068c36b49f"
           ],
           "repository_links": [
             "data/models/surface-detail-v3.json",
             "explorer/surface-appearance.mjs",
             "tools/surface_relief_render_checks.mjs",
+            "data/models/surface-detail-v4.json",
             "explorer/surface-clasts.mjs",
             "tools/check_surface_clasts.mjs",
-            "docs/visual-fidelity.html#surface-v3",
+            "docs/visual-fidelity.html#apollo-frames",
             "data/models/surface-detail-v3.json"
           ]
         },
@@ -2760,19 +2776,32 @@
           "path": "tools/surface_relief_render_checks.mjs"
         },
         {
+          "href": "https://ntrs.nasa.gov/citations/19690027073",
+          "label": "NASA SP-184"
+        },
+        {
+          "href": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
+          "label": "Apollo 11 report, figure 3-9"
+        },
+        {
+          "href": "../data/models/surface-detail-v4.json",
+          "label": "values",
+          "path": "data/models/surface-detail-v4.json"
+        },
+        {
           "href": "../explorer/surface-clasts.mjs",
-          "label": "Instanced construction",
+          "label": "implementation",
           "path": "explorer/surface-clasts.mjs"
         },
         {
           "href": "../tools/check_surface_clasts.mjs",
-          "label": "World anchoring, terrain seating and unchanged soil field",
+          "label": "check",
           "path": "tools/check_surface_clasts.mjs"
         },
         {
-          "href": "visual-fidelity.html#surface-v3",
-          "label": "Matched walking, close and portrait views",
-          "path": "docs/visual-fidelity.html#surface-v3"
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
         },
         {
           "href": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
@@ -2912,6 +2941,7 @@
         "a11-photography-index",
         "a11-predeparture-photography",
         "a11-psep-qualification",
+        "a11-surveyor-fragments-sp184",
         "hapke-sato",
         "lroc-apollo11-spatiotemporal",
         "nasa-apollo-lunar-module",
@@ -2921,6 +2951,7 @@
         "url-0b512d95befb0ab09876",
         "url-214aa49e1fac8ff8f24a",
         "url-33c4875aa74627ced84b",
+        "url-4790c0d651068c36b49f",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
         "url-76296dcdae5edea42e1c",

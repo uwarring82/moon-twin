@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../explorer/vendor/three.module.min.js';
-import {addSurfaceClasts} from '../explorer/surface-clasts.mjs';
+import {addSurfaceClasts,surfaceClastAppearance} from '../explorer/surface-clasts.mjs';
 import {makeRegolith} from '../explorer/regolith.mjs';
 
 const view=(x=0,z=0,height=.13)=>({x,z,height});
@@ -48,9 +48,9 @@ test('surface fragments stay world anchored through tile changes and exact camer
 test('bounded instancing creates finite, sparse, millimetre-scale partly buried geometry',()=>{
   const {scene,clasts,mesh}=make(flat);
   clasts.prepare(view());
-  assert.equal(scene.children.length,1);
+  assert.equal(scene.children.length,2,'one draw for the stones and one for their cast shadows');
   assert(mesh.isInstancedMesh);
-  assert(clasts.stats.triangles<100000);
+  assert(clasts.stats.triangles<600000);
   assert.equal(mesh.castShadow,false,'tiny fragments must not acquire unresolved oversized shadow-map shadows');
   assert.equal(mesh.receiveShadow,true);
   for(const attribute of Object.values(mesh.geometry.attributes))
@@ -64,12 +64,13 @@ test('bounded instancing creates finite, sparse, millimetre-scale partly buried 
     }
     assert(bounds.min.y<0&&bounds.max.y>0,'each fragment intersects its support plane');
     const size=bounds.getSize(new T.Vector3());
-    assert(size.length()>0&&size.length()<.03,'no dust particle has become a large stone');
+    assert(size.length()>0&&size.length()<.07,'no stone exceeds the sampled size range');
     projectedArea+=size.x*size.z;
     if(Math.max(size.x,size.z)>.012) large++;
   }
-  assert(projectedArea/clasts.stats.cells<.005,'the fine matrix must dominate visible coverage');
-  assert(large<mesh.count*.08,'centimetre clasts must remain uncommon');
+  assert(projectedArea/clasts.stats.cells<.04,'the fine matrix must dominate visible coverage');
+  // (12/4)^-2.11 = 10 % of stones are 12 mm or more under the adopted law.
+  assert(large<mesh.count*.12,'centimetre clasts must remain uncommon');
   const resources=[mesh.geometry.uuid,mesh.material.uuid,mesh.instanceMatrix.array];
   for(let n=0;n<12;n++)clasts.prepare(view(n*.53,n*.29));
   assert.equal(mesh.geometry.uuid,resources[0]);assert.equal(mesh.material.uuid,resources[1]);
@@ -138,6 +139,37 @@ test('actual Sandbox relief and historical toggles reseat the same fragments wit
   assert.deepEqual(records(mesh),historical,'historical mode restores surveyed support without moving X/Z locations');
   enabled=true;clasts.prepare(view(),{terrainChanged:true});
   assert.deepEqual(records(mesh),changed,'Sandbox restores its persistent relief');
+  clasts.dispose();
+});
+
+test('stone numbers follow the adopted size law',()=>{
+  const {clasts,mesh}=make(flat);
+  clasts.prepare(view());
+  const {K,S,DminMm,DmaxMm}=surfaceClastAppearance, radius=mesh.geometry.attributes.clastRadius;
+  const perArea=diameter=>K*(diameter**-S-DmaxMm**-S), cells=clasts.stats.cells;
+  assert.equal(mesh.count,Math.round(perArea(DminMm))*cells);
+  for(const diameter of [6,10]) {
+    let count=0;
+    for(let i=0;i<mesh.count;i++) if(2000*radius.getX(i)>=diameter) count++;
+    assert(Math.abs(count/cells/perArea(diameter)-1)<.1,diameter+' mm: '+count/cells+' per square metre');
+  }
+  clasts.dispose();
+});
+
+test('cast shadows follow the Sun without rebuilding and vanish below the horizon',()=>{
+  const {scene,clasts,mesh}=make(flat);
+  const shadows=scene.getObjectByName('illustrative-fine-surface-clast-shadows');
+  clasts.prepare(view());
+  assert.equal(shadows.visible,false,'no shadow before a Sun direction is known');
+  const version=mesh.instanceMatrix.version;
+  clasts.setSun(.9,.25,.1);
+  assert.equal(shadows.visible,true);
+  assert(Math.abs(shadows.material.uniforms.clastSun.value.length()-1)<1e-12);
+  assert.equal(shadows.instanceMatrix,mesh.instanceMatrix);
+  clasts.setSun(.9,-.1,.1);
+  assert.equal(shadows.visible,false);
+  assert.equal(mesh.instanceMatrix.version,version);
+  assert.throws(()=>clasts.setSun(0,0,0),RangeError);
   clasts.dispose();
 });
 
