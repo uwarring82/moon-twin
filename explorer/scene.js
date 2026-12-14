@@ -6,7 +6,7 @@ import {makeEquipment} from './equipment.mjs';
 import {addSurfaceClasts,middleClastAppearance} from './surface-clasts.mjs';
 import {addFootprints} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
-import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
+import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL,printSmoothing} from './surface-appearance.mjs';
 import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -44,8 +44,13 @@ function makeSurface(terrain, ortho, regional, soil) {
   mat.userData.surfaceAppearance=appearance;
   const imageryEnabled={value:true};
   mat.userData.imageryEnabled=imageryEnabled;
+  const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
+  const printCount={value:0};
+  mat.userData.prints={frames:printFrames,count:printCount};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
+    shader.uniforms.printFrames=printFrames;
+    shader.uniforms.printCount=printCount;
     shader.uniforms.aerial = {value: ortho};
     shader.uniforms.regional = {value: regional};
     shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
@@ -61,6 +66,8 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform float regionSpan;
       uniform float surveyHalf;
       uniform bool imageryEnabled;
+      uniform vec4 printFrames[${printSmoothing.count}];
+      uniform int printCount;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -73,6 +80,15 @@ function makeSurface(terrain, ortho, regional, soil) {
       // in grazing/distant views. Texture mipmaps and anisotropy also filter it.
       float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
       vec3 mesoRelief=soilReliefAt(siteXZ,surfacePixelM);
+      float compacted=0.;
+      for(int i=0;i<printCount;i++){
+        vec2 d=siteXZ-printFrames[i].xy;
+        if(dot(d,d)>.06)continue;
+        vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
+        float r=length(local/vec2(${printSmoothing.halfWidthM},${printSmoothing.halfLengthM}));
+        compacted=max(compacted,1.-smoothstep(.95,1.2,r));
+      }
+      mesoRelief*=mix(1.,${printSmoothing.retained},compacted);
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
@@ -401,6 +417,9 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     if(footprints) {
       footprints.setSun(...Sun.direction);
       footprints.setTime(sky.utcMs);
+      // Centre the smoothed set a little ahead of the camera.
+      const {frames,count}=surface.material.userData.prints;
+      count.value=footprints.nearest(view.x+1.5*Math.sin(view.heading),view.z-1.5*Math.cos(view.heading),frames.value);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
