@@ -142,7 +142,7 @@ test('actual Sandbox relief and historical toggles reseat the same fragments wit
 });
 
 test('camera and viewport updates use continuous uniforms without geometry allocation',()=>{
-  const {clasts,mesh}=make(flat), shader={uniforms:{},vertexShader:'#include <begin_vertex>'};
+  const {clasts,mesh}=make(flat), shader={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <lights_physical_pars_fragment>'};
   mesh.material.onBeforeCompile(shader);
   clasts.setViewport(1600);clasts.prepare(view(0,0,1.65));
   assert.equal(shader.uniforms.clastViewportHeight.value,1600);

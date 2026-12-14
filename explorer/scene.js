@@ -6,6 +6,7 @@ import {makeEquipment} from './equipment.mjs';
 import {addSurfaceClasts} from './surface-clasts.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
+import {applyLunarPhotometry} from './photometry.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -103,6 +104,7 @@ function makeSurface(terrain, ortho, regional, soil) {
         bumpScale*vec2(dFdx(grains),dFdy(grains)),faceDirection);
       normal=normalize(mix(mesoNormal,normal,surfaceDetailWeight));
       // surface-detail-normal`);
+    applyLunarPhotometry(shader);
   };
   const mesh = new T.Mesh(geo, mat);
   mesh.receiveShadow = mesh.castShadow = true;
@@ -114,6 +116,7 @@ function addRocks(scene, terrain, soil) {
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const transform = new T.Object3D(), tint = new T.Color();
   const material = new T.MeshStandardMaterial({roughness: 1, map: soil, bumpMap: soil, bumpScale: .0006});
+  material.onBeforeCompile = applyLunarPhotometry;
   for (let shape = 0; shape < 4; shape++) {
     const geo = new T.IcosahedronGeometry(1, 1);
     const pos = geo.attributes.position;
@@ -309,6 +312,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   scene.add(sun, sun.target);
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
+  let visitorFov=51;
   let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false,referencePoint=null;
   let equipmentState={visibleIds:[],flagGeometry:'unresolved'};
   function refreshMarker() {
@@ -362,7 +366,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     if(inspector.draw(renderer)) return;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
-    const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
+    const exposure=gain*(view.exposure||1);
+    const solar=sky.sunlight*exposure, terrestrial=(sky.earthlight+sky.refracted)*exposure;
     const earthKey=terrestrial>solar;
     const {Sun,Earth}=sky.bodies;
     const ray=(earthKey?Earth:Sun).direction;
@@ -395,7 +400,10 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     }
     camera.position.set(view.x, ground + view.height, view.z);
     camera.rotation.set(view.pitch, -view.heading, 0, 'YXZ');
-    if (camera.zoom !== view.zoom) { camera.zoom=view.zoom; camera.updateProjectionMatrix(); }
+    // A photographic pose may fix the lens field of view; visitor views use the
+    // viewport-fitted one set by resize().
+    const fov=view.verticalFovDeg||visitorFov;
+    if (camera.zoom !== view.zoom || camera.fov !== fov) { camera.zoom=view.zoom; camera.fov=fov; camera.updateProjectionMatrix(); }
     renderer.clear();
     drawSky(renderer,camera,sky,view.height,visibilityForGain(gain));
     renderer.clearDepth();
@@ -420,7 +428,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     canvas.dataset.shadowMapSize=String(shadowSize);
     camera.aspect = w/h;
     // Keep the full landing gear in frame in portrait orientation.
-    camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
+    visitorFov = camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
   return {draw, adapt, resize, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};

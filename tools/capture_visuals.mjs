@@ -85,6 +85,12 @@ const shots=[
   ...Array.from({length:9},(_,i)=>({id:'soil-motion-'+String(i).padStart(2,'0'),width:1280,height:800,
     camera:[-11.78+i*.005,6.94,.13,-11.65+i*.005,6.78,0],motion_frame:i})),
   {id:'soil-motion-return',width:1280,height:800,camera:[-11.78,6.94,.13,-11.65,6.78,0]},
+  // Visitor cameras placed to resemble named Apollo 11 frames: position from the
+  // LROC photo-station layer, UTC from that station's ground elapsed time, aim
+  // and height chosen by eye. Not a photogrammetric reconstruction.
+  {id:'frame-as11-40-5927',width:1280,height:1280,camera:[13.31,5.79,1.30,0,0,2.1],utc:'1969-07-21T04:26:29Z',frame:'AS11-40-5927'},
+  {id:'frame-as11-40-5948',width:1280,height:1280,camera:[3.6,35.6,1.30,.1,24,1.0],utc:'1969-07-21T04:38:35Z',frame:'AS11-40-5948'},
+  {id:'frame-as11-40-5878',width:1280,height:1280,camera:[-10.67,-2.59,1.30,-10.67,-3.35,0],utc:'1969-07-21T03:59:08Z',frame:'AS11-40-5878'},
   {id:'reflector-return-desktop',width:1280,height:800,camera:[-2.606,22.56,1.1,-1.606,21.36,.22],zoom:1.8,utc:'1969-07-25T18:00:00Z'},
 ];
 const selected=onlyShots?onlyShots.split(','):shots.map(shot=>shot.id);
@@ -146,7 +152,10 @@ try {
       world.resize(shot.width,shot.height);world.setEvidence({experiment:!!shot.experiment,orbitalImagery:false});
       if(shot.experiment&&!visualReview.marked){world.tracks.stamp(-11.65,6.78,1.12,1,true);world.tracks.tick(2);visualReview.marked=true;}
       const [x,z,height,tx,tz,targetHeight]=shot.camera;
-      const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1};
+      const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1,exposure:shot.exposure,
+        // 52 mm of film, measured from the 10 mm reseau spacing on AS11-40-5878,
+        // behind the nominal 60 mm Biogon.
+        verticalFovDeg:shot.frame?2*Math.atan(26/60)*180/Math.PI:undefined};
       for(let i=0;i<3;i++)world.draw(view,sky);
       const gl=canvas.getContext('webgl2'),costReadback=new Uint8Array(4);
       // readPixels provides an observable completion barrier. gl.finish alone
@@ -169,9 +178,11 @@ try {
     })()`);
     assert.equal(result.dataset.equipmentAvailability,'ready','all equipment constructors must load');
     assert.deepEqual(errors,[],'no shader or browser errors before retaining a frame');
+    if(!shot.frame) {
     assert.equal(result.dataset.equipmentVisible,'lrrr,psep,tv-camera','post-ascent historical equipment');
     assert.equal(result.dataset.flagGeometry,'unresolved','post-ascent flag pose must stay unresolved');
     assert.equal(result.dataset.eagleGeometry,'descent','post-ascent vehicle state');
+    }
     if(result.dataset.shadowMapSize!==undefined) assert.equal(Number(result.dataset.shadowMapSize),Math.min(setup.max_texture_size,shot.width<700||result.coarse_pointer?2048:4096),'shadow map must follow current viewport/pointer budget');
     const screenshot=await command('Page.captureScreenshot',{captureBeyondViewport:false});
     const bytes=Buffer.from(screenshot.data,'base64'),file=shot.id+'.png';

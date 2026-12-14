@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "ab1b716ca34b37428c027f6496d5efc6fee19618589e84db1f5294a69b1743b7"
+      "sha256": "c06a8b6ee0b6825a85337101ebb1ec287274525d84083a03ff705a659834beb8"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "f20b388cb109c3ebf993aec6d03ae8efe6b6325fb00a85c6eab291a4104f0b3d"
+      "sha256": "b72631bf455b1a59103edb0216b3dd2656628b982579d9840aafedb445dea121"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -574,6 +574,22 @@
       ],
       "links": [
         {
+          "href": "https://wms.lroc.asu.edu/lroc/view_rdr/NAC_DTM_APOLLO11",
+          "label": "2 m stereo elevation model"
+        },
+        {
+          "href": "https://images.nasa.gov/details/as11-40-5927",
+          "label": "AS11-40-5927"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/terrain.js",
+          "label": "Implementation"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_terrain_mound.mjs",
+          "label": "check"
+        },
+        {
           "href": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
           "label": "PDS raster label"
         },
@@ -631,6 +647,7 @@
       ],
       "location": "docs/assumptions.html#terrain",
       "source_ids": [
+        "a11-frame-5927",
         "apollo-sites",
         "body-jpl",
         "gm-de440",
@@ -638,7 +655,10 @@
         "moon-facts",
         "nac-a11",
         "nac-a11-mosaic",
-        "sldem"
+        "sldem",
+        "url-110010a5f3de3447b929",
+        "url-4355f9d26764d7789ce6",
+        "url-7c950666590815220009"
       ]
     },
     {
@@ -2337,6 +2357,76 @@
             "explorer/vision.mjs",
             "explorer/sky.js"
           ]
+        },
+        {
+          "title": "Lunar photometry · fitted orbital model applied to an illustrative albedo",
+          "paragraphs": [
+            "Regolith surfaces, fragments and dust reflect direct sunlight and earthlight with the Hapke (2012) model, including the 1984 macroscopic roughness correction, in place of Lambert reflection. Parameters are the 643 nm values of the LROC WAC resolved parameter map (Sato et al. 2014) in the 1° cell 0–1° N, 23–24° E: w 0.2224, b 0.2543, c 0.16, BS0 1.9933, hs 0.0597, mean slope θ 23.657°, with no coherent-backscatter term and porosity factor 1. The model chooses the normalisation (equal to the former Lambert brightness at incidence 30°, emission 0°, phase 30°), applies one wavelength to a grey scene and keeps an unshadowed hemisphere fill. Equipment and Eagle keep generic materials. Implementation; checks (reference brightness, reciprocity, opposition brightening); photograph comparison. Open: no radiometric calibration against film; the albedo pattern, exposure and tone scale remain illustrative."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_HAPKEPARAMMAP/WAC_HAPKEPARAMMAP_643NM.IMG",
+              "label": "LROC WAC resolved parameter map"
+            },
+            {
+              "href": "https://doi.org/10.1002/2013JE004580",
+              "label": "Sato et al. 2014"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
+              "label": "Implementation"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
+              "label": "checks"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:8491ae1661a8",
+          "source_ids": [
+            "hapke-sato",
+            "url-c01e738e8cb762431139",
+            "url-e0d58bedecd30ee75445",
+            "url-f2a64a071ff75f9582c8"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
+          "title": "Photograph comparison poses · inferred camera, chosen aim",
+          "paragraphs": [
+            "Three visitor cameras resemble AS11-40-5927, 5948 and 5878. Ground position comes from the imported LROC photo-station layer, simulation UTC from each station's ground elapsed time after launch at 1969-07-16T13:32:00Z, and the square field of view (46.9°) from a nominal 60 mm lens and 52 mm of imaged film, read from the 10 mm reseau spacing on AS11-40-5878 as published. Height (1.3 m), aim and exposure are chosen by eye. Capture definitions; comparison. Not a resection: the frames' exterior orientation is unresolved."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+              "label": "60 mm lens"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs",
+              "label": "Capture definitions"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:86d92f58edab",
+          "source_ids": [
+            "a11-hasselblad-1969-media",
+            "url-f8d99cd53eff258c488d"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
         }
       ],
       "links": [
@@ -2722,18 +2812,54 @@
           "href": "../explorer/sky.js",
           "label": "Sky rendering",
           "path": "explorer/sky.js"
+        },
+        {
+          "href": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_HAPKEPARAMMAP/WAC_HAPKEPARAMMAP_643NM.IMG",
+          "label": "LROC WAC resolved parameter map"
+        },
+        {
+          "href": "https://doi.org/10.1002/2013JE004580",
+          "label": "Sato et al. 2014"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
+          "label": "Implementation"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
+          "label": "checks"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
+          "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
+          "label": "60 mm lens"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs",
+          "label": "Capture definitions"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
         }
       ],
       "location": "docs/assumptions.html#optics",
       "source_ids": [
         "a11-equipment-photogrammetry",
         "a11-flag-history",
+        "a11-hasselblad-1969-media",
         "a11-lrrr-design",
         "a11-lrrr-grid",
         "a11-photo-5952-jsc",
         "a11-photography-index",
         "a11-predeparture-photography",
         "a11-psep-qualification",
+        "hapke-sato",
         "lroc-apollo11-spatiotemporal",
         "nasa-apollo-lunar-module",
         "opencv-planar-homography",
@@ -2747,9 +2873,13 @@
         "url-76296dcdae5edea42e1c",
         "url-82f126da4af3833ee5ad",
         "url-8593f6f7563ded0ec463",
+        "url-c01e738e8cb762431139",
         "url-cde296ca985a1d50733b",
         "url-d392ed050537837b234d",
-        "url-f615b45d5345032598f1"
+        "url-e0d58bedecd30ee75445",
+        "url-f2a64a071ff75f9582c8",
+        "url-f615b45d5345032598f1",
+        "url-f8d99cd53eff258c488d"
       ]
     },
     {
