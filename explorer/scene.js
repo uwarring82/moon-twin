@@ -366,8 +366,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     if(inspector.draw(renderer)) return;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
-    const exposure=gain*(view.exposure||1);
-    const solar=sky.sunlight*exposure, terrestrial=(sky.earthlight+sky.refracted)*exposure;
+    const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
     const earthKey=terrestrial>solar;
     const {Sun,Earth}=sky.bodies;
     const ray=(earthKey?Earth:Sun).direction;

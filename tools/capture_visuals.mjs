@@ -152,7 +152,7 @@ try {
       world.resize(shot.width,shot.height);world.setEvidence({experiment:!!shot.experiment,orbitalImagery:false});
       if(shot.experiment&&!visualReview.marked){world.tracks.stamp(-11.65,6.78,1.12,1,true);world.tracks.tick(2);visualReview.marked=true;}
       const [x,z,height,tx,tz,targetHeight]=shot.camera;
-      const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1,exposure:shot.exposure,
+      const view={x,z,height,heading:Math.atan2(tx-x,z-tz),pitch:Math.atan2(terrain.ground(tx,tz)+targetHeight-terrain.ground(x,z)-height,Math.hypot(tx-x,tz-z)),zoom:shot.zoom||1,
         // 52 mm of film, measured from the 10 mm reseau spacing on AS11-40-5878,
         // behind the nominal 60 mm Biogon.
         verticalFovDeg:shot.frame?2*Math.atan(26/60)*180/Math.PI:undefined};

@@ -272,7 +272,8 @@ void RE_Direct_Lunar(
   inout ReflectedLight reflectedLight
 ) {
   highp float mu0 = dot(geometryNormal, directLight.direction);
-  // Shading normals can tip past the view ray; keep such pixels lit.
+  // Shading normals can tip past the view ray; keep such pixels lit. The floor
+  // alters only emission cosines below 0.001, a sliver at the horizon.
   highp float mu = max(dot(geometryNormal, geometryViewDir), 1e-3);
   highp float cosG = dot(directLight.direction, geometryViewDir);
   reflectedLight.directDiffuse += directLight.color *
