@@ -287,7 +287,7 @@ async function checkEvidenceMenu(name) {
     const sheet=document.querySelector('#scene-evidence .evidence-sheet'), rect=sheet.getBoundingClientRect();
     const summary=document.querySelector('#scene-evidence > summary');
     return rect.width>0 && rect.left>=0 && rect.right<=innerWidth && rect.top>=0 && rect.bottom<=innerHeight
-      && getComputedStyle(summary).outlineStyle!=='none'
+      && getComputedStyle(summary).outlineStyle!=='none' && summary.getBoundingClientRect().right<=innerWidth
       && [...sheet.querySelectorAll('[data-evidence-class]')].every(row=>row.querySelector('dt').textContent && row.querySelector('a[href]'));
   })()`),name+' readable evidence and source links fit the viewport with visible keyboard focus');
   await retainViewport(name+'-evidence');
