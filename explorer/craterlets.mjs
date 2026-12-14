@@ -10,14 +10,16 @@ const f = Math.fround;
 
 const bands = Object.freeze([0.2, 0.4, 0.8, 1.6].map((minDiameter, i, mins) => {
   const maxDiameter = 2 * minDiameter;
-  const cellM = 0.5 * 2 ** i;
+  // A crater reaches 1.5 radii, at most 0.75 maxDiameter. With cells of twice
+  // that, only the 2 x 2 cells nearest a point can reach it.
+  const cellM = f(1.5 * maxDiameter);
   // The last band includes the population above maxDiameter, with those
   // diameters clamped to maxDiameter. Thus N(>=D) = K/D² throughout the
   // supported interval, including its upper endpoint. Above it, N = 0.
   const density = K * (minDiameter ** -2 -
     (i === mins.length - 1 ? 0 : maxDiameter ** -2));
   const probability = density * cellM * cellM;
-  if (probability > 1 || 0.75 * maxDiameter > cellM) {
+  if (probability > 1 || 1.5 * maxDiameter > cellM * 1.0001) {
     throw new RangeError('Crater band cannot use this cell size');
   }
   return Object.freeze({ minDiameter, maxDiameter, cellM, probability });
@@ -96,15 +98,11 @@ export function craterletsAt(x, z, pixelM) {
     const weight = smooth01(tFade);
 
     const gx = f(x / cellM), gz = f(z / cellM);
-    const bx = Math.floor(gx), bz = Math.floor(gz);
+    const bx = Math.floor(f(gx - 0.5)), bz = Math.floor(f(gz - 0.5));
     const lx = f(gx - bx), lz = f(gz - bz);
 
-    for (let oz = -1; oz <= 1; ++oz) {
-      for (let ox = -1; ox <= 1; ++ox) {
-        // A crater reaches at most 0.6 cells: skip cells farther than that.
-        const gapX = Math.max(ox - lx, lx - ox - 1, 0);
-        const gapZ = Math.max(oz - lz, lz - oz - 1, 0);
-        if (gapX * gapX + gapZ * gapZ > 0.3601) continue;
+    for (let oz = 0; oz <= 1; ++oz) {
+      for (let ox = 0; ox <= 1; ++ox) {
         const seed = cellSeed(bx + ox, bz + oz, i);
         if (unit24(seed) >= f(band.probability)) continue;
 
@@ -214,14 +212,13 @@ vec3 craterletsAt(vec2 site, float pixelM) {
     float weight = clSmooth01(clamp((end - pixelM) / (end - start), 0.0, 1.0));
 
     vec2 grid = site / cellM;
-    ivec2 base = ivec2(floor(grid));
-    vec2 local = fract(grid);
+    vec2 corner = floor(grid - 0.5);
+    ivec2 base = ivec2(corner);
+    vec2 local = grid - corner;
 
-    for (int oz = -1; oz <= 1; ++oz) {
-      for (int ox = -1; ox <= 1; ++ox) {
+    for (int oz = 0; oz <= 1; ++oz) {
+      for (int ox = 0; ox <= 1; ++ox) {
         ivec2 offset = ivec2(ox, oz);
-        vec2 gap = max(max(vec2(offset) - local, local - vec2(offset) - 1.0), 0.0);
-        if (dot(gap, gap) > 0.3601) continue;
         uint seed = clCellSeed(base + offset, i);
         if (clUnit24(seed) >= band.z) continue;
 

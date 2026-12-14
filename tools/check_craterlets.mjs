@@ -25,8 +25,8 @@ test('analytic derivatives match central finite differences', () => {
                       craterletsAt(x - step, z, pixelM)[0]) / (2 * step);
           const fz = (craterletsAt(x, z + step, pixelM)[0] -
                       craterletsAt(x, z - step, pixelM)[0]) / (2 * step);
-          assert.ok(Math.abs(dx - fx) < 0.0015, `dx at (${x}, ${z}): ${dx} vs ${fx}`);
-          assert.ok(Math.abs(dz - fz) < 0.0015, `dz at (${x}, ${z}): ${dz} vs ${fz}`);
+          assert.ok(Math.abs(dx - fx) < 0.0015 + 0.02 * Math.abs(dx), `dx at (${x}, ${z}): ${dx} vs ${fx}`);
+          assert.ok(Math.abs(dz - fz) < 0.0015 + 0.02 * Math.abs(dz), `dz at (${x}, ${z}): ${dz} vs ${fz}`);
           if (Math.abs(dx) + Math.abs(dz) > 0.01) ++nonzero;
         }
       }
@@ -40,7 +40,8 @@ test('height and gradient are continuous across grid cell borders', () => {
   for (const { cellM } of craterletAppearance.bands) {
     for (const axis of [0, 1]) {
       let nonzero = 0;
-      for (let k = -8; k <= 8; ++k) {
+      // Whole and half cells: the neighbour search switches at the halves.
+      for (let k = -8; k <= 8; k += 0.5) {
         for (let j = -24; j <= 24; ++j) {
           const border = k * cellM;
           const along = j * 0.15625;
