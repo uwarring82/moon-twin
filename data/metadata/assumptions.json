@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "15f933cef1cce74cb44c7659f84e78a0bcc446a95b4f31640717b76a901fc790"
+      "sha256": "d592cdcdfeba44af7ab3b2b1b4834e763eba7342941d71f9c120c8b92df3721e"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2518,13 +2518,18 @@
         {
           "title": "Eagle ascent-stage skin · illustrative panels",
           "paragraphs": [
-            "The front, upper and side faces of the NASA model are shaded flat, with a repeating pattern of 4 × 4 panels (0.55 repeats per model unit), dimensionless tones 0.84–1, seams at 0.5, fastener dots every 8 of 256 texels, panel tilts up to a slope of 0.07, metalness 0.35 and roughness 0.48. Base colours by source material: front 0xC4C4BE, upper sides 0xB4AE92, side panels 0xD2D2CC and side tank 0x3F3E3A (sRGB). Tones, seams and tilts were chosen by eye against AS11-40-5927; the panel layout, materials and reflectance are not surveyed. Geometry is unchanged, and the black thermal drapes and open equipment bay of the photograph are not modelled. Implementation; check; photograph comparison."
+            "The front, upper and side faces of the NASA model are shaded flat, with a repeating pattern of 4 × 4 panels (0.55 repeats per model unit), dimensionless tones 0.84–1, seams at 0.5, fastener dots every 8 of 256 texels, panel tilts up to a slope of 0.07, metalness 0.35 and roughness 0.48. Base colours by source material: front 0xC4C4BE, upper sides 0xB4AE92, side panels 0xD2D2CC and side tank 0x3F3E3A (sRGB). Tones, seams and tilts were chosen by eye against AS11-40-5927; the panel layout, materials and reflectance are not surveyed. The source geometry is unchanged; black drapes are added separately and the open equipment bay is not modelled. Implementation; check; photograph comparison."
           ],
           "parameters": [],
           "links": [
             {
               "href": "https://images.nasa.gov/details/as11-40-5927",
               "label": "AS11-40-5927"
+            },
+            {
+              "href": "#eagle-drapes",
+              "label": "black drapes",
+              "path": "docs/assumptions.html#eagle-drapes"
             },
             {
               "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
@@ -2545,6 +2550,47 @@
             "a11-frame-5927",
             "url-b5b4a29948ae0955a939",
             "url-ba9d45139a8978e24b02"
+          ],
+          "repository_links": [
+            "docs/assumptions.html#eagle-drapes",
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
+          "title": "Eagle black thermal drapes · illustrative",
+          "paragraphs": [
+            "Five crumpled sheets are added to the descent stage, one over each leg outrigger and one cover on a face, in matte 0x2A2A2D (sRGB), roughness 0.55. Outrigger sheets run from radius 1.4 to 2.3 and height 2.5 to 1.95 model units (×1.46 for metres), widths 1.36 to 0.56, sag 0.1, crease amplitude 0.035. The photographs show black thermal material at these places; shape, size, sag and creasing are chosen by eye against AS11-40-5927 and AS11-40-5948 and are not a surveyed blanket layout. No contact, mass or thermal effect. Implementation and values; check; photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5927",
+              "label": "AS11-40-5927"
+            },
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5948",
+              "label": "AS11-40-5948"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/drapes.mjs",
+              "label": "Implementation and values"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_drapes.mjs",
+              "label": "check"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:13d76138be2f",
+          "source_ids": [
+            "a11-frame-5927",
+            "a11-frame-5948",
+            "url-25ceb24e9b1219be5955",
+            "url-32497bf6ec9c90a66c34"
           ],
           "repository_links": [
             "docs/visual-fidelity.html#apollo-frames"
@@ -3063,11 +3109,37 @@
           "label": "AS11-40-5927"
         },
         {
+          "href": "#eagle-drapes",
+          "label": "black drapes",
+          "path": "docs/assumptions.html#eagle-drapes"
+        },
+        {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
           "label": "Implementation"
         },
         {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_panels.mjs",
+          "label": "check"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
+          "href": "https://images.nasa.gov/details/as11-40-5927",
+          "label": "AS11-40-5927"
+        },
+        {
+          "href": "https://images.nasa.gov/details/as11-40-5948",
+          "label": "AS11-40-5948"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/drapes.mjs",
+          "label": "Implementation and values"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_drapes.mjs",
           "label": "check"
         },
         {
@@ -3094,6 +3166,7 @@
         "a11-equipment-photogrammetry",
         "a11-flag-history",
         "a11-frame-5927",
+        "a11-frame-5948",
         "a11-hasselblad-1969-media",
         "a11-lrrr-design",
         "a11-lrrr-grid",
@@ -3110,6 +3183,8 @@
         "url-0656584a649d8f09cad2",
         "url-0b512d95befb0ab09876",
         "url-214aa49e1fac8ff8f24a",
+        "url-25ceb24e9b1219be5955",
+        "url-32497bf6ec9c90a66c34",
         "url-33c4875aa74627ced84b",
         "url-4790c0d651068c36b49f",
         "url-60c3e5fb9bc58bc5e0b3",

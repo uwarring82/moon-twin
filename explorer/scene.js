@@ -10,6 +10,7 @@ import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief
 import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import {panelAppearance,panelTextures,panelTone} from './panels.mjs';
+import {drapeAppearance,eagleDrapes,drapeVertices} from './drapes.mjs';
 import * as T from './vendor/three.module.min.js';
 
 const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -341,6 +342,18 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     envMap:blanketLook.material.envMap};
   seatEagle(eagle.scene, terrain, foil, blanketLook, panelLook);
   seatEagle(completeEagle.scene, terrain, foil, blanketLook, panelLook, true);
+  const drapeMaterial=new T.MeshStandardMaterial({color:drapeAppearance.colour,roughness:drapeAppearance.roughness,
+    metalness:drapeAppearance.metalness,flatShading:true,side:T.DoubleSide});
+  for(const model of [eagle.scene,completeEagle.scene]) for(const placed of eagleDrapes) {
+    const {positions,uvs}=drapeVertices({...drapeAppearance,...placed});
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.BufferAttribute(positions,3));
+    geometry.setAttribute('uv',new T.BufferAttribute(uvs,2));
+    geometry.computeVertexNormals();
+    const drape=new T.Mesh(geometry,drapeMaterial);
+    drape.name='eagle-drape'; drape.castShadow=drape.receiveShadow=true;
+    model.add(drape);
+  }
   const lander = new T.Group();
   lander.name='eagle-descent';
   completeEagle.scene.name='eagle-landed';
