@@ -287,6 +287,11 @@ body[data-inspection="active"] .readouts { display:none; }
 .originals-photos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; font-size:.75rem; line-height:1.4; }
 .originals-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:#000; }
 .originals-documents { padding-left:18px; font-size:.82rem; line-height:1.55; }
+.originals audio { display:block; width:100%; margin:8px 0; }
+.originals audio[hidden] { display:none; }
+.originals-play { padding:7px 12px; cursor:pointer; }
+.originals-follow, .originals-radio-links { display:block; font-size:.8rem; }
+.originals-follow[hidden] { display:none; }
 @media (max-width:560px) {
   .originals-long { display:none; }
   .originals .evidence-sheet { position:fixed; top:58px; left:12px; right:12px; width:auto; }
