@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "8f447d27a46bebed4080b1b89db7f4336bad53070dd56466080f8e5d21af8199"
+      "sha256": "15f933cef1cce74cb44c7659f84e78a0bcc446a95b4f31640717b76a901fc790"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2516,6 +2516,41 @@
           ]
         },
         {
+          "title": "Eagle ascent-stage skin · illustrative panels",
+          "paragraphs": [
+            "The front, upper and side faces of the NASA model are shaded flat, with a repeating pattern of 4 × 4 panels (0.55 repeats per model unit), dimensionless tones 0.84–1, seams at 0.5, fastener dots every 8 of 256 texels, panel tilts up to a slope of 0.07, metalness 0.35 and roughness 0.48. Base colours by source material: front 0xC4C4BE, upper sides 0xB4AE92, side panels 0xD2D2CC and side tank 0x3F3E3A (sRGB). Tones, seams and tilts were chosen by eye against AS11-40-5927; the panel layout, materials and reflectance are not surveyed. Geometry is unchanged, and the black thermal drapes and open equipment bay of the photograph are not modelled. Implementation; check; photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5927",
+              "label": "AS11-40-5927"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
+              "label": "Implementation"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_panels.mjs",
+              "label": "check"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:96022d3757c0",
+          "source_ids": [
+            "a11-frame-5927",
+            "url-b5b4a29948ae0955a939",
+            "url-ba9d45139a8978e24b02"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
           "title": "Photograph comparison poses · inferred camera, chosen aim",
           "paragraphs": [
             "Three visitor cameras resemble AS11-40-5927, 5948 and 5878. Ground position comes from the imported LROC photo-station layer, simulation UTC from each station's ground elapsed time after launch at 1969-07-16T13:32:00Z, and the square field of view (46.9°) from a nominal 60 mm lens and 52 mm of imaged film, read from the 10 mm reseau spacing on AS11-40-5878 as published. Height (1.3 m), aim and exposure are chosen by eye. Capture definitions; comparison. Not a resection: the frames' exterior orientation is unresolved."
@@ -3024,6 +3059,23 @@
           "path": "docs/visual-fidelity.html#apollo-frames"
         },
         {
+          "href": "https://images.nasa.gov/details/as11-40-5927",
+          "label": "AS11-40-5927"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
+          "label": "Implementation"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_panels.mjs",
+          "label": "check"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "label": "60 mm lens"
         },
@@ -3065,6 +3117,8 @@
         "url-76296dcdae5edea42e1c",
         "url-82f126da4af3833ee5ad",
         "url-8593f6f7563ded0ec463",
+        "url-b5b4a29948ae0955a939",
+        "url-ba9d45139a8978e24b02",
         "url-c01e738e8cb762431139",
         "url-cde296ca985a1d50733b",
         "url-cf31e95bc7c3ea9808c0",
