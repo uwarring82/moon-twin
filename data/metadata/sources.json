@@ -372,7 +372,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c660ae3325a30a1ec31e77169c338cb33a6781a427b4a5a63a448c87394216e2"
+      "sha256": "1f10772df6aaf84dd755050008ca5df69d5b300ad897c9b53996d78cd260c8b3"
     },
     {
       "path": "data/terrain/grids.json",
@@ -541,6 +541,10 @@
     {
       "path": "docs/handoffs/2026-12-14-eagle-foil.md",
       "sha256": "1a90b82bf67962e5c72ef65ac99a5962dbf89b234b236bb7e6d0b54f0bb4fb2f"
+    },
+    {
+      "path": "docs/handoffs/2026-12-14-originals-film.md",
+      "sha256": "d2cf3537304abbdb8e5b68396a80c383e4500c806cdf9dd57dc90e0183c3a731"
     },
     {
       "path": "docs/handoffs/2026-12-14-originals-panel.md",
@@ -728,7 +732,7 @@
     },
     {
       "path": "explorer/originals-panel.js",
-      "sha256": "9cda83a73a6d25bd4c1ffd1f26f71381b9908ae824bc30143532afcfbe87a105"
+      "sha256": "b6036b3894df156764bb8fee1eed1052b4d4a9e002e5893dd7a6c2afc26ea12f"
     },
     {
       "path": "explorer/originals.mjs",
@@ -832,7 +836,7 @@
     },
     {
       "path": "surface.html",
-      "sha256": "cdeef93e01cb2430da4e7d4a8ffde90778fda056aced1321ac49f9bb300a7de5"
+      "sha256": "84b8057787e008f8c57cf481d09b942059bc662efd9be6f36ce5c874a48b7144"
     },
     {
       "path": "tools/align_apollo11_radio.py",
@@ -2766,6 +2770,48 @@
       "doi": null,
       "publisher": "Hasselblad",
       "title": "Hasselblad in space",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-jsc-16mm-onboard",
+      "url": "https://archive.org/details/Apollo1116mmOnboardFilm",
+      "catalogue_entries": [
+        {
+          "id": "a11-jsc-16mm-onboard",
+          "category": "history",
+          "publisher": "NASA Johnson Space Center",
+          "product": "Apollo 11 16mm onboard film, Internet Archive item Apollo1116mmOnboardFilm, file apollo11_6_1.mp4 (852 x 480, 91 min); 427 x 240 rendition inspected, SHA-1 be1bed5faf7fa8229cbf2a5d1ee32b42a3177100",
+          "evidence": "original film, digitised",
+          "coverage_and_use": "16 mm film; the panel opens it at 3075 s, at the window view of the moonwalk after its camera slate. Streamed from the archive, not copied here.",
+          "limitation": "No time code and the camera frame rate is not recorded in the file, so film time is not mission time. The archive item states NASA Johnson as creator and no licence.",
+          "url": "https://archive.org/details/Apollo1116mmOnboardFilm"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/sources.tsv",
+          "line": 133,
+          "url": "https://archive.org/details/Apollo1116mmOnboardFilm",
+          "context": "repository_reference"
+        },
+        {
+          "path": "surface.html",
+          "line": 35,
+          "url": "https://archive.org/details/Apollo1116mmOnboardFilm",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Johnson Space Center",
+      "title": "Apollo 11 16mm onboard film, Internet Archive item Apollo1116mmOnboardFilm, file apollo11_6_1.mp4 (852 x 480, 91 min); 427 x 240 rendition inspected, SHA-1 be1bed5faf7fa8229cbf2a5d1ee32b42a3177100",
       "evidence_status": "catalogued",
       "upstream_license": null,
       "upstream_content_machine_readability": "not_verified",
@@ -10049,6 +10095,33 @@
           "path": "docs/reuse.html",
           "line": 25,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/benchmarks/README.md",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-08ea1d0716b29846b252",
+      "url": "https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1.mp4",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "surface.html",
+          "line": 34,
+          "url": "https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1.mp4#t=3075",
           "context": "repository_reference"
         }
       ],

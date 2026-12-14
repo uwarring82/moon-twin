@@ -4,7 +4,7 @@ Definitions and unresolved calibration of the illustrative thermal and equivalen
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:4b7ea65e1beb75f1b0da5f09b84dd55115b445482596aa4f3a37795e39949584
+Knowledge snapshot: sha256:4aaba186bf0c729afd8ac4a18e1b5730b60e25f83fb53e9b98ba97e0db3fcb5f
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Argon momentum flux is not measured ambient pressure
