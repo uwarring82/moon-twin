@@ -96,14 +96,6 @@ async function init() {
     });
   }
 
-  const player = panel.querySelector("#originals-radio");
-  const play = panel.querySelector("#originals-radio-play");
-  const follow = panel.querySelector("#originals-radio-follow");
-  const radioStatus = panel.querySelector("#originals-radio-status");
-  const radioIntro = radioStatus.textContent;
-  let radioAvailability = radioIntro;
-  const radioLinks = panel.querySelector("#originals-radio-links");
-
   const slider = panel.querySelector("#originals-time");
   const clock = panel.querySelector("#originals-clock");
   const object = panel.querySelector("#originals-object");
@@ -137,6 +129,8 @@ async function init() {
   let documentKey;
   let remainingPhotos = [];
 
+  // While the visitor drags, the explorer's running clock must not move the slider.
+  let editing = false;
   const sliderTime = () => MOONWALK.start + Number(slider.value) * MINUTE;
   const setSlider = (ms) => {
     slider.value = String(Math.round((ms - MOONWALK.start) / MINUTE));
@@ -152,21 +146,157 @@ async function init() {
     slider.setAttribute("aria-valuetext", clock.textContent);
   }
 
-  function renderRadio() {
-    if (!data) return;
-    const at = radioAt(data.radio.tracks, sliderTime());
-    play.hidden = !at;
-    const availability = at || !player.hidden ? radioIntro
-      : "No recording is indexed for this time.";
-    // Written only when it changes, so that a playback message stays readable.
-    if (availability !== radioAvailability) {
-      radioStatus.textContent = radioAvailability = availability;
+  // A player for original recordings that are placed on the mission clock. A
+  // track is one stretch of a file with a single start time.
+  function makeTape({ key, intro, none, failed }) {
+    const player = panel.querySelector(`#originals-${key}`);
+    const play = panel.querySelector(`#originals-${key}-play`);
+    const follow = panel.querySelector(`#originals-${key}-follow`);
+    const message = panel.querySelector(`#originals-${key}-status`);
+    const links = panel.querySelector(`#originals-${key}-links`);
+    const label = play.textContent;
+    let shown = intro ?? message.textContent;
+    const introText = shown;
+
+    const tracks = () => data?.[key].tracks ?? [];
+    const loaded = () => tracks().filter(({ url }) => url === player.dataset.url);
+    // The track under the playback position; none between the scenes of a file.
+    const current = () => loaded().find((track) =>
+      player.currentTime >= track.from_s && player.currentTime < track.duration_s);
+    const say = (text) => { message.textContent = text; };
+    const upcoming = () => tracks()
+      .filter((track) => radioTime(track, track.from_s) > sliderTime())
+      .sort((a, b) => radioTime(a, a.from_s) - radioTime(b, b.from_s))[0];
+
+    function load(track) {
+      if (player.dataset.url !== track.url) {
+        player.src = track.url;
+        player.dataset.url = track.url;
+      }
     }
+
+    function render() {
+      if (!data) return;
+      const at = radioAt(tracks(), sliderTime());
+      const next = at ? null : upcoming();
+      play.hidden = !at && !next;
+      play.textContent = next
+        ? `${label.replace("from this time", "from")} ${getLabel(radioTime(next, next.from_s))} GET` : label;
+      const text = at ? (at.track.title ?? introText) : !player.hidden ? introText : none;
+      // Written only when it changes, so that a playback message stays readable.
+      if (text !== shown) say(shown = text);
+    }
+
+    play.addEventListener("click", () => {
+      let at = radioAt(tracks(), sliderTime());
+      if (!at) {
+        const next = upcoming();
+        if (!next) return;
+        at = { track: next, position: next.from_s };
+        setSlider(radioTime(next, next.from_s));
+        updateClock();
+        render();
+      }
+      for (const other of tapes) if (other.player !== player) other.player.pause();
+      load(at.track);
+      // Set before the metadata has loaded, this is where playback starts.
+      player.currentTime = at.position;
+      player.hidden = false;
+      follow.closest("label").hidden = false;
+      // Bring the scene to the recording's time before it starts to follow.
+      if (follow.checked) {
+        window.dispatchEvent(new CustomEvent("moon:set-utc", {
+          detail: { utc: new Date(radioTime(at.track, at.position)).toISOString() },
+        }));
+      }
+      player.play().catch((error) => {
+        if (error.name === "AbortError") return;
+        say("The recording did not start. Use the player, or the link below.");
+      });
+    });
+
+    // The players' own controls can start one while the other runs.
+    player.addEventListener("play", () => {
+      for (const other of tapes) if (other.player !== player) other.player.pause();
+    });
+
+    player.addEventListener("error", () => {
+      delete player.dataset.url;
+      say(failed);
+    });
+
+    player.addEventListener("timeupdate", () => {
+      if (!follow.checked || player.paused || editing) return;
+      const track = current();
+      if (!track) {
+        if (loaded().length && player.currentTime < loaded()[0].from_s) {
+          say("This part of the recording is not placed in time, so the scene does not follow it.");
+        }
+        return;
+      }
+      const ms = radioTime(track, player.currentTime);
+      if (!insideMoonwalk(ms) ||
+          Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
+      setSlider(ms);
+      updateClock();
+      render();
+      window.dispatchEvent(new CustomEvent("moon:set-utc", {
+        detail: { utc: new Date(ms).toISOString() },
+      }));
+    });
+
+    // The next tape takes over where this one ends.
+    player.addEventListener("ended", () => {
+      const all = tracks();
+      const last = loaded().at(-1);
+      const next = last && all[all.indexOf(last) + 1];
+      if (!next) return;
+      load(next);
+      player.currentTime = radioAt([next], radioTime(last, last.duration_s))?.position ?? next.from_s;
+      player.play().catch(() => {});
+    });
+
+    return {
+      player,
+      render,
+      fill(source, linkList) {
+        if (source) links.replaceChildren(...linkList);
+      },
+      // A new time moves a running recording with it, or stops it.
+      seek() {
+        if (player.paused) return;
+        const at = radioAt(tracks(), sliderTime());
+        if (at?.track.url === player.dataset.url) player.currentTime = at.position;
+        else player.pause();
+      },
+      // A visitor who moves the scene far from the recording stops the following.
+      watchClock(ms) {
+        if (player.paused || !follow.checked) return;
+        const track = current();
+        if (track && Math.abs(radioTime(track, player.currentTime) - ms) > 3 * MINUTE) {
+          follow.checked = false;
+        }
+      },
+    };
   }
+
+  const tapes = [
+    makeTape({
+      key: "tv",
+      none: "No television scene is placed at this time.",
+      failed: "The television could not be loaded from NASA.",
+    }),
+    makeTape({
+      key: "radio",
+      none: "No recording is indexed for this time.",
+      failed: "The recording could not be loaded from the Internet Archive.",
+    }),
+  ];
+  const [tv, radio] = tapes;
 
   function render() {
     if (!data) return;
-    renderRadio();
+    for (const tape of tapes) tape.render();
 
     const artifact = object.value;
     const { photos, photoBasis, documents } = selectOriginals(data, {
@@ -195,65 +325,6 @@ async function init() {
     }
   }
 
-  play.addEventListener("click", () => {
-    const at = radioAt(data.radio.tracks, sliderTime());
-    if (!at) return;
-    if (player.dataset.track !== at.track.id) {
-      player.src = at.track.url;
-      player.dataset.track = at.track.id;
-    }
-    // Set before the metadata has loaded, this is where playback starts.
-    player.currentTime = at.position;
-    player.hidden = false;
-    follow.closest("label").hidden = false;
-    // Bring the scene to the recording's time before it starts to follow.
-    if (follow.checked) {
-      window.dispatchEvent(new CustomEvent("moon:set-utc", {
-        detail: { utc: new Date(sliderTime()).toISOString() },
-      }));
-    }
-    player.play().catch((error) => {
-      if (error.name === "AbortError") return;
-      radioStatus.textContent = "The recording did not start. Use the player, or the link below.";
-    });
-  });
-
-  player.addEventListener("error", () => {
-    delete player.dataset.track;
-    radioStatus.textContent = "The recording could not be loaded from the Internet Archive.";
-  });
-
-  player.addEventListener("timeupdate", () => {
-    if (!follow.checked || player.paused || editing) return;
-    const track = data.radio.tracks.find(({ id }) => id === player.dataset.track);
-    if (!track) return;
-    if (player.currentTime < track.from_s) {
-      radioStatus.textContent = "This part of the tape is not placed in time, so the scene does not follow it.";
-      return;
-    }
-    const ms = radioTime(track, player.currentTime);
-    if (!insideMoonwalk(ms) ||
-        Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
-    setSlider(ms);
-    updateClock();
-    render();
-    window.dispatchEvent(new CustomEvent("moon:set-utc", {
-      detail: { utc: new Date(ms).toISOString() },
-    }));
-  });
-
-  // The next tape takes over where this one ends.
-  player.addEventListener("ended", () => {
-    const tracks = data.radio.tracks;
-    const next = tracks[tracks.findIndex(({ id }) => id === player.dataset.track) + 1];
-    if (!next) return;
-    const ended = tracks[tracks.indexOf(next) - 1];
-    player.src = next.url;
-    player.dataset.track = next.id;
-    player.currentTime = radioAt([next], radioTime(ended, ended.duration_s))?.position ?? 0;
-    player.play().catch(() => {});
-  });
-
   showAll.addEventListener("click", () => {
     const fragment = document.createDocumentFragment();
     for (const photo of remainingPhotos) fragment.append(photoItem(photo));
@@ -264,8 +335,6 @@ async function init() {
     showAll.hidden = true;
   });
 
-  // While the visitor drags, the explorer's running clock must not move the slider.
-  let editing = false;
   slider.addEventListener("input", () => {
     editing = true;
     updateClock();
@@ -275,12 +344,7 @@ async function init() {
     editing = false;
     updateClock();
     render();
-    // A new time moves a running recording with it, or stops it.
-    if (!player.paused) {
-      const at = data && radioAt(data.radio.tracks, sliderTime());
-      if (at?.track.id === player.dataset.track) player.currentTime = at.position;
-      else player.pause();
-    }
+    for (const tape of tapes) tape.seek();
     window.dispatchEvent(new CustomEvent("moon:set-utc", {
       detail: { utc: new Date(sliderTime()).toISOString() },
     }));
@@ -292,12 +356,7 @@ async function init() {
     const utc = event.detail?.utc;
     if (typeof utc !== "string") return;
     const ms = Date.parse(utc);
-    if (!player.paused && follow.checked) {
-      const track = data?.radio.tracks.find(({ id }) => id === player.dataset.track);
-      if (track && Math.abs(radioTime(track, player.currentTime) - ms) > 3 * MINUTE) {
-        follow.checked = false;
-      }
-    }
+    for (const tape of tapes) tape.watchClock(ms);
     if (editing || !insideMoonwalk(ms) ||
         Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
     setSlider(ms);
@@ -322,18 +381,23 @@ async function init() {
     loading = true;
     status.textContent = "Loading original photographs and documents…";
     try {
-      const [photoData, documentData, radioData] = await Promise.all([
+      const [photoData, documentData, radioData, tvData] = await Promise.all([
         fetchJSON("../data/originals/apollo11-photos.json"),
         fetchJSON("../data/originals/apollo11-documents.json"),
         fetchJSON("../data/originals/apollo11-radio.json").catch(() => null),
+        fetchJSON("../data/originals/apollo11-television.json").catch(() => null),
       ]);
-      data = { photos: photoData.photos, documents: documentData.documents, radio: radioData ?? { tracks: [] } };
-      if (radioData) {
-        radioLinks.replaceChildren(
-          externalLink(radioData.collection_url, "Recordings at the Internet Archive"), " · ",
-          externalLink(radioData.transcript_url, "Air-to-ground transcript (PDF)"),
-        );
-      }
+      data = {
+        photos: photoData.photos,
+        documents: documentData.documents,
+        radio: radioData ?? { tracks: [] },
+        tv: tvData ?? { tracks: [] },
+      };
+      radio.fill(radioData, radioData && [
+        externalLink(radioData.collection_url, "Recordings at the Internet Archive"), " · ",
+        externalLink(radioData.transcript_url, "Air-to-ground transcript (PDF)"),
+      ]);
+      tv.fill(tvData, tvData && [externalLink(tvData.collection_url, "This film at the NASA library")]);
       render();
     } catch {
       status.textContent = "Could not load the original photographs and documents.";

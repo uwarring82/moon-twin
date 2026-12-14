@@ -4,7 +4,7 @@ Time-dependent landed and departed states, the available rendered geometry and l
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:3b21d099bdad7f00f6465073f25251c8537e6da9f618857428c5c8768fa82dfb
+Knowledge snapshot: sha256:4b7ea65e1beb75f1b0da5f09b84dd55115b445482596aa4f3a37795e39949584
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Descent stage remains after ascent

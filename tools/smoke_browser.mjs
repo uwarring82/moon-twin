@@ -320,6 +320,7 @@ async function checkRendererFallback() {
       await run("document.querySelector('#originals').open=true");
       await until(()=>run("!document.querySelector('#originals-radio-play').hidden && document.querySelectorAll('#originals-photos li').length>0"),'photographs and radio for the default time');
       assert(await run("document.querySelector('#originals-radio').hidden && !document.querySelector('#originals-radio').src"),'no recording is fetched before it is asked for');
+      assert(await run("document.querySelector('#originals-tv').hidden && !document.querySelector('#originals-tv').src && !document.querySelector('#originals-tv-play').hidden"),'television is offered but not fetched');
       await run("document.querySelector('#originals').open=false");
       await checkEvidenceMenu('fallback-'+view);
       await run("document.querySelector('#scene-evidence > summary').click(); document.querySelector('#guide-open').click()");
