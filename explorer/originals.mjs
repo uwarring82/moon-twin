@@ -82,3 +82,17 @@ export function getLabel(utcMs) {
   const minutes = String(elapsedMinutes % 60).padStart(2, "0");
   return `${utcMs < launch ? "-" : ""}${hours}:${minutes}`;
 }
+
+// The recordings carry no time code. Each track's start and speed were fitted
+// against the printed transcript (tools/align_apollo11_radio.py).
+export function radioAt(tracks, utcMs) {
+  for (const track of tracks) {
+    const position = (utcMs - Date.parse(track.start_utc)) / 1000 / (1 + track.rate);
+    if (position >= track.from_s && position < track.duration_s) return { track, position };
+  }
+  return null;
+}
+
+export function radioTime(track, position) {
+  return Date.parse(track.start_utc) + position * (1 + track.rate) * 1000;
+}

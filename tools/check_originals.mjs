@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {ARTIFACTS,MOONWALK,captionArtifacts,photosNear,selectOriginals,getLabel} from '../explorer/originals.mjs';
+import {ARTIFACTS,MOONWALK,captionArtifacts,photosNear,selectOriginals,getLabel,radioAt,radioTime} from '../explorer/originals.mjs';
 
 const read=path=>readFile(new URL('../'+path,import.meta.url));
 const {photos}=JSON.parse(await read('data/originals/apollo11-photos.json'));
@@ -45,4 +45,27 @@ test('an object selects only photographs whose NASA caption names it',()=>{
 
 test('ground elapsed time counts from launch',()=>{
   assert.equal(getLabel(Date.parse('1969-07-21T02:56:00Z')),'109:24');
+});
+
+const radio=JSON.parse(await read('data/originals/apollo11-radio.json'));
+
+test('each recording is a registered source and time maps to a position and back',()=>{
+  for(const track of radio.tracks) {
+    assert.ok(sources.has(track.source_id),track.id);
+    assert.match(track.url,/^https:\/\/archive\.org\/download\/Apollo11Audio\//);
+    const position=(track.from_s+track.duration_s)/2;
+    const found=radioAt(radio.tracks,radioTime(track,position));
+    assert.equal(found.track.id,track.id);
+    assert.ok(Math.abs(found.position-position)<0.01);
+  }
+});
+
+test('the recordings cover the moonwalk from its start to the end of the second tape',()=>{
+  const at=text=>radioAt(radio.tracks,Date.parse(text));
+  assert.equal(at('1969-07-21T02:40:00Z').track.id,'174-AAA');
+  assert.equal(at('1969-07-21T03:43:00Z').track.id,'175-AAA');
+  assert.equal(at('1969-07-21T06:00:00Z'),null);
+  // No gap or jump where one tape takes over from the other.
+  const [first,second]=radio.tracks;
+  assert.ok(Math.abs(radioTime(first,first.duration_s)-Date.parse(second.start_utc))<=10000);
 });

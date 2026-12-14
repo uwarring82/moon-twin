@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "0192903e7fed2531134996f2f0a3576b0a011326b4a39900bb84b5bf9764238e"
+      "sha256": "a4468c151f6c947eed1863b79b2d19606b4e74f45aaf23e0f3e98a57329fdb8c"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "f9915428f71180dda648cab5e6d71563ee220cf2191b4c0e1fb5103f9c1d47dd"
+      "sha256": "6af5f03125cca1133d1cbc4912047185a1cb9a65865a4d8b6e35aa3dc80191aa"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -3073,6 +3073,44 @@
           ]
         },
         {
+          "title": "Moonwalk radio · fitted recording times",
+          "paragraphs": [
+            "The NASA Johnson recordings of the public-affairs loop carry no time code. Each file is placed on the mission clock as ground elapsed time at its start plus position × (1 + rate), from agreement between loud onsets in the audio and the printed times of the 1969 air-to-ground transcript. File 175-AAA starts at 109:24:22 with rate +0.18 % (about 14 s over its 2 h 15 min); file 174-AAA, used only from position 9800 s (about GET 109:01) on, starts at 106:17:26 with rate +0.43 %. The quoted uncertainties, about 2 s and 5 s, are estimates from the scatter of the windows that fit; they are not validated against identified utterances, and the two files overlap by 8 s where they meet. Only transcript pages of the moonwalk day are used. Nobody has yet checked either fit by listening. Following the radio moves the scene’s time with these values. Recordings · transcript · fit · values · check."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://archive.org/details/Apollo11Audio",
+              "label": "Recordings"
+            },
+            {
+              "href": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+              "label": "transcript"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
+              "label": "fit"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
+              "label": "values"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+              "label": "check"
+            }
+          ],
+          "id": "time:cca381196356",
+          "source_ids": [
+            "a11-jsc-audio",
+            "a11-tec-transcript",
+            "url-378929df126476e74868",
+            "url-8f1ee74dc7e4d2f20782",
+            "url-bcf7a4d755377869f496"
+          ],
+          "repository_links": []
+        },
+        {
           "title": "Eagle on the surface · historical event",
           "paragraphs": [
             "The Apollo 11 postflight reconstruction dates touchdown to 20 July 1969 at 20:17:39.9 GMT, mission elapsed time 102:45:39.9. The explorer uses that instant on its UTC clock for the complete landed vehicle, shadow and collision geometry. Time travel in either direction crosses the same boundary. The reconstructed deck represents the surviving lower stage. During the crew’s surface stay an ascent stage was attached. The orbital survey used for the ground and map was acquired decades later. NASA trajectory reconstruction, table 7.1 · Mission chronology · Event threshold · Boundary test"
@@ -3220,6 +3258,26 @@
           "path": "tools/smoke_browser.mjs"
         },
         {
+          "href": "https://archive.org/details/Apollo11Audio",
+          "label": "Recordings"
+        },
+        {
+          "href": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+          "label": "transcript"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
+          "label": "fit"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
+          "label": "values"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+          "label": "check"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "label": "NASA trajectory reconstruction, table 7.1"
         },
@@ -3263,10 +3321,15 @@
         "a11-chronology",
         "a11-frame-5874",
         "a11-frame-5948",
+        "a11-jsc-audio",
         "a11-psep-history",
         "a11-report",
+        "a11-tec-transcript",
         "url-253c049f9fb1fdaadc49",
-        "url-7e0189dbedb2dd69ff00"
+        "url-378929df126476e74868",
+        "url-7e0189dbedb2dd69ff00",
+        "url-8f1ee74dc7e4d2f20782",
+        "url-bcf7a4d755377869f496"
       ]
     },
     {

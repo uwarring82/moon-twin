@@ -317,6 +317,10 @@ async function checkRendererFallback() {
       })()`),'fallback must replace unusable scene controls on '+view);
       await until(()=>run("document.querySelector('.fallback-map img').naturalWidth>0"),'static reference image');
       await retainViewport('fallback-'+view);
+      await run("document.querySelector('#originals').open=true");
+      await until(()=>run("!document.querySelector('#originals-radio-play').hidden && document.querySelectorAll('#originals-photos li').length>0"),'photographs and radio for the default time');
+      assert(await run("document.querySelector('#originals-radio').hidden && !document.querySelector('#originals-radio').src"),'no recording is fetched before it is asked for');
+      await run("document.querySelector('#originals').open=false");
       await checkEvidenceMenu('fallback-'+view);
       await run("document.querySelector('#scene-evidence > summary').click(); document.querySelector('#guide-open').click()");
       assert(await run("document.querySelector('#guide').open"),'field guide remains usable without WebGL');
