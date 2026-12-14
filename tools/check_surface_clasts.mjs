@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../explorer/vendor/three.module.min.js';
-import {addSurfaceClasts,surfaceClastAppearance} from '../explorer/surface-clasts.mjs';
+import {addSurfaceClasts,surfaceClastAppearance,middleClastAppearance} from '../explorer/surface-clasts.mjs';
 import {makeRegolith} from '../explorer/regolith.mjs';
 
 const view=(x=0,z=0,height=.13)=>({x,z,height});
@@ -187,4 +187,20 @@ test('camera and viewport updates use continuous uniforms without geometry alloc
   assert.throws(()=>clasts.setViewport(0),RangeError);
   assert.throws(()=>clasts.prepare(view(NaN,0)),RangeError);
   clasts.dispose();
+});
+
+test('a second layer of larger stones carries the same law into the middle distance',()=>{
+  const {scene,clasts}=make(flat);
+  const middle=addSurfaceClasts(scene,{ground:flat,surveyGround:flat},middleClastAppearance);
+  assert.equal(scene.children.length,4);
+  const mesh=scene.getObjectByName('illustrative-fine-surface-clasts-middle');
+  middle.prepare(view(0,0,1.65));
+  const {K,S,DminMm,DmaxMm,cellsAcross,rangeFadeEndM,rangeFadeInStartM}=middleClastAppearance;
+  assert.equal(mesh.count,Math.round(K*(DminMm**-S-DmaxMm**-S))*cellsAcross**2);
+  assert(cellsAcross*middleClastAppearance.cellM/2>rangeFadeEndM,'the window covers the fade distance');
+  assert.equal(rangeFadeInStartM,surfaceClastAppearance.rangeFadeStartM,'fades in as the fine layer fades out');
+  const radius=mesh.geometry.attributes.clastRadius;
+  for(let i=0;i<mesh.count;i++) assert(2000*radius.getX(i)>=DminMm-1e-3);
+  assert(clasts.stats.triangles+middle.stats.triangles<800000);
+  middle.dispose();clasts.dispose();assert.equal(scene.children.length,0);
 });

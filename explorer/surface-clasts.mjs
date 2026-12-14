@@ -26,19 +26,25 @@ export const surfaceClastAppearance=Object.freeze({
   shadowOpacity:.75,
 });
 
-const config=surfaceClastAppearance, side=config.cellsAcross;
-const minPower=config.DminMm**(-config.S), maxPower=config.DmaxMm**(-config.S);
-const powerSpan=minPower-maxPower;
-// Integrate the cumulative law over the retained diameter band, then round
-// once so every world cell occupies the same number of slots.
-const fragmentsPerCell=Math.round(config.cellM**2*config.K*powerSpan);
-const cellCount=side*side, capacity=cellCount*fragmentsPerCell;
+// Beyond the fine layer's reach only the larger stones are resolved. The same law,
+// drawn from 12 to 80 mm, fading in where the fine layer fades out.
+export const middleClastAppearance=Object.freeze({
+  ...surfaceClastAppearance,
+  cellsAcross:21,
+  DminMm:12,
+  DmaxMm:80,
+  rangeFadeInStartM:2.5,
+  rangeFadeInEndM:3.5,
+  rangeFadeStartM:8,
+  rangeFadeEndM:10,
+  seed:0x5eed,
+});
+
 const modulo=(value,period)=>((value%period)+period)%period;
-const slotFor=(x,z)=>modulo(z,side)*side+modulo(x,side);
 const glslFloat=value=>value.toFixed(8);
 
-function randomFor(x,z) {
-  let state=(Math.imul(x,73856093)^Math.imul(z,19349663)^19690720)>>>0;
+function randomFor(x,z,seed) {
+  let state=(Math.imul(x,73856093)^Math.imul(z,19349663)^19690720^seed)>>>0;
   // Mix the cell address before generating features to avoid correlations
   // between the leading outputs of neighboring cells.
   state=Math.imul(state^(state>>>16),2246822507)>>>0;
@@ -82,7 +88,7 @@ function fragmentGeometry() {
   return {geometry,spans};
 }
 
-const fadeGLSL=`
+const fadeGLSL=config=>`
   attribute float clastRadius;
   uniform vec3 clastEye;
   uniform float clastViewportHeight;
@@ -91,13 +97,24 @@ const fadeGLSL=`
     float rangeM=length(worldCenter-clastEye);
     float pixels=clastRadius*abs(projectionMatrix[1][1])*
       clastViewportHeight/max(.05,-viewZ);
-    return (1.-smoothstep(${glslFloat(config.rangeFadeStartM)},
+    ${config.rangeFadeInEndM ? `float entering=smoothstep(${glslFloat(config.rangeFadeInStartM)},
+      ${glslFloat(config.rangeFadeInEndM)},rangeM);` : 'float entering=1.;'}
+    return entering*(1.-smoothstep(${glslFloat(config.rangeFadeStartM)},
       ${glslFloat(config.rangeFadeEndM)},rangeM))*
       smoothstep(${glslFloat(config.pixelFadeStart)},${glslFloat(config.pixelFadeEnd)},pixels);
   }
 `;
 
-export function addSurfaceClasts(scene,terrain) {
+export function addSurfaceClasts(scene,terrain,config=surfaceClastAppearance) {
+  const side=config.cellsAcross;
+  const minPower=config.DminMm**(-config.S), maxPower=config.DmaxMm**(-config.S);
+  const powerSpan=minPower-maxPower;
+  // Integrate the cumulative law over the retained diameter band, then round
+  // once so every world cell occupies the same number of slots.
+  const fragmentsPerCell=Math.round(config.cellM**2*config.K*powerSpan);
+  const cellCount=side*side, capacity=cellCount*fragmentsPerCell;
+  const slotFor=(x,z)=>modulo(z,side)*side+modulo(x,side);
+  const suffix=config.seed ? '-middle' : '';
   const {geometry,spans}=fragmentGeometry();
   const radii=new T.InstancedBufferAttribute(new Float32Array(capacity),1)
     .setUsage(T.DynamicDrawUsage);
@@ -110,7 +127,7 @@ export function addSurfaceClasts(scene,terrain) {
   const material=new T.MeshStandardMaterial({roughness:1,flatShading:true});
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,fadeUniforms);
-    shader.vertexShader=fadeGLSL+shader.vertexShader.replace(
+    shader.vertexShader=fadeGLSL(config)+shader.vertexShader.replace(
       '#include <begin_vertex>',`#include <begin_vertex>
       vec4 clastWorldCenter=modelMatrix*instanceMatrix[3];
       float clastWeight=clastFade(clastWorldCenter.xyz,(viewMatrix*clastWorldCenter).z);
@@ -119,7 +136,9 @@ export function addSurfaceClasts(scene,terrain) {
     applyLunarPhotometry(shader);
   };
   const mesh=new T.InstancedMesh(geometry,material,capacity);
-  mesh.name='illustrative-fine-surface-clasts';
+  mesh.name='illustrative-fine-surface-clasts'+suffix;
+  // The two layers compile different fade constants.
+  material.customProgramCacheKey=()=>'clasts'+suffix;
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   mesh.userData.evidence='World-anchored fragments with a Surveyor 1 size-frequency law; illustrative positions, shapes and shadows; no particle transport';
   mesh.userData.surfaceClastAppearance=config;
@@ -139,7 +158,7 @@ export function addSurfaceClasts(scene,terrain) {
     polygonOffsetFactor:-1,
     polygonOffsetUnits:-1,
     toneMapped:false,
-    vertexShader:fadeGLSL+`
+    vertexShader:fadeGLSL(config)+`
       uniform vec3 clastSun;
       varying vec2 shadowDisk;
       varying float shadowWeight;
@@ -193,7 +212,7 @@ export function addSurfaceClasts(scene,terrain) {
     `,
   });
   const shadowMesh=new T.InstancedMesh(shadowGeometry,shadowMaterial,capacity);
-  shadowMesh.name='illustrative-fine-surface-clast-shadows';
+  shadowMesh.name='illustrative-fine-surface-clast-shadows'+suffix;
   // Both passes use the same buried center, local Y axis, and fade radius.
   shadowMesh.instanceMatrix=mesh.instanceMatrix;
   shadowMesh.castShadow=false;
@@ -208,7 +227,7 @@ export function addSurfaceClasts(scene,terrain) {
   let initialized=false, disposed=false, refreshes=0, rebuiltCells=0;
 
   function populate(cellX,cellZ) {
-    const slot=slotFor(cellX,cellZ), random=randomFor(cellX,cellZ);
+    const slot=slotFor(cellX,cellZ), random=randomFor(cellX,cellZ,config.seed||0);
     const start=slot*fragmentsPerCell;
     for(let i=0;i<fragmentsPerCell;i++) {
       const x=(cellX+random())*config.cellM, z=(cellZ+random())*config.cellM;

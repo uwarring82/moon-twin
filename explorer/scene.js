@@ -3,7 +3,7 @@ import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
-import {addSurfaceClasts} from './surface-clasts.mjs';
+import {addSurfaceClasts,middleClastAppearance} from './surface-clasts.mjs';
 import {addFootprints} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
@@ -275,6 +275,10 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     new T.FileLoader().setResponseType('json').loadAsync(new URL('../data/body.json',import.meta.url).href)]);
   const tracks=addTracks(scene,terrain,surface,body.parameters.surface_gravity.value);
   const surfaceClasts=addSurfaceClasts(scene,terrain);
+  // Left out on touch devices, where frame time has not been measured.
+  const middleClasts=globalThis.matchMedia?.('(pointer:coarse)').matches ? null
+    : addSurfaceClasts(scene,terrain,middleClastAppearance);
+  canvas.dataset.middleClastCapacity=String(middleClasts?.stats.fragments ?? 0);
   canvas.dataset.surfaceDetail='illustrative-relief-and-fine-clasts';
   canvas.dataset.surfaceClastCapacity=String(surfaceClasts.stats.fragments);
   canvas.dataset.surfaceClastTriangles=String(surfaceClasts.stats.triangles);
@@ -397,6 +401,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
+    middleClasts?.setSun(...Sun.direction);
+    middleClasts?.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
     canvas.dataset.surfaceClastsVisible=String(surfaceClasts.stats.visible);
     const refresh = evidenceChanged || landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
       Math.hypot(view.x-shadowCenter.x,view.z-shadowCenter.y)>span*.25 ||
@@ -430,6 +436,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   function resize(w,h) {
     renderer.setSize(w,h,false);
     surfaceClasts.setViewport(h*renderer.getPixelRatio());
+    middleClasts?.setViewport(h*renderer.getPixelRatio());
     inspector.resize(w,h);
     // Keep the original shadow coverage and acne/contact bias. Larger desktop
     // views gain detail without quadrupling the mobile depth-map allocation.

@@ -187,5 +187,31 @@
   "Original crop transform and measured texture scale",
   "Actual-device frame time and thermal/power behavior",
   "Site stone counts from Apollo 11 surface photographs, stone tone and exposure calibrated against frames."
- ]
+ ],
+ "middle_fragments": {
+  "status": "illustrative",
+  "parameters": {
+   "cellM": 1,
+   "cellsAcross": 21,
+   "K": 5000,
+   "S": 2.11,
+   "DminMm": 12,
+   "DmaxMm": 80,
+   "rangeFadeStartM": 8,
+   "rangeFadeEndM": 10,
+   "pixelFadeStart": 0.7,
+   "pixelFadeEnd": 1.7,
+   "burialFraction": 0.3,
+   "normalSampleM": 0.004,
+   "shadowMaxLengthM": 0.25,
+   "shadowLiftM": 0.0007,
+   "shadowOpacity": 0.75,
+   "rangeFadeInStartM": 2.5,
+   "rangeFadeInEndM": 3.5,
+   "seed": 24301
+  },
+  "maximum_instances": 11466,
+  "maximum_triangles": 252252,
+  "difference": "Same law, shapes, tones and flat shadows as fine_fragments, drawn from 12 to 80 mm in a 21 x 21 window, fading in over 2.5-3.5 m and out over 8-10 m. Sizes of 12-40 mm are placed independently of the fine layer, which fades out as this one fades in. Omitted on devices with a coarse pointer, whose frame time is unmeasured."
+ }
 }
