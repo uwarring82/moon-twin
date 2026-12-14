@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "b72631bf455b1a59103edb0216b3dd2656628b982579d9840aafedb445dea121"
+      "sha256": "f384701d18aab9ea1284f857c9b8a5b5176051ff22609b88795dec746759011c"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2399,6 +2399,41 @@
           ]
         },
         {
+          "title": "Eagle thermal blankets · illustrative appearance",
+          "paragraphs": [
+            "The blanket surfaces of the NASA model are shaded as metallised foil: metalness 0.85, roughness 0.32, gold and amber tints, and a repeatable normal pattern of flat facets in two sizes (4 and 19 cells across a texture about 0.9 m wide, tilts up to 0.34 and 0.24 rad). They reflect a two-tone surrounding, black above and grey below at 0.42 of scene white, scaled with sunlight. Colours and creasing were chosen by eye against AS11-40-5927; no reflectance, wrinkle survey or blanket layout is measured. Geometry is unchanged. Implementation; check; photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://images.nasa.gov/details/as11-40-5927",
+              "label": "AS11-40-5927"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
+              "label": "Implementation"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
+              "label": "check"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:6c331d31aa52",
+          "source_ids": [
+            "a11-frame-5927",
+            "url-cf31e95bc7c3ea9808c0",
+            "url-dff82f9457b2788e6907"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
           "title": "Photograph comparison poses · inferred camera, chosen aim",
           "paragraphs": [
             "Three visitor cameras resemble AS11-40-5927, 5948 and 5878. Ground position comes from the imported LROC photo-station layer, simulation UTC from each station's ground elapsed time after launch at 1969-07-16T13:32:00Z, and the square field of view (46.9°) from a nominal 60 mm lens and 52 mm of imaged film, read from the 10 mm reseau spacing on AS11-40-5878 as published. Height (1.3 m), aim and exposure are chosen by eye. Capture definitions; comparison. Not a resection: the frames' exterior orientation is unresolved."
@@ -2835,6 +2870,23 @@
           "path": "docs/visual-fidelity.html#apollo-frames"
         },
         {
+          "href": "https://images.nasa.gov/details/as11-40-5927",
+          "label": "AS11-40-5927"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
+          "label": "Implementation"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
+          "label": "check"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "label": "60 mm lens"
         },
@@ -2852,6 +2904,7 @@
       "source_ids": [
         "a11-equipment-photogrammetry",
         "a11-flag-history",
+        "a11-frame-5927",
         "a11-hasselblad-1969-media",
         "a11-lrrr-design",
         "a11-lrrr-grid",
@@ -2875,7 +2928,9 @@
         "url-8593f6f7563ded0ec463",
         "url-c01e738e8cb762431139",
         "url-cde296ca985a1d50733b",
+        "url-cf31e95bc7c3ea9808c0",
         "url-d392ed050537837b234d",
+        "url-dff82f9457b2788e6907",
         "url-e0d58bedecd30ee75445",
         "url-f2a64a071ff75f9582c8",
         "url-f615b45d5345032598f1",
