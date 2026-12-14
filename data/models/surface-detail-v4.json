@@ -1,0 +1,191 @@
+{
+ "schema_version": "1.0.0",
+ "model_revision": "surface-detail-v4",
+ "created": "2026-12-14",
+ "baseline_commit": "b628e90d02acbb384b87288c710346a84cc08e70",
+ "scope": "Normal relief as in v3; stones now follow a published Surveyor 1 size-frequency law and cast individual flat shadows. Positions, shapes, tones and shadow strength are illustrative. No measured microtopography, site stone census or photometric calibration.",
+ "implementation": [
+  "explorer/surface-appearance.mjs",
+  "explorer/surface-clasts.mjs",
+  "explorer/scene.js"
+ ],
+ "evidence": [
+  {
+   "title": "Lunar-Surface Closeup Stereoscopic Photography on the Sea of Tranquility (Apollo 11 Landing Site)",
+   "authors": "Greenwood, Jones, Heiken, Bender and Hill",
+   "publication": "NASA TM X-58077, December 1971",
+   "url": "https://ntrs.nasa.gov/citations/19720005716",
+   "download_url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true",
+   "inspected": "2026-12-13",
+   "sha256": "e0b850c1f7f5570064d10e9a592d201b2c4aa1aba883670eb39ffbb7b0e17d4c",
+   "byte_length": 4555431,
+   "locators": "Printed pp. 2–3; PDF pp. 4–5",
+   "retention": "Remote primary PDF inspected and hashed; no local PDF is published in this revision.",
+   "supports": "Fine, smoother soil matrix with partly buried fragments up to about 1 cm in generally undisturbed examples; disturbed examples contain aggregates up to about 2.5 cm. The ALSCC field is 72 by 82.8 mm with about 85 micrometre resolution.",
+   "limits": "Selected closeups are not an areal inventory. Exact photo locations are uncertain. The full ALSCC field does not re-register the inherited 66 by 53 mm display crop."
+  },
+  {
+   "title": "Grain-size Distribution of Apollo 11 Soil 10084",
+   "publication": "Basu, Wentworth and McKay, LPSC XXXI abstract 1306, 2000",
+   "url": "https://ntrs.nasa.gov/citations/20000081451",
+   "supports": "The 0.99 g submillimetre sample fraction has a 51 micrometre phi-equivalent mean and 14.2 percent below 10 micrometres.",
+   "limits": "Sample-specific fines do not set a surface clast population. The renderer does not enlarge these grains."
+  },
+  {
+   "title": "Surveyor: Program Results, television observations, size-frequency distribution of fragmental debris",
+   "authors": "E. M. Shoemaker and E. C. Morris",
+   "publication": "NASA SP-184, 1969",
+   "url": "https://ntrs.nasa.gov/citations/19690027073",
+   "inspected": "2026-12-14",
+   "sha256": "c78fb5ec301d4e7c14f7247b1a56aff85f46fb414a5c901d698e59829bb7f607",
+   "locators": "Table 3-11 (printed pp. 82-85)",
+   "retention": "Remote PDF inspected and hashed; no copy is published.",
+   "supports": "N = K D^y per 100 m2, D in mm, from 1 mm; Surveyor 1: K = 5.0e5, y = -2.11 from 2192 particles. Counted fragments are brighter than the fine matrix.",
+   "limits": "Another mare site. An eye fit; the authors put probable errors of about a factor two on K and 0.2 on y."
+  },
+  {
+   "title": "Apollo 11 Preliminary Science Report, chapter 3",
+   "publication": "NASA SP-214, 1969",
+   "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
+   "inspected": "2026-12-14",
+   "sha256": "510018e47d9d845631ee26e022c8d6fe24e79e43520d9c02ea24125a792475b3",
+   "locators": "Figure 3-9 and accompanying text",
+   "retention": "Remote PDF inspected and hashed; no copy is published.",
+   "supports": "Fragments coarser than 3.2 cm at the landing site are about as abundant as, or somewhat more abundant than, at Surveyor 1.",
+   "limits": "Compares coarse fragments only."
+  }
+ ],
+ "normal_relief": {
+  "status": "illustrative",
+  "parameters": {
+   "bands": [
+    {
+     "periodM": 0.18,
+     "heightM": 0.0015,
+     "rotation": 0.43
+    },
+    {
+     "periodM": 0.047,
+     "heightM": 0.0011,
+     "rotation": 1.17
+    },
+    {
+     "periodM": 0.011,
+     "heightM": 0.00022,
+     "rotation": 2.41
+    },
+    {
+     "periodM": 0.0024,
+     "heightM": 4.5e-05,
+     "rotation": 0.86
+    }
+   ],
+   "fadeStartFraction": 0.1,
+   "fadeEndFraction": 0.42,
+   "albedoContrast": 0.075
+  },
+  "units": {
+   "periodM": "m; rotated noise-cell interval, not a measured wavelength or particle diameter",
+   "heightM": "m; virtual profile coefficient used only to compute shading slopes, not mesh displacement",
+   "rotation": "radians",
+   "fadeStartFraction": "screen pixel footprint / periodM",
+   "fadeEndFraction": "screen pixel footprint / periodM",
+   "albedoContrast": "dimensionless"
+  },
+  "profile": "0.65 n + 0.35 n^2 for signed quintic-interpolated value noise n; analytic gradients, fixed world-coordinate integer hash. Four independently rotated bands. Detail is omitted when fully unresolved.",
+  "physical_height_map": null,
+  "physical_height_map_missing_reason": "No calibrated microtopography was fitted. The normal relief leaves survey heights, silhouettes and contact mechanics unchanged."
+ },
+ "fine_fragments": {
+  "status": "illustrative",
+  "parameters": {
+   "cellM": 1,
+   "cellsAcross": 9,
+   "K": 5000,
+   "S": 2.11,
+   "DminMm": 4,
+   "DmaxMm": 40,
+   "rangeFadeStartM": 2.5,
+   "rangeFadeEndM": 3.5,
+   "pixelFadeStart": 0.7,
+   "pixelFadeEnd": 1.7,
+   "burialFraction": 0.3,
+   "normalSampleM": 0.004,
+   "shadowMaxLengthM": 0.25,
+   "shadowLiftM": 0.0007,
+   "shadowOpacity": 0.75
+  },
+  "units": {
+   "cellM": "m",
+   "cellsAcross": "cells",
+   "K": "stones per m2 with diameter at least 1 mm (law prefactor)",
+   "S": "cumulative size exponent",
+   "DminMm": "mm; smallest stone drawn",
+   "DmaxMm": "mm; largest stone drawn",
+   "rangeFadeStartM": "m",
+   "rangeFadeEndM": "m",
+   "pixelFadeStart": "drawing-buffer pixels",
+   "pixelFadeEnd": "drawing-buffer pixels",
+   "burialFraction": "fraction of the vertical half-height below ground",
+   "normalSampleM": "m",
+   "shadowMaxLengthM": "m; cap of the cast length beyond the stone",
+   "shadowLiftM": "m",
+   "shadowOpacity": "fraction"
+  },
+  "shape": "One 20-triangle irregular fragment, varied yaw and axis scales, world-address seeded, seated vertically; the diameter is the longest tip-to-tip distance.",
+  "axis_scale_multipliers": {
+   "x": [
+    0.85,
+    1.35
+   ],
+   "y": [
+    0.6,
+    1.05
+   ],
+   "z": [
+    0.8,
+    1.15
+   ]
+  },
+  "linear_grey": [
+   0.42,
+   0.64
+  ],
+  "relative_rgb": [
+   1.015,
+   1,
+   0.974
+  ],
+  "roughness": 1,
+  "maximum_instances": 21546,
+  "maximum_triangles": 474012,
+  "casts_individual_shadows": true,
+  "receives_existing_scene_shadows": true,
+  "shadow_limit": "Flat soft-edged tapered ellipses in the local ground plane, pointing away from the Sun, length from stone height and solar elevation. They do not follow relief, fall on other stones, or account for the finite Sun disc.",
+  "sandbox": "Reseats on the existing deformed surface without changing the field or carried/deposited mass. Fragment collisions and displacement by boots are not simulated."
+ },
+ "preserved": [
+  "Inherited crop scale and four-sample texture blend",
+  "Survey ground and normals",
+  "Existing larger rock population",
+  "Footprint and dust transport mechanics",
+  "Artifact geometry and history",
+  "Ephemerides and thermal model",
+  "Frozen evaluations, human-review preparation and all prior visual evidence"
+ ],
+ "verification": [
+  "tools/check_surface_clasts.mjs",
+  "tools/check_surface_appearance.mjs",
+  "tools/surface_relief_render_checks.mjs",
+  "tools/surface_render_checks.mjs",
+  "tools/smoke_browser.mjs",
+  "docs/visuals/2026-12-13-soil/manifest.json"
+ ],
+ "open_calibration": [
+  "Registered surface microtopography and spatial distribution of clasts",
+  "Calibrated reflectance, roughness and coherent grain-scale self-shadowing",
+  "Original crop transform and measured texture scale",
+  "Actual-device frame time and thermal/power behavior",
+  "Site stone counts from Apollo 11 surface photographs, stone tone and exposure calibrated against frames."
+ ]
+}

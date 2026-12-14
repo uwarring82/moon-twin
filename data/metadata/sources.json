@@ -204,7 +204,7 @@
     },
     {
       "path": "data/asset-provenance.tsv",
-      "sha256": "b6c53c1f42b1eec3bf84d77b17a43fc977d5bcb27e5b396a92672f0cbe8df4c7"
+      "sha256": "bfa54a7d0a95e1d3f346fa7eb50423f5c33cb02a7050c125cb8044646e0d6054"
     },
     {
       "path": "data/body.json",
@@ -284,7 +284,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "e709090ed4db2d80a2c4241f71490d81189ddf15a031c73f181e06207c81f2c4"
+      "sha256": "51566e659f4104628dfabbadf104837b20df1c16f355267c9c4f4c3f20eb5b12"
     },
     {
       "path": "data/metadata/project.json",
@@ -343,6 +343,10 @@
       "sha256": "4ce3a58c5465d5ec5366677bcf3be8f15c5ba15c552df4d073fa9aa938d3efbd"
     },
     {
+      "path": "data/models/surface-detail-v4.json",
+      "sha256": "6264377c495964850f8b51b941d7c0c4e49121128c9ec512ec96e66592c0d6e1"
+    },
+    {
       "path": "data/originals/apollo11-documents.json",
       "sha256": "cf377ae2f775e6ceab8d664031c3c6db7cc689259f92051d56fb1802985be640"
     },
@@ -364,7 +368,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "bf7ef1aa8ac8da3dcd60c2a20372fd298f95839e15e1c30f30154ec9afa45a97"
+      "sha256": "a4468c151f6c947eed1863b79b2d19606b4e74f45aaf23e0f3e98a57329fdb8c"
     },
     {
       "path": "data/terrain/grids.json",
@@ -432,7 +436,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "9a841ad3d58408b9a5b5a0aeab8b53e2cb1f7e48e0225ab3332ab31999786d30"
+      "sha256": "6af5f03125cca1133d1cbc4912047185a1cb9a65865a4d8b6e35aa3dc80191aa"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -547,6 +551,10 @@
       "sha256": "7ad929ee917b6915e6e313758e6876125e34ee7524321b415b35eb2f26c38d39"
     },
     {
+      "path": "docs/handoffs/2026-12-14-stone-shadows.md",
+      "sha256": "15f84398f6807d3f98a31a5682573842990cd8602bb42b0b71d3011459f818ad"
+    },
+    {
       "path": "docs/hasselblad-reference.md",
       "sha256": "9b377ee46496b679c9851515d17f04ec2635b9b63360736cbf7de9f6a188e003"
     },
@@ -608,7 +616,7 @@
     },
     {
       "path": "docs/visual-fidelity.html",
-      "sha256": "1f00a5abf14dab0d1bb53e8af3e602ba647da1afc47bbc1065fc70c2906796f7"
+      "sha256": "4cbeda6c72b9d68e72a11c94c050a03240aca1ee031a51b2eff4b786bd2e19be"
     },
     {
       "path": "docs/visuals/2026-12-13-soil/after/capture.json",
@@ -732,7 +740,7 @@
     },
     {
       "path": "explorer/scene.js",
-      "sha256": "ac1e6547fc02601c6bc29ef5b5801b7f763f5355bb4d107d549e49ee49a7e33c"
+      "sha256": "9c0141dd2bc257556862db4f5ca27d41d2a324442cad3cee7c89617317e9021a"
     },
     {
       "path": "explorer/site-data.mjs",
@@ -772,7 +780,7 @@
     },
     {
       "path": "explorer/surface-clasts.mjs",
-      "sha256": "1c9d842d72c23af598c85f3d4c870ed7b8835fb5a3ea433131d612e4d51e3426"
+      "sha256": "e328c7147e15330a096af47aaf5cd00f8860dc10c0c3b0f0f03e1d2e95a54e8c"
     },
     {
       "path": "explorer/terrain.js",
@@ -3520,6 +3528,12 @@
           "context": "repository_reference"
         },
         {
+          "path": "data/models/surface-detail-v4.json",
+          "line": 17,
+          "url": "https://ntrs.nasa.gov/citations/19720005716",
+          "context": "repository_reference"
+        },
+        {
           "path": "data/sources.tsv",
           "line": 122,
           "url": "https://ntrs.nasa.gov/citations/19720005716",
@@ -3536,6 +3550,54 @@
       "doi": null,
       "publisher": "Greenwood, Jones, Heiken, Bender and Hill; NASA Manned Spacecraft Center",
       "title": "Lunar-Surface Closeup Stereoscopic Photography on the Sea of Tranquility, NASA TM X-58077 (1971)",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-surveyor-fragments-sp184",
+      "url": "https://ntrs.nasa.gov/citations/19690027073",
+      "catalogue_entries": [
+        {
+          "id": "a11-surveyor-fragments-sp184",
+          "category": "lunar-soil",
+          "publisher": "Shoemaker and Morris; NASA",
+          "product": "Surveyor: Program Results, television observations of fragmental debris, NASA SP-184 (1969)",
+          "evidence": "mission_science_report",
+          "coverage_and_use": "Table 3-11: cumulative size-frequency law of fragments at the Surveyor landing sites; Surveyor 1 fit used for the number of rendered stones.",
+          "limitation": "Another mare site; eye-fitted with large stated errors. Says nothing about positions or shapes at Tranquility Base. Inspection and PDF hash: data/models/surface-detail-v4.json.",
+          "url": "https://ntrs.nasa.gov/citations/19690027073"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/models/surface-detail-v4.json",
+          "line": 38,
+          "url": "https://ntrs.nasa.gov/citations/19690027073",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 131,
+          "url": "https://ntrs.nasa.gov/citations/19690027073",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 190,
+          "url": "https://ntrs.nasa.gov/citations/19690027073",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "Shoemaker and Morris; NASA",
+      "title": "Surveyor: Program Results, television observations of fragmental debris, NASA SP-184 (1969)",
       "evidence_status": "catalogued",
       "upstream_license": null,
       "upstream_content_machine_readability": "not_verified",
@@ -12700,6 +12762,12 @@
           "context": "repository_reference"
         },
         {
+          "path": "data/models/surface-detail-v4.json",
+          "line": 18,
+          "url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true",
+          "context": "repository_reference"
+        },
+        {
           "path": "docs/assumptions.html",
           "line": 191,
           "url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
@@ -13933,6 +14001,39 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 694,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5922",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-4790c0d651068c36b49f",
+      "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/models/surface-detail-v4.json",
+          "line": 49,
+          "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 190,
+          "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
           "context": "repository_reference"
         }
       ],
@@ -16235,6 +16336,12 @@
       "occurrences": [
         {
           "path": "data/models/surface-detail-v3.json",
+          "line": 30,
+          "url": "https://ntrs.nasa.gov/citations/20000081451",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/models/surface-detail-v4.json",
           "line": 30,
           "url": "https://ntrs.nasa.gov/citations/20000081451",
           "context": "repository_reference"
