@@ -88,7 +88,7 @@ export function getLabel(utcMs) {
 export function radioAt(tracks, utcMs) {
   for (const track of tracks) {
     const position = (utcMs - Date.parse(track.start_utc)) / 1000 / (1 + track.rate);
-    if (position >= 0 && position < track.duration_s) return { track, position };
+    if (position >= track.from_s && position < track.duration_s) return { track, position };
   }
   return null;
 }

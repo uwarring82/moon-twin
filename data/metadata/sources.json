@@ -284,7 +284,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "b736736b2928ca90d0c7a8cbfdde4890cbb0ed5fe625938031e0ba023c151be5"
+      "sha256": "0fdca52ca701f1e701cb202e893eff803a0b87aede534887f017771e3695fd1b"
     },
     {
       "path": "data/metadata/project.json",
@@ -344,11 +344,15 @@
     },
     {
       "path": "data/originals/apollo11-documents.json",
-      "sha256": "73c862cc0a0f229a538df91c42c34cca9d036e6a2ec739c92c68731042d51e8f"
+      "sha256": "cf377ae2f775e6ceab8d664031c3c6db7cc689259f92051d56fb1802985be640"
     },
     {
       "path": "data/originals/apollo11-photos.json",
       "sha256": "f91613142365fb76220107acd92519eda967fb3a54b5091d5ce4fca25f5b3067"
+    },
+    {
+      "path": "data/originals/apollo11-radio.json",
+      "sha256": "4128de72e6d4c415b611ef3d7ea45e1c7a0cd229683372ca2312350e0b7ebfa5"
     },
     {
       "path": "data/sites/apollo11/manifest.json",
@@ -360,7 +364,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c7cdea2480eeefee9aeca96252362f8b1747c614d33fddaae45beed2268c840d"
+      "sha256": "bf7ef1aa8ac8da3dcd60c2a20372fd298f95839e15e1c30f30154ec9afa45a97"
     },
     {
       "path": "data/terrain/grids.json",
@@ -428,7 +432,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "668d4d9fd93fb29c08f11e1ba8b53c2fd33ae5c80a4ba30c767f33f01fc98f38"
+      "sha256": "423f40257a4c724e546dd811f989459c6477eea3251140e366d82caccb6b89dd"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -533,6 +537,10 @@
     {
       "path": "docs/handoffs/2026-12-14-originals-panel.md",
       "sha256": "097d8a1736ced23d90a1b600b90d0702cfe37600b5ff093a5efc5e09f7885d7a"
+    },
+    {
+      "path": "docs/handoffs/2026-12-14-originals-radio.md",
+      "sha256": "0708265db803107a3493e45049259b62dcee1b4eb436debf7397574d212925b3"
     },
     {
       "path": "docs/handoffs/2026-12-14-resume.md",
@@ -704,11 +712,11 @@
     },
     {
       "path": "explorer/originals-panel.js",
-      "sha256": "30d19e5c5a07df04097203dbf29222ee19bea043ccab041eec9501b54785e6e8"
+      "sha256": "50f90451266f39c9b1bf5974a610d05206bacb8648cc7cf722b9a56ab82d78f6"
     },
     {
       "path": "explorer/originals.mjs",
-      "sha256": "49f60f46512332253eb577c8d0f2ebc445cb368885b0762309a7813c8a2747a5"
+      "sha256": "d0a03a61bff12f3f67cf4f75354c9b19a9622d3ea052ed700963b868b77270bb"
     },
     {
       "path": "explorer/photographic.js",
@@ -808,7 +816,11 @@
     },
     {
       "path": "surface.html",
-      "sha256": "1397866ad0a3a9cb6550e24b1c6834d4b8b27c2a3cb91dccd3bf082577ad9e33"
+      "sha256": "aade7448c7b63aced8c3b7ea218e17a3d57744b4bf29304da7a194be556d8b73"
+    },
+    {
+      "path": "tools/align_apollo11_radio.py",
+      "sha256": "8d4b821c0acf43d4ed5ad892c9fbe11d6809ef24e09b3f591e0d1e25d992097e"
     },
     {
       "path": "tools/build_human_review_packet.py",
@@ -2748,6 +2760,54 @@
       }
     },
     {
+      "id": "a11-jsc-audio",
+      "url": "https://archive.org/details/Apollo11Audio",
+      "catalogue_entries": [
+        {
+          "id": "a11-jsc-audio",
+          "category": "history",
+          "publisher": "NASA Johnson Space Center, Houston Audio Control Room",
+          "product": "Apollo 11 audio, files 174-AAA and 175-AAA (mission commentary with air-to-ground), Internet Archive item Apollo11Audio",
+          "evidence": "original recording, digitised by NASA",
+          "coverage_and_use": "Moonwalk radio. The item carries the Public Domain Mark and was uploaded by the Audio Control Room. Streamed from the archive, not copied here.",
+          "limitation": "Public-affairs loop, so a commentator speaks over parts of it. No time code: start and speed are fitted. No person has checked the fit by listening.",
+          "url": "https://archive.org/details/Apollo11Audio"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-radio.json",
+          "line": 7,
+          "url": "https://archive.org/details/Apollo11Audio",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 129,
+          "url": "https://archive.org/details/Apollo11Audio",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 215,
+          "url": "https://archive.org/details/Apollo11Audio",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Johnson Space Center, Houston Audio Control Room",
+      "title": "Apollo 11 audio, files 174-AAA and 175-AAA (mission commentary with air-to-ground), Internet Archive item Apollo11Audio",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "a11-jsc-image-terms",
       "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
       "catalogue_entries": [
@@ -3476,6 +3536,60 @@
       "doi": null,
       "publisher": "Greenwood, Jones, Heiken, Bender and Hill; NASA Manned Spacecraft Center",
       "title": "Lunar-Surface Closeup Stereoscopic Photography on the Sea of Tranquility, NASA TM X-58077 (1971)",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "a11-tec-transcript",
+      "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+      "catalogue_entries": [
+        {
+          "id": "a11-tec-transcript",
+          "category": "history",
+          "publisher": "NASA Manned Spacecraft Center",
+          "product": "Apollo 11 Technical Air-to-Ground Voice Transcription (AS11 TEC), July 1969",
+          "evidence": "primary transcript, scanned",
+          "coverage_and_use": "Printed ground elapsed time of each transmission; used to place the recordings in time.",
+          "limitation": "The scan text garbles some digits; times are printed to the second.",
+          "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-documents.json",
+          "line": 139,
+          "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/originals/apollo11-radio.json",
+          "line": 8,
+          "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 130,
+          "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 215,
+          "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA Manned Spacecraft Center",
+      "title": "Apollo 11 Technical Air-to-Ground Voice Transcription (AS11 TEC), July 1969",
       "evidence_status": "catalogued",
       "upstream_license": null,
       "upstream_content_machine_readability": "not_verified",
@@ -4237,7 +4351,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 239,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -4696,7 +4810,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 237,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -4893,7 +5007,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 227,
+          "line": 229,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -5101,7 +5215,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 237,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -5196,7 +5310,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 229,
+          "line": 231,
           "url": "https://ssd.jpl.nasa.gov/astro_par.html",
           "context": "repository_reference"
         },
@@ -7340,7 +7454,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 243,
+          "line": 245,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -7388,7 +7502,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 239,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -9190,7 +9304,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 239,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -10286,7 +10400,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 247,
+          "line": 249,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
           "context": "repository_reference"
         },
@@ -11599,7 +11713,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 215,
+          "line": 217,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "context": "repository_reference"
         },
@@ -12721,6 +12835,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 237,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5874",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-378929df126476e74868",
+      "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 215,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         }
       ],
@@ -15202,6 +15343,33 @@
           "path": "data/missions/surface-events.csv",
           "line": 82,
           "url": "http://lroc.sese.asu.edu/posts/1109",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-5c42f69f48c4fc954599",
+      "url": "https://archive.org/download/Apollo11Audio/175-AAA.mp3",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-radio.json",
+          "line": 26,
+          "url": "https://archive.org/download/Apollo11Audio/175-AAA.mp3",
           "context": "repository_reference"
         }
       ],
@@ -17801,7 +17969,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 215,
+          "line": 217,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
           "context": "repository_reference"
         }
@@ -18167,7 +18335,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 256,
+          "line": 258,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "context": "repository_reference"
         },
@@ -18946,6 +19114,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 15,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5850",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-8f1ee74dc7e4d2f20782",
+      "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 215,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
           "context": "repository_reference"
         }
       ],
@@ -22222,7 +22417,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 247,
+          "line": 249,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
           "context": "repository_reference"
         },
@@ -22296,6 +22491,33 @@
           "path": "README.md",
           "line": 53,
           "url": "https://uwarring82.github.io/moon-twin/surface.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-bcf7a4d755377869f496",
+      "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 215,
+          "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
           "context": "repository_reference"
         }
       ],
@@ -24509,6 +24731,33 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-d697a93c8766d498d546",
+      "url": "https://archive.org/download/Apollo11Audio/174-AAA.mp3",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/originals/apollo11-radio.json",
+          "line": 13,
+          "url": "https://archive.org/download/Apollo11Audio/174-AAA.mp3",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
