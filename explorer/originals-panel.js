@@ -198,6 +198,7 @@ async function init() {
         render();
       }
       for (const other of tapes) if (other.player !== player) other.player.pause();
+      film.pause();
       load(at.track);
       // Set before the metadata has loaded, this is where playback starts.
       player.currentTime = at.position;
@@ -219,6 +220,7 @@ async function init() {
     player.addEventListener("play", () => {
       if (player.paused) return;
       for (const other of tapes) if (other.player !== player) other.player.pause();
+      film.pause();
     });
 
     player.addEventListener("error", () => {
@@ -297,6 +299,12 @@ async function init() {
     }),
   ];
   const [tv, radio] = tapes;
+
+  // The 16 mm reel has no time code; it only takes its turn with the players.
+  const film = panel.querySelector("#originals-film");
+  film.addEventListener("play", () => {
+    for (const tape of tapes) tape.player.pause();
+  });
 
   function render() {
     if (!data) return;

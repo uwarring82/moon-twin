@@ -321,6 +321,7 @@ async function checkRendererFallback() {
       await until(()=>run("!document.querySelector('#originals-radio-play').hidden && document.querySelectorAll('#originals-photos li').length>0"),'photographs and radio for the default time');
       assert(await run("document.querySelector('#originals-radio').hidden && !document.querySelector('#originals-radio').src"),'no recording is fetched before it is asked for');
       assert(await run("document.querySelector('#originals-tv').hidden && !document.querySelector('#originals-tv').src && !document.querySelector('#originals-tv-play').hidden"),'television is offered but not fetched');
+      assert(await run("(()=>{const film=document.querySelector('#originals-film');return film.preload==='none' && film.readyState===0})()"),'the 16 mm reel is not fetched before play');
       // A playing recording moves the whole panel, not only the clock. Faked, so that nothing streams.
       const before=await run("document.querySelector('#originals-photos').textContent");
       await run(`fetch('data/originals/apollo11-television.json').then(response=>response.json()).then(({tracks})=>{
