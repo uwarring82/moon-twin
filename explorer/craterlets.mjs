@@ -101,6 +101,10 @@ export function craterletsAt(x, z, pixelM) {
 
     for (let oz = -1; oz <= 1; ++oz) {
       for (let ox = -1; ox <= 1; ++ox) {
+        // A crater reaches at most 0.6 cells: skip cells farther than that.
+        const gapX = Math.max(ox - lx, lx - ox - 1, 0);
+        const gapZ = Math.max(oz - lz, lz - oz - 1, 0);
+        if (gapX * gapX + gapZ * gapZ > 0.3601) continue;
         const seed = cellSeed(bx + ox, bz + oz, i);
         if (unit24(seed) >= f(band.probability)) continue;
 
@@ -165,11 +169,8 @@ function glFloat(x) {
   return /[.e]/i.test(text) ? text : `${text}.0`;
 }
 
-// Insert after the shader's #version 300 es directive.
+// Goes into a fragment shader that already declares highp float and int.
 export const craterletGLSL = `
-precision highp float;
-precision highp int;
-
 const int CL_BAND_COUNT = ${bands.length};
 // Columns: minimum diameter, cell size, occupancy probability.
 const vec3 CL_BANDS[CL_BAND_COUNT] = vec3[CL_BAND_COUNT](
@@ -219,6 +220,8 @@ vec3 craterletsAt(vec2 site, float pixelM) {
     for (int oz = -1; oz <= 1; ++oz) {
       for (int ox = -1; ox <= 1; ++ox) {
         ivec2 offset = ivec2(ox, oz);
+        vec2 gap = max(max(vec2(offset) - local, local - vec2(offset) - 1.0), 0.0);
+        if (dot(gap, gap) > 0.3601) continue;
         uint seed = clCellSeed(base + offset, i);
         if (clUnit24(seed) >= band.z) continue;
 
