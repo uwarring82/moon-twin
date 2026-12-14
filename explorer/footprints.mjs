@@ -321,7 +321,8 @@ function makeFragmentShader() {
       ) / (2.0 * ds);
 
       vec3 n = normalize(vec3(-gradient, 1.0));
-      // Only prints large enough on screen, and their own floor, are marched.
+      // Marched only where the print is large enough on screen, inside the sole
+      // and just outside its edge.
       float marchWeight = (1.0 - smoothstep(${f(A.shadowFadeStart)}, ${f(A.shadowFadeEnd)}, pixelMetres))
                         * (1.0 - smoothstep(1.0, 1.06, r));
       float visibility = 1.0;
@@ -331,7 +332,9 @@ function makeFragmentShader() {
 
       const float ambient = ${f(A.ambient)};
       float fill = mix(${f(A.shadowAmbient)}, ambient, visibility);
-      float ratio = (max(dot(n, sunLocal), 0.0) * visibility + fill)
+      // No direct light once the Sun is below the print's own ground plane.
+      float direct = max(dot(n, sunLocal), 0.0) * step(0.0, sunLocal.z) * visibility;
+      float ratio = (direct + fill)
                   / (max(sunLocal.z, 0.0) + ambient);
       ratio = min(ratio, ${f(A.maxLightRatio)});
       float albedo = mix(1.0, ${f(A.soleAlbedo)}, contactAt(r));

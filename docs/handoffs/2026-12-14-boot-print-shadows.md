@@ -15,4 +15,6 @@ Local branch `feat/boot-print-depth`, from `main` e0af357. Not pushed.
 - The broken, lumpy margin of the photographed print is missing. Small stones still lie inside prints.
 - Frame time was not measured. The march runs only on prints large enough on screen, so near views on phones
   carry the added cost.
+- With the Sun below a few degrees the 16 steps are up to a few centimetres apart and can step over a rib.
+  Shadow edges may shimmer when moving; that was not checked (still frames only).
 - Seen only in one local render (Chrome, macOS, Metal) and the browser smoke test.
