@@ -1,6 +1,8 @@
 // The originals panel. It needs no WebGL and talks to the explorer only through
 // the moon:utc, moon:artifact and moon:set-utc window events.
-import { ARTIFACTS, MOONWALK, getLabel, selectOriginals } from "./originals.mjs";
+import {
+  ARTIFACTS, MOONWALK, getLabel, radioAt, radioTime, selectOriginals,
+} from "./originals.mjs";
 
 const MINUTE = 60000;
 const PHOTO_LIMIT = 12;
@@ -94,6 +96,13 @@ async function init() {
     });
   }
 
+  const player = panel.querySelector("#originals-radio");
+  const play = panel.querySelector("#originals-radio-play");
+  const follow = panel.querySelector("#originals-radio-follow");
+  const radioStatus = panel.querySelector("#originals-radio-status");
+  const radioIntro = radioStatus.textContent;
+  const radioLinks = panel.querySelector("#originals-radio-links");
+
   const slider = panel.querySelector("#originals-time");
   const clock = panel.querySelector("#originals-clock");
   const object = panel.querySelector("#originals-object");
@@ -142,8 +151,17 @@ async function init() {
     slider.setAttribute("aria-valuetext", clock.textContent);
   }
 
+  function renderRadio() {
+    if (!data) return;
+    const at = radioAt(data.radio.tracks, sliderTime());
+    play.hidden = !at;
+    radioStatus.textContent = at || !player.hidden ? radioIntro
+      : "No recording is indexed for this time.";
+  }
+
   function render() {
     if (!data) return;
+    renderRadio();
 
     const artifact = object.value;
     const { photos, photoBasis, documents } = selectOriginals(data, {
@@ -172,6 +190,40 @@ async function init() {
     }
   }
 
+  play.addEventListener("click", () => {
+    const at = radioAt(data.radio.tracks, sliderTime());
+    if (!at) return;
+    if (player.dataset.track !== at.track.id) {
+      player.src = at.track.url;
+      player.dataset.track = at.track.id;
+    }
+    // Set before the metadata has loaded, this is where playback starts.
+    player.currentTime = at.position;
+    player.hidden = false;
+    follow.closest("label").hidden = false;
+    player.play().catch(() => {
+      radioStatus.textContent = "The recording did not start. Use the player, or the link below.";
+    });
+  });
+
+  player.addEventListener("error", () => {
+    radioStatus.textContent = "The recording could not be loaded from the Internet Archive.";
+  });
+
+  player.addEventListener("timeupdate", () => {
+    if (!follow.checked || player.paused || editing) return;
+    const track = data.radio.tracks.find(({ id }) => id === player.dataset.track);
+    const ms = radioTime(track, player.currentTime);
+    if (!insideMoonwalk(ms) ||
+        Math.round((ms - MOONWALK.start) / MINUTE) === Number(slider.value)) return;
+    setSlider(ms);
+    updateClock();
+    render();
+    window.dispatchEvent(new CustomEvent("moon:set-utc", {
+      detail: { utc: new Date(ms).toISOString() },
+    }));
+  });
+
   showAll.addEventListener("click", () => {
     const fragment = document.createDocumentFragment();
     for (const photo of remainingPhotos) fragment.append(photoItem(photo));
@@ -193,6 +245,12 @@ async function init() {
     editing = false;
     updateClock();
     render();
+    // A new time moves a running recording with it, or stops it.
+    if (!player.paused) {
+      const at = data && radioAt(data.radio.tracks, sliderTime());
+      if (at?.track.id === player.dataset.track) player.currentTime = at.position;
+      else player.pause();
+    }
     window.dispatchEvent(new CustomEvent("moon:set-utc", {
       detail: { utc: new Date(sliderTime()).toISOString() },
     }));
@@ -228,11 +286,16 @@ async function init() {
     loading = true;
     status.textContent = "Loading original photographs and documents…";
     try {
-      const [photoData, documentData] = await Promise.all([
+      const [photoData, documentData, radioData] = await Promise.all([
         fetchJSON("../data/originals/apollo11-photos.json"),
         fetchJSON("../data/originals/apollo11-documents.json"),
+        fetchJSON("../data/originals/apollo11-radio.json"),
       ]);
-      data = { photos: photoData.photos, documents: documentData.documents };
+      data = { photos: photoData.photos, documents: documentData.documents, radio: radioData };
+      radioLinks.replaceChildren(
+        externalLink(radioData.collection_url, "Recordings at the Internet Archive"), " · ",
+        externalLink(radioData.transcript_url, "Air-to-ground transcript (PDF)"),
+      );
       render();
     } catch {
       status.textContent = "Could not load the original photographs and documents.";

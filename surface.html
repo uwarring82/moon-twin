@@ -25,6 +25,12 @@
         <label class="originals-control">Object <select id="originals-object"><option value="">No particular object</option></select></label>
         <p id="originals-status" role="status">The original photographs load with JavaScript. Without it, see the <a href="docs/apollo11-site.html">2D site plan</a>.</p>
         <ul id="originals-photos" class="originals-photos"></ul>
+        <h3>Radio</h3>
+        <p id="originals-radio-status">NASA’s recording of the public-affairs loop: the air-to-ground radio with the mission commentator. It loads from the Internet Archive when you press play.</p>
+        <button type="button" id="originals-radio-play" class="originals-play" hidden>Play from this time</button>
+        <audio id="originals-radio" controls preload="none" hidden></audio>
+        <label class="originals-follow" hidden><input type="checkbox" id="originals-radio-follow" checked> Move the scene with the recording</label>
+        <p id="originals-radio-links" class="originals-radio-links"></p>
         <h3>Documents</h3>
         <ul id="originals-documents" class="originals-documents"></ul>
       </div>
