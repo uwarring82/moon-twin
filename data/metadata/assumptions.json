@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "e869ccdb867e27497217f3219823ebe36630840c352484a2c13a17041fc7284e"
+      "sha256": "9617da8b2ed3dab637525c0b9469ea63018a9cebe4a89e0ca58052378bc5d089"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -3111,6 +3111,48 @@
           "repository_links": []
         },
         {
+          "title": "Boot prints along the mapped routes · illustrative prints",
+          "paragraphs": [
+            "In the historical view, boot prints follow the two astronauts’ routes of the LROC spatiotemporal map, which combines imagery, photogrammetry and mission records and supplies a start time for each route segment but no individual prints and no positional uncertainty. The prints are chosen: 0.55 m between successive prints, 0.11 m to either side of the route, sole 0.3302 × 0.16 m with ten ribs, depth 17 mm, ribs 6.5 mm, compacted soil 8 % darker, each placed at 0.6 m/s from its segment’s start. Nothing is drawn before an astronaut’s first contact (109:24:15 and 109:43:11 ground elapsed time) or in a 1.6 m wide strip under the ladder. The prints only modulate the lit ground; terrain, contact and soil mass are unchanged, and the Sandbox hides them. Real trampling near the lunar module was much denser, and what the ascent engine did to the prints is not modelled. LROC map · method (Gonzales et al. 2019) · implementation · check · photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+              "label": "LROC map"
+            },
+            {
+              "href": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
+              "label": "method (Gonzales et al. 2019)"
+            },
+            {
+              "href": "../explorer/footprints.mjs",
+              "label": "implementation",
+              "path": "explorer/footprints.mjs"
+            },
+            {
+              "href": "../tools/check_footprints.mjs",
+              "label": "check",
+              "path": "tools/check_footprints.mjs"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "time:a698db5a5bfa",
+          "source_ids": [
+            "lroc-apollo11-spatiotemporal",
+            "url-8593f6f7563ded0ec463"
+          ],
+          "repository_links": [
+            "explorer/footprints.mjs",
+            "tools/check_footprints.mjs",
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
           "title": "Moonwalk television · matched scene times",
           "paragraphs": [
             "The television is NASA Kennedy’s partially restored copy of the broadcast, a 58 min file with fourteen titled scenes, streamed from NASA. It carries no time code. Each scene has one start time, found by matching the loudness of its sound, in 40 s windows every 20 s, against the two timed radio recordings above; within a scene the offsets of the matching windows agree to about 0.5 s. The absolute accuracy is that of the radio fits, so 5 s is quoted. Scenes 1, 6, 8 and 14 fall on the flight-journal times of the first step, the flag, the President’s call and the final climb into the lunar module. In scene 1 the two radio files give start times 4.2 s apart, which suggests an error of that order in the fit of file 174-AAA; the value from file 175-AAA is used. Nobody has compared picture and clock frame by frame. Following the television moves the scene’s time with these values. NASA record · values · check."
@@ -3306,6 +3348,29 @@
           "label": "check"
         },
         {
+          "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
+          "label": "LROC map"
+        },
+        {
+          "href": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
+          "label": "method (Gonzales et al. 2019)"
+        },
+        {
+          "href": "../explorer/footprints.mjs",
+          "label": "implementation",
+          "path": "explorer/footprints.mjs"
+        },
+        {
+          "href": "../tools/check_footprints.mjs",
+          "label": "check",
+          "path": "tools/check_footprints.mjs"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
           "href": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
           "label": "NASA record"
         },
@@ -3366,10 +3431,12 @@
         "a11-psep-history",
         "a11-report",
         "a11-tec-transcript",
+        "lroc-apollo11-spatiotemporal",
         "url-253c049f9fb1fdaadc49",
         "url-378929df126476e74868",
         "url-7e0189dbedb2dd69ff00",
         "url-80c457b5350ba86ce17a",
+        "url-8593f6f7563ded0ec463",
         "url-8f1ee74dc7e4d2f20782",
         "url-bcf7a4d755377869f496"
       ]

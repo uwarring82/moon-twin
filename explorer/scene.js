@@ -4,6 +4,7 @@ import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
 import {addSurfaceClasts} from './surface-clasts.mjs';
+import {addFootprints} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
 import {applyLunarPhotometry} from './photometry.mjs';
@@ -278,6 +279,10 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   canvas.dataset.surfaceClastCapacity=String(surfaceClasts.stats.fragments);
   canvas.dataset.surfaceClastTriangles=String(surfaceClasts.stats.triangles);
   addRocks(scene, terrain, soil);
+  // Without the mapped routes the scene is shown without historical boot prints.
+  const site=await new T.FileLoader().setResponseType('json')
+    .loadAsync(new URL('../data/sites/apollo11/site.json',import.meta.url).href).catch(()=>null);
+  const footprints=site ? addFootprints(scene,terrain,site.traverses) : null;
   const crinkle=new T.DataTexture(crinkleNormals(),foilAppearance.textureSize,foilAppearance.textureSize);
   crinkle.wrapS=crinkle.wrapT=T.RepeatWrapping;
   crinkle.magFilter=T.LinearFilter; crinkle.minFilter=T.LinearMipmapLinearFilter;
@@ -346,6 +351,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   }
   function setEvidence({experiment=false,orbitalImagery=true}={}) {
     tracks.setEnabled(experiment);
+    // Sandbox marks replace the historical record.
+    footprints?.setVisible(!experiment);
     surface.material.userData.imageryEnabled.value=orbitalImagery;
     evidenceChanged=true;
   }
@@ -384,6 +391,11 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     // Keep the depth map while the shadow direction moves less than ~0.08 degrees.
     const soilChanged=tracks.prepare(view);
     surfaceClasts.setSun(...Sun.direction);
+    if(footprints) {
+      footprints.setSun(...Sun.direction);
+      footprints.setTime(sky.utcMs);
+      canvas.dataset.footprintsVisible=String(footprints.stats.visible);
+    }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
     canvas.dataset.surfaceClastsVisible=String(surfaceClasts.stats.visible);
     const refresh = evidenceChanged || landerChanged || soilChanged || lastEarthKey!==earthKey || Math.abs(span-lastSpan)>span*.1 ||
