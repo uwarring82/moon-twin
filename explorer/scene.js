@@ -47,7 +47,7 @@ function makeSurface(terrain, ortho, regional, soil) {
   mat.userData.imageryEnabled=imageryEnabled;
   const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
   const printCount={value:0};
-  const printSet={value:new T.Vector3(0,0,1e4)}; // Centre x, z and radius.
+  const printSet={value:new T.Vector4(0,0,1e4,0)}; // Centre x, z, fade radius, reach.
   mat.userData.prints={frames:printFrames,count:printCount,set:printSet};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
@@ -71,7 +71,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform bool imageryEnabled;
       uniform vec4 printFrames[${printSmoothing.count}];
       uniform int printCount;
-      uniform vec3 printSet;
+      uniform vec4 printSet;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -85,7 +85,9 @@ function makeSurface(terrain, ortho, regional, soil) {
       float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
       vec3 mesoRelief=soilReliefAt(siteXZ,surfacePixelM);
       float compacted=0.;
-      for(int i=0;i<printCount;i++){
+      // Most ground pixels lie outside every print and skip the scan.
+      int printsHere=distance(siteXZ,printSet.xy)<printSet.w?printCount:0;
+      for(int i=0;i<printsHere;i++){
         vec2 d=siteXZ-printFrames[i].xy;
         if(dot(d,d)>.06)continue;
         vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
@@ -448,7 +450,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
       const x=view.x+1.5*Math.sin(view.heading), z=view.z-1.5*Math.cos(view.heading);
       const nearest=footprints.nearest(x,z,frames.value);
       count.value=nearest.count;
-      set.value.set(x,z,nearest.radius);
+      set.value.set(x,z,nearest.radius,nearest.reach);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
