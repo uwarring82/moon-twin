@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "d592cdcdfeba44af7ab3b2b1b4834e763eba7342941d71f9c120c8b92df3721e"
+      "sha256": "51bc8ea8693bbf2a3dd8f57edee6f4221108d3c8145cdb98fff248b486d381a0"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2597,6 +2597,41 @@
           ]
         },
         {
+          "title": "Small degraded craters · measured density, illustrative shapes",
+          "paragraphs": [
+            "The ground shading carries craters from 0.2 to 3.2 m across. Their number follows N(≥D) = 0.0336 D-2 per m² (D in metres), the fit N(>r) = 0.0084 r-2 of Minton et al. (2019), figure 2, to LROC crater counts at the Apollo 15 mare site; applying it to Tranquility Base is an assumption, and crater counters differ by about a factor of two. Chosen by the model: the positions (no individual crater is mapped), bowl depth 0.08 D and rim 0.02 D for the freshest, scaled per crater by 0.2 to 1 towards older ones, profile reaching 1.5 radii, and fading once a pixel exceeds a quarter of the band's smallest diameter. Shading only: no mesh, shadow, contact or mass change. Open: comparison with LROC NAC counts at this site, and frame time (up to 36 cell lookups per ground pixel). Implementation and values; check; photograph comparison."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://arxiv.org/abs/1902.07746",
+              "label": "Minton et al. (2019)"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/craterlets.mjs",
+              "label": "Implementation and values"
+            },
+            {
+              "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_craterlets.mjs",
+              "label": "check"
+            },
+            {
+              "href": "visual-fidelity.html#apollo-frames",
+              "label": "photograph comparison",
+              "path": "docs/visual-fidelity.html#apollo-frames"
+            }
+          ],
+          "id": "optics:1658035302a7",
+          "source_ids": [
+            "url-0a17532505c2d8f701cf",
+            "url-2beea9e985db7297bdce",
+            "url-3e697617dfd5aa18d69f"
+          ],
+          "repository_links": [
+            "docs/visual-fidelity.html#apollo-frames"
+          ]
+        },
+        {
           "title": "Photograph comparison poses · inferred camera, chosen aim",
           "paragraphs": [
             "Three visitor cameras resemble AS11-40-5927, 5948 and 5878. Ground position comes from the imported LROC photo-station layer, simulation UTC from each station's ground elapsed time after launch at 1969-07-16T13:32:00Z, and the square field of view (46.9°) from a nominal 60 mm lens and 52 mm of imaged film, read from the 10 mm reseau spacing on AS11-40-5878 as published. Height (1.3 m), aim and exposure are chosen by eye. Capture definitions; comparison. Not a resection: the frames' exterior orientation is unresolved."
@@ -3148,6 +3183,23 @@
           "path": "docs/visual-fidelity.html#apollo-frames"
         },
         {
+          "href": "https://arxiv.org/abs/1902.07746",
+          "label": "Minton et al. (2019)"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/craterlets.mjs",
+          "label": "Implementation and values"
+        },
+        {
+          "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_craterlets.mjs",
+          "label": "check"
+        },
+        {
+          "href": "visual-fidelity.html#apollo-frames",
+          "label": "photograph comparison",
+          "path": "docs/visual-fidelity.html#apollo-frames"
+        },
+        {
           "href": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "label": "60 mm lens"
         },
@@ -3181,11 +3233,14 @@
         "opencv-planar-homography",
         "soil-10084",
         "url-0656584a649d8f09cad2",
+        "url-0a17532505c2d8f701cf",
         "url-0b512d95befb0ab09876",
         "url-214aa49e1fac8ff8f24a",
         "url-25ceb24e9b1219be5955",
+        "url-2beea9e985db7297bdce",
         "url-32497bf6ec9c90a66c34",
         "url-33c4875aa74627ced84b",
+        "url-3e697617dfd5aa18d69f",
         "url-4790c0d651068c36b49f",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
