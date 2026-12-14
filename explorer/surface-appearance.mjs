@@ -60,35 +60,60 @@ export const soilSamplingGLSL=`
 // let the new relief follow illumination without treating photo shadows as height.
 export const surfaceRelief=Object.freeze({
   bands:Object.freeze([
-    Object.freeze({periodM:.18,heightM:.0015,rotation:.43}),
-    Object.freeze({periodM:.047,heightM:.0011,rotation:1.17}),
-    Object.freeze({periodM:.011,heightM:.00022,rotation:2.41}),
-    Object.freeze({periodM:.0024,heightM:.000045,rotation:.86}),
+    Object.freeze({periodM:.18,heightM:.004,rotation:.43}),
+    Object.freeze({periodM:.047,heightM:.0024,rotation:1.17}),
+    Object.freeze({periodM:.011,heightM:.00035,rotation:2.41}),
+    Object.freeze({periodM:.0024,heightM:.0001,rotation:.86}),
   ]),
   fadeStartFraction:.10,
   fadeEndFraction:.42,
   albedoContrast:.075,
 });
 
-// Quintic-interpolated value noise with an analytic (not screen-differenced)
-// gradient. Rotation differs across bands, avoiding aligned cell structures.
-// Unsigned hashes have no camera/time seed and work on negative world cells.
+// A boot compacts and smooths the soil: inside the nearest prints the added
+// relief keeps only this fraction. Ellipse axes follow the drawn print outline.
+export const printSmoothing=Object.freeze({
+  count:48,
+  // The effect fades out from this share of the set's radius, so that a print
+  // entering or leaving the nearest set does not change the picture abruptly.
+  fadeFrom:.7,
+  halfWidthM:.085,
+  halfLengthM:.175,
+  retained:.1,
+});
+
+// Simplex gradient noise with an analytic (not screen-differenced) gradient.
+// Its triangular lattice shows far less regular structure than square-lattice
+// value noise at these slopes. Unsigned hashes have no camera/time seed and
+// work on negative world cells.
 export const surfaceReliefGLSL=`
   float soilReliefHash(ivec2 cell) {
     uvec2 p=uvec2(cell);
     uint h=(p.x*1597334677u)^(p.y*3812015801u)^2798796415u;
     h=(h^(h>>16u))*2246822519u; h=(h^(h>>13u))*3266489917u;
-    return float((h^(h>>16u))&16777215u)/8388608.-1.;
+    return float((h^(h>>16u))&16777215u)/16777216.;
+  }
+  // One corner: radial kernel times the ramp along that corner's gradient.
+  vec3 soilReliefCorner(ivec2 cell,vec2 d) {
+    float t=.5-dot(d,d);
+    if(t<=0.)return vec3(0.);
+    float angle=6.283185307179586*soilReliefHash(cell);
+    vec2 g=vec2(cos(angle),sin(angle));
+    float ramp=dot(g,d), t3=t*t*t;
+    return vec3(t3*t*ramp,t3*t*g-8.*t3*ramp*d);
   }
   vec3 soilReliefNoise(vec2 p) {
-    ivec2 c=ivec2(floor(p));vec2 f=fract(p);
-    vec2 s=f*f*f*(f*(f*6.-15.)+10.);
-    vec2 ds=30.*f*f*(f*(f-2.)+1.);
-    float a=soilReliefHash(c), b=soilReliefHash(c+ivec2(1,0));
-    float e=soilReliefHash(c+ivec2(0,1)), d=soilReliefHash(c+ivec2(1,1));
-    float crossTerm=a-b-e+d;
-    return vec3(a+(b-a)*s.x+(e-a)*s.y+crossTerm*s.x*s.y,
-      ds.x*((b-a)+crossTerm*s.y),ds.y*((e-a)+crossTerm*s.x));
+    const float skew=.3660254037844386, unskew=.21132486540518713;
+    // Short leading part, so that its product with a cell index is exact.
+    const float unskewHi=1731./8192., unskewLo=.000021154467687134;
+    ivec2 c=ivec2(floor(p+(p.x+p.y)*skew));
+    float cells=float(c.x+c.y);
+    vec2 d=(p-vec2(c)+cells*unskewHi)+cells*unskewLo;
+    ivec2 o=d.x>d.y?ivec2(1,0):ivec2(0,1);
+    // The factor brings the value range close to -1..1.
+    return 99.*(soilReliefCorner(c,d)+
+      soilReliefCorner(c+o,d-vec2(o)+unskew)+
+      soilReliefCorner(c+ivec2(1),d-1.+2.*unskew));
   }
   vec3 soilReliefBand(vec2 site,float pixelM,float period,float height,mat2 turn) {
     float weight=1.-smoothstep(period*${surfaceRelief.fadeStartFraction},period*${surfaceRelief.fadeEndFraction},pixelM);
@@ -96,9 +121,9 @@ export const surfaceReliefGLSL=`
     // both normal contrast and expensive hash evaluations.
     if(weight<=0.)return vec3(0.);
     vec3 n=soilReliefNoise(turn*site/period);
-    // The asymmetric profile leaves quieter fines between irregular aggregates.
-    float profile=.65*n.x+.35*n.x*n.x;
-    vec2 slope=(transpose(turn)*n.yz)*(.65+.70*n.x)*height/period;
+    // The cubic profile leaves quiet fines between isolated pits and aggregates.
+    float profile=.2*n.x+1.4*n.x*n.x*n.x;
+    vec2 slope=(transpose(turn)*n.yz)*(.2+4.2*n.x*n.x)*height/period;
     return vec3(profile*weight,slope*weight);
   }
   vec3 soilReliefAt(vec2 site,float pixelM) {

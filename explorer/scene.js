@@ -6,8 +6,8 @@ import {makeEquipment} from './equipment.mjs';
 import {addSurfaceClasts,middleClastAppearance} from './surface-clasts.mjs';
 import {addFootprints} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
-import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL} from './surface-appearance.mjs';
-import {applyLunarPhotometry} from './photometry.mjs';
+import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL,printSmoothing} from './surface-appearance.mjs';
+import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import * as T from './vendor/three.module.min.js';
 
@@ -44,8 +44,15 @@ function makeSurface(terrain, ortho, regional, soil) {
   mat.userData.surfaceAppearance=appearance;
   const imageryEnabled={value:true};
   mat.userData.imageryEnabled=imageryEnabled;
+  const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
+  const printCount={value:0};
+  const printSet={value:new T.Vector3(0,0,1e4)}; // Centre x, z and radius.
+  mat.userData.prints={frames:printFrames,count:printCount,set:printSet};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
+    shader.uniforms.printFrames=printFrames;
+    shader.uniforms.printCount=printCount;
+    shader.uniforms.printSet=printSet;
     shader.uniforms.aerial = {value: ortho};
     shader.uniforms.regional = {value: regional};
     shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
@@ -61,6 +68,9 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform float regionSpan;
       uniform float surveyHalf;
       uniform bool imageryEnabled;
+      uniform vec4 printFrames[${printSmoothing.count}];
+      uniform int printCount;
+      uniform vec3 printSet;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -73,6 +83,16 @@ function makeSurface(terrain, ortho, regional, soil) {
       // in grazing/distant views. Texture mipmaps and anisotropy also filter it.
       float surfacePixelM=max(length(dFdx(siteXZ)),length(dFdy(siteXZ)));
       vec3 mesoRelief=soilReliefAt(siteXZ,surfacePixelM);
+      float compacted=0.;
+      for(int i=0;i<printCount;i++){
+        vec2 d=siteXZ-printFrames[i].xy;
+        if(dot(d,d)>.06)continue;
+        vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
+        float r=length(local/vec2(${printSmoothing.halfWidthM},${printSmoothing.halfLengthM}));
+        float member=1.-smoothstep(${printSmoothing.fadeFrom}*printSet.z,printSet.z,distance(printFrames[i].xy,printSet.xy));
+        compacted=max(compacted,member*(1.-smoothstep(.95,1.2,r)));
+      }
+      mesoRelief*=mix(1.,${printSmoothing.retained},compacted);
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
@@ -251,6 +271,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
+  // Linear tone mapping only multiplies by the exposure, then clips as before.
+  renderer.toneMapping = T.LinearToneMapping;
   const scene = new T.Scene();
   renderer.autoClear = false;
   renderer.setClearColor(0x010102);
@@ -322,6 +344,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   scene.add(sun, sun.target);
   const eclipseTint=new T.Color(0xff5934);
   const shadowCenter = new T.Vector2(Infinity, Infinity);
+  const forward = new T.Vector3();
   let visitorFov=51;
   let gain,lastRay,lastSpan,lastEarthKey,evidenceChanged=false,referencePoint=null;
   let equipmentState={visibleIds:[],flagGeometry:'unresolved'};
@@ -398,6 +421,12 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     if(footprints) {
       footprints.setSun(...Sun.direction);
       footprints.setTime(sky.utcMs);
+      // Centre the smoothed set a little ahead of the camera.
+      const {frames,count,set}=surface.material.userData.prints;
+      const x=view.x+1.5*Math.sin(view.heading), z=view.z-1.5*Math.cos(view.heading);
+      const nearest=footprints.nearest(x,z,frames.value);
+      count.value=nearest.count;
+      set.value.set(x,z,nearest.radius);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
     surfaceClasts.prepare(view,{terrainChanged:soilChanged||evidenceChanged});
@@ -430,7 +459,13 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     drawSky(renderer,camera,sky,view.height,visibilityForGain(gain));
     renderer.clearDepth();
     renderer.shadowMap.needsUpdate = refresh;
+    // Exposure applies to everything lit in the surface scene, not to the sky.
+    const exposure=earthKey ? 1 : cameraExposure(Sun.direction,
+      camera.getWorldDirection(forward).toArray());
+    canvas.dataset.cameraExposure=exposure.toFixed(3);
+    renderer.toneMappingExposure = exposure;
     renderer.render(scene, camera);
+    renderer.toneMappingExposure = 1;
     evidenceChanged=false;
   }
   function resize(w,h) {

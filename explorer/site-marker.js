@@ -5,7 +5,7 @@ import * as T from './vendor/three.module.min.js';
 export function makeSiteMarker(scene,terrain) {
   const group=new T.Group();
   group.name='mapped-location-reference';
-  const material=new T.MeshBasicMaterial({color:0x63d7ec,side:T.DoubleSide});
+  const material=new T.MeshBasicMaterial({color:0x63d7ec,side:T.DoubleSide,toneMapped:false});
   const ring=new T.Mesh(new T.RingGeometry(.65,.72,40),material);
   ring.rotation.x=-Math.PI/2;
   ring.position.y=.06;

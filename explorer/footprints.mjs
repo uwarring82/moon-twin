@@ -50,8 +50,8 @@ export const footprintAppearance = Object.freeze({
   ribFadeStart: 0.12, // Cycles per pixel.
   ribFadeEnd: 0.4,
   gradientStep: 0.00065,
-  ambient: 0.24,
-  minLightRatio: 0.25,
+  ambient: 0.1,
+  minLightRatio: 0.12,
   maxLightRatio: 1.7,
   soleAlbedo: 0.92,
 
@@ -399,6 +399,30 @@ export function addFootprints(scene, terrain, traverses) {
     },
 
     get stats() { return stats; },
+
+    // Frames (x, z, sin heading, cos heading) of the visible prints nearest a
+    // ground point. The ground shader flattens its shading relief inside them.
+    // The radius is the distance covered by a full set, else unbounded.
+    nearest(x, z, frames) {
+      const best = [];
+      const count = mesh.visible ? mesh.count : 0;
+      for (let i = 0; i < count; i++) {
+        const d = (prints[i].x - x) ** 2 + (prints[i].z - z) ** 2;
+        if (best.length === frames.length && d >= best.at(-1)[0]) continue;
+        let at = best.findIndex(entry => d < entry[0]);
+        if (at < 0) at = best.length;
+        best.splice(at, 0, [d, i]);
+        if (best.length > frames.length) best.pop();
+      }
+      best.forEach(([, i], n) => {
+        const { x: px, z: pz, heading } = prints[i];
+        frames[n].set(px, pz, Math.sin(heading), Math.cos(heading));
+      });
+      return {
+        count: best.length,
+        radius: best.length === frames.length ? Math.sqrt(best.at(-1)[0]) : 1e4,
+      };
+    },
 
     dispose() {
       if (disposed) return;
