@@ -276,3 +276,18 @@ body[data-inspection="active"] .readouts { display:none; }
   .artifact-inspector h2 { font-size:19px; margin:2px 0; }
   .inspection-controls { margin:6px 0; }
 }
+
+.originals { margin-left:auto; }
+.originals + .scene-evidence { margin-left:0; }
+.originals-control { display:flex; align-items:center; gap:10px; margin:12px 0 4px; font-size:.85rem; }
+.originals-control input, .originals-control select { flex:1; min-width:0; }
+#originals-clock { font-size:.8rem; color:var(--muted); }
+.originals-photos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; font-size:.75rem; line-height:1.4; }
+.originals-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:#000; }
+.originals-documents { padding-left:18px; font-size:.82rem; line-height:1.55; }
+@media (max-width:560px) {
+  .originals-long { display:none; }
+  .originals .evidence-sheet { position:fixed; top:58px; left:12px; right:12px; width:auto; }
+}
+.originals-short { display:none; }
+@media (max-width:560px) { .originals-short { display:inline; } }

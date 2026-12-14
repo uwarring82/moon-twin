@@ -1,0 +1,232 @@
+// The originals panel. It needs no WebGL and talks to the explorer only through
+// the moon:utc, moon:artifact and moon:set-utc window events.
+import { ARTIFACTS, MOONWALK, getLabel, selectOriginals } from "./originals.mjs";
+
+const MINUTE = 60000;
+const PHOTO_LIMIT = 12;
+const DEFAULT_TIME = Date.parse("1969-07-21T03:59:00Z");
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const labels = new Map(ARTIFACTS);
+
+function insideMoonwalk(ms) {
+  return ms >= MOONWALK.start && ms <= MOONWALK.end;
+}
+
+function externalLink(value, text) {
+  if (!value) return null;
+
+  let url;
+  try {
+    url = new URL(value, document.baseURI);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+
+  const link = document.createElement("a");
+  link.href = url.href;
+  link.rel = "noreferrer";
+  link.textContent = text;
+  return link;
+}
+
+function photoItem(photo) {
+  const li = document.createElement("li");
+  const record = externalLink(photo.library_url, "NASA record");
+  const gateway = externalLink(photo.jsc_url, "JSC Gateway");
+
+  if (photo.thumbnail) {
+    const img = document.createElement("img");
+    img.src = new URL("../" + photo.thumbnail, import.meta.url).href;
+    img.loading = "lazy";
+    img.width = 150;
+    img.height = 150;
+    img.alt = photo.library_title
+      ? `${photo.frame}: ${photo.library_title}`
+      : `Apollo 11 photograph ${photo.frame}`;
+
+    if (record) {
+      const thumbnailLink = record.cloneNode(false);
+      thumbnailLink.append(img);
+      li.append(thumbnailLink);
+    } else {
+      li.append(img);
+    }
+  }
+
+  const caption = document.createElement("div");
+  caption.textContent = [
+    photo.frame,
+    `station GET ${photo.station_get}`,
+    photo.library_title,
+  ].filter(Boolean).join(" · ");
+  li.append(caption);
+
+  if (record) li.append(record);
+  if (record && gateway) li.append(" · ");
+  if (gateway) li.append(gateway);
+  return li;
+}
+
+function documentItem(doc) {
+  const li = document.createElement("li");
+  li.append(
+    externalLink(doc.url, doc.title) ?? doc.title,
+    ` — ${doc.publisher}. ${doc.about}`,
+  );
+  return li;
+}
+
+async function fetchJSON(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+async function init() {
+  const panel = document.querySelector("#originals");
+  if (!panel) return;
+
+  for (const button of document.querySelectorAll("[data-open-originals]")) {
+    button.addEventListener("click", () => {
+      panel.open = true;
+      panel.querySelector("summary").focus();
+    });
+  }
+
+  const slider = panel.querySelector("#originals-time");
+  const clock = panel.querySelector("#originals-clock");
+  const object = panel.querySelector("#originals-object");
+  const status = panel.querySelector("#originals-status");
+  const photoList = panel.querySelector("#originals-photos");
+  const documentList = panel.querySelector("#originals-documents");
+
+  const showAll = document.createElement("button");
+  showAll.type = "button";
+  showAll.hidden = true;
+  photoList.after(showAll);
+
+  slider.min = "0";
+  slider.max = String((MOONWALK.end - MOONWALK.start) / MINUTE);
+  slider.step = "1";
+
+  for (const [id, label] of ARTIFACTS) {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = label;
+    object.append(option);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedTime = Date.parse(params.get("time") ?? "");
+  const requestedObject = params.get("artifact");
+  object.value = labels.has(requestedObject) ? requestedObject : "";
+
+  let data;
+  let photoKey;
+  let documentKey;
+  let remainingPhotos = [];
+
+  const sliderTime = () => MOONWALK.start + Number(slider.value) * MINUTE;
+  const setSlider = (ms) => {
+    slider.value = String(Math.round((ms - MOONWALK.start) / MINUTE));
+  };
+
+  function updateClock() {
+    const ms = sliderTime();
+    const date = new Date(ms);
+    const iso = date.toISOString();
+    clock.textContent =
+      `${iso.slice(8, 10)} ${MONTHS[date.getUTCMonth()]} ` +
+      `${date.getUTCFullYear()} ${iso.slice(11, 16)} UTC · GET ${getLabel(ms)}`;
+  }
+
+  function render() {
+    if (!data) return;
+
+    const artifact = object.value;
+    const { photos, photoBasis, documents } = selectOriginals(data, {
+      utcMs: sliderTime(),
+      artifact,
+    });
+
+    const basis = photoBasis === "caption"
+      ? `Photographs whose NASA caption names the ${labels.get(artifact)}; the slider does not filter them`
+      : "Photographs taken at stations near this time (station times cover groups of frames)";
+    if (status.textContent !== basis) status.textContent = basis;
+
+    const nextPhotoKey = JSON.stringify(photos.map((photo) => photo.frame));
+    if (nextPhotoKey !== photoKey) {
+      photoList.replaceChildren(...photos.slice(0, PHOTO_LIMIT).map(photoItem));
+      remainingPhotos = photos.slice(PHOTO_LIMIT);
+      showAll.hidden = remainingPhotos.length === 0;
+      showAll.textContent = `Show all ${photos.length}`;
+      photoKey = nextPhotoKey;
+    }
+
+    const nextDocumentKey = JSON.stringify(documents.map((doc) => doc.source_id));
+    if (nextDocumentKey !== documentKey) {
+      documentList.replaceChildren(...documents.map(documentItem));
+      documentKey = nextDocumentKey;
+    }
+  }
+
+  showAll.addEventListener("click", () => {
+    const fragment = document.createDocumentFragment();
+    for (const photo of remainingPhotos) fragment.append(photoItem(photo));
+    photoList.append(fragment);
+    remainingPhotos = [];
+    showAll.hidden = true;
+  });
+
+  slider.addEventListener("input", updateClock);
+  slider.addEventListener("change", () => {
+    updateClock();
+    render();
+    window.dispatchEvent(new CustomEvent("moon:set-utc", {
+      detail: { utc: new Date(sliderTime()).toISOString() },
+    }));
+  });
+
+  object.addEventListener("change", render);
+
+  window.addEventListener("moon:utc", (event) => {
+    const utc = event.detail?.utc;
+    if (typeof utc !== "string") return;
+    const ms = Date.parse(utc);
+    if (!insideMoonwalk(ms) || Math.abs(ms - sliderTime()) < MINUTE) return;
+    setSlider(ms);
+    updateClock();
+    render();
+  });
+
+  window.addEventListener("moon:artifact", (event) => {
+    const id = event.detail?.id;
+    if (!labels.has(id)) return;
+    object.value = id;
+    render();
+  });
+
+  setSlider(insideMoonwalk(requestedTime) ? requestedTime : DEFAULT_TIME);
+  updateClock();
+  status.textContent = "Loading original photographs and documents…";
+
+  try {
+    const [photoData, documentData] = await Promise.all([
+      fetchJSON("../data/originals/apollo11-photos.json"),
+      fetchJSON("../data/originals/apollo11-documents.json"),
+    ]);
+    data = { photos: photoData.photos, documents: documentData.documents };
+  } catch {
+    status.textContent = "Could not load the original photographs and documents.";
+    return;
+  }
+
+  render();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}

@@ -175,9 +175,13 @@ if(siteData) {
   $('#site-feature').disabled=true;
   $('#reference-status').textContent='Mapped locations are unavailable. The terrain and historical vehicle remain accessible.';
 }
+function announceArtifact(id) {
+  if(id) window.dispatchEvent(new CustomEvent('moon:artifact',{detail:{id}}));
+}
 function chooseReference(id) {
   closeInspection(false);
   const point=mappedFeature(siteData,id);
+  announceArtifact(point?.id);
   selectedReference=point;
   $('#site-feature').value=point?.id || '';
   scene.setReferencePoint(point);
@@ -231,6 +235,7 @@ function openInspection(id,{focus=true}={}) {
   held.clear(); clearInspectionPointers(); stride.reset();
   inspectionId=id;
   canvas.dataset.inspectedArtifact=id;
+  announceArtifact(id);
   document.body.dataset.inspection='active';
   stage.classList.add('inspecting');
   $('#inspection-toolbar').hidden=$('#artifact-inspector').hidden=false;
@@ -522,8 +527,15 @@ $('#orbital-imagery').onchange=()=>{
   updateEvidence(observation);
   dirty=true;
 };
+let announcedMinute;
 const clock=observe($('#observation'),(state,kind)=>{
   observation=state; gaugeDate=state.date;
+  // Tell the originals panel the selected time, at most once a simulated minute.
+  const minute=Math.floor(state.date/60000);
+  if(minute!==announcedMinute) {
+    announcedMinute=minute;
+    window.dispatchEvent(new CustomEvent('moon:utc',{detail:{utc:state.date.toISOString()}}));
+  }
   updateEvidence(state);
   updateObservations(state);
   updateLander(state.sky.eagleState);
@@ -539,6 +551,10 @@ const clock=observe($('#observation'),(state,kind)=>{
   for(const a of document.querySelectorAll('a[href^="atlas.html"], .atlas-link')) a.href=observationURL('atlas.html',state);
   dirty=hudDue=true;
 },{frameDriven:true});
+window.addEventListener('moon:set-utc',event=>{
+  const ms=Date.parse(event.detail?.utc);
+  if(Number.isFinite(ms)) clock.jump(ms);
+});
 if(aimOnEntry) pointAtTarget();
 if(featureOnEntry && mappedFeature(siteData,featureOnEntry)) chooseReference(featureOnEntry);
 if(artifactOnEntry&&!openInspection(artifactOnEntry,{focus:false})) syncInspectionURL(null);
