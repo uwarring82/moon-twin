@@ -3,6 +3,32 @@ const folder = new URL('../data/terrain/', import.meta.url);
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 const mix = (a, b, t) => a + (b - a) * t;
 
+// The 2 m stereo elevation model was made from orbital images taken with the
+// descent stage standing on the site, and shows a mound of about 0.8 m under it
+// which the surface photographs (e.g. AS11-40-5927) do not. Inside the inner
+// radius the ground is replaced by a plane fitted to the surrounding ring, with
+// a smooth join. Inferred, not measured: docs/assumptions.html#vehicle-mound.
+export const VEHICLE_MOUND = Object.freeze({east_m: 3, south_m: 2, inner_m: 6, outer_m: 9, ring_samples: 72});
+
+export function removeVehicleMound(sample, mound = VEHICLE_MOUND) {
+  const {east_m, south_m, inner_m, outer_m, ring_samples: n} = mound;
+  // Equally spaced points on a circle make the least-squares plane terms separate.
+  let mean = 0, east = 0, south = 0;
+  for (let k = 0; k < n; k++) {
+    const a = 2 * Math.PI * k / n, h = sample(east_m + outer_m * Math.cos(a), south_m + outer_m * Math.sin(a));
+    mean += h / n;
+    east += 2 * h * Math.cos(a) / (n * outer_m);
+    south += 2 * h * Math.sin(a) / (n * outer_m);
+  }
+  return (e, s) => {
+    const d = Math.hypot(e - east_m, s - south_m);
+    if (d >= outer_m) return sample(e, s);
+    const plane = mean + east * (e - east_m) + south * (s - south_m);
+    const t = clamp((d - inner_m) / (outer_m - inner_m), 0, 1);
+    return mix(plane, sample(e, s), t * t * (3 - 2 * t));
+  };
+}
+
 async function readFile(name) {
   const response = await fetch(new URL(name, folder));
   if (!response.ok) throw new Error(`Could not load ${name} (HTTP ${response.status})`);
@@ -44,7 +70,8 @@ function interval(axis, v) {
 
 export async function loadTerrain() {
   const {grids} = await (await readFile('grids.json')).json();
-  const [local, region] = await Promise.all([readGrid(grids.eagle), readGrid(grids.regional)]);
+  const [survey, region] = await Promise.all([readGrid(grids.eagle), readGrid(grids.regional)]);
+  const local = {...survey, sample: removeVehicleMound(survey.sample)};
   const x = joinedAxis(local.x, region.x), z = joinedAxis(local.z, region.z);
   const half = local.x.at(-1);
   const [stationE, stationN] = grids.regional.center_east_north_from_eagle_m;

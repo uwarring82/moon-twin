@@ -1,3 +1,4 @@
+import {applyLunarPhotometry} from './photometry.mjs';
 import * as T from './vendor/three.module.min.js';
 
 // Small, partly embedded surface fragments, not enlarged dust grains. Their
@@ -70,6 +71,7 @@ export function addSurfaceClasts(scene,terrain) {
       // Collapse into an already buried centre, avoiding an abrupt opacity
       // cut or stochastic screen-door pattern during camera movement.
       transformed*=clastWeight;`);
+    applyLunarPhotometry(shader);
   };
   const mesh=new T.InstancedMesh(geometry,material,capacity);
   mesh.name='illustrative-fine-surface-clasts';

@@ -3,6 +3,7 @@ import {grainPosition,firstContact} from './footsteps.mjs';
 import {makeRegolith} from './regolith.mjs';
 import {makeSoilMesh} from './soil-mesh.js';
 import {packetAppearance} from './surface-appearance.mjs';
+import {applyLunarPhotometry} from './photometry.mjs';
 
 export function addTracks(scene,terrain,surface,gravity) {
   const field=makeRegolith(), mesh=makeSoilMesh(scene,terrain,surface,field);
@@ -11,6 +12,7 @@ export function addTracks(scene,terrain,surface,gravity) {
   const dustLimit=384, grains=[], transform=new T.Object3D();
   const dust=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),
     new T.MeshStandardMaterial({color:0x9a958e,roughness:1}),dustLimit);
+  dust.material.onBeforeCompile=applyLunarPhotometry;
   dust.instanceMatrix.setUsage(T.DynamicDrawUsage);
   dust.count=0; dust.receiveShadow=true; dust.frustumCulled=false;
   scene.add(dust);
