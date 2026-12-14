@@ -162,7 +162,7 @@ export function skyAt(date) {
   const gain = Math.min(2800,1/Math.max(.00001,sunlight+earthlight+refracted)**.85);
   const starVisibility = visibilityForGain(gain);
   const eagleState=eagleHistoryAt(+date);
-  return {bodies, eaglePresent:eagleState.descentPresent, eagleState, solarFraction, sunlight, earthlight, refracted, gain, starVisibility,
+  return {utcMs:+date, bodies, eaglePresent:eagleState.descentPresent, eagleState, solarFraction, sunlight, earthlight, refracted, gain, starVisibility,
     basis:[[1,0,0],[0,1,0],[0,0,1]].map(frame.project)};
 }
 

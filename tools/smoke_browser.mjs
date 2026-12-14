@@ -696,6 +696,7 @@ async function checkSite() {
   assert.equal(await run("document.querySelector('#space').dataset.surfaceDetail"),'illustrative-relief-and-fine-clasts');
   assert.equal(Number(await run("document.querySelector('#space').dataset.surfaceClastCapacity")),21546);
   assert(Number(await run("document.querySelector('#space').dataset.surfaceClastTriangles"))<600000);
+  assert(await run("'footprintsVisible' in document.querySelector('#space').dataset"),'the mapped routes loaded for the boot prints');
   const label = () => run("document.querySelector('[data-site=eagle] span').textContent");
   const geometry = () => run("document.querySelector('#space').dataset.eagleGeometry");
   assert.equal(await label(), 'Future Eagle landing site');
