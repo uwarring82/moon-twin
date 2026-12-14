@@ -10,6 +10,7 @@ import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief
 import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
 import {foilAppearance,crinkleNormals,makeFoilEnvironment} from './foil.mjs';
 import {panelAppearance,panelTextures,panelTone} from './panels.mjs';
+import {craterletGLSL} from './craterlets.mjs';
 import {drapeAppearance,eagleDrapes,drapeVertices} from './drapes.mjs';
 import * as T from './vendor/three.module.min.js';
 
@@ -75,6 +76,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform vec4 printSet;
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
+      ${craterletGLSL}
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       // The north-up image is flipped on upload. North is negative scene Z.
       vec2 uv = vec2(siteXZ.x, -siteXZ.y) / (2. * surveyHalf) + .5;
@@ -97,6 +99,7 @@ function makeSurface(terrain, ortho, regional, soil) {
         compacted=max(compacted,member*(1.-smoothstep(.95,1.2,r)));
       }
       mesoRelief*=mix(1.,${printSmoothing.retained},compacted);
+      mesoRelief.yz+=craterletsAt(siteXZ,surfacePixelM).yz;
       float surfaceDetailWeight=1.-smoothstep(${appearance.detailFadeStartMPerPixel},${appearance.detailFadeEndMPerPixel},surfacePixelM);
       float aggregateWeight=1.-smoothstep(${appearance.aggregateFadeStartMPerPixel},${appearance.aggregateFadeEndMPerPixel},surfacePixelM);
       float broad = texture2D(soil, siteXZ / ${appearance.broadPeriodM}).r;
