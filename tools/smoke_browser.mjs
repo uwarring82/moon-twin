@@ -284,7 +284,7 @@ async function checkEvidenceMenu(name) {
   assert(await run("document.querySelector('#scene-evidence a[href=\"knowledge/index.html\"]')?.checkVisibility()"),
     name+' evidence menu exposes the shared claim index');
   assert(await run(`(() => {
-    const sheet=document.querySelector('.evidence-sheet'), rect=sheet.getBoundingClientRect();
+    const sheet=document.querySelector('#scene-evidence .evidence-sheet'), rect=sheet.getBoundingClientRect();
     const summary=document.querySelector('#scene-evidence > summary');
     return rect.width>0 && rect.left>=0 && rect.right<=innerWidth && rect.top>=0 && rect.bottom<=innerHeight
       && getComputedStyle(summary).outlineStyle!=='none'
