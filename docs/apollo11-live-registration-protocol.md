@@ -198,3 +198,9 @@ Findings:
 4. The Reseau scale was not measured; the pixel focal length is an assumption, and the +-10% runs (in the JSON) are a sensitivity, not a calibration.
 
 Open for UW (via NumberOne): name the four corners and their order in the crops, or close 5946 as not tested; then mid-edge marks, the freeze question and UW's freeze approval. Sections 12 and 14 are unchanged in wording; this section is the run record.
+
+## 18. UW's answer on the corner identity (card 20261215-195225-2b62, answered 2026-12-15T20:34:23+01:00, y1 "yes, as labelled")
+
+UW accepted the labelled crop (sha256 `1859676dae829192f7c887471ec4f436bdebd304a7b17aa5f13292f3419ebb78`): C1 = F-xm_zm, C5 = F-xp_zm, C4 = F-xp_zp, C2 = F-xm_zp, C3 unused. Sections 16 and 17 stand with that assignment: fit rms 3.8 and 4.1 px for the two planar poses, cost ratio 1.1 so both are headlined, plane 71 to 81 degrees from the view direction (weakly conditioned, scale not measured). The assignment is UW's look, not a result of the fit cost.
+
+Next step as UW's option says: mid-edge marks. Lead's note before making them (no marks made yet): a mid-edge point lies on an edge with no landmark of its own, so a repeat mark there only repeats where the reader puts a point along the line between two corner marks; the 5 px repeatability test of section 12 item 4 cannot tell a visible feature from a geometric midpoint. A score set made this way would test little beyond the corner marks themselves. To be decided with NumberOne and UW: make the mid-edge marks anyway and label the result as a derived-point consistency check, or close B009 on 5946 as "not tested" under section 12 item 9. Nothing is frozen and the holdout is not spent.
