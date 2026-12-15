@@ -90,3 +90,11 @@ No source calls any frame a rescan or duplicate of another. Updated candidate se
 11. **Report-only.** Per decision D, B009 has no tolerance; a later threshold is frozen before fresh holdout evidence is evaluated.
 12. **Holdout spent.** Separate eligibility review from access to predictions or residuals; log aborts; a reused holdout is not fresh under a new case ID.
 13. **Freeze boundary.** A, C and D are decided but not frozen; frame selection and feature picking are separate steps; pin scans, transforms, model dependencies and evaluation code.
+
+## 8. Decision B progress (UW, card c2d5, 2026-12-15 09:54)
+
+UW chose **AS11-40-5946 as the holdout candidate** and asked for the 5948 caption conflict to be resolved read-only.
+
+**5948 resolved (read-only, 2026-12-15).** It is a difference in caption scope, not a contradiction. The NASA image library description (<https://images-api.nasa.gov/search?nasa_id=as11-40-5948>, title "Astronaut Edwin Aldrin after deployment of EASEP on surface of moon") says "beyond it is the Laser Ranging Retro-Reflector (LR-3)" and matches the repository record (`data/originals/apollo11-photos.json`, 5948 entry). The ALSJ caption is a shorter commentary text that does not mention the reflector. Both are consistent with the reflector being in frame; neither says how large it appears. 5948 stays a second holdout candidate, subject to the eligibility rules in section 7. The NASA library caption for 5946 has not been read yet (only the ALSJ one).
+
+**Native-scan fetch (proposal only, needs its own go).** Source pattern as for 5952: `https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG` and `...-5948.JPG`, with the JSC catalog page as the provenance record. Steps: download each file once to a new empty directory, no overwrite; record bytes, sha256 and pixel size; write a manifest like `benchmarks/fixtures/apollo11-photographs/v1/manifest.json` in a new `v2` folder; compare the pixel size and orientation with 5952 (4400 x 4600); no crop, resize or recompression. No picks and no fit follow in the same step. The NASA library also offers an `~orig.jpg`, a different derivative; the manifest must say which one is used.
