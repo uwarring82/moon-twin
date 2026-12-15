@@ -41,3 +41,12 @@ I6a Earth light-time only; I6b Earth stellar aberration only; I6c both (the only
 
 - NumberOne's check of the query drafts (read-only network call from this Mac; UW's standing rule for new Horizons queries is a card).
 - A Codex build for I6 (prompt sha256 and bundle path to NumberOne for lint first).
+
+## Declaration I6e (text only, drafted 2026-12-15, not built, no Codex call)
+
+Status: **inference-driven proposal**, declared before any run. Built only if the Horizons probe (go card 20261215-174816-a71a, Q1/Q2) makes the Sun validation pass or explains the 0.73 arcsec gap (increment 3: [results](results/2026-12-15-contact-bias-increment3.md), `6a7a784`).
+
+- **I6e1**: the explicit routine applied to the Sun and the Earth as in I6d2, but with the aberration velocity taken at the geocentre (Earth's velocity) instead of the lunar observer's (Earth plus Moon). Everything else identical to I6d.
+- **Validation I6ev (declared first)**: with the geocentric velocity the explicit Sun must agree with the production Sun within 0.5 arcsec; if not, I6e1 is not interpretable and nothing is read from it.
+- **Hypothesis (inference, not a result)**: the 0.73 arcsec gap is the observer-versus-geocentre velocity difference (up to about 1 km/s, roughly 3 arcsec at most, projected into the Sun direction). The Horizons Q1/Q2 vectors give the reference-side correction size independently.
+- **Not claimed**: that production or Horizons uses either velocity for the contact epochs; that any model change follows.
