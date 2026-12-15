@@ -18,3 +18,11 @@ Local branch `feat/boot-print-depth`, from `main` e0af357. Not pushed.
 - With the Sun below a few degrees the 16 steps are up to a few centimetres apart and can step over a rib.
   Shadow edges may shimmer when moving; that was not checked (still frames only).
 - Seen only in one local render (Chrome, macOS, Metal) and the browser smoke test.
+
+## Review follow-ups (15 December)
+A language-model review of the diff (gpt-sol, job 221ca9be) rated useful, verdict fix first. Handling:
+- Ridge sampling at low Sun: kept as a stated limit, now also in the assumptions register.
+- Close-up cost on a phone: unmeasured on a phone. A phone-sized run on an Apple M1 Pro stand-in showed no added cost, with run-to-run spread of about 2 ms.
+- Horizon rule at exactly zero Sun elevation: no change; the march and the early return both exclude a Sun at or below the horizon.
+- Constants-only test: `tools/check_footprints.mjs` checks constants. A render regression for a wall shadow, cross-tread against along-tread light and the distance fade is still to be written.
+- "From every point": reworded in the assumptions register to a 16-step approximation.
