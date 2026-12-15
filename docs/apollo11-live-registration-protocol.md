@@ -1,6 +1,6 @@
 # Apollo 11 live registration protocol (draft, WP3)
 
-Status: **draft for owner review, nothing frozen, no fit run** · 15 December 2026 · proposed case **B009**
+Status: **draft, decisions A, C, D taken, B pending a candidate list, nothing frozen, no fit run** · 15 December 2026 · proposed case **B009**
 
 This note predeclares how one Moon Twin artifact will be tested against archived Apollo photographs, before any frame is picked or any model parameter is fitted. It answers work package WP3 of the consolidated assessment of 15 December (PR #41, not merged). It is a plan, not a result. It changes no model, rendering or parameter, so the [assumptions register](assumptions.html) needs no new entry until a fit exists.
 
@@ -39,9 +39,23 @@ Each item is committed, with sha256 for every image, before the first pick is ma
 
 The photographs constrain the object position and pose only through the camera model chosen; absolute accuracy of the whole landing-site reconstruction is out of scope. Manual picks are not blind to the photograph itself. The phone or screen look of the explorer is not part of B009.
 
-## 5. Open decisions for the owner
+## 5. Owner decisions (UW, card 8be5, 2026-12-15 09:38; full id 20261215-093359-8be5)
 
-- **A** Which artifact: reflector array v2, flag, or LM footpad.
-- **B** Which frames are calibration and which holdout.
-- **C** Camera model (fitted and fixed quantities).
-- **D** Numeric tolerance or report-only.
+- **A** Artifact: the laser reflector array in construction v2.
+- **B** Frames: the lead lists candidate AS11 frames with hashes and ancestry from the retained archive; UW picks calibration and holdout. Still open until that list is reviewed.
+- **C** Camera model: per-frame pose and focal length fitted; artifact geometry and site frame fixed.
+- **D** Decision rule: report only for the first B009 run; a tolerance for a later case comes from the measured pick spread.
+
+## 6. Candidate frames for decision B (repository evidence only, 2026-12-15)
+
+Only frames the repository itself records as showing the reflector are listed. A search of NASA's full frame index has not been done.
+
+| Frame | Shows (repository record) | Native scan retained | Native sha256 | Ancestry statement | Usable as |
+|---|---|---|---|---|---|
+| AS11-40-5952 | Laser target with LM in background | yes, 4400 x 4600 | `db879b485c96b063d58ff412f14aaf776734bdaaaa76aedd5c45150df028520e` | none | B008 development evidence; calibration only, never holdout |
+| AS11-40-5948 | PSEP in foreground, reflector beyond it, flag in background | thumbnail only (sha256 `41dae5f1...f004`) | unknown | none | holdout candidate; native scan must be fetched and hashed first, reflector likely small in frame |
+| AS11-40-5942 | Reflector carried in the astronaut's hand | thumbnail only (sha256 `e566817f...03ec`) | unknown | none | not suitable: undeployed, no site geometry |
+
+AS11-40-5950 (retained, hash `2b8157aa...7566`) is recorded as the assembled seismometer, not the reflector, and the repository treats it as not proven independent of the full Moon Twin. It does not help B009 unless the reflector is visible, which the record does not say.
+
+Consequence: the repository supports one calibration frame (5952, already used) and at most one holdout (5948). With pose and focal length fitted per frame, a single holdout frame cannot test shared camera parameters. Options for UW: (1) widen the search through NASA's frame index for further deployed-reflector frames (recommended; read-only research, no fit); (2) accept 5948 as the only holdout and report B009 as a one-frame test; (3) hold out features within 5952 instead, which stays same-photograph evidence like B008.
