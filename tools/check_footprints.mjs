@@ -22,6 +22,10 @@ function offRoute(print) {
 }
 
 test('boot prints follow the mapped routes, in time order and within the moonwalk',()=>{
+  // Apollo 11 geology team: impressions about 3 to 30 mm deep (assumptions register).
+  assert(footprintAppearance.walkDepth>=.003&&footprintAppearance.walkDepth<=.03);
+  assert(footprintAppearance.ribRelief<footprintAppearance.walkDepth,'ribs stay below the ground');
+  assert(footprintAppearance.shadowAmbient<footprintAppearance.ambient,'a cast shadow is darker than open ground');
   assert.equal(boot.length,footprintAppearance.length);
   assert.equal(boot.ribs,footprintAppearance.ribs);
   const walked=list.filter(p=>!p.trampled),extra=list.filter(p=>p.trampled);
