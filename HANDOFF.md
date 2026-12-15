@@ -4,6 +4,17 @@
 
 [Public visitor site](https://uwarring82.github.io/moon-twin/) · [Surface explorer](https://uwarring82.github.io/moon-twin/surface.html) · [Sky atlas](https://uwarring82.github.io/moon-twin/atlas.html) · [CI and deployment](https://github.com/uwarring82/moon-twin/actions/workflows/publish.yml)
 
+## Strategic guidance · 15 December 2026
+
+Start planning with the [three-axis roadmap](docs/roadmap.md): transfer the Apollo 11
+playbook to international missions, develop observation-based environmental prediction,
+and interface with technical/cultural neighbors. It maps the seven proposed work
+packages to existing issues #1, #11, #13 and #14. Its early second-mission transfer test
+updates the sequencing proposed in the [dated consolidated review](docs/reviews/2026-12-15-consolidated-assessment.md);
+that review and earlier handoffs remain historical checkpoints. Verify current main
+and open work before proceeding; mission choice, forecasts, new services and neighbor
+repository boundaries require the roadmap's evidence and decisions.
+
 ## Detailed lunar soil
 
 The [soil-detail handoff](docs/handoffs/2026-12-13-soil-detail.md) records
