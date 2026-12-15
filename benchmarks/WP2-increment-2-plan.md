@@ -31,7 +31,11 @@ Same endpoint and site as the existing fixture (`https://ssd.jpl.nasa.gov/api/ho
 - **Q2**: as Q1 with `VEC_CORR=LT+S` (light-time and stellar aberration). With Q1 it gives the reference-side size of the correction directly, an independent check of I6.
 - **Q3**: orientation of the Moon frame at the same epochs (Horizons does not return a rotation matrix for the Moon in the observer table; whether a suitable table exists in the API must be checked in the documentation before any query). If none, I8 stays unplanned.
 
-Parameter names above are from memory of the Horizons API documentation (*inferred*); they must be checked against the documentation, and the first call is one epoch, before the batch.
+Horizons documentation check (read 2026-12-15 of <https://ssd-api.jpl.nasa.gov/doc/horizons.html>, v1.3, by a helper): confirmed there are `VEC_CORR` NONE, LT and LT+S (geometric, light-time, light-time plus stellar aberration), `VEC_TABLE` 1 to 6, `OUT_UNITS` KM-S, `REF_SYSTEM` ICRF, and `TLIST` with single-quoted values and `TLIST_TYPE` CAL. **Not stated on that page:** the `coord@301` centre form for vector tables, what `APPARENT=AIRLESS` includes (the page says it toggles refraction only; the R.A. column is described as compensated for down-leg light-time delay aberration), and any Moon body-fixed orientation output. So Q3 has no known route and I8 stays unplanned; the first Q1 call is one epoch, to see whether `coord@301` is accepted.
+
+## Declared set for the first build (I6, offline)
+
+I6a Earth light-time only; I6b Earth stellar aberration only; I6c both (the only combination, declared in advance as the reference's treatment); I6v validation of the explicit routine on the Sun against the production Sun direction (not a contact experiment; more than 0.5 arcsec disagreement marks I6a to I6c not interpretable). The vendored astronomy build exports no barycentric states (only GeoMoon, GeoVector, RotationAxis and a few others), so the routine is Sun-centred with first-order aberration and neglects the Sun-barycentre offset (about 13 m/s) and the site's rotation speed (4.6 m/s). Prompt: `/Users/uwarring/dev/jobs/2026-12-15-moon-twin/codex-wp2-inc2/prompt.md`.
 
 ## Open before anything runs
 
