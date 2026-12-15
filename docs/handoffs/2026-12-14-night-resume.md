@@ -6,13 +6,14 @@ Claude Sonnet 5.5 session `moon-twin-lead-1214e`. This follows [the earlier resu
 
 **Start here.** PR #39 is merged and verified on the live site: 539 of 540 files identical (the one missing file is a hidden tool setting that is not served), and the browser smoke test passed. That checks deployment, not how the changes look.
 
-Three local branches wait for the owner's approval to push. No code in one depends on another:
+Update 15 December, 08:05: the phone frame-time branch (`feat/phone-frame-time`) was merged as PR #40 and the before-and-after chapter (`docs/before-after-1214`) as PR #42. Both were checked in CI and reviewed by a language-model helper before the owner approved the merge. This note is the third of the night's documentation branches; the fourth, `feat/boot-print-depth`, was still local when this was written.
 
-1. `docs/resume-1214d`: the two resume notes.
-2. `feat/phone-frame-time` (`dc4156e`): cheaper boot-print shading (four rendered test frames are pixel-identical to main), and `tools/measure_frame_time.mjs`. Its handoff is `2026-12-14-phone-frame-time.md`.
-3. `docs/before-after-1214` (`aa13980`): the three Apollo viewpoints before and after the surface passes. Its handoff is `2026-12-15-before-after.md`.
+What the merged branches contain:
 
-All three regenerate the metadata files and conflict there with each other. After the first is merged, merge main into the next, rerun `tools/build_knowledge.py` and `tools/build_metadata.py`, and run the checks before offering it.
+1. `feat/phone-frame-time` (PR #40): cheaper boot-print shading (four rendered test frames are pixel-identical to main), and `tools/measure_frame_time.mjs`. Its handoff is `2026-12-14-phone-frame-time.md`.
+2. `docs/before-after-1214` (PR #42): the three Apollo viewpoints before and after the surface passes. Its handoff is `2026-12-15-before-after.md`.
+
+Branches that regenerate the metadata files conflict there with each other. Merge main into the next branch, rerun `tools/build_knowledge.py` and `tools/build_metadata.py`, and run the checks before offering it.
 
 **Not measured or judged**
 
