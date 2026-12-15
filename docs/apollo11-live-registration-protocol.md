@@ -59,3 +59,18 @@ Only frames the repository itself records as showing the reflector are listed. A
 AS11-40-5950 (retained, hash `2b8157aa...7566`) is recorded as the assembled seismometer, not the reflector, and the repository treats it as not proven independent of the full Moon Twin. It does not help B009 unless the reflector is visible, which the record does not say.
 
 Consequence: the repository supports one calibration frame (5952, already used) and at most one holdout (5948). With pose and focal length fitted per frame, a single holdout frame cannot test shared camera parameters. Options for UW: (1) widen the search through NASA's frame index for further deployed-reflector frames (recommended; read-only research, no fit); (2) accept 5948 as the only holdout and report B009 as a one-frame test; (3) hold out features within 5952 instead, which stays same-photograph evidence like B008.
+
+### Frame-index search result (read-only, 2026-12-15 ~10:00; no scan downloaded)
+
+Source: Apollo Lunar Surface Journal image library, <https://apollojournals.org/alsj/a11/images11.html>, captions read verbatim by a helper for 5945 to 5948 and paraphrased for the others (paraphrases need a re-check before use). The JSC Gateway page for 5952 has an empty caption; NASA image-detail pages for 5947 to 5952 returned 404.
+
+| Frame | ALSJ caption says | Status of the reflector |
+|---|---|---|
+| AS11-40-5945 | "Buzz has put the LRRR down on the surface and has turned to his left to find a spot for the seismometer." | set on the surface, alignment and levelling not stated |
+| AS11-40-5946 | "The Gold camera is to the right of Buzz and the LRRR is to the left of him with the TV camera beyond." | on the surface, in the background; **new candidate** |
+| AS11-40-5947 | release pins, discarded hardware; no LRRR | not stated |
+| AS11-40-5948 | "Buzz has now deployed both the east and west solar panels on the seismometer."; no LRRR | **conflicts with the repository record** above, which quotes the NASA library caption for 5948 as naming the reflector; unresolved |
+| AS11-40-5952 | post-deployment documentation photo of the LRRR | deployed (B008 frame) |
+| AS11-45-6713 | boulder anaglyph; refers to 5952 | reflector not stated in frame |
+
+No source calls any frame a rescan or duplicate of another. Updated candidate set: **5946** (new, ALSJ), **5948** (caption conflict, to be resolved by reading both NASA caption sources), and 5952 (calibration only). Native scans for 5946 and 5948 must be fetched and hashed before any pick, which needs a separate go.
