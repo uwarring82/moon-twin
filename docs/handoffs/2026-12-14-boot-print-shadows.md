@@ -24,5 +24,5 @@ A language-model review of the diff (gpt-sol, job 221ca9be) rated useful, verdic
 - Ridge sampling at low Sun: kept as a stated limit, now also in the assumptions register.
 - Close-up cost on a phone: unmeasured on a phone. A phone-sized run on an Apple M1 Pro stand-in showed no added cost, with run-to-run spread of about 2 ms.
 - Horizon rule at exactly zero Sun elevation: no change; the march and the early return both exclude a Sun at or below the horizon.
-- Constants-only test: `tools/check_footprints.mjs` checks constants. A render regression for a wall shadow, cross-tread against along-tread light and the distance fade is still to be written.
+- Constants-only test: `tools/check_footprints.mjs` checks constants. The render regression (wall shadow, cross- against along-tread light, distance fade) is `tools/footprint_render_checks.mjs`, run by the browser smoke test; added 15 December on a separate branch (Codex build moon-1215b-shadowtest, WebUI review 41e59347). It fails when the march or the fade is removed.
 - "From every point": reworded in the assumptions register to a 16-step approximation.
