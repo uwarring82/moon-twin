@@ -91,6 +91,18 @@
       "sha256": "196d8481d10ba5564e7b90a2083eb12a143c893e9c55c7d38f2063b7278c0c87"
     },
     {
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+      "sha256": "83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG",
+      "sha256": "ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca"
+    },
+    {
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG",
+      "sha256": "677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef"
+    },
+    {
       "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
       "sha256": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d"
     },
@@ -2788,6 +2800,163 @@
       "metadata_gaps": {
         "coordinate_frame": "Source document; no image-plane or lunar coordinate frame assigned.",
         "observation_time": "Historical frame index, not a single exposure. Publication and source locators are retained in the manifest.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+      "sha256": "83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f",
+      "size_bytes": 3370,
+      "media_type": "application/json",
+      "source_ids": [
+        "a11-jsc-image-terms",
+        "url-14db8c76aaf31bf47b6f",
+        "url-9bb973b4788f3c8bdd0a",
+        "url-c5819e067bf6e325e1aa",
+        "url-fbf9864078e0a3693abf"
+      ],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG",
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG",
+      "sha256": "ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca",
+      "size_bytes": 2261938,
+      "media_type": "image/jpeg",
+      "source_ids": [
+        "url-9bb973b4788f3c8bdd0a",
+        "url-c5819e067bf6e325e1aa"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+          "pointer": "/images/0",
+          "record": {
+            "id": "AS11-40-5946",
+            "path": "raw/AS11-40-5946.JPG",
+            "sha256": "ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca",
+            "bytes": 2261938,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40",
+            "derivative": "JSC Gateway ISD highres JPEG (the same derivative class as v1 AS11-40-5952); not the NASA image library ~orig.jpg",
+            "retrieved_on": "2026-12-15",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:11:30 GMT",
+              "etag": "\"05d73f7a1cc41:0\""
+            },
+            "benchmark_role": "holdout candidate (UW, card c2d5, 2026-12-15 09:54); eligibility not yet verified",
+            "annotations": null
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "fixture_id": "apollo11-photographs-v2",
+            "pixel_coordinates": {
+              "origin": "centre of the upper-left decoded pixel",
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "pixel",
+              "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation"
+            }
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG",
+      "path": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG",
+      "sha256": "677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef",
+      "size_bytes": 2249345,
+      "media_type": "image/jpeg",
+      "source_ids": [
+        "url-14db8c76aaf31bf47b6f",
+        "url-fbf9864078e0a3693abf"
+      ],
+      "native_metadata": [
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+          "pointer": "/images/1",
+          "record": {
+            "id": "AS11-40-5948",
+            "path": "raw/AS11-40-5948.JPG",
+            "sha256": "677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef",
+            "bytes": 2249345,
+            "media_type": "image/jpeg",
+            "width_px": 4400,
+            "height_px": 4600,
+            "color_mode": "RGB",
+            "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG",
+            "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40",
+            "derivative": "JSC Gateway ISD highres JPEG (the same derivative class as v1 AS11-40-5952); not the NASA image library ~orig.jpg",
+            "retrieved_on": "2026-12-15",
+            "source_http_headers": {
+              "content_type": "image/jpeg",
+              "last_modified": "Tue, 06 Apr 2004 19:11:54 GMT",
+              "etag": "\"079c15b1cc41:0\""
+            },
+            "benchmark_role": "second holdout candidate; eligibility not yet verified",
+            "annotations": null
+          }
+        },
+        {
+          "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+          "pointer": "/",
+          "record": {
+            "schema_version": "1.0.0",
+            "fixture_id": "apollo11-photographs-v2",
+            "pixel_coordinates": {
+              "origin": "centre of the upper-left decoded pixel",
+              "x_positive": "right",
+              "y_positive": "down",
+              "unit": "pixel",
+              "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation"
+            }
+          }
+        }
+      ],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
       }
     },

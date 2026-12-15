@@ -138,6 +138,15 @@
           "@id": "benchmarks/fixtures/apollo11-photographs/v1/raw/NASA-TM-X-64350.pdf"
         },
         {
+          "@id": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json"
+        },
+        {
+          "@id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG"
+        },
+        {
+          "@id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG"
+        },
+        {
           "@id": "benchmarks/fixtures/horizons/v1/acquisition-script.py"
         },
         {
@@ -433,6 +442,9 @@
         },
         {
           "@id": "docs/apollo11-equipment.md"
+        },
+        {
+          "@id": "docs/apollo11-live-registration-protocol.md"
         },
         {
           "@id": "docs/apollo11-lrrr-construction-v2.md"
@@ -2213,6 +2225,9 @@
           "@id": "https://uwarring82.github.io/moon-twin/data/environment/schemas/observation-manifest.schema.json"
         },
         {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40"
+        },
+        {
           "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27"
         },
         {
@@ -2768,6 +2783,9 @@
           "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5943"
         },
         {
+          "@id": "https://images-api.nasa.gov/search?nasa_id=as11-40-5948"
+        },
+        {
           "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5865"
         },
         {
@@ -3081,6 +3099,9 @@
         },
         {
           "@id": "https://doi.org/10.1134/S1063773712050015"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40"
         },
         {
           "@id": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4"
@@ -3411,6 +3432,9 @@
         },
         {
           "@id": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG"
         },
         {
           "@id": "https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-21T18:00:00Z&feature=tv-camera"
@@ -3792,6 +3816,12 @@
         },
         {
           "@id": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_OR_SSC¶meters=Time%2CXYZ_GSE&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json"
+        },
+        {
+          "@id": "https://apollojournals.org/alsj/a11/images11.html"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG"
         },
         {
           "@id": "https://github.com/uwarring82/moon-twin/commit/cdb27c1e306052b4b72067045f195a36a8aeb985"
@@ -4582,6 +4612,72 @@
       "license": {
         "@id": "https://ntrs.nasa.gov/citations/19700025193"
       }
+    },
+    {
+      "@id": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+      "@type": [
+        "File",
+        "Dataset"
+      ],
+      "name": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
+      "encodingFormat": "application/json",
+      "contentSize": "3370",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/FAQ/default.htm"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40"
+        }
+      ]
+    },
+    {
+      "@id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG",
+      "@type": "File",
+      "name": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5946.JPG",
+      "encodingFormat": "image/jpeg",
+      "contentSize": "2261938",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40"
+        }
+      ]
+    },
+    {
+      "@id": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG",
+      "@type": "File",
+      "name": "benchmarks/fixtures/apollo11-photographs/v2/raw/AS11-40-5948.JPG",
+      "encodingFormat": "image/jpeg",
+      "contentSize": "2249345",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef"
+      },
+      "isBasedOn": [
+        {
+          "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG"
+        },
+        {
+          "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40"
+        }
+      ]
     },
     {
       "@id": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
@@ -6169,9 +6265,9 @@
       "@type": "File",
       "name": "data/metadata/inventory.json",
       "encodingFormat": "application/json",
-      "contentSize": "845813",
+      "contentSize": "854010",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-cf6f1974bfad844a33158d3209a0c6c9a478a3fb63e9185a0608212e4bce3147"
+        "@id": "#sha256-ee59213b5aca445fa1b368c149892ba01cc93718f43ebd9040bbf2a40fd9a057"
       }
     },
     {
@@ -6189,9 +6285,9 @@
       "@type": "File",
       "name": "data/metadata/sources.json",
       "encodingFormat": "application/json",
-      "contentSize": "1271507",
+      "contentSize": "1279957",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-4a4c2570c1e904e86720f5f23205bbd777109b95b19a4a2a8b2e2b01adb6a261"
+        "@id": "#sha256-0c1d0052fd17e14134fe42a2f88869b9fd3fae8ea0408f2e82b75b3e226037a0"
       }
     },
     {
@@ -8604,6 +8700,16 @@
       "contentSize": "8843",
       "http://spdx.org/rdf/terms#checksum": {
         "@id": "#sha256-6d17c5b86afa8c8535954399315dc2b6aea3c3f38850c21a91baf7c68db688d2"
+      }
+    },
+    {
+      "@id": "docs/apollo11-live-registration-protocol.md",
+      "@type": "File",
+      "name": "docs/apollo11-live-registration-protocol.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "12742",
+      "http://spdx.org/rdf/terms#checksum": {
+        "@id": "#sha256-15bc4d2614538377630ad0f9e221ad62284a7e2edb812006bbf8cdcfde64ed2d"
       }
     },
     {
@@ -17075,6 +17181,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4"
     },
     {
+      "@id": "#sha256-0c1d0052fd17e14134fe42a2f88869b9fd3fae8ea0408f2e82b75b3e226037a0",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "0c1d0052fd17e14134fe42a2f88869b9fd3fae8ea0408f2e82b75b3e226037a0"
+    },
+    {
       "@id": "#sha256-0c9287063217c85b16e52dca2933ec9fb333c081c37f0636641559bd21baee10",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -17193,6 +17307,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "14452a0ba6e4e537025068be402890a7d43d0f8405921180f04e7727ed3913e5"
+    },
+    {
+      "@id": "#sha256-15bc4d2614538377630ad0f9e221ad62284a7e2edb812006bbf8cdcfde64ed2d",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "15bc4d2614538377630ad0f9e221ad62284a7e2edb812006bbf8cdcfde64ed2d"
     },
     {
       "@id": "#sha256-15f84398f6807d3f98a31a5682573842990cd8602bb42b0b71d3011459f818ad",
@@ -17987,14 +18109,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "49efb39a696ec436f30d099c05938f32d0902857186c774ed64e08971e9ccab5"
     },
     {
-      "@id": "#sha256-4a4c2570c1e904e86720f5f23205bbd777109b95b19a4a2a8b2e2b01adb6a261",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "4a4c2570c1e904e86720f5f23205bbd777109b95b19a4a2a8b2e2b01adb6a261"
-    },
-    {
       "@id": "#sha256-4b71cb8ca066fa6c8ad61a49b146c094f590dfc84bfa0e49c8867b93e2cc766c",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -18531,6 +18645,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "674486ea073093299f8edd30c4994c180dca523cf961d8b02feb8a08683c53ea"
     },
     {
+      "@id": "#sha256-677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef"
+    },
+    {
       "@id": "#sha256-677864b03323ad4cf7f0ab0cba44ae17c6e587b948f842b53ce0b1361102fdf1",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -19017,6 +19139,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "82f08319e519844eb80a9e08136bd05f6a13cde11e34fc521c892d909bcdb580"
+    },
+    {
+      "@id": "#sha256-83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f"
     },
     {
       "@id": "#sha256-834dccb3271b692b676d6dc1d2d625c943533cc098558528cd29353e341e4f3b",
@@ -20195,6 +20325,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "c986cbcc54904b8ce50bc77cc729141c2b386fce918434c50fdc1c06c2b1b762"
     },
     {
+      "@id": "#sha256-ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca"
+    },
+    {
       "@id": "#sha256-caa18a3a8b4848a1b0636221cdd62bcb29a8b671a444cce23a204b035a2cc2b0",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -20281,14 +20419,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "cf377ae2f775e6ceab8d664031c3c6db7cc689259f92051d56fb1802985be640"
-    },
-    {
-      "@id": "#sha256-cf6f1974bfad844a33158d3209a0c6c9a478a3fb63e9185a0608212e4bce3147",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "cf6f1974bfad844a33158d3209a0c6c9a478a3fb63e9185a0608212e4bce3147"
     },
     {
       "@id": "#sha256-cf80e81b2cfca330e006134388c4badca7f55b1dc018da39fc86eff051267e75",
@@ -20817,6 +20947,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "ee194751a6ede7fc1cea8386d4cd8e73823858fc4af0e50d5343155f7b8d3986"
+    },
+    {
+      "@id": "#sha256-ee59213b5aca445fa1b368c149892ba01cc93718f43ebd9040bbf2a40fd9a057",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "ee59213b5aca445fa1b368c149892ba01cc93718f43ebd9040bbf2a40fd9a057"
     },
     {
       "@id": "#sha256-eea80faad59e05665a821b272014206bff4e38f4ae1e35aee4da7271def857b7",
@@ -22288,6 +22426,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40",
+      "@type": "CreativeWork",
+      "name": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40",
+      "identifier": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
       "@type": "CreativeWork",
       "name": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
@@ -23583,6 +23728,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://images-api.nasa.gov/search?nasa_id=as11-40-5948",
+      "@type": "CreativeWork",
+      "name": "https://images-api.nasa.gov/search?nasa_id=as11-40-5948",
+      "identifier": "https://images-api.nasa.gov/search?nasa_id=as11-40-5948",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5865",
       "@type": "CreativeWork",
       "name": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5865",
@@ -24308,6 +24460,13 @@
       "@type": "CreativeWork",
       "name": "https://doi.org/10.1134/S1063773712050015",
       "identifier": "10.1134/S1063773712050015",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40",
+      "@type": "CreativeWork",
+      "name": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40",
+      "identifier": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
@@ -25078,6 +25237,13 @@
       "@type": "CreativeWork",
       "name": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
       "identifier": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG",
+      "@type": "CreativeWork",
+      "name": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG",
+      "identifier": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
@@ -25967,6 +26133,20 @@
       "@type": "CreativeWork",
       "name": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_OR_SSC¶meters=Time%2CXYZ_GSE&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
       "identifier": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=THB_OR_SSC¶meters=Time%2CXYZ_GSE&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://apollojournals.org/alsj/a11/images11.html",
+      "@type": "CreativeWork",
+      "name": "https://apollojournals.org/alsj/a11/images11.html",
+      "identifier": "https://apollojournals.org/alsj/a11/images11.html",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
+      "@id": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG",
+      "@type": "CreativeWork",
+      "name": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG",
+      "identifier": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
