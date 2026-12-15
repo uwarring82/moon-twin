@@ -10,7 +10,7 @@ Status: **plan only; no code, no query, nothing run.** Follows the frozen [conta
 | Observer | Sphere radius 1737.4 km, height 0, point 23.47314 E, 0.67416 N, rotated with the frame above | `coord@301`, radii 1737.4 km (same sphere), height 0 |
 | Sun direction | `GeoVector('Sun', t, true)`: light-time and aberration applied, seen from the geocentre, not from the observer | `APPARENT=AIRLESS`: apparent place from the site |
 | Earth direction | Geocentre minus observer, geometric: no light-time (about 1.28 s), no aberration | `APPARENT=AIRLESS` |
-| Radii | Earth 6378.137 km class (I2 tested 6371.0), Sun 696000/696340 tested | Sun 695700 km in the header (check against the model value in the first run) |
+| Radii | Earth 6378.137 km (I2 tested 6371.0), Sun 695700 km (I3 tested 696000 and 696340) | Sun 695700 km in the header, equal to the model value |
 
 The model therefore applies light-time and aberration to the Sun and not to Earth, while the reference applies the apparent-place treatment to both. This asymmetry is **inferred** from reading the code and the query; it is a hypothesis for the first increment, not a result. Order of magnitude (*inferred*, to be checked, not claimed): relative Earth-Moon motion of about 1 km/s over 1.28 s is about 1.3 km, about 0.7 arcsec, and the Earth-Sun separation changes at about 0.5 arcsec/s, so the effect is of the order of seconds, comparable to the 2.6 s common offset. Whether it is smaller or larger, and its sign, is exactly what the experiment measures.
 
