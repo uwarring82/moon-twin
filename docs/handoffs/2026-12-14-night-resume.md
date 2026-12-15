@@ -6,7 +6,7 @@ Claude Sonnet 5.5 session `moon-twin-lead-1214e`. This follows [the earlier resu
 
 **Start here.** PR #39 is merged and verified on the live site: 539 of 540 files identical (the one missing file is a hidden tool setting that is not served), and the browser smoke test passed. That checks deployment, not how the changes look.
 
-Update 15 December, 08:05: the phone frame-time branch (`feat/phone-frame-time`) was merged as PR #40 and the before-and-after chapter (`docs/before-after-1214`) as PR #42. Both were checked in CI and reviewed by a language-model helper before the owner approved the merge. This note is the third of the night's documentation branches; the fourth, `feat/boot-print-depth`, was still local when this was written.
+Update 15 December, 08:05: the phone frame-time branch (`feat/phone-frame-time`) was merged as PR #40 and the before-and-after chapter (`docs/before-after-1214`) as PR #42. Both were checked in CI and reviewed by a language-model helper before the owner approved the merge. The branch `feat/boot-print-depth` was still local at 08:05 on 15 December and is not covered here.
 
 What the merged branches contain:
 
@@ -17,7 +17,7 @@ Branches that regenerate the metadata files conflict there with each other. Merg
 
 **Not measured or judged**
 
-- No phone or modest computer was measured. A phone-sized stand-in run on an Apple M1 Pro took 9.7-11.0 ms per frame, above the 8 ms budget set for it.
+- No phone or modest computer was measured. A phone-sized stand-in run on an Apple M1 Pro took 9.7-11.0 ms per frame, above the 8 ms budget set for it. This is a proxy result, not phone performance. The four rendered test frames were compared pixel for pixel against the code before PR #40, so the shader change alters no pixel in those frames.
 - The owner has not judged the look against the photographs.
 
 **Next**
