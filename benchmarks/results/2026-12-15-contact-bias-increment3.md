@@ -16,3 +16,9 @@ Sun shift against production 0.732 arcsec at the probe epoch (declared limit 0.5
 - The Sun check still fails: the explicit routine differs from the production Sun by 0.73 arcsec (same as increment 2), so the absolute sizes above are limited by that gap. The reading above is about relative size only.
 - Inference, not claimed: the 0.73 arcsec gap is probably the difference between the lunar-observer and geocentric velocity in the aberration (the explicit routine uses the observer's velocity). An I6e with a geocentric velocity for the Sun would test it; not declared yet.
 - Not a result about the physical cause; no change to the model follows. Scope: one event, one site, related models share ephemeris ancestry.
+
+## Horizons probe Q1/Q2 (UW card a71a run 2026-12-15 17:57, exit 0; one epoch 2025-03-14T06:58:51Z; files with SHA256SUMS in jobs/2026-12-15-moon-twin/horizons-probe/, read-only vectors CENTER=coord@301, REF_SYSTEM=ICRF)
+- coord@301 is accepted for VECTORS tables.
+- Reference side, LT+S against geometric at the lunar site: Earth direction moves 0.674 arcsec (explicit routine I6c: 0.677); Sun moves 21.27 arcsec; Earth-Sun separation changes by -3.7 arcsec.
+- Production Sun correction (geocentric, GeoVector true against false, same epoch): 20.60 arcsec. Horizons is 0.67 arcsec larger.
+- Inference (one epoch): the 0.73 arcsec validation gap is the observer-versus-geocentre velocity (Earth plus Moon, about 1 km/s) in the Sun's aberration; Horizons uses the observer's, production the geocentre's. The explicit routine of I6d is the Horizons-like treatment, and I6d2 moves the contacts only about 0.12 s. So the light-time and aberration treatment does not account for the 2.6 s offset; I6e is probably unnecessary. Not a physical-cause claim; four-epoch check not made.
