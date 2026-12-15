@@ -21,3 +21,11 @@ Sensitivity to Earth radius (I4): -1.15, -1.27, +1.27, +1.16 s per km for the fo
 - The clock change moves all four contacts by the same +5.380 s and flips the sign of the mean. This is the known mixed result of the earlier clock experiment; it does not identify the clock as the cause, and no offset was fitted.
 - Reference interpolation and sampling are ruled out as the source at the 0.07 s level.
 - Not tested here (need a pinned SPICE calculation or new Horizons queries, as the assessment states): frame (analytic IAU against MEAN_ME), observer position and height, light-time and aberration conventions, limb shape. The next increment keeps this frozen design and adds those, one at a time.
+
+## Limits found in review (WebUI gpt-sol job 05bef695, useful), kept open
+- I5 changes only the reference side: its "residual" columns repeat I0 by design; the information is `reference_contacts` (shift from the linear 30 s reference). This duplicate is a presentation gap in the first build, left as built and stated here.
+- Every probe reuses I0's event and search window (fixed-event sensitivity); it cannot show whether a change would alter event selection in production.
+- I1: the clock callback receives an ISO string, so epochs are truncated to milliseconds; the +5.3796 s shift against +5.3815 s in the 12 December report (2 ms) is of that order.
+- I4 uses one step per body: no convergence or linearity test, and combined radius changes are not implied.
+- Sun and Earth rows are paired by index; the fixtures are checked for equal epochs in `eclipseContacts`, but the cubic stencil is not separately checked at the ends of the table. Coarsening starts at phase zero only.
+- Rerunning I0 after the probes was not added as a test; the output is byte-identical across two runs, and the radii are restored (tested).
