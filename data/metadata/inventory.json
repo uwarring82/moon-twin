@@ -171,8 +171,16 @@
       "sha256": "f35d68888306b32397e4172ac7e7de14dfb558670e68c9cf16fb05e07d19b234"
     },
     {
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.json",
+      "sha256": "d9c6ac5022dd4702778809a3d53d8fdb8a3479ffe6f6a89da3dc2b3e80538b39"
+    },
+    {
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.md",
+      "sha256": "d40814453f9ca7623e466b19a516e384db41ddc58b86e1145e51330f06347179"
+    },
+    {
       "path": "data/asset-provenance.tsv",
-      "sha256": "27f1ffe327ae30f34550fd2c4fe41a35e09d543daf22531a5c82b4672a9b95cf"
+      "sha256": "646f579ff418dac45201119610d5521a8799b1d8b997b059bc37e631f9111fd8"
     },
     {
       "path": "data/body.json",
@@ -4200,10 +4208,54 @@
       }
     },
     {
+      "id": "benchmarks/results/2026-12-15-contact-bias-diagnostic.json",
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.json",
+      "sha256": "d9c6ac5022dd4702778809a3d53d8fdb8a3479ffe6f6a89da3dc2b3e80538b39",
+      "size_bytes": 24489,
+      "media_type": "application/json",
+      "source_ids": [],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-15-contact-bias-diagnostic.md",
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.md",
+      "sha256": "d40814453f9ca7623e466b19a516e384db41ddc58b86e1145e51330f06347179",
+      "size_bytes": 3935,
+      "media_type": "text/markdown",
+      "source_ids": [],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
+      }
+    },
+    {
       "id": "data/asset-provenance.tsv",
       "path": "data/asset-provenance.tsv",
-      "sha256": "27f1ffe327ae30f34550fd2c4fe41a35e09d543daf22531a5c82b4672a9b95cf",
-      "size_bytes": 30704,
+      "sha256": "646f579ff418dac45201119610d5521a8799b1d8b997b059bc37e631f9111fd8",
+      "size_bytes": 30806,
       "media_type": "text/tab-separated-values",
       "source_ids": [
         "nasa-apollo-lunar-module",
@@ -10660,7 +10712,7 @@
             "path": "docs/visuals/2026-12-14-frames/before-5878.webp",
             "sha256": "2d61fbc904862346c3f83bfcfe165aa344ca2c3fc06a117b510f48fd7d63acd3",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5878, repository state 2f8e279",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5878, repository state 2f8e279",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",
@@ -10701,7 +10753,7 @@
             "path": "docs/visuals/2026-12-14-frames/before-5927.webp",
             "sha256": "b351070c1c5b519661783c506ffbff3c4aee04a8bb024bfba91c983548ed2149",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5927, repository state 2f8e279",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5927, repository state 2f8e279",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",
@@ -10742,7 +10794,7 @@
             "path": "docs/visuals/2026-12-14-frames/before-5948.webp",
             "sha256": "30775d9b282638a42ceba768771bddb9a64c6af2dd366c4a487ba9ab5f3589b9",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5948, repository state 2f8e279",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5948, repository state 2f8e279",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",
@@ -10783,7 +10835,7 @@
             "path": "docs/visuals/2026-12-14-frames/render-5878.webp",
             "sha256": "af6313cc373ab182613e84203a5e2b2a59e6274d821614e794f076257f90f775",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5878",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5878",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",
@@ -10824,7 +10876,7 @@
             "path": "docs/visuals/2026-12-14-frames/render-5927.webp",
             "sha256": "33a556ea1c0133c88c2fc787538b1bead6f87482d6d93e50715b2469d0fa58be",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5927",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5927",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",
@@ -10865,7 +10917,7 @@
             "path": "docs/visuals/2026-12-14-frames/render-5948.webp",
             "sha256": "a29e15c7284f60016bc714c51434c999a70f80099d525882e85716635f9d73e9",
             "credit": "Moon Twin render",
-            "product": "Matched visitor pose for AS11-40-5948",
+            "product": "Approximate viewpoint, chosen by eye, for AS11-40-5948",
             "source": "tools/capture_visuals.mjs",
             "processing": "Captured from the production renderer and re-encoded as WebP",
             "rights": "Project image; scene asset credits as listed in this table",

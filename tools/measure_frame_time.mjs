@@ -1,6 +1,8 @@
 // Phone-sized draw-time measurement of the production renderer. A desktop GPU
 // stands in for the phone: the result compares trees and settings, it is not a
-// frame rate measured on a device.
+// frame rate measured on a device. Each frame ends with a one-pixel readPixels,
+// which forces a CPU-GPU synchronisation: the times include that stall and are
+// draw-plus-sync times, not what a phone's compositor would show.
 // Usage: node tools/measure_frame_time.mjs LOOPBACK_SITE_URL [OUTPUT_JSON]
 // Env: CHROME_BIN, MOON_CPU_THROTTLE (default 4), MOON_PIXEL_RATIO (default 3;
 // the renderer caps it at 2), MOON_FRAMES (default 90).

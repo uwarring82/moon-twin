@@ -6,4 +6,6 @@ Claude Sonnet 5.5 session `moon-twin-lead-1214e`. Branch `docs/before-after-1214
 
 Largest differences that remain, by eye: no soil clods or churned patches; soil relief looks more even than in the photographs; the boot print is shallow; the descent stage's open equipment bay and the astronauts are missing.
 
+Revision of the "current" renders (added 15 December): the capture script does not record the tree it rendered. The files were last changed in `c7fb4e9` (5927 and 5948) and `c23fb33` (5878, re-rendered after the boot-print shadows); the exact tree is not recorded, so treat these as renders of the tree at or just before those commits. The "before" renders are of `2f8e279`, as stated in `data/asset-provenance.tsv`.
+
 The owner has not judged the look.

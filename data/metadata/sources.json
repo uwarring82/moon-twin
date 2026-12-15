@@ -16,7 +16,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "c3e4743557a24a012452cc98649993f79757d6f36ccf345afab699811a87e2c6"
+      "sha256": "4ff220346ce96f138245d47ac11ad2ce1bf5d9cc008ea75cc8b36f4a2eba6c40"
     },
     {
       "path": "archive/moonshots/apollo/DOSSIER.md",
@@ -89,6 +89,14 @@
     {
       "path": "benchmarks/clock.mjs",
       "sha256": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346"
+    },
+    {
+      "path": "benchmarks/contact-bias-diagnostic.mjs",
+      "sha256": "a92fbee1916fa8bc861a5fffdaa8c684ee50c97be5500dba563a23acebf665d0"
+    },
+    {
+      "path": "benchmarks/contact-bias-diagnostic.test.mjs",
+      "sha256": "527617df0eb2ec44048ef115368027f6f747b47f30f80cc3012f190e2f6834de"
     },
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
@@ -203,12 +211,20 @@
       "sha256": "f35d68888306b32397e4172ac7e7de14dfb558670e68c9cf16fb05e07d19b234"
     },
     {
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.json",
+      "sha256": "d9c6ac5022dd4702778809a3d53d8fdb8a3479ffe6f6a89da3dc2b3e80538b39"
+    },
+    {
+      "path": "benchmarks/results/2026-12-15-contact-bias-diagnostic.md",
+      "sha256": "d40814453f9ca7623e466b19a516e384db41ddc58b86e1145e51330f06347179"
+    },
+    {
       "path": "benchmarks/run.mjs",
       "sha256": "bd88af1814677094b9a694b58672141ee11715c93ed3691fb7d16b8eb0b1ae35"
     },
     {
       "path": "data/asset-provenance.tsv",
-      "sha256": "27f1ffe327ae30f34550fd2c4fe41a35e09d543daf22531a5c82b4672a9b95cf"
+      "sha256": "646f579ff418dac45201119610d5521a8799b1d8b997b059bc37e631f9111fd8"
     },
     {
       "path": "data/body.json",
@@ -420,7 +436,7 @@
     },
     {
       "path": "docs/apollo11-live-registration-protocol.md",
-      "sha256": "9b624bc6dc5c26376ea149cb38fd8a09ad4607c16f313bf85c75a3c97a55ef97"
+      "sha256": "991551ee03602a2841b7f39ccb592b40a9099e106040faa666dcc0342e97e407"
     },
     {
       "path": "docs/apollo11-lrrr-construction-v2.md",
@@ -616,7 +632,11 @@
     },
     {
       "path": "docs/handoffs/2026-12-15-before-after.md",
-      "sha256": "db5c099cb254ecabc78b640d3f3cb98479a943208249a1253c70eefa279ce9a1"
+      "sha256": "1e306a4a604e98793930b8a638fac9ae5a3df05116dae5ca5fe054f781bfa4d2"
+    },
+    {
+      "path": "docs/handoffs/2026-12-15-diviner-pilot-feasibility.md",
+      "sha256": "9a3ea18445e0e177dd4d7866c5e554c53b54d795f003c08a5019887c1f87d18e"
     },
     {
       "path": "docs/hasselblad-reference.md",
@@ -980,7 +1000,7 @@
     },
     {
       "path": "tools/measure_frame_time.mjs",
-      "sha256": "681f21c5d5c542d6bad87a7a249e757d095de6ca68136995e4ecdfaa8b1e7e98"
+      "sha256": "6e79a2e424d0a7f641e867e80fb590a577e4befc6b7f543f269a88acc765c712"
     },
     {
       "path": "tools/narrate_tours.py",
@@ -11111,7 +11131,7 @@
         },
         {
           "path": "README.md",
-          "line": 82,
+          "line": 83,
           "url": "https://github.com/uwarring82/moon-twin/issues/11",
           "context": "repository_reference"
         },
@@ -22495,7 +22515,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 64,
+          "line": 65,
           "url": "https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon",
           "context": "repository_reference"
         },
@@ -25073,6 +25093,33 @@
       }
     },
     {
+      "id": "url-d0e12e405dd475af1868",
+      "url": "https://uwarring82.github.io/earth-phases/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "README.md",
+          "line": 64,
+          "url": "https://uwarring82.github.io/earth-phases/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-d10a666165798c34285b",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20966242/",
       "catalogue_entries": [],
@@ -26588,6 +26635,33 @@
           "line": 58,
           "url": "https://en.wikipedia.org/wiki/Apollo_1",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-e8c681f4d0907cc64b59",
+      "url": "https://github.com/uwarring82/earth-phases/tree/da661d35ed4e0879a577ecff02a6c386a1636a2c",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "README.md",
+          "line": 64,
+          "url": "https://github.com/uwarring82/earth-phases/tree/da661d35ed4e0879a577ecff02a6c386a1636a2c",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
