@@ -1,6 +1,6 @@
 # Apollo 11 live registration protocol (draft, WP3)
 
-Status: **draft, decisions A, C, D taken, B pending a candidate list, nothing frozen, no fit run** · 15 December 2026 · proposed case **B009**
+Status: **draft, decisions A, B (5946 candidate), C, D and E taken, nothing frozen, no fit run** · 15 December 2026 · proposed case **B009**
 
 This note predeclares how one Moon Twin artifact will be tested against archived Apollo photographs, before any frame is picked or any model parameter is fitted. It answers work package WP3 of the consolidated assessment of 15 December (PR #41, not merged). It is a plan, not a result. It changes no model, rendering or parameter, so the [assumptions register](assumptions.html) needs no new entry until a fit exists.
 
@@ -120,3 +120,7 @@ Consequences for B009:
 2. Neither frame can test the 10 x 10 aperture layout that B008 tested on 5952. A B009 test on these frames can only test the outline, orientation and position of the whole array, with few points. This is a change of what is tested, and it should go to UW as a question: accept an outline and pose test, or look for a frame with a resolvable aperture face.
 3. With about 6 to 10 ambiguous points on one object, a per-frame fit of pose and focal length (decision C) is poorly conditioned (section 7, item 2). Focal length should be fixed to the nominal 60 mm Biogon value for the holdout frames, or taken from the calibration frame, and this has to be frozen before any pick. Recorded as a recommendation, not a decision.
 4. Because the 5946 and 5952 views are from different directions, the calibration frame cannot supply a camera for 5946; section 7, item 1 still applies in full.
+
+## 10. Decision E, B009 scope (UW, card 2139, 2026-12-15 10:00)
+
+UW accepted an **outline-and-pose B009** on AS11-40-5946, with 5948 as second candidate, and the **focal length fixed to the nominal 60 mm** for the holdout frames. Consequences: B009 tests the outline, orientation and position of the array, not the aperture layout; the focal-length value and its source are frozen before any pick; section 7 items 1, 2 and 7 (holdout camera, identifiability, fit recipe) still have to be written out before the freeze commit. Nothing is frozen yet.
