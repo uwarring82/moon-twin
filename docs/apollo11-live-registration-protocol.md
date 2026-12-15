@@ -74,3 +74,19 @@ Source: Apollo Lunar Surface Journal image library, <https://apollojournals.org/
 | AS11-45-6713 | boulder anaglyph; refers to 5952 | reflector not stated in frame |
 
 No source calls any frame a rescan or duplicate of another. Updated candidate set: **5946** (new, ALSJ), **5948** (caption conflict, to be resolved by reading both NASA caption sources), and 5952 (calibration only). Native scans for 5946 and 5948 must be fetched and hashed before any pick, which needs a separate go.
+
+## 7. Required before any freeze (from a WebUI review, job 371012202be4452190e63c6c70a02f45, 2026-12-15, rated useful; the lead agrees with each item)
+
+1. **Holdout camera.** A pose fitted on one exposure does not transfer to another. State where each holdout camera comes from: independent camera information or prespecified non-reflector landmarks. If reflector points set the camera, score disjoint points and call the result a within-frame check, not an independent prediction.
+2. **Identifiability.** Pose plus focal length is seven unknowns per frame. Count usable constraints and predeclare rank, conditioning and minimum coverage checks; a small, near-planar reflector can leave focal length and depth poorly separated.
+3. **Shape versus site placement.** If reflector points alone fix the pose, the fixed site frame does not test the reflector's absolute position; state which claims need external site anchors.
+4. **Eligibility rules first.** Fix search scope, visibility, minimum projected size, occlusion, deployment state and tie-breaks before the split; verify 5946 and 5948 on native scans (captions do not establish suitability or ancestry).
+5. **Prior exposure.** Record whether any candidate image informed construction v2, site placement or camera choices.
+6. **Few holdouts are descriptive.** One or two frames are not a population test; report frame-level results and residual maps, never feature residuals as independent samples.
+7. **Fit recipe frozen.** Projection, principal point, focal bounds or sharing, distortion and scan corrections, weights or loss, initialisation, retries, outlier handling, convergence and failure rules.
+8. **Picks.** Freeze feature definitions with their 3D counterparts; lock holdout picks before anyone sees predictions or overlays; retain every pick. Repeated picks measure repeatability, not accuracy.
+9. **Missing points.** Set a minimum count and spatial coverage, define the scoring denominator, report unscorable frames.
+10. **Metrics reproducible.** Native-pixel coordinates, N as the number of scored points, exact projected-size definition.
+11. **Report-only.** Per decision D, B009 has no tolerance; a later threshold is frozen before fresh holdout evidence is evaluated.
+12. **Holdout spent.** Separate eligibility review from access to predictions or residuals; log aborts; a reused holdout is not fresh under a new case ID.
+13. **Freeze boundary.** A, C and D are decided but not frozen; frame selection and feature picking are separate steps; pin scans, transforms, model dependencies and evaluation code.
