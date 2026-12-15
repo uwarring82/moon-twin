@@ -33,6 +33,9 @@ const rows=[];
 const add=(id,group,local,uniqueness,note)=>rows.push({id,group,panel_local_m:local,uniqueness,note});
 signs.forEach(([sx,sz],i)=>add('F-'+names[i],'front outline corner',[sx*half,front,sz*halfD],'unique',
   'Corner of the 460 x 460 mm front surface (retained nominal outline). Front datum y=+15 mm is a registration parameter, not a measured datum.'));
+// Mid-edge points: midpoint of two adjacent front corners (a derived point; its position follows from two unique corners).
+for(const [id,local] of [['M-zm',[0,front,-halfD]],['M-zp',[0,front,halfD]],['M-xm',[-half,front,0]],['M-xp',[half,front,0]]])
+  add(id,'front mid-edge point',local,'derived','Midpoint of a front outline edge (half the distance between its two corners); unique once the corners are. Visibility and markability in the image are not established.');
 signs.forEach(([sx,sz],i)=>add('R-'+names[i],'rear outline corner',[sx*half,back,sz*halfD],'model-only',
   'Same x,z as the front corner; depth 60 mm below the front datum is illustrative (source web depth about 101.6 mm, unapplied), so the rear point can be off by about 42 mm along the panel normal.'));
 signs.forEach(([sx,sz],i)=>add('A-'+names[i],'corner aperture centre',[sx*4.5*pitchX,front-g.optical_recess_m,sz*4.5*pitchZ],'model-only',
