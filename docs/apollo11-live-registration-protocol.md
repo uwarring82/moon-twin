@@ -100,3 +100,23 @@ UW chose **AS11-40-5946 as the holdout candidate** and asked for the 5948 captio
 **Native-scan fetch (proposal only, needs its own go).** Source pattern as for 5952: `https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG` and `...-5948.JPG`, with the JSC catalog page as the provenance record. Steps: download each file once to a new empty directory, no overwrite; record bytes, sha256 and pixel size; write a manifest like `benchmarks/fixtures/apollo11-photographs/v1/manifest.json` in a new `v2` folder; compare the pixel size and orientation with 5952 (4400 x 4600); no crop, resize or recompression. No picks and no fit follow in the same step. The NASA library also offers an `~orig.jpg`, a different derivative; the manifest must say which one is used.
 
 **Scans retained (UW, card 210c, 2026-12-15 09:57).** [Manifest v2](../benchmarks/fixtures/apollo11-photographs/v2/manifest.json): AS11-40-5946 2,261,938 bytes, sha256 `ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca`; AS11-40-5948 2,249,345 bytes, sha256 `677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef`; both 4400 x 4600 RGB JSC Gateway ISD highres JPEGs, unmodified. No picks, fit or eligibility judgement yet.
+
+## 9. Eligibility look at 5946 and 5948 (lead's visual reading, 2026-12-15 ~10:15; read-only, no picks, no fit)
+
+Method: both native scans viewed at reduced size and one 900 x 900 px native-resolution crop of the reflector region in each. This is a human-style reading by the lead (an AI session) and needs UW's own look; it applies the section 7 eligibility items 4 and 6 only.
+
+| Check | AS11-40-5946 | AS11-40-5948 |
+|---|---|---|
+| Reflector identified | yes: white tilted structure left of the astronaut with its legs, left of the PSEP, matching the ALSJ wording "LRRR is to the left of him" (identification by the lead; to be confirmed by UW) | yes: same structure, beyond the PSEP |
+| Occlusion | unobstructed; the astronaut's arm is close to its right side but does not cover it | partly crossed by the PSEP antenna mast and the dust-covered boulder in front of its right end |
+| Size in frame | about 250 native px wide (about 5.5% of the image width) | similar, about 250 to 300 native px |
+| Aperture grid visible | **no**: the structure is seen at a grazing or rear angle; individual apertures cannot be distinguished | **no** |
+| Usable features | outline of the structure, leg and foot points, panel edges; roughly 6 to 10 candidate points, each ambiguous by several native pixels | fewer, because of the mast |
+| Reseau crosses | visible nearby, usable for scan geometry | visible nearby |
+
+Consequences for B009:
+
+1. 5946 is eligible as a holdout under the visibility and occlusion rules; 5948 is a weaker, partly occluded second option.
+2. Neither frame can test the 10 x 10 aperture layout that B008 tested on 5952. A B009 test on these frames can only test the outline, orientation and position of the whole array, with few points. This is a change of what is tested, and it should go to UW as a question: accept an outline and pose test, or look for a frame with a resolvable aperture face.
+3. With about 6 to 10 ambiguous points on one object, a per-frame fit of pose and focal length (decision C) is poorly conditioned (section 7, item 2). Focal length should be fixed to the nominal 60 mm Biogon value for the holdout frames, or taken from the calibration frame, and this has to be frozen before any pick. Recorded as a recommendation, not a decision.
+4. Because the 5946 and 5952 views are from different directions, the calibration frame cannot supply a camera for 5946; section 7, item 1 still applies in full.
