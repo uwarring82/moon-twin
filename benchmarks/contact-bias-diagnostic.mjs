@@ -214,7 +214,7 @@ export function contactBiasDiagnostic() {
 
   return {
     scope: 'Sensitivity experiment on one event and one site; related models share ephemeris ancestry; not a physical uncertainty.',
-    case_id: fixture.case_id, site: {...fixture.site}, production_radii_km: original,
+    benchmark_case: fixture.case_id, site: {...fixture.site}, production_radii_km: original,
     definitions: {
       residual_s: 'Model epoch minus the unchanged linear 30 s reference epoch, in seconds, for every model report.',
       delta_from_I0_s: 'Reported epoch minus the refined I0 model epoch, in seconds.',
