@@ -346,6 +346,32 @@ function makeFragmentShader() {
   `;
 }
 
+export const printGroupSize = 8;
+
+// Reorders print indices in place into compact groups: two halves by x, each
+// cut into groups of printGroupSize by z.
+function groupByPlace(near, prints) {
+  const half = Math.ceil(near.length / (2 * printGroupSize)) * printGroupSize;
+  near.sort((a, b) => prints[a].x - prints[b].x);
+  const byZ = (a, b) => prints[a].z - prints[b].z;
+  return near.slice(0, half).sort(byZ).concat(near.slice(half).sort(byZ));
+}
+
+// One box (min x, min z, max x, max z) per group of consecutive frames, widened
+// by the reach of a print's smoothing.
+export function printBounds(frames, count, bounds, margin) {
+  for (let g = 0; g < bounds.length; g++) {
+    let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+    for (let i = g * printGroupSize; i < Math.min(count, (g + 1) * printGroupSize); i++) {
+      minX = Math.min(minX, frames[i].x); maxX = Math.max(maxX, frames[i].x);
+      minZ = Math.min(minZ, frames[i].y); maxZ = Math.max(maxZ, frames[i].y);
+    }
+    // An unused group keeps an inverted box that contains no point.
+    if (minX > maxX) bounds[g].set(1, 1, -1, -1);
+    else bounds[g].set(minX - margin, minZ - margin, maxX + margin, maxZ + margin);
+  }
+}
+
 export function addFootprints(scene, terrain, traverses) {
   const prints = footprintList(traverses);
   const total = prints.length;
@@ -468,7 +494,10 @@ export function addFootprints(scene, terrain, traverses) {
         best.splice(at, 0, [d, i]);
         if (best.length > frames.length) best.pop();
       }
-      best.forEach(([, i], n) => {
+      // Neighbours share a box, so the ground shader can pass over whole groups.
+      // Its result is a maximum over the set, which the order does not change.
+      const near = best.map(entry => entry[1]);
+      groupByPlace(near, prints).forEach((i, n) => {
         const { x: px, z: pz, heading } = prints[i];
         frames[n].set(px, pz, Math.sin(heading), Math.cos(heading));
       });
