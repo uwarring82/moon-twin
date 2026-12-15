@@ -527,6 +527,7 @@ async function checkSite() {
   assert.equal(await run("document.querySelectorAll('#surface-v3 .visual-pair img').length"),6,'three new soil comparison pairs');
   assert.equal(await run("document.querySelectorAll('#apollo-frames .visual-pair img').length"),6,'three photograph and render pairs');
   assert.equal(await run("document.querySelectorAll('#passes-1214 .visual-pair img').length"),6,'three before and after render pairs');
+  assert.equal(await run("[...document.querySelectorAll('#passes-1214 .visual-pair img')].filter(i=>i.complete&&i.naturalWidth>0).length"),6,'every before and after image decoded');
   assert.equal(await run("document.querySelectorAll('.visual-pair img').length-document.querySelectorAll('#surface-v3 .visual-pair img, #apollo-frames .visual-pair img, #passes-1214 .visual-pair img').length"),20,'retained first pass, six second-pass pairs and movement pair');
   await run("{const slider=document.querySelector('#motion-frame');slider.value='8';slider.dispatchEvent(new Event('input'));}");
   await until(()=>run("document.querySelector('#motion-after').getAttribute('src').endsWith('soil-motion-08.png')"),'reviewable camera movement frames');
