@@ -148,3 +148,24 @@ Written for the outline-and-pose scope of decision E on AS11-40-5946 (5948 secon
 13. **Freeze boundary (item 13).** The freeze commit contains: case file B009, manifest v2 with the 5946 hash, the feature list with 3D counterparts and the fit and score assignment (made before the freeze), the fit recipe above, the model commit and the dependency and evaluation-code hashes, and this protocol at revision 1. Order: frame selection (done), then the model-side feature list with unique 3D counterparts and the fit and score assignment, then the freeze approved by **[UW]**, then evaluation picks with their hash lock, then fit and score; the lead does not make the freeze commit without UW. The coarse starting pose is logged before the first evaluation pick and may use only the scan, the site frame and the model, never a pick or prediction. Unresolved 3D counterparts block the freeze.
 
 Open for the freeze step: the Reseau treatment, whether Tier 2 is attempted, and the 3D counterparts of outline points that construction v2 does not define uniquely (a list is needed from the model before picking).
+
+## 13. Model-side feature list with 3D counterparts (lead's draft, 2026-12-15; **nothing frozen, no pick, no fit**)
+
+Closes the last "list needed from the model" item of section 12. [`tools/wp3_feature_list.mjs`](../tools/wp3_feature_list.mjs) builds the live reflector (construction v2) with the real explorer terrain and writes [`lrrr-b009-feature-list.json`](../data/models/apollo11-equipment/lrrr-b009-feature-list.json): panel-local coordinates and the site offset (east, north, up in metres from the model anchor) of every candidate point, with the sha256 of the three input files. It is deterministic (two runs give the same bytes) and introduces no parameter, so the assumptions register needs no entry.
+
+| Group | Ids (suffix = panel-local sign of x and z; not compass labels) | Counterpart in the real object | Use in B009 |
+|---|---|---|---|
+| Front outline corners | `F-xm_zm`, `F-xp_zm`, `F-xp_zp`, `F-xm_zp` | **Unique**: corners of the retained 460 x 460 mm nominal outline. The front datum (+15 mm) is a registration parameter, not a measured datum. | Candidate fit and score points |
+| Rear outline corners | `R-*` | Defined in the model only. Same x,z as the front corners, 60 mm lower; the source web depth is about 101.6 mm and unapplied, so each can be wrong by about 42 mm along the normal. | Not for fit or score unless UW accepts the depth uncertainty |
+| Corner aperture centres | `A-*` | Defined in the model only (adopted 460/11 mm pitch, not measured); apertures were not resolvable in 5946 (section 9). | Not usable |
+| Rear mount pads | `P-*` | Four interfaces exist in the source; positions and sizes are chosen. | Not usable |
+| Stand feet | `S-*` | None: the retained stand is illustrative and its feet follow display terrain. | Not usable |
+
+Findings for the freeze:
+
+1. **Only four points have a unique 3D counterpart**: the front outline corners. Section 12 item 2 asks for at least 6 fit points and 3 scored points, and a non-planar fit set. Four coplanar corners cannot meet it, and the frame is **unscorable under the rules as written** unless UW accepts more points or relaxes the rule. This is a consequence of decision E (outline and pose), not a new problem.
+2. Extra points would have to come from the visible structure itself (for example the depth edges of the side cover, the leg tops) and need a source-based counterpart, which the model does not give: the legs and stand are illustrative and the depth is unapplied.
+3. The front corners are also the points a pick would find hardest at a grazing angle (section 9: about 6 to 10 ambiguous points). Whether each of the four is visible in 5946 is not yet checked; the repeat-mark eligibility test (section 12 item 4) comes first.
+4. Planar fit set: four coplanar points fix a pose from a pinhole camera with known focal length (a planar PnP) but with the two-fold ambiguity known for near-fronto-parallel views. The depth-and-tilt conditioning check of section 12 item 2 would flag this frame.
+
+Questions for UW are collected on one card (see the journal); the list above only records what the model supports.
