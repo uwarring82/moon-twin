@@ -211,7 +211,7 @@ function glslFloat(value) {
   return /[.eE]/.test(text) ? text : `${text}.0`;
 }
 
-function makeFragmentShader() {
+export function makeFragmentShader() {
   const f = glslFloat;
   return /* glsl */ `
     uniform vec3 sunWorld;

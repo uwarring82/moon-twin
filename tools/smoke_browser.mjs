@@ -694,6 +694,8 @@ async function checkSite() {
   console.log('Production surface sampler checks: '+JSON.stringify(surfaceSampling));
   const surfaceRelief=await run(`import(${JSON.stringify(new URL('tools/surface_relief_render_checks.mjs',base).href)}).then(module=>module.checkSurfaceRelief())`);
   console.log('Production surface relief checks: '+JSON.stringify(surfaceRelief));
+  const footprintShadows=await run(`import(${JSON.stringify(new URL('tools/footprint_render_checks.mjs',base).href)}).then(module=>module.checkFootprintShadows())`);
+  console.log('Production boot-print shadow checks: '+JSON.stringify(footprintShadows));
   assert.equal(await run("document.querySelector('#space').dataset.surfaceDetail"),'illustrative-relief-and-fine-clasts');
   assert.equal(Number(await run("document.querySelector('#space').dataset.surfaceClastCapacity")),21546);
   assert(Number(await run("document.querySelector('#space').dataset.surfaceClastTriangles"))<600000);
