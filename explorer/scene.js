@@ -4,7 +4,7 @@ import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
 import {makeEquipment} from './equipment.mjs';
 import {addSurfaceClasts,middleClastAppearance} from './surface-clasts.mjs';
-import {addFootprints} from './footprints.mjs';
+import {addFootprints,printBounds,printGroupSize} from './footprints.mjs';
 import {makeArtifactInspector} from './artifact-inspector.mjs';
 import {surfaceAppearance as appearance,surfaceUV,soilSamplingGLSL,surfaceRelief,surfaceReliefGLSL,printSmoothing} from './surface-appearance.mjs';
 import {applyLunarPhotometry,cameraExposure} from './photometry.mjs';
@@ -50,12 +50,14 @@ function makeSurface(terrain, ortho, regional, soil) {
   const printFrames={value:Array.from({length:printSmoothing.count},()=>new T.Vector4())};
   const printCount={value:0};
   const printSet={value:new T.Vector4(0,0,1e4,0)}; // Centre x, z, fade radius, reach.
-  mat.userData.prints={frames:printFrames,count:printCount,set:printSet};
+  const printBoxes={value:Array.from({length:printSmoothing.count/printGroupSize},()=>new T.Vector4(1,1,-1,-1))};
+  mat.userData.prints={frames:printFrames,count:printCount,set:printSet,boxes:printBoxes};
   mat.onBeforeCompile = shader => {
     shader.uniforms.imageryEnabled=imageryEnabled;
     shader.uniforms.printFrames=printFrames;
     shader.uniforms.printCount=printCount;
     shader.uniforms.printSet=printSet;
+    shader.uniforms.printBoxes=printBoxes;
     shader.uniforms.aerial = {value: ortho};
     shader.uniforms.regional = {value: regional};
     shader.uniforms.regionCentre = {value: new T.Vector2(terrain.stationE, terrain.stationS)};
@@ -74,6 +76,7 @@ function makeSurface(terrain, ortho, regional, soil) {
       uniform vec4 printFrames[${printSmoothing.count}];
       uniform int printCount;
       uniform vec4 printSet;
+      uniform vec4 printBoxes[${printSmoothing.count/printGroupSize}];
       ${soilSamplingGLSL}
       ${surfaceReliefGLSL}
       ${craterletGLSL}
@@ -90,13 +93,18 @@ function makeSurface(terrain, ortho, regional, soil) {
       float compacted=0.;
       // Most ground pixels lie outside every print and skip the scan.
       int printsHere=distance(siteXZ,printSet.xy)<printSet.w?printCount:0;
-      for(int i=0;i<printsHere;i++){
-        vec2 d=siteXZ-printFrames[i].xy;
-        if(dot(d,d)>.06)continue;
-        vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
-        float r=length(local/vec2(${printSmoothing.halfWidthM},${printSmoothing.halfLengthM}));
-        float member=1.-smoothstep(${printSmoothing.fadeFrom}*printSet.z,printSet.z,distance(printFrames[i].xy,printSet.xy));
-        compacted=max(compacted,member*(1.-smoothstep(.95,1.2,r)));
+      for(int g=0;g<${printSmoothing.count/printGroupSize};g++){
+        if(g*${printGroupSize}>=printsHere)break;
+        vec4 box=printBoxes[g];
+        if(any(lessThan(siteXZ,box.xy))||any(greaterThan(siteXZ,box.zw)))continue;
+        for(int i=g*${printGroupSize};i<min((g+1)*${printGroupSize},printsHere);i++){
+          vec2 d=siteXZ-printFrames[i].xy;
+          if(dot(d,d)>.06)continue;
+          vec2 local=vec2(d.x*printFrames[i].w+d.y*printFrames[i].z,d.x*printFrames[i].z-d.y*printFrames[i].w);
+          float r=length(local/vec2(${printSmoothing.halfWidthM},${printSmoothing.halfLengthM}));
+          float member=1.-smoothstep(${printSmoothing.fadeFrom}*printSet.z,printSet.z,distance(printFrames[i].xy,printSet.xy));
+          compacted=max(compacted,member*(1.-smoothstep(.95,1.2,r)));
+        }
       }
       mesoRelief*=mix(1.,${printSmoothing.retained},compacted);
       mesoRelief.yz+=craterletsAt(siteXZ,surfacePixelM).yz;
@@ -462,10 +470,11 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
       footprints.setSun(...Sun.direction);
       footprints.setTime(sky.utcMs);
       // Centre the smoothed set a little ahead of the camera.
-      const {frames,count,set}=surface.material.userData.prints;
+      const {frames,count,set,boxes}=surface.material.userData.prints;
       const x=view.x+1.5*Math.sin(view.heading), z=view.z-1.5*Math.cos(view.heading);
       const nearest=footprints.nearest(x,z,frames.value);
       count.value=nearest.count;
+      printBounds(frames.value,nearest.count,boxes.value,Math.sqrt(.06));
       set.value.set(x,z,nearest.radius,nearest.reach);
       canvas.dataset.footprintsVisible=String(footprints.stats.visible);
     }
