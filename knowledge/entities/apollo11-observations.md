@@ -4,7 +4,7 @@ Upstream and archived spacecraft measurements, their coverage and quality polici
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:2d5c33d9e715650b29e4e06dba660ea117e6ef4e7609ed0dd900734ce0543e09
+Knowledge snapshot: sha256:7c90e8e026a15c258c2124067593b9882c06f621178120c84d95ba9356b3effd
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## ARTEMIS replay has a bounded observation interval

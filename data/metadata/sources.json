@@ -104,7 +104,7 @@
     },
     {
       "path": "benchmarks/cases/B104.json",
-      "sha256": "b20d080fccb4b38f53a4ab1e8d6ddc6d75c3182f326590987e54b969d59573a3"
+      "sha256": "2559ad38c68988dd66dc24b810df8a721d5d8888da19968cf752afc922117001"
     },
     {
       "path": "benchmarks/cases/B105.json",
@@ -112,7 +112,11 @@
     },
     {
       "path": "benchmarks/cases/B106.json",
-      "sha256": "64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1"
+      "sha256": "93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945"
+    },
+    {
+      "path": "benchmarks/cases/B107.json",
+      "sha256": "22386ebe8255abe75ecd3232361285f86849c91cfdf956af96c082864f4c50fe"
     },
     {
       "path": "benchmarks/clock.mjs",
@@ -155,12 +159,36 @@
       "sha256": "43e5afd6aefb5733ca79da9e57ba6208c25c5489f09832263dfa296e3332fc25"
     },
     {
+      "path": "benchmarks/environment/b104-diagnosis.json",
+      "sha256": "7278ae7aa596457797c4443f1e73c9695f142ca428fe8db2879dde5fbc05f007"
+    },
+    {
+      "path": "benchmarks/environment/compare-footprint-sun.mjs",
+      "sha256": "39ffd25a2f70ecb4b5c6256ceda8e57db2fb1bf3828824a9db950d3d27b30802"
+    },
+    {
+      "path": "benchmarks/environment/crater-dose.mjs",
+      "sha256": "0c0cef382167e14784a839588f7b11ae5ef2b972cea5cec022b3f560d771c64c"
+    },
+    {
       "path": "benchmarks/environment/crosscheck-column.py",
       "sha256": "7d3e4bbb50423dd811ba2d5342fb4d6b50a626b1ab2dcb1e74180d7374a754c8"
     },
     {
+      "path": "benchmarks/environment/diagnose-b104.mjs",
+      "sha256": "b942e1f314612d6d4572c2934becc109411651320ac5481d42eeca322f21d295"
+    },
+    {
+      "path": "benchmarks/environment/diviner_rdr.py",
+      "sha256": "bbd0e6ddaf6bbea289d0acc628610d36d73049da65f680d562bb251157e30ae4"
+    },
+    {
       "path": "benchmarks/environment/forcing.mjs",
       "sha256": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815"
+    },
+    {
+      "path": "benchmarks/environment/horizons-sun.json",
+      "sha256": "a9a2df26e2feb1ea25581db2b5564b643dcb942fa30adf715f04c552b8f07a8f"
     },
     {
       "path": "benchmarks/environment/read-chaste-fig1.py",
@@ -169,6 +197,10 @@
     {
       "path": "benchmarks/environment/reduce-apollo-hfe.py",
       "sha256": "0b5c3d71710b2a44b75f172f7c3e823d1db89fe4b2fcf39e6d9b46c8c928df31"
+    },
+    {
+      "path": "benchmarks/environment/reduce_horizons_sun.py",
+      "sha256": "5978e242d58285d59dfd0c5827736bfc535d2210c12ef7e61d36baa6b9e84c3f"
     },
     {
       "path": "benchmarks/environment/regolith-column.mjs",
@@ -180,11 +212,11 @@
     },
     {
       "path": "benchmarks/environment/run-env.mjs",
-      "sha256": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4"
+      "sha256": "1ce22d6f6beeecc90e4e2f0d57ff41165c021cc28bd5b9a5d5e26bd6fa7d31d5"
     },
     {
       "path": "benchmarks/environment/score-b104.mjs",
-      "sha256": "c460d394f6346ee7e59a7d8ae4f06f0befac11376864d49119a25e4e13003eb5"
+      "sha256": "0c5fa463df2d6d4d8af8fe82a7fdaff697c298ee5fe4bdab97324b1d3113598b"
     },
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
@@ -205,6 +237,14 @@
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
       "sha256": "83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f"
+    },
+    {
+      "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+      "sha256": "3c50ce1781e31c66a5deb4ecbf6e9cd2627c31e0e6e0094429111153f19cf505"
+    },
+    {
+      "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+      "sha256": "a659ad9439d76d6b97aeebf623f12f3cb6c931007c3e7e117b0ed9a9864f3d0a"
     },
     {
       "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
@@ -325,6 +365,26 @@
     {
       "path": "benchmarks/results/2026-12-15-contact-bias-increment3.md",
       "sha256": "e9581d04781385ed2618fb5e3995cc2e168c5857ce9bc2605ecf7b7ccf562b91"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b101-coverage.json",
+      "sha256": "551eed6d4655f8c28d8a4c3db904dc0ea19b1e90099516b6cc8fb58ded79c936"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b101-coverage.md",
+      "sha256": "688dcf2aa2543083fa523ed0ffdc22116c7ed8514faeb8cd82b8a0b986143093"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b101-sun.json",
+      "sha256": "d64249d4bb7948fd75bb6d287e58123b906db05a7413356821452a0de641ac6d"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b104-diagnosis.md",
+      "sha256": "ffb4854c66f742da0fe4e0f31af82cb8077f87eb273c752f85e677aeba92c95c"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b107-prediction.json",
+      "sha256": "efceef01903ec8b6f6faec92548baf37d9eaeaba879d46f0c2fa1db030570eb5"
     },
     {
       "path": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
@@ -572,7 +632,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "b79f3343c92854239e7fb26422b9692f6985f94421ba362d326a56eb8b9e21bb"
+      "sha256": "c66681b46f4b2018eadf5cacaaafb6a7202a6a2715b623150162f75d2f513e15"
     },
     {
       "path": "data/terrain/grids.json",
@@ -652,7 +712,7 @@
     },
     {
       "path": "docs/environment-benchmarks.md",
-      "sha256": "29f4a2266bdf2767f09c6b8881bd4bd21580426d3f5b7dcd062224925f0f675f"
+      "sha256": "7f1ac43d756ca620991c84f2d9eb1e27b94bfc881f06206d19e517a0c90d82a0"
     },
     {
       "path": "docs/fair.md",
@@ -1367,7 +1427,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 79,
+          "line": 80,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
           "context": "repository_reference"
         },
@@ -1481,7 +1541,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 119,
+          "line": 120,
           "url": "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11tcdb.html",
           "context": "repository_reference"
         },
@@ -1541,7 +1601,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 117,
+          "line": 118,
           "url": "https://ntrs.nasa.gov/citations/19940008327",
           "context": "repository_reference"
         },
@@ -1595,7 +1655,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 121,
+          "line": 122,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_MissionOpReport.pdf",
           "context": "repository_reference"
         }
@@ -1643,7 +1703,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 120,
+          "line": 121,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ReturnedEagleArtifacts.html",
           "context": "repository_reference"
         },
@@ -1697,7 +1757,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 118,
+          "line": 119,
           "url": "https://transcription.si.edu/projects/air-and-space/7825",
           "context": "repository_reference"
         },
@@ -1751,7 +1811,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 116,
+          "line": 117,
           "url": "https://repository.hou.usra.edu/items/248277c6-b1f2-4d3d-bcc2-839a913c8ffc",
           "context": "repository_reference"
         }
@@ -1811,7 +1871,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 115,
+          "line": 116,
           "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11TVmanual.html",
           "context": "repository_reference"
         }
@@ -1881,13 +1941,13 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 104,
+          "line": 105,
           "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
-          "line": 105,
+          "line": 106,
           "url": "https://www.ibiblio.org/apollo/LemDrawingMiscellaneous.html",
           "context": "repository_reference"
         }
@@ -1941,7 +2001,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 102,
+          "line": 103,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11LM5structures.html",
           "context": "repository_reference"
         },
@@ -1989,7 +2049,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 106,
+          "line": 107,
           "url": "https://www.ibiblio.org/apollo/QuestForInfo.html",
           "context": "repository_reference"
         }
@@ -2043,7 +2103,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 103,
+          "line": 104,
           "url": "https://ntrs.nasa.gov/citations/19720018253",
           "context": "repository_reference"
         },
@@ -2097,7 +2157,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 107,
+          "line": 108,
           "url": "https://archives.lib.purdue.edu/repositories/2/archival_objects/37254",
           "context": "repository_reference"
         },
@@ -2151,7 +2211,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 108,
+          "line": 109,
           "url": "https://www.ibiblio.org/apollo/ElectroMechanical.html",
           "context": "repository_reference"
         },
@@ -2217,7 +2277,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 113,
+          "line": 114,
           "url": "https://ntrs.nasa.gov/citations/19700000726",
           "context": "repository_reference"
         },
@@ -2277,7 +2337,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 112,
+          "line": 113,
           "url": "https://repository.hou.usra.edu/items/03243820-1be7-4fa2-b58c-a0670e7d0ba5/full",
           "context": "repository_reference"
         }
@@ -2331,7 +2391,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 109,
+          "line": 110,
           "url": "https://repository.hou.usra.edu/items/050c7914-60a0-4cfe-8c8f-64ec990c6e96/full",
           "context": "repository_reference"
         },
@@ -2385,7 +2445,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 110,
+          "line": 111,
           "url": "https://ntrs.nasa.gov/citations/19720005764",
           "context": "repository_reference"
         },
@@ -2439,7 +2499,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 111,
+          "line": 112,
           "url": "https://ntrs.nasa.gov/citations/19720013192",
           "context": "repository_reference"
         },
@@ -2487,7 +2547,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 114,
+          "line": 115,
           "url": "https://texashistory.unt.edu/ark:/67531/metapth1637020/",
           "context": "repository_reference"
         },
@@ -2575,13 +2635,13 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 89,
+          "line": 90,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
-          "line": 100,
+          "line": 101,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
@@ -2671,7 +2731,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 92,
+          "line": 93,
           "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
           "context": "repository_reference"
         },
@@ -2737,7 +2797,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 128,
+          "line": 129,
           "url": "https://images.nasa.gov/details/as11-40-5874",
           "context": "repository_reference"
         },
@@ -2785,7 +2845,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 127,
+          "line": 128,
           "url": "https://images.nasa.gov/details/as11-40-5878",
           "context": "repository_reference"
         },
@@ -2833,7 +2893,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 125,
+          "line": 126,
           "url": "https://images.nasa.gov/details/as11-40-5927",
           "context": "repository_reference"
         },
@@ -2911,7 +2971,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 126,
+          "line": 127,
           "url": "https://images.nasa.gov/details/as11-40-5948",
           "context": "repository_reference"
         },
@@ -3011,13 +3071,13 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 98,
+          "line": 99,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
-          "line": 124,
+          "line": 125,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "context": "repository_reference"
         },
@@ -3095,7 +3155,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 97,
+          "line": 98,
           "url": "https://www.hasselblad.com/about/history/hasselblad-in-space/",
           "context": "repository_reference"
         },
@@ -3149,7 +3209,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 133,
+          "line": 134,
           "url": "https://archive.org/details/Apollo1116mmOnboardFilm",
           "context": "repository_reference"
         },
@@ -3197,7 +3257,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 129,
+          "line": 130,
           "url": "https://archive.org/details/Apollo11Audio",
           "context": "repository_reference"
         },
@@ -3275,7 +3335,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 99,
+          "line": 100,
           "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
           "context": "repository_reference"
         }
@@ -3317,7 +3377,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 132,
+          "line": 133,
           "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
           "context": "repository_reference"
         },
@@ -3371,7 +3431,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 87,
+          "line": 88,
           "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
           "context": "repository_reference"
         },
@@ -3443,7 +3503,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 88,
+          "line": 89,
           "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
           "context": "repository_reference"
         },
@@ -3527,7 +3587,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 95,
+          "line": 96,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5950&mission=AS11&roll=40",
           "context": "repository_reference"
         }
@@ -3599,7 +3659,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 94,
+          "line": 95,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
           "context": "repository_reference"
         },
@@ -3671,7 +3731,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 96,
+          "line": 97,
           "url": "https://ntrs.nasa.gov/citations/19700025193",
           "context": "repository_reference"
         },
@@ -3731,7 +3791,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 93,
+          "line": 94,
           "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
           "context": "repository_reference"
         },
@@ -3797,7 +3857,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 91,
+          "line": 92,
           "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
           "context": "repository_reference"
         },
@@ -3863,7 +3923,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 90,
+          "line": 91,
           "url": "https://3d.si.edu/object/nasm_A19730062000",
           "context": "repository_reference"
         },
@@ -3923,7 +3983,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 80,
+          "line": 81,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
@@ -4001,7 +4061,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 122,
+          "line": 123,
           "url": "https://ntrs.nasa.gov/citations/19720005716",
           "context": "repository_reference"
         },
@@ -4055,7 +4115,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 131,
+          "line": 132,
           "url": "https://ntrs.nasa.gov/citations/19690027073",
           "context": "repository_reference"
         },
@@ -4109,7 +4169,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 130,
+          "line": 131,
           "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
           "context": "repository_reference"
         },
@@ -4157,7 +4217,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 78,
+          "line": 79,
           "url": "https://ntrs.nasa.gov/citations/19700014995",
           "context": "repository_reference"
         },
@@ -4223,7 +4283,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 86,
+          "line": 87,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo11_Press-Kit_restored.pdf",
           "context": "repository_reference"
         },
@@ -4271,7 +4331,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 77,
+          "line": 78,
           "url": "https://www.nasa.gov/image-article/nasas-dust-shield-successfully-repels-lunar-regolith-on-moon/",
           "context": "repository_reference"
         },
@@ -4313,7 +4373,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 56,
+          "line": 57,
           "url": "https://doi.org/10.3847/PSJ/acf19b",
           "context": "repository_reference"
         },
@@ -4402,7 +4462,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 68,
+          "line": 69,
           "url": "https://doi.org/10.1029/2009GL041721",
           "context": "repository_reference"
         },
@@ -4467,7 +4527,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 49,
+          "line": 50,
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
           "context": "repository_reference"
         },
@@ -4778,7 +4838,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 54,
+          "line": 55,
           "url": "https://ntrs.nasa.gov/citations/19740040255",
           "context": "repository_reference"
         },
@@ -4820,7 +4880,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 55,
+          "line": 56,
           "url": "https://doi.org/10.1002/2017JE005352",
           "context": "repository_reference"
         },
@@ -4879,7 +4939,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 35,
+          "line": 36,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -4939,7 +4999,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 72,
+          "line": 73,
           "url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-8526.html",
           "context": "repository_reference"
         },
@@ -5071,7 +5131,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 66,
+          "line": 67,
           "url": "https://doi.org/10.1029/2006GL028517",
           "context": "repository_reference"
         },
@@ -5112,7 +5172,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 67,
+          "line": 68,
           "url": "https://doi.org/10.1029/2009JA014113",
           "context": "repository_reference"
         },
@@ -5200,7 +5260,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 51,
+          "line": 52,
           "url": "https://www.cnsa.gov.cn/n6758826/index.html",
           "context": "repository_reference"
         },
@@ -5338,7 +5398,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 34,
+          "line": 35,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -5393,6 +5453,12 @@
         {
           "path": "benchmarks/references.json",
           "line": 151,
+          "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/results/2026-12-16-env-b101-coverage.md",
+          "line": 5,
           "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
           "context": "repository_reference"
         },
@@ -5458,7 +5524,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 58,
+          "line": 59,
           "url": "https://doi.org/10.1002/2015GL064324",
           "context": "repository_reference"
         },
@@ -5499,7 +5565,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 39,
+          "line": 40,
           "url": "https://eclipse.gsfc.nasa.gov/lunar.html",
           "context": "repository_reference"
         },
@@ -5541,7 +5607,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 57,
+          "line": 58,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -5689,7 +5755,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 43,
+          "line": 44,
           "url": "https://science.nasa.gov/eyes/museums/",
           "context": "repository_reference"
         },
@@ -5749,7 +5815,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 64,
+          "line": 65,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -5940,7 +6006,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 123,
+          "line": 124,
           "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_HAPKEPARAMMAP/WAC_HAPKEPARAMMAP_643NM.IMG",
           "context": "repository_reference"
         },
@@ -5989,6 +6055,18 @@
         {
           "path": "benchmarks/WP2-increment-2-plan.md",
           "line": 34,
+          "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 171,
+          "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 227,
           "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
           "context": "repository_reference"
         },
@@ -6048,7 +6126,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 36,
+          "line": 37,
           "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
           "context": "repository_reference"
         },
@@ -6114,7 +6192,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 62,
+          "line": 63,
           "url": "https://www.nasa.gov/solar-system/nasas-lro-sheds-light-on-lunar-water-movement/",
           "context": "repository_reference"
         },
@@ -6156,7 +6234,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 60,
+          "line": 61,
           "url": "https://www.nasa.gov/meteoroid-environment-office/lunar-impact-monitoring/",
           "context": "repository_reference"
         },
@@ -6198,7 +6276,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 59,
+          "line": 60,
           "url": "https://www.nature.com/articles/s41561-019-0345-3",
           "context": "repository_reference"
         },
@@ -6240,7 +6318,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 71,
+          "line": 72,
           "url": "https://www.sciencedirect.com/science/article/pii/S0019103523003524",
           "context": "repository_reference"
         },
@@ -6282,7 +6360,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 50,
+          "line": 51,
           "url": "https://www.isro.gov.in/ISRO_EN/Release_of_Chandrayaan-3_science_data_to_the_Scientific_Community.html",
           "context": "repository_reference"
         },
@@ -6575,7 +6653,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 84,
+          "line": 85,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
           "context": "repository_reference"
         },
@@ -6641,7 +6719,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 38,
+          "line": 39,
           "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
           "context": "repository_reference"
         },
@@ -6731,7 +6809,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 42,
+          "line": 43,
           "url": "https://www.nasa.gov/meteoroid-environment-office/meteoroid-engineering-model-mem/",
           "context": "repository_reference"
         },
@@ -6773,7 +6851,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 75,
+          "line": 76,
           "url": "https://ntrs.nasa.gov/api/citations/20140016845/downloads/20140016845.pdf",
           "context": "repository_reference"
         },
@@ -7355,7 +7433,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 47,
+          "line": 48,
           "url": "https://science.nasa.gov/moon/missions/",
           "context": "repository_reference"
         },
@@ -7456,7 +7534,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 46,
+          "line": 47,
           "url": "https://science.nasa.gov/3d-resources/",
           "context": "repository_reference"
         },
@@ -7708,7 +7786,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 134,
+          "line": 135,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_CHANGE4",
           "context": "repository_reference"
         },
@@ -7750,7 +7828,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 135,
+          "line": 136,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_VIKRAMSITE1",
           "context": "repository_reference"
         },
@@ -7792,7 +7870,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 37,
+          "line": 38,
           "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/",
           "context": "repository_reference"
         },
@@ -7864,7 +7942,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 85,
+          "line": 86,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
@@ -7994,7 +8072,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 83,
+          "line": 84,
           "url": "https://www.weather.gov/disclaimer",
           "context": "repository_reference"
         },
@@ -8036,7 +8114,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 82,
+          "line": 83,
           "url": "https://www.weather.gov/media/notification/pdf_2026/scn26-21_Data_Format_Changes_Impacting_SWPC_Products.pdf",
           "context": "repository_reference"
         },
@@ -8090,7 +8168,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 81,
+          "line": 82,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -8138,7 +8216,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 41,
+          "line": 42,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -8186,7 +8264,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 101,
+          "line": 102,
           "url": "https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html",
           "context": "repository_reference"
         },
@@ -8323,7 +8401,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 70,
+          "line": 71,
           "url": "https://doi.org/10.1029/2012GL052909",
           "context": "repository_reference"
         },
@@ -8364,7 +8442,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 76,
+          "line": 77,
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7837453/",
           "context": "repository_reference"
         },
@@ -8443,6 +8521,54 @@
       }
     },
     {
+      "id": "radlab",
+      "url": "https://visualization.osdr.nasa.gov/radlab/api/",
+      "catalogue_entries": [
+        {
+          "id": "radlab",
+          "category": "radiation",
+          "publisher": "NASA OSDR and LBNL",
+          "product": "RadLab data API, CRaTER-D1D2 absorbed dose rate",
+          "evidence": "curated dose rate, preliminary",
+          "coverage_and_use": "Hourly absorbed dose rate in uGy/h at the CRaTER D1&D2 detector pair; reference for benchmark case B106",
+          "limitation": "Preliminary; an orbit detector value, not a surface dose. Terms of use not verified.",
+          "url": "https://visualization.osdr.nasa.gov/radlab/api/"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B106.json",
+          "line": 20,
+          "url": "https://visualization.osdr.nasa.gov/radlab/api/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/environment/crater-dose.mjs",
+          "line": 10,
+          "url": "https://visualization.osdr.nasa.gov/radlab/api/",
+          "context": "implementation_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 34,
+          "url": "https://visualization.osdr.nasa.gov/radlab/api/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": "NASA OSDR and LBNL",
+      "title": "RadLab data API, CRaTER-D1D2 absorbed dose rate",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "rae-radio",
       "url": "https://science.nasa.gov/mission/explorer-49/",
       "catalogue_entries": [
@@ -8460,7 +8586,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 73,
+          "line": 74,
           "url": "https://science.nasa.gov/mission/explorer-49/",
           "context": "repository_reference"
         },
@@ -8502,7 +8628,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 74,
+          "line": 75,
           "url": "https://doi.org/10.3847/1538-3881/ae18d8",
           "context": "repository_reference"
         },
@@ -9395,7 +9521,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 48,
+          "line": 49,
           "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
           "context": "repository_reference"
         },
@@ -9509,7 +9635,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 52,
+          "line": 53,
           "url": "https://darts.isas.jaxa.jp/en/missions/slim",
           "context": "repository_reference"
         },
@@ -9551,7 +9677,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 63,
+          "line": 64,
           "url": "https://pubmed.ncbi.nlm.nih.gov/10458159/",
           "context": "repository_reference"
         },
@@ -9707,7 +9833,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 61,
+          "line": 62,
           "url": "https://www.esa.int/articles/giant-solar-eruption-felt-on-earth-moon-and-mars",
           "context": "repository_reference"
         },
@@ -9749,7 +9875,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 53,
+          "line": 54,
           "url": "https://ntrs.nasa.gov/citations/20250002845",
           "context": "repository_reference"
         },
@@ -9791,7 +9917,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 69,
+          "line": 70,
           "url": "https://www.nature.com/articles/s43247-025-02399-7",
           "context": "repository_reference"
         },
@@ -9892,7 +10018,7 @@
         },
         {
           "path": "data/sources.tsv",
-          "line": 44,
+          "line": 45,
           "url": "https://trek.nasa.gov/moon/",
           "context": "repository_reference"
         },
@@ -9934,7 +10060,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 40,
+          "line": 41,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -16929,6 +17055,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 174,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 230,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
@@ -17969,6 +18107,18 @@
       "url": "https://ssd.jpl.nasa.gov/horizons/app.html",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 170,
+          "url": "https://ssd.jpl.nasa.gov/horizons/app.html#/x",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 226,
+          "url": "https://ssd.jpl.nasa.gov/horizons/app.html#/x",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -19341,6 +19491,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 166,
+          "url": "https://ssd.jpl.nasa.gov/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 222,
+          "url": "https://ssd.jpl.nasa.gov/",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/",
@@ -19490,6 +19652,18 @@
       "url": "https://ssd.jpl.nasa.gov/email_list.html",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 167,
+          "url": "https://ssd.jpl.nasa.gov/email_list.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 223,
+          "url": "https://ssd.jpl.nasa.gov/email_list.html",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -20414,6 +20588,12 @@
       "url": "https://doi.org/10.1038/s43247-025-02114-6",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/results/2026-12-16-env-b104-diagnosis.md",
+          "line": 22,
+          "url": "https://doi.org/10.1038/s43247-025-02114-6",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/results/2026-12-16-env-chaste-score.md",
           "line": 5,
@@ -22420,6 +22600,12 @@
           "context": "repository_reference"
         },
         {
+          "path": "benchmarks/results/2026-12-16-env-b104-diagnosis.md",
+          "line": 6,
+          "url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+          "context": "repository_reference"
+        },
+        {
           "path": "tools/fetch_benchmark_horizons.py",
           "line": 26,
           "url": "https://ssd.jpl.nasa.gov/api/horizons.api",
@@ -22560,6 +22746,18 @@
       "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 173,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 229,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -24562,6 +24760,33 @@
         "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
         "publisher": "Not recorded in the curated source catalogue.",
         "title": "Not recorded in the curated source catalogue."
+      }
+    },
+    {
+      "id": "url-c08d9ca5741a3856dcd7",
+      "url": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B106.json",
+          "line": 22,
+          "url": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
       }
     },
     {
@@ -28370,6 +28595,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 168,
+          "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 224,
+          "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
@@ -29111,33 +29348,6 @@
       }
     },
     {
-      "id": "url-fafa2ad53f2c230b794c",
-      "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
-      "catalogue_entries": [],
-      "occurrences": [
-        {
-          "path": "benchmarks/cases/B106.json",
-          "line": 19,
-          "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
-          "context": "repository_reference"
-        }
-      ],
-      "bundled_derivative_rights": [],
-      "doi": null,
-      "publisher": null,
-      "title": null,
-      "evidence_status": "citation_only_not_independently_vetted",
-      "upstream_license": null,
-      "upstream_content_machine_readability": "not_verified",
-      "metadata_gaps": {
-        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
-        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
-        "publisher": "Not recorded in the curated source catalogue.",
-        "title": "Not recorded in the curated source catalogue.",
-        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
-      }
-    },
-    {
       "id": "url-fb018ab1974f0e642867",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5921",
       "catalogue_entries": [],
@@ -29322,6 +29532,12 @@
       "url": "https://lroc.im-ldi.com/images/1100",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/cases/B107.json",
+          "line": 12,
+          "url": "https://lroc.im-ldi.com/images/1100",
+          "context": "repository_reference"
+        },
         {
           "path": "data/sites/change-4/site.json",
           "line": 25,
@@ -29695,6 +29911,18 @@
           "context": "repository_reference"
         },
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 169,
+          "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 225,
+          "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
@@ -29917,7 +30145,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 65,
+          "line": 66,
           "url": "https://doi.org/10.1002/2014JA020111",
           "context": "repository_reference"
         },
@@ -29958,7 +30186,7 @@
       "occurrences": [
         {
           "path": "data/sources.tsv",
-          "line": 45,
+          "line": 46,
           "url": "https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=moon",
           "context": "repository_reference"
         },
