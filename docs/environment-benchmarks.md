@@ -19,6 +19,17 @@ Does a depth-resolved regolith column predict lunar temperatures better than the
 
 Only B104 can say anything about prediction. It is one site and one window of ten days.
 
+## Environment hooks per landing site
+
+| Site (site id) | Environment question | Case | State |
+| --- | --- | --- | --- |
+| Apollo 11 | Surface temperature against local time | B101 | coverage step only |
+| Luna 17 / Lunokhod 1 (`luna-17`) | Thermal cycling of the retroreflector on a mare | none yet | needs terrain (no NAC DTM is used; SLDEM2015 only) and a reflector thermal model |
+| Chang'e 4 / Yutu-2 (`change-4`) | Far-side radiation dose rate | B106 | declared, no radiation model |
+| Chandrayaan-3 / Vikram (`chandrayaan-3`) | Top 10 cm regolith temperature | B104 | frozen holdout, predictions recorded, not compared |
+
+No site has an environment accuracy claim.
+
 ## Rules
 
 1. Selection, metrics and roles are fixed in the case file before a run. No pass threshold is set this round.
