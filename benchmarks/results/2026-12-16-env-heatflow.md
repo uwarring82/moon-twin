@@ -1,6 +1,6 @@
 # Environment benchmarks, first run: multi-layer column against Apollo heat flow
 
-16 December 2026, model commit `e154909`, parameters from Hayne et al. 2017 without adjustment. Run by Claude Sonnet 5.5 session `moon-env-lead-1216` on a Mac (not a `qsim-ops` record). Data: [JSON](2026-12-16-env-heatflow.json). Cases [B102](../cases/B102.json) and [B103](../cases/B103.json), reference values reduced from the PDS depth tables, July 1973 to June 1974.
+16 December 2026, model commit `e154909`, parameters from Hayne et al. 2017 without adjustment. Run by Claude Sonnet 5.5 session `moon-env-lead-1216` on a Mac (not a lab record). Data: [JSON](2026-12-16-env-heatflow.json). Cases [B102](../cases/B102.json) and [B103](../cases/B103.json), reference values reduced from the PDS depth tables, July 1973 to June 1974.
 
 These are consistency checks: the parameters were partly adjusted to Apollo probe temperatures, so agreement would not have shown predictive skill. There is no pass threshold.
 
