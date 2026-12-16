@@ -51,3 +51,7 @@ Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 
 - Langseth, Keihm and Peters 1976 and Nagihara et al. 2018 have not been read in full.
 - Why the column is colder than the Apollo probes: global albedo and conductivity, probe disturbance, or both.
 - The B104 slope azimuth (due north) is an inference until site terrain is available.
+
+## B104 diagnosis, 16 December 2026
+
+[First diagnosis](../benchmarks/results/2026-12-16-env-b104-diagnosis.md): the Sun geometry matches JPL Horizons; the case used 6° slope where the paper's total is 10°; the paper reaches its temperatures with a 250 K day-time surrounding that the column lacks. No model change yet.
