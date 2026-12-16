@@ -139,12 +139,32 @@
       "sha256": "43e5afd6aefb5733ca79da9e57ba6208c25c5489f09832263dfa296e3332fc25"
     },
     {
+      "path": "benchmarks/environment/b104-diagnosis.json",
+      "sha256": "7278ae7aa596457797c4443f1e73c9695f142ca428fe8db2879dde5fbc05f007"
+    },
+    {
+      "path": "benchmarks/environment/compare-footprint-sun.mjs",
+      "sha256": "39ffd25a2f70ecb4b5c6256ceda8e57db2fb1bf3828824a9db950d3d27b30802"
+    },
+    {
       "path": "benchmarks/environment/crosscheck-column.py",
       "sha256": "7d3e4bbb50423dd811ba2d5342fb4d6b50a626b1ab2dcb1e74180d7374a754c8"
     },
     {
+      "path": "benchmarks/environment/diagnose-b104.mjs",
+      "sha256": "b942e1f314612d6d4572c2934becc109411651320ac5481d42eeca322f21d295"
+    },
+    {
+      "path": "benchmarks/environment/diviner_rdr.py",
+      "sha256": "bbd0e6ddaf6bbea289d0acc628610d36d73049da65f680d562bb251157e30ae4"
+    },
+    {
       "path": "benchmarks/environment/forcing.mjs",
       "sha256": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815"
+    },
+    {
+      "path": "benchmarks/environment/horizons-sun.json",
+      "sha256": "a9a2df26e2feb1ea25581db2b5564b643dcb942fa30adf715f04c552b8f07a8f"
     },
     {
       "path": "benchmarks/environment/read-chaste-fig1.py",
@@ -153,6 +173,10 @@
     {
       "path": "benchmarks/environment/reduce-apollo-hfe.py",
       "sha256": "0b5c3d71710b2a44b75f172f7c3e823d1db89fe4b2fcf39e6d9b46c8c928df31"
+    },
+    {
+      "path": "benchmarks/environment/reduce_horizons_sun.py",
+      "sha256": "5978e242d58285d59dfd0c5827736bfc535d2210c12ef7e61d36baa6b9e84c3f"
     },
     {
       "path": "benchmarks/environment/regolith-column.mjs",
@@ -189,6 +213,14 @@
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v2/manifest.json",
       "sha256": "83149ba8ae64fb3da9971cfa99c6b8085e0cb68b7a3b66997f54991aa1d50f0f"
+    },
+    {
+      "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+      "sha256": "3c50ce1781e31c66a5deb4ecbf6e9cd2627c31e0e6e0094429111153f19cf505"
+    },
+    {
+      "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+      "sha256": "a659ad9439d76d6b97aeebf623f12f3cb6c931007c3e7e117b0ed9a9864f3d0a"
     },
     {
       "path": "benchmarks/fixtures/horizons/v1/acquisition-script.py",
@@ -291,8 +323,20 @@
       "sha256": "d40814453f9ca7623e466b19a516e384db41ddc58b86e1145e51330f06347179"
     },
     {
+      "path": "benchmarks/results/2026-12-16-env-b101-coverage.json",
+      "sha256": "551eed6d4655f8c28d8a4c3db904dc0ea19b1e90099516b6cc8fb58ded79c936"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b101-coverage.md",
+      "sha256": "688dcf2aa2543083fa523ed0ffdc22116c7ed8514faeb8cd82b8a0b986143093"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b101-sun.json",
+      "sha256": "d64249d4bb7948fd75bb6d287e58123b906db05a7413356821452a0de641ac6d"
+    },
+    {
       "path": "benchmarks/results/2026-12-16-env-b104-diagnosis.md",
-      "sha256": "2e8142de54be7eb230deffaa65d678fd96abb6ef3cf31d68c8bc4a8f981f87bb"
+      "sha256": "ffb4854c66f742da0fe4e0f31af82cb8077f87eb273c752f85e677aeba92c95c"
     },
     {
       "path": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
@@ -5265,6 +5309,12 @@
           "context": "repository_reference"
         },
         {
+          "path": "benchmarks/results/2026-12-16-env-b101-coverage.md",
+          "line": 5,
+          "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+          "context": "repository_reference"
+        },
+        {
           "path": "data/sources.tsv",
           "line": 26,
           "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
@@ -5851,6 +5901,18 @@
         {
           "path": "benchmarks/README.md",
           "line": 74,
+          "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 171,
+          "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 227,
           "url": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
           "context": "repository_reference"
         },
@@ -16434,6 +16496,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 174,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 230,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
@@ -17474,6 +17548,18 @@
       "url": "https://ssd.jpl.nasa.gov/horizons/app.html",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 170,
+          "url": "https://ssd.jpl.nasa.gov/horizons/app.html#/x",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 226,
+          "url": "https://ssd.jpl.nasa.gov/horizons/app.html#/x",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -18774,6 +18860,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 166,
+          "url": "https://ssd.jpl.nasa.gov/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 222,
+          "url": "https://ssd.jpl.nasa.gov/",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/",
@@ -18884,6 +18982,18 @@
       "url": "https://ssd.jpl.nasa.gov/email_list.html",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 167,
+          "url": "https://ssd.jpl.nasa.gov/email_list.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 223,
+          "url": "https://ssd.jpl.nasa.gov/email_list.html",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -21849,6 +21959,18 @@
       "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
       "catalogue_entries": [],
       "occurrences": [
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 173,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 229,
+          "url": "https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
@@ -27605,6 +27727,18 @@
       "catalogue_entries": [],
       "occurrences": [
         {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 168,
+          "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 224,
+          "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
+          "context": "repository_reference"
+        },
+        {
           "path": "benchmarks/fixtures/horizons/v1/eclipse-earth.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/horizons/news.html",
@@ -28833,6 +28967,18 @@
         {
           "path": "benchmarks/README.md",
           "line": 74,
+          "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-apollo11.txt",
+          "line": 169,
+          "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/fixtures/horizons/env-sun-chandrayaan3.txt",
+          "line": 225,
           "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
           "context": "repository_reference"
         },

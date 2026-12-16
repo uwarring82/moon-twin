@@ -1,9 +1,9 @@
 # B104: why the column misses, first diagnosis
 
-16 December 2026, Claude Sonnet 5.5 session `moon-env2-lead-1216`. Nothing was tuned and no model changed. The numbers come from scratch scripts on the owner's Mac, not yet committed; a committed script and a regression check are open.
+16 December 2026, Claude Sonnet 5.5 session `moon-env2-lead-1216`. Nothing was tuned and no model changed. The forcing, balance arithmetic and column numbers are reproduced by `node benchmarks/environment/diagnose-b104.mjs` ([output](../environment/b104-diagnosis.json), checked by `tools/check_env_diagnosis.mjs`). The numbers read from the paper's supplement come from scratch scripts that are not committed.
 
 ## Forcing
-- Sun elevation, azimuth and distance from `benchmarks/environment/forcing.mjs` agree with [JPL Horizons](https://ssd.jpl.nasa.gov/api/horizons.api) (observer on the Moon, MEAN_ME) within 0.002° in elevation and cross-azimuth at the Chandrayaan-3 site (24 August to 3 September 2023) and at Apollo 11 (20 to 23 July 1969).
+- Sun elevation, azimuth and distance from `benchmarks/environment/forcing.mjs` agree with [JPL Horizons](https://ssd.jpl.nasa.gov/api/horizons.api) (observer on the Moon, MEAN_ME) within 0.002° in elevation and cross-azimuth at the Chandrayaan-3 site (24 August to 3 September 2023) and at Apollo 11 (20 to 23 July 1969). The solar zenith angle also agrees with Diviner's own value within 0.002° at Apollo 11 in August 2023 ([B101 coverage step](2026-12-16-env-b101-coverage.md)).
 - One input error of this project: the paper's supplement (Supplementary Methods) gives a total sunward slope of 10°, a 6° local plus a 4° regional slope. B104 used 6°. Noon incident flux: 570 W/m² at 6°, 649 W/m² at 10° with aspect 10° west of north.
 - Column at 12:30 UTC, 28 August: 265 K flat, 290.5 K at 6°, 304 K at 10° (sensitivity, not a new result).
 

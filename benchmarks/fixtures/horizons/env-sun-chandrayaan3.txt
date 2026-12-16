@@ -1,0 +1,233 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+*******************************************************************************
+ Revised: July 31, 2013                  Sun                                 10
+
+ PHYSICAL PROPERTIES (updated 2024-Oct-30):
+  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410
+  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000
+  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408
+  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3"
+  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)
+  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km
+  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d
+  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7
+  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.
+  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8
+  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772
+  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.
+
+  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.
+                                    speed: 19.4 km/s (0.0112 au/day)
+  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.
+                                    speed: 369 +-11 km/s
+*******************************************************************************
+
+
+*******************************************************************************
+Ephemeris / API_USER Tue Dec 15 23:40:40 2026 Pasadena, USA      / Horizons    
+*******************************************************************************
+Target body name: Sun (10)                        {source: DE441}
+Center body name: Moon (301)                      {source: DE441}
+Center-site name: (user defined site below)
+*******************************************************************************
+Start time      : A.D. 2023-Aug-24 00:00:00.0000 UT      
+Stop  time      : A.D. 2023-Sep-03 00:00:00.0000 UT      
+Step-size       : 180 minutes
+*******************************************************************************
+Target pole/equ : IAU_SUN                         {East-longitude positive}
+Target radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       
+Center geodetic : 32.319, -69.373, -4.09182E-13   {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 32.319, 612.05599, -1626.0216   {E-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : MEAN_ME (high precision)        {East-longitude positive}
+Center radii    : 1737.4, 1737.4, 1737.4 km       {Equator_a, b, pole_c}       
+Target primary  : Sun
+Vis. interferer : EARTH (R_eq= 6378.137) km       {source: DE441}
+Rel. light bend : Sun, EARTH                      {source: DE441}
+Rel. lght bnd GM: 1.3271E+11, 3.9860E+05 km^3/s^2                              
+Atmos refraction: NO (AIRLESS)
+RA format       : HMS
+Time format     : CAL 
+Calendar mode   : Mixed Julian/Gregorian
+EOP file        : eop.261215.p270313                                           
+EOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-15. PREDICTS-> 2027-MAR-12
+Units conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s 
+Table cut-offs 1: Elevation (-90.0deg=NO ),Airmass     n.a.    , Daylight (NO )
+Table cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )
+Table cut-offs 3: RA/DEC angular rate (     0.0=NO )                           
+Table format    : Comma Separated Values (spreadsheet)
+********************************************************************************
+ Date__(UT)__HR:MN, , ,Azi_(a-app), Elev_(a-app),             delta,     deldot,
+********************************************************************************
+$$SOE
+ 2023-Aug-24 00:00,*,i,  56.424535,    10.383907,  1.01098748598500,  0.5592087,
+ 2023-Aug-24 03:00,*,i,  54.939757,    10.830264,  1.01102790986895,  0.5605615,
+ 2023-Aug-24 06:00,*,i,  53.450423,    11.268585,  1.01106840854756,  0.5612793,
+ 2023-Aug-24 09:00,*,i,  51.956429,    11.698552,  1.01110893585515,  0.5613532,
+ 2023-Aug-24 12:00,*,i,  50.457681,    12.119848,  1.01114944500638,  0.5607749,
+ 2023-Aug-24 15:00,*,i,  48.954099,    12.532159,  1.01118988861391,  0.5595361,
+ 2023-Aug-24 18:00,*,i,  47.445615,    12.935174,  1.01123021870801,  0.5576289,
+ 2023-Aug-24 21:00,*,i,  45.932176,    13.328588,  1.01127038675808,  0.5550457,
+ 2023-Aug-25 00:00,*,i,  44.413743,    13.712095,  1.01131034369619,  0.5517792,
+ 2023-Aug-25 03:00,*,i,  42.890291,    14.085398,  1.01135003994293,  0.5478226,
+ 2023-Aug-25 06:00,*,i,  41.361808,    14.448201,  1.01138942543543,  0.5431692,
+ 2023-Aug-25 09:00,*,i,  39.828300,    14.800214,  1.01142844965785,  0.5378132,
+ 2023-Aug-25 12:00,*,i,  38.289787,    15.141154,  1.01146706167441,  0.5317489,
+ 2023-Aug-25 15:00,*,i,  36.746304,    15.470742,  1.01150521016494,  0.5249712,
+ 2023-Aug-25 18:00,*,i,  35.197903,    15.788705,  1.01154284346328,  0.5174757,
+ 2023-Aug-25 21:00,*,i,  33.644651,    16.094778,  1.01157990959831,  0.5092583,
+ 2023-Aug-26 00:00,*,i,  32.086630,    16.388703,  1.01161635633801,  0.5003159,
+ 2023-Aug-26 03:00,*,i,  30.523940,    16.670229,  1.01165213123632,  0.4906457,
+ 2023-Aug-26 06:00,*,i,  28.956695,    16.939113,  1.01168718168314,  0.4802459,
+ 2023-Aug-26 09:00,*,i,  27.385025,    17.195122,  1.01172145495723,  0.4691153,
+ 2023-Aug-26 12:00,*,i,  25.809076,    17.438032,  1.01175489828227,  0.4572536,
+ 2023-Aug-26 15:00,*,i,  24.229008,    17.667627,  1.01178745888599,  0.4446612,
+ 2023-Aug-26 18:00,*,i,  22.644997,    17.883702,  1.01181908406227,  0.4313394,
+ 2023-Aug-26 21:00,*,i,  21.057233,    18.086064,  1.01184972123643,  0.4172907,
+ 2023-Aug-27 00:00,*,i,  19.465920,    18.274530,  1.01187931803340,  0.4025182,
+ 2023-Aug-27 03:00,*,i,  17.871273,    18.448928,  1.01190782234883,  0.3870261,
+ 2023-Aug-27 06:00,*,i,  16.273523,    18.609098,  1.01193518242305,  0.3708199,
+ 2023-Aug-27 09:00,*,i,  14.672911,    18.754894,  1.01196134691771,  0.3539058,
+ 2023-Aug-27 12:00,*,i,  13.069689,    18.886181,  1.01198626499498,  0.3362913,
+ 2023-Aug-27 15:00,*,i,  11.464119,    19.002837,  1.01200988639911,  0.3179852,
+ 2023-Aug-27 18:00,*,i,   9.856472,    19.104755,  1.01203216154020,  0.2989971,
+ 2023-Aug-27 21:00,*,i,   8.247029,    19.191841,  1.01205304157983,  0.2793382,
+ 2023-Aug-28 00:00,*,i,   6.636075,    19.264015,  1.01207247851853,  0.2590206,
+ 2023-Aug-28 03:00,*,i,   5.023905,    19.321210,  1.01209042528447,  0.2380578,
+ 2023-Aug-28 06:00,*,i,   3.410815,    19.363376,  1.01210683582335,  0.2164646,
+ 2023-Aug-28 09:00,*,i,   1.797107,    19.390475,  1.01212166518901,  0.1942569,
+ 2023-Aug-28 12:00,*,i,   0.183085,    19.402485,  1.01213486963440,  0.1714519,
+ 2023-Aug-28 15:00,*,i, 358.569053,    19.399398,  1.01214640670256,  0.1480682,
+ 2023-Aug-28 18:00,*,i, 356.955318,    19.381221,  1.01215623531720,  0.1241255,
+ 2023-Aug-28 21:00,*,i, 355.342184,    19.347977,  1.01216431587239,  0.0996448,
+ 2023-Aug-29 00:00,*,i, 353.729952,    19.299702,  1.01217061032107,  0.0746482,
+ 2023-Aug-29 03:00,*,i, 352.118920,    19.236446,  1.01217508226174,  0.0491593,
+ 2023-Aug-29 06:00,*,i, 350.509383,    19.158275,  1.01217769702297,  0.0232024,
+ 2023-Aug-29 09:00,*,i, 348.901627,    19.065269,  1.01217842174534, -0.0031967,
+ 2023-Aug-29 12:00,*,i, 347.295934,    18.957521,  1.01217722546019, -0.0300113,
+ 2023-Aug-29 15:00,*,i, 345.692576,    18.835137,  1.01217407916481, -0.0572137,
+ 2023-Aug-29 18:00,*,i, 344.091816,    18.698239,  1.01216895589363, -0.0847752,
+ 2023-Aug-29 21:00,*,i, 342.493910,    18.546960,  1.01216183078499, -0.1126663,
+ 2023-Aug-30 00:00,*,i, 340.899099,    18.381446,  1.01215268114296, -0.1408564,
+ 2023-Aug-30 03:00,*,i, 339.307615,    18.201856,  1.01214148649402, -0.1693145,
+ 2023-Aug-30 06:00,*,i, 337.719677,    18.008360,  1.01212822863801, -0.1980087,
+ 2023-Aug-30 09:00,*,i, 336.135489,    17.801139,  1.01211289169317, -0.2269067,
+ 2023-Aug-30 12:00,*,i, 334.555246,    17.580387,  1.01209546213504, -0.2559755,
+ 2023-Aug-30 15:00,*,i, 332.979123,    17.346307,  1.01207592882866, -0.2851819,
+ 2023-Aug-30 18:00,*,i, 331.407285,    17.099111,  1.01205428305425, -0.3144922,
+ 2023-Aug-30 21:00,*,i, 329.839880,    16.839024,  1.01203051852592, -0.3438727,
+ 2023-Aug-31 00:00,*,i, 328.277041,    16.566277,  1.01200463140343, -0.3732894,
+ 2023-Aug-31 03:00,*,i, 326.718885,    16.281110,  1.01197662029683, -0.4027084,
+ 2023-Aug-31 06:00,*,i, 325.165514,    15.983772,  1.01194648626410, -0.4320959,
+ 2023-Aug-31 09:00,*,i, 323.617014,    15.674520,  1.01191423280166, -0.4614181,
+ 2023-Aug-31 12:00,*,i, 322.073455,    15.353616,  1.01187986582800, -0.4906416,
+ 2023-Aug-31 15:00,*,i, 320.534892,    15.021332,  1.01184339366036, -0.5197334,
+ 2023-Aug-31 18:00,*,i, 319.001364,    14.677942,  1.01180482698485, -0.5486610,
+ 2023-Aug-31 21:00,*,i, 317.472894,    14.323729,  1.01176417882005, -0.5773923,
+ 2023-Sep-01 00:00,*,i, 315.949490,    13.958980,  1.01172146447444, -0.6058959,
+ 2023-Sep-01 03:00,*,i, 314.431146,    13.583988,  1.01167670149799, -0.6341411,
+ 2023-Sep-01 06:00,*,i, 312.917840,    13.199048,  1.01162990962818, -0.6620980,
+ 2023-Sep-01 09:00,*,i, 311.409536,    12.804462,  1.01158111073078, -0.6897376,
+ 2023-Sep-01 12:00,*,i, 309.906185,    12.400533,  1.01153032873595, -0.7170318,
+ 2023-Sep-01 15:00,*,i, 308.407723,    11.987569,  1.01147758956992, -0.7439533,
+ 2023-Sep-01 18:00,*,i, 306.914073,    11.565881,  1.01142292108266, -0.7704761,
+ 2023-Sep-01 21:00,*,i, 305.425146,    11.135783,  1.01136635297222, -0.7965751,
+ 2023-Sep-02 00:00,*,i, 303.940841,    10.697590,  1.01130791670584, -0.8222263,
+ 2023-Sep-02 03:00,*,i, 302.461043,    10.251619,  1.01124764543868, -0.8474069,
+ 2023-Sep-02 06:00,*,i, 300.985629,     9.798192,  1.01118557393022, -0.8720954,
+ 2023-Sep-02 09:00,*,i, 299.514462,     9.337629,  1.01112173845920, -0.8962712,
+ 2023-Sep-02 12:00,*,i, 298.047397,     8.870253,  1.01105617673714, -0.9199152,
+ 2023-Sep-02 15:00,*,i, 296.584278,     8.396388,  1.01098892782121, -0.9430092,
+ 2023-Sep-02 18:00,*,i, 295.124940,     7.916361,  1.01092003202667, -0.9655365,
+ 2023-Sep-02 21:00,*,i, 293.669209,     7.430496,  1.01084953083929, -0.9874814,
+ 2023-Sep-03 00:00,*,i, 292.216903,     6.939121,  1.01077746682825, -1.0088295,
+$$EOE
+********************************************************************************
+Column meaning:
+ 
+TIME
+
+  Times PRIOR to 1962 are UT1, a mean-solar time closely related to the
+prior but now-deprecated GMT. Times AFTER 1962 are in UTC, the current
+civil or "wall-clock" time-scale. UTC is kept within 0.9 seconds of UT1
+using integer leap-seconds for 1972 and later years.
+
+  Conversion from the internal Barycentric Dynamical Time (TDB) of solar
+system dynamics to the non-uniform civil UT time-scale requested for output
+has not been determined for UTC times after the next July or January 1st.
+Therefore, the last known leap-second is used as a constant over future
+intervals.
+
+  Time tags refer to the UT time-scale conversion from TDB on Earth
+regardless of observer location within the solar system, although clock
+rates may differ due to the local gravity field and no analog to "UT"
+may be defined for that location.
+
+  Any 'b' symbol in the 1st-column denotes a B.C. date. First-column blank
+(" ") denotes an A.D. date.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+  NOTE: "n.a." in output means quantity "not available" at the print-time.
+ 
+SOLAR PRESENCE (OBSERVING SITE)
+  Time tag is followed by a blank, then a solar-presence symbol:
+
+       '*'  Daylight (solar upper-limb on or above apparent horizon)
+       ' '  Night OR body-centered ephemeris
+
+INTERFERING BODY PRESENCE (OBSERVING SITE)
+  The solar-presence symbol is immediately followed by an "interfering body"
+presence symbol.
+
+       'i'  Upper-limb of interfering body on or above apparent horizon
+       ' '  Upper-limb of interfering body below apparent horizon OR body
+              centered ephemeris.
+
+  An "interfering body" is the largest other body in the immediate
+planet/satellite system, potentially compromising visual observations due to
+its brightness. Any such body is identified in the print-out header.
+ 
+ 'Azi_(a-app), Elev_(a-app),' =
+  Airless apparent azimuth and elevation of target center. Compensated
+for light-time, the gravitational deflection of light, stellar aberration,
+precession and nutation. Azimuth is measured clockwise from north:
+
+  North(0) -> East(90) -> South(180) -> West(270) -> North (360)
+
+Elevation angle is with respect to a plane perpendicular to the reference
+surface local zenith direction. TOPOCENTRIC ONLY.  Units: DEGREES
+ 
+ 'delta,     deldot,' =
+   Apparent range ("delta", light-time aberrated) and range-rate ("delta-dot")
+of the target center relative to the observer. A positive "deldot" means the
+target center is moving away from the observer, negative indicates movement
+toward the observer.  Units: AU and KM/S
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+
+********************************************************************************
