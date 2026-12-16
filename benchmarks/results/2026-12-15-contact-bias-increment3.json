@@ -1,0 +1,262 @@
+{
+  "scope": "sensitivity experiment on one event and one site; related models share ephemeris ancestry; the explicit treatment is a first-order implementation with a Sun-centred frame, not Horizons' algorithm; not a physical uncertainty.",
+  "benchmark_case": "B002",
+  "site": {
+    "latitude_deg": 0.67416,
+    "longitude_east_deg": 23.47314,
+    "height_km": 0
+  },
+  "production_radii_km": {
+    "Sun": 695700,
+    "Earth": 6378.137,
+    "Mercury": 2439.7,
+    "Venus": 6051.8,
+    "Mars": 3396.2,
+    "Jupiter": 71492,
+    "Saturn": 60268,
+    "Uranus": 25559,
+    "Neptune": 24764
+  },
+  "definitions": {
+    "residual_s": "Model epoch minus the unchanged linear 30 s reference epoch, in seconds, for every model report.",
+    "delta_from_I0_s": "Reported epoch minus the refined I0 model epoch, in seconds.",
+    "angular_shifts": "At each I0 contact epoch: unsigned Sun and Earth angular displacements against production, in arcseconds.",
+    "separation_shift_arcsec": "Intervention Sun-Earth separation minus production separation; positive means larger separation.",
+    "explicit_routine": "Sun-centred EQJ; three light-time updates, then normalize(d_LT + V/C_AUDAY). Sun target is the origin; Earth target is -GeoVector(Sun, emission time, false).",
+    "velocity": "Central difference of E + M over +/-60 s, in AU/day, using AddDays on the observation AstroTime.",
+    "approximations": [
+      "Sun-versus-barycentre velocity offset (about 13 m/s) is neglected.",
+      "Site rotation velocity (about 4.6 m/s) is neglected; site position is included at observation time.",
+      "Both production angular radii are retained. The Earth retarded range differs by about 1e-6 relative.",
+      "Only azimuth and altitude are replaced; every other sky/body field is retained from production."
+    ],
+    "statistics": "Population moments over four signed model residuals; mean-square fraction = mean^2 / mean(residual^2), null if all residuals are zero.",
+    "epoch_precision": "ISO UTC strings have milliseconds; epoch_ms retains the numerical root for residual arithmetic."
+  },
+  "reference": {
+    "method": "linear_gap_interpolation",
+    "sample_seconds": 30,
+    "sample_count": 721,
+    "contacts": {
+      "start": {
+        "epoch_ms": 1741927337679.002,
+        "epoch_utc": "2025-03-14T04:42:17.679Z"
+      },
+      "totalStart": {
+        "epoch_ms": 1741931788392.8994,
+        "epoch_utc": "2025-03-14T05:56:28.392Z"
+      },
+      "totalEnd": {
+        "epoch_ms": 1741940622403.0928,
+        "epoch_utc": "2025-03-14T08:23:42.403Z"
+      },
+      "end": {
+        "epoch_ms": 1741945077394.2383,
+        "epoch_utc": "2025-03-14T09:37:57.394Z"
+      }
+    }
+  },
+  "provenance": {
+    "sha256": {
+      "benchmarks/cases/B002.json": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "benchmarks/fixtures/horizons/v1/manifest.json": "b1b620c0a157826355fa007c37e4586b19733236b247c00b0302af2cb81e0c0b",
+      "benchmarks/fixtures/horizons/v1/acquisition-script.py": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+      "benchmarks/fixtures/horizons/v1/query-spec.json": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+      "benchmarks/fixtures/horizons/v1/points-sun.json": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+      "benchmarks/fixtures/horizons/v1/points-earth.json": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+      "benchmarks/fixtures/horizons/v1/eclipse-sun.json": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+      "benchmarks/fixtures/horizons/v1/eclipse-earth.json": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+      "benchmarks/contact-bias-increment3.mjs": "2399d59bf87db744999a89ca99aa8d0d6a93b3885d7396820ef21ccfadb903e7",
+      "benchmarks/contact-bias-increment3.test.mjs": "3c5a432e6251e5458adc419acf908ad79e7287103396a9b07f6ae7215fdda5ee",
+      "benchmarks/contact-bias-diagnostic.mjs": "a92fbee1916fa8bc861a5fffdaa8c684ee50c97be5500dba563a23acebf665d0",
+      "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+      "benchmarks/horizons.mjs": "46d2a2df5df5e729c73e723e3dd144c29019c15b7dd5d0150f2bdd3f26770653",
+      "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+      "explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+      "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+      "explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+      "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85"
+    },
+    "interventions_declared": [
+      "I6d1",
+      "I6d2"
+    ]
+  },
+  "baseline": {
+    "id": "I0",
+    "name": "baseline",
+    "contacts": {
+      "start": {
+        "epoch_ms": 1741927334743.1946,
+        "epoch_utc": "2025-03-14T04:42:14.743Z",
+        "residual_s": -2.935807373046875,
+        "delta_from_I0_s": 0
+      },
+      "totalStart": {
+        "epoch_ms": 1741931785297.0886,
+        "epoch_utc": "2025-03-14T05:56:25.297Z",
+        "residual_s": -3.095810791015625,
+        "delta_from_I0_s": 0
+      },
+      "totalEnd": {
+        "epoch_ms": 1741940620234.8328,
+        "epoch_utc": "2025-03-14T08:23:40.234Z",
+        "residual_s": -2.168260009765625,
+        "delta_from_I0_s": 0
+      },
+      "end": {
+        "epoch_ms": 1741945075071.869,
+        "epoch_utc": "2025-03-14T09:37:55.071Z",
+        "residual_s": -2.322369384765625,
+        "delta_from_I0_s": 0
+      }
+    },
+    "summary": {
+      "mean_residual_s": -2.6305618896484377,
+      "rms_s": 2.6597819654367667,
+      "rms_about_mean_s": 0.39317203409183554,
+      "mean_square_fraction_due_to_common_mean": 0.9781489070333812
+    }
+  },
+  "interventions": [
+    {
+      "id": "I6d1",
+      "name": "Sun explicit only",
+      "contacts": {
+        "start": {
+          "epoch_ms": 1741927333170.3186,
+          "epoch_utc": "2025-03-14T04:42:13.170Z",
+          "residual_s": -4.508683349609375,
+          "delta_from_I0_s": -1.5728759765625
+        },
+        "totalStart": {
+          "epoch_ms": 1741931783728.7903,
+          "epoch_utc": "2025-03-14T05:56:23.728Z",
+          "residual_s": -4.664109130859375,
+          "delta_from_I0_s": -1.56829833984375
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940618639.9841,
+          "epoch_utc": "2025-03-14T08:23:38.639Z",
+          "residual_s": -3.763108642578125,
+          "delta_from_I0_s": -1.5948486328125
+        },
+        "end": {
+          "epoch_ms": 1741945073481.598,
+          "epoch_utc": "2025-03-14T09:37:53.481Z",
+          "residual_s": -3.912640380859375,
+          "delta_from_I0_s": -1.59027099609375
+        }
+      },
+      "summary": {
+        "mean_residual_s": -4.212135375976563,
+        "rms_s": 4.2294172452416,
+        "rms_about_mean_s": 0.3819500082390729,
+        "mean_square_fraction_due_to_common_mean": 0.9918444738624561
+      },
+      "angular_shifts_at_I0": {
+        "start": {
+          "epoch_ms": 1741927334743.1946,
+          "epoch_utc": "2025-03-14T04:42:14.743Z",
+          "sun_shift_arcsec": 0.7317746926798689,
+          "earth_shift_arcsec": 0,
+          "separation_shift_arcsec": -0.703064505065413
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785297.0886,
+          "epoch_utc": "2025-03-14T05:56:25.297Z",
+          "sun_shift_arcsec": 0.7318753814608927,
+          "earth_shift_arcsec": 0,
+          "separation_shift_arcsec": -0.636934585651943
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620234.8328,
+          "epoch_utc": "2025-03-14T08:23:40.234Z",
+          "sun_shift_arcsec": 0.7318491218523906,
+          "earth_shift_arcsec": 0,
+          "separation_shift_arcsec": 0.6479518044211545
+        },
+        "end": {
+          "epoch_ms": 1741945075071.869,
+          "epoch_utc": "2025-03-14T09:37:55.071Z",
+          "sun_shift_arcsec": 0.7317220542490263,
+          "earth_shift_arcsec": 0,
+          "separation_shift_arcsec": 0.709074381674327
+        }
+      }
+    },
+    {
+      "id": "I6d2",
+      "name": "Sun and Earth both explicit",
+      "contacts": {
+        "start": {
+          "epoch_ms": 1741927334628.7537,
+          "epoch_utc": "2025-03-14T04:42:14.628Z",
+          "residual_s": -3.050248291015625,
+          "delta_from_I0_s": -0.11444091796875
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785185.3943,
+          "epoch_utc": "2025-03-14T05:56:25.185Z",
+          "residual_s": -3.207505126953125,
+          "delta_from_I0_s": -0.1116943359375
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620109.4055,
+          "epoch_utc": "2025-03-14T08:23:40.109Z",
+          "residual_s": -2.293687255859375,
+          "delta_from_I0_s": -0.12542724609375
+        },
+        "end": {
+          "epoch_ms": 1741945074949.1882,
+          "epoch_utc": "2025-03-14T09:37:54.949Z",
+          "residual_s": -2.445050048828125,
+          "delta_from_I0_s": -0.1226806640625
+        }
+      },
+      "summary": {
+        "mean_residual_s": -2.7491226806640627,
+        "rms_s": 2.776300359527065,
+        "rms_about_mean_s": 0.38751538417016634,
+        "mean_square_fraction_due_to_common_mean": 0.9805174859428892
+      },
+      "angular_shifts_at_I0": {
+        "start": {
+          "epoch_ms": 1741927334743.1946,
+          "epoch_utc": "2025-03-14T04:42:14.743Z",
+          "sun_shift_arcsec": 0.7317746926798689,
+          "earth_shift_arcsec": 0.6772323718832495,
+          "separation_shift_arcsec": -0.05108152211414563
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785297.0886,
+          "epoch_utc": "2025-03-14T05:56:25.297Z",
+          "sun_shift_arcsec": 0.7318753814608927,
+          "earth_shift_arcsec": 0.6770391990632803,
+          "separation_shift_arcsec": -0.04537297975093679
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620234.8328,
+          "epoch_utc": "2025-03-14T08:23:40.234Z",
+          "sun_shift_arcsec": 0.7318491218523906,
+          "earth_shift_arcsec": 0.6766541874267351,
+          "separation_shift_arcsec": 0.051098671848649246
+        },
+        "end": {
+          "epoch_ms": 1741945075071.869,
+          "epoch_utc": "2025-03-14T09:37:55.071Z",
+          "sun_shift_arcsec": 0.7317220542490263,
+          "earth_shift_arcsec": 0.6764620362785677,
+          "separation_shift_arcsec": 0.054739175879149116
+        }
+      }
+    }
+  ],
+  "direction_probe": {
+    "epoch_ms": 1741932000000,
+    "epoch_utc": "2025-03-14T06:00:00.000Z",
+    "sun_shift_arcsec": 0.7318783176965395,
+    "earth_shift_arcsec": 0,
+    "separation_shift_arcsec": -0.6291439687242928
+  }
+}
