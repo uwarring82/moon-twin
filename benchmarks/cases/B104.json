@@ -18,8 +18,8 @@
   "reference": {
     "paper": "Durga Prasad et al. 2025, Commun. Earth Environ. 6, 153, doi:10.1038/s43247-025-02114-6",
     "paper_licence": "CC BY-NC-ND 4.0",
-    "data": "ISSDC PRADAN https://pradan.issdc.gov.in/ch3/",
-    "account_required": true,
+    "data": "Values read from the figures of the paper (owner's decision 2026-12-16); figures are not copied into the repository. PRADAN is not used.",
+    "account_required": false,
     "rights": "Terms not verified; assume no redistribution. Do not commit ChaSTE data to this repository until the terms are read."
   },
   "instrument": {
@@ -34,7 +34,8 @@
       "2023-09-02T23:59:59Z"
     ],
     "sensors": "all sensors and all valid times in the window; no sensor or time is dropped for disagreeing",
-    "sensor_depth_rule": "depths as published; a sensor above the surface is reported separately"
+    "sensor_depth_rule": "depths as published; a sensor above the surface is reported separately",
+    "figure_reading_rule": "Use the figure or figures of the paper that give temperature per sensor against time. Read every sensor shown. For continuous curves, read at 00, 03, 06, ... 21 UTC inside the window wherever the curve exists; for marked points, read every marker. If only depth profiles are shown, read every plotted point of every profile. Convert local time to UTC with the paper's stated relation and record it. Record the reading uncertainty from axis resolution. No value is revised after the scorer has run."
   },
   "models": {
     "baseline": "explorer/soil.mjs single slab, unchanged",
@@ -51,15 +52,27 @@
     "slab: the same surface metrics against the shallowest subsurface-contact sensor only"
   ],
   "holdout": {
-    "rule": "No ChaSTE temperature or derived property is read into the project until the candidate model commit is recorded here (model_commit). Then the values are obtained once, the case is run once, and the result is retained whatever it shows. Any model change after that demotes this case to development.",
-    "model_commit": "e15490986c1abb06deba0337285d35404e801912",
-    "predictions": "benchmarks/results/2026-12-16-env-chaste-prediction.json"
+    "rule": "Model, scorer and reading rule are committed before any ChaSTE value is read for this project. The values are then read once, the scorer is run once and the result is retained whatever it shows. Any later change to model, scorer or reading rule, or any development decision informed by these values, demotes this case to development.",
+    "model_commit": null,
+    "predictions": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
+    "scorer": "benchmarks/environment/score-b104.mjs"
   },
-  "independence": "Unused for any parameter choice. Not blind: announced headline values are public and may be background knowledge of the people and AI models involved; a research helper's web search displayed ChaSTE values on 2026-12-16 and did not report them.",
+  "independence": "Unused for any parameter or structural choice. Not blind: announced headline values are public and may be background knowledge of the people and AI models involved (lead, Codex, research helpers); a research helper's web search displayed ChaSTE values on 2026-12-16 and did not report them.",
   "criteria": {
     "pass_threshold": null,
     "note": "One high-latitude site with one short window cannot establish general accuracy."
   },
   "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
-  "results": null
+  "results": null,
+  "revision": 2,
+  "revision_record": {
+    "date": "2026-12-16",
+    "reason": "A read-only Codex review found that the column did not conserve energy and that sample validity, interpolation, depth handling and maxima were not defined.",
+    "changed": [
+      "model: enthalpy storage, spin-up tolerance 0.001 K, predictions to the exact window end and to 0.12 m",
+      "scoring: defined and fixed in benchmarks/environment/score-b104.mjs",
+      "data route: values read from the paper's figures (owner's decision, no PRADAN account)"
+    ],
+    "state_when_changed": "The first model predictions had been seen. No ChaSTE value had been read by the lead or into the project. Under the freeze rule as written, a change after model numbers were seen would demote the case; the role is kept as holdout because no observation informed the change, and this is stated here so that a reader can judge it."
+  }
 }

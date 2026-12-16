@@ -12,6 +12,8 @@ export function range(x,min,max=Infinity,name='value') {
 export function rho(z,H=C.H){range(z,0);range(H,1e-6);return C.rhoD-(C.rhoD-C.rhoS)*Math.exp(-z/H);}
 export function Kc(z,H=C.H){return C.Kd-(C.Kd-C.Ks)*(C.rhoD-rho(z,H))/(C.rhoD-C.rhoS);}
 export function capacity(T){range(T,1,1000);return C.c0+T*(C.c1+T*(C.c2+T*(C.c3+T*C.c4)));}
+// Specific enthalpy (J/kg), analytic integral of capacity; arbitrary zero at 0 K.
+export function enthalpy(T){range(T,1,1000);return T*(C.c0+T*(C.c1/2+T*(C.c2/3+T*(C.c3/4+T*C.c4/5))));}
 export function conductivity(z,T,H=C.H){range(T,1,1000);return Kc(z,H)*(1+C.chi*(T/C.referenceTemperature)**3);}
 export function albedo(theta){range(theta,0,Math.PI);return Math.min(1,Math.max(0,C.A0+C.a*(theta/(Math.PI/4))**3+C.b*(theta/(Math.PI/2))**8));}
 export class RegolithColumn {
@@ -36,7 +38,7 @@ export class RegolithColumn {
       b[0]=4*e*t[0]**3+g[0];upper[0]=-g[0];d[0]=absorbed+3*e*t[0]**4;
       for(let i=1;i<n;i++){
         const mass=rho(this.z[i],this.H)*capacity(t[i])*this.vol[i]/dt;
-        a[i]=-g[i-1];upper[i]=i<n-1?-g[i]:0;b[i]=mass-a[i]-upper[i];d[i]=mass*old[i]+(i===n-1?C.Q:0);
+        a[i]=-g[i-1];upper[i]=i<n-1?-g[i]:0;b[i]=mass-a[i]-upper[i];d[i]=mass*t[i]-rho(this.z[i],this.H)*this.vol[i]/dt*(enthalpy(t[i])-enthalpy(old[i]))+(i===n-1?C.Q:0);
       }
       for(let i=1;i<n;i++){const f=a[i]/b[i-1];b[i]-=f*upper[i-1];d[i]-=f*d[i-1];}
       const next=new Array(n);next[n-1]=d[n-1]/b[n-1];
@@ -56,7 +58,7 @@ export class RegolithColumn {
       this.T.forEach((v,i)=>mean[i]+=v*dt/period);this.fluxes().forEach((v,i)=>flux[i]+=v*dt/period);}
     return {mean,flux};
   }
-  equilibrate(forcing,{period=C.P,maxPeriods=200,tolerance=0.01}={}){
+  equilibrate(forcing,{period=C.P,maxPeriods=500,tolerance=0.001}={}){
     range(period,1);range(maxPeriods,1,10000);if(!Number.isInteger(maxPeriods))throw new RangeError('integer maxPeriods required');range(tolerance,1e-8,1);
     const history=[];let previous=null,result;
     for(let p=1;p<=maxPeriods;p++){

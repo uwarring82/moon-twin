@@ -20,18 +20,18 @@ function gradient(rows,key){
   const denominator=rows.reduce((s,r)=>s+(r.depth_m-x)**2,0);
   return denominator?rows.reduce((s,r)=>s+(r.depth_m-x)*(r[key]-y),0)/denominator:null;
 }
-export async function runCase({caseId,H=C.H,obs}={}){
+export async function runCase({caseId,H=C.H,obs,commit=null}={}){
   if(!['B102','B103','B104'].includes(caseId))throw new RangeError('--case must be B102, B103 or B104');
-  if(caseId==='B104'&&obs!==undefined)throw new RangeError('B104 rejects --obs: the holdout is not unblinded');
   if(H!==0.06&&H!==0.07)throw new RangeError('--h must be 0.06 or 0.07');
   const caseBytes=await readFile(new URL(`../cases/${caseId}.json`,import.meta.url)),spec=JSON.parse(caseBytes);
   const sha=b=>createHash('sha256').update(b).digest('hex');
   const names=['regolith-column.mjs','forcing.mjs','run-env.mjs','../../explorer/soil.mjs','../../explorer/ephemeris.mjs','../../explorer/vendor/astronomy-2.1.19.mjs','../../explorer/vision.mjs','../../explorer/history.mjs'];
   const hashes=Object.fromEntries(await Promise.all(names.map(async n=>[n,sha(await readFile(new URL(n,import.meta.url)))])));
   const site={latitude:spec.target.latitude_deg,longitude:spec.target.longitude_east_deg};
-  let sensors=[];
+  let sensors=[],obsHash=null;
   if(obs!==undefined){
-    const data=JSON.parse(await readFile(obs,'utf8'));
+    const bytes=await readFile(obs),data=JSON.parse(bytes);obsHash=sha(bytes);
+    if(data.case_id!==caseId||JSON.stringify(data.window_utc)!==JSON.stringify(spec.selection.window_utc))throw new RangeError('obs case_id and window_utc must match the case');
     if(!Array.isArray(data.sensors))throw new RangeError('obs.sensors must be an array');
     sensors=data.sensors;
     for(const r of sensors){if(typeof r.probe!=='string'||!r.probe)throw new RangeError('sensor probe must be a nonempty string');range(r.depth_m,0,100);range(r.median_K,1,1000);}
@@ -42,14 +42,14 @@ export async function runCase({caseId,H=C.H,obs}={}){
   const forcing=createForcing({...site,mode:dated?'dated':'periodic',slope:dated?spec.target.slope_deg:0,slopeAzimuth:dated?spec.target.slope_azimuth_deg:0});
   const periodic=dated?createForcing({...site,slope:spec.target.slope_deg,slopeAzimuth:spec.target.slope_azimuth_deg,declination:forcing(start).subsolarLatitude*180/Math.PI}):forcing;
   const equilibrium=column.equilibrate(periodic);
-  const output={case_id:caseId,H,A0:C.A0,scope:'model output, no observational validation',
-    numerics:{scheme:'backward Euler; iterated properties; Newton radiation; harmonic faces',dt_s:column.dt,z_m:column.z,matchingDepth_m:column.z[column.match],requestedMatchingDepth_m:C.zc,
-      tolerance_K:0.01,maxPeriods:200,nonlinearTolerance_K:1e-7,nonlinearMaxIterations:60,
+  const output={case_id:caseId,generated:new Date().toISOString(),model_commit:commit,window_utc:spec.selection.window_utc,H,A0:C.A0,scope:'model output, no observational validation',
+    numerics:{scheme:'backward Euler enthalpy; Newton storage and radiation; iterated conductivity; harmonic faces',dt_s:column.dt,z_m:column.z,matchingDepth_m:column.z[column.match],requestedMatchingDepth_m:C.zc,
+      tolerance_K:0.001,maxPeriods:500,nonlinearTolerance_K:1e-7,nonlinearMaxIterations:60,
       surfaceStorage:'massless; first material volume extends to surface',
       deepCorrection:'harmonic-resistance Q/K integration; preserve periodic anomaly; first node at or below zc',
       datedSpinupPeriods:dated?12:0,meanRule:'right endpoint, duration weighted',depthRule:'linear interpolation'},
     convergence:{converged:equilibrium.converged,periods:equilibrium.history.length,last:equilibrium.history.at(-1),history:equilibrium.history},
-    sha256:{case:sha(caseBytes),models:hashes}};
+    sha256:{case:sha(caseBytes),obs:obsHash,models:hashes}};
   if(!equilibrium.converged)throw new RangeError(`Periodic spin-up did not converge after ${equilibrium.history.length} periods`);
   if(!dated){
     const result=column.cycle(periodic),depths=[...new Set([0.35,0.49,0.80,0.83,0.91,0.96,1.30,1.38,1.77,2.30,...sensors.map(r=>r.depth_m)])].sort((a,b)=>a-b);
@@ -65,10 +65,12 @@ export async function runCase({caseId,H=C.H,obs}={}){
     let slab=240;
     // The converged periodic state seeds a full twelve dated synodic periods.
     for(let t=start-12*C.P;t<start;){const dt=Math.min(column.dt,start-t);t+=dt;const f=forcing(t);column.step(f,dt);slab=slabStep(slab,f.incidentOnSurface,dt);}
-    const depths=[0,0.005,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.10];output.depths_m=depths;output.predictions=[];
-    for(let t=start;t<=end;t+=1800){
-      if(t>start){const f=forcing(t);column.step(f,1800);slab=slabStep(slab,f.incidentOnSurface,1800);}
+    const depths=[0,0.005,0.01,0.015,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12];output.depths_m=depths;output.predictions=[];
+    for(let t=start;;){
       output.predictions.push({utc:new Date(t*1000).toISOString(),temperature_K:depths.map(z=>column.at(z)),slabSurface_K:slab});
+      if(t===end)break;
+      const dt=Math.min(column.dt,end-t);t+=dt;
+      const f=forcing(t);column.step(f,dt);slab=slabStep(slab,f.incidentOnSurface,dt);
     }
   }
   return output;
@@ -77,8 +79,8 @@ async function main(args){
   const options={};
   for(let i=0;i<args.length;i++){
     const key=args[i];if(key==='--json')continue;
-    if(!['--case','--h','--obs'].includes(key)||i+1===args.length)throw new RangeError('Usage: --case B102|B103|B104 [--h 0.07] [--obs FILE] [--json]');
-    const value=args[++i];options[{'--case':'caseId','--h':'H','--obs':'obs'}[key]]=key==='--h'?Number(value):value;
+    if(!['--case','--h','--obs','--commit'].includes(key)||i+1===args.length)throw new RangeError('Usage: --case B102|B103|B104 [--h 0.07] [--obs FILE] [--commit HASH] [--json]');
+    const value=args[++i];options[{'--case':'caseId','--h':'H','--obs':'obs','--commit':'commit'}[key]]=key==='--h'?Number(value):value;
   }
   console.log(JSON.stringify(await runCase(options),null,2));
 }
