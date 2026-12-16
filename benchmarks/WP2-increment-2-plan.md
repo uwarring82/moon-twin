@@ -35,7 +35,7 @@ Horizons documentation check (read 2026-12-15 of <https://ssd-api.jpl.nasa.gov/d
 
 ## Declared set for the first build (I6, offline)
 
-I6a Earth light-time only; I6b Earth stellar aberration only; I6c both (the only combination, declared in advance as the reference's treatment); I6v validation of the explicit routine on the Sun against the production Sun direction (not a contact experiment; more than 0.5 arcsec disagreement marks I6a to I6c not interpretable). The vendored astronomy build exports no barycentric states (only GeoMoon, GeoVector, RotationAxis and a few others), so the routine is Sun-centred with first-order aberration and neglects the Sun-barycentre offset (about 13 m/s) and the site's rotation speed (4.6 m/s). Prompt: `/Users/uwarring/dev/jobs/2026-12-15-moon-twin/codex-wp2-inc2/prompt.md`.
+I6a Earth light-time only; I6b Earth stellar aberration only; I6c both (the only combination, declared in advance as the reference's treatment); I6v validation of the explicit routine on the Sun against the production Sun direction (not a contact experiment; more than 0.5 arcsec disagreement marks I6a to I6c not interpretable). The vendored astronomy build exports no barycentric states (only GeoMoon, GeoVector, RotationAxis and a few others), so the routine is Sun-centred with first-order aberration and neglects the Sun-barycentre offset (about 13 m/s) and the site's rotation speed (4.6 m/s). Prompt: `<local-jobs>/2026-12-15-moon-twin/codex-wp2-inc2/prompt.md`.
 
 ## Open before anything runs
 
