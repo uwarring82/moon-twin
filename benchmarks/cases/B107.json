@@ -1,0 +1,52 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B107",
+  "title": "Chang'e 4 in-situ near-surface temperature (far side, held-out site)",
+  "status": "frozen_not_read",
+  "role": "holdout",
+  "comparison_kind": "observational_in_situ",
+  "protocol": "docs/environment-benchmarks.md",
+  "target": {
+    "latitude_deg": -45.4561,
+    "longitude_east_deg": 177.5885,
+    "position_source": "LROC lander position, https://lroc.im-ldi.com/images/1100",
+    "slope_rule": "Slope and azimuth as stated in the text of the reference paper for the sensor location; flat if none is stated. Not chosen or changed after any temperature value has been read."
+  },
+  "reference": {
+    "paper": "Xiao, Yu, Huang et al. 2022, National Science Review 9(11), nwac175, doi:10.1093/nsr/nwac175",
+    "paper_licence": "CC BY 4.0 (Crossref record, checked 2026-12-16)",
+    "data": "Values from the paper's figures or supplementary tables. Agency archives that need an account are not used.",
+    "account_required": false
+  },
+  "selection": {
+    "sensors": "every temperature sensor for which the reference gives temperature against time; none is dropped for disagreeing",
+    "time_rule": "the whole time span shown; continuous curves are read every 6 h of UTC from the first midnight UTC inside the span, marked points are all read",
+    "sensor_depth_rule": "depth as published; a sensor in or on the regolith with no stated depth is depth 0; a sensor above the surface is reported separately and left out of the primary metric",
+    "time_conversion": "the relation between local time and UTC stated by the reference is used and recorded",
+    "reading_uncertainty": "from axis resolution, recorded at reading; no value is revised after the scorer has run"
+  },
+  "models": {
+    "baseline": "explorer/soil.mjs single slab, unchanged",
+    "candidate": "the model committed in the freeze commit of this case's predictions; the Hayne column of benchmarks/environment/regolith-column.mjs without any added term is always reported beside it",
+    "tuning": "Every parameter, including any term for the lander or surroundings, is fixed in the freeze commit. Nothing is changed to reduce a residual of this case."
+  },
+  "metrics": [
+    "mean signed residual per sensor, K",
+    "RMS residual per sensor and over all sensor-times, K (primary: all sensor-times at depth >= 0)",
+    "residual in the time and value of each sensor's maximum and minimum",
+    "slab: the same metrics against the shallowest sensor at depth >= 0"
+  ],
+  "holdout": {
+    "rule": "Model, forcing, scorer and predictions are committed before the reference's text, figures or tables are opened for this project. The values are then read once, the scorer is run once and the result is retained whatever it shows. Any later change to model, scorer or reading rule, or any development decision informed by these values, demotes this case to development.",
+    "model_commit": null,
+    "predictions": null
+  },
+  "independence": "The column's parameters (Hayne et al. 2017) predate the Chang'e 4 landing of January 2019. Not blind: the paper's headline results may be background knowledge of the people and AI models involved. The declaring session saw only the paper's title, authors, journal, date and licence, and its citation in the supplement of Durga Prasad et al. 2025.",
+  "criteria": {
+    "pass_threshold": null,
+    "note": "One site cannot establish general accuracy. Lander-mounted or lander-deployed sensors also see the lander."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "revision": 1,
+  "results": null
+}
