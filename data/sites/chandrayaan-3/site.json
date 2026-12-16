@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Chandrayaan-3 / Vikram",
+  "source": {
+    "id": "nac-vikram1",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1.TIF",
+    "citation": "NAC_DTM_VIKRAMSITE1; NASA PDS, retrieved 2026-12-16T06:41:19Z",
+    "credit": "NASA/GSFC/Arizona State University"
+  },
+  "coordinate_system": {
+    "type": "lunar-local-offsets",
+    "radius_m": 1737400.0,
+    "units": "m",
+    "scene_axes": "x east, y up, z south",
+    "local_method": "Local spherical approximation: lat=lat0+north/R; lon=lon0+east/(R*cos(lat0)), in radians.",
+    "height_m": 531.906830473266,
+    "height_note": "Absolute bilinear source height at lander; grid heights are relative. Storage quantisation is not accuracy."
+  },
+  "registration": {
+    "method": "Anchor at cited lander position",
+    "latitude_deg": -69.3741,
+    "longitude_east_deg": 32.32,
+    "frame": "not stated by the source",
+    "absolute_registration_validated": false,
+    "note": "Position source: https://lroc.im-ldi.com/images/1314; no independent terrain/frame tie validated."
+  },
+  "uncertainty": {
+    "position_covariance_m2": null,
+    "reason": "No positional covariance supplied by cited source.",
+    "status": "mapped-reconstruction",
+    "limitations": [
+      "The regional grid covers only 660 m each way: the source DTM has no-data samples from about 680 m from the lander, and gaps are not filled.",
+      "DTM made from images taken before the landing.",
+      "No rover traverse reconstructed.",
+      "Local spherical approximation; no site-specific accuracy benchmark run."
+    ]
+  },
+  "equipment": [
+    {
+      "id": "lander",
+      "name": "Chandrayaan-3 / Vikram",
+      "east_m": 0,
+      "north_m": 0,
+      "position_covariance_m2": null
+    }
+  ],
+  "traverses": [],
+  "photo_stations": []
+}

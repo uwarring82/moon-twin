@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Chang'e 4 / Yutu-2, Von Karman",
+  "source": {
+    "id": "nac-change4",
+    "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE4/NAC_DTM_CHANGE4.TIF",
+    "citation": "NAC_DTM_CHANGE4; NASA PDS, retrieved 2026-12-16T06:41:19Z",
+    "credit": "NASA/GSFC/Arizona State University"
+  },
+  "coordinate_system": {
+    "type": "lunar-local-offsets",
+    "radius_m": 1737400.0,
+    "units": "m",
+    "scene_axes": "x east, y up, z south",
+    "local_method": "Local spherical approximation: lat=lat0+north/R; lon=lon0+east/(R*cos(lat0)), in radians.",
+    "height_m": -5928.402969840925,
+    "height_note": "Absolute bilinear source height at lander; grid heights are relative. Storage quantisation is not accuracy."
+  },
+  "registration": {
+    "method": "Anchor at cited lander position",
+    "latitude_deg": -45.4561,
+    "longitude_east_deg": 177.5885,
+    "frame": "not stated by the source",
+    "absolute_registration_validated": false,
+    "note": "Position source: https://lroc.im-ldi.com/images/1100; no independent terrain/frame tie validated."
+  },
+  "uncertainty": {
+    "position_covariance_m2": null,
+    "reason": "No positional covariance supplied by cited source.",
+    "status": "mapped-reconstruction",
+    "limitations": [
+      "Uses LROC position; Liu et al. 2019 report a different position several hundred metres away (45.4446 S, 177.5991 E).",
+      "No rover traverse reconstructed.",
+      "Local spherical approximation; no site-specific accuracy benchmark run."
+    ]
+  },
+  "equipment": [
+    {
+      "id": "lander",
+      "name": "Chang'e 4 / Yutu-2, Von Karman",
+      "east_m": 0,
+      "north_m": 0,
+      "position_covariance_m2": null
+    }
+  ],
+  "traverses": [],
+  "photo_stations": []
+}

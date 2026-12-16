@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Chang'e 4 / Yutu-2, Von Karman",
+  "files": [
+    {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE4/NAC_DTM_CHANGE4.TIF",
+      "sha256": "268e5759ee244b2d51327c4f61e7a051bcb2c42fa199165927e8c8597c3a5f38",
+      "bytes": 48057695,
+      "retrieved_at_utc": "2026-12-16T06:41:19Z",
+      "frame": "not stated by the source",
+      "rights_note": "Public-domain NASA PDS product under LROC terms; cite the product",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "citation": "NAC_DTM_CHANGE4; NASA PDS, retrieved 2026-12-16T06:41:19Z",
+      "credit": "NASA/GSFC/Arizona State University",
+      "units": "m"
+    }
+  ],
+  "normalized_product": {
+    "path": "data/sites/change-4/site.json",
+    "sha256": "bca966ab84a066ecd556c43a27ff660e7ffddc3d81ae4f50f4c58d3d5b78fd2b",
+    "frame": "lunar local offsets anchored to not stated by the source",
+    "units": "m",
+    "source_ids": [
+      "nac-change4"
+    ]
+  },
+  "transform": {
+    "code": "tools/build_landing_site.py",
+    "sha256": "e49933aaf424f2f859efa1a6561b6f007da9b4a6fea382a78efd34842bf47272"
+  }
+}

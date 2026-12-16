@@ -4,7 +4,7 @@ Declared comparison gates, reference ancestry and the distinction between reprod
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:667d180264ab92c4b29c17b3c350faffaa090bfdea0e9c31d6017705f93f0d2f
+Knowledge snapshot: sha256:b10eef3825c6d20c8636ff5b02de05ed84bc15d2c4b0539f1fd8ae589d123e93
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## B002 preserves its original 60-second gate

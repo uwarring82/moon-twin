@@ -29,6 +29,7 @@ A tier is a list of what exists. It is not a quality or accuracy grade. No site-
 - **Check:** grid size, hash, no-data count, and the height at the lander post against the source product.
 - **Check:** heights at several separated posts, including edges and corners, against the source, so that a shifted or flipped grid shows; frame, datum and pixel registration; the lander falls on valid data.
 - **Receipt:** the grid entry and the script that reproduces the grid from the hashed source.
+- **Tool:** `python3 tools/build_landing_site.py <site> --input <downloaded file>` reads `data/sites/<site>/source.json` (pinned size and SHA-256, projection, grid extents) and writes grids, plan and manifest; `--check` compares byte for byte. It refuses no-data samples: shrink the extent and say so, do not fill gaps. CI cannot run `--check` without the source files; [check_landing_sites.py](../tools/check_landing_sites.py) checks what is committed.
 - **Apollo 11 taught:** the two local grids are copies from an earlier project, pinned to a commit. A new site should be reproducible from the public product by a script kept here. Storage quantisation is not measurement accuracy.
 - **Do not** upsample a coarse product and present it as close terrain. If only SLDEM2015 exists, the site has no close grid.
 

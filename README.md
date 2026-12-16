@@ -66,6 +66,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | The Moon’s origin, interior, rocks, regolith, exosphere, dust, water and radiation | [Science and data categories](docs/science.md) · [Source catalogue](data/sources.tsv) · [Physical parameters and constraints](data/body.json) |
 | Gas from the soil, natural impact ejecta, and human-made orbital debris | [Surface weather experiment](atlas.html#weather) · [Physics, LADEE measurements and weather priorities](docs/lunar-weather.md) |
 | Surface charging, crustal magnetism, plasma, induction and radio | [Map, measurements and research findings](docs/electromagnetism.md) · [View the magnetic map](atlas.html#magnetism) |
+| Landing sites of four countries (draft list) | [Site page](docs/sites.html) · [Site playbook](docs/site-playbook.md) · [Sources and limits](docs/site-candidates.md) |
 | Terrain, gravity and vertical reference systems | [Terrain guide](docs/terrain.md) · [Grid dimensions, sources and checksums](data/terrain/grids.json) |
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |

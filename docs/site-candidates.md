@@ -1,6 +1,6 @@
 # Three further landing sites: sources, terrain and rights
 
-Checked on 2026-12-16 by session moon-sites-lead-1216 (Claude Sonnet) for the [site playbook](site-playbook.md). **Status: proposed. The owner has not yet confirmed the choice of sites.**
+Checked on 2026-12-16 by session moon-sites-lead-1216 (Claude Sonnet) for the [site playbook](site-playbook.md). **Status: the owner confirmed these three sites on 2026-12-16 (card 20261216-074057-d89e). T1 is built; see the [site page](sites.html).**
 
 Two levels of checking are used. **Checked**: the lead fetched the page or the file header directly. **Reported**: a research subagent read the page through a summarising fetch; recheck before a value enters the [assumptions register](assumptions.html).
 
@@ -20,7 +20,8 @@ These ids are a draft for review. They are not yet the stable ids the owner aske
 
 - **Luna 17:** there is no close terrain. The height grid cannot show the rover or its track. A research stereo DTM is described in [EPSC 2012-477](https://meetingorganizer.copernicus.org/EPSC2012/EPSC2012-477.pdf); no public download was found (reported).
 - **Chang'e 4:** a Chinese team gives 45.4446 S, 177.5991 E ([Liu et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6760200/), reported). This differs from the LROC position by several hundred metres. The site plan uses the LROC value and records the difference.
-- **Chandrayaan-3:** the DTM predates the landing. The elevation printed on the LROC page (532 m) has not been checked against the DTM's datum.
+- **Chandrayaan-3:** the DTM predates the landing and has no-data gaps from about 680 m from the lander, so the regional grid stops at 660 m. At the lander it reads 531.9 m; the LROC page prints 532 m.
+- **Source files:** not kept in the repository. The window used for Luna 17 is bytes of rows 11035 to 11254 of the SLDEM2015 tile.
 
 ## Traverses
 

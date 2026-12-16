@@ -4,7 +4,7 @@ Survey sampling, height references and image dates, with synthetic rocks and vis
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:667d180264ab92c4b29c17b3c350faffaa090bfdea0e9c31d6017705f93f0d2f
+Knowledge snapshot: sha256:b10eef3825c6d20c8636ff5b02de05ed84bc15d2c4b0539f1fd8ae589d123e93
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Orbital imagery is a later reference survey
@@ -114,7 +114,7 @@ Uncertainty: unknown; Product accuracy has not been propagated through datum adj
 ### Evidence records
 
 - supports: [data/terrain/grids.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/terrain/grids.json); json-pointer: /grids/eagle/datum.
-  SHA-256: 2b2d029f14d7e115b6a168f06f59b7edcb770acbddc1e0a13763c51f6d015d3e
+  SHA-256: e3a3ef001478ac4888b96277a6d228b110055f9432eea0af5d3657f865c19c0c
   Excerpt: Height relative to the Eagle centre sample.
   Source nac-a11: [NAC_DTM_APOLLO11](https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11)
 - qualifies: [docs/terrain.md](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/terrain.md); text: (whole text).
