@@ -84,7 +84,7 @@
     },
     {
       "path": "benchmarks/cases/B106.json",
-      "sha256": "64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1"
+      "sha256": "93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945"
     },
     {
       "path": "benchmarks/cases/B107.json",
@@ -2547,12 +2547,13 @@
     {
       "id": "benchmarks/cases/B106.json",
       "path": "benchmarks/cases/B106.json",
-      "sha256": "64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1",
-      "size_bytes": 1450,
+      "sha256": "93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945",
+      "size_bytes": 3301,
       "media_type": "application/json",
       "source_ids": [
         "url-2374b1283c88a4a841fc",
-        "url-fafa2ad53f2c230b794c"
+        "url-c08d9ca5741a3856dcd7",
+        "url-f7fa4ddd332e0e845950"
       ],
       "native_metadata": [
         {
@@ -2571,30 +2572,58 @@
                 "instrument": "Chang'e 4 LND",
                 "paper": "Wimmer-Schweingruber et al. 2020, doi:10.1007/s11214-020-00725-3",
                 "data": "CNSA/NAOC Lunar and Planetary Data Release System (account need and terms not verified)",
-                "data_statement": "https://doi.org/10.1126/sciadv.abk1760"
+                "data_statement": "https://doi.org/10.1126/sciadv.abk1760",
+                "access": "Not in RadLab (no Chang'e 4 instrument listed for 5 January 2019 or 28 October 2021, checked 2026-12-16). The CNSA release system was not entered; no account was created."
               },
               "orbit": {
-                "instrument": "LRO CRaTER",
-                "product": "urn:nasa:pds:lro.crater",
-                "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
-                "account_required": false
+                "instrument": "LRO CRaTER, detector pair D1&D2",
+                "product": "NASA OSDR RadLab data API, instrument_id CRaTER-D1D2, field absorbed_dose_rate (preliminary, curated by NASA and LBNL)",
+                "url": "https://visualization.osdr.nasa.gov/radlab/api/",
+                "unit": "uGy/h",
+                "unit_source": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+                "native_archive": "urn:nasa:pds:lro.crater (its secondary-science records carry counts, no dose rate)",
+                "account_required": false,
+                "coverage_timestamps_only": {
+                  "checked": "2026-12-16",
+                  "quiet_hours": 314,
+                  "event_hours": 100
+                }
               }
             },
-            "planned_target": "28 October 2021 solar particle event and a quiet cosmic-ray interval",
             "models": {
               "note": "No radiation model exists in the repository."
             },
             "missing": [
               "radiation model",
               "detector operator and shielding geometry",
-              "fit and holdout intervals"
+              "surface (LND) series for the event",
+              "roles for model development and holdout"
             ],
             "criteria": {
               "pass_threshold": null,
-              "note": "Declared only."
+              "note": "Declared only: no model, so no prediction and no pass threshold. Orbit values at D1&D2 are not surface values and are not converted."
             },
             "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
-            "results": null
+            "results": null,
+            "revision": 2,
+            "revision_reason": "Revision 2, before any 2021 CRaTER value and any 28 October 2021 LND value was read: revision 1 left the orbit product, the intervals and the metrics open. They are fixed here. Seen beforehand: hourly CRaTER-D1D2 values for 00:00-03:00 on 5 January 2019 (outside both intervals, to find the column name), timestamps of the 2021 intervals, and, in search-result summaries, LND's published quiet-time average dose rate at the surface.",
+            "selection": {
+              "quiet_interval_utc": [
+                "2021-10-14T00:00:00",
+                "2021-10-28T00:00:00"
+              ],
+              "event_interval_utc": [
+                "2021-10-28T00:00:00",
+                "2021-11-02T00:00:00"
+              ],
+              "sample_rule": "Every hourly record whose timestamp is in [start, end) with a finite, non-negative value; no other rejection. Missing hours are counted, not filled."
+            },
+            "metrics": [
+              "quiet mean, sample standard deviation and hour count, uGy/h",
+              "event maximum hourly dose rate minus quiet mean, uGy/h",
+              "event excess dose: sum over event hours of (rate minus quiet mean) x 1 h, uGy",
+              "event hour count"
+            ]
           },
           "is_based_on": []
         }

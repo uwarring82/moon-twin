@@ -3551,6 +3551,9 @@
           "@id": "https://doi.org/10.1002/2013JE004580"
         },
         {
+          "@id": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate"
+        },
+        {
           "@id": "https://science.nasa.gov/svs/lro-at-the-june-15-2011-lunar-eclipse-view-from-the-moon/"
         },
         {
@@ -3953,6 +3956,9 @@
           "@id": "https://images-assets.nasa.gov/image/KSC-as11-40-5877/KSC-as11-40-5877~thumb.jpg"
         },
         {
+          "@id": "https://visualization.osdr.nasa.gov/radlab/api/"
+        },
+        {
           "@id": "https://science.nasa.gov/mission/ladee/"
         },
         {
@@ -3978,9 +3984,6 @@
         },
         {
           "@id": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=OMNI_HRO_1MIN¶meters=Time%2CBX_GSE%2CBY_GSE%2CBZ_GSE%2Cflow_speed%2Cproton_density&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json"
-        },
-        {
-          "@id": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/"
         },
         {
           "@id": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5921"
@@ -4659,16 +4662,19 @@
       ],
       "name": "benchmarks/cases/B106.json",
       "encodingFormat": "application/json",
-      "contentSize": "1450",
+      "contentSize": "3301",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1"
+        "@id": "#sha256-93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945"
       },
       "isBasedOn": [
         {
           "@id": "https://doi.org/10.1126/sciadv.abk1760"
         },
         {
-          "@id": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/"
+          "@id": "https://visualization.osdr.nasa.gov/radlab/api/"
+        },
+        {
+          "@id": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate"
         }
       ]
     },
@@ -7047,9 +7053,9 @@
       "@type": "File",
       "name": "data/metadata/inventory.json",
       "encodingFormat": "application/json",
-      "contentSize": "911890",
+      "contentSize": "914057",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-2891cb4cae563deecea94b0bb49d39385ebf3aaaeac71fe74e21ee57b0d49eda"
+        "@id": "#sha256-290f97dd3634f56ca41483afcbfa0199c6cdf8596046e8de5cd520f9ba350ef9"
       }
     },
     {
@@ -7067,9 +7073,9 @@
       "@type": "File",
       "name": "data/metadata/sources.json",
       "encodingFormat": "application/json",
-      "contentSize": "1306244",
+      "contentSize": "1307487",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-e1a3b7d1474f7ec755b3f62fdf7beb0de88ed535b9bf23e45360902562c348bb"
+        "@id": "#sha256-e35add84e43bffb5b21c22563471dffd8c8fc0d84834bd5f304bed9d1efaa74e"
       }
     },
     {
@@ -9619,9 +9625,9 @@
       "@type": "File",
       "name": "docs/environment-benchmarks.md",
       "encodingFormat": "text/markdown",
-      "contentSize": "4630",
+      "contentSize": "4697",
       "http://spdx.org/rdf/terms#checksum": {
-        "@id": "#sha256-fc2aeaac00d789b2e7bdda62b3ae40fef5ae96c26926612be6b9c6349f118145"
+        "@id": "#sha256-1e0c03ed63883cfe53f55055a8cb12cbc52bfdca8d81d5eb47290f191f29795b"
       }
     },
     {
@@ -18318,6 +18324,14 @@
       "http://spdx.org/rdf/terms#checksumValue": "1d8c12ea4153c6b5d501b0a40606c63fdc423b26fcb5c83a2f45e2ebb05378db"
     },
     {
+      "@id": "#sha256-1e0c03ed63883cfe53f55055a8cb12cbc52bfdca8d81d5eb47290f191f29795b",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "1e0c03ed63883cfe53f55055a8cb12cbc52bfdca8d81d5eb47290f191f29795b"
+    },
+    {
       "@id": "#sha256-1e306a4a604e98793930b8a638fac9ae5a3df05116dae5ca5fe054f781bfa4d2",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -18462,14 +18476,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "285ab97bb74a068a494db34c84414381febe00b5f65a869b00b4a81b1f03de1e"
     },
     {
-      "@id": "#sha256-2891cb4cae563deecea94b0bb49d39385ebf3aaaeac71fe74e21ee57b0d49eda",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "2891cb4cae563deecea94b0bb49d39385ebf3aaaeac71fe74e21ee57b0d49eda"
-    },
-    {
       "@id": "#sha256-28a112ebc6b35766fe5aed98c60054ee01c51a6a5397806b3e59654a8db4ab65",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -18484,6 +18490,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "290ba483acb714c16a0b6393eab572d7879090888db5ea0ae3714a98c1508144"
+    },
+    {
+      "@id": "#sha256-290f97dd3634f56ca41483afcbfa0199c6cdf8596046e8de5cd520f9ba350ef9",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "290f97dd3634f56ca41483afcbfa0199c6cdf8596046e8de5cd520f9ba350ef9"
     },
     {
       "@id": "#sha256-2955679ce59018eead1e3006b101a60ed838a3c7976d31c8d69abac8791f6337",
@@ -19558,14 +19572,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "646f579ff418dac45201119610d5521a8799b1d8b997b059bc37e631f9111fd8"
     },
     {
-      "@id": "#sha256-64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1"
-    },
-    {
       "@id": "#sha256-64cebc8d8ed8dd74ecea8d2e3c79b4c909900a3c10f17da5f88115e111258a47",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -20508,6 +20514,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "93ded1e199b5812f9477e45860d3eaf68677298f6065a6aa18fe3f281098b44f"
+    },
+    {
+      "@id": "#sha256-93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "93e82b4b96a625d3dcbfd85669cf0ebd13015ec892db623a957d292f5c448945"
     },
     {
       "@id": "#sha256-9451cd70d36b5204fa7ff3ff99a417d185488d7021bc44cd4363f874a1ad4f31",
@@ -21926,14 +21940,6 @@
       "http://spdx.org/rdf/terms#checksumValue": "e15892b2cdbbf2087abfa0db5eff76a1926d511e8b8dcb29dc261a596373cec3"
     },
     {
-      "@id": "#sha256-e1a3b7d1474f7ec755b3f62fdf7beb0de88ed535b9bf23e45360902562c348bb",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "e1a3b7d1474f7ec755b3f62fdf7beb0de88ed535b9bf23e45360902562c348bb"
-    },
-    {
       "@id": "#sha256-e2a1732f2d0f7e4e8cd0dbadb7cdcf47687bb0a0b8c2ac2927e8e15eb939c966",
       "@type": "http://spdx.org/rdf/terms#Checksum",
       "http://spdx.org/rdf/terms#algorithm": {
@@ -21948,6 +21954,14 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "e30e8760fe106d206d249f69706b066e602d6804b29457ec2e6ad5a32596fc14"
+    },
+    {
+      "@id": "#sha256-e35add84e43bffb5b21c22563471dffd8c8fc0d84834bd5f304bed9d1efaa74e",
+      "@type": "http://spdx.org/rdf/terms#Checksum",
+      "http://spdx.org/rdf/terms#algorithm": {
+        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
+      },
+      "http://spdx.org/rdf/terms#checksumValue": "e35add84e43bffb5b21c22563471dffd8c8fc0d84834bd5f304bed9d1efaa74e"
     },
     {
       "@id": "#sha256-e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
@@ -22348,14 +22362,6 @@
         "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
       },
       "http://spdx.org/rdf/terms#checksumValue": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2"
-    },
-    {
-      "@id": "#sha256-fc2aeaac00d789b2e7bdda62b3ae40fef5ae96c26926612be6b9c6349f118145",
-      "@type": "http://spdx.org/rdf/terms#Checksum",
-      "http://spdx.org/rdf/terms#algorithm": {
-        "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
-      },
-      "http://spdx.org/rdf/terms#checksumValue": "fc2aeaac00d789b2e7bdda62b3ae40fef5ae96c26926612be6b9c6349f118145"
     },
     {
       "@id": "#sha256-fc8d4eee46f37def335b976768c1eae8bb6c0b2df95da86fb721e2d7f8325cb2",
@@ -26400,6 +26406,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+      "@type": "CreativeWork",
+      "name": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+      "identifier": "https://visualization.osdr.nasa.gov/radlab/kb/absorbed_dose_rate",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://science.nasa.gov/svs/lro-at-the-june-15-2011-lunar-eclipse-view-from-the-moon/",
       "@type": "CreativeWork",
       "name": "https://science.nasa.gov/svs/lro-at-the-june-15-2011-lunar-eclipse-view-from-the-moon/",
@@ -27338,6 +27351,13 @@
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
+      "@id": "https://visualization.osdr.nasa.gov/radlab/api/",
+      "@type": "CreativeWork",
+      "name": "https://visualization.osdr.nasa.gov/radlab/api/",
+      "identifier": "https://visualization.osdr.nasa.gov/radlab/api/",
+      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
+    },
+    {
       "@id": "https://science.nasa.gov/mission/ladee/",
       "@type": "CreativeWork",
       "name": "https://science.nasa.gov/mission/ladee/",
@@ -27398,13 +27418,6 @@
       "@type": "CreativeWork",
       "name": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=OMNI_HRO_1MIN¶meters=Time%2CBX_GSE%2CBY_GSE%2CBZ_GSE%2Cflow_speed%2Cproton_density&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
       "identifier": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=OMNI_HRO_1MIN¶meters=Time%2CBX_GSE%2CBY_GSE%2CBZ_GSE%2Cflow_speed%2Cproton_density&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
-      "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
-    },
-    {
-      "@id": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
-      "@type": "CreativeWork",
-      "name": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
-      "identifier": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
       "description": "Registered source link; see data/metadata/sources.json for its evidence status, occurrence context and unresolved metadata."
     },
     {
