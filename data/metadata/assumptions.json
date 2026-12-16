@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "0c108bfe8899b2f3af6552371170793c7d791651cdbae1553df6e4b95f84be26"
+      "sha256": "a4de88a086343aaee38e2c05c200ed6da8e5e2a2d53fd8b29a46bc6c1e4060ba"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -629,6 +629,48 @@
             "data/terrain/grids.json",
             "docs/site-candidates.md"
           ]
+        },
+        {
+          "title": "Chang'e 4 · lander position against the terrain orthoimages",
+          "paragraphs": [
+            "Measured inputs: the two 1.4 m orthoimages of LROC NAC_DTM_CHANGE4 (images M1303619844 and M1303640934 of 2019-02-01, after the 3 January 2019 landing; PDS label: equirectangular, radius 1,737,400 m) and the cited lander position used as the scene anchor (LROC image 1100). The product readme gives a 1.09 m RMS elevation difference to LOLA. Model choices: the lander was picked by eye by an AI session, with an assigned uncertainty of 2 pixels (2.8 m) on each axis. Result: the pick minus the cited position is 1.9 m west and 1.0 m north in one image, 1.2 m east and 0.9 m south in the other (distances 2.1 m and 1.5 m). Scope: a consistency check of the anchor against this terrain product, not an independent absolute validation: the cited position may derive from the same images, and both orthoimages share the one terrain model. Absolute registration stays unvalidated. Code and checks: tool, record with window hashes and picks, tests. Open: a second person's pick; independently published positions and their reference frames; the same check for Chandrayaan-3, whose terrain model predates the landing, and for Luna 17, which has no NAC terrain model in the archive query of 2026-12-16."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://lroc.im-ldi.com/images/1100",
+              "label": "LROC image 1100"
+            },
+            {
+              "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE4/NAC_DTM_CHANGE4_README.TXT",
+              "label": "product readme"
+            },
+            {
+              "href": "../tools/register_site_ortho.py",
+              "label": "tool",
+              "path": "tools/register_site_ortho.py"
+            },
+            {
+              "href": "../data/sites/change-4/registration-tie.json",
+              "label": "record with window hashes and picks",
+              "path": "data/sites/change-4/registration-tie.json"
+            },
+            {
+              "href": "../tools/check_registration.mjs",
+              "label": "tests",
+              "path": "tools/check_registration.mjs"
+            }
+          ],
+          "id": "terrain:c627b47f8b40",
+          "source_ids": [
+            "url-1eb3ba40342e861ed34c",
+            "url-fc7064e9abfe9d78747e"
+          ],
+          "repository_links": [
+            "tools/register_site_ortho.py",
+            "data/sites/change-4/registration-tie.json",
+            "tools/check_registration.mjs"
+          ]
         }
       ],
       "links": [
@@ -733,6 +775,29 @@
           "path": "docs/site-candidates.md"
         },
         {
+          "href": "https://lroc.im-ldi.com/images/1100",
+          "label": "LROC image 1100"
+        },
+        {
+          "href": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE4/NAC_DTM_CHANGE4_README.TXT",
+          "label": "product readme"
+        },
+        {
+          "href": "../tools/register_site_ortho.py",
+          "label": "tool",
+          "path": "tools/register_site_ortho.py"
+        },
+        {
+          "href": "../data/sites/change-4/registration-tie.json",
+          "label": "record with window hashes and picks",
+          "path": "data/sites/change-4/registration-tie.json"
+        },
+        {
+          "href": "../tools/check_registration.mjs",
+          "label": "tests",
+          "path": "tools/check_registration.mjs"
+        },
+        {
           "href": "../tools/check.py",
           "label": "Dataset and physics checks"
         },
@@ -753,6 +818,7 @@
         "nac-a11-mosaic",
         "sldem",
         "url-110010a5f3de3447b929",
+        "url-1eb3ba40342e861ed34c",
         "url-231c2d950bf48b76f6a7",
         "url-4355f9d26764d7789ce6",
         "url-7c950666590815220009",

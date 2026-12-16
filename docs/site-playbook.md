@@ -40,6 +40,7 @@ A tier is a list of what exists. It is not a quality or accuracy grade. No site-
 - **Check:** the importer reproduces `site.json` byte for byte; offline tests.
 - **Check:** the lander position against the cited source, with any frame conversion written out. A reproducible import can still use the wrong convention.
 - **Receipt:** the importer, its hash in the manifest, the test.
+- **Check the anchor where an orthoimage shows the lander:** record a pick and its offset with `tools/register_site_ortho.py` ([Chang'e 4 record](../data/sites/change-4/registration-tie.json)). This is a consistency check against the terrain product, not an absolute validation.
 - **Apollo 11 taught:** the published station and the map basemap differ by about 0.5 m, and no per-feature covariance is published. So `absolute_registration_validated` stays `false` and `position_covariance_m2` stays `null` until a benchmark says otherwise. Do not digitise a route from a figure and call it a survey ([registration notes](apollo11-registration.md)).
 
 ## 4. Originals and knowledge (T2)
