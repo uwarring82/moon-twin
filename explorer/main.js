@@ -88,6 +88,10 @@ const {makeScene}=await import('./scene.js');
 const scene = await makeScene(canvas, terrain,{artifactRegistry,equipmentManifest,hasselbladManifest});
 const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
 const stride=makeStride();
+$('#display-scale').addEventListener('change',event=>{
+  scene.setDisplayScale(event.target.value);
+  dirty=true;
+});
 const updateSoil=makeSoilPanel(terrain,scene.gravity);
 const drawMap = makeMap($('#map'), terrain, scene, (x,z) => {
   closeInspection(false);

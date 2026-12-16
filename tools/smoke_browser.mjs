@@ -262,6 +262,49 @@ async function retainScene(name) {
     await writeFile(join(process.env.MOON_SCREENSHOT_DIR,name+'.png'),Buffer.from(shot.data,'base64'));
   }
 }
+async function checkDisplayComparison() {
+  const comparisonImage=async()=>{
+    const clip=await run(`(() => {const r=document.querySelector('#space').getBoundingClientRect();
+      return {x:r.x,y:r.y,width:r.width,height:r.height,scale:1};})()`);
+    return (await command('Page.captureScreenshot',{clip})).data;
+  };
+  // Fixed daylight UTC and elevated southeast framing: soil around Eagle and
+  // its westward shadow, using the same pose for every scale and viewport.
+  await visit('surface.html?mode=replay&time=1969-07-21T06:00:00Z');
+  await until(()=>run("!!document.querySelector('#status[hidden]')"),'comparison surface');
+  for(const [name,width,height,mobile] of [['desktop',1280,900,false],['phone',390,844,true]]) {
+    await metrics(width,height,mobile);
+    await run(`document.querySelector('[data-site=eagle]').click();
+      document.querySelector('[data-mode=fly]').click();
+      for(let i=0;i<3;i++) document.querySelector('[data-key=KeyS]').click();`);
+    const point=await run(`(() => {const r=document.querySelector('#space').getBoundingClientRect();
+      return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    await command('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y+100,button:'left',buttons:1});
+    await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x,y:point.y+100,button:'left',clickCount:1});
+    await retainScene('display-'+name+'-default');
+    const original=await comparisonImage();
+    const state=()=>run(`({utc:document.querySelector('[data-date]').value,
+      east:document.querySelector('#east').textContent,north:document.querySelector('#north').textContent,
+      height:document.querySelector('#height').textContent,gain:document.querySelector('#space').dataset.displayGain})`);
+    const before=await state();
+    let linear;
+    for(const scale of ['linear','logarithmic','off']) {
+      await run(`document.querySelector('#sky-open').click();
+        {const control=document.querySelector('#display-scale');control.value=${JSON.stringify(scale)};
+        control.dispatchEvent(new Event('change'));}
+        document.querySelector('#sky-close').click();`);
+      await retainScene('display-'+name+'-'+scale);
+      assert.equal(await run("document.querySelector('#space').dataset.displayScale"),scale);
+      assert.deepEqual(await state(),before,'scale preserves UTC, position and gain');
+      const pixels=await comparisonImage();
+      if(scale==='linear') linear=pixels;
+      if(scale==='logarithmic') assert.notEqual(pixels,linear,'log curve must change rendered pixels');
+      if(scale!=='off') assert.equal(await run("document.querySelector('#space').dataset.cameraExposure"),'1.000');
+      else assert.equal(pixels,original,'off restores the original rendering exactly');
+    }
+  }
+}
 async function retainViewport(name) {
   if (!process.env.MOON_SCREENSHOT_DIR) return;
   const shot = await command('Page.captureScreenshot');
@@ -673,6 +716,7 @@ async function checkSite() {
   await metrics(1040,700);
 
   await checkArtifactInspection({run,visit,until,metrics,command,retainScene,landerImage,pressEscape,assertEquipment});
+  await checkDisplayComparison();
 
   // Missing geometry evidence must not silently fall back to a known-looking
   // equipment scene. The independently loaded mapped location remains useful.
