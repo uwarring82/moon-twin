@@ -61,10 +61,10 @@ def main(marks_path, feat_path, out_path):
             for c, p, _ in sols:
                 pr, zc = project(p, X, f)
                 R = Rot.from_rotvec(p[:3]).as_matrix()
-                n = R[:, 2]  # plane normal in camera frame
+                n = -R[:, 2]  # outward (+y panel) normal in camera frame: the fit axes (x, z) have x cross z = -y
                 rec['poses'].append({'cost_px2': c, 'rms_px': float(np.sqrt(c / 4)), 'distance_m': float(p[5]),
                                      'normal_cam': n.round(4).tolist(), 'angle_normal_to_view_deg': float(np.degrees(np.arccos(abs(n[2])))),
-                                     'facing_camera': bool(n[2] < 0)})
+                                     'facing_camera': bool(np.dot(n, p[3:]) < 0)})
             res.append(rec)
     json.dump({'kind': 'B009 planar fit PROPOSAL, nothing frozen, AI marks (weak independence)',
                'marks_sha256': hashlib.sha256(open(marks_path, 'rb').read()).hexdigest(),
