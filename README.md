@@ -4,6 +4,15 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 [Explore Moon Twin in your browser](https://uwarring82.github.io/moon-twin/) · [How Moon Twin works](https://uwarring82.github.io/moon-twin/docs/model-guide.html) · [Apollo 11 site guide](https://uwarring82.github.io/moon-twin/docs/apollo11.html) · [Guided films and transcripts](https://uwarring82.github.io/moon-twin/#tours)
 
+## Development direction
+
+The [Moon Twin roadmap](docs/roadmap.md) guides three connected directions:
+a transferable reconstruction playbook for international missions; observation-driven
+environmental models progressing toward tested predictions; and interfaces to technical and cultural
+neighbors. Evidence, uncertainty, rights, accessibility and knowledge access underpin
+all three. Milestones and pilot choices are proposals; current capabilities and their
+limits remain documented below.
+
 The welcome page introduces the evidence layers and opens into readable scientific and Apollo 11 guides, with optional technical detail. The primary [Tranquility Base entry](https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-21T18:00:00Z) selects the historical state after ascent at 18:00 UTC on 21 July 1969, when the descent stage remained on the Moon. Modern terrain, partial historical reconstruction and illustrative surface processes are identified separately. The complete NASA lunar-module model appears during the landed interval; both vehicle states use approximate display registration. The [Apollo 11 site plan](https://uwarring82.github.io/moon-twin/docs/apollo11-site.html) adds eight mapped equipment locations, 453 route segments and 86 photograph stations, with reference-marker links into the explorer. Camera poses, detailed instrument attitudes and independent site registration remain open. A first conditional photographic comparison now reports reflector-array residuals.
 
 The films show an **earlier model snapshot: edition 1.0, dated 11 December 2026**. [Publication revision 0b936b3](https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4) preserves the originals; the exact recording time and rendering checkout are unknown. This edition predates the complete landed vehicle, mapped equipment and explicit Sandbox separation. The lower stage in post-ascent shots is appropriate for their simulated dates. The web guides describe the current model and its limitations. The 30-second tour introduces Eagle and an illustrative visitor’s bootprint. The 100-second film follows the March 2025 eclipse, and the 300-second field tour traces the science behind the scene. Original narration, captions, shot times and simulated UTC are preserved; simulated UTC is separate from the edition date and elapsed film time. [Recording provenance and original checksums](tours/recordings.json) · [Scripts](tours/scripts.md) · [Review record](tours/review.md) · [Credits and reuse](docs/reuse.html) · [Citation](CITATION.cff) · [RO-Crate metadata](ro-crate-metadata.json)
