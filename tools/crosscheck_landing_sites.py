@@ -1,4 +1,4 @@
-"""Cross-check two landing-site DTM readings against independent LOLA-based products.
+"""Cross-check two landing-site DTM readings against separate LOLA-based products (not independent: the DTMs may be controlled to LOLA).
 
 Not part of CI: it needs the source files. Run with a directory DL holding
   change-4/NAC_DTM_CHANGE4.TIF
@@ -12,7 +12,7 @@ both from https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/
 
     python3 tools/crosscheck_landing_sites.py DL
 
-Mirrored and transposed readings are negative controls: they must correlate worse.
+Mirrored and transposed readings are negative controls, printed for the reader to compare; nothing is asserted.
 """
 import sys,json,math,array,statistics as st
 from pathlib import Path
@@ -41,4 +41,4 @@ for sid,f,ref,half,step in (('change-4','change-4/NAC_DTM_CHANGE4.TIF',ref_c4,25
             except ValueError: continue
             x.append(h); y.append(ref(*ll(e,n)))
         d=[p-q for p,q in zip(x,y)]
-        print(sid,name,'n=%d corr=%.3f offset=%.1f m rms=%.1f m relief_sd=%.1f m'%(len(x),st.correlation(x,y),st.mean(d),st.pstdev(d),st.pstdev(y)))
+        print(sid,name,'n=%d corr=%.3f offset=%.1f m diff_sd=%.1f m relief_sd=%.1f m'%(len(x),st.correlation(x,y),st.mean(d),st.pstdev(d),st.pstdev(y)))
