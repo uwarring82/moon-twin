@@ -3,6 +3,9 @@ import {displayScaleGLSL} from './display-scale.mjs';
 
 // Capture every surface path before clipping/encoding, including unlit markers,
 // custom multiplicative shadows and environment reflections. Never capture sky.
+export const displayComparisonSupported=renderer=>
+  ['EXT_color_buffer_float','EXT_color_buffer_half_float'].some(name=>renderer.extensions.has(name));
+
 export function makeDisplayComparison(renderer) {
   let target=null;
   const size=new T.Vector2(),clear=new T.Color();

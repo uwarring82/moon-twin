@@ -36,10 +36,11 @@ async function readFile(name) {
 }
 
 async function readGrid(meta) {
+  if(meta.nodata_count>0) throw new Error(`Terrain gaps require an explicit mask: ${meta.file}`);
   const data = new DataView(await (await readFile(meta.file)).arrayBuffer());
   const {width, height, spacing_m: step, metres_per_dn: scale} = meta;
   if (data.byteLength !== width * height * 2) throw new Error(`Incomplete terrain file: ${meta.file}`);
-  const [east, north] = meta.center_east_north_from_eagle_m;
+  const [east, north] = meta.center_east_north_from_eagle_m ?? [0,0];
   const x = Array.from({length: width}, (_, i) => east + (i - (width - 1) / 2) * step);
   const z = Array.from({length: height}, (_, i) => -north + (i - (height - 1) / 2) * step);
   const post = (i, j) => data.getInt16(2 * (j * width + i), true) * scale;
@@ -68,14 +69,17 @@ function interval(axis, v) {
   return lo;
 }
 
-export async function loadTerrain() {
+export async function loadTerrain(siteId='apollo11') {
+  const apollo=!['change-4','chandrayaan-3','luna-17'].includes(siteId);
   const {grids} = await (await readFile('grids.json')).json();
-  const [survey, region] = await Promise.all([readGrid(grids.eagle), readGrid(grids.regional)]);
-  const local = {...survey, sample: removeVehicleMound(survey.sample)};
+  const close=apollo ? grids.eagle : grids[siteId+'-close'];
+  const regional=apollo ? grids.regional : grids[siteId+'-regional'];
+  const [survey, region] = await Promise.all([close ? readGrid(close) : null, readGrid(regional)]);
+  const local = survey ? {...survey, sample: apollo ? removeVehicleMound(survey.sample) : survey.sample} : region;
   const x = joinedAxis(local.x, region.x), z = joinedAxis(local.z, region.z);
   const half = local.x.at(-1);
-  const [stationE, stationN] = grids.regional.center_east_north_from_eagle_m;
-  const stationHeight = local.sample(stationE, -stationN);
+  const [stationE, stationN] = regional.center_east_north_from_eagle_m ?? [0,0];
+  const stationHeight = apollo ? local.sample(stationE, -stationN) : 0;
   const heights = new Float32Array(x.length * z.length);
   function edgeOffset(e, s) {
     const x = clamp(e,-half,half), z = clamp(s,-half,half);

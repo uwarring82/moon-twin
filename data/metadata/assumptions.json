@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "7bd4c2244699c0006a90643e2198134865861dac135f70c5ebaf8e6e4ec6b228"
+      "sha256": "9cdef9f339feef7a8ddbb0b4e9e476e816feaf0777725830727c2d8f81c7b4fa"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -631,6 +631,102 @@
           ]
         },
         {
+          "title": "Additional explorer sites · display and local sky choices",
+          "paragraphs": [
+            "Inputs and scope: site.json registration latitude/east longitude (degrees): Chang'e 4 −45.4561, 177.5885; Chandrayaan-3 −69.3741, 32.32; Luna 17 38.23764, −35.00163. Sources: LROC Chang'e 4 position and mission context, LROC Vikram position and landing, LROC Luna 17 position and mission. The shared ephemeris rotates into each site's east/up/south frame using these anchors and the existing 1,737.4 km reference sphere, not the DTM absolute altitude. Apollo retains exactly 23.47314° E, 0.67416° N. No site-specific environment accuracy is claimed; thermal calculations are unchanged and are not exposed in the additional-site views. Chosen defaults: 2019-01-03 12:00 UTC, 2023-08-24 12:00 UTC and 1970-11-18 12:00 UTC respectively, on or shortly after landing, during the first mission daylight. These are viewing epochs, not reconstructed observation times. The regression requires the solar centre above the reference horizon; terrain obstruction is excluded. Start cameras are 180 m east and 180 m south, 100 m above local ground for the two NAC sites; 900 m east and south, 620 m above ground for Luna 17, looking at the anchor. All start in Fly; Luna 17 permits Fly only. Optional Walk is 1.65 m above ground. Evidence constrains the positions and mission dates, not these chosen cameras. Verification and implementation: choices, frame, daylight, frame and exact Apollo-default checks. Open: independent frame/terrain registration and horizon comparison remain unresolved."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://lroc.im-ldi.com/images/1100",
+              "label": "LROC Chang'e 4 position and mission context"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/1314",
+              "label": "LROC Vikram position and landing"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/938",
+              "label": "LROC Luna 17 position and mission"
+            },
+            {
+              "href": "../explorer/site-selection.mjs",
+              "label": "choices",
+              "path": "explorer/site-selection.mjs"
+            },
+            {
+              "href": "../explorer/ephemeris.mjs",
+              "label": "frame",
+              "path": "explorer/ephemeris.mjs"
+            },
+            {
+              "href": "../tools/check_site_frames.mjs",
+              "label": "daylight, frame and exact Apollo-default checks",
+              "path": "tools/check_site_frames.mjs"
+            }
+          ],
+          "id": "terrain:0b23295da105",
+          "source_ids": [
+            "url-231c2d950bf48b76f6a7",
+            "url-9184dfd3c9cfb80280ed",
+            "url-fc7064e9abfe9d78747e"
+          ],
+          "repository_links": [
+            "explorer/site-selection.mjs",
+            "explorer/ephemeris.mjs",
+            "tools/check_site_frames.mjs"
+          ]
+        },
+        {
+          "title": "Additional explorer terrain and annotations · illustrative presentation",
+          "paragraphs": [
+            "The grid entries specify inclusive posts, north-first rows, east-positive columns, metre spacing and 0.1 m/count heights relative to each anchor. Close/regional grids are 5/20 m for Chang'e 4 and 3/5 m for Vikram; Luna 17 uses only 60 m resampled posts from about 59 m SLDEM2015 source sampling. The NAC DTM products and their image dates are documented above: Chang'e 4 uses 2019-02-01 imagery; Vikram uses 2023-07-03 imagery before landing. SLDEM2015 is a 2015 combined product, not a single dated acquisition. Bundled grids have zero no-data posts; Vikram is bounded at ±660 m to exclude source gaps beginning near 680 m. No terrain is extended beyond the regional grid. The existing 150 m edge-difference blend and curvature −(east²+south²)/(2 × 1,737,400 m) are reused, with no Apollo mound repair or Apollo height offset. Both new NAC grids already share the site datum; Luna needs no join. Ground and rendering share the triangle interpolation. A uniform gray Lambert material (sRGB 0x888888, dimensionless display choice) is illustrative, without Apollo textures, fine relief or equipment. Cyan equipment points come only from the selected site.json, raised 2 m for visibility and drawn at 8 pixels; neither offset nor size describes hardware. Checks: terrain implementation, renderer, synthetic layout, height, Apollo fallback and mesh-budget regression, four-site desktop/phone smoke. The terrain vertex count is bounded by Apollo's; direct Sun and Earth light use the Apollo scene’s 2.5 intensity multiplier without its adaptive gain, the optional display comparison applies here with exposure 1, display pixel ratio is capped at 1.5, with no ground shadow pass or fine-detail shaders, and drawing occurs only on changes. Open: phone frame-time and browser appearance checks, joins against actual binary grids, measured reflectance, registration, and terrain uncertainty. No accuracy is inferred from sampling or visual detail."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "grid entries",
+              "path": "data/terrain/grids.json"
+            },
+            {
+              "href": "../explorer/terrain.js",
+              "label": "terrain implementation",
+              "path": "explorer/terrain.js"
+            },
+            {
+              "href": "../explorer/site-scene.js",
+              "label": "renderer",
+              "path": "explorer/site-scene.js"
+            },
+            {
+              "href": "../tools/check_site_selection.mjs",
+              "label": "synthetic layout, height, Apollo fallback and mesh-budget regression",
+              "path": "tools/check_site_selection.mjs"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "four-site desktop/phone smoke",
+              "path": "tools/smoke_browser.mjs"
+            },
+            {
+              "href": "#display-comparison",
+              "label": "display comparison",
+              "path": "docs/assumptions.html#display-comparison"
+            }
+          ],
+          "id": "terrain:f0db2210b6ff",
+          "source_ids": [],
+          "repository_links": [
+            "data/terrain/grids.json",
+            "explorer/terrain.js",
+            "explorer/site-scene.js",
+            "tools/check_site_selection.mjs",
+            "tools/smoke_browser.mjs",
+            "docs/assumptions.html#display-comparison"
+          ]
+        },
+        {
           "title": "Chang'e 4 · lander position against the terrain orthoimages",
           "paragraphs": [
             "Measured inputs: the two 1.4 m orthoimages of LROC NAC_DTM_CHANGE4 (images M1303619844 and M1303640934 of 2019-02-01, after the 3 January 2019 landing; PDS label: equirectangular, radius 1,737,400 m) and the cited lander position used as the scene anchor (LROC image 1100). The product readme gives a 1.09 m RMS elevation difference to LOLA. Model choices: the lander was picked by eye by an AI session, with an assigned uncertainty of 2 pixels (2.8 m) on each axis. Result: the pick minus the cited position is 1.9 m west and 1.0 m north in one image, 1.2 m east and 0.9 m south in the other (distances 2.1 m and 1.5 m). Scope: a consistency check of the anchor against this terrain product, not an independent absolute validation: the cited position may derive from the same images, and both orthoimages share the one terrain model. Absolute registration stays unvalidated. Code and checks: tool, record with window hashes and picks, tests. Open: a second person's pick; independently published positions and their reference frames; the same check for Chandrayaan-3, whose terrain model predates the landing, and for Luna 17, which has no NAC terrain model in the archive query of 2026-12-16."
@@ -773,6 +869,63 @@
           "href": "site-candidates.md",
           "label": "site table",
           "path": "docs/site-candidates.md"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/1100",
+          "label": "LROC Chang'e 4 position and mission context"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/1314",
+          "label": "LROC Vikram position and landing"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/938",
+          "label": "LROC Luna 17 position and mission"
+        },
+        {
+          "href": "../explorer/site-selection.mjs",
+          "label": "choices",
+          "path": "explorer/site-selection.mjs"
+        },
+        {
+          "href": "../explorer/ephemeris.mjs",
+          "label": "frame",
+          "path": "explorer/ephemeris.mjs"
+        },
+        {
+          "href": "../tools/check_site_frames.mjs",
+          "label": "daylight, frame and exact Apollo-default checks",
+          "path": "tools/check_site_frames.mjs"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "grid entries",
+          "path": "data/terrain/grids.json"
+        },
+        {
+          "href": "../explorer/terrain.js",
+          "label": "terrain implementation",
+          "path": "explorer/terrain.js"
+        },
+        {
+          "href": "../explorer/site-scene.js",
+          "label": "renderer",
+          "path": "explorer/site-scene.js"
+        },
+        {
+          "href": "../tools/check_site_selection.mjs",
+          "label": "synthetic layout, height, Apollo fallback and mesh-budget regression",
+          "path": "tools/check_site_selection.mjs"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "four-site desktop/phone smoke",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "#display-comparison",
+          "label": "display comparison",
+          "path": "docs/assumptions.html#display-comparison"
         },
         {
           "href": "https://lroc.im-ldi.com/images/1100",

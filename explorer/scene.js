@@ -1,5 +1,5 @@
 import {adaptGain,visibilityForGain} from './vision.mjs';
-import {makeDisplayComparison} from './display-comparison.js';
+import {makeDisplayComparison,displayComparisonSupported} from './display-comparison.js';
 import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
@@ -307,7 +307,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   }
   setDisplayScale('off');
   // The comparison renders into a float target; not every GPU can.
-  const displayComparisonSupported=['EXT_color_buffer_float','EXT_color_buffer_half_float'].some(name=>renderer.extensions.has(name));
+  const comparisonSupported=displayComparisonSupported(renderer);
   const renderSurface=(surface,camera)=>renderComparison(surface,camera,displayScale);
   const scene = new T.Scene();
   renderer.autoClear = false;
@@ -552,5 +552,5 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     visitorFov = camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, setDisplayScale, displayComparisonSupported, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setDisplayScale, displayComparisonSupported: comparisonSupported, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

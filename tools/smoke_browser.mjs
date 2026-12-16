@@ -562,6 +562,28 @@ async function checkSite() {
     return;
   }
   await checkSceneStartupAccess();
+  for(const [width,height,mobile] of [[1280,800,false],[390,844,true]]) {
+    await metrics(width,height,mobile);
+    for(const id of ['apollo11','change-4','chandrayaan-3','luna-17']) {
+      await visit('surface.html?site='+id);
+      await until(()=>run("document.body.dataset.sceneState==='ready' && document.querySelector('#status').hidden"),'site '+id);
+      assert(await run('document.documentElement.scrollWidth<=innerWidth'),'site layout fits viewport');
+      if(id!=='apollo11') {
+        assert.equal(await run("document.querySelector('#space').dataset.apolloLayers"),'off');
+        assert.equal(await run("document.querySelector('#space').dataset.equipmentVisible"),'lander');
+        assert.equal(await run("document.querySelectorAll('#originals, #soil-panel, #artifact-inspector').length"),0);
+        assert(await run("document.querySelector('#site-limits').textContent.includes('No accuracy claimed')"));
+        assert.equal(await run("!!document.querySelector('#site-travel option[value=walk]')"),id!=='luna-17');
+        await run("document.querySelector('#site-earth').click()");
+        await run("document.querySelector('#site-start').click()");
+        await run("{const c=document.querySelector('#display-scale');c.value='logarithmic';c.dispatchEvent(new Event('change'));}");
+        assert.equal(await run("document.querySelector('#space').dataset.displayScale"),'logarithmic','display comparison reaches this site');
+        if(id==='chandrayaan-3') assert(await run("document.querySelector('#site-limits').textContent.includes('before landing')"));
+      }
+      await retainScene(id+(mobile?'-phone':'-desktop'));
+    }
+  }
+  await metrics(1040,700);
   await visit('docs/apollo11.html');
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
   await checkReadingPage('apollo11-equipment','What remained at Tranquility Base');
