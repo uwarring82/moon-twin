@@ -1,4 +1,5 @@
 import {adaptGain,visibilityForGain} from './vision.mjs';
+import {makeDisplayComparison} from './display-comparison.js';
 import {makeSky} from './sky.js';
 import {EAGLE_PLACEMENT,eagleGeometryFor} from './eagle-model.mjs';
 import {makeSiteMarker} from './site-marker.js';
@@ -297,6 +298,17 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
   renderer.shadowMap.autoUpdate = false;
   // Linear tone mapping only multiplies by the exposure, then clips as before.
   renderer.toneMapping = T.LinearToneMapping;
+  const renderComparison=makeDisplayComparison(renderer);
+  let displayScale='off';
+  function setDisplayScale(scale) {
+    if(!['off','linear','logarithmic'].includes(scale)) throw new RangeError('Unknown display scale');
+    displayScale=scale;
+    canvas.dataset.displayScale=scale;
+  }
+  setDisplayScale('off');
+  // The comparison renders into a float target; not every GPU can.
+  const displayComparisonSupported=['EXT_color_buffer_float','EXT_color_buffer_half_float'].some(name=>renderer.extensions.has(name));
+  const renderSurface=(surface,camera)=>renderComparison(surface,camera,displayScale);
   const scene = new T.Scene();
   renderer.autoClear = false;
   renderer.setClearColor(0x010102);
@@ -432,6 +444,7 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     evidenceChanged=true;
   }
   function adapt(sky,elapsed) {
+    if(displayScale!=='off' && gain!==undefined) return false;
     const next=adaptGain(gain,sky.gain,elapsed);
     const changed=next!==gain;
     gain=next;
@@ -449,7 +462,8 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     // The reflected ground is only as bright as the sunlight on it.
     const reflected=sky.sunlight*gain*Math.min(1,Math.max(0,sky.bodies.Sun.direction[1])*4);
     for(const material of blanketLook.users) material.envMapIntensity=reflected;
-    if(inspector.draw(renderer)) return;
+    canvas.dataset.displayGain=String(gain);
+    if(inspector.draw(renderer,renderSurface)) return;
     const ground = terrain.ground(view.x, view.z);
     const span = Math.max(34, view.height * 2);
     const solar=sky.sunlight*gain, terrestrial=(sky.earthlight+sky.refracted)*gain;
@@ -509,11 +523,11 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     renderer.clearDepth();
     renderer.shadowMap.needsUpdate = refresh;
     // Exposure applies to everything lit in the surface scene, not to the sky.
-    const exposure=earthKey ? 1 : cameraExposure(Sun.direction,
+    const exposure=displayScale!=='off' || earthKey ? 1 : cameraExposure(Sun.direction,
       camera.getWorldDirection(forward).toArray());
     canvas.dataset.cameraExposure=exposure.toFixed(3);
     renderer.toneMappingExposure = exposure;
-    renderer.render(scene, camera);
+    renderSurface(scene, camera);
     renderer.toneMappingExposure = 1;
     evidenceChanged=false;
   }
@@ -538,5 +552,5 @@ export async function makeScene(canvas, terrain, {artifactRegistry=null,equipmen
     visitorFov = camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.tan(51*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  return {draw, adapt, resize, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
+  return {draw, adapt, resize, setDisplayScale, displayComparisonSupported, setEvidence, setReferencePoint, setArtifactStates, inspector, tracks, gravity:body.parameters.surface_gravity.value, ortho: ortho.image, regional: regional.image};
 }

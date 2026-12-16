@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "a4de88a086343aaee38e2c05c200ed6da8e5e2a2d53fd8b29a46bc6c1e4060ba"
+      "sha256": "7bd4c2244699c0006a90643e2198134865861dac135f70c5ebaf8e6e4ec6b228"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -2694,6 +2694,50 @@
           ]
         },
         {
+          "title": "Optional Linear / Logarithmic display comparison",
+          "paragraphs": [
+            "Illustrative display choice, in relative brightness units, independent of landing site. Neither scale represents human vision; no observer, pupil or adaptation model is introduced. Off remains the original rendering path. On entry the existing automatic gain is frozen (and resumes on exit); cameraExposure is bypassed with fixed exposure E = 1. Both scales capture the same unclipped scene-linear RGB signal into a half-float linear render target. Reference white W = 1 relative brightness unit and dimensionless log strength k = 100 are fixed across the pair. For each channel x = max(0, E L) / W: Linear is min(1, x); Logarithmic is min(1, ln(1 + k x) / ln(1 + k)). Zero and negative inputs map to zero without an epsilon pedestal; x ≥ 1 clips to white in both scales. Display sRGB encoding follows the curve. The constants are chosen for a readable shadow/midtone comparison, not measured or calibrated to an instrument. The formula and shared JS/GLSL constants and known grey-ramp regression provide direct numerical verification.",
+            "Scope: all rendered surface materials, including custom soil/shadow shaders, unlit markers, equipment, foil/panel environment reflections and the isolated inspector, pass through the same compositor. Environment maps remain linear lighting inputs. Transparent edges are unpremultiplied before mapping and composited over the separately rendered sky; the sky is not mapped. Viewpoint, UTC and physical lighting are not changed by the control. Archive images and instrument readings are untouched. Scene integration; matched desktop/phone views and default-restoration check. Open: no radiometric calibration or measured basis for W or k; per-channel highlight clipping can alter colour. Half-float precision, antialiased edge composition, mobile render-target support and shadow readability need browser review. These scales do not validate material albedo or shadow illumination."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/display-scale.mjs",
+              "label": "formula and shared JS/GLSL constants",
+              "path": "explorer/display-scale.mjs"
+            },
+            {
+              "href": "../tools/check_display_scale.mjs",
+              "label": "known grey-ramp regression",
+              "path": "tools/check_display_scale.mjs"
+            },
+            {
+              "href": "../explorer/display-comparison.js",
+              "label": "compositor",
+              "path": "explorer/display-comparison.js"
+            },
+            {
+              "href": "../explorer/scene.js",
+              "label": "Scene integration",
+              "path": "explorer/scene.js"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "matched desktop/phone views and default-restoration check",
+              "path": "tools/smoke_browser.mjs"
+            }
+          ],
+          "id": "optics:c6c3324e330c",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/display-scale.mjs",
+            "tools/check_display_scale.mjs",
+            "explorer/display-comparison.js",
+            "explorer/scene.js",
+            "tools/smoke_browser.mjs"
+          ]
+        },
+        {
           "title": "Camera exposure · a display choice, not radiometry",
           "paragraphs": [
             "In sunlight the lit surface scene, ground and equipment alike, is multiplied by a dimensionless factor (R0 / R)0.7, held between 0.8 and 2.3. R is the Hapke value of flat ground along the viewing direction, at least 20° below the horizon; R0 = 0.65 is about the value of the AS11-40-5927 viewing geometry. The factor fades to 1 below a solar elevation sine of 0.1 and is 1 in earthlight. Sky, Sun, stars and Earth are not rescaled. This imitates a photographer opening the lens where the ground looks dark, such as across the Sun; the reference, share, limits and depression were chosen by eye against the three comparison frames and are not the Apollo camera settings or film response. Implementation; check; photograph comparison. Open: per-frame camera settings and film tone curve."
@@ -3351,6 +3395,31 @@
           "href": "#camera-exposure",
           "label": "exposure",
           "path": "docs/assumptions.html#camera-exposure"
+        },
+        {
+          "href": "../explorer/display-scale.mjs",
+          "label": "formula and shared JS/GLSL constants",
+          "path": "explorer/display-scale.mjs"
+        },
+        {
+          "href": "../tools/check_display_scale.mjs",
+          "label": "known grey-ramp regression",
+          "path": "tools/check_display_scale.mjs"
+        },
+        {
+          "href": "../explorer/display-comparison.js",
+          "label": "compositor",
+          "path": "explorer/display-comparison.js"
+        },
+        {
+          "href": "../explorer/scene.js",
+          "label": "Scene integration",
+          "path": "explorer/scene.js"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "matched desktop/phone views and default-restoration check",
+          "path": "tools/smoke_browser.mjs"
         },
         {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
