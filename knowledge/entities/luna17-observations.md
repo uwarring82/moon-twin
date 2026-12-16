@@ -4,8 +4,8 @@ Composition and other instruments.
 
 This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8
-Review baseline: e7cb90658def7eb18534c3ac0600f20d903b3d81
+Knowledge snapshot: sha256:9c318029541c8950a2666e060da98c804d8d3a4a3a93c15daf680c6ef740f592
+Review baseline: 0c83feb6210ae6565cfcd961f95b8f653e8960cb
 
 ## Elemental composition from rover XRF
 
@@ -26,16 +26,16 @@ Uncertainty: unknown; Abdrakhimov quotes ± terms for Si, Fe and Al but does not
 
 ### Evidence records
 
-- supports: [data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json](https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json); json-pointer: /excerpts/0/quote.
+- supports: [data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json](https://github.com/uwarring82/moon-twin/blob/0c83feb6210ae6565cfcd961f95b8f653e8960cb/data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json); json-pointer: /excerpts/0/quote.
   SHA-256: 46533129979cee78e0afb11cf263d3f2c596450b04c466ffa7d24ee35e4bd6af
   Excerpt: The Lunokhod-1 XRF analyses in several places (about 15 measurements [1]) of studying area had shown that the mare regolith chemical composition was nearly constant: 20±3 - 22±2 wt.% Si, 9±1 - 12±1 wt.% Fe, 7±1 - 8±1 wt.% Al, <4 wt.% Ti, <1 wt.% K.
   Citation: Abdrakhimov, A. M. (2009). Re-examine Lunokhod sites: old and new geochemical data. 40th LPSC, abstract 2547.; excerpt locator: Introduction
   Source l17-abdrakhimov-2009-rifma: [LPSC 40 abstract 2547](https://www.lpi.usra.edu/meetings/lpsc2009/pdf/2547.pdf)
-- qualifies: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/8/quote.
-  SHA-256: 10a007303a2a9bc36eaef1994251c0e27a90e608bf8e494c19b095f17091ee16
+- qualifies: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/0c83feb6210ae6565cfcd961f95b8f653e8960cb/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/8/quote.
+  SHA-256: d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9
   Excerpt: Although this instrument made measurements at almost every traverse station, measurements of sufﬁcient duration to provide good statistics of the data were made at only four stations. The following chemical compositions were measured at four stations (recalculated in mass % of oxides): SiO2–36.4 to 51.4%, FeO–10.3 to 16.7%, CaO–8.4 to 12.6%, Al2O3–11.3 to 18.9%, TiO2-o6.7%, K2O- o1.2–2.4%.
   Citation: Basilevsky, A. T., Abdrakhimov, A. M., Head, J. W., Pieters, C. M., Wu, Y., Xiao, L. (2015). Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites, Northwest Mare Imbrium of the Moon. Planetary and Space Science 117, 385-400.; excerpt locator: Section 2.3
-  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf)
+  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](https://doi.org/10.1016/j.pss.2015.08.006)
 
 Related claim IDs: l17-oxide-composition, l17-primary-records-missing
 
@@ -58,17 +58,17 @@ Uncertainty: unknown; Basilevsky et al. note low measurement accuracies, especia
 
 ### Evidence records
 
-- supports: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/8/quote.
-  SHA-256: 10a007303a2a9bc36eaef1994251c0e27a90e608bf8e494c19b095f17091ee16
+- supports: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/0c83feb6210ae6565cfcd961f95b8f653e8960cb/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/8/quote.
+  SHA-256: d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9
   Excerpt: Although this instrument made measurements at almost every traverse station, measurements of sufﬁcient duration to provide good statistics of the data were made at only four stations. The following chemical compositions were measured at four stations (recalculated in mass % of oxides): SiO2–36.4 to 51.4%, FeO–10.3 to 16.7%, CaO–8.4 to 12.6%, Al2O3–11.3 to 18.9%, TiO2-o6.7%, K2O- o1.2–2.4%.
   Citation: Basilevsky, A. T., Abdrakhimov, A. M., Head, J. W., Pieters, C. M., Wu, Y., Xiao, L. (2015). Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites, Northwest Mare Imbrium of the Moon. Planetary and Space Science 117, 385-400.; excerpt locator: Section 2.3
-  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf)
-- qualifies: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/9/quote.
-  SHA-256: 10a007303a2a9bc36eaef1994251c0e27a90e608bf8e494c19b095f17091ee16
+  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](https://doi.org/10.1016/j.pss.2015.08.006)
+- qualifies: [data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json](https://github.com/uwarring82/moon-twin/blob/0c83feb6210ae6565cfcd961f95b8f653e8960cb/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json); json-pointer: /excerpts/9/quote.
+  SHA-256: d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9
   Excerpt: This could be partly due to low measurement accuracies, especially in the case of Lunokhod 1, but may also represent real variations in the composition of the surface materials compared to returned lunar samples.
   Citation: Basilevsky, A. T., Abdrakhimov, A. M., Head, J. W., Pieters, C. M., Wu, Y., Xiao, L. (2015). Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites, Northwest Mare Imbrium of the Moon. Planetary and Space Science 117, 385-400.; excerpt locator: Abstract
-  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf)
-- qualifies: [data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json](https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json); json-pointer: /excerpts/0/quote.
+  Source l17-basilevsky-2015-geology: [Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites](https://doi.org/10.1016/j.pss.2015.08.006)
+- qualifies: [data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json](https://github.com/uwarring82/moon-twin/blob/0c83feb6210ae6565cfcd961f95b8f653e8960cb/data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json); json-pointer: /excerpts/0/quote.
   SHA-256: 46533129979cee78e0afb11cf263d3f2c596450b04c466ffa7d24ee35e4bd6af
   Excerpt: The Lunokhod-1 XRF analyses in several places (about 15 measurements [1]) of studying area had shown that the mare regolith chemical composition was nearly constant: 20±3 - 22±2 wt.% Si, 9±1 - 12±1 wt.% Fe, 7±1 - 8±1 wt.% Al, <4 wt.% Ti, <1 wt.% K.
   Citation: Abdrakhimov, A. M. (2009). Re-examine Lunokhod sites: old and new geochemical data. 40th LPSC, abstract 2547.; excerpt locator: Introduction

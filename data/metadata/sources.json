@@ -7,10 +7,6 @@
   },
   "inputs": [
     {
-      "path": "2026-12-16-evidence-handoff.md",
-      "sha256": "bb0bbdf5434f1436588627fc1dd8b4381cedd668da8de6a5146908a6d339086a"
-    },
-    {
       "path": "AGENTS.md",
       "sha256": "0c9287063217c85b16e52dca2933ec9fb333c081c37f0636641559bd21baee10"
     },
@@ -416,7 +412,7 @@
     },
     {
       "path": "data/asset-provenance.tsv",
-      "sha256": "adf3b8e35d74a6ce650d95159f7e85d906607001d074c3b7b3618b2cd3db997c"
+      "sha256": "80f64428cb320d47d247d265576252a66e0f1002b3d7265b04ebda8b51eb7e8f"
     },
     {
       "path": "data/body.json",
@@ -508,7 +504,7 @@
     },
     {
       "path": "data/knowledge/luna-17.json",
-      "sha256": "2e077ed32048cb7687770edff2f3d67d39ac5178508d8b496be221481b0f997b"
+      "sha256": "8624282f3069848cb290d9cd1e24e5a82e5791c9ccb7ca47d81c390a2d55720f"
     },
     {
       "path": "data/metadata/project.json",
@@ -776,7 +772,7 @@
     },
     {
       "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
-      "sha256": "10a007303a2a9bc36eaef1994251c0e27a90e608bf8e494c19b095f17091ee16"
+      "sha256": "d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9"
     },
     {
       "path": "data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json",
@@ -792,7 +788,7 @@
     },
     {
       "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
-      "sha256": "447779eaada769e1b243ead9a5958c0b7fa80fe1ac2a87699d6da4abee7e394f"
+      "sha256": "815613456946e9fe6197f67010e81636b6c5036b8216f25266c31dd85fd37af2"
     },
     {
       "path": "data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json",
@@ -820,7 +816,7 @@
     },
     {
       "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
-      "sha256": "4e9af31e991e27bbbc4e755642207e9875cf9be0e4e75f2c0fddfbba614b113d"
+      "sha256": "cf2a4721226023069e687b53e5cbeb0b9024232bc00218fe406b76e9349f21ec"
     },
     {
       "path": "data/sites/luna-17/manifest.json",
@@ -836,7 +832,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "ff23e58fc3369890e7f272e45d0058efd18b4984cc33cd9315a48a64b9b9c4a6"
+      "sha256": "f2cef859af8f8da7a7b28fb7beccccfbb499cd782bcd0a1037ac342e565277fa"
     },
     {
       "path": "data/terrain/grids.json",
@@ -8584,7 +8580,7 @@
     },
     {
       "id": "l17-basilevsky-2015-geology",
-      "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+      "url": "https://doi.org/10.1016/j.pss.2015.08.006",
       "catalogue_entries": [
         {
           "id": "l17-basilevsky-2015-geology",
@@ -8593,38 +8589,26 @@
           "product": "Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites",
           "evidence": "analysis",
           "coverage_and_use": "Site geology, regolith, craters, rocks, PrOP strengths and RIFMA composition.",
-          "limitation": "Compiles older Russian measurements; RIFMA values have low accuracy and only four stations had good statistics.",
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf"
+          "limitation": "Compiles older Russian measurements; RIFMA values have low accuracy and only four stations had good statistics. Excerpts come from a GEOKHI-hosted copy retrieved over unencrypted HTTP (the host offers no HTTPS); the copy was not compared with the publisher version.",
+          "url": "https://doi.org/10.1016/j.pss.2015.08.006"
         }
       ],
       "occurrences": [
         {
-          "path": "data/asset-provenance.tsv",
-          "line": 114,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
-          "context": "repository_reference"
-        },
-        {
           "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
           "line": 5,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+          "url": "https://doi.org/10.1016/j.pss.2015.08.006",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
           "line": 157,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+          "url": "https://doi.org/10.1016/j.pss.2015.08.006",
           "context": "repository_reference"
         }
       ],
-      "bundled_derivative_rights": [
-        {
-          "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
-          "terms": "no reuse licence stated; short quotation only",
-          "reference": "docs/reuse.html"
-        }
-      ],
-      "doi": null,
+      "bundled_derivative_rights": [],
+      "doi": "10.1016/j.pss.2015.08.006",
       "publisher": "Elsevier (PSS); copy hosted by GEOKHI",
       "title": "Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites",
       "evidence_status": "catalogued",
@@ -8632,8 +8616,7 @@
       "upstream_content_machine_readability": "not_verified",
       "metadata_gaps": {
         "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
-        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
-        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable."
       }
     },
     {
@@ -8800,7 +8783,7 @@
     },
     {
       "id": "l17-karachevtseva-2017-traverse",
-      "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+      "url": "https://doi.org/10.1016/j.icarus.2016.05.021",
       "catalogue_entries": [
         {
           "id": "l17-karachevtseva-2017-traverse",
@@ -8809,38 +8792,26 @@
           "product": "Cartography of the Luna-21 landing site and Lunokhod-2 traverse area",
           "evidence": "analysis",
           "coverage_and_use": "Restates the GIS re-measured Lunokhod 1 traverse length and describes wheel-track visibility in NAC.",
-          "limitation": "Mainly about Lunokhod 2; the Lunokhod 1 length is quoted from the 2013 paper, which was not retrieved.",
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf"
+          "limitation": "Mainly about Lunokhod 2; the Lunokhod 1 length is quoted from the 2013 paper, which was not retrieved. Excerpts come from a GEOKHI-hosted copy retrieved over unencrypted HTTP (the host offers no HTTPS); the copy was not compared with the publisher version.",
+          "url": "https://doi.org/10.1016/j.icarus.2016.05.021"
         }
       ],
       "occurrences": [
         {
-          "path": "data/asset-provenance.tsv",
-          "line": 118,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
-          "context": "repository_reference"
-        },
-        {
           "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
           "line": 5,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+          "url": "https://doi.org/10.1016/j.icarus.2016.05.021",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
           "line": 161,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+          "url": "https://doi.org/10.1016/j.icarus.2016.05.021",
           "context": "repository_reference"
         }
       ],
-      "bundled_derivative_rights": [
-        {
-          "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
-          "terms": "no reuse licence stated; short quotation only",
-          "reference": "docs/reuse.html"
-        }
-      ],
-      "doi": null,
+      "bundled_derivative_rights": [],
+      "doi": "10.1016/j.icarus.2016.05.021",
       "publisher": "Elsevier (Icarus); copy hosted by GEOKHI",
       "title": "Cartography of the Luna-21 landing site and Lunokhod-2 traverse area",
       "evidence_status": "catalogued",
@@ -8848,8 +8819,7 @@
       "upstream_content_machine_readability": "not_verified",
       "metadata_gaps": {
         "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
-        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
-        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable."
       }
     },
     {
@@ -9178,7 +9148,7 @@
     },
     {
       "id": "l17-slyuta-2014-soil",
-      "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+      "url": "https://doi.org/10.7868/S0320930X14050053",
       "catalogue_entries": [
         {
           "id": "l17-slyuta-2014-soil",
@@ -9187,38 +9157,26 @@
           "product": "Физико-механические свойства лунного грунта (обзор)",
           "evidence": "reference",
           "coverage_and_use": "Review of PrOP results for Lunokhod 1: bearing capacity, shear, slip and slope performance.",
-          "limitation": "Secondary compilation of Leonovich et al.; text layer breaks words at line ends.",
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf"
+          "limitation": "Secondary compilation of Leonovich et al.; text layer breaks words at line ends. Excerpts come from a GEOKHI-hosted copy retrieved over unencrypted HTTP (the host offers no HTTPS); the copy was not compared with the publisher version.",
+          "url": "https://doi.org/10.7868/S0320930X14050053"
         }
       ],
       "occurrences": [
         {
-          "path": "data/asset-provenance.tsv",
-          "line": 125,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
-          "context": "repository_reference"
-        },
-        {
           "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
           "line": 5,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+          "url": "https://doi.org/10.7868/S0320930X14050053",
           "context": "repository_reference"
         },
         {
           "path": "data/sources.tsv",
           "line": 168,
-          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+          "url": "https://doi.org/10.7868/S0320930X14050053",
           "context": "repository_reference"
         }
       ],
-      "bundled_derivative_rights": [
-        {
-          "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
-          "terms": "no reuse licence stated; short quotation only",
-          "reference": "docs/reuse.html"
-        }
-      ],
-      "doi": null,
+      "bundled_derivative_rights": [],
+      "doi": "10.7868/S0320930X14050053",
       "publisher": "Russian Academy of Sciences (Astronomicheskii Vestnik); copy hosted by GEOKHI",
       "title": "Физико-механические свойства лунного грунта (обзор)",
       "evidence_status": "catalogued",
@@ -9226,8 +9184,7 @@
       "upstream_content_machine_readability": "not_verified",
       "metadata_gaps": {
         "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
-        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
-        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable."
       }
     },
     {
@@ -13270,6 +13227,45 @@
         }
       ],
       "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-042e5017f52e05d5bf09",
+      "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 118,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+          "line": 6,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/7549/2017_Karachevtseva_ea_Cartography_Luna_21_Icarus.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+          "terms": "no reuse licence stated; short quotation only",
+          "reference": "docs/reuse.html"
+        }
+      ],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -25660,6 +25656,45 @@
       }
     },
     {
+      "id": "url-a0c979fe071a89f169d8",
+      "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 114,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+          "line": 6,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6547/2015_Bas_ea_Geology_Lunokhod_1_Yutu_PSS_sm.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+          "terms": "no reuse licence stated; short quotation only",
+          "reference": "docs/reuse.html"
+        }
+      ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-a10bff4f1fa551398595",
       "url": "https://github.com/uwarring82/moon-twin/tree/integration/visitor-knowledge-review",
       "catalogue_entries": [],
@@ -33265,6 +33300,45 @@
         }
       ],
       "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-fb278d528c131a283a37",
+      "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 125,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
+          "line": 6,
+          "url": "http://www.geokhi.ru/Lists/List1/Attachments/6036/%D0%A1%D0%BB%D1%8E%D1%82%D0%B0_2014_C%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0_%D0%BB%D1%83%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0.pdf",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
+          "terms": "no reuse licence stated; short quotation only",
+          "reference": "docs/reuse.html"
+        }
+      ],
       "doi": null,
       "publisher": null,
       "title": null,

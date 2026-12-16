@@ -4,7 +4,7 @@ Thermal and mechanical regolith properties.
 
 This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8
+Knowledge snapshot: sha256:9c318029541c8950a2666e060da98c804d8d3a4a3a93c15daf680c6ef740f592
 Review baseline: e7cb90658def7eb18534c3ac0600f20d903b3d81
 
 ## Different ChaSTE conductivity estimates at depth
