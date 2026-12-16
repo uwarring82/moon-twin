@@ -13,7 +13,7 @@ Does a depth-resolved regolith column predict lunar temperatures better than the
 | [B101](../benchmarks/cases/B101.json) | Diviner brightness temperature, Apollo 11 | coverage step frozen | consistency check | No |
 | [B102](../benchmarks/cases/B102.json) | Apollo 15 heat-flow subsurface temperature | frozen | consistency check | No |
 | [B103](../benchmarks/cases/B103.json) | Apollo 17 heat-flow subsurface temperature | frozen | consistency check | No |
-| [B104](../benchmarks/cases/B104.json) | ChaSTE top 10 cm profile, 69° S | frozen | **holdout** | Yes, unused; not blind |
+| [B104](../benchmarks/cases/B104.json) | ChaSTE top 10 cm profile, 69° S | run once, 16 December | **holdout**, now seen | Yes, unused; not blind |
 | [B105](../benchmarks/cases/B105.json) | Diviner eclipse cooling, 8 October 2014 | declared | consistency check | Partly |
 | [B106](../benchmarks/cases/B106.json) | LND and CRaTER radiation | declared | not assigned | no model yet |
 
@@ -26,7 +26,7 @@ Only B104 can say anything about prediction. It is one site and one window of te
 | Apollo 11 | Surface temperature against local time | B101 | coverage step only |
 | Luna 17 / Lunokhod 1 (`luna-17`) | Thermal cycling of the retroreflector on a mare | none yet | needs terrain (no NAC DTM is used; SLDEM2015 only) and a reflector thermal model |
 | Chang'e 4 / Yutu-2 (`change-4`) | Far-side radiation dose rate | B106 | declared, no radiation model |
-| Chandrayaan-3 / Vikram (`chandrayaan-3`) | Top 10 cm regolith temperature | B104 | frozen holdout, predictions recorded, not compared |
+| Chandrayaan-3 / Vikram (`chandrayaan-3`) | Top 10 cm regolith temperature | B104 | compared once: large cold miss, cause not separated |
 
 No site has an environment accuracy claim.
 
@@ -40,7 +40,7 @@ No site has an environment accuracy claim.
 
 ## First results, 16 December 2026
 
-Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 to 8.5 K colder than the Apollo 15 and 17 sensors and its gradient is too steep: [table and caveats](../benchmarks/results/2026-12-16-env-heatflow.md). ChaSTE predictions are [recorded before unblinding](../benchmarks/results/2026-12-16-env-chaste-prediction.json); B104 has not been compared.
+Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 to 8.5 K colder than the Apollo 15 and 17 sensors and its gradient is too steep: [table and caveats](../benchmarks/results/2026-12-16-env-heatflow.md). The held-out ChaSTE comparison (B104) [failed](../benchmarks/results/2026-12-16-env-chaste-score.md): 106 K RMS, column too cold at every sensor, with a surface temperature that direct sunlight on the stated slope cannot supply.
 
 ## Open questions
 

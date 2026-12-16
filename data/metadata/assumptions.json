@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "3522d7c1298d42318472621b77ceb0c75ff047dc23a3c245d7ebd87e197d31d3"
+      "sha256": "dd5739ea2341f0fdf6e7e162eb0d3633886d9eedb8c5971fd9d3c8dc7a43f073"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -1388,7 +1388,7 @@
         {
           "title": "Multi-layer column · published parameters, benchmark use only",
           "paragraphs": [
-            "A second model solves depth-dependent conduction beside the single layer; the explorer still uses the single layer. Density ρ(z) = 1,800 − 700 exp(−z/H) kg/m³ with H = 0.06 m (0.07 m as sensitivity run). Conductivity K = Kc(z)[1 + 2.7 (T/350 K)³] with Kc from 7.4 × 10⁻⁴ W/(m K) at the surface to 3.4 × 10⁻³ W/(m K) at depth, following ρ. Heat capacity c(T) = −3.6125 + 2.7431 T + 2.3616 × 10⁻³ T² − 1.2340 × 10⁻⁵ T³ + 8.9093 × 10⁻⁹ T⁴ J/(kg K). Emissivity 0.95, albedo A(θ) = 0.12 + 0.06 (θ/45°)³ + 0.25 (θ/90°)⁸ for incidence θ, bottom heat flux 0.018 W/m², solar flux 1,361 W/m² at 1 au. These are global values read in the arXiv preprint and checked against the authors' heat1d code; the journal version has not been read. Parameters were partly fitted to Diviner and Apollo data, so those are not independent tests. Numerical choices: node spacing from one tenth of the diurnal skin depth, growth factor 1.2, at least 6 m deep, 1,800 s implicit enthalpy-conserving steps, deep profile set from the bottom flux below 0.5 m, spin-up until the change per period is below 0.001 K. Direct sunlight uses the visible fraction of the solar disc times the incidence cosine of its centre, so a sun centred below the horizon gives no heat. Open: H is 0.06 m in the preprint table, 0.068 m as its fitted mean and 0.07 m in the code; against Apollo 15 and 17 probes the column is 4 to 8 K too cold with too steep a gradient. Hayne et al. 2017 · heat1d · Implementation · Checks · Comparison"
+            "A second model solves depth-dependent conduction beside the single layer; the explorer still uses the single layer. Density ρ(z) = 1,800 − 700 exp(−z/H) kg/m³ with H = 0.06 m (0.07 m as sensitivity run). Conductivity K = Kc(z)[1 + 2.7 (T/350 K)³] with Kc from 7.4 × 10⁻⁴ W/(m K) at the surface to 3.4 × 10⁻³ W/(m K) at depth, following ρ. Heat capacity c(T) = −3.6125 + 2.7431 T + 2.3616 × 10⁻³ T² − 1.2340 × 10⁻⁵ T³ + 8.9093 × 10⁻⁹ T⁴ J/(kg K). Emissivity 0.95, albedo A(θ) = 0.12 + 0.06 (θ/45°)³ + 0.25 (θ/90°)⁸ for incidence θ, bottom heat flux 0.018 W/m², solar flux 1,361 W/m² at 1 au. These are global values read in the arXiv preprint and checked against the authors' heat1d code; the journal version has not been read. Parameters were partly fitted to Diviner and Apollo data, so those are not independent tests. Numerical choices: node spacing from one tenth of the diurnal skin depth, growth factor 1.2, at least 6 m deep, 1,800 s implicit enthalpy-conserving steps, deep profile set from the bottom flux below 0.5 m, spin-up until the change per period is below 0.001 K. Direct sunlight uses the visible fraction of the solar disc times the incidence cosine of its centre, so a sun centred below the horizon gives no heat. Open: H is 0.06 m in the preprint table, 0.068 m as its fitted mean and 0.07 m in the code; against Apollo 15 and 17 probes the column is 4 to 8.5 K too cold with too steep a gradient; at the held-out Chandrayaan-3 site it is about 106 K RMS too cold, where the measured surface exceeds what direct sunlight on the reported 6° slope can sustain. Hayne et al. 2017 · heat1d · Implementation · Checks · Apollo comparison · ChaSTE comparison"
           ],
           "parameters": [],
           "links": [
@@ -1412,8 +1412,13 @@
             },
             {
               "href": "../benchmarks/results/2026-12-16-env-heatflow.md",
-              "label": "Comparison",
+              "label": "Apollo comparison",
               "path": "benchmarks/results/2026-12-16-env-heatflow.md"
+            },
+            {
+              "href": "../benchmarks/results/2026-12-16-env-chaste-score.md",
+              "label": "ChaSTE comparison",
+              "path": "benchmarks/results/2026-12-16-env-chaste-score.md"
             }
           ],
           "id": "thermal:fa3daa900e1d",
@@ -1424,7 +1429,8 @@
           "repository_links": [
             "benchmarks/environment/regolith-column.mjs",
             "tools/check_environment.mjs",
-            "benchmarks/results/2026-12-16-env-heatflow.md"
+            "benchmarks/results/2026-12-16-env-heatflow.md",
+            "benchmarks/results/2026-12-16-env-chaste-score.md"
           ]
         },
         {
@@ -1534,8 +1540,13 @@
         },
         {
           "href": "../benchmarks/results/2026-12-16-env-heatflow.md",
-          "label": "Comparison",
+          "label": "Apollo comparison",
           "path": "benchmarks/results/2026-12-16-env-heatflow.md"
+        },
+        {
+          "href": "../benchmarks/results/2026-12-16-env-chaste-score.md",
+          "label": "ChaSTE comparison",
+          "path": "benchmarks/results/2026-12-16-env-chaste-score.md"
         },
         {
           "href": "../tools/check_soil.mjs",

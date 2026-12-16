@@ -100,7 +100,7 @@
     },
     {
       "path": "benchmarks/cases/B104.json",
-      "sha256": "338cde64e008ee1327ba1992fbf4b07cd556cfda092f6397b02fc4dc4afb2dc2"
+      "sha256": "4532078b756f81053902893b6e4c34f91acf654433f624bfcfbadbd3a522867c"
     },
     {
       "path": "benchmarks/cases/B105.json",
@@ -131,12 +131,20 @@
       "sha256": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2"
     },
     {
+      "path": "benchmarks/environment/B104-observations.json",
+      "sha256": "43e5afd6aefb5733ca79da9e57ba6208c25c5489f09832263dfa296e3332fc25"
+    },
+    {
       "path": "benchmarks/environment/crosscheck-column.py",
       "sha256": "7d3e4bbb50423dd811ba2d5342fb4d6b50a626b1ab2dcb1e74180d7374a754c8"
     },
     {
       "path": "benchmarks/environment/forcing.mjs",
       "sha256": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815"
+    },
+    {
+      "path": "benchmarks/environment/read-chaste-fig1.py",
+      "sha256": "fb0542d55c203d0f879c416d1a3129b39c8a14ae74e9fa4d4b19f4562a315ab0"
     },
     {
       "path": "benchmarks/environment/reduce-apollo-hfe.py",
@@ -283,6 +291,14 @@
       "sha256": "7a8491a793efb877c86dc2add375016c9c0866503c2aafe36d2099921a8f9b94"
     },
     {
+      "path": "benchmarks/results/2026-12-16-env-chaste-score.json",
+      "sha256": "d2f2ffaa48561053302c1c6fa7f17e8de47bb030d2614a2ba63fa6fedf84eec5"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-chaste-score.md",
+      "sha256": "59b32c13d6c17d6e56fe7cf4481ffe945c03ca5790df0549ff5d333b075e3c24"
+    },
+    {
       "path": "benchmarks/results/2026-12-16-env-heatflow.json",
       "sha256": "bb1497e5381c929d9e11d20823e7c63ae6d304a0c10d208eab69b2090d58c612"
     },
@@ -376,7 +392,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "828f4d72185117e39ff69935a94cf38c50dc8536ce0b6dd86ed82ea0cbeb5908"
+      "sha256": "8a00f303cb08ac0c94c6836be5e6a1de1ad70ad6f4128a7b4caf05240621d7f5"
     },
     {
       "path": "data/metadata/project.json",
@@ -540,7 +556,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "3522d7c1298d42318472621b77ceb0c75ff047dc23a3c245d7ebd87e197d31d3"
+      "sha256": "dd5739ea2341f0fdf6e7e162eb0d3633886d9eedb8c5971fd9d3c8dc7a43f073"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -548,7 +564,7 @@
     },
     {
       "path": "docs/environment-benchmarks.md",
-      "sha256": "a6355307468334769bb381c71b08129f2ac444308cf60a9bc93024d772976579"
+      "sha256": "4c38fb7658c897ff3582a7f385a540e53c97a6da9efcb6ec2737b582a9063f9f"
     },
     {
       "path": "docs/fair.md",
@@ -19237,6 +19253,33 @@
       }
     },
     {
+      "id": "url-8502a2ed38ed38757002",
+      "url": "https://www.nature.com/articles/s43247-025-02114-6.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/environment/read-chaste-fig1.py",
+          "line": 2,
+          "url": "https://www.nature.com/articles/s43247-025-02114-6.pdf",
+          "context": "implementation_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-850ea4b85425cb824278",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5871",
       "catalogue_entries": [],
@@ -19723,6 +19766,32 @@
         "publisher": "Not recorded in the curated source catalogue.",
         "title": "Not recorded in the curated source catalogue.",
         "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-8ba8fc9c4b69d56cf987",
+      "url": "https://doi.org/10.1038/s43247-025-02114-6",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/results/2026-12-16-env-chaste-score.md",
+          "line": 5,
+          "url": "https://doi.org/10.1038/s43247-025-02114-6",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": "10.1038/s43247-025-02114-6",
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue."
       }
     },
     {
