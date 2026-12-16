@@ -88,6 +88,10 @@ const {makeScene}=await import('./scene.js');
 const scene = await makeScene(canvas, terrain,{artifactRegistry,equipmentManifest,hasselbladManifest});
 const [{makeStride},{makeSoilPanel}]=await Promise.all([import('./footsteps.mjs'),import('./soil-panel.js')]);
 const stride=makeStride();
+if(!scene.displayComparisonSupported) {
+  $('#display-scale').disabled=true;
+  $('#display-scale-note').textContent='The display comparison is not available: this graphics device cannot render to a float target.';
+}
 $('#display-scale').addEventListener('change',event=>{
   scene.setDisplayScale(event.target.value);
   dirty=true;
