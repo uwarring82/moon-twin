@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "30ac7bb39627afd90d5d2692e82134d4c72e12dcd657e0d3c55da36f8f74a1f0"
+      "sha256": "9cdef9f339feef7a8ddbb0b4e9e476e816feaf0777725830727c2d8f81c7b4fa"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -633,7 +633,7 @@
         {
           "title": "Additional explorer sites · display and local sky choices",
           "paragraphs": [
-            "Inputs and scope: site.json registration latitude/east longitude (degrees): Chang'e 4 −45.4561, 177.5885; Chandrayaan-3 −69.3741, 32.32; Luna 17 38.23764, −35.00163. Sources: LROC Chang'e 4 position and mission context, LROC Vikram position and landing, LROC Luna 17 position and mission. The shared ephemeris rotates into each site's east/up/south frame using these anchors and the existing 1,737.4 km reference sphere, not the DTM absolute altitude. Apollo retains exactly 23.47314° E, 0.67416° N. No site-specific environment accuracy is claimed; thermal calculations are unchanged and are not exposed in the additional-site views. Chosen defaults: 2019-01-03 12:00 UTC, 2023-08-24 12:00 UTC and 1970-11-18 12:00 UTC respectively, on or shortly after landing, during the first mission daylight. These are viewing epochs, not reconstructed observation times. The regression requires the solar centre above the reference horizon; terrain obstruction is excluded. Start cameras are 180 m east and 180 m south, 100 m above local ground for the two NAC sites; 900 m east and south, 620 m above ground for Luna 17, looking at the anchor. All start in Fly; Luna 17 permits Fly only. Optional Walk is 1.65 m above ground. Evidence constrains the positions and mission dates, not these chosen cameras. Verification and implementation: choices, frame, daylight, frame and exact Apollo-default checks. Open: run the daylight checks with the vendored astronomy module (absent in the masked development copy); independent frame/terrain registration and horizon comparison remain unresolved."
+            "Inputs and scope: site.json registration latitude/east longitude (degrees): Chang'e 4 −45.4561, 177.5885; Chandrayaan-3 −69.3741, 32.32; Luna 17 38.23764, −35.00163. Sources: LROC Chang'e 4 position and mission context, LROC Vikram position and landing, LROC Luna 17 position and mission. The shared ephemeris rotates into each site's east/up/south frame using these anchors and the existing 1,737.4 km reference sphere, not the DTM absolute altitude. Apollo retains exactly 23.47314° E, 0.67416° N. No site-specific environment accuracy is claimed; thermal calculations are unchanged and are not exposed in the additional-site views. Chosen defaults: 2019-01-03 12:00 UTC, 2023-08-24 12:00 UTC and 1970-11-18 12:00 UTC respectively, on or shortly after landing, during the first mission daylight. These are viewing epochs, not reconstructed observation times. The regression requires the solar centre above the reference horizon; terrain obstruction is excluded. Start cameras are 180 m east and 180 m south, 100 m above local ground for the two NAC sites; 900 m east and south, 620 m above ground for Luna 17, looking at the anchor. All start in Fly; Luna 17 permits Fly only. Optional Walk is 1.65 m above ground. Evidence constrains the positions and mission dates, not these chosen cameras. Verification and implementation: choices, frame, daylight, frame and exact Apollo-default checks. Open: independent frame/terrain registration and horizon comparison remain unresolved."
           ],
           "parameters": [],
           "links": [
@@ -680,7 +680,7 @@
         {
           "title": "Additional explorer terrain and annotations · illustrative presentation",
           "paragraphs": [
-            "The grid entries specify inclusive posts, north-first rows, east-positive columns, metre spacing and 0.1 m/count heights relative to each anchor. Close/regional grids are 5/20 m for Chang'e 4 and 3/5 m for Vikram; Luna 17 uses only 60 m resampled posts from about 59 m SLDEM2015 source sampling. The NAC DTM products and their image dates are documented above: Chang'e 4 uses 2019-02-01 imagery; Vikram uses 2023-07-03 imagery before landing. SLDEM2015 is a 2015 combined product, not a single dated acquisition. Bundled grids have zero no-data posts; Vikram is bounded at ±660 m to exclude source gaps beginning near 680 m. No terrain is extended beyond the regional grid. The existing 150 m edge-difference blend and curvature −(east²+south²)/(2 × 1,737,400 m) are reused, with no Apollo mound repair or Apollo height offset. Both new NAC grids already share the site datum; Luna needs no join. Ground and rendering share the triangle interpolation. A uniform gray Lambert material (sRGB 0x888888, dimensionless display choice) is illustrative, without Apollo textures, fine relief or equipment. Cyan equipment points come only from the selected site.json, raised 2 m for visibility and drawn at 8 pixels; neither offset nor size describes hardware. Checks: terrain implementation, renderer, synthetic layout, height, Apollo fallback and mesh-budget regression, four-site desktop/phone smoke. The terrain vertex count is bounded by Apollo's; display pixel ratio is capped at 1.5, with no ground shadow pass or fine-detail shaders, and drawing occurs only on changes. Open: phone frame-time and browser appearance checks, joins against actual binary grids, measured reflectance, registration, and terrain uncertainty. No accuracy is inferred from sampling or visual detail."
+            "The grid entries specify inclusive posts, north-first rows, east-positive columns, metre spacing and 0.1 m/count heights relative to each anchor. Close/regional grids are 5/20 m for Chang'e 4 and 3/5 m for Vikram; Luna 17 uses only 60 m resampled posts from about 59 m SLDEM2015 source sampling. The NAC DTM products and their image dates are documented above: Chang'e 4 uses 2019-02-01 imagery; Vikram uses 2023-07-03 imagery before landing. SLDEM2015 is a 2015 combined product, not a single dated acquisition. Bundled grids have zero no-data posts; Vikram is bounded at ±660 m to exclude source gaps beginning near 680 m. No terrain is extended beyond the regional grid. The existing 150 m edge-difference blend and curvature −(east²+south²)/(2 × 1,737,400 m) are reused, with no Apollo mound repair or Apollo height offset. Both new NAC grids already share the site datum; Luna needs no join. Ground and rendering share the triangle interpolation. A uniform gray Lambert material (sRGB 0x888888, dimensionless display choice) is illustrative, without Apollo textures, fine relief or equipment. Cyan equipment points come only from the selected site.json, raised 2 m for visibility and drawn at 8 pixels; neither offset nor size describes hardware. Checks: terrain implementation, renderer, synthetic layout, height, Apollo fallback and mesh-budget regression, four-site desktop/phone smoke. The terrain vertex count is bounded by Apollo's; direct Sun and Earth light use the Apollo scene’s 2.5 intensity multiplier without its adaptive gain, the optional display comparison applies here with exposure 1, display pixel ratio is capped at 1.5, with no ground shadow pass or fine-detail shaders, and drawing occurs only on changes. Open: phone frame-time and browser appearance checks, joins against actual binary grids, measured reflectance, registration, and terrain uncertainty. No accuracy is inferred from sampling or visual detail."
           ],
           "parameters": [],
           "links": [
@@ -708,6 +708,11 @@
               "href": "../tools/smoke_browser.mjs",
               "label": "four-site desktop/phone smoke",
               "path": "tools/smoke_browser.mjs"
+            },
+            {
+              "href": "#display-comparison",
+              "label": "display comparison",
+              "path": "docs/assumptions.html#display-comparison"
             }
           ],
           "id": "terrain:f0db2210b6ff",
@@ -717,7 +722,8 @@
             "explorer/terrain.js",
             "explorer/site-scene.js",
             "tools/check_site_selection.mjs",
-            "tools/smoke_browser.mjs"
+            "tools/smoke_browser.mjs",
+            "docs/assumptions.html#display-comparison"
           ]
         },
         {
@@ -915,6 +921,11 @@
           "href": "../tools/smoke_browser.mjs",
           "label": "four-site desktop/phone smoke",
           "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "#display-comparison",
+          "label": "display comparison",
+          "path": "docs/assumptions.html#display-comparison"
         },
         {
           "href": "https://lroc.im-ldi.com/images/1100",
@@ -2836,6 +2847,50 @@
           ]
         },
         {
+          "title": "Optional Linear / Logarithmic display comparison",
+          "paragraphs": [
+            "Illustrative display choice, in relative brightness units, independent of landing site. Neither scale represents human vision; no observer, pupil or adaptation model is introduced. Off remains the original rendering path. On entry the existing automatic gain is frozen (and resumes on exit); cameraExposure is bypassed with fixed exposure E = 1. Both scales capture the same unclipped scene-linear RGB signal into a half-float linear render target. Reference white W = 1 relative brightness unit and dimensionless log strength k = 100 are fixed across the pair. For each channel x = max(0, E L) / W: Linear is min(1, x); Logarithmic is min(1, ln(1 + k x) / ln(1 + k)). Zero and negative inputs map to zero without an epsilon pedestal; x ≥ 1 clips to white in both scales. Display sRGB encoding follows the curve. The constants are chosen for a readable shadow/midtone comparison, not measured or calibrated to an instrument. The formula and shared JS/GLSL constants and known grey-ramp regression provide direct numerical verification.",
+            "Scope: all rendered surface materials, including custom soil/shadow shaders, unlit markers, equipment, foil/panel environment reflections and the isolated inspector, pass through the same compositor. Environment maps remain linear lighting inputs. Transparent edges are unpremultiplied before mapping and composited over the separately rendered sky; the sky is not mapped. Viewpoint, UTC and physical lighting are not changed by the control. Archive images and instrument readings are untouched. Scene integration; matched desktop/phone views and default-restoration check. Open: no radiometric calibration or measured basis for W or k; per-channel highlight clipping can alter colour. Half-float precision, antialiased edge composition, mobile render-target support and shadow readability need browser review. These scales do not validate material albedo or shadow illumination."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/display-scale.mjs",
+              "label": "formula and shared JS/GLSL constants",
+              "path": "explorer/display-scale.mjs"
+            },
+            {
+              "href": "../tools/check_display_scale.mjs",
+              "label": "known grey-ramp regression",
+              "path": "tools/check_display_scale.mjs"
+            },
+            {
+              "href": "../explorer/display-comparison.js",
+              "label": "compositor",
+              "path": "explorer/display-comparison.js"
+            },
+            {
+              "href": "../explorer/scene.js",
+              "label": "Scene integration",
+              "path": "explorer/scene.js"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "matched desktop/phone views and default-restoration check",
+              "path": "tools/smoke_browser.mjs"
+            }
+          ],
+          "id": "optics:c6c3324e330c",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/display-scale.mjs",
+            "tools/check_display_scale.mjs",
+            "explorer/display-comparison.js",
+            "explorer/scene.js",
+            "tools/smoke_browser.mjs"
+          ]
+        },
+        {
           "title": "Camera exposure · a display choice, not radiometry",
           "paragraphs": [
             "In sunlight the lit surface scene, ground and equipment alike, is multiplied by a dimensionless factor (R0 / R)0.7, held between 0.8 and 2.3. R is the Hapke value of flat ground along the viewing direction, at least 20° below the horizon; R0 = 0.65 is about the value of the AS11-40-5927 viewing geometry. The factor fades to 1 below a solar elevation sine of 0.1 and is 1 in earthlight. Sky, Sun, stars and Earth are not rescaled. This imitates a photographer opening the lens where the ground looks dark, such as across the Sun; the reference, share, limits and depression were chosen by eye against the three comparison frames and are not the Apollo camera settings or film response. Implementation; check; photograph comparison. Open: per-frame camera settings and film tone curve."
@@ -3493,6 +3548,31 @@
           "href": "#camera-exposure",
           "label": "exposure",
           "path": "docs/assumptions.html#camera-exposure"
+        },
+        {
+          "href": "../explorer/display-scale.mjs",
+          "label": "formula and shared JS/GLSL constants",
+          "path": "explorer/display-scale.mjs"
+        },
+        {
+          "href": "../tools/check_display_scale.mjs",
+          "label": "known grey-ramp regression",
+          "path": "tools/check_display_scale.mjs"
+        },
+        {
+          "href": "../explorer/display-comparison.js",
+          "label": "compositor",
+          "path": "explorer/display-comparison.js"
+        },
+        {
+          "href": "../explorer/scene.js",
+          "label": "Scene integration",
+          "path": "explorer/scene.js"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "matched desktop/phone views and default-restoration check",
+          "path": "tools/smoke_browser.mjs"
         },
         {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",

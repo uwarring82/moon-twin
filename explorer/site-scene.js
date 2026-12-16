@@ -1,12 +1,17 @@
 import * as T from './vendor/three.module.min.js';
 import {loadTerrain} from './terrain.js';
 import {makeSky} from './sky.js';
+import {makeDisplayComparison,displayComparisonSupported} from './display-comparison.js';
 
 export async function makeSiteScene(canvas,id,site,settings) {
   const [terrain,drawSky]=await Promise.all([loadTerrain(id),makeSky(new T.TextureLoader())]);
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.autoClear=false;
+  // These views have no automatic gain: exposure stays 1 with the comparison on or off.
+  const renderComparison=makeDisplayComparison(renderer);
+  let displayScale='off';
+  canvas.dataset.displayScale=displayScale;
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(51,1,.1,20000);
   const {x,z,heights,normals}=terrain, vertices=new Float32Array(heights.length*3), indices=[];
   for(let j=0;j<z.length;j++) for(let i=0;i<x.length;i++) {
@@ -104,11 +109,13 @@ export async function makeSiteScene(canvas,id,site,settings) {
     if(!dirty || !sky) return;
     renderer.clear();
     drawSky(renderer,camera,sky,height,sky.starVisibility);
-    renderer.clearDepth(); renderer.render(scene,camera); dirty=false;
+    renderer.clearDepth(); renderComparison(scene,camera,displayScale); dirty=false;
   });
   start();
   return {
     start,
+    displayComparisonSupported: displayComparisonSupported(renderer),
+    setDisplayScale(value) { displayScale=value; canvas.dataset.displayScale=value; dirty=true; },
     travel(value) { mode=settings.walk && value==='walk'?'walk':'fly'; height=mode==='walk'?1.65:settings.height; position(); },
     visit(point) {
       if(!point) return;
@@ -118,8 +125,8 @@ export async function makeSiteScene(canvas,id,site,settings) {
     aim(name) { lookAt(camera.position.clone().add(new T.Vector3(...sky.bodies[name].direction))); },
     setSky(value) {
       sky=value;
-      sun.position.fromArray(sky.bodies.Sun.direction); sun.intensity=sky.sunlight;
-      earth.position.fromArray(sky.bodies.Earth.direction); earth.intensity=sky.earthlight;
+      sun.position.fromArray(sky.bodies.Sun.direction); sun.intensity=2.5*sky.sunlight;
+      earth.position.fromArray(sky.bodies.Earth.direction); earth.intensity=2.5*sky.earthlight;
       dirty=true;
     },
   };

@@ -261,6 +261,13 @@
   <dialog id="sky-dialog" aria-labelledby="sky-title">
     <div class="guide-heading"><h2 id="sky-title">Sky &amp; time</h2><button id="sky-close" aria-label="Close sky controls">×</button></div>
     <div class="observation" id="observation"></div>
+    <label for="display-scale">Surface display comparison</label>
+    <select id="display-scale" aria-describedby="display-scale-note">
+      <option value="off" selected>Off · current view</option>
+      <option value="linear">Linear</option>
+      <option value="logarithmic">Logarithmic</option>
+    </select>
+    <p class="gauge-location" id="display-scale-note">Both scales use relative brightness units; neither is human vision. Display only: no observer, pupil or adaptation model. Comparison freezes automatic gain and uses exposure 1 and reference white 1 for both scales. Linear: x; logarithmic: ln(1 + 100x) / ln(101). Black stays zero; values at or above white clip per colour channel before display encoding. Sky, archive images and instrument readings are outside the comparison. <a href="docs/assumptions.html#display-comparison">Details and limits</a>.</p>
     <label class="imagery-choice"><input id="orbital-imagery" type="checkbox"> Show later orbital reference imagery</label>
     <p class="gauge-location">The close image was acquired in 2011; the regional mosaic combines later observations. This overlay is not an image of the selected UTC. Terrain shape remains derived from modern surveys.</p>
     <button class="sky-action" id="watch-sky">View selected target</button>
@@ -286,7 +293,7 @@
   <script type="module">
     import {selectSite} from "./explorer/site-selection.mjs";
     if(selectSite(location.search)!=="apollo11") {
-      import("./explorer/site-explorer.js");
+      import("./explorer/site-explorer.js").catch(()=>{document.body.textContent="This landing-site view could not load. Reload to try again.";});
     } else {
       import("./explorer/originals-panel.js");
     const loadStatus = document.getElementById('status');

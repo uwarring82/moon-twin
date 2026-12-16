@@ -15,6 +15,8 @@ document.body.innerHTML=`
       <button id="site-start">Start view</button>
       <label>Travel <select id="site-travel"><option value="fly">Fly</option></select></label>
       <label>Equipment annotation <select id="site-equipment"></select></label>
+      <label>Surface display comparison <select id="display-scale"><option value="off">Off · current view</option><option value="linear">Linear</option><option value="logarithmic">Logarithmic</option></select></label>
+      <p id="display-scale-note">Display scales in relative brightness units; neither is human vision. No observer or pupil model. <a href="docs/assumptions.html#display-comparison">Details and limits</a>.</p>
       <button id="site-sun">Look at Sun</button><button id="site-earth">Look at Earth</button>
       <p id="site-sky"></p>
       <p>Drag to look; WASD or the arrows below to move; E/Q or +/− to change flight height.
@@ -27,7 +29,7 @@ document.body.innerHTML=`
     </section>
   </main>`;
 const style=document.createElement('style');
-style.textContent=`body{overflow:auto}.other-site{display:block;height:auto}.site-controls{padding:1rem;max-width:85rem;margin:auto}.site-controls h1{font-size:1.5rem}.site-controls p{margin:.5rem 0;font-size:.85rem}.site-controls label{display:inline-block;margin:.3rem}.site-view{position:relative;height:65vh;min-height:320px}.site-view canvas{width:100%;height:100%;display:block;touch-action:none}.site-motion{position:absolute;bottom:1rem;left:1rem;display:flex;gap:.3rem}.site-motion button{min-width:44px;min-height:44px}#status{position:absolute;top:1rem;left:1rem;background:#fff;color:#222;padding:1rem}#site-limits{max-height:none}#site-limit-summary{position:absolute;top:.5rem;left:.5rem;right:.5rem;margin:0;padding:.5rem;background:#000b;color:white;font:12px/1.4 system-ui;pointer-events:none}`;
+style.textContent=`body{overflow:auto}.other-site{display:flex;flex-direction:column;height:auto}.site-view{order:-1}.site-controls{width:100%;box-sizing:border-box;padding:1rem;max-width:85rem;margin:auto}.site-controls h1{font-size:1.5rem;max-width:none}.site-controls p{margin:.5rem 0;font-size:.85rem}.site-controls label{display:inline-block;margin:.3rem}.site-view{position:relative;flex:none;height:65vh;min-height:320px}.site-view canvas{width:100%;height:100%;display:block;touch-action:none}.site-motion{position:absolute;bottom:1rem;left:1rem;display:flex;gap:.3rem}.site-motion button{min-width:44px;min-height:44px}#status{position:absolute;top:1rem;left:1rem;background:#fff;color:#222;padding:1rem}#site-limits{max-height:none}#site-limit-summary{position:absolute;top:.5rem;left:.5rem;right:.5rem;margin:0;padding:.5rem;background:#000b;color:white;font:12px/1.4 system-ui;pointer-events:none}`;
 document.head.append(style);
 const $=selector=>document.querySelector(selector);
 $('#site-title').textContent=id;
@@ -40,6 +42,8 @@ try {
   $('#site-limit-summary').textContent=settings.terrainNote+' Absolute registration unvalidated; no accuracy claimed. Environment not calibrated for this site.';
   if(settings.walk) $('#site-travel').add(new Option('Walk','walk'));
   for(const point of site.equipment) $('#site-equipment').add(new Option(point.name,point.id));
+  // A placeholder, so that choosing the only mapped point still fires change.
+  $('#site-equipment').prepend(new Option('Go to…','',true,true));
   let date=initialObservation(location.search,settings.utc).date;
   const {makeSiteScene}=await import('./site-scene.js');
   const scene=await makeSiteScene($('#space'),id,site,settings);
@@ -57,7 +61,15 @@ try {
   };
   $('#site-start').onclick=()=>scene.start();
   $('#site-travel').onchange=()=>scene.travel($('#site-travel').value);
-  $('#site-equipment').onchange=()=>scene.visit(site.equipment.find(point=>point.id===$('#site-equipment').value));
+  $('#site-equipment').onchange=()=>{
+    scene.visit(site.equipment.find(point=>point.id===$('#site-equipment').value));
+    $('#site-equipment').value='';
+  };
+  if(!scene.displayComparisonSupported) {
+    $('#display-scale').disabled=true;
+    $('#display-scale-note').textContent='The display comparison is not available: this graphics device cannot render to a float target.';
+  }
+  $('#display-scale').onchange=()=>scene.setDisplayScale($('#display-scale').value);
   $('#site-sun').onclick=()=>scene.aim('Sun');
   $('#site-earth').onclick=()=>scene.aim('Earth');
   update();

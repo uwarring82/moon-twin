@@ -89,7 +89,7 @@ export function makeArtifactInspector({equipmentManifest,hasselbladManifest,eagl
     camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(38*Math.PI/360)/Math.min(1,camera.aspect)));
     camera.updateProjectionMatrix();
   }
-  function draw(renderer) {
+  function draw(renderer,render=(scene,camera)=>renderer.render(scene,camera)) {
     if(!active) return false;
     // Fit a unit bounding sphere using the smaller field of view. At maximum
     // zoom the camera remains outside it; close inspection may crop the object.
@@ -98,7 +98,7 @@ export function makeArtifactInspector({equipmentManifest,hasselbladManifest,eagl
     camera.lookAt(0,0,0);
     const shadows=renderer.shadowMap.enabled;
     renderer.shadowMap.enabled=false;
-    renderer.clear(); renderer.render(display,camera);
+    renderer.clear(); render(display,camera);
     renderer.shadowMap.enabled=shadows;
     return true;
   }
