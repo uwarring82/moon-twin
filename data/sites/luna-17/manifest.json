@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Luna 17 / Lunokhod 1, Mare Imbrium",
+  "files": [
+    {
+      "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/sldem2015/tiles/float_img/sldem2015_512_30n_60n_315_360_float.img",
+      "sha256": "37337cfa90a3668c463491e9c35d61f29ae33570ea6060c22d814f7ee803eefe",
+      "bytes": 20275200,
+      "retrieved_at_utc": "2026-12-16T06:41:19Z",
+      "frame": "Mean Earth/polar axis",
+      "rights_note": "NASA PDS Geosciences archive product (LOLA/SELENE TC); cite the product",
+      "rights_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/",
+      "citation": "SLDEM2015_512_30N_60N_315_360_FLOAT; NASA PDS, retrieved 2026-12-16T06:41:19Z",
+      "credit": "NASA/GSFC; SELENE Terrain Camera team",
+      "units": "km relative to radius 1737400 m",
+      "first_row": 11035,
+      "rows": 220,
+      "line_samples": 23040,
+      "note": "Hash and bytes identify the contiguous row window, not the full URL product."
+    }
+  ],
+  "normalized_product": {
+    "path": "data/sites/luna-17/site.json",
+    "sha256": "96c94290a13e31d2250da6c40486def81f3c05f8c0842a13bbe4f7c3a1d57e21",
+    "frame": "lunar local offsets anchored to Mean Earth/polar axis",
+    "units": "m",
+    "source_ids": [
+      "sldem"
+    ]
+  },
+  "transform": {
+    "code": "tools/build_landing_site.py",
+    "sha256": "e49933aaf424f2f859efa1a6561b6f007da9b4a6fea382a78efd34842bf47272"
+  }
+}

@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
+    "sha256": "f884851b3a587e54e51478c99709138a73c7e0dc75f7b367ff82d3944852da66"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "1f10772df6aaf84dd755050008ca5df69d5b300ad897c9b53996d78cd260c8b3"
+      "sha256": "b79f3343c92854239e7fb26422b9692f6985f94421ba362d326a56eb8b9e21bb"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "3ead4580a34ebc0865d37d0bf824636cb473c1a1468b487118d930d5f67dd1d2"
+      "sha256": "0c108bfe8899b2f3af6552371170793c7d791651cdbae1553df6e4b95f84be26"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -570,6 +570,65 @@
           "repository_links": [
             "data/body.json"
           ]
+        },
+        {
+          "title": "Three further landing sites (minimum tier)",
+          "paragraphs": [
+            "Measured inputs: Chang'e 4: LROC NAC_DTM_CHANGE4, 5 m posts; Chandrayaan-3: NAC_DTM_VIKRAMSITE1, 3 m posts, images from before the landing, no-data gaps from about 680 m; Luna 17: SLDEM2015 512 pixels per degree, about 59 m, no close grid. Lander latitude and east longitude from LROC images 1100, 1314 and 938. Model choices: a sphere of radius 1,737,400 m; posts on a local east/north grid (latitude = lat0 + north/R, longitude = lon0 + east/(R cos lat0)); bilinear sampling; heights relative to the source height at the lander, stored at 0.1 m per count. Scope: local display and query inputs; no independent tie between terrain and lander frame, no accuracy claim. Comparison: the sampled height at the lander is −5928.4 m (LROC page −5927 m), 531.9 m (532 m) and −2472.4 m (−2471 m); the page values may derive from the same terrain products, so this checks the reading of the files, not their accuracy. Away from the lander, a cross-check of 2026-12-16 against separate LOLA-based products (a consistency and orientation check: the DTMs may be controlled to LOLA, so it is not an independent test) gives correlations of 0.900 (Chang'e 4, against SLDEM2015, ±2.5 km, standard deviation of the difference 3.1 m) and 0.994 (Vikram, against the LOLA 60 m polar grid, ±2 km where the DTM has data, standard deviation 1.3 m); mirrored and transposed readings stay below 0.45. Mean offsets of −1.4 m and 2.5 m are not applied; with them the root-mean-square differences are about 3.4 m and 2.8 m. Luna 17 has no independent comparison. The local grid holds the longitude step of the lander latitude, a spacing error of up to about 0.2 % at the grid edges. Code and checks: builder, tests, grids, site table. Open: vertical datum of each product against the global LOLA grid; reference frames of the Chang'e 4 and Chandrayaan-3 positions; the Vikram height after landing."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://lroc.im-ldi.com/images/1100",
+              "label": "1100"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/1314",
+              "label": "1314"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/938",
+              "label": "938"
+            },
+            {
+              "href": "../tools/crosscheck_landing_sites.py",
+              "label": "a cross-check",
+              "path": "tools/crosscheck_landing_sites.py"
+            },
+            {
+              "href": "../tools/build_landing_site.py",
+              "label": "builder",
+              "path": "tools/build_landing_site.py"
+            },
+            {
+              "href": "../tools/check_landing_sites.py",
+              "label": "tests",
+              "path": "tools/check_landing_sites.py"
+            },
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "grids",
+              "path": "data/terrain/grids.json"
+            },
+            {
+              "href": "site-candidates.md",
+              "label": "site table",
+              "path": "docs/site-candidates.md"
+            }
+          ],
+          "id": "terrain:a845906a158c",
+          "source_ids": [
+            "url-231c2d950bf48b76f6a7",
+            "url-9184dfd3c9cfb80280ed",
+            "url-fc7064e9abfe9d78747e"
+          ],
+          "repository_links": [
+            "tools/crosscheck_landing_sites.py",
+            "tools/build_landing_site.py",
+            "tools/check_landing_sites.py",
+            "data/terrain/grids.json",
+            "docs/site-candidates.md"
+          ]
         }
       ],
       "links": [
@@ -637,6 +696,43 @@
           "path": "data/body.json"
         },
         {
+          "href": "https://lroc.im-ldi.com/images/1100",
+          "label": "1100"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/1314",
+          "label": "1314"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/938",
+          "label": "938"
+        },
+        {
+          "href": "../tools/crosscheck_landing_sites.py",
+          "label": "a cross-check",
+          "path": "tools/crosscheck_landing_sites.py"
+        },
+        {
+          "href": "../tools/build_landing_site.py",
+          "label": "builder",
+          "path": "tools/build_landing_site.py"
+        },
+        {
+          "href": "../tools/check_landing_sites.py",
+          "label": "tests",
+          "path": "tools/check_landing_sites.py"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "grids",
+          "path": "data/terrain/grids.json"
+        },
+        {
+          "href": "site-candidates.md",
+          "label": "site table",
+          "path": "docs/site-candidates.md"
+        },
+        {
           "href": "../tools/check.py",
           "label": "Dataset and physics checks"
         },
@@ -657,8 +753,11 @@
         "nac-a11-mosaic",
         "sldem",
         "url-110010a5f3de3447b929",
+        "url-231c2d950bf48b76f6a7",
         "url-4355f9d26764d7789ce6",
-        "url-7c950666590815220009"
+        "url-7c950666590815220009",
+        "url-9184dfd3c9cfb80280ed",
+        "url-fc7064e9abfe9d78747e"
       ]
     },
     {
@@ -1386,6 +1485,54 @@
           "repository_links": []
         },
         {
+          "title": "Multi-layer column · published parameters, benchmark use only",
+          "paragraphs": [
+            "A second model solves depth-dependent conduction beside the single layer; the explorer still uses the single layer. Density ρ(z) = 1,800 − 700 exp(−z/H) kg/m³ with H = 0.06 m (0.07 m as sensitivity run). Conductivity K = Kc(z)[1 + 2.7 (T/350 K)³] with Kc from 7.4 × 10⁻⁴ W/(m K) at the surface to 3.4 × 10⁻³ W/(m K) at depth, following ρ. Heat capacity c(T) = −3.6125 + 2.7431 T + 2.3616 × 10⁻³ T² − 1.2340 × 10⁻⁵ T³ + 8.9093 × 10⁻⁹ T⁴ J/(kg K). Emissivity 0.95, albedo A(θ) = 0.12 + 0.06 (θ/45°)³ + 0.25 (θ/90°)⁸ for incidence θ, bottom heat flux 0.018 W/m², solar flux 1,361 W/m² at 1 au. These are global values read in the arXiv preprint and checked against the authors' heat1d code; the journal version has not been read. Parameters were partly fitted to Diviner and Apollo data, so those are not independent tests. Numerical choices: node spacing from one tenth of the diurnal skin depth, growth factor 1.2, at least 6 m deep, 1,800 s implicit enthalpy-conserving steps, deep profile set from the bottom flux below 0.5 m, spin-up until the change per period is below 0.001 K. Direct sunlight uses the visible fraction of the solar disc times the incidence cosine of its centre, so a sun centred below the horizon gives no heat. Open: H is 0.06 m in the preprint table, 0.068 m as its fitted mean and 0.07 m in the code; against Apollo 15 and 17 probes the column is 4 to 8.5 K too cold with too steep a gradient; at the Chandrayaan-3 site (held out when run, now a development case) it is about 106 K RMS too cold, where the measured surface exceeds what direct sunlight on the reported 6° slope can sustain. Hayne et al. 2017 · heat1d · Implementation · Checks · Apollo comparison · ChaSTE comparison"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://arxiv.org/abs/1711.00977",
+              "label": "Hayne et al. 2017"
+            },
+            {
+              "href": "https://github.com/phayne/heat1d",
+              "label": "heat1d"
+            },
+            {
+              "href": "../benchmarks/environment/regolith-column.mjs",
+              "label": "Implementation",
+              "path": "benchmarks/environment/regolith-column.mjs"
+            },
+            {
+              "href": "../tools/check_environment.mjs",
+              "label": "Checks",
+              "path": "tools/check_environment.mjs"
+            },
+            {
+              "href": "../benchmarks/results/2026-12-16-env-heatflow.md",
+              "label": "Apollo comparison",
+              "path": "benchmarks/results/2026-12-16-env-heatflow.md"
+            },
+            {
+              "href": "../benchmarks/results/2026-12-16-env-chaste-score.md",
+              "label": "ChaSTE comparison",
+              "path": "benchmarks/results/2026-12-16-env-chaste-score.md"
+            }
+          ],
+          "id": "thermal:fa3daa900e1d",
+          "source_ids": [
+            "url-034cbf9bc9f4b0cd861d",
+            "url-bd3f4ad2c1d6f404fd8f"
+          ],
+          "repository_links": [
+            "benchmarks/environment/regolith-column.mjs",
+            "tools/check_environment.mjs",
+            "benchmarks/results/2026-12-16-env-heatflow.md",
+            "benchmarks/results/2026-12-16-env-chaste-score.md"
+          ]
+        },
+        {
           "title": "Convergence diagnostics · model sensitivity, not physical accuracy",
           "paragraphs": [
             "The diagnostic API permits 1–3,600 s timesteps dividing the six-hour history interval, warm-up of at least six hours and a positive initial temperature. Visitor defaults remain 300 s, 48 h and 240 K. A flat-patch eclipse case at 2025-03-14 06:58:51 UTC yields 191.264, 190.344 and 189.866 K for 300, 150 and 75 s steps; the selected night case changes by about 0.025 K between 48 h and 720 h warm-up. Selected five-minute grid-boundary discontinuities are below 0.001 K. These are internal numerical checks. The fixed reservoir imposes an unilluminated equilibrium near 103 K; no Diviner temperature accuracy is established. Sensitivity checks · Validation status and unresolved observation operators"
@@ -1473,6 +1620,34 @@
           "label": "NIST constants"
         },
         {
+          "href": "https://arxiv.org/abs/1711.00977",
+          "label": "Hayne et al. 2017"
+        },
+        {
+          "href": "https://github.com/phayne/heat1d",
+          "label": "heat1d"
+        },
+        {
+          "href": "../benchmarks/environment/regolith-column.mjs",
+          "label": "Implementation",
+          "path": "benchmarks/environment/regolith-column.mjs"
+        },
+        {
+          "href": "../tools/check_environment.mjs",
+          "label": "Checks",
+          "path": "tools/check_environment.mjs"
+        },
+        {
+          "href": "../benchmarks/results/2026-12-16-env-heatflow.md",
+          "label": "Apollo comparison",
+          "path": "benchmarks/results/2026-12-16-env-heatflow.md"
+        },
+        {
+          "href": "../benchmarks/results/2026-12-16-env-chaste-score.md",
+          "label": "ChaSTE comparison",
+          "path": "benchmarks/results/2026-12-16-env-chaste-score.md"
+        },
+        {
           "href": "../tools/check_soil.mjs",
           "label": "Sensitivity checks",
           "path": "tools/check_soil.mjs"
@@ -1504,6 +1679,8 @@
         "equator-temperature",
         "moon-facts",
         "tsi",
+        "url-034cbf9bc9f4b0cd861d",
+        "url-bd3f4ad2c1d6f404fd8f",
         "url-eb4ca8d4a7b88022c428",
         "url-f43ee8d31281f038a1c9"
       ]
@@ -3406,10 +3583,25 @@
         {
           "title": "Boot prints along the mapped routes · illustrative prints",
           "paragraphs": [
-            "In the historical view, boot prints follow the two astronauts’ routes of the LROC spatiotemporal map, which combines imagery, photogrammetry and mission records and supplies a start time for each route segment but no individual prints and no positional uncertainty. The prints are chosen: 0.55 m between successive prints, 0.11 m to either side of the route, sole 0.3302 × 0.16 m with ten ribs, depth 17 mm, ribs 6.5 mm, compacted soil 8 % darker, each placed at 0.6 m/s from its segment’s start. Nothing is drawn before an astronaut’s first contact (109:24:15 and 109:43:11 ground elapsed time) or in a 1.6 m wide strip under the ladder. The prints only modulate the lit ground; terrain, contact and soil mass are unchanged, and the Sandbox hides them. Within 10 m of the lunar module, where the crew turned and worked, three further prints are scattered within 0.7 m of each mapped-route print with random headings; this density is chosen by eye from the photographs, not counted. What the ascent engine did to the prints is not modelled. LROC map · method (Gonzales et al. 2019) · implementation · check · photograph comparison."
+            "In the historical view, boot prints follow the two astronauts’ routes of the LROC spatiotemporal map, which combines imagery, photogrammetry and mission records and supplies a start time for each route segment but no individual prints and no positional uncertainty. The prints are chosen: 0.55 m between successive prints, 0.11 m to either side of the route, sole 0.3302 × 0.16 m with ten ribs, depth 17 mm, ribs 6.5 mm with flat tops and grooves over 40 % of the rib spacing, compacted soil 8 % darker, each placed at 0.6 m/s from its segment’s start. Nothing is drawn before an astronaut’s first contact (109:24:15 and 109:43:11 ground elapsed time) or in a 1.6 m wide strip under the ladder. The prints only modulate the lit ground; terrain, contact and soil mass are unchanged, and the Sandbox hides them. Seen close enough, each print also shades itself: from each point of the sole a line is followed toward the Sun through the print’s own shape in 16 steps, at most 0.367 m long, so walls and ribs cast shadows. With the Sun low the far steps are wider than the 33 mm tread pitch, so thin ribs can be missed; this is a recorded limit, not a measured error. The fill light left in that shadow, 0.012 against 0.1 for open ground (relative to direct sunlight, before display encoding), is chosen to resemble the near-black shadow in AS11-40-5878 and is not a photometric measurement. Where a screen pixel covers more than a few millimetres of ground, the shadow fades out and only slope shading remains. Implementation · Check · Comparison with the photograph. Within 10 m of the lunar module, where the crew turned and worked, three further prints are scattered within 0.7 m of each mapped-route print with random headings; this density is chosen by eye from the photographs, not counted. What the ascent engine did to the prints is not modelled. LROC map · method (Gonzales et al. 2019) · implementation · check · photograph comparison."
           ],
           "parameters": [],
           "links": [
+            {
+              "href": "../explorer/footprints.mjs",
+              "label": "Implementation",
+              "path": "explorer/footprints.mjs"
+            },
+            {
+              "href": "../tools/check_footprints.mjs",
+              "label": "Check",
+              "path": "tools/check_footprints.mjs"
+            },
+            {
+              "href": "visual-fidelity.html",
+              "label": "Comparison with the photograph",
+              "path": "docs/visual-fidelity.html"
+            },
             {
               "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
               "label": "LROC map"
@@ -3440,6 +3632,9 @@
             "url-8593f6f7563ded0ec463"
           ],
           "repository_links": [
+            "explorer/footprints.mjs",
+            "tools/check_footprints.mjs",
+            "docs/visual-fidelity.html",
             "explorer/footprints.mjs",
             "tools/check_footprints.mjs",
             "docs/visual-fidelity.html#apollo-frames"
@@ -3639,6 +3834,21 @@
         {
           "href": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "label": "check"
+        },
+        {
+          "href": "../explorer/footprints.mjs",
+          "label": "Implementation",
+          "path": "explorer/footprints.mjs"
+        },
+        {
+          "href": "../tools/check_footprints.mjs",
+          "label": "Check",
+          "path": "tools/check_footprints.mjs"
+        },
+        {
+          "href": "visual-fidelity.html",
+          "label": "Comparison with the photograph",
+          "path": "docs/visual-fidelity.html"
         },
         {
           "href": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",

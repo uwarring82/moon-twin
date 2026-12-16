@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "apollo11-photographs-v2",
+  "title": "Apollo 11 candidate holdout scans for the B009 live registration protocol (AS11-40-5946, 5948)",
+  "created": "2026-12-15",
+  "provenance_status": "exact-source-bytes-retained",
+  "fetch": {
+    "authorised_by": "UW, card 20261215-095538-210c, 2026-12-15 09:57",
+    "method": "curl, one download each, no overwrite; no crop, resize, rotation or recompression",
+    "fetched_by": "moon-twin-lead-1215c (Claude Sonnet 5.5)"
+  },
+  "pixel_coordinates": {
+    "origin": "centre of the upper-left decoded pixel",
+    "x_positive": "right",
+    "y_positive": "down",
+    "unit": "pixel",
+    "coordinate_frame": "full retained JPEG at native 4400 by 4600 resolution; no EXIF rotation"
+  },
+  "rights": {
+    "status": "NASA US Government imagery; public use permitted subject to NASA identification and non-endorsement conditions",
+    "terms_url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+    "required_credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "photo_ids_required": true
+  },
+  "status": "Scans retained only. No picks, annotations, fit or eligibility judgement exist. Protocol: docs/apollo11-live-registration-protocol.md. Ancestry: no source states that either frame is a rescan or duplicate of another; shared evidence ancestry with the full Moon Twin is not excluded.",
+  "images": [
+    {
+      "id": "AS11-40-5946",
+      "path": "raw/AS11-40-5946.JPG",
+      "sha256": "ca446afd30023ef13353edd5412c10788ae20fb2dbddddcf31d2c90ba6fe34ca",
+      "bytes": 2261938,
+      "media_type": "image/jpeg",
+      "width_px": 4400,
+      "height_px": 4600,
+      "color_mode": "RGB",
+      "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5946.JPG",
+      "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5946&mission=AS11&roll=40",
+      "derivative": "JSC Gateway ISD highres JPEG (the same derivative class as v1 AS11-40-5952); not the NASA image library ~orig.jpg",
+      "retrieved_on": "2026-12-15",
+      "source_http_headers": {
+        "content_type": "image/jpeg",
+        "last_modified": "Tue, 06 Apr 2004 19:11:30 GMT",
+        "etag": "\"05d73f7a1cc41:0\""
+      },
+      "benchmark_role": "holdout candidate (UW, card c2d5, 2026-12-15 09:54); eligibility not yet verified",
+      "annotations": null
+    },
+    {
+      "id": "AS11-40-5948",
+      "path": "raw/AS11-40-5948.JPG",
+      "sha256": "677123eb2e278c0bc095b041df4d1d592b93b5b775641b246dc188524a00feef",
+      "bytes": 2249345,
+      "media_type": "image/jpeg",
+      "width_px": 4400,
+      "height_px": 4600,
+      "color_mode": "RGB",
+      "source_url": "https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS11/AS11-40-5948.JPG",
+      "catalog_url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5948&mission=AS11&roll=40",
+      "derivative": "JSC Gateway ISD highres JPEG (the same derivative class as v1 AS11-40-5952); not the NASA image library ~orig.jpg",
+      "retrieved_on": "2026-12-15",
+      "source_http_headers": {
+        "content_type": "image/jpeg",
+        "last_modified": "Tue, 06 Apr 2004 19:11:54 GMT",
+        "etag": "\"079c15b1cc41:0\""
+      },
+      "benchmark_role": "second holdout candidate; eligibility not yet verified",
+      "annotations": null
+    }
+  ]
+}

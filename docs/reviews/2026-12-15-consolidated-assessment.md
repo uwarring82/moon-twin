@@ -110,6 +110,8 @@ Maintain issues #1, #11, #13 and #14 as the authorities. Cross-references below 
 
 Suggested sequence: owner rights discussion and human coordination can run alongside bounded astronomical diagnostics, photographic protocol and real-device assessment. Select one empirical thermal pilot before adding additional mission sites. Defer broader companion expansion until interfaces and maintenance commitments are clear. A future release must distinguish verified capabilities, comparisons, and unvalidated hypotheses; require exact-revision CI plus an explicit rights and human review status.
 
+Note added 16 December 2026: the owner set aside the order "one empirical thermal pilot before adding additional mission sites"; site reconstruction and environment work now run in parallel.
+
 ## Verification limitations
 
 Reviewed baseline source, local CLI/vector arithmetic, native PDS label, Git history, frozen report metrics (including B008 coverage), GitHub issue/release/CI records, and targeted external primary/institutional pages linked above. No fresh Horizons acquisition, physical observations, uncertainty fit, comprehensive literature comparison, rights clearance, human adjudication, independent human visual review, or fresh live 3D playback was performed. No full colour/radiometric calibration was inferred from image appearance. The owner's supplied perspectives inform strategic judgments but are not independent instrument evidence. Recommendations are proposed priorities only.

@@ -1,0 +1,43 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B101",
+  "title": "Diviner surface brightness temperature, Apollo 11 mare",
+  "status": "frozen_coverage_step_only",
+  "role": "consistency_check",
+  "comparison_kind": "observational_radiometry",
+  "protocol": "docs/environment-benchmarks.md",
+  "target": {
+    "latitude_deg": 0.67416,
+    "longitude_east_deg": 23.47314,
+    "box_deg": 1.0
+  },
+  "reference": {
+    "product": "LRO Diviner RDR, PDS volume LRODLR_1001, set lro-l-dlre-4-rdr-v1",
+    "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+    "account_required": false
+  },
+  "models": {
+    "baseline": "explorer/soil.mjs single slab, unchanged",
+    "candidate": "benchmarks/environment/regolith-column.mjs multi-layer column, defaults H = 0.06 m, A0 = 0.12",
+    "sensitivity_only": [
+      "H = 0.07 m"
+    ],
+    "tuning": "No parameter is changed to reduce a residual of any frozen case."
+  },
+  "step_now": {
+    "quantity": "count of samples whose footprint centre falls in the box, per product, by local-time bin, emission angle, channel and quality flag",
+    "purpose": "Choose channel set, quality threshold and footprint operator before any temperature is compared.",
+    "pilot_products": "at most five hourly products from one lunation; development data, never part of the holdout",
+    "temperature_comparison": "not yet frozen"
+  },
+  "holdout": {
+    "rule": "Split by whole lunations. Once the temperature comparison is declared, even-numbered Diviner-era lunations counted from the first one sampled are held out; pilot products are excluded from both sets."
+  },
+  "independence": "Not independent: the candidate's parameters were fitted using Diviner night temperatures and equatorial data. Agreement shows consistency of the implementation, not predictive skill.",
+  "criteria": {
+    "pass_threshold": null,
+    "note": "No physical accuracy threshold until the observation operator (footprint, emission angle, band response, slope, horizon) exists."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "results": null
+}

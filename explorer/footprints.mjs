@@ -44,14 +44,18 @@ export const footprintAppearance = Object.freeze({
   minWidthScale: 0.5,
   contactFeather: 0.095,
   ribBow: 0.035,
-  ribFeather: 0.75,
+  grooveShare: 0.4, // Share of the rib pitch taken by the deeper groove.
+  grooveBevel: 0.09, // Narrowest groove edge, as a share of the pitch.
   depthBase: 0.89,
   depthEndGain: 0.11,
-  ribFadeStart: 0.12, // Cycles per pixel.
-  ribFadeEnd: 0.4,
+  ribFadeStart: 0.3, // Cycles per pixel.
+  ribFadeEnd: 0.65,
   gradientStep: 0.00065,
   ambient: 0.1,
-  minLightRatio: 0.12,
+  shadowAmbient: 0.012, // Fill light left inside the print's own cast shadow.
+  shadowSteps: 16,
+  shadowFadeStart: 0.004, // Metres per pixel; smaller prints cast no shadow.
+  shadowFadeEnd: 0.009,
   maxLightRatio: 1.7,
   soleAlbedo: 0.92,
 
@@ -207,7 +211,7 @@ function glslFloat(value) {
   return /[.eE]/.test(text) ? text : `${text}.0`;
 }
 
-function makeFragmentShader() {
+export function makeFragmentShader() {
   const f = glslFloat;
   return /* glsl */ `
     uniform vec3 sunWorld;
@@ -242,11 +246,22 @@ function makeFragmentShader() {
       return 1.0 - smoothstep(1.0 - ${f(A.contactFeather)}, 1.0, r);
     }
 
+    // Running integral of the tread: flat ridges (1) and narrow grooves (0).
+    float ridgeIntegral(float x) {
+      const float groove = ${f(A.grooveShare)};
+      return floor(x) * (1.0 - groove)
+           + clamp(fract(x) - 0.5 * groove, 0.0, 1.0 - groove);
+    }
+
     float relief(vec2 uv, float r, float ribDetail) {
-      const float feather = ${f(A.ribFeather)};
-      float rib = smoothstep(-feather, feather, cos(2.0 * PI * cycles(uv)));
-      rib = mix(0.5, rib, ribDetail);
-      float depth = ${f(A.walkDepth)} - ${f(A.ribRelief)} * (1.0 - rib);
+      // Box filter over the pixel footprint in tread phase, then the mean.
+      float pixelCycles = 1.0 - ribDetail;
+      float w = max(${f(A.grooveBevel)}, pixelCycles);
+      float c = cycles(uv);
+      float rib = (ridgeIntegral(c + 0.5 * w) - ridgeIntegral(c - 0.5 * w)) / w;
+      rib = mix(rib, 1.0 - ${f(A.grooveShare)},
+                smoothstep(${f(A.ribFadeStart)}, ${f(A.ribFadeEnd)}, pixelCycles));
+      float depth = ${f(A.walkDepth)} - ${f(A.ribRelief)} * rib;
       float sole = -depth * contactAt(r)
                  * (${f(A.depthBase)} + ${f(A.depthEndGain)} * uv.y * uv.y);
       float d = clamp((r - 1.0) / rimSpan, 0.0, 1.0);
@@ -259,11 +274,37 @@ function makeFragmentShader() {
       return relief(uv, outline(uv), ribDetail);
     }
 
+    // Marches from the surface toward the Sun through the print's own height
+    // field. 1 is sunlit, 0 is inside the shadow of a wall or tread ridge.
+    float sunVisibility(vec2 metres, float ribDetail) {
+      const float top = ${f(A.rimHeight)};
+      float horizontal = length(sunLocal.xy);
+      if (horizontal < 1e-5) return 1.0;
+      vec2 dir = sunLocal.xy / horizontal;
+      float rise = sunLocal.z / horizontal;
+      float z0 = reliefAt(metres, ribDetail);
+      float reach = min(max(0.0, top - z0) / rise + 0.006, ${f(Number(Math.hypot(A.length, A.width).toFixed(4)))});
+
+      float visibility = 1.0;
+      float previous = 0.0;
+      for (int i = 0; i < ${A.shadowSteps}; ++i) {
+        float u = float(i + 1) / ${f(A.shadowSteps)};
+        float t = reach * u * (0.3 + 0.7 * u); // Denser near the start.
+        float z = z0 + t * rise;
+        if (z > top) break;
+        float excess = reliefAt(metres + t * dir, ribDetail) - z;
+        float soft = max(0.0003, (t - previous) * rise);
+        visibility = min(visibility, 1.0 - smoothstep(0.0002, 0.0002 + soft, excess));
+        if (visibility <= 0.0) break;
+        previous = t;
+      }
+      return visibility;
+    }
+
     void main() {
       vec2 uv = soleUV(soleMetres);
-      float ribDetail = 1.0 - smoothstep(
-        ${f(A.ribFadeStart)}, ${f(A.ribFadeEnd)}, fwidth(cycles(uv))
-      );
+      float ribDetail = 1.0 - clamp(fwidth(cycles(uv)), 0.0, 1.0);
+      float pixelMetres = length(fwidth(soleMetres));
       float r = outline(uv);
       if (sunWorld.y <= 0.0 || r >= 1.0 + rimSpan) {
         gl_FragColor = vec4(0.5, 0.5, 0.5, 1.0); // Leaves the ground unchanged.
@@ -280,10 +321,22 @@ function makeFragmentShader() {
       ) / (2.0 * ds);
 
       vec3 n = normalize(vec3(-gradient, 1.0));
+      // Marched only where the print is large enough on screen, inside the sole
+      // and just outside its edge.
+      float marchWeight = (1.0 - smoothstep(${f(A.shadowFadeStart)}, ${f(A.shadowFadeEnd)}, pixelMetres))
+                        * (1.0 - smoothstep(1.0, 1.06, r));
+      float visibility = 1.0;
+      if (marchWeight > 0.0 && sunLocal.z > 0.0) {
+        visibility = mix(1.0, sunVisibility(soleMetres, ribDetail), marchWeight);
+      }
+
       const float ambient = ${f(A.ambient)};
-      float ratio = (max(dot(n, sunLocal), 0.0) + ambient)
+      float fill = mix(${f(A.shadowAmbient)}, ambient, visibility);
+      // No direct light once the Sun is below the print's own ground plane.
+      float direct = max(dot(n, sunLocal), 0.0) * step(0.0, sunLocal.z) * visibility;
+      float ratio = (direct + fill)
                   / (max(sunLocal.z, 0.0) + ambient);
-      ratio = clamp(ratio, ${f(A.minLightRatio)}, ${f(A.maxLightRatio)});
+      ratio = min(ratio, ${f(A.maxLightRatio)});
       float albedo = mix(1.0, ${f(A.soleAlbedo)}, contactAt(r));
       float mask = 1.0 - smoothstep(1.0, 1.0 + rimSpan, r);
       // The ratio is between radiances, but it multiplies an sRGB-encoded frame.

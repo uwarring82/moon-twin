@@ -1,0 +1,116 @@
+{
+ "case_id": "B102",
+ "window_utc": [
+  "1973-07-01T00:00:00Z",
+  "1974-06-30T23:59:59Z"
+ ],
+ "min_depth_m": 0.8,
+ "statistic": "median over all finite rows in the window, flagged rows included and counted",
+ "source": {
+  "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
+  "tables": {
+   "a15p1_depth.tab": "06dac4dae6fa1c4495a22b03d4a70533b75127cc96c09d02b944c3bf54b60124",
+   "a15p2_depth.tab": "fd4d5a3bd6a315751bd10844f9e6cd52867d33842ba6bfc310cdcf81a6516f9a"
+  }
+ },
+ "sensors": [
+  {
+   "probe": "1",
+   "sensor": "TG11B",
+   "depth_m": 0.84,
+   "median_K": 252.925,
+   "rows": 5815,
+   "finite_rows": 5815,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-01T00:51:26Z",
+   "last_utc": "1974-06-30T23:19:46Z",
+   "distinct_utc_days": 365,
+   "flagged_rows": 49,
+   "finite_flagged_rows": 49
+  },
+  {
+   "probe": "1",
+   "sensor": "TG12A",
+   "depth_m": 0.91,
+   "median_K": 252.9985,
+   "rows": 5821,
+   "finite_rows": 5821,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-01T00:51:26Z",
+   "last_utc": "1974-06-30T23:19:46Z",
+   "distinct_utc_days": 365,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  },
+  {
+   "probe": "1",
+   "sensor": "TR12A",
+   "depth_m": 1.01,
+   "median_K": 253.044,
+   "rows": 145,
+   "finite_rows": 145,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-03T00:24:43Z",
+   "last_utc": "1974-06-28T13:42:16Z",
+   "distinct_utc_days": 145,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  },
+  {
+   "probe": "1",
+   "sensor": "TR12B",
+   "depth_m": 1.29,
+   "median_K": 253.291,
+   "rows": 145,
+   "finite_rows": 145,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-03T00:24:43Z",
+   "last_utc": "1974-06-28T13:42:16Z",
+   "distinct_utc_days": 145,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  },
+  {
+   "probe": "1",
+   "sensor": "TG12B",
+   "depth_m": 1.39,
+   "median_K": 253.389,
+   "rows": 5821,
+   "finite_rows": 5821,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-01T00:51:26Z",
+   "last_utc": "1974-06-30T23:19:46Z",
+   "distinct_utc_days": 365,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  },
+  {
+   "probe": "2",
+   "sensor": "TR22B",
+   "depth_m": 0.87,
+   "median_K": 250.8117,
+   "rows": 146,
+   "finite_rows": 146,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-03T00:47:39Z",
+   "last_utc": "1974-06-28T13:20:36Z",
+   "distinct_utc_days": 146,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  },
+  {
+   "probe": "2",
+   "sensor": "TG22B",
+   "depth_m": 0.97,
+   "median_K": 250.994,
+   "rows": 5309,
+   "finite_rows": 5309,
+   "non_finite_rows": 0,
+   "first_utc": "1973-07-01T00:51:43Z",
+   "last_utc": "1974-06-30T23:20:36Z",
+   "distinct_utc_days": 363,
+   "flagged_rows": 0,
+   "finite_flagged_rows": 0
+  }
+ ]
+}

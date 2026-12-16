@@ -70,10 +70,12 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | To explore | Start here |
 | --- | --- |
 | Walk and fly at Tranquility Base | [Local 3D explorer](http://127.0.0.1:8000/surface.html) · [Terrain and image provenance](docs/terrain.md#local-3d-explorer) |
+| Earth’s phases over Tranquility Base through 2027 | [Earth Phases 2027](https://uwarring82.github.io/earth-phases/), a separate outreach prototype that uses Moon Twin’s ephemeris (revision 475b3bd); its web calendar opens dated Earth views in the explorer · [Its code and data](https://github.com/uwarring82/earth-phases/tree/da661d35ed4e0879a577ecff02a6c386a1636a2c) |
 | The Moon in NASA’s 3D Solar System, the Artemis I flyby and Moon Trek | Open [atlas.html](atlas.html) in a browser from your local checkout. [Open the Moon directly in NASA’s Eyes](https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon) |
 | The Moon’s origin, interior, rocks, regolith, exosphere, dust, water and radiation | [Science and data categories](docs/science.md) · [Source catalogue](data/sources.tsv) · [Physical parameters and constraints](data/body.json) |
 | Gas from the soil, natural impact ejecta, and human-made orbital debris | [Surface weather experiment](atlas.html#weather) · [Physics, LADEE measurements and weather priorities](docs/lunar-weather.md) |
 | Surface charging, crustal magnetism, plasma, induction and radio | [Map, measurements and research findings](docs/electromagnetism.md) · [View the magnetic map](atlas.html#magnetism) |
+| Landing sites of four countries (draft list) | [Site page](docs/sites.html) · [Site playbook](docs/site-playbook.md) · [Sources and limits](docs/site-candidates.md) |
 | Terrain, gravity and vertical reference systems | [Terrain guide](docs/terrain.md) · [Grid dimensions, sources and checksums](data/terrain/grids.json) |
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |

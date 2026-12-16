@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Chandrayaan-3 / Vikram",
+  "files": [
+    {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/VIKRAMSITE1/NAC_DTM_VIKRAMSITE1.TIF",
+      "sha256": "5ccb22063526ae0b3f41935c2687ccdc9d573ab070b89142304e36e9885a24f2",
+      "bytes": 487659274,
+      "retrieved_at_utc": "2026-12-16T06:41:19Z",
+      "frame": "not stated by the source",
+      "rights_note": "Public-domain NASA PDS product under LROC terms; cite the product",
+      "rights_url": "https://lroc.im-ldi.com/about/terms",
+      "citation": "NAC_DTM_VIKRAMSITE1; NASA PDS, retrieved 2026-12-16T06:41:19Z",
+      "credit": "NASA/GSFC/Arizona State University",
+      "units": "m"
+    }
+  ],
+  "normalized_product": {
+    "path": "data/sites/chandrayaan-3/site.json",
+    "sha256": "cf3e9809c5adad231f6de19eb8f949e47f67d3dc56cc4a9a5dd2482e1594d52f",
+    "frame": "lunar local offsets anchored to not stated by the source",
+    "units": "m",
+    "source_ids": [
+      "nac-vikram1"
+    ]
+  },
+  "transform": {
+    "code": "tools/build_landing_site.py",
+    "sha256": "e49933aaf424f2f859efa1a6561b6f007da9b4a6fea382a78efd34842bf47272"
+  }
+}

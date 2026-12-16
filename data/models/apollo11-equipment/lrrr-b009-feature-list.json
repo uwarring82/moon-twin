@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "B009 model-side feature list with 3D counterparts (draft; nothing frozen, no pick, no fit)",
+  "model_revision": "apollo11-lrrr-construction-v2",
+  "model_anchor": {
+    "east_m": -1.606,
+    "north_m": -21.36,
+    "ground_up_m": -0.5823524545431137,
+    "source": "data/missions/artifacts.json mapped position of lrrr (display anchor, terrain.ground)"
+  },
+  "frame": "site-offset: east, north, up in metres from the model anchor; panel-local: x,z in the array plane, y along the outward normal, front datum y=+0.015",
+  "panel_normal_east_north_up": [
+    -0.39875,
+    0,
+    0.91706
+  ],
+  "inputs_sha256": {
+    "explorer/equipment.mjs": "cbe8dd117652bb2455448c213fa92ea774d02e3ba7d0699455637b5bf2a4c5a3",
+    "data/models/apollo11-equipment/manifest.json": "7baec7fee0154922a5beb4a6983ebf42880d5644a7b0571969be402ecd908811",
+    "data/missions/artifacts.json": "f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134"
+  },
+  "generated_by": "tools/wp3_feature_list.mjs",
+  "features": [
+    {
+      "id": "F-xm_zm",
+      "group": "front outline corner",
+      "panel_local_m": [
+        -0.23,
+        0.015,
+        -0.23
+      ],
+      "uniqueness": "unique",
+      "note": "Corner of the 460 x 460 mm front surface (retained nominal outline). Front datum y=+15 mm is a registration parameter, not a measured datum.",
+      "site_offset_east_north_up_m": [
+        -0.21691,
+        -0.23,
+        0.10376
+      ]
+    },
+    {
+      "id": "F-xp_zm",
+      "group": "front outline corner",
+      "panel_local_m": [
+        0.23,
+        0.015,
+        -0.23
+      ],
+      "uniqueness": "unique",
+      "note": "Corner of the 460 x 460 mm front surface (retained nominal outline). Front datum y=+15 mm is a registration parameter, not a measured datum.",
+      "site_offset_east_north_up_m": [
+        -0.21691,
+        0.23,
+        0.10376
+      ]
+    },
+    {
+      "id": "F-xp_zp",
+      "group": "front outline corner",
+      "panel_local_m": [
+        0.23,
+        0.015,
+        0.23
+      ],
+      "uniqueness": "unique",
+      "note": "Corner of the 460 x 460 mm front surface (retained nominal outline). Front datum y=+15 mm is a registration parameter, not a measured datum.",
+      "site_offset_east_north_up_m": [
+        0.20494,
+        0.23,
+        0.28718
+      ]
+    },
+    {
+      "id": "F-xm_zp",
+      "group": "front outline corner",
+      "panel_local_m": [
+        -0.23,
+        0.015,
+        0.23
+      ],
+      "uniqueness": "unique",
+      "note": "Corner of the 460 x 460 mm front surface (retained nominal outline). Front datum y=+15 mm is a registration parameter, not a measured datum.",
+      "site_offset_east_north_up_m": [
+        0.20494,
+        -0.23,
+        0.28718
+      ]
+    },
+    {
+      "id": "M-zm",
+      "group": "front mid-edge point",
+      "panel_local_m": [
+        0,
+        0.015,
+        -0.23
+      ],
+      "uniqueness": "derived",
+      "note": "Midpoint of a front outline edge (half the distance between its two corners); unique once the corners are. Visibility and markability in the image are not established.",
+      "site_offset_east_north_up_m": [
+        -0.21691,
+        0,
+        0.10376
+      ]
+    },
+    {
+      "id": "M-zp",
+      "group": "front mid-edge point",
+      "panel_local_m": [
+        0,
+        0.015,
+        0.23
+      ],
+      "uniqueness": "derived",
+      "note": "Midpoint of a front outline edge (half the distance between its two corners); unique once the corners are. Visibility and markability in the image are not established.",
+      "site_offset_east_north_up_m": [
+        0.20494,
+        0,
+        0.28718
+      ]
+    },
+    {
+      "id": "M-xm",
+      "group": "front mid-edge point",
+      "panel_local_m": [
+        -0.23,
+        0.015,
+        0
+      ],
+      "uniqueness": "derived",
+      "note": "Midpoint of a front outline edge (half the distance between its two corners); unique once the corners are. Visibility and markability in the image are not established.",
+      "site_offset_east_north_up_m": [
+        -0.00598,
+        -0.23,
+        0.19547
+      ]
+    },
+    {
+      "id": "M-xp",
+      "group": "front mid-edge point",
+      "panel_local_m": [
+        0.23,
+        0.015,
+        0
+      ],
+      "uniqueness": "derived",
+      "note": "Midpoint of a front outline edge (half the distance between its two corners); unique once the corners are. Visibility and markability in the image are not established.",
+      "site_offset_east_north_up_m": [
+        -0.00598,
+        0.23,
+        0.19547
+      ]
+    },
+    {
+      "id": "R-xm_zm",
+      "group": "rear outline corner",
+      "panel_local_m": [
+        -0.23,
+        -0.045,
+        -0.23
+      ],
+      "uniqueness": "model-only",
+      "note": "Same x,z as the front corner; depth 60 mm below the front datum is illustrative (source web depth about 101.6 mm, unapplied), so the rear point can be off by about 42 mm along the panel normal.",
+      "site_offset_east_north_up_m": [
+        -0.19298,
+        -0.23,
+        0.04873
+      ]
+    },
+    {
+      "id": "R-xp_zm",
+      "group": "rear outline corner",
+      "panel_local_m": [
+        0.23,
+        -0.045,
+        -0.23
+      ],
+      "uniqueness": "model-only",
+      "note": "Same x,z as the front corner; depth 60 mm below the front datum is illustrative (source web depth about 101.6 mm, unapplied), so the rear point can be off by about 42 mm along the panel normal.",
+      "site_offset_east_north_up_m": [
+        -0.19298,
+        0.23,
+        0.04873
+      ]
+    },
+    {
+      "id": "R-xp_zp",
+      "group": "rear outline corner",
+      "panel_local_m": [
+        0.23,
+        -0.045,
+        0.23
+      ],
+      "uniqueness": "model-only",
+      "note": "Same x,z as the front corner; depth 60 mm below the front datum is illustrative (source web depth about 101.6 mm, unapplied), so the rear point can be off by about 42 mm along the panel normal.",
+      "site_offset_east_north_up_m": [
+        0.22887,
+        0.23,
+        0.23216
+      ]
+    },
+    {
+      "id": "R-xm_zp",
+      "group": "rear outline corner",
+      "panel_local_m": [
+        -0.23,
+        -0.045,
+        0.23
+      ],
+      "uniqueness": "model-only",
+      "note": "Same x,z as the front corner; depth 60 mm below the front datum is illustrative (source web depth about 101.6 mm, unapplied), so the rear point can be off by about 42 mm along the panel normal.",
+      "site_offset_east_north_up_m": [
+        0.22887,
+        -0.23,
+        0.23216
+      ]
+    },
+    {
+      "id": "A-xm_zm",
+      "group": "corner aperture centre",
+      "panel_local_m": [
+        -0.18818,
+        -0.004,
+        -0.18818
+      ],
+      "uniqueness": "model-only",
+      "note": "Optical centre of the extreme aperture; layout is the retained adopted 460/11 mm pitch, not measured. Aperture faces were not resolvable in 5946 (protocol section 9).",
+      "site_offset_east_north_up_m": [
+        -0.17098,
+        -0.18818,
+        0.10301
+      ]
+    },
+    {
+      "id": "A-xp_zm",
+      "group": "corner aperture centre",
+      "panel_local_m": [
+        0.18818,
+        -0.004,
+        -0.18818
+      ],
+      "uniqueness": "model-only",
+      "note": "Optical centre of the extreme aperture; layout is the retained adopted 460/11 mm pitch, not measured. Aperture faces were not resolvable in 5946 (protocol section 9).",
+      "site_offset_east_north_up_m": [
+        -0.17098,
+        0.18818,
+        0.10301
+      ]
+    },
+    {
+      "id": "A-xp_zp",
+      "group": "corner aperture centre",
+      "panel_local_m": [
+        0.18818,
+        -0.004,
+        0.18818
+      ],
+      "uniqueness": "model-only",
+      "note": "Optical centre of the extreme aperture; layout is the retained adopted 460/11 mm pitch, not measured. Aperture faces were not resolvable in 5946 (protocol section 9).",
+      "site_offset_east_north_up_m": [
+        0.17417,
+        0.18818,
+        0.25308
+      ]
+    },
+    {
+      "id": "A-xm_zp",
+      "group": "corner aperture centre",
+      "panel_local_m": [
+        -0.18818,
+        -0.004,
+        0.18818
+      ],
+      "uniqueness": "model-only",
+      "note": "Optical centre of the extreme aperture; layout is the retained adopted 460/11 mm pitch, not measured. Aperture faces were not resolvable in 5946 (protocol section 9).",
+      "site_offset_east_north_up_m": [
+        0.17417,
+        -0.18818,
+        0.25308
+      ]
+    },
+    {
+      "id": "P-xm_zm",
+      "group": "rear mount pad centre",
+      "panel_local_m": [
+        -0.20909,
+        -0.048,
+        -0.20909
+      ],
+      "uniqueness": "model-only",
+      "note": "Four rear interfaces exist in the source, their positions and sizes are chosen here.",
+      "site_offset_east_north_up_m": [
+        -0.17261,
+        -0.20909,
+        0.05432
+      ]
+    },
+    {
+      "id": "P-xp_zm",
+      "group": "rear mount pad centre",
+      "panel_local_m": [
+        0.20909,
+        -0.048,
+        -0.20909
+      ],
+      "uniqueness": "model-only",
+      "note": "Four rear interfaces exist in the source, their positions and sizes are chosen here.",
+      "site_offset_east_north_up_m": [
+        -0.17261,
+        0.20909,
+        0.05432
+      ]
+    },
+    {
+      "id": "P-xp_zp",
+      "group": "rear mount pad centre",
+      "panel_local_m": [
+        0.20909,
+        -0.048,
+        0.20909
+      ],
+      "uniqueness": "model-only",
+      "note": "Four rear interfaces exist in the source, their positions and sizes are chosen here.",
+      "site_offset_east_north_up_m": [
+        0.21089,
+        0.20909,
+        0.22107
+      ]
+    },
+    {
+      "id": "P-xm_zp",
+      "group": "rear mount pad centre",
+      "panel_local_m": [
+        -0.20909,
+        -0.048,
+        0.20909
+      ],
+      "uniqueness": "model-only",
+      "note": "Four rear interfaces exist in the source, their positions and sizes are chosen here.",
+      "site_offset_east_north_up_m": [
+        0.21089,
+        -0.20909,
+        0.22107
+      ]
+    },
+    {
+      "id": "S-xm_zm",
+      "group": "stand foot",
+      "uniqueness": "none",
+      "note": "Illustrative retained stand; the real pallet is not modelled and the foot follows display terrain. Not a usable registration point.",
+      "site_offset_east_north_up_m": [
+        -0.25,
+        -0.25,
+        0.00735
+      ]
+    },
+    {
+      "id": "S-xp_zm",
+      "group": "stand foot",
+      "uniqueness": "none",
+      "note": "Illustrative retained stand; the real pallet is not modelled and the foot follows display terrain. Not a usable registration point.",
+      "site_offset_east_north_up_m": [
+        0.25,
+        -0.25,
+        -0.00892
+      ]
+    },
+    {
+      "id": "S-xp_zp",
+      "group": "stand foot",
+      "uniqueness": "none",
+      "note": "Illustrative retained stand; the real pallet is not modelled and the foot follows display terrain. Not a usable registration point.",
+      "site_offset_east_north_up_m": [
+        -0.25,
+        0.25,
+        0.01485
+      ]
+    },
+    {
+      "id": "S-xm_zp",
+      "group": "stand foot",
+      "uniqueness": "none",
+      "note": "Illustrative retained stand; the real pallet is not modelled and the foot follows display terrain. Not a usable registration point.",
+      "site_offset_east_north_up_m": [
+        0.25,
+        0.25,
+        -0.00015
+      ]
+    }
+  ]
+}
