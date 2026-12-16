@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "1f10772df6aaf84dd755050008ca5df69d5b300ad897c9b53996d78cd260c8b3"
+      "sha256": "b79f3343c92854239e7fb26422b9692f6985f94421ba362d326a56eb8b9e21bb"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "1bb11b3f60cffd8dede9de01e826de2cdacd1adc544210e7109380abdc656f40"
+      "sha256": "a70752532bb4b6173084d1e52bd0c169a274c50ea509f5ad6e2f22aa45f173c6"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -570,6 +570,65 @@
           "repository_links": [
             "data/body.json"
           ]
+        },
+        {
+          "title": "Three further landing sites (minimum tier)",
+          "paragraphs": [
+            "Measured inputs: Chang'e 4: LROC NAC_DTM_CHANGE4, 5 m posts; Chandrayaan-3: NAC_DTM_VIKRAMSITE1, 3 m posts, images from before the landing, no-data gaps from about 680 m; Luna 17: SLDEM2015 512 pixels per degree, about 59 m, no close grid. Lander latitude and east longitude from LROC images 1100, 1314 and 938. Model choices: a sphere of radius 1,737,400 m; posts on a local east/north grid (latitude = lat0 + north/R, longitude = lon0 + east/(R cos lat0)); bilinear sampling; heights relative to the source height at the lander, stored at 0.1 m per count. Scope: local display and query inputs; no independent tie between terrain and lander frame, no accuracy claim. Comparison: the sampled height at the lander is −5928.4 m (LROC page −5927 m), 531.9 m (532 m) and −2472.4 m (−2471 m); the page values may derive from the same terrain products, so this checks the reading of the files, not their accuracy. Away from the lander, a cross-check of 2026-12-16 against separate LOLA-based products (a consistency and orientation check: the DTMs may be controlled to LOLA, so it is not an independent test) gives correlations of 0.900 (Chang'e 4, against SLDEM2015, ±2.5 km, standard deviation of the difference 3.1 m) and 0.994 (Vikram, against the LOLA 60 m polar grid, ±2 km where the DTM has data, standard deviation 1.3 m); mirrored and transposed readings stay below 0.45. Mean offsets of −1.4 m and 2.5 m are not applied; with them the root-mean-square differences are about 3.4 m and 2.8 m. Luna 17 has no independent comparison. The local grid holds the longitude step of the lander latitude, a spacing error of up to about 0.2 % at the grid edges. Code and checks: builder, tests, grids, site table. Open: vertical datum of each product against the global LOLA grid; reference frames of the Chang'e 4 and Chandrayaan-3 positions; the Vikram height after landing."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://lroc.im-ldi.com/images/1100",
+              "label": "1100"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/1314",
+              "label": "1314"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/938",
+              "label": "938"
+            },
+            {
+              "href": "../tools/crosscheck_landing_sites.py",
+              "label": "a cross-check",
+              "path": "tools/crosscheck_landing_sites.py"
+            },
+            {
+              "href": "../tools/build_landing_site.py",
+              "label": "builder",
+              "path": "tools/build_landing_site.py"
+            },
+            {
+              "href": "../tools/check_landing_sites.py",
+              "label": "tests",
+              "path": "tools/check_landing_sites.py"
+            },
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "grids",
+              "path": "data/terrain/grids.json"
+            },
+            {
+              "href": "site-candidates.md",
+              "label": "site table",
+              "path": "docs/site-candidates.md"
+            }
+          ],
+          "id": "terrain:a845906a158c",
+          "source_ids": [
+            "url-231c2d950bf48b76f6a7",
+            "url-9184dfd3c9cfb80280ed",
+            "url-fc7064e9abfe9d78747e"
+          ],
+          "repository_links": [
+            "tools/crosscheck_landing_sites.py",
+            "tools/build_landing_site.py",
+            "tools/check_landing_sites.py",
+            "data/terrain/grids.json",
+            "docs/site-candidates.md"
+          ]
         }
       ],
       "links": [
@@ -637,6 +696,43 @@
           "path": "data/body.json"
         },
         {
+          "href": "https://lroc.im-ldi.com/images/1100",
+          "label": "1100"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/1314",
+          "label": "1314"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/938",
+          "label": "938"
+        },
+        {
+          "href": "../tools/crosscheck_landing_sites.py",
+          "label": "a cross-check",
+          "path": "tools/crosscheck_landing_sites.py"
+        },
+        {
+          "href": "../tools/build_landing_site.py",
+          "label": "builder",
+          "path": "tools/build_landing_site.py"
+        },
+        {
+          "href": "../tools/check_landing_sites.py",
+          "label": "tests",
+          "path": "tools/check_landing_sites.py"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "grids",
+          "path": "data/terrain/grids.json"
+        },
+        {
+          "href": "site-candidates.md",
+          "label": "site table",
+          "path": "docs/site-candidates.md"
+        },
+        {
           "href": "../tools/check.py",
           "label": "Dataset and physics checks"
         },
@@ -657,8 +753,11 @@
         "nac-a11-mosaic",
         "sldem",
         "url-110010a5f3de3447b929",
+        "url-231c2d950bf48b76f6a7",
         "url-4355f9d26764d7789ce6",
-        "url-7c950666590815220009"
+        "url-7c950666590815220009",
+        "url-9184dfd3c9cfb80280ed",
+        "url-fc7064e9abfe9d78747e"
       ]
     },
     {
