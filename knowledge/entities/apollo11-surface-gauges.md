@@ -4,7 +4,7 @@ Definitions and unresolved calibration of the illustrative thermal and equivalen
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:4bb3c024fcf02a81c57e44ad95f0f1f746f3b2b25a259bde5bfa8dc9b4814585
+Knowledge snapshot: sha256:2817d21cefa1afb916073ee0c2e7213d7091e4cebd5814b156bc69657fe37101
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Argon momentum flux is not measured ambient pressure
@@ -35,7 +35,7 @@ Uncertainty: unknown; Local inventory and transport are uncalibrated; physical a
   Source ladee-nms: [LADEE Neutral Mass Spectrometer](https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html)
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
 - qualifies: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
-  SHA-256: dd5739ea2341f0fdf6e7e162eb0d3633886d9eedb8c5971fd9d3c8dc7a43f073
+  SHA-256: af7c39d93df17b6cfd006a9b2a4c98ec9020ec00c7dbf00288ac0785acfa52da
   Excerpt: The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
 

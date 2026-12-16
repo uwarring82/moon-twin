@@ -2,8 +2,8 @@
   "schema_version": "env-0.1.0",
   "case_id": "B104",
   "title": "Chandrayaan-3 ChaSTE regolith temperature profile (held-out site)",
-  "status": "run_once_unblinded",
-  "role": "holdout",
+  "status": "development_after_unblinding",
+  "role": "development",
   "comparison_kind": "observational_in_situ",
   "protocol": "docs/environment-benchmarks.md",
   "target": {
@@ -20,7 +20,7 @@
     "paper_licence": "CC BY-NC-ND 4.0",
     "data": "Values read from the figures of the paper (owner's decision 2026-12-16); figures are not copied into the repository. PRADAN is not used.",
     "account_required": false,
-    "rights": "Terms not verified; assume no redistribution. Do not commit ChaSTE data to this repository until the terms are read."
+    "rights": "PRADAN terms not read; no PRADAN data used. On 2026-12-16 the owner chose values read from the published figure (card 20261216-075802-683b: values only, figure not copied). The traced values are committed with attribution to Durga Prasad et al. 2025 (paper CC BY-NC-ND 4.0); no licence for the figure or the underlying data is granted or claimed."
   },
   "instrument": {
     "sensors": 10,
@@ -64,7 +64,8 @@
   },
   "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
   "results": "benchmarks/results/2026-12-16-env-chaste-score.md",
-  "revision": 2,
+  "revision": 3,
+  "role_record": "Holdout for the run of 2026-12-16 (model 57003ea), whose result stands. Development from revision 3 (2026-12-16): the values have been seen, and under the freeze rule the change made in revision 2 after predictions were seen also demotes the case. Later runs are reported beside the first result, never in place of it.",
   "revision_record": {
     "date": "2026-12-16",
     "reason": "A read-only Codex review found that the column did not conserve energy and that sample validity, interpolation, depth handling and maxima were not defined.",
