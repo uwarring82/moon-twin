@@ -128,6 +128,8 @@ article a { font-size: .92rem }
 }
 footer { border-top: 1px solid var(--ink); padding: 1rem 0 1.6rem; display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem; color: var(--muted); font-size: .86rem }
 footer span { font-weight: 650; color: var(--ink); margin-right: auto }
+footer .neighbours { display: flex; gap: .8rem 1.5rem; margin-right: 0; font-weight: 400 }
+footer .neighbours[hidden] { display: none }
 @media (max-width: 760px) {
   .mast, main, footer { width: 90% }
   .hero { grid-template-columns: 1fr; gap: 1.4rem }
