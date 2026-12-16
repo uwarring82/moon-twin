@@ -16,7 +16,7 @@ Does a depth-resolved regolith column predict lunar temperatures better than the
 | [B104](../benchmarks/cases/B104.json) | ChaSTE top 10 cm profile, 69° S | run once, 16 December | **development** (holdout for its first run) | Not any more |
 | [B105](../benchmarks/cases/B105.json) | Diviner eclipse cooling, 8 October 2014 | declared | consistency check | Partly |
 | [B106](../benchmarks/cases/B106.json) | LND and CRaTER radiation | declared | not assigned | no model yet |
-| [B107](../benchmarks/cases/B107.json) | Chang'e 4 in-situ temperature, far side, 45° S | declared, values not read | **holdout** | Yes: parameters predate the landing; not blind |
+| [B107](../benchmarks/cases/B107.json) | Chang'e 4 in-situ temperature, far side, 45° S | predictions committed, values not read | **holdout** | Yes: parameters predate the landing; not blind |
 
 B104 is now a development case (revision 3). Only B104's first run and, later, B107 can say anything about prediction, each at one site.
 
@@ -27,7 +27,7 @@ B104 is now a development case (revision 3). Only B104's first run and, later, B
 | Apollo 11 | Surface temperature against local time | B101 | coverage step only |
 | Luna 17 / Lunokhod 1 (`luna-17`) | Thermal cycling of the retroreflector on a mare | none yet | needs terrain (no NAC DTM is used; SLDEM2015 only) and a reflector thermal model |
 | Chang'e 4 / Yutu-2 (`change-4`) | Far-side radiation dose rate | B106 | declared, no radiation model |
-| Chang'e 4 / Yutu-2 (`change-4`) | Near-surface regolith temperature | B107 | declared, values not read |
+| Chang'e 4 / Yutu-2 (`change-4`) | Near-surface regolith temperature | B107 | predictions committed, values not read |
 | Chandrayaan-3 / Vikram (`chandrayaan-3`) | Top 10 cm regolith temperature | B104 | compared once: large cold miss, cause not separated |
 
 No site has an environment accuracy claim.

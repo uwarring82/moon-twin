@@ -88,7 +88,7 @@
     },
     {
       "path": "benchmarks/cases/B107.json",
-      "sha256": "a3ea39d1286348ffe5e8f53cb6775054bb00e3b070fa25235343c715c1a2b3b8"
+      "sha256": "22386ebe8255abe75ecd3232361285f86849c91cfdf956af96c082864f4c50fe"
     },
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
@@ -233,6 +233,10 @@
     {
       "path": "benchmarks/results/2026-12-16-env-b104-diagnosis.md",
       "sha256": "ffb4854c66f742da0fe4e0f31af82cb8077f87eb273c752f85e677aeba92c95c"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-b107-prediction.json",
+      "sha256": "efceef01903ec8b6f6faec92548baf37d9eaeaba879d46f0c2fa1db030570eb5"
     },
     {
       "path": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
@@ -2611,8 +2615,8 @@
     {
       "id": "benchmarks/cases/B107.json",
       "path": "benchmarks/cases/B107.json",
-      "sha256": "a3ea39d1286348ffe5e8f53cb6775054bb00e3b070fa25235343c715c1a2b3b8",
-      "size_bytes": 3793,
+      "sha256": "22386ebe8255abe75ecd3232361285f86849c91cfdf956af96c082864f4c50fe",
+      "size_bytes": 4366,
       "media_type": "application/json",
       "source_ids": [
         "url-fc7064e9abfe9d78747e"
@@ -2650,7 +2654,7 @@
             },
             "models": {
               "baseline": "explorer/soil.mjs single slab, unchanged",
-              "candidate": "the model committed in the freeze commit of this case's predictions; the Hayne column of benchmarks/environment/regolith-column.mjs without any added term is always reported beside it",
+              "candidate": "the Hayne column of benchmarks/environment/regolith-column.mjs, H = 0.06 m, A0 = 0.12, with no surroundings or lander term",
               "tuning": "Every parameter, including any term for the lander or surroundings, is fixed in the freeze commit. Nothing is changed to reduce a residual of this case."
             },
             "metrics": [
@@ -2661,8 +2665,9 @@
             ],
             "holdout": {
               "rule": "Model, forcing, scorer and predictions are committed before the reference's text, figures or tables are opened for this project. The values are then read once, the scorer is run once and the result is retained whatever it shows. Any later change to model, scorer or reading rule, or any development decision informed by these values, demotes this case to development.",
-              "model_commit": null,
-              "predictions": null
+              "model_commit": "5dc625141d56c1a6e0a91bd4203264af1800c7db",
+              "predictions": "benchmarks/results/2026-12-16-env-b107-prediction.json",
+              "scorer": "benchmarks/environment/score-b104.mjs --case B107"
             },
             "independence": "The column's parameters (Hayne et al. 2017) predate the Chang'e 4 landing of January 2019. Not blind: the paper's headline results may be background knowledge of the people and AI models involved. The declaring session saw only the paper's title, authors, journal, date and licence, and its citation in the supplement of Durga Prasad et al. 2025.",
             "criteria": {
@@ -2670,8 +2675,9 @@
               "note": "One site cannot establish general accuracy. Lander-mounted or lander-deployed sensors also see the lander."
             },
             "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
-            "revision": 1,
-            "results": null
+            "revision": 2,
+            "results": null,
+            "revision_reason": "Revision 2, before any value, text or figure of the reference was opened: revision 1 required predictions to be committed before the paper is read, but the window and slope come from the paper. Committed now: flat-ground predictions over 2019-01-04 to 2022-01-01. If the paper states a slope at the sensor, or a span outside that window, the same frozen code is run with those values only (--slope, --slope-azimuth, --from, --to); nothing else changes."
           },
           "is_based_on": []
         }
@@ -5057,6 +5063,28 @@
         "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
         "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable."
+      }
+    },
+    {
+      "id": "benchmarks/results/2026-12-16-env-b107-prediction.json",
+      "path": "benchmarks/results/2026-12-16-env-b107-prediction.json",
+      "sha256": "efceef01903ec8b6f6faec92548baf37d9eaeaba879d46f0c2fa1db030570eb5",
+      "size_bytes": 1713049,
+      "media_type": "application/json",
+      "source_ids": [],
+      "native_metadata": [],
+      "units": [],
+      "coordinate_frame": null,
+      "observation_time": null,
+      "retrieved": null,
+      "rights": null,
+      "metadata_gaps": {
+        "coordinate_frame": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "observation_time": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "retrieved": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "rights": "Not structurally recorded at this inventory level; consult the native label/provenance if applicable. Not inferred.",
+        "units": "No uniform unit is assigned to this file; inspect its structured records or native labels where applicable.",
+        "source_ids": "No external source is directly indexed for this file. It may be project-generated metadata; follow its implementation and provenance links."
       }
     },
     {
