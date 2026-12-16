@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+  "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
   "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
   "entities": [
     {
@@ -57,7 +57,7 @@
       "id": "ch3-landing-coordinates",
       "entity_id": "chandrayaan3-lander",
       "title": "Reported landing coordinates",
-      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345).",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East.",
       "keywords": [
         "touchdown",
         "coordinates",
@@ -129,6 +129,17 @@
           "excerpt": "Center Latitude -69.37 ° Center Longitude 32.32 ° WKT String POINT (32.31985 -69.37345)",
           "source_ids": [
             "ch3-iau-2024-statio-shiv-shakti"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
           ],
           "relation": "supports"
         }
@@ -403,7 +414,7 @@
       "id": "ch3-apxs-traverse-sampling",
       "entity_id": "chandrayaan3-rover",
       "title": "APXS sampling along Pragyan's traverse",
-      "statement": "Ray et al. report APXS measurements at 23 discrete points along a traverse of ~103 m. The APXS field of view on the lunar surface varied from 90 to 150 mm depending on viewing distance.",
+      "statement": "Ray et al. report APXS measurements at 23 discrete points along a traverse of ~103 m. The APXS field of view on the lunar surface varied from 90 to 150 mm depending on viewing distance. ISRO's note places the 23 measurements within 50 m of the landing site, with about 20 minutes to about 3 hours per location and about 31 hours in total.",
       "keywords": [
         "Pragyan",
         "traverse",
@@ -437,7 +448,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/1/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -448,10 +459,32 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/2/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The analysis from 23 measurements at different locations within 50-metre of the Chandrayaan-3 landing site – Shiv Shakti point – showed that the lunar regolith is uniform in elemental composition",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The observation time at each location varied from about 20 minutes (minimum) to about 3 hours (maximum), depending on the mission requirement plan; with a total observation duration of about 31 hours over the mission period of 10 days.",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
           ],
           "relation": "supports"
         }
@@ -585,7 +618,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/0/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The Chandrayaan-3 soils are less feldspathic (Al2O3 = 26.1 ± 1.41 wt%), more maﬁc (FeO+MgO = 14.4 ± 0.67 wt%), and exhibit elevated Mg# (70) compared with global FHT averages (Al2O3 = 29.6 ± 0.6 wt%; FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5).",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -596,7 +629,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The elevated Mg# and maﬁc enrichment at the landing site point toward impact-driven mixing and excavation processes, rather than directly representing the composition of the primary ﬂotation crust.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -607,7 +640,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/1/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -817,7 +850,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/0/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The Chandrayaan-3 soils are less feldspathic (Al2O3 = 26.1 ± 1.41 wt%), more maﬁc (FeO+MgO = 14.4 ± 0.67 wt%), and exhibit elevated Mg# (70) compared with global FHT averages (Al2O3 = 29.6 ± 0.6 wt%; FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5).",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -828,7 +861,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/1/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -918,7 +951,7 @@
     {
       "id": "ch3-chaste-diviner-peak",
       "entity_id": "chandrayaan3-observations",
-      "title": "ChaSTE and Diviner peak temperatures",
+      "title": "ChaSTE peak temperature and Diviner comparison",
       "statement": "Durga Prasad et al. report a ChaSTE peak surface temperature of 355 K ( ± 0.5 K), higher than the Diviner observation of 330 K ( ± 3 K) for the landing site. They note that ChaSTE is a point observation, while Diviner has a resolution of ~240 m per pixel.",
       "keywords": [
         "ChaSTE",
@@ -1054,7 +1087,7 @@
       "id": "ch3-diurnal-temperature-model",
       "entity_id": "chandrayaan3-observations",
       "title": "Modeled noon and nighttime temperatures",
-      "statement": "Durga Prasad et al. report a modeled peak surface temperature of 355 K ± 5 K at local noon and a nighttime temperature converging to 105 ± 5 K. For a flat (0° slope) surface they report a peak of ~320 K ± 1 K from the housekeeping sensor beneath the lander and a modeled noon peak of ~332 K ± 5 K, which they describe as consistent.",
+      "statement": "Durga Prasad et al. report a modeled peak surface temperature of 355 K ± 5 K at local noon and a nighttime temperature converging to 105 ± 5 K. They report a peak of ~320 K ± 1 K from the housekeeping sensor beneath the lander, and a modeled noon peak for 0° slope of ~332 K ± 5 K, which they describe as consistent with it.",
       "keywords": [
         "temperature",
         "model",
@@ -1082,7 +1115,8 @@
       },
       "limitations": [
         "The nighttime value is a model result, not a nighttime observation established by the excerpt.",
-        "The flat-surface values apply to the 0° slope case."
+        "The 0° slope condition is stated only for the model value.",
+        "The quoted ± ranges of the ~320 K and ~332 K values do not overlap, and the excerpt does not explain the basis for calling them consistent."
       ],
       "evidence": [
         {
@@ -1334,7 +1368,7 @@
       "id": "ch3-density-and-cohesion",
       "entity_id": "chandrayaan3-surface-mechanics",
       "title": "Packing density, bulk density, and cohesion",
-      "statement": "Mathew et al. derive an average packing density of 1940 ± 10 kg m−3 from penetration motor current. Durga Prasad et al. report post-hop bulk density between 750 and 1600 kg m−3 and cohesion ranging from 300 to 1600 Pa, derived from penetration motor current and thermal modeling.",
+      "statement": "Mathew et al. derive an average packing density of 1940 ± 10 kg m−3 from penetration motor current. Durga Prasad et al. report bulk density between 750 and 1600 kg m−3 and cohesion ranging from 300 to 1600 Pa, derived from penetration motor current and thermal modeling.",
       "keywords": [
         "regolith",
         "density",
@@ -1361,7 +1395,7 @@
         "note": "Mathew et al. quote ± 10 kg m−3, while Durga Prasad et al. report ranges that describe vertical variability."
       },
       "limitations": [
-        "The sources give an average packing density and a post-hop bulk-density range, not matched estimates for the same material."
+        "The excerpts do not establish that the packing density and the bulk-density range describe the same material."
       ],
       "evidence": [
         {
@@ -1472,7 +1506,7 @@
       "id": "ch3-hop-erosion",
       "entity_id": "chandrayaan3-surface-mechanics",
       "title": "Regolith removal during the hop",
-      "statement": "Durga Prasad et al. attribute removal of the uppermost 3 cm of regolith at the post-hop site to the engine firing. They report that the firing exposed and slightly compacted underlying material.",
+      "statement": "Durga Prasad et al. attribute removal of the uppermost 3 cm of regolith to the engine firing. They report that the firing exposed and slightly compacted underlying material.",
       "keywords": [
         "hop",
         "erosion",
@@ -1512,6 +1546,17 @@
             "ch3-durgaprasad-2026-hop-twilight"
           ],
           "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "In situ measurements and analysis of the cooling curve reveal a distinct two-layer stratigraphy within the top 6.5 cm at the post-hop site, with the upper layer (0–3 cm) characterized by a higher bulk thermal conductivity (2.01 × 10−2 W m−1 K−1) and the lower layer (3–6.5 cm) exhibiting a slightly lower thermal conductivity (1–1.2 × 10−2 W m−1 K−1).",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "qualifies"
         }
       ],
       "related_claims": [
@@ -1634,7 +1679,7 @@
       "id": "ch3-traverse-and-primary-data",
       "entity_id": "chandrayaan3-validation",
       "title": "Unresolved traverse and missing primary data",
-      "statement": "Ray et al. report 23 APXS points on a traverse of ~103 m, but the excerpts give neither point coordinates nor a continuous track, so the traverse cannot be reconstructed here. Kumar et al. describe realized flight traces without supplying the underlying flight time series in the excerpts, and Onodera and Kawamura describe analyzing about 100 natural moonquake candidates without supplying the candidate waveforms here.",
+      "statement": "Ray et al. report 23 APXS points on a traverse of ~103 m (Iyer et al. give approximately 101 m), but the excerpts give neither APXS point coordinates nor a continuous track, so the traverse cannot be reconstructed here. Kumar et al. describe realized flight traces without supplying the underlying flight time series in the excerpts, and Onodera and Kawamura describe analyzing about 100 natural moonquake candidates without supplying the candidate waveforms here. Iyer et al. state that their Table 2 lists coordinates of commanded in-place turns, with positional accuracy within 1 m; those coordinates are not packaged here.",
       "keywords": [
         "traverse",
         "tracks",
@@ -1669,7 +1714,7 @@
           "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
           "kind": "json-pointer",
           "locator": "/excerpts/1/quote",
-          "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
           "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
           "source_ids": [
             "ch3-ray-2026-apxs-highland"
@@ -1697,6 +1742,39 @@
             "ch3-onodera-2025-ilsa-reanalysis"
           ],
           "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The Chandrayaan-3 Pragyaan Rover traversed a path of approximately 101 m on the lunar surface",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The coordinates (latitude and longitude) of the center of the points where rover was commanded with an in-place rotation of 180° is given in Table 2.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The positional accuracy of these points are within 1 m (ref. 1).",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
         }
       ],
       "related_claims": [
@@ -1709,7 +1787,7 @@
     {
       "id": "ch3-isotope-gap",
       "entity_id": "chandrayaan3-validation",
-      "title": "No isotope test of solar-wind implantation",
+      "title": "APXS data cannot test the sulfur implantation alternative",
       "statement": "Sinha et al. report a mean S abundance of 1200 ± 200 ppm at the landing site, but state that APXS did not perform isotope-level measurements. They therefore could not examine the ³²S implantation alternative with those APXS data.",
       "keywords": [
         "sulfur",
@@ -1783,7 +1861,7 @@
       "id": "ch3-touchdown-time-disagreement",
       "entity_id": "chandrayaan3-validation",
       "title": "Touchdown time differs between papers",
-      "statement": "Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. give 12:34 UTC. The two statements are recorded without resolution here.",
+      "statement": "Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. and Iyer et al. give 12:34 UTC. ISRO's APXS note gives 18.04 Indian time. The disagreement is recorded without resolution here.",
       "keywords": [
         "touchdown",
         "time",
@@ -1807,7 +1885,7 @@
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "Neither excerpt quotes a timing uncertainty."
+        "note": "None of the quoted excerpts gives a timing uncertainty."
       },
       "limitations": [
         "No mission data product with the touchdown time is packaged."
@@ -1834,10 +1912,197 @@
             "ch3-durgaprasad-2025-chaste-temperature"
           ],
           "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "THE Chandrayaan-3 Lander landed successfully near to the south pole1,2 of the moon on 23 August 2023 at 12:34 h UTC.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "qualifies"
         }
       ],
       "related_claims": [
         "ch3-landing-coordinates"
+      ]
+    },
+    {
+      "id": "ch3-traverse-length-disagreement",
+      "entity_id": "chandrayaan3-validation",
+      "title": "Published traverse lengths differ",
+      "statement": "ISRO's August 2024 APXS note gives about 103 meters and Ray et al. give ~103 m for Pragyan's traverse, whereas Iyer et al. (2025) give approximately 101 m and base their path plot on the mobility commands uploaded to the rover. The two figures are recorded without resolution here.",
+      "keywords": [
+        "traverse",
+        "distance",
+        "conflict",
+        "Pragyan"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "None of the excerpts states an uncertainty for either path length."
+      },
+      "limitations": [
+        "The excerpts do not explain why the two figures differ."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Pragyan rover deployed on lunar surface explored the near-by area by traversing about 103 meters over the next ten days.",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The Chandrayaan-3 Pragyaan Rover traversed a path of approximately 101 m on the lunar surface",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "This plot was based on the mobility commands uploaded to the rover through lander.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-traverse-sampling",
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-apxs-oxide-means",
+      "entity_id": "chandrayaan3-rover",
+      "title": "APXS mean oxide abundances",
+      "statement": "Ray et al. tabulate mean abundances from the APXS site data (wt%): SiO2 43.3 ± 2.03, TiO2 0.282 ± 0.056, Al2O3 26.1 ± 1.41, FeO 6.3 ± 0.32, MnO 0.095 ± 0.013, MgO 8.1 ± 0.59, CaO 14.8 ± 0.78, Na2O 0.264 ± 0.056, K2O 0.046 ± 0.007 and Cr2O3 0.123 ± 0.029. The same table gives feldspathic highland terrane means of SiO2 44.24, Al2O3 29.6, FeO 3.82, MgO 4.33 and CaO 16.8 wt%.",
+      "keywords": [
+        "APXS",
+        "oxides",
+        "abundance",
+        "highland"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts do not define what the ± values represent."
+      },
+      "limitations": [
+        "The highland terrane column is taken from a cited reference, not measured by Chandrayaan-3."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "SiO2 wt% 43.3 2.03 44.24 0.2 TiO2 wt% 0.282 0.056 0.184 0.02 Al2O3 wt% 26.1 1.41 29.6 0.6 FeO wt% 6.3 0.32 3.82 0.18 MnO wt% 0.095 0.013 0.061 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "MgO wt% 8.1 0.59 4.33 0.57 CaO wt% 14.8 0.78 16.8 0.3 Na2O wt% 0.264 0.056 0.343 0.01 K2O wt% 0.046 0.007 0.028 0.004 Cr2O3 wt% 0.123 0.029 0.080 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "typical composition of the surface of the feldspathic highland terrane given by ref. no.10.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-highland-composition"
       ]
     }
   ]

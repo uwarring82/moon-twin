@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "reviewed_against": "0c83feb6210ae6565cfcd961f95b8f653e8960cb",
+  "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
   "scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
   "entities": [
     {
@@ -84,7 +84,7 @@
         "note": "The excerpts give dates but not event times."
       },
       "limitations": [
-        "The location descriptions are regional rather than point coordinates."
+        "Plescia et al. describe the location regionally; Abdrakhimov adds only an approximate coordinate pair."
       ],
       "evidence": [
         {
@@ -236,7 +236,7 @@
       "id": "l17-traverse-lengths",
       "entity_id": "luna17-rover",
       "title": "Published traverse lengths differ",
-      "statement": "Basilevsky et al. (2015) give 9436 m for the route, Gusakova et al. give 9.5 km for the tracks identified in the orthoimage, and Karachevtseva et al. give 9.9 km for the entire traverse during 11 lunar days; Basilevsky et al. (2021) also quote 9.9 km. Plescia et al. give 10540 m over 322 days, whereas Abdrakhimov gives about 9 kilometers over 10 months. Johnson and Carrier cite an announcement of a 9200 meter closed-loop traverse during 6 months of lunar operations.",
+      "statement": "Basilevsky et al. (2015) give 9436 m for the route, Gusakova et al. give 9.5 km for the tracks identified in the orthoimage, and Karachevtseva et al. give 9.9 km for the entire traverse during 11 lunar days; Basilevsky et al. (2021) also quote 9.9 km. Plescia et al. give 10540 m over 322 days, whereas Abdrakhimov gives about 9 kilometers over 10 months. Johnson and Carrier cite an announcement of a 9200 meter closed-loop traverse during 6 months of lunar operations. A DLR-hosted conference paper by Karachevtseva et al. gives approx. 9.5 km as measured in the GIS, which differs from the 9.9 km in the later Karachevtseva et al. source.",
       "keywords": [
         "traverse",
         "distance",
@@ -336,10 +336,21 @@
           "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
-          "sha256": "b25641902a52928e3443cc5cd5d0f2eddfb6b91955450f439d6446355acd2a4b",
-          "excerpt": "i t was announced that this unmanned vehicle had completed a 9200 meter cl osed-loop traverse d u r i n g 6 months of lunar operati~ns.",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "it was announced that this unmanned vehicle had completed a 9200 meter closed-loop traverse during 6 months of lunar operations.",
           "source_ids": [
             "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95",
+          "excerpt": "We identified about 99% of the Lunokhod’s traverse, which is approx. 9.5 km long, as measured in the GIS.",
+          "source_ids": [
+            "l17-karachevtseva-dlr-traverse"
           ],
           "relation": "supports"
         }
@@ -426,7 +437,7 @@
       "id": "l17-reflector-position-solution",
       "entity_id": "luna17-rover",
       "title": "Laser-ranging position precision",
-      "statement": "Using all 13 observations, Murphy et al. obtained a position solution with one-sigma east, north and vertical errors of (0.026, 0.030, 0.025) meters, respectively. Murphy's 2013 review describes the refined position as off from the earlier working estimate by 5 km and from the LRO-provided coordinates by 100 m.",
+      "statement": "Using all 13 observations, Murphy et al. obtained a position solution with one-sigma east, north and vertical errors of (0.026, 0.030, 0.025) meters, respectively. Murphy's 2013 review says the position was off from the earlier working estimate by 5 km and from the LRO-provided coordinates by 100 m, and that it has since been refined to the centimeter level.",
       "keywords": [
         "reflector",
         "position",
@@ -538,7 +549,7 @@
       "id": "l17-wheel-slip",
       "entity_id": "luna17-rover",
       "title": "Wheel slip on level ground and slopes",
-      "statement": "Slyuta reports wheel slip of 0-15% on level ground and 20-30% on crater slopes. The rover drove on slopes up to 20 degrees.",
+      "statement": "Slyuta reports slip of the drive wheels of 0-15% on level sections, increasing to 20-30% on crater slopes. Slyuta also reports that traction gave the rover confident movement on slopes up to 20 degrees.",
       "keywords": [
         "wheels",
         "slip",
@@ -562,7 +573,7 @@
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "The excerpt gives ranges and a slope limit but no uncertainties."
+        "note": "The excerpt gives ranges and a slope value but no uncertainties; the 20 degrees is not presented as a measured capability limit."
       },
       "limitations": [
         "The reported slip ranges apply to different terrain settings."
@@ -589,7 +600,7 @@
       "id": "l17-lava-age-disagreement",
       "entity_id": "luna17-terrain",
       "title": "Sources assign different lava ages",
-      "statement": "Basilevsky et al. (2015) place the landing site within the Eratosthenian lava unit based on remote sensing and locate it ∼75 km SE of Promontorium Heraclides. Plescia et al. instead describe the mare lavas crossed by Lunokhod 1 as Imbrian-aged.",
+      "statement": "Basilevsky et al. (2015) place the landing site within the Eratosthenian lava unit based on remote sensing and locate it ∼75 km SE of Promontorium Heraclides. Plescia et al. describe the mare lavas crossed by Lunokhod 1 as Imbrian-aged.",
       "keywords": [
         "mare",
         "lava",
@@ -650,8 +661,8 @@
     {
       "id": "l17-stereo-terrain-products",
       "entity_id": "luna17-terrain",
-      "title": "Terrain products use different sampling",
-      "statement": "For images M150749234 and M150756018, Basilevsky et al. (2012) report a DTM with 0.5 m horizontal resolution and 0.5 m vertical accuracy. Gusakova et al. report a DEM and orthoimage with 0.5 m/pixel spatial resolution, whereas Kozlova et al. report a DEM with a grid size of 1 m.",
+      "title": "Reported terrain-product resolutions and grid spacing",
+      "statement": "For images M150749234 and M150756018, Basilevsky et al. (2012) report a DTM with 0.5 m horizontal resolution and 0.5 m vertical accuracy. Gusakova et al. used a DEM and orthoimage derived from stereo images, quoting a spatial resolution of 0.5 m/pixel, whereas Kozlova et al. report a DEM with a grid size of 1 m.",
       "keywords": [
         "stereo",
         "photogrammetry",
@@ -859,7 +870,7 @@
     {
       "id": "l17-regolith-thickness",
       "entity_id": "luna17-terrain",
-      "title": "Regolith and fine-grained layer estimates",
+      "title": "Estimated regolith thickness",
       "statement": "Basilevsky et al. (2015) estimate a typical regolith thickness of ∼4–6 m in the Lunokhod 1 area from the presence of rock fragments in the ejecta of fresh craters that penetrated to the rocky basement.",
       "keywords": [
         "regolith",
@@ -1205,7 +1216,7 @@
         "note": "The excerpts do not establish whether the two accounts use identical criteria for counting a measurement or cycle."
       },
       "limitations": [
-        "The counts refer to different stated route extents."
+        "Only Slyuta's account states a route length (5224 m); the account reporting 537 cycles does not."
       ],
       "evidence": [
         {
@@ -1309,6 +1320,17 @@
           "locator": "/excerpts/5/quote",
           "sha256": "61afd0ddb08122677f5779c55988c3892e8181d7151bacbf11c85ec1738e2a49",
           "excerpt": "Фактический диапазон измерений ПрОП по трассе на глубине погружения штампа не более 50 мм составил 98.1–19.6 кПа.",
+          "source_ids": [
+            "l17-basilevsky-2021-track-strength"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "61afd0ddb08122677f5779c55988c3892e8181d7151bacbf11c85ec1738e2a49",
+          "excerpt": "Измеренная глубина колеи минимальна и, соответственно прочность грунта на сжатие максимальна в непосредственной близости (10–20 м) от посадочных платформ Луны-17 и Луны-21. Очевидно, это связано с раздуванием выхлопными газами садящихся аппаратов верхнего, наиболее рыхлого слоя грунта.",
           "source_ids": [
             "l17-basilevsky-2021-track-strength"
           ],
@@ -1514,7 +1536,7 @@
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "Basilevsky et al. note low measurement accuracies, especially for Lunokhod 1, but allow that compositional differences from returned samples may be real."
+        "note": "Basilevsky et al. say the differences from returned samples could partly reflect low measurement accuracy, especially for Lunokhod 1, but may also represent real compositional variation."
       },
       "limitations": [
         "Only four stations had measurements long enough for good statistics.",
@@ -1564,7 +1586,7 @@
       "id": "l17-track-gaps",
       "entity_id": "luna17-validation",
       "title": "Unresolved wheel-track segments",
-      "statement": "Gusakova et al. identified about 99% of the wheel tracks in their orthoimage. Karachevtseva et al. describe tracks as easily visible in NAC frames where wheel grousers disturbed the soil, but the excerpts do not identify which segments were unresolved or where they lie.",
+      "statement": "Gusakova et al. identified about 99% of the wheel tracks in their orthoimage. A DLR-hosted conference paper by Karachevtseva et al. likewise reports about 99% of the traverse identified and says about 1% (150 m) could not be identified because those parts were in shadow in the image used; it adds that in other places the rover perhaps left no footprints. The excerpts do not say where the unidentified segments lie.",
       "keywords": [
         "tracks",
         "coverage",
@@ -1588,7 +1610,7 @@
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "The coverage is approximate, and the location and length of individual gaps are not given."
+        "note": "Coverage figures are approximate; the stated 1% and 150 m do not match exactly (150 m is about 1.6% of 9.5 km), and gap locations are not given."
       },
       "limitations": [
         "High reported visibility does not establish an uninterrupted mapped traverse."
@@ -1606,15 +1628,26 @@
           "relation": "supports"
         },
         {
-          "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95",
+          "excerpt": "We identified about 99% of the Lunokhod’s traverse, which is approx. 9.5 km long, as measured in the GIS.",
+          "source_ids": [
+            "l17-karachevtseva-dlr-traverse"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
           "kind": "json-pointer",
           "locator": "/excerpts/1/quote",
-          "sha256": "815613456946e9fe6197f67010e81636b6c5036b8216f25266c31dd85fd37af2",
-          "excerpt": "The Lunokhod tracks are easily observed in the NAC frames because the grousers on the wheels signiﬁcantly disturbed the soil.",
+          "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95",
+          "excerpt": "About 1% segments of the traverse (150 m) could not be identified as these parts of the traverse was in shadow in the image we used. In other places, the rover perhaps did not leave footprints due to properties of the soil [1].",
           "source_ids": [
-            "l17-karachevtseva-2017-traverse"
+            "l17-karachevtseva-dlr-traverse"
           ],
-          "relation": "qualifies"
+          "relation": "supports"
         }
       ],
       "related_claims": [
@@ -1721,7 +1754,7 @@
     {
       "id": "l17-primary-records-missing",
       "entity_id": "luna17-validation",
-      "title": "Lost metadata and missing primary readings",
+      "title": "Lost metadata; primary readings not packaged",
       "statement": "Kozlova et al. report that supplementary information, including timing information and exterior orientation parameters, was lost. The excerpts give a count of 537 PrOP cycles and composition ranges from four stations, but do not supply the individual PrOP readings or station-resolved composition measurements.",
       "keywords": [
         "metadata",
@@ -1791,6 +1824,223 @@
         "l17-registration-unknown",
         "l17-probe-coverage",
         "l17-oxide-composition"
+      ]
+    },
+    {
+      "id": "l17-penetrometer-first-values",
+      "entity_id": "luna17-surface-mechanics",
+      "title": "Preliminary strength values reported in 1971",
+      "statement": "Johnson and Carrier quote the conclusions presented by Soviet representatives in May 1971: bearing strength from 0.2 to 1.0 kg/cm2 depending on terrain (most frequent 0.34 kg/cm2) and rotational shear from 0.02 to 0.09 kg/cm2 (most frequent 0.048 kg/cm2). The same list gives a fine-grained soil layer at least 50 - 100 mm thick.",
+      "keywords": [
+        "PrOP",
+        "bearing strength",
+        "shear",
+        "1971",
+        "preliminary"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The report prints rotational shear 'strain'; Johnson and Carrier infer that shear strength is meant."
+      },
+      "limitations": [
+        "Preliminary report giving second-hand values from presentations by Soviet representatives; they are not merged with other published ranges."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "The bearing strength of the soil varies depending on the terrain conditions from 0.2 to 1.0 kg/cm2 and rotational shear strain from 0.02 to 0.09 kg/cm2. The bearing strength of 0.34 kg/cm2 and rotational shear strain of 0.048 kg/cm2 are the most frequently occurring.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "The layer of fine-grained soil has a thickness of at least 50 - 100 mm and is uniform in depth.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "These reports, which were presented by representatives of the Academy of Science of the USSR, concentrated on mechanical and physical properties of the lunar soil.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "We infer that when they refer to rotational shear \"strain\" they actually mean rotational shear strength.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "it was announced that this unmanned vehicle had completed a 9200 meter closed-loop traverse during 6 months of lunar operations.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "l17-bearing-capacity",
+        "l17-shear-resistance"
+      ]
+    },
+    {
+      "id": "l17-penetrometer-geometry",
+      "entity_id": "luna17-surface-mechanics",
+      "title": "Lunokhod 1 penetrometer dimensions",
+      "statement": "Johnson and Carrier tabulate the Lunokhod 1 penetrometer as having a 5.0 cm cone base diameter, 4.4 cm cone height, 60° cone angle and 7.0 cm vane diameter, with a penetration effort in excess of 20 kg, 10.0 cm maximum penetration depth and vane rotation up to 90°.",
+      "keywords": [
+        "PrOP",
+        "penetrometer",
+        "cone",
+        "vane",
+        "dimensions"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The table gives no tolerances."
+      },
+      "limitations": [
+        "The table is marked as modified from a NASA photograph; it is not an instrument drawing."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "Diameter of cone base 5.0 cm Height of cone 4.4 cm Angle of cone 60° Diameter of vanes 7.0 cm Penetration effort in excess of 20 kg Maximum penetration depth 10.0 cm Angle of turn of vanes up to 90°",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "The penetrometer on Lunokhod-1 has the characteristics shown in Table 1:",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "l17-probe-coverage"
+      ]
+    },
+    {
+      "id": "l17-bearing-range-2026-review",
+      "entity_id": "luna17-surface-mechanics",
+      "title": "Penetration resistance range in a 2026 review",
+      "statement": "A secondary source, the 2026 review by Karimova et al., cites Basilevsky (2021) for penetration resistance of approximately 0.2 to 2.5 kg/cm2 from more than five hundred Lunokhod 1 penetrometer measurements. This range differs numerically from the 0.04 to 1.44 kg/cm2 bearing capacity that Basilevsky et al. (2015) report; the excerpts do not establish that the two are equivalent quantities, and they are not merged.",
+      "keywords": [
+        "PrOP",
+        "penetration resistance",
+        "review",
+        "secondary"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The review gives an approximate range without uncertainty or depth."
+      },
+      "limitations": [
+        "Secondary restatement, not an independent measurement."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-karimova-2026-review.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "466a656bcfbeabd2da4a7fe5851d0187bb8e30a5821575f5436b8f5689b313e0",
+          "excerpt": "Analysis of more than five hundred penetrometer measurements collected by Lunokhod 1 documented substantial spatial variability in regolith mechanical response, with penetration resistance values ranging from approximately 0.2 to 2.5 kilograms per square centimeter (Basilevsky 2021).",
+          "source_ids": [
+            "l17-karimova-2026-review"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9",
+          "excerpt": "Measurements by the PROP instrument, which was part of the Lunokhod 1 payload, showed that the bearing capacity of the regolith along the traverse varied from 0.04 to 1.44 kg/cm2, with a modal value close to 0.45 kg/cm2.",
+          "source_ids": [
+            "l17-basilevsky-2015-geology"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "l17-bearing-capacity",
+        "l17-penetrometer-first-values"
       ]
     }
   ]

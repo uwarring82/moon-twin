@@ -4,7 +4,7 @@ Time-dependent landed and departed states, the available rendered geometry and l
 
 This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:9c318029541c8950a2666e060da98c804d8d3a4a3a93c15daf680c6ef740f592
+Knowledge snapshot: sha256:a7832fbd8566422c0a5a4e4e2b4bf357f07e5fd556d90ddda96803eedb697b27
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Descent stage remains after ascent

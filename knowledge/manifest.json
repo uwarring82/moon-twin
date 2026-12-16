@@ -1,10 +1,9 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:9c318029541c8950a2666e060da98c804d8d3a4a3a93c15daf680c6ef740f592",
+  "snapshot_id": "sha256:a7832fbd8566422c0a5a4e4e2b4bf357f07e5fd556d90ddda96803eedb697b27",
   "reviewed_against": [
     "02f212b3bf788b5d4d3770867a567c5d5101ce89",
-    "0c83feb6210ae6565cfcd961f95b8f653e8960cb",
-    "e7cb90658def7eb18534c3ac0600f20d903b3d81"
+    "db265cd6a73c766c51ef8e8aa4eb68419fd29709"
   ],
   "documents": {
     "apollo11": {
@@ -12,15 +11,15 @@
       "scope": "Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability."
     },
     "chandrayaan-3": {
-      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
       "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
     },
     "change-4": {
-      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
       "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
     },
     "luna-17": {
-      "reviewed_against": "0c83feb6210ae6565cfcd961f95b8f653e8960cb",
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
       "scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
     }
   },
@@ -29,7 +28,7 @@
   "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.",
   "counts": {
     "entities": 24,
-    "claims": 92
+    "claims": 99
   },
   "generator": "tools/build_knowledge.py",
   "producer_dependencies": [
@@ -61,11 +60,11 @@
     },
     {
       "path": "data/knowledge/chandrayaan-3.json",
-      "sha256": "b9d56c3e2dcbcbd54b2be60525e2948828a002bb223e984ec82058bd02c67ae8"
+      "sha256": "afbcfb84036e7e7faa0aabc07d959b0d855dc29e2acb77bcaa1c705ba50b7908"
     },
     {
       "path": "data/knowledge/change-4.json",
-      "sha256": "0a64a3ee36fecb365c4ae26dd809cf4ce8659a5f9dde79da49fc78bb171c60ec"
+      "sha256": "12581f7695938b869cd9834a85e63b19311c41003a49916bcff6f7fc632eb69e"
     },
     {
       "path": "data/knowledge/context.jsonld",
@@ -73,7 +72,7 @@
     },
     {
       "path": "data/knowledge/luna-17.json",
-      "sha256": "8624282f3069848cb290d9cd1e24e5a82e5791c9ccb7ca47d81c390a2d55720f"
+      "sha256": "5522f017e42870a7310b7e28d550b597827e18110a675237f4cfe57b07cf9f07"
     },
     {
       "path": "data/missions/artifacts.json",
@@ -104,6 +103,14 @@
       "sha256": "c061d302adcc90454c5b9de07e2cd0c3b1cfafc90f9ca48d4b99f5e3a72b9949"
     },
     {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+      "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+      "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3"
+    },
+    {
       "path": "data/sites/chandrayaan-3/evidence/ch3-karanam-2023-landing-site-context.json",
       "sha256": "ae579406dbb30444556a89acb2664ed52d98f8d63db29299008d112df2b25514"
     },
@@ -129,7 +136,7 @@
     },
     {
       "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
-      "sha256": "11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b"
+      "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d"
     },
     {
       "path": "data/sites/chandrayaan-3/evidence/ch3-renju-2026-chaste-layering.json",
@@ -166,6 +173,10 @@
     {
       "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
       "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+      "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961"
     },
     {
       "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
@@ -229,11 +240,19 @@
     },
     {
       "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
-      "sha256": "b25641902a52928e3443cc5cd5d0f2eddfb6b91955450f439d6446355acd2a4b"
+      "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f"
     },
     {
       "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
       "sha256": "815613456946e9fe6197f67010e81636b6c5036b8216f25266c31dd85fd37af2"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+      "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-karimova-2026-review.json",
+      "sha256": "466a656bcfbeabd2da4a7fe5851d0187bb8e30a5821575f5436b8f5689b313e0"
     },
     {
       "path": "data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json",
@@ -261,7 +280,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "f2cef859af8f8da7a7b28fb7beccccfbb499cd782bcd0a1037ac342e565277fa"
+      "sha256": "a5cd8ee4dc0d85fb254e47f131380b8568b77ef1b966d58a91617620fa163c5c"
     },
     {
       "path": "data/terrain/grids.json",
@@ -435,6 +454,7 @@
       "description": "Traverse and elemental analysis.",
       "claim_ids": [
         "ch3-apxs-highland-composition",
+        "ch3-apxs-oxide-means",
         "ch3-apxs-traverse-sampling",
         "ch3-libs-elements",
         "ch3-sulfur-abundance"
@@ -481,7 +501,8 @@
         "ch3-isotope-gap",
         "ch3-site-registration",
         "ch3-touchdown-time-disagreement",
-        "ch3-traverse-and-primary-data"
+        "ch3-traverse-and-primary-data",
+        "ch3-traverse-length-disagreement"
       ],
       "html": "knowledge/entities/chandrayaan3-validation.html",
       "json": "knowledge/entities/chandrayaan3-validation.json",
@@ -552,7 +573,9 @@
       "claim_ids": [
         "ce4-crater-basalt-setting",
         "ce4-deep-radar-reflectors",
+        "ce4-mare-age-abstract",
         "ce4-radar-loss-tangent",
+        "ce4-regolith-thickness-abstract",
         "ce4-shallow-density-models",
         "ce4-shallow-radar-units",
         "ce4-surface-origin-disagreement"
@@ -624,7 +647,10 @@
       "description": "Penetrometer and track behaviour.",
       "claim_ids": [
         "l17-bearing-capacity",
+        "l17-bearing-range-2026-review",
         "l17-exposed-soil",
+        "l17-penetrometer-first-values",
+        "l17-penetrometer-geometry",
         "l17-probe-coverage",
         "l17-rut-derived-strength",
         "l17-shallow-ruts-near-lander",
@@ -673,303 +699,303 @@
     },
     {
       "path": "knowledge/entities/apollo11-eagle.html",
-      "sha256": "619c20f98458322d28add316bb3760a4d02e9dfa2d4b737d9713787e67462577"
+      "sha256": "fcf7ad3fbeb83e2a9efebf870b4802ebfdb8eba6db605976ba12ffdc95379c77"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.json",
-      "sha256": "207d3a0819a2d8648384caa25844ccb8f189771f4b27786b0f90687cfc8923d1"
+      "sha256": "2be647de8a2e8c348f91502da8a0972b988a2be5739bf4ef1cd9d7004edaf18f"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.md",
-      "sha256": "6ef00417c5b5824eafad40f3f088a09d17488c44854c2b6be8bc68c143645595"
+      "sha256": "5e05da8d6dbc5744817d557d8fc569abd29c1462a2f2b8c8d65769d5bbe754eb"
     },
     {
       "path": "knowledge/entities/apollo11-flag.html",
-      "sha256": "e5dc9ee4b8879058c86cd0433f0dac956350568338c3cc9dedc6a30c28e1f2b6"
+      "sha256": "f13264395adbdfe816bb3a0f0e79ebae4d5e1115c2046730412e024ed367baa4"
     },
     {
       "path": "knowledge/entities/apollo11-flag.json",
-      "sha256": "dc4b70f5e83e2662b05e83e6a677b1fdab20f00579c24735aac280f1b2567563"
+      "sha256": "e386165e7f64d29c4c1a56e8b411d1a58a3655d168f08e5ea7254f66f6332765"
     },
     {
       "path": "knowledge/entities/apollo11-flag.md",
-      "sha256": "5fa437d4e098fd552aa2274a9829b92887e0774872760e7b92649b0be496b321"
+      "sha256": "5a4ad893e142a5900795ce0b18a9883f841a328cef21f701c0d5f1d6923b0e7d"
     },
     {
       "path": "knowledge/entities/apollo11-observations.html",
-      "sha256": "a764764e633af3ebb63011403caa5d6437a002ed926be503b46235a07782acef"
+      "sha256": "2e5313358297ffa600d12d586221dd053cc509fb032787db81e2e44b54b30256"
     },
     {
       "path": "knowledge/entities/apollo11-observations.json",
-      "sha256": "19f8f787e9e0b11e6daf79405037f2130c82affd81d23df3e327743c0701209e"
+      "sha256": "7b700a91d9437cd08a36f8f5b8fce75cbe080034699a80f38dfb9bb366a29c4b"
     },
     {
       "path": "knowledge/entities/apollo11-observations.md",
-      "sha256": "d37dae7766f9762c4a141c001e88c783e9f92808d3f85db43ae2bd17195c0fdb"
+      "sha256": "ab7f49a637d585b84a3bbc8f0741367cf927822a406fbc000ef3946512b7ad2d"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.html",
-      "sha256": "0d2adce6c405d1511a1aa33202241372173f2fe2cedffdb934a9fbdf6321596e"
+      "sha256": "8b45a4de39601b7c2151168f5a66a1a33b66a4ee73cee4da30d0e087156bddf6"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.json",
-      "sha256": "6aa4baf22aa35c886451e5c4ebd5116c218acbdcffe3b6794424b4b856f0227b"
+      "sha256": "662ce02df7770f26505a32d04b48aff346b8bbfe02f88cce820870ec17670663"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.md",
-      "sha256": "4e81e389886b78cc812c516ddd7ffb811532240498359deaf7591bda3d9ecfea"
+      "sha256": "33a34a2dc1e616c4d9b214ad8a480d21270915e5ef3086db33bad01c3e9b161d"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.html",
-      "sha256": "f4d5d52ec26a869df6383f0b6f3d90b4df636e381722e554d446e0b752fc2032"
+      "sha256": "201c6ef112a060f6e9225ecb95d33f2e8b9c894fb7d636f9b2cf8dc0e433e135"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.json",
-      "sha256": "8abb25b812f14624977f9c250ca326385999a5c042bc5ad536edbe3f9a95fb8b"
+      "sha256": "55e2f1248704f2fc2c89cb3dcd3f4505cfedd84068d180c567a9990a3573ca17"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.md",
-      "sha256": "a91579c8b20c8b2432b81a174eb255996ecbbe50a21e385674125f626a5bd72c"
+      "sha256": "61f0b82fb21125830e0927540e91892cb5abdc6c8ebdd0e8ab7f4c8bd38bec4d"
     },
     {
       "path": "knowledge/entities/apollo11-validation.html",
-      "sha256": "bc4623d7227d4c180cca1658399bff5b6fb97182a6dd232e35af0a7b9ff58f84"
+      "sha256": "6ab3d227ea91e5aa0abfc4b5a9475fca00851b78233ab5d63c7cc123afe642f0"
     },
     {
       "path": "knowledge/entities/apollo11-validation.json",
-      "sha256": "bc7ec2ad72a04fb32cf9b8bda3bff48d08d0a1a7a4a183814d770e20bafd67f3"
+      "sha256": "c804c7fe52cfe885d0140cf73f93fe73d4dcd9ea4ed5ffd0ce779a0b644909a5"
     },
     {
       "path": "knowledge/entities/apollo11-validation.md",
-      "sha256": "36ef92802f33255b773c3437ef5865020e5733a789d004d3df86c38a21d2e9db"
+      "sha256": "5681c431f89eb0f57e0e88721aedd859165b9da0417ce5c77a141238a8efa8a9"
     },
     {
       "path": "knowledge/entities/chandrayaan3-lander.html",
-      "sha256": "fc9ee98fe9fd9a534d3bd1dc5acc97e9a82bc1df7a0d24e461e48ffa331f0080"
+      "sha256": "9f8977fcabdc82a3c168e21bb3cc00954ac3cf607a08c36c806290dd615d0991"
     },
     {
       "path": "knowledge/entities/chandrayaan3-lander.json",
-      "sha256": "eb4fb1c386ec867cf30f250a9751a3c0a1e5d3bc77ca06ee932fbd3e01818e54"
+      "sha256": "32674bb0b563360914cbb2ea9edd0b1fabd79892f459a023323af3f1d4bb3859"
     },
     {
       "path": "knowledge/entities/chandrayaan3-lander.md",
-      "sha256": "23caa32ea24d972f1c97ffdb4ff591e2ac8bdb176ad86951d8c21281a7569773"
+      "sha256": "98af21236c91d6f97f017cf80c7f48c7e5ee7e1fc59263ff4c4e658e24511fc0"
     },
     {
       "path": "knowledge/entities/chandrayaan3-observations.html",
-      "sha256": "3689f9d9a874e818876e5f970ad197e9e02585b19e82e6e61ca4636694153a48"
+      "sha256": "7e418fe176a14f0ef36771c37da81b342e3697205f2a0d1fcb7ded90ba20f5dc"
     },
     {
       "path": "knowledge/entities/chandrayaan3-observations.json",
-      "sha256": "bd95e9fa5d94ff2b62aa9c8a3d7a2853fccfd735f31b1a0de8f498cd9d9dc964"
+      "sha256": "36c6cb1b056abd48e37f34ef5ea75eab1f1ee1873fa43cf793304aa832d4c5d1"
     },
     {
       "path": "knowledge/entities/chandrayaan3-observations.md",
-      "sha256": "c77ae30b8938e131f2b09be910e02c9e44317823f843cba42db4e370dce5a9e4"
+      "sha256": "7eed8d855bef7463aaa8ae3333809603c1e85eb6531318ff2314bab9c43ae425"
     },
     {
       "path": "knowledge/entities/chandrayaan3-rover.html",
-      "sha256": "b51c817f8435cdf497adbd03370a3a35cb1faaf205e5cace824427faef008fb5"
+      "sha256": "480da8df015fdcbf78ff8b4895d5ac79a064825721cdcac7a4e8470322f5a6e0"
     },
     {
       "path": "knowledge/entities/chandrayaan3-rover.json",
-      "sha256": "eb6bcb348e4e8dc42a169ebfff98c51ba790a539303bdab409816162db33ca33"
+      "sha256": "4465a35bff3d02371d2b07dc9ed00425de775182601c9201d9e870d1d494d0d0"
     },
     {
       "path": "knowledge/entities/chandrayaan3-rover.md",
-      "sha256": "5367c2bdaad4770e744ab1da006fa9681aedd559e567100bd2fbe557030707bd"
+      "sha256": "2dc8097795543df0ec6bddbecc6f4ed8dc71014f42f51716907dc598e06c3f4d"
     },
     {
       "path": "knowledge/entities/chandrayaan3-surface-mechanics.html",
-      "sha256": "0d3ad9f9136c54036651c822494da46e86c22f11a7b656f0cf82f49663ccd9db"
+      "sha256": "8d4ae59799250d0b66393f65dbb7a87edcab6ffdbc46722364619f9b5d4fc729"
     },
     {
       "path": "knowledge/entities/chandrayaan3-surface-mechanics.json",
-      "sha256": "2673cb6e66243ca021f955ec4dd1b400cab55e0cfaf699a0ca03e1ad10f7e6c8"
+      "sha256": "00a9feca9d74054dba51b3801233a0429277b143f0f1bbe615957ae5039dd0f4"
     },
     {
       "path": "knowledge/entities/chandrayaan3-surface-mechanics.md",
-      "sha256": "7b7470f28687fe8dc348bbc369fdf80e861cadb9bbaa2e1650f8f672358a5ad1"
+      "sha256": "b02841386c7353310d9a66a4f07e8c334f36408b7491ed035e08d217bdc41304"
     },
     {
       "path": "knowledge/entities/chandrayaan3-terrain.html",
-      "sha256": "ade83d0b5a4e32f7b607832f2918deb93c44585bd92fbddf0b4cb507c8af6bf3"
+      "sha256": "5cc410dfb13482fc347d832021a43f43b6aa243b519931388f785cc0d5d768ab"
     },
     {
       "path": "knowledge/entities/chandrayaan3-terrain.json",
-      "sha256": "78055e72f47c2b2e3d67f05b76e025b0fbffe83f0a2f3cbc51ec791d61b61336"
+      "sha256": "ca7c0035f6f96019d65bdf8fad6526f9bbb586a0fbdff088b486a6a0bd6d5d18"
     },
     {
       "path": "knowledge/entities/chandrayaan3-terrain.md",
-      "sha256": "664ae5952c4a09abb25cc2d0087a5fad948328c72f89deeab1fd5245ab5a3045"
+      "sha256": "a6d224960263ed224d2a638ba4a7f919b581bca7320710a17dad78109f821d4f"
     },
     {
       "path": "knowledge/entities/chandrayaan3-validation.html",
-      "sha256": "a147e87835efb9f5bde06714f1c22668a01fe65e4ebb490483cf0e464d8fe0ec"
+      "sha256": "11bc5e96f7f187690c4968fb3ce2470d2971491a386777e23e98517cef28c295"
     },
     {
       "path": "knowledge/entities/chandrayaan3-validation.json",
-      "sha256": "3ff4bd356c1ead89cdf30a6ac7068d96208343e4fe239b6cc6f3961fe31a0a9d"
+      "sha256": "9cd8c4c2ff78433419e243c1a8c4574b1ec7187cfd054fc2c453acd471e3a6ac"
     },
     {
       "path": "knowledge/entities/chandrayaan3-validation.md",
-      "sha256": "49cd384bee894e6bfa5a296970773b6dbbaba2b2d0ec19a9ad58eb9d7972d77e"
+      "sha256": "3b45996011faacb9aa23b4dfc901d0075c74024b604066de4ca3c1510b3a2b91"
     },
     {
       "path": "knowledge/entities/change4-lander.html",
-      "sha256": "ea58aaabe0412d4d52df579d9476a9523d5358940d3895ed22f03f852412cd1c"
+      "sha256": "80c4a9a9240c7286a6bd8ccb27381b15ad13cbc7531da2a3ff7cd491c2632972"
     },
     {
       "path": "knowledge/entities/change4-lander.json",
-      "sha256": "a822244f016077b7fcdcface244a0ab7668a61ce2c9687e5e5daff94d6a08697"
+      "sha256": "6ab221bd75691694d967cfc5f885c7f0f530c76df42f022aeca1d8aafebee61c"
     },
     {
       "path": "knowledge/entities/change4-lander.md",
-      "sha256": "875dcde3fbbe9afee2cb47540bcf9fc655cea7aaf7c49f23e048e470c40da988"
+      "sha256": "91386e6a199c4903cee165c0a7204c3a5e089883a6f3da028332794684528046"
     },
     {
       "path": "knowledge/entities/change4-observations.html",
-      "sha256": "263167288b8cbb1d5b5b2f1c41178a20511bbcdf22660c984968578909e6380b"
+      "sha256": "05ad4437760ce65647ad576c3f5eea07062bf2fda626c37b2fc0c50164e2fb34"
     },
     {
       "path": "knowledge/entities/change4-observations.json",
-      "sha256": "c5a72d898514650f3b7318c26661421b537a3619efc43a4805f2ea3ebf5f8ee5"
+      "sha256": "911fba31deea840b74e663c88eebb0266493ed74e20be118aed7463360838642"
     },
     {
       "path": "knowledge/entities/change4-observations.md",
-      "sha256": "8175fa76fadbfd0a9626cb571ab920915898a74362b84584559caeb5accbfb3c"
+      "sha256": "38171886cccee014a7e8c555b506920505044a8ca6391ffd59861e35d60af1b0"
     },
     {
       "path": "knowledge/entities/change4-rover.html",
-      "sha256": "cd62589ea62cfdfa66e12602b51b569a9520b3c623e45fee3ff2ccbf17ef10f9"
+      "sha256": "cbadb38d0ead1827699ab3211842b46fe1d53795bba48903804cd52173c5bd74"
     },
     {
       "path": "knowledge/entities/change4-rover.json",
-      "sha256": "3a7867fd18be5796bf4a4d3818cc2336cddac292f399203e86ca107146c28586"
+      "sha256": "e11fcd793686347cd7411abd2347817fad91c202dcd50f2a5bb29f3cc6db0310"
     },
     {
       "path": "knowledge/entities/change4-rover.md",
-      "sha256": "23069f64736c4053bc010621f48b246c8a8e8f1aa8b1fa6d0624945e4e4d74a5"
+      "sha256": "257cdcec2c5423d683b3dce63e650f954e7f5d52cc096c93e5ac4d10138bdc4f"
     },
     {
       "path": "knowledge/entities/change4-surface-mechanics.html",
-      "sha256": "849e10351eb150c8ddb017a57276a619116a2fd0d09c896d8393e52dc6d8da3d"
+      "sha256": "12a10562c4446a390c3d2152f281cb9eee615c783e8a5fd6d44297a0111a796c"
     },
     {
       "path": "knowledge/entities/change4-surface-mechanics.json",
-      "sha256": "01e3bf6dd3c62b41ed8653339e31d94a2de04d843bf11e36982b16564b6aa0e6"
+      "sha256": "26fab2b64177ff2bc7a5b92f0707dd8f11777227cc1d3a74f9ca804ef36ad5b8"
     },
     {
       "path": "knowledge/entities/change4-surface-mechanics.md",
-      "sha256": "9c04929f17b72a7042994c055ee90b70e50f3cfaf4b0e8565c1215f33637c0d4"
+      "sha256": "a7ea99ccc57cec9d9f9b42f4ddcdfadf1316795cfb0ebde88b466e7a3609ee5e"
     },
     {
       "path": "knowledge/entities/change4-terrain.html",
-      "sha256": "831737c71c2d529682f62e79b83b88a3047f920d78e453baed7ae49873017075"
+      "sha256": "4874cfbd75262219be39fb3920f2894e71caa0e0a4cbdea9417f5bd33646a4ac"
     },
     {
       "path": "knowledge/entities/change4-terrain.json",
-      "sha256": "c6b7e4a30934299d67bd456c85944cce962149411474a0ba4b1c9c703ae04c5a"
+      "sha256": "e17f396fbe042dfd1d936ab10f5b2a7ab82a9c95c2aed50eaa1eef6ca7db2675"
     },
     {
       "path": "knowledge/entities/change4-terrain.md",
-      "sha256": "f1e4285e0adb1001f9292ff7f780e18e2034de47e81e44801cb5443d8236e717"
+      "sha256": "181e495684ec1b5d6de498baa52d79a7d67cd305665d981bbb453842cfc098fd"
     },
     {
       "path": "knowledge/entities/change4-validation.html",
-      "sha256": "73dc94addd1cd228074b60569ae8462703427c177ceaaa1086cc41a6f012e392"
+      "sha256": "c7962429f15356158cc8e746f10521fbf3777590f533834d9a9a26ba02ec15a7"
     },
     {
       "path": "knowledge/entities/change4-validation.json",
-      "sha256": "9bb1ca038d1aaed3b4675ace854fd5eb7a4ccec398ce353fba72aa5108593b67"
+      "sha256": "d317d5d5275ebd2e7399f60d23bee9bd07efc2f8bd497687cb181b7321adad65"
     },
     {
       "path": "knowledge/entities/change4-validation.md",
-      "sha256": "10a62fbaf95f45acdcc906a4d3e176d19f78477bdb7ea1f03176069198009891"
+      "sha256": "2e3b7bc044b53343303b1ef77b9f165abbeb5298d2e58b4102c61bf621e5c5c8"
     },
     {
       "path": "knowledge/entities/luna17-lander.html",
-      "sha256": "60373136d079ec6bf8926c68336e6fda78fc2efb433a183477365a3fc9f52da1"
+      "sha256": "c0a51bccb0caaaba8c44a25193c0dea2a87eb7f397cb1579021e1a02e44a168d"
     },
     {
       "path": "knowledge/entities/luna17-lander.json",
-      "sha256": "a013c3d832128448ad3fbcfce4ee5d45321b6b0dd2782f5a762c3b4865fd2922"
+      "sha256": "c48c398e543b34a3950a293303db3a4bd8b4dfa44e91cfc6e87c5c96a6273f17"
     },
     {
       "path": "knowledge/entities/luna17-lander.md",
-      "sha256": "800a47fde4ad44911bcc11a450f3755f02364293cec745a29362ca1bb5f26f48"
+      "sha256": "9682df704e37ec836b46f621b68c25dd4edb5a3d0cd2aad7dbefe286b66aebe4"
     },
     {
       "path": "knowledge/entities/luna17-observations.html",
-      "sha256": "d1a89f2a33e493d3dc341fa4daf43f166e34739daa3f8ab922d1c221cfee6387"
+      "sha256": "4d2c156a650a041fbe79a1e2d2168c57aa42a6a2a4ac0b85a9ed426224f759fa"
     },
     {
       "path": "knowledge/entities/luna17-observations.json",
-      "sha256": "50036b8113ec37e3eb6fbf7d5758847c0d3a44796c445ab83ed23635c01b640c"
+      "sha256": "fc4d9a240aded0d1955ad5b27fa282fe8855b6ab6cf5ed670a8bd2bd316a295e"
     },
     {
       "path": "knowledge/entities/luna17-observations.md",
-      "sha256": "5497b9786386255cb32a19cc3aad4aba5ebb79f9189e1c033cf4842b4c56ca70"
+      "sha256": "e77f1b1f29135b93690e2ca9b4a9e635853121abc7394eaa82cbd9441f774c6e"
     },
     {
       "path": "knowledge/entities/luna17-rover.html",
-      "sha256": "9af0c1a1c9bb018ec69daf47faaab65053d3cb4d2b1151dbd7c89f01ec3afc95"
+      "sha256": "5dacf9f6d6cf01ad1e2a99e280010da80a81425eb83b74a4cb46c9b0699076cc"
     },
     {
       "path": "knowledge/entities/luna17-rover.json",
-      "sha256": "e4f7e04820f8f4be0265d41e2b240f0fdcfd1809ed455ebfe59cb3248fafe1e5"
+      "sha256": "e861e73da3f8388d7333f6c84b85aa3584a7624850bb7e7c1e366119ae4041a0"
     },
     {
       "path": "knowledge/entities/luna17-rover.md",
-      "sha256": "59074dc3ae2d8929519c2c53a49e4cba3cbafcebe779e565546d67214f0e22f8"
+      "sha256": "63eb0c4afce28eb06446ffa9d9af6b10fab1959dc215a4b95769e33e6139c704"
     },
     {
       "path": "knowledge/entities/luna17-surface-mechanics.html",
-      "sha256": "0d280fc1832808786eebaf84295b9e1aee618bd87ed52ca8bca8d3ddb0fca9ff"
+      "sha256": "f07cb032a31dc527bb78f214d9bde44bfcc23ac6be3428b202e5c73ae4d99fb4"
     },
     {
       "path": "knowledge/entities/luna17-surface-mechanics.json",
-      "sha256": "7d103a620447939fc9354f489191375086d00c51166e97f60cda778cfd25aad2"
+      "sha256": "936282645f030a320806e9d5be926a0ee2ba8a3e3effa45c763e3484fe3623e3"
     },
     {
       "path": "knowledge/entities/luna17-surface-mechanics.md",
-      "sha256": "5f4af82d66f41306f6d672d2e6e53e85f9bceed331998f8533ea600767aae4d7"
+      "sha256": "c7f74e446f20a5609af22b177512c878a1fda96c9a8a365e8ed6e51796834021"
     },
     {
       "path": "knowledge/entities/luna17-terrain.html",
-      "sha256": "893866944c172f27b9f8a5ddc9395be539455c1328fc2c017f5d15dcb048ee14"
+      "sha256": "0e1cf743eb9e889115097e295426701415e2470ab2bacc1c884dbfcedf6c790b"
     },
     {
       "path": "knowledge/entities/luna17-terrain.json",
-      "sha256": "75e140427fd725706cb9761aaa9a998566529be46618d7148862e94e925dc5c1"
+      "sha256": "1b48ad56bd0b12b86bcc92a38e960fa2f58364f619b2688872ff57f892246994"
     },
     {
       "path": "knowledge/entities/luna17-terrain.md",
-      "sha256": "6f0ebfa4c74610d7242b3443b4c0a8ade0aeae44fa0e61ae8256d5d50f642bf7"
+      "sha256": "7da0344b8205140bcfa99c61c0709635c60854b4851b47d0376f55fdbd75c456"
     },
     {
       "path": "knowledge/entities/luna17-validation.html",
-      "sha256": "b5a0ec44afd1bd7b2d71c1e1bad1c374e35247e336b8825941bf332f139247ba"
+      "sha256": "d9060ef9cfd220991f2c22d4c41ade011695d336970822aa00090321c50ddd04"
     },
     {
       "path": "knowledge/entities/luna17-validation.json",
-      "sha256": "c3a59b50162f5141c6d2613f11273a11e1f2c020baf65a82dd1d6faf90e64acc"
+      "sha256": "0563d3108ed26bbf72420c3e9648a6a552e819650b5f2a17bb68f8b8dd6847ec"
     },
     {
       "path": "knowledge/entities/luna17-validation.md",
-      "sha256": "672860104960568a5c1e4ef757bb48c132be626495c941b03741b80f484e4f50"
+      "sha256": "b60e0c158b531fadbc18b7cb32b757616b05c476b80b9da694b88e0808824453"
     },
     {
       "path": "knowledge/graph.jsonld",
-      "sha256": "fc2451aeeb01004ead5fbf10d76a1d40b7ab2e9b6135b3af8b3938b3d6e81360"
+      "sha256": "22fb66f97c8980d113cf3af10712db919168bdc1c8fc0539ba228b91e1bf5ae7"
     },
     {
       "path": "knowledge/index.html",
-      "sha256": "3e7f9dc09535776fd14dcfe8870d6a559f68b0d437813232b045a7c1dbc90519"
+      "sha256": "e7bd46751f17788b07f73d2cf8d74816217aa8bc29fef9442710f14c2a0dbc67"
     },
     {
       "path": "knowledge/search-index.json",
-      "sha256": "e57d6ba838fb6276f54a27ee559cfbbd3c60b1d71f092a7f663489fddb546008"
+      "sha256": "50467f4f45ee87a9bd88885734d2e0d7c6fe9b9f40bbf02451c365927e6b76d6"
     },
     {
       "path": "knowledge/vocabulary.html",

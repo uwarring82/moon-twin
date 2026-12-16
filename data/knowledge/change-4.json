@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+  "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
   "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
   "entities": [
     {
@@ -449,7 +449,7 @@
     {
       "id": "ce4-surface-origin-disagreement",
       "entity_id": "change4-terrain",
-      "title": "Conflicting interpretations of surface origin",
+      "title": "Different interpretations of surface material origin",
       "statement": "Di et al. and Lin et al. attribute the explored surface material mainly to Finsen, with possible contributions from Alder, rather than to underlying mare basalt. Ding et al. instead attribute site regolith mainly to in-situ weathering of local basalt that erupted 390 million years ago, with contributions from Finsen, Zhinyu, and other craters.",
       "keywords": [
         "regolith",
@@ -794,7 +794,7 @@
       "id": "ce4-spectral-origin-disagreement",
       "entity_id": "change4-observations",
       "title": "Conflicting spectral provenance interpretations",
-      "statement": "Li et al. interpret initial VNIS observations as low-calcium (ortho)pyroxene and olivine that may originate from the mantle, and suggest transport by the impact that formed the nearby 72-km-diameter Finsen crater. Lin et al. favor differentiated impact-melt-pond rocks over original lower crust or mantle for the analyzed regolith and boulder. Zeng et al. found no olivine-rich materials at the site and suggest a non-mantle source while not ruling out a lower-crust contribution.",
+      "statement": "Li et al. interpret initial VNIS observations as low-calcium (ortho)pyroxene and olivine that may originate from the mantle, and suggest transport by the impact that formed the nearby 72-km-diameter Finsen crater. Lin et al. favor differentiated impact-melt-pond rocks over original lower crust or mantle for the analyzed regolith and boulder. Zeng et al. report that no olivine-rich materials with low–medium Mg # were found at the site and suggest a non-mantle source while not ruling out a lower-crust contribution.",
       "keywords": [
         "VNIS",
         "mantle",
@@ -1560,6 +1560,126 @@
         "ce4-shallow-radar-units",
         "ce4-deep-radar-reflectors",
         "ce4-radar-loss-tangent"
+      ]
+    },
+    {
+      "id": "ce4-regolith-thickness-abstract",
+      "entity_id": "change4-terrain",
+      "title": "Pre-landing regolith thickness estimate",
+      "statement": "A 2018 EPSC conference abstract by Huang et al. estimates regolith about 2.5 m to 7.5 m thick in the landing area. Li et al.'s later radar interpretation instead assigns a Unit 1 of up to 12 m to lunar regolith; the two are not merged here.",
+      "keywords": [
+        "regolith",
+        "thickness",
+        "conference abstract"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The abstract gives a range without a stated uncertainty."
+      },
+      "limitations": [
+        "This is a conference abstract; the journal paper was not retrieved."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961",
+          "excerpt": "The thickness of the regolith is estimated to be ~2.5 m to 7.5 m in the landing area",
+          "source_ids": [
+            "ce4-huang-2018-epsc-abstract"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "The subsurface can be divided into three units: Unit 1 (up to 12 m) consists of lunar regolith, unit 2 (depth range, 12 to 24 m) consists of coarser materials with embedded rocks, and unit 3 (depth range, 24 to 40 m) contains alternating layers of coarse and fine materials.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units"
+      ]
+    },
+    {
+      "id": "ce4-mare-age-abstract",
+      "entity_id": "change4-terrain",
+      "title": "Mare basalt ages as reported",
+      "statement": "A 2018 EPSC conference abstract by Huang et al. gives an absolute model age of 3.6 Ga (+.09, -.2) for the mare unit within Von Kármán crater. Ding et al. (2024) separately refer to local basalt that erupted 390 million years ago. The excerpts do not establish whether both refer to the same unit, and the two ages are recorded without resolution.",
+      "keywords": [
+        "mare",
+        "basalt",
+        "age",
+        "conference abstract"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The abstract prints the bounds as +.09 and -.2; no uncertainty is quoted for the 390 million year figure."
+      },
+      "limitations": [
+        "The 3.6 Ga value comes from a conference abstract; the journal paper was not retrieved."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961",
+          "excerpt": "The absolute model age of the mare unit within Von Kármán crater is 3.6 Ga (+.09, -.2)",
+          "source_ids": [
+            "ce4-huang-2018-epsc-abstract"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "The regolith of the CE-4 site was mainly produced by in-situ weathering of the local basalt that erupted 390 million years ago27,45, although a certain amount of impact-ejected materials had contributed to the region from Finsen, Zhinyu, and other craters.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-crater-basalt-setting",
+        "ce4-surface-origin-disagreement"
       ]
     }
   ]
