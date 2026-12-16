@@ -4,7 +4,7 @@ Upstream and archived spacecraft measurements, their coverage and quality polici
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:9f17b7ab3899240d2b66255aa3c4754ef14c83dd03eb304b5efc2554f0df9ffa
+Knowledge snapshot: sha256:2d5c33d9e715650b29e4e06dba660ea117e6ef4e7609ed0dd900734ce0543e09
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## ARTEMIS replay has a bounded observation interval
@@ -102,7 +102,7 @@ Uncertainty: unknown; Absent per-sample uncertainty remains unknown; operational
   Excerpt: Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
 - documents-implementation: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
-  SHA-256: a70752532bb4b6173084d1e52bd0c169a274c50ea509f5ad6e2f22aa45f173c6
+  SHA-256: 0c108bfe8899b2f3af6552371170793c7d791651cdbae1553df6e4b95f84be26
   Excerpt: Current observation age expires after 900 s, independently of retrieval time.
 - qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/uncertainty_reason.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea

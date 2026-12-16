@@ -1,0 +1,79 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B104",
+  "title": "Chandrayaan-3 ChaSTE regolith temperature profile (held-out site)",
+  "status": "development_after_unblinding",
+  "role": "development",
+  "comparison_kind": "observational_in_situ",
+  "protocol": "docs/environment-benchmarks.md",
+  "target": {
+    "latitude_deg": -69.373,
+    "longitude_east_deg": 32.319,
+    "slope_deg": 6.0,
+    "slope_azimuth_deg": 0.0,
+    "slope_azimuth_basis": "inference: the paper says sunward; taken as due north. The sites lead's terrain may replace it before the model freeze, with a new revision.",
+    "local_slope_source": "Durga Prasad et al. 2025",
+    "terrain_note": "A 3 m pre-landing DTM gives 1.5 deg facing about 163 deg at this position (0.7 deg at 30 m), not 6 deg north; it cannot resolve probe-scale slope. The paper value stays primary; the DTM slope is a predeclared sensitivity run."
+  },
+  "reference": {
+    "paper": "Durga Prasad et al. 2025, Commun. Earth Environ. 6, 153, doi:10.1038/s43247-025-02114-6",
+    "paper_licence": "CC BY-NC-ND 4.0",
+    "data": "Values read from the figures of the paper (owner's decision 2026-12-16); figures are not copied into the repository. PRADAN is not used.",
+    "account_required": false,
+    "rights": "PRADAN terms not read; no PRADAN data used. On 2026-12-16 the owner chose values read from the published figure (card 20261216-075802-683b: values only, figure not copied). The traced values are committed with attribution to Durga Prasad et al. 2025 (paper CC BY-NC-ND 4.0); no licence for the figure or the underlying data is granted or claimed."
+  },
+  "instrument": {
+    "sensors": 10,
+    "span_m": 0.094,
+    "penetration_m": 0.1,
+    "sensor_depths": "not given in the paper text; taken from the data product or figure at unblinding"
+  },
+  "selection": {
+    "window_utc": [
+      "2023-08-24T00:00:00Z",
+      "2023-09-02T23:59:59Z"
+    ],
+    "sensors": "all sensors and all valid times in the window; no sensor or time is dropped for disagreeing",
+    "sensor_depth_rule": "depths as published; a sensor above the surface is reported separately",
+    "figure_reading_rule": "Use the figure or figures of the paper that give temperature per sensor against time. Read every sensor shown. For continuous curves, read at 00, 03, 06, ... 21 UTC inside the window wherever the curve exists; for marked points, read every marker. If only depth profiles are shown, read every plotted point of every profile. Convert local time to UTC with the paper's stated relation and record it. Record the reading uncertainty from axis resolution. No value is revised after the scorer has run."
+  },
+  "models": {
+    "baseline": "explorer/soil.mjs single slab, unchanged",
+    "candidate": "benchmarks/environment/regolith-column.mjs multi-layer column, defaults H = 0.06 m, A0 = 0.12",
+    "sensitivity_only": [
+      "H = 0.07 m"
+    ],
+    "tuning": "No parameter is changed to reduce a residual of any frozen case."
+  },
+  "metrics": [
+    "mean signed residual per sensor, K",
+    "RMS residual per sensor and over all sensor-times, K (primary: all sensor-times)",
+    "residual in the time and value of each sensor's maximum",
+    "slab: the same surface metrics against the shallowest subsurface-contact sensor only"
+  ],
+  "holdout": {
+    "rule": "Model, scorer and reading rule are committed before any ChaSTE value is read for this project. The values are then read once, the scorer is run once and the result is retained whatever it shows. Any later change to model, scorer or reading rule, or any development decision informed by these values, demotes this case to development.",
+    "model_commit": "57003ea21ee04b74a4aeb6a13fa5f29e9537caea",
+    "predictions": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
+    "scorer": "benchmarks/environment/score-b104.mjs"
+  },
+  "independence": "Unused for any parameter or structural choice. Not blind: announced headline values are public and may be background knowledge of the people and AI models involved (lead, Codex, research helpers); a research helper's web search displayed ChaSTE values on 2026-12-16 and did not report them.",
+  "criteria": {
+    "pass_threshold": null,
+    "note": "One high-latitude site with one short window cannot establish general accuracy."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "results": "benchmarks/results/2026-12-16-env-chaste-score.md",
+  "revision": 3,
+  "role_record": "Holdout for the run of 2026-12-16 (model 57003ea), whose result stands. Development from revision 3 (2026-12-16): the values have been seen, and under the freeze rule the change made in revision 2 after predictions were seen also demotes the case. Later runs are reported beside the first result, never in place of it.",
+  "revision_record": {
+    "date": "2026-12-16",
+    "reason": "A read-only Codex review found that the column did not conserve energy and that sample validity, interpolation, depth handling and maxima were not defined.",
+    "changed": [
+      "model: enthalpy storage, spin-up tolerance 0.001 K, predictions to the exact window end and to 0.12 m",
+      "scoring: defined and fixed in benchmarks/environment/score-b104.mjs",
+      "data route: values read from the paper's figures (owner's decision, no PRADAN account)"
+    ],
+    "state_when_changed": "The first model predictions had been seen. No ChaSTE value had been read by the lead or into the project. Under the freeze rule as written, a change after model numbers were seen would demote the case; the role is kept as holdout because no observation informed the change, and this is stated here so that a reader can judge it."
+  }
+}

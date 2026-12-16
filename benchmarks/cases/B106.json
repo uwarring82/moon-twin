@@ -1,0 +1,38 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B106",
+  "title": "Surface radiation: Chang'e 4 LND and LRO CRaTER",
+  "status": "declared_not_built",
+  "role": "to_be_assigned",
+  "comparison_kind": "observational_radiation",
+  "protocol": "docs/environment-benchmarks.md",
+  "reference": {
+    "surface": {
+      "instrument": "Chang'e 4 LND",
+      "paper": "Wimmer-Schweingruber et al. 2020, doi:10.1007/s11214-020-00725-3",
+      "data": "CNSA/NAOC Lunar and Planetary Data Release System (account need and terms not verified)",
+      "data_statement": "https://doi.org/10.1126/sciadv.abk1760"
+    },
+    "orbit": {
+      "instrument": "LRO CRaTER",
+      "product": "urn:nasa:pds:lro.crater",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
+      "account_required": false
+    }
+  },
+  "planned_target": "28 October 2021 solar particle event and a quiet cosmic-ray interval",
+  "models": {
+    "note": "No radiation model exists in the repository."
+  },
+  "missing": [
+    "radiation model",
+    "detector operator and shielding geometry",
+    "fit and holdout intervals"
+  ],
+  "criteria": {
+    "pass_threshold": null,
+    "note": "Declared only."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "results": null
+}
