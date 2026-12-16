@@ -560,7 +560,11 @@ def inventory_export(paths, url_ids, catalogue, assets):
     terrain_records["data/terrain/" + terrain["label"]["file"]] = terrain["label"]
     linked_records = manifest_records(paths)
     knowledge = read_json("knowledge/manifest.json") if "knowledge/manifest.json" in paths else None
-    knowledge_sources = declared_source_ids(read_json("data/knowledge/apollo11.json"), aliases) if knowledge else set()
+    knowledge_sources = set()
+    if knowledge:
+        for path in sorted(paths):
+            if path.startswith("data/knowledge/") and path.endswith(".json"):
+                knowledge_sources.update(declared_source_ids(read_json(path), aliases))
     selected = [p for p in paths if (p.startswith("data/") and not p.startswith("data/metadata/")) or p in asset_map or p == "explorer/equipment.mjs" or
                 p.startswith(("benchmarks/fixtures/", "benchmarks/cases/", "benchmarks/results/", "knowledge/", "evals/")) or
                 p in {"benchmarks/references.json", "llms.txt", "sitemap.xml"}]

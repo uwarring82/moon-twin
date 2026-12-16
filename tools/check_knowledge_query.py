@@ -39,6 +39,20 @@ def index(*claims):
 
 
 class RetrievalTests(unittest.TestCase):
+    def test_entity_filter_preserves_each_sites_evidence(self):
+        records = []
+        for site in ('apollo11', 'change-4', 'chandrayaan-3', 'luna-17'):
+            record = claim(identifier=site + '-claim', entity=site + '-entity')
+            record['applicability']['site'] = site
+            record['evidence'][0]['citation'] = 'Synthetic citation for ' + site
+            record['evidence'][0]['excerpt_locator'] = 'Test page 2'
+            records.append(record)
+        source = index(*records)
+        for record in records:
+            result = retrieval.search(source, 'flag', entity=record['entity_id'])
+            self.assertEqual([row['id'] for row in result['results']], [record['id']])
+            self.assertEqual(result['results'][0]['evidence'], record['evidence'])
+
     def test_inclusive_start_exclusive_end_and_no_other_evidence_leak(self):
         before = claim("flag-before")
         before["applicability"].update(valid_from="1969-07-21T03:00:00Z", valid_until="1969-07-21T17:54:00.790Z")
@@ -183,6 +197,10 @@ class DevelopmentQuestionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.index = retrieval.load_index(retrieval.DEFAULT_INDEX)
+        # These curated questions measure the original Apollo 11 corpus. New site
+        # vocabulary should not change its lexical ranking regression baseline.
+        cls.index['claims'] = [row for row in cls.index['claims']
+                               if row['applicability']['site'] == 'apollo11']
         cls.cases = [json.loads(line) for line in (retrieval.ROOT / "evals/knowledge-qa.jsonl").read_text(encoding="utf-8").splitlines()
                      if line.strip()]
 

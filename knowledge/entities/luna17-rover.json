@@ -1,0 +1,564 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:a7832fbd8566422c0a5a4e4e2b4bf357f07e5fd556d90ddda96803eedb697b27",
+  "entity": {
+    "id": "luna17-rover",
+    "name": "Lunokhod 1",
+    "aliases": [
+      "lunokhod 1"
+    ],
+    "description": "Traverse, position and laser reflector."
+  },
+  "claims": [
+    {
+      "id": "l17-reflector-brightness",
+      "entity_id": "luna17-rover",
+      "title": "Reflector brightness depends on illumination",
+      "statement": "Murphy et al. report that the Lunokhod 1 reflector is approximately four times as bright as Lunokhod 2's when both are in the dark. When the Lunokhod 1 reflector is illuminated, its brightness is comparable to that of Lunokhod 2's in the dark.",
+      "keywords": [
+        "reflector",
+        "brightness",
+        "illumination",
+        "ranging",
+        "comparison"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The ratio is approximate, and the illuminated comparison is qualitative."
+      },
+      "limitations": [
+        "The dark-to-dark brightness ratio does not apply to the illuminated comparison."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/7/quote",
+          "sha256": "ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f",
+          "excerpt": "We find that L1 is approximately four times as bright as L2 when both reflectors are in the dark, and when L1 is illuminated its brightness is comparable to that of L2 in the dark.",
+          "source_ids": [
+            "l17-murphy-2011-reflector"
+          ],
+          "relation": "supports",
+          "citation": "Murphy, T. W., Jr., Adelberger, E. G., Battat, J. B. R., Hoyle, C. D., Johnson, N. H., McMillan, R. J., Michelsen, E. L., Stubbs, C. W., Swanson, H. E. (2011). Laser ranging to the lost Lunokhod 1 reflector. Icarus 211, 1103-1108 (text retrieved: arXiv:1009.5720v2).",
+          "excerpt_locator": "Section 4",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "source_urls": [
+            {
+              "id": "l17-murphy-2011-reflector",
+              "url": "https://arxiv.org/pdf/1009.5720",
+              "title": "Laser Ranging to the Lost Lunokhod 1 Reflector"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "l17-reflector-recovery"
+      ],
+      "entity_name": "Lunokhod 1",
+      "aliases": [
+        "lunokhod 1"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-brightness"
+    },
+    {
+      "id": "l17-reflector-position-solution",
+      "entity_id": "luna17-rover",
+      "title": "Laser-ranging position precision",
+      "statement": "Using all 13 observations, Murphy et al. obtained a position solution with one-sigma east, north and vertical errors of (0.026, 0.030, 0.025) meters, respectively. Murphy's 2013 review says the position was off from the earlier working estimate by 5 km and from the LRO-provided coordinates by 100 m, and that it has since been refined to the centimeter level.",
+      "keywords": [
+        "reflector",
+        "position",
+        "ranging",
+        "precision",
+        "offsets"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The directional errors are one-sigma errors of the ranging solution."
+      },
+      "limitations": [
+        "The ranging errors do not specify registration accuracy for the traverse map."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f",
+          "excerpt": "Using all 13 observations in Table 2, we find a position solution with one-sigma errors in the east, north and vertical directions of (0.026, 0.030, 0.025) meters, respectively.",
+          "source_ids": [
+            "l17-murphy-2011-reflector"
+          ],
+          "relation": "supports",
+          "citation": "Murphy, T. W., Jr., Adelberger, E. G., Battat, J. B. R., Hoyle, C. D., Johnson, N. H., McMillan, R. J., Michelsen, E. L., Stubbs, C. W., Swanson, H. E. (2011). Laser ranging to the lost Lunokhod 1 reflector. Icarus 211, 1103-1108 (text retrieved: arXiv:1009.5720v2).",
+          "excerpt_locator": "Section 3",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "source_urls": [
+            {
+              "id": "l17-murphy-2011-reflector",
+              "url": "https://arxiv.org/pdf/1009.5720",
+              "title": "Laser Ranging to the Lost Lunokhod 1 Reflector"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-murphy-2013-llr-review.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "ef82153ab32ee94900ae3de2b06b496442c4b059ebf6c89f1a7467cd3d4a9a84",
+          "excerpt": "Since this time, the position—off from the earlier working estimate by 5 km, and off from the LRO-provided coordinates by 100 m—has been refined to the centimeter level [75].",
+          "source_ids": [
+            "l17-murphy-2013-llr-review"
+          ],
+          "relation": "supports",
+          "citation": "Murphy, T. W., Jr. (2013). Lunar laser ranging: the millimeter challenge. Reports on Progress in Physics 76, 076901 (text retrieved: arXiv:1309.6294v1).",
+          "excerpt_locator": "Section 4.1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2013-llr-review.json",
+          "source_urls": [
+            {
+              "id": "l17-murphy-2013-llr-review",
+              "url": "https://arxiv.org/pdf/1309.6294",
+              "title": "Lunar Laser Ranging: The Millimeter Challenge"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "l17-reflector-recovery",
+        "l17-registration-unknown"
+      ],
+      "entity_name": "Lunokhod 1",
+      "aliases": [
+        "lunokhod 1"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-position-solution"
+    },
+    {
+      "id": "l17-reflector-recovery",
+      "entity_id": "luna17-rover",
+      "title": "Orbital identification and laser recovery",
+      "statement": "Murphy et al. report that orbital images identified Lunokhod 1 in March of 2010 with coordinate uncertainties of about 100 m. The first favorable observation, on 2010 April 22, yielded a laser return 270 ns later than predicted; Plescia et al. report that the recovery used the LROC team's coordinates.",
+      "keywords": [
+        "reflector",
+        "recovery",
+        "imaging",
+        "ranging",
+        "timing"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Murphy et al. quote about 100 m for the image-derived coordinates and do not quote an uncertainty on the 270 ns offset in the excerpt."
+      },
+      "limitations": [
+        "The timing offset is relative to the prediction for that observation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f",
+          "excerpt": "was, therefore, effectively lost until March of 2010 when images from the Lunar Reconnaissance Orbiter (LRO) provided a positive identification of the rover and determined its coordinates with uncertainties of about 100 m.",
+          "source_ids": [
+            "l17-murphy-2011-reflector"
+          ],
+          "relation": "supports",
+          "citation": "Murphy, T. W., Jr., Adelberger, E. G., Battat, J. B. R., Hoyle, C. D., Johnson, N. H., McMillan, R. J., Michelsen, E. L., Stubbs, C. W., Swanson, H. E. (2011). Laser ranging to the lost Lunokhod 1 reflector. Icarus 211, 1103-1108 (text retrieved: arXiv:1009.5720v2).",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "source_urls": [
+            {
+              "id": "l17-murphy-2011-reflector",
+              "url": "https://arxiv.org/pdf/1009.5720",
+              "title": "Laser Ranging to the Lost Lunokhod 1 Reflector"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f",
+          "excerpt": "The first available favorable observing time on 2010 April 22 yielded immediate results, revealing a return that appeared 270 ns later than our prediction.",
+          "source_ids": [
+            "l17-murphy-2011-reflector"
+          ],
+          "relation": "supports",
+          "citation": "Murphy, T. W., Jr., Adelberger, E. G., Battat, J. B. R., Hoyle, C. D., Johnson, N. H., McMillan, R. J., Michelsen, E. L., Stubbs, C. W., Swanson, H. E. (2011). Laser ranging to the lost Lunokhod 1 reflector. Icarus 211, 1103-1108 (text retrieved: arXiv:1009.5720v2).",
+          "excerpt_locator": "Section 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+          "source_urls": [
+            {
+              "id": "l17-murphy-2011-reflector",
+              "url": "https://arxiv.org/pdf/1009.5720",
+              "title": "Laser Ranging to the Lost Lunokhod 1 Reflector"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-plescia-2010-site-context.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "de302815daf275f44fc9f73e258d55a925bd6aa38dcfc4adb50339abce3eebac",
+          "excerpt": "using the coordinated provide by the LROC instrument team, the rover was recovered on 22 April 2010 using the Apache Point Observatory Lunar Laser Ranging Operation (APOLLO) in New Mexico by one of us (Tom Murphy).",
+          "source_ids": [
+            "l17-plescia-2010-site-context"
+          ],
+          "relation": "supports",
+          "citation": "Plescia, J. B., Robinson, M. S., Murphy, T., Jolliff, B., Lawrence, S. (2010). Context of robotic lander, rover, and sample return sites on the Moon: imaging with LROC. EPSC Abstracts 5, EPSC2010-724.",
+          "excerpt_locator": "Section 2 (page 1, as extracted)",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-plescia-2010-site-context.json",
+          "source_urls": [
+            {
+              "id": "l17-plescia-2010-site-context",
+              "url": "https://meetingorganizer.copernicus.org/EPSC2010/EPSC2010-724.pdf",
+              "title": "EPSC2010-724"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "l17-reflector-position-solution",
+        "l17-registration-unknown"
+      ],
+      "entity_name": "Lunokhod 1",
+      "aliases": [
+        "lunokhod 1"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-recovery"
+    },
+    {
+      "id": "l17-traverse-lengths",
+      "entity_id": "luna17-rover",
+      "title": "Published traverse lengths differ",
+      "statement": "Basilevsky et al. (2015) give 9436 m for the route, Gusakova et al. give 9.5 km for the tracks identified in the orthoimage, and Karachevtseva et al. give 9.9 km for the entire traverse during 11 lunar days; Basilevsky et al. (2021) also quote 9.9 km. Plescia et al. give 10540 m over 322 days, whereas Abdrakhimov gives about 9 kilometers over 10 months. Johnson and Carrier cite an announcement of a 9200 meter closed-loop traverse during 6 months of lunar operations. A DLR-hosted conference paper by Karachevtseva et al. gives approx. 9.5 km as measured in the GIS, which differs from the 9.9 km in the later Karachevtseva et al. source.",
+      "keywords": [
+        "traverse",
+        "distance",
+        "duration",
+        "mapping",
+        "disagreement"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Karachevtseva et al. report that their GIS result differs from mission-era measurements by ∼0.5 km."
+      },
+      "limitations": [
+        "The accounts refer to different durations or describe the mapped and traversed distances differently."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9",
+          "excerpt": "The Luna 17 landing site coordinates are 38.24°N, 35.00°W, and the coordinates of the ending position of Lunokhod 1 are 38.32°N, 35.01°W (determined from the map of Shingareva et al., 2012). The total length of the Lunokhod 1 route was 9436 m",
+          "source_ids": [
+            "l17-basilevsky-2015-geology"
+          ],
+          "relation": "supports",
+          "citation": "Basilevsky, A. T., Abdrakhimov, A. M., Head, J. W., Pieters, C. M., Wu, Y., Xiao, L. (2015). Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites, Northwest Mare Imbrium of the Moon. Planetary and Space Science 117, 385-400.",
+          "excerpt_locator": "Section 2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+          "source_urls": [
+            {
+              "id": "l17-basilevsky-2015-geology",
+              "url": "https://doi.org/10.1016/j.pss.2015.08.006",
+              "title": "Geologic characteristics of the Luna 17/Lunokhod 1 and Chang'E-3/Yutu landing sites"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "71f53051c36700362700be946fb1535445c313a1039f3678db49066deec8fbf2",
+          "excerpt": "We identified about 99% of the Lunokhod’s wheel tracks in the orthoimage, which we determined to be 9.5 km long.",
+          "source_ids": [
+            "l17-gusakova-2012-traverse"
+          ],
+          "relation": "supports",
+          "citation": "Gusakova, E., Karachevtseva, I., Shingareva, K., Oberst, J., Peters, O., Wählisch, M., Robinson, M. S. (2012). Mapping and GIS-analyses of the Lunokhod-1 landing site. 43rd LPSC, abstract 1750.",
+          "excerpt_locator": "GIS-analyses",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json",
+          "source_urls": [
+            {
+              "id": "l17-gusakova-2012-traverse",
+              "url": "https://www.lpi.usra.edu/meetings/lpsc2012/pdf/1750.pdf",
+              "title": "LPSC 43 abstract 1750"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "815613456946e9fe6197f67010e81636b6c5036b8216f25266c31dd85fd37af2",
+          "excerpt": "In contrast, the entire Lunokhod-1 traverse during 11 lunar days was 9.9 km as derived from recent GIS-measurements (Karachevtseva et al., 2013), which also differ from the measurements at the time of the mission by ∼0.5 km.",
+          "source_ids": [
+            "l17-karachevtseva-2017-traverse"
+          ],
+          "relation": "supports",
+          "citation": "Karachevtseva, I. P., Kozlova, N. A., Kokhanov, A. A., Zubarev, A. E., Nadezhdina, I. E., et al. (2017). Cartography of the Luna-21 landing site and Lunokhod-2 traverse area based on Lunar Reconnaissance Orbiter Camera images and surface archive TV-panoramas. Icarus 283, 104-121.",
+          "excerpt_locator": "p. 119, traverse discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+          "source_urls": [
+            {
+              "id": "l17-karachevtseva-2017-traverse",
+              "url": "https://doi.org/10.1016/j.icarus.2016.05.021",
+              "title": "Cartography of the Luna-21 landing site and Lunokhod-2 traverse area"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/7/quote",
+          "sha256": "61afd0ddb08122677f5779c55988c3892e8181d7151bacbf11c85ec1738e2a49",
+          "excerpt": "– 9.9 км у Лунохода-1 (Карачевцева и др., 2012)",
+          "source_ids": [
+            "l17-basilevsky-2021-track-strength"
+          ],
+          "relation": "supports",
+          "citation": "Базилевский А. Т., Маленков М. И., Волов В. А., Абдрахимов А. М., Козлова Н. А., Зубарев А. Э., Надеждина И. Е. (2021). Оценка прочности лунного грунта по глубине колеи колес луноходов. Астрономический вестник 55(4), 291-315.",
+          "excerpt_locator": "Introduction",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json",
+          "source_urls": [
+            {
+              "id": "l17-basilevsky-2021-track-strength",
+              "url": "https://sciencejournals.ru/view-article/?j=astvest&y=2021&v=55&n=4&a=AstVest2104001Bazilevskii",
+              "title": "Оценка прочности лунного грунта по глубине колеи колес луноходов"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-plescia-2010-site-context.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "de302815daf275f44fc9f73e258d55a925bd6aa38dcfc4adb50339abce3eebac",
+          "excerpt": "Luna 17, which carried Lunokhod (Луноход) 1 was launched on 10 November 1970 and landed on 17 November in northwest Mare Imbrium south of Promontory Heraclides [6,7]. The landing was successful and the rover was deployed. Over the next 322 days the rover traversed 10540 m across the Imbrian-aged mare lavas of the area.",
+          "source_ids": [
+            "l17-plescia-2010-site-context"
+          ],
+          "relation": "supports",
+          "citation": "Plescia, J. B., Robinson, M. S., Murphy, T., Jolliff, B., Lawrence, S. (2010). Context of robotic lander, rover, and sample return sites on the Moon: imaging with LROC. EPSC Abstracts 5, EPSC2010-724.",
+          "excerpt_locator": "Section 2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-plescia-2010-site-context.json",
+          "source_urls": [
+            {
+              "id": "l17-plescia-2010-site-context",
+              "url": "https://meetingorganizer.copernicus.org/EPSC2010/EPSC2010-724.pdf",
+              "title": "EPSC2010-724"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "46533129979cee78e0afb11cf263d3f2c596450b04c466ffa7d24ee35e4bd6af",
+          "excerpt": "Lunokhod-1 worked 10 months and covered about 9 kilometers.",
+          "source_ids": [
+            "l17-abdrakhimov-2009-rifma"
+          ],
+          "relation": "supports",
+          "citation": "Abdrakhimov, A. M. (2009). Re-examine Lunokhod sites: old and new geochemical data. 40th LPSC, abstract 2547.",
+          "excerpt_locator": "Page 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json",
+          "source_urls": [
+            {
+              "id": "l17-abdrakhimov-2009-rifma",
+              "url": "https://www.lpi.usra.edu/meetings/lpsc2009/pdf/2547.pdf",
+              "title": "LPSC 40 abstract 2547"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f",
+          "excerpt": "it was announced that this unmanned vehicle had completed a 9200 meter closed-loop traverse during 6 months of lunar operations.",
+          "source_ids": [
+            "l17-johnson-1971-penetrometer"
+          ],
+          "relation": "supports",
+          "citation": "Johnson, S. W., Carrier, W. D., III (1971). Soil mechanics results of Luna 16 and Lunokhod 1: a preliminary report. NASA TM X-67566, MSC-SM-71-3.",
+          "excerpt_locator": "PDF page 3, Analysis of Lunokhod penetrometer results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+          "source_urls": [
+            {
+              "id": "l17-johnson-1971-penetrometer",
+              "url": "https://ntrs.nasa.gov/api/citations/19720007196/downloads/19720007196.pdf",
+              "title": "NASA TM X-67566 (NTRS 19720007196)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95",
+          "excerpt": "We identified about 99% of the Lunokhod’s traverse, which is approx. 9.5 km long, as measured in the GIS.",
+          "source_ids": [
+            "l17-karachevtseva-dlr-traverse"
+          ],
+          "relation": "supports",
+          "citation": "Karachevtseva, I. P., Peters, O., Oberst, J. et al. Analyses of the Lunokhod-1 Landing Site and Rover Traverse using LROC images, high resolution DEMs, and Geographical Information Systems (GIS). DLR elib 72994 (author conference paper).",
+          "excerpt_locator": "Lunokhod-1 area mapping and geoanalyses",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+          "source_urls": [
+            {
+              "id": "l17-karachevtseva-dlr-traverse",
+              "url": "https://elib.dlr.de/72994/1/Paper_Lunokhod-1_(MIIGAiK)_LastEdition.doc",
+              "title": "conference paper, DLR elib 72994"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "l17-track-gaps",
+        "l17-traverse-relief"
+      ],
+      "entity_name": "Lunokhod 1",
+      "aliases": [
+        "lunokhod 1"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-traverse-lengths"
+    },
+    {
+      "id": "l17-wheel-slip",
+      "entity_id": "luna17-rover",
+      "title": "Wheel slip on level ground and slopes",
+      "statement": "Slyuta reports slip of the drive wheels of 0-15% on level sections, increasing to 20-30% on crater slopes. Slyuta also reports that traction gave the rover confident movement on slopes up to 20 degrees.",
+      "keywords": [
+        "wheels",
+        "slip",
+        "traction",
+        "slopes",
+        "craters"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "luna-17",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives ranges and a slope value but no uncertainties; the 20 degrees is not presented as a measured capability limit."
+      },
+      "limitations": [
+        "The reported slip ranges apply to different terrain settings."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "cf2a4721226023069e687b53e5cbeb0b9024232bc00218fe406b76e9349f21ec",
+          "excerpt": "На горизонтальных участках коэффициент буксования ведущих колес из за неровностей по верхности и неоднородности реголита изменялся в пределах от 0 до 15%. На склонах кратеров бук сование увеличивалось до 20–30%. Тягово сцеп ные качества обеспечили уверенное движение лу нохода по склонам до 20°.",
+          "source_ids": [
+            "l17-slyuta-2014-soil"
+          ],
+          "relation": "supports",
+          "citation": "Слюта Е. Н. (2014). Физико-механические свойства лунного грунта (обзор). Астрономический вестник 48(5), 358-382.",
+          "excerpt_locator": "Text on wheel slip",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
+          "source_urls": [
+            {
+              "id": "l17-slyuta-2014-soil",
+              "url": "https://doi.org/10.7868/S0320930X14050053",
+              "title": "Физико-механические свойства лунного грунта (обзор)"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "l17-traverse-relief",
+        "l17-rut-derived-strength"
+      ],
+      "entity_name": "Lunokhod 1",
+      "aliases": [
+        "lunokhod 1"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-wheel-slip"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

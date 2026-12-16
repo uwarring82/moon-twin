@@ -1,0 +1,282 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:a7832fbd8566422c0a5a4e4e2b4bf357f07e5fd556d90ddda96803eedb697b27",
+  "entity": {
+    "id": "change4-surface-mechanics",
+    "name": "Chang'e 4 surface mechanics",
+    "aliases": [
+      "chang'e 4 surface mechanics"
+    ],
+    "description": "Regolith properties and wheel-soil behaviour."
+  },
+  "claims": [
+    {
+      "id": "ce4-bearing-capacity",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Wheel sinkage and bearing capacity",
+      "statement": "Ding et al. (2024) estimate a bearing capacity of approximately 4 kPa with an average wheel sinkage of 8 mm along the rover’s trace. Ding et al. (2022) compare the regolith’s bearing properties to dry sand and sandy loam on Earth and report greater bearing strength than identified during the Apollo missions.",
+      "keywords": [
+        "sinkage",
+        "bearing capacity",
+        "regolith",
+        "wheels",
+        "Apollo"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The bearing capacity is approximate, and the excerpts give no confidence interval or numerical margin for the Apollo comparison."
+      },
+      "limitations": [
+        "The quoted sinkage is an average along the rover’s trace."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "With an average wheel sinkage of 8 mm along the rover’s trace, the estimated bearing capacity reached approximately 4 kPa.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "supports",
+          "citation": "Ding L, Zhou R, Yu T, et al. (2024). Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin. Nature Communications 15, 2098.",
+          "excerpt_locator": "Results, bearing properties",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2024-terramechanics",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11258293/fullTextXML",
+              "title": "Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "Further identification results indicate that the regolith resembles dry sand and sandy loam on Earth in bearing properties, demonstrating greater bearing strength than that identified during the Apollo missions.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports",
+          "citation": "Ding L, Zhou R, Yuan Y, Yang H, et al. (2022). A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover. Science Robotics 7, eabj6660.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2022-locomotion",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/scirobotics.abj6660&resultType=core&format=json",
+              "title": "A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-friction-and-cohesion",
+        "ce4-wheel-slip-and-soil"
+      ],
+      "entity_name": "Chang'e 4 surface mechanics",
+      "aliases": [
+        "chang'e 4 surface mechanics"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-bearing-capacity"
+    },
+    {
+      "id": "ce4-friction-and-cohesion",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Estimated friction angle and cohesion",
+      "statement": "Ding et al. (2024) estimate an internal friction angle of 21.5°−42.0° and associated cohesion of 520-3154 Pa at the Chang’E-4 operational site.",
+      "keywords": [
+        "regolith",
+        "friction angle",
+        "cohesion",
+        "terramechanics",
+        "homogeneity"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The parameters are reported as ranges without a stated confidence level in the excerpt."
+      },
+      "limitations": [
+        "The parameter identification assumes homogeneous terrain and constant regolith parameters."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "We estimate internal friction angle within 21.5°−42.0° and associated cohesion of 520-3154 Pa in the Chang’E-4 operational site.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "supports",
+          "citation": "Ding L, Zhou R, Yu T, et al. (2024). Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin. Nature Communications 15, 2098.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2024-terramechanics",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11258293/fullTextXML",
+              "title": "Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "Admittedly, the terrain is assumed to be homogeneous and the regolith parameters are assumed to be constant for the above parameter identification process.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies",
+          "citation": "Ding L, Zhou R, Yu T, et al. (2024). Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin. Nature Communications 15, 2098.",
+          "excerpt_locator": "Methods, parameter identification",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2024-terramechanics",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11258293/fullTextXML",
+              "title": "Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-wheel-slip-and-soil",
+        "ce4-bearing-capacity"
+      ],
+      "entity_name": "Chang'e 4 surface mechanics",
+      "aliases": [
+        "chang'e 4 surface mechanics"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-friction-and-cohesion"
+    },
+    {
+      "id": "ce4-wheel-slip-and-soil",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Mild slip, skid, and soil adhering to wheels",
+      "statement": "Ding et al. (2022) report varying degrees of mild slip and skid, which they interpret as indicating relatively flat terrain at large scales with scattered local gentle slopes. They interpret cloddy soil sticking to the wheels as evidence of greater cohesion than encountered at other lunar landing sites.",
+      "keywords": [
+        "wheels",
+        "slip",
+        "skid",
+        "slopes",
+        "cohesion"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives no numerical slip, skid, slope, or cohesion values for these observations."
+      },
+      "limitations": [
+        "The cohesion comparison is inferred from soil adhering to the wheels."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "During its journey, Yutu-2 has experienced varying degrees of mild slip and skid, indicating that the terrain is relatively flat at large scales but scattered with local gentle slopes.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports",
+          "citation": "Ding L, Zhou R, Yuan Y, Yang H, et al. (2022). A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover. Science Robotics 7, eabj6660.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2022-locomotion",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/scirobotics.abj6660&resultType=core&format=json",
+              "title": "A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "Cloddy soil sticking on its wheels implies a greater cohesion of the lunar soil than encountered at other lunar landing sites.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports",
+          "citation": "Ding L, Zhou R, Yuan Y, Yang H, et al. (2022). A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover. Science Robotics 7, eabj6660.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2022-locomotion",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/scirobotics.abj6660&resultType=core&format=json",
+              "title": "A 2-year locomotive exploration and scientific investigation of the lunar farside by the Yutu-2 rover"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-friction-and-cohesion",
+        "ce4-bearing-capacity"
+      ],
+      "entity_name": "Chang'e 4 surface mechanics",
+      "aliases": [
+        "chang'e 4 surface mechanics"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-wheel-slip-and-soil"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

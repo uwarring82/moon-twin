@@ -567,8 +567,11 @@ async function checkSite() {
     return {snapshot:manifest.snapshot_id,claims:manifest.counts.claims,
       entities:manifest.counts.entities,graphClaims:graph['@graph'].filter(node=>node['@type']==='Claim').length};
   })()`);
-  assert.equal(knowledge.claims,21);
-  assert.equal(knowledge.entities,6);
+  // Expected totals come from the reviewed source documents, not from the generated manifest.
+  const sources = await Promise.all(['apollo11','change-4','chandrayaan-3','luna-17'].map(async name =>
+    JSON.parse(await readFile(new URL(`../data/knowledge/${name}.json`, import.meta.url), 'utf8'))));
+  assert.equal(knowledge.claims,sources.reduce((sum,doc) => sum+doc.claims.length,0));
+  assert.equal(knowledge.entities,sources.reduce((sum,doc) => sum+doc.entities.length,0));
   assert.equal(knowledge.graphClaims,knowledge.claims);
   assert(knowledge.snapshot.startsWith('sha256:'));
   await followLink('a[href="entities/apollo11-flag.html"]','knowledge/entities/apollo11-flag.html');

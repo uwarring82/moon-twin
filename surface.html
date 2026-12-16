@@ -61,6 +61,7 @@
       <summary id="evidence-summary">Evidence<span class="originals-long"> &amp; access</span></summary>
       <div class="evidence-sheet">
         <h2>What supports the scene</h2>
+        <div id="site-knowledge"><p><a href="knowledge/index.html">Reviewed claims by site</a> · <a href="docs/sites.html">Landing sites and evidence</a></p></div>
         <p id="evidence-context">These evidence classes apply across observing modes. The scene’s selected time will appear here when the explorer is ready.</p>
         <dl class="evidence-classes">
           <div data-evidence-class="survey"><dt>Survey-derived terrain</dt><dd>The local 512 m survey has height samples every 2 m; its optional orbital image has 0.5 m pixels. These are modern surveys even when you rewind. Sampling does not establish accuracy. <a href="docs/model-guide.html#terrain">Terrain sources and scale</a>.</dd></div>
@@ -309,6 +310,38 @@
     const apollo = menu.querySelector('a[href*="?site=apollo11"]');
     const current = links.find(link => new URL(link.href).searchParams.get('site') === requested) || apollo;
     current.setAttribute('aria-current', 'page');
+    const selectedSite = new URL(current.href).searchParams.get('site');
+    const knowledgePanel = document.getElementById('site-knowledge');
+    if (selectedSite !== 'apollo11') {
+      const sheet = document.querySelector('#scene-evidence .evidence-sheet');
+      const heading = document.createElement('h2');
+      heading.textContent = current.querySelector('strong').textContent + ' evidence';
+      sheet.replaceChildren(heading, knowledgePanel);
+    }
+    // Load independently of terrain and WebGL so evidence survives scene failures.
+    fetch('knowledge/manifest.json').then(response => {
+      if (!response.ok) throw new Error('Knowledge manifest unavailable');
+      return response.json();
+    }).then(manifest => {
+      const resources = manifest.resources.filter(resource => resource.site === selectedSite);
+      const count = resources.reduce((total, resource) => total + resource.claim_ids.length, 0);
+      const summary = document.createElement('p');
+      summary.textContent = count + ' reviewed claims for this site.';
+      const list = document.createElement('ul');
+      for (const resource of resources) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = resource.html;
+        link.textContent = resource.name;
+        item.append(link);
+        list.append(item);
+      }
+      knowledgePanel.replaceChildren(summary, list);
+    }).catch(() => {
+      const status = document.createElement('p');
+      status.textContent = 'Reviewed claim counts are unavailable. Use the reading links below.';
+      knowledgePanel.prepend(status);
+    });
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
         event.preventDefault();
@@ -326,7 +359,7 @@
       document.title = name + ' · Moon Twin';
       document.querySelector('.product').textContent = name;
       document.body.dataset.site = requested;
-      document.querySelectorAll('#sky-open, #originals, #scene-evidence, dialog').forEach(node => node.remove());
+      document.querySelectorAll('#sky-open, #originals, dialog').forEach(node => node.remove());
       const skip = document.querySelector('.skip-link');
       skip.href = '#site-title';
       skip.textContent = 'Skip to site controls and evidence';

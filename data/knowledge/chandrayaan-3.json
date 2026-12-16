@@ -1,0 +1,2109 @@
+{
+  "schema_version": "0.1.0",
+  "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+  "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+  "entities": [
+    {
+      "id": "chandrayaan3-lander",
+      "name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "description": "Landing point, descent, hop and retroreflector."
+    },
+    {
+      "id": "chandrayaan3-rover",
+      "name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "description": "Traverse and elemental analysis."
+    },
+    {
+      "id": "chandrayaan3-terrain",
+      "name": "Chandrayaan-3 terrain",
+      "aliases": [
+        "chandrayaan-3 terrain"
+      ],
+      "description": "Site geology and pre-landing terrain."
+    },
+    {
+      "id": "chandrayaan3-observations",
+      "name": "Chandrayaan-3 observations",
+      "aliases": [
+        "chandrayaan-3 observations"
+      ],
+      "description": "Temperature, plasma and seismic measurements."
+    },
+    {
+      "id": "chandrayaan3-surface-mechanics",
+      "name": "Chandrayaan-3 soil properties",
+      "aliases": [
+        "chandrayaan-3 soil properties"
+      ],
+      "description": "Thermal and mechanical regolith properties."
+    },
+    {
+      "id": "chandrayaan3-validation",
+      "name": "Chandrayaan-3 limits",
+      "aliases": [
+        "chandrayaan-3 limits"
+      ],
+      "description": "Disagreements, missing data and what is not known."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ch3-landing-coordinates",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Reported landing coordinates",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East.",
+      "keywords": [
+        "touchdown",
+        "coordinates",
+        "elevation",
+        "LROC",
+        "nomenclature"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts give different coordinates without positional uncertainties or a common registration."
+      },
+      "limitations": [
+        "The IAU feature center is not identified as a touchdown estimate.",
+        "The LROC caption alone supplies the elevation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "successfully touching down near the lunar south pole on August 23rd , 2023, at Shiv Shakti Point located at latitude 69.373560◦ S and longitude 32.319750◦ E.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+          "excerpt": "The Chandrayaan-3 landing site is located about 600 kilometers from the south pole (69.3741°S, 32.32°E, 532 m elevation).",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iau-2024-statio-shiv-shakti.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "574d737f90a40e30f2f288720333c6cba1f4566ad20c2ce52357892a71b5e105",
+          "excerpt": "Center Latitude -69.37 ° Center Longitude 32.32 ° WKT String POINT (32.31985 -69.37345)",
+          "source_ids": [
+            "ch3-iau-2024-statio-shiv-shakti"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-site-registration",
+        "ch3-lander-hop",
+        "ch3-primary-area-slopes"
+      ]
+    },
+    {
+      "id": "ch3-powered-descent",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Braking, hover, and retargeting",
+      "statement": "Kumar et al. describe rough braking from 30 km to 7.4 km altitude, reducing most of the initial velocity (∼1.68 km/s) with four 800 N engines. They describe a second hover of up to 22 s at 150 m for hazard-camera site selection, retargeting to the hazard-free site at 60 m with zero velocity, and descent to 10 m with a commanded vertical velocity of −1 m/s.",
+      "keywords": [
+        "descent",
+        "braking",
+        "hover",
+        "retargeting",
+        "hazards"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The initial velocity is approximate, the hover duration is an upper limit, and the final velocity quoted is commanded."
+      },
+      "limitations": [
+        "The preprint distinguishes simulated bounds from realized flight performance, but the excerpts do not provide the flight time series."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "It begins with the Rough Braking phase from 30 km to 7.4 km altitude, where most of the initial velocity (∼1.68 km/s) is reduced by firing four 800 N engines.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "A second hover of up to 22 s is performed at 150 m, during which the hazard camera identifies a safe landing site. Subsequently, the lander retargets to the hazard-free site at 60 m altitude with zero velocity, then descends to 10 m with a commanded vertical velocity of −1 m/s.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "The blue traces denote the performance bounds predicted by Monte Carlo simulations of the proposed guidance approach, while the black traces represent the realized flight performance, which remains well within the anticipated bounds.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-lander-hop",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Hop timing and displacement",
+      "statement": "Durga Prasad et al. report that the hop occurred on 2023 September 2, at around 21:20 UTC, corresponding to ∼4 PM at local LT. They report a displacement of nearly ∼50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E.",
+      "keywords": [
+        "hop",
+        "timing",
+        "displacement",
+        "northwest",
+        "coordinates"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The hop time and displacement are approximate, and the excerpt gives no positional uncertainty for the coordinates."
+      },
+      "limitations": [
+        "The reported displacement is not derived here from coordinates published by different sources."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "The hop experiment was conducted on 2023 September 2, at around 21:20 UTC, which corresponds to ∼4 PM at local LT.",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "We find that the lander has been displaced nearly ∼50 cm (−69.373464°S, 32.319811°E) away in the northwest direction from its initial",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-site-registration",
+        "ch3-hop-erosion",
+        "ch3-post-hop-conductivity"
+      ]
+    },
+    {
+      "id": "ch3-first-laser-return",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Nighttime laser return",
+      "statement": "Sun et al. report one unambiguous nighttime detection of the retroreflector array during the LRO targeting slew on December 12, 2023, 20:00 UTC. They report an LRO-to-array range of 94,503.40 m with an expected range uncertainty of 0.20 m or better. The array consists of eight corner-cube retroreflectors on a hemispherical support 5.1 cm in diameter at the base and 1.7 cm high.",
+      "keywords": [
+        "retroreflector",
+        "ranging",
+        "nighttime",
+        "LOLA",
+        "corner-cubes"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Sun et al. base the expected uncertainty on LOLA performance at a similar received signal level."
+      },
+      "limitations": [
+        "The reported range is from LRO to the array, not a horizontal position uncertainty."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "We obtained one unambiguous detection of the LRA during the LRO targetting slew on December 12, 2023, 20:00 UTC. The observation was during lunar nighttime at the Chandrayaan-3 landing site.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "The range measured from LRO to the LRA was 94,503.40 m. The range uncertainty was expected to be 0.20 m or better based on the LOLA performance at similar received signal level.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "Each LRA consists of eight corner-cube retroreflectors on a hemispherical support structure which is 5.1 cm diameter at the base and 1.7 cm high.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-laser-success-rates",
+        "ch3-site-registration"
+      ]
+    },
+    {
+      "id": "ch3-laser-success-rates",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Daytime and nighttime ranging success",
+      "statement": "Cascioli et al. report CH3 retroreflector ranging success rates of 31% daytime and 5% nighttime as of 2024 December.",
+      "keywords": [
+        "retroreflector",
+        "success",
+        "daytime",
+        "nighttime",
+        "ranging"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives percentages without attempt counts or uncertainty intervals."
+      },
+      "limitations": [
+        "The rates are reported as of 2024 December."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "f3225b0b10b743a4092200807ddf7518960ce0910cea893558de081c39225ba8",
+          "excerpt": "As of 2024 December, the success rates to the nominally deployed LRAs were 31% daytime and 5% nighttime for CH3 and 44% daytime and 0% nighttime for CE6 (see Table 2).",
+          "source_ids": [
+            "ch3-cascioli-2025-lra-orbit-determination"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-first-laser-return"
+      ]
+    },
+    {
+      "id": "ch3-apxs-traverse-sampling",
+      "entity_id": "chandrayaan3-rover",
+      "title": "APXS sampling along Pragyan's traverse",
+      "statement": "Ray et al. report APXS measurements at 23 discrete points along a traverse of ~103 m. The APXS field of view on the lunar surface varied from 90 to 150 mm depending on viewing distance. ISRO's note places the 23 measurements within 50 m of the landing site, with about 20 minutes to about 3 hours per location and about 31 hours in total.",
+      "keywords": [
+        "Pragyan",
+        "traverse",
+        "APXS",
+        "sampling",
+        "footprint"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The traverse length is approximate, and the field of view is given as a range rather than for each point."
+      },
+      "limitations": [
+        "The samples are discrete, and the excerpts do not give their coordinates."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The analysis from 23 measurements at different locations within 50-metre of the Chandrayaan-3 landing site – Shiv Shakti point – showed that the lunar regolith is uniform in elemental composition",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The observation time at each location varied from about 20 minutes (minimum) to about 3 hours (maximum), depending on the mission requirement plan; with a total observation duration of about 31 hours over the mission period of 10 days.",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-highland-composition",
+        "ch3-sulfur-abundance",
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-libs-elements",
+      "entity_id": "chandrayaan3-rover",
+      "title": "LIBS elemental detections",
+      "statement": "ISRO reports an unambiguous in-situ detection of Sulphur (S) with LIBS. Its preliminary analysis lists Aluminum (Al), Sulphur (S), Calcium (Ca), Iron (Fe), Chromium (Cr), and Titanium (Ti), with further measurements revealing manganese (Mn), silicon (Si), and oxygen (O). ISRO says investigation of Hydrogen was underway.",
+      "keywords": [
+        "LIBS",
+        "sulfur",
+        "elements",
+        "hydrogen",
+        "detection"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The report calls the initial elemental analysis preliminary and does not report a hydrogen detection."
+      },
+      "limitations": [
+        "The excerpts report elemental presence, not quantitative LIBS abundances."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4a1bd23daea62d3750d97f551acc7cd2f08e992294751c6adb70dabf8e2ee8b7",
+          "excerpt": "These in-situ measurements confirm the presence of Sulphur (S) in the region unambiguously, something that was not feasible by the instruments onboard the orbiters.",
+          "source_ids": [
+            "ch3-isro-2023-libs-sulfur"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4a1bd23daea62d3750d97f551acc7cd2f08e992294751c6adb70dabf8e2ee8b7",
+          "excerpt": "Preliminary analyses, graphically represented, have unveiled the presence of Aluminum (Al), Sulphur (S), Calcium (Ca), Iron (Fe), Chromium (Cr), and Titanium (Ti) on the lunar surface. Further measurements have revealed the presence of manganese (Mn), silicon (Si), and oxygen (O). Thorough investigation regarding the presence of Hydrogen is underway.",
+          "source_ids": [
+            "ch3-isro-2023-libs-sulfur"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-sulfur-abundance",
+        "ch3-apxs-highland-composition"
+      ]
+    },
+    {
+      "id": "ch3-apxs-highland-composition",
+      "entity_id": "chandrayaan3-rover",
+      "title": "Anorthosite and mafic enrichment",
+      "statement": "Vadawale et al. describe the terrain sampled by 23 APXS measurements as fairly uniform and primarily ferroan anorthosite, while relatively high magnesium with respect to calcium suggests further mafic material. Ray et al. report Al2O3 = 26.1 ± 1.41 wt%, FeO+MgO = 14.4 ± 0.67 wt%, and Mg# (70), compared with global FHT averages of Al2O3 = 29.6 ± 0.6 wt%, FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5. Ray et al. interpret the enrichment as evidence of impact-driven mixing and excavation rather than a direct representation of the primary flotation crust.",
+      "keywords": [
+        "APXS",
+        "anorthosite",
+        "magnesium",
+        "mafic",
+        "highlands"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Ray et al. quote ± values for oxide abundances but give no uncertainty for Mg# in the excerpt."
+      },
+      "limitations": [
+        "The APXS observations sample discrete points along the rover traverse.",
+        "The proposed origin of the enrichment is an interpretation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "ed988b36b4035619ad15f957fd3cc1a31449417d5a2cee1b832f7ec4f35881cc",
+          "excerpt": "The 23 measurements in the vicinity of the Chandrayaan-3 landing site show that the local lunar terrain in this region is fairly uniform and primarily composed of ferroan anorthosite (FAN), a product of the lunar magma ocean (LMO) crystallization.",
+          "source_ids": [
+            "ch3-vadawale-2024-apxs-elements"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "ed988b36b4035619ad15f957fd3cc1a31449417d5a2cee1b832f7ec4f35881cc",
+          "excerpt": "However, observation of relatively higher magnesium abundance with respect to calcium in APXS measurements suggests the mixing of further mafic material.",
+          "source_ids": [
+            "ch3-vadawale-2024-apxs-elements"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The Chandrayaan-3 soils are less feldspathic (Al2O3 = 26.1 ± 1.41 wt%), more maﬁc (FeO+MgO = 14.4 ± 0.67 wt%), and exhibit elevated Mg# (70) compared with global FHT averages (Al2O3 = 29.6 ± 0.6 wt%; FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5).",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The elevated Mg# and maﬁc enrichment at the landing site point toward impact-driven mixing and excavation processes, rather than directly representing the composition of the primary ﬂotation crust.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-traverse-sampling",
+        "ch3-primary-area-composition"
+      ]
+    },
+    {
+      "id": "ch3-sulfur-abundance",
+      "entity_id": "chandrayaan3-rover",
+      "title": "Sulfur abundance along the traverse",
+      "statement": "Sinha et al. report S abundances of 900-1400 ppm along the Pragyan traverse, with a mean of 1200 ppm. They quote a landing-site mean of 1200 ± 200 ppm, higher than the reported highland-soil values for Apollo 16 (290-900 ppm) and Luna 20 (800 ppm).",
+      "keywords": [
+        "sulfur",
+        "abundance",
+        "Pragyan",
+        "Apollo",
+        "highlands"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt quotes ± 200 ppm for the landing-site mean without specifying what that uncertainty represents."
+      },
+      "limitations": [
+        "The abundance comparison does not establish sulfur origin.",
+        "APXS did not perform isotope-level measurements."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "the S content (mean abundance: 1200 ± 200 ppm) in the landing site is higher relative to the highland soils from Apollo 16 (290-900 ppm) and Luna 20 (800 ppm) landing sites.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "The S content measured along the Pragyan traverse path ranges between 900-1400 ppm (mean abundance: 1200 ppm), which is approximately 200-400 ppm higher than what would be contributed by Type I CC meteorites.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "However, the APXS experiment aboard the Chandrayaan-3 mission did not perform isotope-level measurements; therefore, this scenario cannot be examined.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-libs-elements",
+        "ch3-isotope-gap"
+      ]
+    },
+    {
+      "id": "ch3-primary-area-slopes",
+      "entity_id": "chandrayaan3-terrain",
+      "title": "Slopes in the primary landing area",
+      "statement": "Karanam et al. place the primary landing site studied at 69.367621˚S, 32.348126 ̊E and report slopes less than 4˚ in about 78% of the landing area, with an average elevation variation of about 169m. These statistics describe a primary landing area, not the touchdown point that Kumar et al. report at 69.373560◦ S and 32.319750◦ E.",
+      "keywords": [
+        "terrain",
+        "slope",
+        "elevation",
+        "landing",
+        "geomorphology"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The area fraction and elevation variation are approximate, and the excerpts give no uncertainty intervals for them."
+      },
+      "limitations": [
+        "The area-wide slope fraction is not a slope estimate at touchdown."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-karanam-2023-landing-site-context.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "ae579406dbb30444556a89acb2664ed52d98f8d63db29299008d112df2b25514",
+          "excerpt": "contextual characterization of the primary landing site(PLS) located at 69.367621˚S, 32.348126 ̊E is carried out in terms of identification, geomorphology, composition and thermophysical context using the best-ever high-resolution datasets.",
+          "source_ids": [
+            "ch3-karanam-2023-landing-site-context"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-karanam-2023-landing-site-context.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "ae579406dbb30444556a89acb2664ed52d98f8d63db29299008d112df2b25514",
+          "excerpt": "Our geomorphological study indicates that the PLS is safe for landing with slope less than 4˚ in about 78% of landing area and an average elevation variation of about 169m.",
+          "source_ids": [
+            "ch3-karanam-2023-landing-site-context"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "successfully touching down near the lunar south pole on August 23rd , 2023, at Shiv Shakti Point located at latitude 69.373560◦ S and longitude 32.319750◦ E.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-primary-area-composition",
+        "ch3-ohrc-buffer-slopes"
+      ]
+    },
+    {
+      "id": "ch3-primary-area-composition",
+      "entity_id": "chandrayaan3-terrain",
+      "title": "Regional highland soil composition",
+      "statement": "Karanam et al. describe the primary landing region as having typical highland soil characteristics and report Mg (4.3 to 5.2 wt.%), Fe (4.2 to 4.9 wt.%), Ca (10-11 wt.%), and Ti (0.25-0.35wt.%).",
+      "keywords": [
+        "highlands",
+        "soil",
+        "magnesium",
+        "calcium",
+        "titanium"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives compositional ranges but does not specify how they were determined."
+      },
+      "limitations": [
+        "These are regional elemental values, not the oxide abundances reported from discrete rover APXS measurements."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-karanam-2023-landing-site-context.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "ae579406dbb30444556a89acb2664ed52d98f8d63db29299008d112df2b25514",
+          "excerpt": "Compositional analysis indicate that the landing region has a typical highland type of soil characteristics with Mg(4.3 to 5.2 wt.%), Fe(4.2 to 4.9 wt.%), Ca(10-11 wt.%), and Ti(0.25-0.35wt.%).",
+          "source_ids": [
+            "ch3-karanam-2023-landing-site-context"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The Chandrayaan-3 soils are less feldspathic (Al2O3 = 26.1 ± 1.41 wt%), more maﬁc (FeO+MgO = 14.4 ± 0.67 wt%), and exhibit elevated Mg# (70) compared with global FHT averages (Al2O3 = 29.6 ± 0.6 wt%; FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5).",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-primary-area-slopes",
+        "ch3-apxs-highland-composition"
+      ]
+    },
+    {
+      "id": "ch3-ohrc-buffer-slopes",
+      "entity_id": "chandrayaan3-terrain",
+      "title": "Terrain slopes near the lander",
+      "statement": "Tungathurthi reports a mean slope of 3.10◦ and a 95th percentile slope of 7.24◦ within the 250 m lander buffer. The preprint describes this buffer as flatter than the broader site.",
+      "keywords": [
+        "OHRC",
+        "elevation",
+        "slope",
+        "buffer",
+        "terrain"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives no uncertainty for these slope statistics; the 95th percentile describes the slope distribution."
+      },
+      "limitations": [
+        "The result describes a buffer, not the exact lander footprint.",
+        "The reported registration is specific to the DEM alignment used."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa",
+          "excerpt": "Within the 250 m lander buffer, the mean slope decreases to 3.10◦ and the 95th percentile slope to 7.24◦ , indicating that the immediate landing zone is statistically flatter than the broader site.",
+          "source_ids": [
+            "ch3-tungathurthi-2026-ohrc-dem"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa",
+          "excerpt": "Geodetic alignment to an LROC NAC stereo DEM (M. R. Henriksen et al. 2017) achieves ∼30 m horizontal accuracy. Pixel-wise validation against the same surface at 3 m resolution confirms negligible vertical bias (median ∆z = +0.28 m) and robust dispersion (NMAD = 2.88 m).",
+          "source_ids": [
+            "ch3-tungathurthi-2026-ohrc-dem"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa",
+          "excerpt": "post-alignment verification revealed that the LOLA alignment failed to constrain horizontal position. The Vikram lander feature, which could be located in the DEM by visual inspection, moved from 5.97 km to 7.78 km from ISRO’s announced coordinates ( Indian Space Research Organisation 2023) after alignment — the procedure made horizontal positioning worse.",
+          "source_ids": [
+            "ch3-tungathurthi-2026-ohrc-dem"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-primary-area-slopes",
+        "ch3-site-registration"
+      ]
+    },
+    {
+      "id": "ch3-chaste-diviner-peak",
+      "entity_id": "chandrayaan3-observations",
+      "title": "ChaSTE peak temperature and Diviner comparison",
+      "statement": "Durga Prasad et al. report a ChaSTE peak surface temperature of 355 K ( ± 0.5 K), higher than the Diviner observation of 330 K ( ± 3 K) for the landing site. They note that ChaSTE is a point observation, while Diviner has a resolution of ~240 m per pixel.",
+      "keywords": [
+        "ChaSTE",
+        "Diviner",
+        "temperature",
+        "surface",
+        "resolution"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quoted uncertainties are ± 0.5 K for ChaSTE and ± 3 K for Diviner."
+      },
+      "limitations": [
+        "The two observations represent different spatial scales."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "The peak surface temperature of 355 K ( ± 0.5 K) is higher than Diviner observation of 330 K ( ± 3 K) for the landing site.",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "It is important to note that ChaSTE measurement is a point observation, while other estimations are regional based on either energy balance at that latitude2,21 or are derived from coarse resolution observations (~240 m per pixel, Diviner9).",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-chaste-sensor-profile",
+        "ch3-diurnal-temperature-model"
+      ]
+    },
+    {
+      "id": "ch3-chaste-sensor-profile",
+      "entity_id": "chandrayaan3-observations",
+      "title": "ChaSTE temperatures by sensor",
+      "statement": "Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K).",
+      "keywords": [
+        "ChaSTE",
+        "sensors",
+        "penetration",
+        "regolith",
+        "temperature"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The exact placement of S1 relative to the surface is unresolved, and the S2-to-S10 differences are approximate."
+      },
+      "limitations": [
+        "The S1 peak and the reported surface peak are distinct quoted values."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "A temperature difference of nearly 85 K, 80 K and 55 K was observed at 9:42 LT, 12:00 LT and 15:00 LT, respectively, between the sensor S2 and the bottom most sensor S10 in the regolith.",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "With the effective ChaSTE probe penetration depth being around 100 ± 3 mm, the top sensor S1 is just above or on the surface and followed solar insolation with a peak temperature of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)).",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "The peak surface temperature of 355 K ( ± 0.5 K) is higher than Diviner observation of 330 K ( ± 3 K) for the landing site.",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-chaste-diviner-peak",
+        "ch3-diurnal-temperature-model"
+      ]
+    },
+    {
+      "id": "ch3-diurnal-temperature-model",
+      "entity_id": "chandrayaan3-observations",
+      "title": "Modeled noon and nighttime temperatures",
+      "statement": "Durga Prasad et al. report a modeled peak surface temperature of 355 K ± 5 K at local noon and a nighttime temperature converging to 105 ± 5 K. They report a peak of ~320 K ± 1 K from the housekeeping sensor beneath the lander, and a modeled noon peak for 0° slope of ~332 K ± 5 K, which they describe as consistent with it.",
+      "keywords": [
+        "temperature",
+        "model",
+        "noon",
+        "nighttime",
+        "slope"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The modeled values have quoted uncertainties of ± 5 K."
+      },
+      "limitations": [
+        "The nighttime value is a model result, not a nighttime observation established by the excerpt.",
+        "The 0° slope condition is stated only for the model value.",
+        "The quoted ± ranges of the ~320 K and ~332 K values do not overlap, and the excerpt does not explain the basis for calling them consistent."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "The model derived diurnal temperature showed a peak surface temperature of 355 K ± 5 K at local noon with night-time temperature converging to 105 ± 5 K.",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "We found this peak temperature to be ~320 K ± 1 K. Model simulations for 0° slope condition is also plotted in Fig. 5. The modelled peak temperature at noon for 0° slope is ~332 K ± 5 K, which is consistent with in-situ observations (from housekeeping sensor beneath the lander).",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-chaste-diviner-peak",
+        "ch3-chaste-sensor-profile"
+      ]
+    },
+    {
+      "id": "ch3-rambha-plasma-estimates",
+      "entity_id": "chandrayaan3-observations",
+      "title": "Early and published plasma estimates",
+      "statement": "ISRO's initial early-daytime assessment gives a number density of approximately 5 to 30 million electrons per cubic meter. Manju et al. report daytime observations from 2023 August 24 to 2023 September 2 at 2 m above the surface, giving mean electron density of 380–600/cc and mean electron temperature of 3000–8000 K.",
+      "keywords": [
+        "RAMBHA-LP",
+        "plasma",
+        "electrons",
+        "density",
+        "temperature"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts give different density estimates but no uncertainty intervals or explanation for the difference."
+      },
+      "limitations": [
+        "The early assessment and the published daytime means are not established to cover the same interval or use the same averaging method."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-rambha-early.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c061d302adcc90454c5b9de07e2cd0c3b1cfafc90f9ca48d4b99f5e3a72b9949",
+          "excerpt": "The initial assessment indicates that the plasma encompassing the lunar surface is relatively sparse, characterized by a number density ranging from approximately 5 to 30 million electrons per cubic meter. This evaluation specifically pertains to the early stages of the lunar daytime.",
+          "source_ids": [
+            "ch3-isro-2023-rambha-early"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-manju-2025-rambha-plasma.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "de57296cd464f082b1d75199d886bd9fb6acda391384cc8186b91a9558cfccb4",
+          "excerpt": "In situ measurements of the near surface lunar plasma environment are made using the RAMBHA-LP (Radio Anatomy of the Moon Bound Hypersensitive ionosphere and Atmosphere-Langmuir Probe) payload onboard India’s Chandrayaan-3 Lander during lunar daytime (2023 August 24 to 2023 September 2).",
+          "source_ids": [
+            "ch3-manju-2025-rambha-plasma"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-manju-2025-rambha-plasma.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "de57296cd464f082b1d75199d886bd9fb6acda391384cc8186b91a9558cfccb4",
+          "excerpt": "These observations provide estimates of near surface (2 m above the surface) lunar electron density and electron temperature from the south polar region, ‘for the first time’. The estimations reveal the daytime lunar plasma to have mean electron density (N$_e$) in the range of 380–600/cc and mean electron temperature (T$_e$) in the range of 3000–8000 K.",
+          "source_ids": [
+            "ch3-manju-2025-rambha-plasma"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-ilsa-candidate-reanalysis",
+      "entity_id": "chandrayaan3-observations",
+      "title": "Seismic candidate reanalysis",
+      "statement": "Onodera and Kawamura analyzed about 100 natural moonquake candidates supplied by the ILSA team, mainly in the frequency domain. They found no positive evidence for naturally driven moonquakes or impacts among those candidates and report that artificially driven thermal moonquakes are more likely to be detectable than other event types.",
+      "keywords": [
+        "ILSA",
+        "seismic",
+        "moonquakes",
+        "impacts",
+        "detectability"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The candidate count is approximate, and the excerpts give no event-by-event confidence values."
+      },
+      "limitations": [
+        "The result concerns the analyzed candidates and does not rule out natural moonquakes or impacts."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38",
+          "excerpt": "Our results indicate that artificially driven thermal moonquakes are more likely to be detectable than other types of events.",
+          "source_ids": [
+            "ch3-onodera-2025-ilsa-reanalysis"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38",
+          "excerpt": "To investigate the origin of about 100 natural moonquake candidates provided by the ILSA team, we analyzed them mainly in the frequency domain.",
+          "source_ids": [
+            "ch3-onodera-2025-ilsa-reanalysis"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38",
+          "excerpt": "Therefore, we could not find any positive evidence supporting the existence of the naturally driven moonquakes/impacts in the natural moonquake candidates.",
+          "source_ids": [
+            "ch3-onodera-2025-ilsa-reanalysis"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-chaste-conductivity-estimates",
+      "entity_id": "chandrayaan3-surface-mechanics",
+      "title": "Different ChaSTE conductivity estimates at depth",
+      "statement": "Mathew et al. report two active-heating estimates at 80 mm of 0.0115 ± 0.0008 and 0.0124 ± 0.0009 W m−1 K−1, respectively. Renju et al. instead report ∼0.02 W m−1 K−1 at ∼8 cm, compared with ∼0.004 W m−1 K−1 at ∼4 cm, which they interpret as evidence of layering.",
+      "keywords": [
+        "ChaSTE",
+        "conductivity",
+        "heating",
+        "depth",
+        "layering"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Mathew et al. report an overall conductivity uncertainty of 7.5% (with a confidence level 95% and coverage factor 2), while Renju et al. quote approximate values."
+      },
+      "limitations": [
+        "The excerpts do not explain the difference between the reported 80 mm and ∼8 cm estimates."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "Through the two active heating experiments at a depth of 80 mm, the thermal conductivity of the lunar regolith at the Vikram landing site is estimated to be 0.0115 ± 0.0008 and 0.0124 ± 0.0009 W m−1 K−1 , respectively.",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-renju-2026-chaste-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "acd64c2e9ac56b15b8ee3ed73bbfb895213d742f360df05b9383df1f9a2fcc6e",
+          "excerpt": "The K values determined were distinctly low $\\sim$0.004 W m−1 K−1 at $\\sim$4 cm depth compared to those at $\\sim$8 cm depth ($\\sim$0.02 W m−1 K−1), indicating layering of the lunar regolith.",
+          "source_ids": [
+            "ch3-renju-2026-chaste-layering"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "uncertainty of the measurement of thermal conductivity using the ChaSTE probe, which accounts for all the sources mentioned above, is estimated to be 7.5% (with a confidence level 95% and coverage factor 2).",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-post-hop-conductivity",
+        "ch3-density-and-cohesion"
+      ]
+    },
+    {
+      "id": "ch3-density-and-cohesion",
+      "entity_id": "chandrayaan3-surface-mechanics",
+      "title": "Packing density, bulk density, and cohesion",
+      "statement": "Mathew et al. derive an average packing density of 1940 ± 10 kg m−3 from penetration motor current. Durga Prasad et al. report bulk density between 750 and 1600 kg m−3 and cohesion ranging from 300 to 1600 Pa, derived from penetration motor current and thermal modeling.",
+      "keywords": [
+        "regolith",
+        "density",
+        "cohesion",
+        "penetration",
+        "motor"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Mathew et al. quote ± 10 kg m−3, while Durga Prasad et al. report ranges that describe vertical variability."
+      },
+      "limitations": [
+        "The excerpts do not establish that the packing density and the bulk-density range describe the same material."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "The average packing density of the lunar regolith derived using the penetration motor current is 1940 ± 10 kg m−3 .",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "Geotechnical parameters derived from penetration motor current and thermal modeling indicate significant vertical variability, with cohesion ranging from 300 to 1600 Pa and bulk density between 750 and 1600 kg m−3.",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "In situ measurements and analysis of the cooling curve reveal a distinct two-layer stratigraphy within the top 6.5 cm at the post-hop site, with the upper layer (0–3 cm) characterized by a higher bulk thermal conductivity (2.01 × 10−2 W m−1 K−1) and the lower layer (3–6.5 cm) exhibiting a slightly lower thermal conductivity (1–1.2 × 10−2 W m−1 K−1).",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-chaste-conductivity-estimates",
+        "ch3-post-hop-conductivity",
+        "ch3-hop-erosion"
+      ]
+    },
+    {
+      "id": "ch3-post-hop-conductivity",
+      "entity_id": "chandrayaan3-surface-mechanics",
+      "title": "Post-hop thermal layering",
+      "statement": "Durga Prasad et al. report two layers within the top 6.5 cm at the post-hop site from in situ observations and cooling-curve analysis. They give bulk thermal conductivity of 2.01 × 10−2 W m−1 K−1 for the upper layer (0–3 cm) and 1–1.2 × 10−2 W m−1 K−1 for the lower layer (3–6.5 cm).",
+      "keywords": [
+        "post-hop",
+        "conductivity",
+        "layers",
+        "cooling",
+        "regolith"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The lower-layer conductivity is given as a range, and the excerpt gives no uncertainty interval for the upper-layer value."
+      },
+      "limitations": [
+        "The inferred layering is local to the post-hop probe site.",
+        "The source reports erosion and slight compaction from the hop firing."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "In situ measurements and analysis of the cooling curve reveal a distinct two-layer stratigraphy within the top 6.5 cm at the post-hop site, with the upper layer (0–3 cm) characterized by a higher bulk thermal conductivity (2.01 × 10−2 W m−1 K−1) and the lower layer (3–6.5 cm) exhibiting a slightly lower thermal conductivity (1–1.2 × 10−2 W m−1 K−1).",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "The engine firing resulted in the removal of the uppermost 3 cm of the regolith, exposing and slightly compacting the underlying material.",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-lander-hop",
+        "ch3-hop-erosion",
+        "ch3-chaste-conductivity-estimates"
+      ]
+    },
+    {
+      "id": "ch3-hop-erosion",
+      "entity_id": "chandrayaan3-surface-mechanics",
+      "title": "Regolith removal during the hop",
+      "statement": "Durga Prasad et al. attribute removal of the uppermost 3 cm of regolith to the engine firing. They report that the firing exposed and slightly compacted underlying material.",
+      "keywords": [
+        "hop",
+        "erosion",
+        "regolith",
+        "engine",
+        "compaction"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives no uncertainty for the removed thickness and describes the compaction qualitatively."
+      },
+      "limitations": [
+        "The excerpt does not give the lateral extent of the erosion."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "The engine firing resulted in the removal of the uppermost 3 cm of the regolith, exposing and slightly compacting the underlying material.",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "In situ measurements and analysis of the cooling curve reveal a distinct two-layer stratigraphy within the top 6.5 cm at the post-hop site, with the upper layer (0–3 cm) characterized by a higher bulk thermal conductivity (2.01 × 10−2 W m−1 K−1) and the lower layer (3–6.5 cm) exhibiting a slightly lower thermal conductivity (1–1.2 × 10−2 W m−1 K−1).",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-lander-hop",
+        "ch3-post-hop-conductivity",
+        "ch3-density-and-cohesion"
+      ]
+    },
+    {
+      "id": "ch3-site-registration",
+      "entity_id": "chandrayaan3-validation",
+      "title": "Common coordinate registration is not established",
+      "statement": "Sun et al. give an initial array position of 69.3724° S, 32.3207° E, whereas Cascioli et al. list CH3 LROC and fitted positions of (32.31870, −69.37400) and (32.31832, −69.37391), respectively, in longitude E and latitude order. Tungathurthi reports ∼30 m horizontal accuracy for alignment to an LROC NAC stereo DEM, but a separate LOLA alignment moved the mapped lander feature from 5.97 km to 7.78 km from ISRO's announced coordinates. The excerpts do not establish a common registration for the reported touchdown, hop, array, and terrain positions.",
+      "keywords": [
+        "registration",
+        "coordinates",
+        "alignment",
+        "retroreflector",
+        "terrain"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The ∼30 m accuracy applies to the reported DEM alignment and is not a shared positional uncertainty for the other products."
+      },
+      "limitations": [
+        "The LROC and fitted entries in Cascioli et al. are distinct from Sun et al.'s initial orbit solution.",
+        "Cross-source coordinate differences cannot establish the physical hop distance from these excerpts."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "The LRA location was 69.3724° S latitude and 32.3207° E longitude, based on the initial orbit solution by the LRO Flight Dynamics team.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "f3225b0b10b743a4092200807ddf7518960ce0910cea893558de081c39225ba8",
+          "excerpt": "CH3 LROC Fit Difference 32.31870 32.31832 −0.00038 −69.37400 −69.37391 0.00009",
+          "source_ids": [
+            "ch3-cascioli-2025-lra-orbit-determination"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa",
+          "excerpt": "Geodetic alignment to an LROC NAC stereo DEM (M. R. Henriksen et al. 2017) achieves ∼30 m horizontal accuracy. Pixel-wise validation against the same surface at 3 m resolution confirms negligible vertical bias (median ∆z = +0.28 m) and robust dispersion (NMAD = 2.88 m).",
+          "source_ids": [
+            "ch3-tungathurthi-2026-ohrc-dem"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa",
+          "excerpt": "post-alignment verification revealed that the LOLA alignment failed to constrain horizontal position. The Vikram lander feature, which could be located in the DEM by visual inspection, moved from 5.97 km to 7.78 km from ISRO’s announced coordinates ( Indian Space Research Organisation 2023) after alignment — the procedure made horizontal positioning worse.",
+          "source_ids": [
+            "ch3-tungathurthi-2026-ohrc-dem"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "We find that the lander has been displaced nearly ∼50 cm (−69.373464°S, 32.319811°E) away in the northwest direction from its initial",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+          "excerpt": "The Chandrayaan-3 landing site is located about 600 kilometers from the south pole (69.3741°S, 32.32°E, 532 m elevation).",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-lander-hop",
+        "ch3-first-laser-return",
+        "ch3-ohrc-buffer-slopes",
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-traverse-and-primary-data",
+      "entity_id": "chandrayaan3-validation",
+      "title": "Unresolved traverse and missing primary data",
+      "statement": "Ray et al. report 23 APXS points on a traverse of ~103 m (Iyer et al. give approximately 101 m), but the excerpts give neither APXS point coordinates nor a continuous track, so the traverse cannot be reconstructed here. Kumar et al. describe realized flight traces without supplying the underlying flight time series in the excerpts, and Onodera and Kawamura describe analyzing about 100 natural moonquake candidates without supplying the candidate waveforms here. Iyer et al. state that their Table 2 lists coordinates of commanded in-place turns, with positional accuracy within 1 m; those coordinates are not packaged here.",
+      "keywords": [
+        "traverse",
+        "tracks",
+        "telemetry",
+        "waveforms",
+        "coordinates"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The track geometry, flight time series, and candidate waveforms are unknown from the supplied excerpts."
+      },
+      "limitations": [
+        "Absence from the excerpts does not establish that the data are unavailable elsewhere.",
+        "The reported summaries cannot substitute for the underlying records."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "The blue traces denote the performance bounds predicted by Monte Carlo simulations of the proposed guidance approach, while the black traces represent the realized flight performance, which remains well within the anticipated bounds.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38",
+          "excerpt": "To investigate the origin of about 100 natural moonquake candidates provided by the ILSA team, we analyzed them mainly in the frequency domain.",
+          "source_ids": [
+            "ch3-onodera-2025-ilsa-reanalysis"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The Chandrayaan-3 Pragyaan Rover traversed a path of approximately 101 m on the lunar surface",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The coordinates (latitude and longitude) of the center of the points where rover was commanded with an in-place rotation of 180° is given in Table 2.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The positional accuracy of these points are within 1 m (ref. 1).",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-traverse-sampling",
+        "ch3-powered-descent",
+        "ch3-ilsa-candidate-reanalysis",
+        "ch3-site-registration"
+      ]
+    },
+    {
+      "id": "ch3-isotope-gap",
+      "entity_id": "chandrayaan3-validation",
+      "title": "APXS data cannot test the sulfur implantation alternative",
+      "statement": "Sinha et al. report a mean S abundance of 1200 ± 200 ppm at the landing site, but state that APXS did not perform isotope-level measurements. They therefore could not examine the ³²S implantation alternative with those APXS data.",
+      "keywords": [
+        "sulfur",
+        "APXS",
+        "isotopes",
+        "solar-wind",
+        "origin"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quoted ± 200 ppm concerns elemental abundance and does not constrain isotope composition."
+      },
+      "limitations": [
+        "The lack of isotope-level measurements neither confirms nor excludes ³²S implantation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "However, the APXS experiment aboard the Chandrayaan-3 mission did not perform isotope-level measurements; therefore, this scenario cannot be examined.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "the S content (mean abundance: 1200 ± 200 ppm) in the landing site is higher relative to the highland soils from Apollo 16 (290-900 ppm) and Luna 20 (800 ppm) landing sites.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "A different possibility (Supplementary Discussion 1), which hypothesizes 32S implantation into highland soils, would elevate S abundance while decreasing 34S values61.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ch3-sulfur-abundance",
+        "ch3-libs-elements"
+      ]
+    },
+    {
+      "id": "ch3-touchdown-time-disagreement",
+      "entity_id": "chandrayaan3-validation",
+      "title": "Touchdown time differs between papers",
+      "statement": "Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. and Iyer et al. give 12:34 UTC. ISRO's APXS note gives 18.04 Indian time. The disagreement is recorded without resolution here.",
+      "keywords": [
+        "touchdown",
+        "time",
+        "UTC",
+        "disagreement",
+        "Vikram"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "None of the quoted excerpts gives a timing uncertainty."
+      },
+      "limitations": [
+        "No mission data product with the touchdown time is packaged."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003",
+          "excerpt": "successful touch down at 12:34 UTC",
+          "source_ids": [
+            "ch3-durgaprasad-2025-chaste-temperature"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "THE Chandrayaan-3 Lander landed successfully near to the south pole1,2 of the moon on 23 August 2023 at 12:34 h UTC.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates"
+      ]
+    },
+    {
+      "id": "ch3-traverse-length-disagreement",
+      "entity_id": "chandrayaan3-validation",
+      "title": "Published traverse lengths differ",
+      "statement": "ISRO's August 2024 APXS note gives about 103 meters and Ray et al. give ~103 m for Pragyan's traverse, whereas Iyer et al. (2025) give approximately 101 m and base their path plot on the mobility commands uploaded to the rover. The two figures are recorded without resolution here.",
+      "keywords": [
+        "traverse",
+        "distance",
+        "conflict",
+        "Pragyan"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "None of the excerpts states an uncertainty for either path length."
+      },
+      "limitations": [
+        "The excerpts do not explain why the two figures differ."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Pragyan rover deployed on lunar surface explored the near-by area by traversing about 103 meters over the next ten days.",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "The Chandrayaan-3 Pragyaan Rover traversed a path of approximately 101 m on the lunar surface",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3",
+          "excerpt": "This plot was based on the mobility commands uploaded to the rover through lander.",
+          "source_ids": [
+            "ch3-iyer-2025-rover-path"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-traverse-sampling",
+        "ch3-traverse-and-primary-data"
+      ]
+    },
+    {
+      "id": "ch3-apxs-oxide-means",
+      "entity_id": "chandrayaan3-rover",
+      "title": "APXS mean oxide abundances",
+      "statement": "Ray et al. tabulate mean abundances from the APXS site data (wt%): SiO2 43.3 ± 2.03, TiO2 0.282 ± 0.056, Al2O3 26.1 ± 1.41, FeO 6.3 ± 0.32, MnO 0.095 ± 0.013, MgO 8.1 ± 0.59, CaO 14.8 ± 0.78, Na2O 0.264 ± 0.056, K2O 0.046 ± 0.007 and Cr2O3 0.123 ± 0.029. The same table gives feldspathic highland terrane means of SiO2 44.24, Al2O3 29.6, FeO 3.82, MgO 4.33 and CaO 16.8 wt%.",
+      "keywords": [
+        "APXS",
+        "oxides",
+        "abundance",
+        "highland"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts do not define what the ± values represent."
+      },
+      "limitations": [
+        "The highland terrane column is taken from a cited reference, not measured by Chandrayaan-3."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "SiO2 wt% 43.3 2.03 44.24 0.2 TiO2 wt% 0.282 0.056 0.184 0.02 Al2O3 wt% 26.1 1.41 29.6 0.6 FeO wt% 6.3 0.32 3.82 0.18 MnO wt% 0.095 0.013 0.061 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "MgO wt% 8.1 0.59 4.33 0.57 CaO wt% 14.8 0.78 16.8 0.3 Na2O wt% 0.264 0.056 0.343 0.01 K2O wt% 0.046 0.007 0.028 0.004 Cr2O3 wt% 0.123 0.029 0.080 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "typical composition of the surface of the feldspathic highland terrane given by ref. no.10.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-highland-composition"
+      ]
+    }
+  ]
+}

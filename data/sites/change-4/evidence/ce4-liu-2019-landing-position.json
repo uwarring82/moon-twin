@@ -1,0 +1,64 @@
+{
+  "source_id": "ce4-liu-2019-landing-position",
+  "citation": "Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229.",
+  "doi": "10.1038/s41467-019-12278-3",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML",
+  "publisher": "Nature Communications (Springer Nature)",
+  "product": "Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside",
+  "evidence_class": "peer-reviewed",
+  "retrieved_at_utc": "2026-12-16T18:17:28Z",
+  "retrieved_sha256": "7ed6275fef1fffa27110bb1f4f66a4b3c545818b6dbad025faeb1ac6aab6ee86",
+  "retrieved_bytes": 86185,
+  "rights_note": "CC BY 4.0",
+  "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+  "catalogue": {
+    "category": "position",
+    "evidence": "analysis",
+    "coverage_and_use": "Descent trajectory and lander position from landing, navigation and Chang'E-2 data",
+    "limitation": "Position is tied to the Chang'E-2 frame and differs by 415 m from the LROC value"
+  },
+  "excerpts": [
+    {
+      "id": "position",
+      "topic": "landing position",
+      "locator": "Abstract",
+      "quote": "We confirmed that the precise location of the landing site is 177.5991°E, 45.4446°S with an elevation of −5935 m.",
+      "supports": "Liu et al. place the lander at 45.4446 S, 177.5991 E, -5935 m."
+    },
+    {
+      "id": "lroc-deviation",
+      "topic": "position disagreement",
+      "locator": "Results, landing site information (comparison with LRO terrain data)",
+      "quote": "our results show a 226 m deviation along the latitude direction and a 348 m deviation along the longitude direction. The total positional deviation is 415 m, which reflects the deviation of the two sets of terrain data on the lunar farside",
+      "supports": "Their position differs from the LROC value by 415 m, attributed to the two terrain data sets."
+    },
+    {
+      "id": "rms-error",
+      "topic": "position uncertainty",
+      "locator": "Discussion",
+      "quote": "The horizontal and the vertical RMS errors of the landing site are 0.7 m (1δ) and 1.0 m (1δ) respectively (see the Methods section for details).",
+      "supports": "Stated position errors are 0.7 m horizontal and 1.0 m vertical (1 sigma), relative to the reference used."
+    },
+    {
+      "id": "frame-offset",
+      "topic": "position disagreement",
+      "locator": "Methods, data (comparison of CE2TMap2015 and LRO terrain data)",
+      "quote": "Compared to the LRO terrain data, the average global positional deviation of CE2TMap2015 is 354 m with a standard deviation of 228 m (1δ)20,21,30, which mainly results from large deviation of two sets of terrain data on the farside.",
+      "supports": "The Chang'E-2 map has an average 354 m global offset from LRO terrain data."
+    },
+    {
+      "id": "descent-hover",
+      "topic": "descent",
+      "locator": "Results, descent trajectory",
+      "quote": "At an altitude of 99 m above the lunar surface (B in Fig. 1), CE-4 hovered for ~13 s. Then, the trajectory moved 12 m to the southwest and crossed the crater with a diameter of 25 m. The altitude above the lunar surface decreased to 30 m, and the velocity changed to ~1.5 m/s.",
+      "supports": "The final descent included a hover at 99 m and a 12 m divert, slowing to about 1.5 m/s at 30 m."
+    },
+    {
+      "id": "local-setting",
+      "topic": "terrain",
+      "locator": "Results, Fig. 5 discussion",
+      "quote": "The images of the LCAM and Yutu-2 panoramic camera (PCAM) (Fig. 5) show that CE-4 landed on a gentle slope of a degraded crater, only 8.35 m from the rim of a 25 m crater to the north and was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.",
+      "supports": "The lander sits on a degraded crater slope 8.35 m from a 25 m crater rim."
+    }
+  ]
+}
