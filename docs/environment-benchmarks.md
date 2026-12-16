@@ -44,6 +44,10 @@ No site has an environment accuracy claim.
 
 Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 to 8.5 K colder than the Apollo 15 and 17 sensors and its gradient is too steep: [table and caveats](../benchmarks/results/2026-12-16-env-heatflow.md). The ChaSTE comparison (B104, held out when run, development since) [failed](../benchmarks/results/2026-12-16-env-chaste-score.md): 106 K RMS, column too cold at every sensor, with a surface temperature that direct sunlight on the stated slope cannot supply.
 
+## B106 orbit reader, 16 December 2026
+
+[`crater-dose.mjs`](../benchmarks/environment/crater-dose.mjs) reads the RadLab CSV and computes the four metrics over the intervals in the case file; [`check_crater.mjs`](../tools/check_crater.mjs) tests it on synthetic rows. First draft by the WebUI build helper (job `c1fb7a6a51e14133881233dcff49c26e`), reviewed and run by the session. A live fetch over 3 to 6 January 2019 worked. The 2021 values have not been fetched; they stay unread until a radiation model and the case's role are declared. Run once with `node benchmarks/environment/crater-dose.mjs --fetch --save <file>`.
+
 ## Open questions
 
 - Scale height H: 0.06 m in the parameter table of the preprint, 0.068 m as its fitted mean, 0.07 m in the authors' `heat1d` code.
