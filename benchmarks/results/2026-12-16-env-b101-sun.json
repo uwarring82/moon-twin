@@ -1,0 +1,193 @@
+{
+  "azimuth": "not comparable",
+  "azimuthDefinition": "The .fmt says zero when aligned with the solar vector, counter-clockwise looking down; it does not establish a north reference.",
+  "distributionConvention": "azimuth sums and differences wrapped to [-180,180); circular spans unwrapped about first sample; constant means span <= 0.01 deg with at least two samples, null means insufficient data",
+  "products": {
+    "202308010450_rdr.zip": {
+      "zenith": {
+        "count": 28747,
+        "mean_deg": 0.0017396837515673805,
+        "rms_deg": 0.0017396930609847603,
+        "maxAbsolute_deg": 0.0017559228934516113,
+        "min_deg": 0.0017218034268253746,
+        "max_deg": 0.0017559228934516113,
+        "span_deg": 0.00003411946662623677,
+        "bins10deg": {
+          "0": 28747
+        },
+        "constant": true
+      },
+      "compassMinusCsunazi": {
+        "count": 28747,
+        "mean_deg": 111.1018628602767,
+        "rms_deg": 111.6589878058023,
+        "maxAbsolute_deg": 138.9826217540533,
+        "min_deg": 92.3870890771127,
+        "max_deg": 138.9826217540533,
+        "span_deg": 46.59553267694059,
+        "bins10deg": {
+          "90": 7125,
+          "100": 6666,
+          "110": 8529,
+          "120": 4612,
+          "130": 1815
+        },
+        "constant": false
+      },
+      "compassPlusCsunazi": {
+        "count": 28747,
+        "mean_deg": 74.63778530574905,
+        "rms_deg": 75.46807849533907,
+        "maxAbsolute_deg": 92.14134423993119,
+        "min_deg": 43.70484035746563,
+        "max_deg": 92.14134423993119,
+        "span_deg": 48.43650388246556,
+        "bins10deg": {
+          "40": 523,
+          "50": 2781,
+          "60": 6520,
+          "70": 8080,
+          "80": 10023,
+          "90": 820
+        },
+        "constant": false
+      }
+    },
+    "202308141930_rdr.zip": {
+      "zenith": {
+        "count": 28148,
+        "mean_deg": -0.0004715360823773108,
+        "rms_deg": 0.0005157487967159477,
+        "maxAbsolute_deg": 0.0008698931352455475,
+        "min_deg": -0.0008698931352455475,
+        "max_deg": -0.00008338329772072939,
+        "span_deg": 0.0007865098375248181,
+        "bins10deg": {
+          "-10": 28148
+        },
+        "constant": true
+      },
+      "compassMinusCsunazi": {
+        "count": 28148,
+        "mean_deg": -24.314407831673066,
+        "rms_deg": 54.369209760589776,
+        "maxAbsolute_deg": 122.17599186656741,
+        "min_deg": -122.17599186656741,
+        "max_deg": 67.51711015593855,
+        "span_deg": 189.69310202250597,
+        "bins10deg": {
+          "0": 1656,
+          "10": 1391,
+          "20": 1263,
+          "30": 1716,
+          "40": 1560,
+          "50": 1603,
+          "60": 312,
+          "-10": 1781,
+          "-20": 2169,
+          "-30": 1737,
+          "-40": 1861,
+          "-50": 1960,
+          "-60": 1366,
+          "-70": 1283,
+          "-80": 1549,
+          "-90": 2570,
+          "-100": 929,
+          "-110": 577,
+          "-120": 807,
+          "-130": 58
+        },
+        "constant": false
+      },
+      "compassPlusCsunazi": {
+        "count": 28148,
+        "mean_deg": 148.37722025984363,
+        "rms_deg": 135.66246961292907,
+        "maxAbsolute_deg": 179.98646493379442,
+        "min_deg": 57.40808073474261,
+        "max_deg": 248.15576839285427,
+        "span_deg": 190.74768765811166,
+        "bins10deg": {
+          "50": 101,
+          "60": 947,
+          "70": 2423,
+          "80": 1010,
+          "90": 1376,
+          "100": 1540,
+          "110": 1496,
+          "120": 1687,
+          "130": 1963,
+          "140": 1799,
+          "150": 1773,
+          "160": 2008,
+          "170": 1628,
+          "-180": 1314,
+          "-170": 1409,
+          "-160": 2089,
+          "-150": 1810,
+          "-140": 867,
+          "-130": 640,
+          "-120": 268
+        },
+        "constant": false
+      }
+    },
+    "202308280820_rdr.zip": {
+      "zenith": {
+        "count": 141,
+        "mean_deg": -0.0006643143334578861,
+        "rms_deg": 0.0006643270093400519,
+        "maxAbsolute_deg": 0.0006741488205292967,
+        "min_deg": -0.0006741488205292967,
+        "max_deg": -0.0006548772156804716,
+        "span_deg": 0.000019271604848825064,
+        "bins10deg": {
+          "-10": 141
+        },
+        "constant": true
+      },
+      "compassMinusCsunazi": {
+        "count": 141,
+        "mean_deg": 4.095117334075212,
+        "rms_deg": 17.529037400761393,
+        "maxAbsolute_deg": 44.39180659890121,
+        "min_deg": -44.39180659890121,
+        "max_deg": 41.197573007163555,
+        "span_deg": 85.58937960606477,
+        "bins10deg": {
+          "0": 55,
+          "10": 24,
+          "20": 15,
+          "30": 6,
+          "40": 1,
+          "-10": 18,
+          "-20": 13,
+          "-50": 6,
+          "-40": 3
+        },
+        "constant": false
+      },
+      "compassPlusCsunazi": {
+        "count": 141,
+        "mean_deg": 164.94414371705398,
+        "rms_deg": 160.71710530015162,
+        "maxAbsolute_deg": 178.52548474513856,
+        "min_deg": 127.66983300716356,
+        "max_deg": 213.1808057769581,
+        "span_deg": 85.51097276979453,
+        "bins10deg": {
+          "120": 1,
+          "130": 8,
+          "140": 13,
+          "150": 31,
+          "160": 49,
+          "170": 17,
+          "-180": 13,
+          "-160": 6,
+          "-150": 3
+        },
+        "constant": false
+      }
+    }
+  }
+}
