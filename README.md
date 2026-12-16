@@ -73,6 +73,8 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | Source observations and reproducible evidence | [Stream catalogue](data/environment/streams.json) · [Normalized historical replay](data/environment/replay-artemis.json) · [FAIR source index](data/metadata/sources.json) |
 | Model comparisons and simulation error budget | [Lunar Model Observatory](benchmarks/README.md) · [Combined-source comparison](benchmarks/results/2026-12-12-combined.md) · [Original baseline](benchmarks/results/2026-12-12-baseline.md) |
 
+[Human Vision Model](https://github.com/uwarring82/human-vision-model) is a separate research prototype for pupil size under steady light. It has been proposed for studying what a visitor can see at the edge of Eagle's shadow ([issue #54](https://github.com/uwarring82/moon-twin/issues/54)). Moon Twin does not use it.
+
 ## Use the data
 
 The first [knowledge-access slice](knowledge/index.html) makes 21 Apollo 11
