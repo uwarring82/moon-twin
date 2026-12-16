@@ -1,44 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lunar landing sites</title>
-<style>
-body { max-width: 90rem; margin: auto; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; color: #202530; background: #fafafa; }
-canvas { width: 100%; height: auto; background: #30343b; }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #bbb; }
-a { color: #164b88; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four lunar landing sites · Moon Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .reading-intro { padding-bottom:0 }
+    .site-map { max-width:900px; margin:2rem auto; background:#30343b; color:white }
+    .site-map canvas { display:block; width:100%; height:auto }
+    .site-table small { display:block; font-weight:400; color:var(--muted) }
+    .site-table caption { text-align:left; margin-bottom:1rem }
+    @media (max-width:760px) {
+      .site-table, .site-table tbody, .site-table tr { display:block }
+      .site-table caption { display:block; width:100% }
+      .site-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      .site-table tr { margin-bottom:1.4rem }
+      .table-scroll .site-table tbody th { display:block; width:100%; background:#eae8df }
+      .site-table td { display:block }
+      .site-table td::before { content:attr(data-label); margin-right:.6rem; color:var(--muted) }
+    }
+  </style>
 </head>
 <body>
-<h1>Lunar landing sites</h1>
-<p>Positions follow the linked sources. No accuracy beyond those sources is claimed.
-T1 describes minimum site contents, not an accuracy grade. The ids and this list are a draft.</p>
-<figure>
-<canvas id="sites-map" width="1440" height="720" role="img" aria-label="Shaded lunar map with landing site markers; positions are also listed in the table below.">The site positions are listed below.</canvas>
-<figcaption id="map-status" aria-live="polite">Map requires JavaScript and the local LOLA terrain file. Longitude 0° is at the left edge, 360° at the right; north is up.</figcaption>
-</figure>
-<p>Relief uses LOLA <code>ldem_4.img</code>, 1440 × 720, at 0.5 m per count.
-Shading is illustrative, with exaggerated slopes; it is not actual sunlight.
-Luna 17 has only regional terrain (about 59 m source sampling); its rover is not resolved.
-The Vikram DTM predates landing and has gaps beyond about 680 m, so its grid is a square reaching 660 m east, west, north and south of the lander. Source frames are not stated for Chang'e 4 and Chandrayaan-3.</p>
-<div class="table-wrap">
-<table>
-<caption>Landing positions, degrees; negative east longitude denotes west longitude.</caption>
-<thead><tr><th scope="col">Site</th><th scope="col">Country</th><th scope="col">Year</th><th scope="col">Latitude</th><th scope="col">East longitude</th><th scope="col">Tier</th><th scope="col">Plan</th><th scope="col">Source</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="../surface.html?site=apollo11">Apollo 11 / Eagle</a></th><td>USA</td><td>1969</td><td>0.674161450181</td><td>23.473156214813</td><td>T1 and higher</td><td><a href="../data/sites/apollo11/site.json">Plan</a></td><td><a href="../data/sites/apollo11/site.json">Position source</a></td></tr>
-<tr><th scope="row"><a href="../surface.html?site=change-4">Chang&#x27;e 4 / Yutu-2, Von Karman</a></th><td>China</td><td>2019</td><td>-45.4561</td><td>177.5885</td><td>T1</td><td><a href="../data/sites/change-4/site.json">Plan</a></td><td><a href="https://lroc.im-ldi.com/images/1100">Position source</a></td></tr>
-<tr><th scope="row"><a href="../surface.html?site=chandrayaan-3">Chandrayaan-3 / Vikram</a></th><td>India</td><td>2023</td><td>-69.3741</td><td>32.32</td><td>T1</td><td><a href="../data/sites/chandrayaan-3/site.json">Plan</a></td><td><a href="https://lroc.im-ldi.com/images/1314">Position source</a></td></tr>
-<tr><th scope="row"><a href="../surface.html?site=luna-17">Luna 17 / Lunokhod 1, Mare Imbrium</a></th><td>USSR</td><td>1970</td><td>38.23764</td><td>-35.00163</td><td>T1</td><td><a href="../data/sites/luna-17/site.json">Plan</a></td><td><a href="https://lroc.im-ldi.com/images/938">Position source</a></td></tr>
-</tbody>
-</table>
-</div>
-<p>Apollo 11 coordinates and plan are inherited from the repository; its source link leads to that plan's provenance. The three new sites use the LROC position pages linked above. No traverse is reconstructed.</p>
-<p>How a site is added: <a href="site-playbook.md">playbook</a> and <a href="site-candidates.md">site table</a>. <a href="../index.html">Back to Moon Twin</a>.</p>
-<script type="module" src="../explorer/sites-map.mjs"></script>
+  <a class="skip" href="#main">Skip to landing sites</a>
+  <header class="mast">
+    <a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <nav aria-label="Main"><a href="../index.html#landing-sites">Surface explorer</a><a href="#map">Map</a><a href="model-guide.html">Science</a></nav>
+  </header>
+  <main id="main" class="reading-page">
+    <div class="reading-intro">
+      <p class="kicker">Surface explorer</p>
+      <h1>Lunar landing sites</h1>
+      <p class="lede">Choose a mission to open its terrain in daylight. Use the Sites menu in the explorer to move between missions.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="site-table">
+        <caption>Landing positions in degrees. Negative east longitude means west. Each plan links to its source data in JSON.</caption>
+        <thead><tr><th scope="col">Open in 3D</th><th scope="col">Exploration</th><th scope="col">Latitude</th><th scope="col">East longitude</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="../surface.html?site=apollo11&amp;mode=replay&amp;time=1969-07-21T18:00:00Z">Apollo 11 / Eagle ↗</a><small>USA · 1969 · T1 and higher</small></th>
+            <td data-label="Exploration">Walk or fly at Tranquility Base. Inspect reconstructed hardware and mission records.</td>
+            <td data-label="Latitude">0.674161450181</td><td data-label="East longitude">23.473156214813</td>
+            <td data-label="Evidence"><a href="../data/sites/apollo11/site.json">Plan and position source</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="../surface.html?site=change-4">Chang’e 4 / Yutu-2 ↗</a><small>China · 2019 · T1</small></th>
+            <td data-label="Exploration">Walk or fly in Von Kármán crater on the far side. The survey followed the landing.</td>
+            <td data-label="Latitude">-45.4561</td><td data-label="East longitude">177.5885</td>
+            <td data-label="Evidence"><a href="../data/sites/change-4/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1100">Position source</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="../surface.html?site=chandrayaan-3">Chandrayaan-3 / Vikram ↗</a><small>India · 2023 · T1</small></th>
+            <td data-label="Exploration">Walk or fly near Vikram’s landing position. The survey predates the landing.</td>
+            <td data-label="Latitude">-69.3741</td><td data-label="East longitude">32.32</td>
+            <td data-label="Evidence"><a href="../data/sites/chandrayaan-3/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1314">Position source</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="../surface.html?site=luna-17">Luna 17 / Lunokhod 1 ↗</a><small>USSR · 1970 · T1</small></th>
+            <td data-label="Exploration">Fly over Mare Imbrium. Regional terrain with roughly 59 m source sampling leaves the rover and tracks unresolved.</td>
+            <td data-label="Latitude">38.23764</td><td data-label="East longitude">-35.00163</td>
+            <td data-label="Evidence"><a href="../data/sites/luna-17/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/938">Position source</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="site-map" id="map">
+      <canvas id="sites-map" width="1440" height="720" role="img" aria-label="Shaded lunar map with landing markers. The table above lists the positions.">The site positions are listed above.</canvas>
+      <figcaption id="map-status" aria-live="polite">The map requires JavaScript and the local LOLA terrain file. Longitude increases eastward from 0° at the left edge. North is up.</figcaption>
+    </figure>
+    <section class="chapter">
+      <h2>Reading the terrain</h2>
+      <p>T1 describes the minimum content for a site. It gives no accuracy rating. At the three sites beyond Apollo 11, cyan markers indicate the cited lander positions. These views do not reconstruct hardware or rover traverses. Absolute registration remains unvalidated.</p>
+      <p>The position sources for Chang’e 4 and Chandrayaan-3 do not specify a reference frame. Near Vikram, gaps in the elevation data begin about 680 m away. The displayed square extends 660 m east, west, north and south to avoid those gaps.</p>
+      <p>The map uses the 1,440 × 720 LOLA <code>ldem_4.img</code> grid at 0.5 m per count. Illustrative shading exaggerates slopes. <a href="assumptions.html#site-explorer">Survey and viewing assumptions</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/site-playbook.md">How a site is added</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/site-candidates.md">Source review</a></p>
+    </section>
+  </main>
+  <script type="module" src="../explorer/sites-map.mjs"></script>
 </body>
 </html>

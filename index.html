@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Explore the Moon through measured landscapes, reconstructed history, physical models and dated observations. Start at Apollo 11 and follow each layer back to its evidence.">
+  <meta name="description" content="Explore measured lunar terrain at Apollo 11, Chang’e 4, Chandrayaan-3 and Luna 17. Change the observing time and trace each landscape back to its sources.">
   <title>Moon Twin · The Moon, layer by layer</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
@@ -15,22 +15,51 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <a class="brand" href="./" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
-    <nav aria-label="Main"><a href="#concept">The idea</a><a href="docs/model-guide.html">Scientific guide</a><a href="docs/apollo11.html">Apollo 11</a><a href="#tours">Tours</a></nav>
+    <nav aria-label="Main"><a href="#landing-sites">Landing sites</a><a href="#concept">The idea</a><a href="docs/model-guide.html">Science</a><a href="#tours">Tours</a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="heading">
       <div class="intro">
-        <p class="location">A scientific prototype · Start at Apollo 11</p>
+        <p class="location">A scientific prototype</p>
         <h1 id="heading">The Moon, <br>layer by layer.</h1>
-        <p class="lede">Walk across a measured landscape. Change the observing time. Follow the scene back to the observations, physical models and assumptions that make it possible.</p>
-        <a class="launch" href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore Tranquility Base <span aria-hidden="true">↗</span></a>
+        <p class="lede">Fly over measured terrain or walk at ground level. Change the observing time and trace the view back to the observations and models behind it.</p>
+        <a class="launch" href="#landing-sites">Explore four landing sites <span aria-hidden="true">↓</span></a>
+        <p class="hint">WebGL 2 · Keyboard, mouse or touch</p>
+        <a class="text-link" href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore Tranquility Base →</a>
         <p class="entry-epoch">21 July 1969, 18:00 UTC · After Eagle’s ascent</p>
-        <p class="hint">WebGL 2 · Keyboard, mouse or touch · <a href="docs/apollo11-site.html">2D site plan</a></p>
-        <a class="text-link" href="docs/apollo11.html">Read the site guide before entering →</a>
+        <p class="hint"><a href="docs/apollo11.html">Apollo 11 guide</a> · <a href="docs/apollo11-site.html">2D site plan</a></p>
       </div>
       <figure class="frame"><img src="tours/tranquility-base.webp" alt="Sunlight catches the gold foil on Eagle’s reconstructed descent stage. Its four landing pads rest on grey lunar soil." fetchpriority="high">
         <figcaption><span>Tranquility Base · Reconstructed descent stage, later terrain survey</span><span>0.67416° N &nbsp; 23.47314° E</span></figcaption>
       </figure>
+    </section>
+    <section id="landing-sites" class="section" aria-labelledby="landing-heading">
+      <div class="landing-heading">
+        <h2 id="landing-heading">Surface explorer</h2>
+        <a href="docs/sites.html">Map, coordinates and sources →</a>
+      </div>
+      <ul class="landing-list" aria-label="Open in the surface explorer">
+        <li><a href="surface.html?site=apollo11&amp;mode=replay&amp;time=1969-07-21T18:00:00Z">
+          <span class="kicker">USA · 1969</span>
+          <strong>Apollo 11 <span aria-hidden="true">→</span></strong>
+          <span>Walk or fly around Eagle’s reconstructed descent stage at Tranquility Base.</span>
+        </a></li>
+        <li><a href="surface.html?site=change-4">
+          <span class="kicker">China · 2019</span>
+          <strong>Chang’e 4 <span aria-hidden="true">→</span></strong>
+          <span>Walk or fly to the landing marker in Von Kármán crater on the far side.</span>
+        </a></li>
+        <li><a href="surface.html?site=chandrayaan-3">
+          <span class="kicker">India · 2023</span>
+          <strong>Chandrayaan-3 <span aria-hidden="true">→</span></strong>
+          <span>Walk or fly around Vikram’s marker on terrain surveyed before landing.</span>
+        </a></li>
+        <li><a href="surface.html?site=luna-17">
+          <span class="kicker">USSR · 1970</span>
+          <strong>Luna 17 <span aria-hidden="true">→</span></strong>
+          <span>Fly over the landing marker in Mare Imbrium. Only regional terrain is available.</span>
+        </a></li>
+      </ul>
     </section>
     <section id="concept" class="section" aria-labelledby="concept-heading">
       <div class="section-heading">
@@ -50,11 +79,11 @@
       </div>
     </section>
     <section class="section science" id="apollo" aria-labelledby="apollo-heading">
-      <div><p class="kicker">Our starting world</p><h2 id="apollo-heading">One site.<br>Many layers.</h2></div>
+      <div><p class="kicker">Our first reconstruction</p><h2 id="apollo-heading">Apollo 11<br>in detail</h2></div>
       <div class="section-copy"><p>Tranquility Base brings terrain, hardware, history and sky into a place you can inspect. It is the first detailed scene in a wider Moon model, and a useful reference site for future comparisons with mission photographs and measurements.</p><p>The starting view is just after Eagle’s ascent, when its descent stage remained on the Moon. The landscape uses later surveys; fine rocks and material appearance include illustrative detail. The landed interval includes the complete NASA lunar-module model. Explore the reconstructed <a href="docs/apollo11-equipment.html">TV camera, reflector, seismometer and flag history</a>, then use the <a href="docs/apollo11-site.html">source-linked site plan</a> for mapped equipment, astronaut routes and photograph stations. The <a href="docs/visual-fidelity.html">surface and artifact comparison</a> shows the latest refinements and their evidence.</p><a class="text-link" href="docs/apollo11.html">Explore the Apollo 11 guide →</a></div>
     </section>
     <section class="section" id="modes" aria-labelledby="mode-heading">
-      <p class="kicker">Choose your question</p><h2 id="mode-heading">Three ways to enter</h2>
+      <p class="kicker">Tranquility Base</p><h2 id="mode-heading">Three ways to enter</h2>
       <p class="summary">The mode tells you how the scene clock, measurements and your own actions relate to each other.</p>
       <div class="mode-grid">
         <article><h3>Historical replay</h3><p>Inspect a selected date and the supported historical state. Archived observations appear only within their actual coverage; the 1969 scene has no matching feed.</p><a href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Visit after Eagle’s ascent →</a></article>

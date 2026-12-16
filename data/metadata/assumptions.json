@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "9cdef9f339feef7a8ddbb0b4e9e476e816feaf0777725830727c2d8f81c7b4fa"
+      "sha256": "10df9af3c277928f0f2cffd3f17da695843f596f86f4c77e1475c98290e802ec"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -633,7 +633,7 @@
         {
           "title": "Additional explorer sites · display and local sky choices",
           "paragraphs": [
-            "Inputs and scope: site.json registration latitude/east longitude (degrees): Chang'e 4 −45.4561, 177.5885; Chandrayaan-3 −69.3741, 32.32; Luna 17 38.23764, −35.00163. Sources: LROC Chang'e 4 position and mission context, LROC Vikram position and landing, LROC Luna 17 position and mission. The shared ephemeris rotates into each site's east/up/south frame using these anchors and the existing 1,737.4 km reference sphere, not the DTM absolute altitude. Apollo retains exactly 23.47314° E, 0.67416° N. No site-specific environment accuracy is claimed; thermal calculations are unchanged and are not exposed in the additional-site views. Chosen defaults: 2019-01-03 12:00 UTC, 2023-08-24 12:00 UTC and 1970-11-18 12:00 UTC respectively, on or shortly after landing, during the first mission daylight. These are viewing epochs, not reconstructed observation times. The regression requires the solar centre above the reference horizon; terrain obstruction is excluded. Start cameras are 180 m east and 180 m south, 100 m above local ground for the two NAC sites; 900 m east and south, 620 m above ground for Luna 17, looking at the anchor. All start in Fly; Luna 17 permits Fly only. Optional Walk is 1.65 m above ground. Evidence constrains the positions and mission dates, not these chosen cameras. Verification and implementation: choices, frame, daylight, frame and exact Apollo-default checks. Open: independent frame/terrain registration and horizon comparison remain unresolved."
+            "Inputs and scope: site.json registration latitude/east longitude (degrees): Chang'e 4 −45.4561, 177.5885; Chandrayaan-3 −69.3741, 32.32; Luna 17 38.23764, −35.00163. Sources: LROC Chang'e 4 position and mission context, LROC Vikram position and landing, LROC Luna 17 position and mission. The shared ephemeris rotates into each site's east/up/south frame using these anchors and the existing 1,737.4 km reference sphere, not the DTM absolute altitude. Apollo retains exactly 23.47314° E, 0.67416° N. No site-specific environment accuracy is claimed; thermal calculations are unchanged and are not exposed in the additional-site views. Chosen defaults: 2019-01-03 12:00 UTC, 2023-08-24 12:00 UTC and 1970-11-18 12:00 UTC respectively, on or shortly after landing, during the first mission daylight. These are viewing epochs, not reconstructed observation times. The regression requires the solar centre above the reference horizon; terrain obstruction is excluded. Start cameras are 180 m east and 180 m south, 100 m above local ground for the two NAC sites; 900 m east and south, 620 m above ground for Luna 17, looking at the anchor. All start in Fly; Luna 17 permits Fly only. Optional Walk is 1.65 m above ground. Entering Walk levels the camera at 0° pitch in the local frame and preserves its heading. The sky controls disable aiming at a body when its centre is below 0° geometric elevation. This interface uses the reference horizon and does not predict terrain obstruction. See the view controls, sky controls and desktop and phone checks. Evidence constrains the positions and mission dates, not these chosen cameras. Verification and implementation: choices, frame, daylight, frame and exact Apollo-default checks. Open: independent frame/terrain registration and horizon comparison remain unresolved."
           ],
           "parameters": [],
           "links": [
@@ -648,6 +648,21 @@
             {
               "href": "https://lroc.im-ldi.com/images/938",
               "label": "LROC Luna 17 position and mission"
+            },
+            {
+              "href": "../explorer/site-scene.js",
+              "label": "view controls",
+              "path": "explorer/site-scene.js"
+            },
+            {
+              "href": "../explorer/site-explorer.js",
+              "label": "sky controls",
+              "path": "explorer/site-explorer.js"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "desktop and phone checks",
+              "path": "tools/smoke_browser.mjs"
             },
             {
               "href": "../explorer/site-selection.mjs",
@@ -672,6 +687,9 @@
             "url-fc7064e9abfe9d78747e"
           ],
           "repository_links": [
+            "explorer/site-scene.js",
+            "explorer/site-explorer.js",
+            "tools/smoke_browser.mjs",
             "explorer/site-selection.mjs",
             "explorer/ephemeris.mjs",
             "tools/check_site_frames.mjs"
@@ -881,6 +899,21 @@
         {
           "href": "https://lroc.im-ldi.com/images/938",
           "label": "LROC Luna 17 position and mission"
+        },
+        {
+          "href": "../explorer/site-scene.js",
+          "label": "view controls",
+          "path": "explorer/site-scene.js"
+        },
+        {
+          "href": "../explorer/site-explorer.js",
+          "label": "sky controls",
+          "path": "explorer/site-explorer.js"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "desktop and phone checks",
+          "path": "tools/smoke_browser.mjs"
         },
         {
           "href": "../explorer/site-selection.mjs",

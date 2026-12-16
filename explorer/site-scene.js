@@ -116,7 +116,13 @@ export async function makeSiteScene(canvas,id,site,settings) {
     start,
     displayComparisonSupported: displayComparisonSupported(renderer),
     setDisplayScale(value) { displayScale=value; canvas.dataset.displayScale=value; dirty=true; },
-    travel(value) { mode=settings.walk && value==='walk'?'walk':'fly'; height=mode==='walk'?1.65:settings.height; position(); },
+    travel(value) {
+      mode=settings.walk && value==='walk'?'walk':'fly';
+      height=mode==='walk'?1.65:settings.height;
+      position();
+      // Keep the heading but lift the gaze from the flyover to the local horizon.
+      if(mode==='walk') { pitch=0; orient(); }
+    },
     visit(point) {
       if(!point) return;
       camera.position.set(point.east_m+settings.distance,0,-point.north_m+settings.distance); position();

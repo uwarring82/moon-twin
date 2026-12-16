@@ -12,10 +12,21 @@
 <body data-scene-state="pending">
   <a class="skip-link" href="#evidence-summary">Skip to evidence and reading routes</a>
   <header class="masthead">
-    <a class="brand" href="index.html"><i class="moon-mark" aria-hidden="true"></i>Moon Twin</a>
+    <a class="brand" href="index.html" aria-label="Moon Twin home"><i class="moon-mark" aria-hidden="true"></i><span>Moon Twin</span></a>
     <span class="product">Surface explorer</span>
+    <details id="site-switch" name="explorer-menu">
+      <summary aria-label="Landing sites"><span>Landing </span>Sites</summary>
+      <nav aria-label="Landing sites">
+        <p>Choose a landing site</p>
+        <a href="surface.html?site=apollo11&amp;mode=replay&amp;time=1969-07-21T18:00:00Z"><strong>Apollo 11</strong><small>Tranquility Base · Walk or fly</small></a>
+        <a href="surface.html?site=change-4"><strong>Chang’e 4</strong><small>Von Kármán crater · Walk or fly</small></a>
+        <a href="surface.html?site=chandrayaan-3"><strong>Chandrayaan-3</strong><small>Vikram landing area · Walk or fly</small></a>
+        <a href="surface.html?site=luna-17"><strong>Luna 17</strong><small>Mare Imbrium · Regional flight only</small></a>
+        <a href="docs/sites.html">Compare the map and sources →</a>
+      </nav>
+    </details>
     <button class="guide-button" id="sky-open" disabled>Sky &amp; time</button>
-    <details id="originals" class="scene-evidence originals">
+    <details name="explorer-menu" id="originals" class="scene-evidence originals">
       <summary><span class="originals-long">Original p</span><span class="originals-short">P</span>hotos</summary>
       <div class="evidence-sheet">
         <h2>Originals from the moonwalk</h2>
@@ -46,7 +57,7 @@
         <ul id="originals-documents" class="originals-documents"></ul>
       </div>
     </details>
-    <details id="scene-evidence" class="scene-evidence">
+    <details name="explorer-menu" id="scene-evidence" class="scene-evidence">
       <summary id="evidence-summary">Evidence<span class="originals-long"> &amp; access</span></summary>
       <div class="evidence-sheet">
         <h2>What supports the scene</h2>
@@ -230,6 +241,7 @@
         </div>
         <section id="scene-fallback" class="scene-fallback" aria-labelledby="fallback-title">
           <div class="fallback-copy">
+            <noscript><p>The 3D explorer needs JavaScript. <a href="docs/sites.html">View all four landing sites and their sources</a>. The static reference on this page covers Apollo 11. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
             <p class="eyebrow">Apollo 11 · reading and evidence</p>
             <h1 id="fallback-title">Explore Tranquility Base without the 3D view</h1>
             <p id="status" role="status">The site plan, historical summaries and sources below let you inspect the reconstruction without entering the scene.</p>
@@ -246,7 +258,6 @@
               <a href="docs/terrain.png"><img src="docs/terrain.png" width="1705" height="720" alt="Static terrain reference: a global LOLA height map locates Apollo 11, and a 512 metre LROC patch shows heights relative to Eagle, marked at the centre. North is up and east is right."></a>
               <figcaption>Modern terrain reference, independent of the selected scene time. Colors represent height. <a href="docs/model-guide.html#terrain">Sampling, sources and limitations</a> · <a href="data/terrain/grids.json">Grid metadata</a>.</figcaption>
             </figure>
-            <noscript><p>The 3D explorer needs JavaScript. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
           </div>
         </section>
       </div>
@@ -291,9 +302,43 @@
     <p class="guide-sources"><a href="docs/apollo11.html" target="_blank" rel="noopener">Apollo 11 site guide ↗</a> · <a href="docs/model-guide.html" target="_blank" rel="noopener">How Moon Twin works ↗</a> · <a href="docs/assumptions.html" target="_blank" rel="noopener">Assumptions and verification ↗</a> · <a href="docs/reuse.html" target="_blank" rel="noopener">Sources and reuse ↗</a></p>
   </dialog>
   <script type="module">
-    import {selectSite} from "./explorer/site-selection.mjs";
-    if(selectSite(location.search)!=="apollo11") {
-      import("./explorer/site-explorer.js").catch(()=>{document.body.textContent="This landing-site view could not load. Reload to try again.";});
+    // Keep the site links usable before terrain, WebGL or the site modules load.
+    const menu = document.getElementById('site-switch');
+    const requested = new URLSearchParams(location.search).get('site');
+    const links = [...menu.querySelectorAll('a[href*="?site="]')];
+    const apollo = menu.querySelector('a[href*="?site=apollo11"]');
+    const current = links.find(link => new URL(link.href).searchParams.get('site') === requested) || apollo;
+    current.setAttribute('aria-current', 'page');
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    if (current !== apollo) {
+      // Retain the same masthead and menu on every route, even after a load error.
+      const name = current.querySelector('strong').textContent;
+      document.title = name + ' · Moon Twin';
+      document.querySelector('.product').textContent = name;
+      document.body.dataset.site = requested;
+      document.querySelectorAll('#sky-open, #originals, #scene-evidence, dialog').forEach(node => node.remove());
+      const skip = document.querySelector('.skip-link');
+      skip.href = '#site-title';
+      skip.textContent = 'Skip to site controls and evidence';
+      const main = document.querySelector('main');
+      main.className = 'other-site';
+      main.innerHTML = '<section class="site-controls"><h1 id="site-title" tabindex="-1"></h1><p id="status" role="status">Loading the surface explorer…</p><a href="docs/sites.html">Landing sites and sources</a></section>';
+      document.getElementById('site-title').textContent = name;
+      import('./explorer/site-explorer.js').catch(error => {
+        console.error(error);
+        document.body.dataset.sceneState = 'unavailable';
+        document.getElementById('status').textContent = 'This landing site could not load. Reload or choose another site.';
+      });
     } else {
       import("./explorer/originals-panel.js");
     const loadStatus = document.getElementById('status');
