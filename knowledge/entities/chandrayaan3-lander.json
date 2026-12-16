@@ -1,0 +1,526 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8",
+  "entity": {
+    "id": "chandrayaan3-lander",
+    "name": "Vikram lander",
+    "aliases": [
+      "vikram lander"
+    ],
+    "description": "Landing point, descent, hop and retroreflector."
+  },
+  "claims": [
+    {
+      "id": "ch3-first-laser-return",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Nighttime laser return",
+      "statement": "Sun et al. report one unambiguous nighttime detection of the retroreflector array during the LRO targeting slew on December 12, 2023, 20:00 UTC. They report an LRO-to-array range of 94,503.40 m with an expected range uncertainty of 0.20 m or better. The array consists of eight corner-cube retroreflectors on a hemispherical support 5.1 cm in diameter at the base and 1.7 cm high.",
+      "keywords": [
+        "retroreflector",
+        "ranging",
+        "nighttime",
+        "LOLA",
+        "corner-cubes"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Sun et al. base the expected uncertainty on LOLA performance at a similar received signal level."
+      },
+      "limitations": [
+        "The reported range is from LRO to the array, not a horizontal position uncertainty."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "We obtained one unambiguous detection of the LRA during the LRO targetting slew on December 12, 2023, 20:00 UTC. The observation was during lunar nighttime at the Chandrayaan-3 landing site.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports",
+          "citation": "Sun, X. et al. (2024). First laser ranging results from the Lunar Reconnaissance Orbiter to the miniature laser retroreflector array on Chandrayaan-3. 55th Lunar and Planetary Science Conference, abstract 2259.",
+          "excerpt_locator": "Results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "source_urls": [
+            {
+              "id": "ch3-sun-2024-lra-first-ranging",
+              "url": "https://www.hou.usra.edu/meetings/lpsc2024/pdf/2259.pdf",
+              "title": "conference abstract"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "The range measured from LRO to the LRA was 94,503.40 m. The range uncertainty was expected to be 0.20 m or better based on the LOLA performance at similar received signal level.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports",
+          "citation": "Sun, X. et al. (2024). First laser ranging results from the Lunar Reconnaissance Orbiter to the miniature laser retroreflector array on Chandrayaan-3. 55th Lunar and Planetary Science Conference, abstract 2259.",
+          "excerpt_locator": "Results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "source_urls": [
+            {
+              "id": "ch3-sun-2024-lra-first-ranging",
+              "url": "https://www.hou.usra.edu/meetings/lpsc2024/pdf/2259.pdf",
+              "title": "conference abstract"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70",
+          "excerpt": "Each LRA consists of eight corner-cube retroreflectors on a hemispherical support structure which is 5.1 cm diameter at the base and 1.7 cm high.",
+          "source_ids": [
+            "ch3-sun-2024-lra-first-ranging"
+          ],
+          "relation": "supports",
+          "citation": "Sun, X. et al. (2024). First laser ranging results from the Lunar Reconnaissance Orbiter to the miniature laser retroreflector array on Chandrayaan-3. 55th Lunar and Planetary Science Conference, abstract 2259.",
+          "excerpt_locator": "LRA on Chandrayaan-3",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+          "source_urls": [
+            {
+              "id": "ch3-sun-2024-lra-first-ranging",
+              "url": "https://www.hou.usra.edu/meetings/lpsc2024/pdf/2259.pdf",
+              "title": "conference abstract"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-laser-success-rates",
+        "ch3-site-registration"
+      ],
+      "entity_name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-first-laser-return"
+    },
+    {
+      "id": "ch3-lander-hop",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Hop timing and displacement",
+      "statement": "Durga Prasad et al. report that the hop occurred on 2023 September 2, at around 21:20 UTC, corresponding to ∼4 PM at local LT. They report a displacement of nearly ∼50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E.",
+      "keywords": [
+        "hop",
+        "timing",
+        "displacement",
+        "northwest",
+        "coordinates"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The hop time and displacement are approximate, and the excerpt gives no positional uncertainty for the coordinates."
+      },
+      "limitations": [
+        "The reported displacement is not derived here from coordinates published by different sources."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "The hop experiment was conducted on 2023 September 2, at around 21:20 UTC, which corresponds to ∼4 PM at local LT.",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports",
+          "citation": "Durga Prasad, K. et al. (2026). In Situ Temperatures, Regolith Properties, and Evidence of Erosion at Chandrayaan-3 Post-hop Location from ChaSTE Twilight Observations. The Astrophysical Journal 1001, 135.",
+          "excerpt_locator": "Section 2.1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "source_urls": [
+            {
+              "id": "ch3-durgaprasad-2026-hop-twilight",
+              "url": "https://iopscience.iop.org/article/10.3847/1538-4357/ae5228/pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a",
+          "excerpt": "We find that the lander has been displaced nearly ∼50 cm (−69.373464°S, 32.319811°E) away in the northwest direction from its initial",
+          "source_ids": [
+            "ch3-durgaprasad-2026-hop-twilight"
+          ],
+          "relation": "supports",
+          "citation": "Durga Prasad, K. et al. (2026). In Situ Temperatures, Regolith Properties, and Evidence of Erosion at Chandrayaan-3 Post-hop Location from ChaSTE Twilight Observations. The Astrophysical Journal 1001, 135.",
+          "excerpt_locator": "Section 2.2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+          "source_urls": [
+            {
+              "id": "ch3-durgaprasad-2026-hop-twilight",
+              "url": "https://iopscience.iop.org/article/10.3847/1538-4357/ae5228/pdf",
+              "title": "journal article"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-site-registration",
+        "ch3-hop-erosion",
+        "ch3-post-hop-conductivity"
+      ],
+      "entity_name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop"
+    },
+    {
+      "id": "ch3-landing-coordinates",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Reported landing coordinates",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345).",
+      "keywords": [
+        "touchdown",
+        "coordinates",
+        "elevation",
+        "LROC",
+        "nomenclature"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts give different coordinates without positional uncertainties or a common registration."
+      },
+      "limitations": [
+        "The IAU feature center is not identified as a touchdown estimate.",
+        "The LROC caption alone supplies the elevation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "successfully touching down near the lunar south pole on August 23rd , 2023, at Shiv Shakti Point located at latitude 69.373560◦ S and longitude 32.319750◦ E.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports",
+          "citation": "Kumar, S., Chakrabarti, D., Rallapalli, A., Bharat Kumar GVP & Kakula, A. K. (2026). Real-Time Retargeting Using Controllability Boundary for Chandrayaan-3 Lunar Landing. arXiv:2605.29412v1.",
+          "excerpt_locator": "Section I",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "source_urls": [
+            {
+              "id": "ch3-kumar-2026-powered-descent",
+              "url": "https://arxiv.org/pdf/2605.29412",
+              "title": "preprint"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "source_ids": [
+            "ch3-mathew-2025-chaste-conductivity"
+          ],
+          "relation": "supports",
+          "citation": "Mathew, N. et al. (2025). Thermal conductivity of high latitude lunar regolith measured by Chandra’s Surface Thermophysical Experiment (ChaSTE) onboard Chandrayaan 3 lander. Scientific Reports 15, 7535.",
+          "excerpt_locator": "In-situ conductivity estimation section",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "source_urls": [
+            {
+              "id": "ch3-mathew-2025-chaste-conductivity",
+              "url": "https://www.nature.com/articles/s41598-025-91866-4.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+          "excerpt": "The Chandrayaan-3 landing site is located about 600 kilometers from the south pole (69.3741°S, 32.32°E, 532 m elevation).",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports",
+          "citation": "Robinson, M. (2023). Chandrayaan-3 Landing Site. LROC image post 1314, NASA/GSFC/Arizona State University, 5 September 2023. NAC M1447750764LR.",
+          "excerpt_locator": "Second figure caption",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "source_urls": [
+            {
+              "id": "ch3-lroc-2023-landing-site",
+              "url": "https://lroc.im-ldi.com/images/1314",
+              "title": "LROC post 1314, NAC M1447750764LR"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-iau-2024-statio-shiv-shakti.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "574d737f90a40e30f2f288720333c6cba1f4566ad20c2ce52357892a71b5e105",
+          "excerpt": "Center Latitude -69.37 ° Center Longitude 32.32 ° WKT String POINT (32.31985 -69.37345)",
+          "source_ids": [
+            "ch3-iau-2024-statio-shiv-shakti"
+          ],
+          "relation": "supports",
+          "citation": "IAU Working Group for Planetary System Nomenclature. Statio Shiv Shakti, Feature ID 16272. Gazetteer of Planetary Nomenclature (USGS), approved 19 March 2024.",
+          "excerpt_locator": "Feature page, coordinate block",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-iau-2024-statio-shiv-shakti.json",
+          "source_urls": [
+            {
+              "id": "ch3-iau-2024-statio-shiv-shakti",
+              "url": "https://planetarynames.wr.usgs.gov/Feature/16272",
+              "title": "Gazetteer entry 16272"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-site-registration",
+        "ch3-lander-hop",
+        "ch3-primary-area-slopes"
+      ],
+      "entity_name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates"
+    },
+    {
+      "id": "ch3-laser-success-rates",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Daytime and nighttime ranging success",
+      "statement": "Cascioli et al. report CH3 retroreflector ranging success rates of 31% daytime and 5% nighttime as of 2024 December.",
+      "keywords": [
+        "retroreflector",
+        "success",
+        "daytime",
+        "nighttime",
+        "ranging"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives percentages without attempt counts or uncertainty intervals."
+      },
+      "limitations": [
+        "The rates are reported as of 2024 December."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "f3225b0b10b743a4092200807ddf7518960ce0910cea893558de081c39225ba8",
+          "excerpt": "As of 2024 December, the success rates to the nominally deployed LRAs were 31% daytime and 5% nighttime for CH3 and 44% daytime and 0% nighttime for CE6 (see Table 2).",
+          "source_ids": [
+            "ch3-cascioli-2025-lra-orbit-determination"
+          ],
+          "relation": "supports",
+          "citation": "Cascioli, G. et al. (2025). First Use of Laser Ranging to Surface Retroreflectors for Orbit Determination: LRO-LOLA at the Moon. The Planetary Science Journal 6, 247.",
+          "excerpt_locator": "Section 2.3.2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json",
+          "source_urls": [
+            {
+              "id": "ch3-cascioli-2025-lra-orbit-determination",
+              "url": "https://iopscience.iop.org/article/10.3847/PSJ/ae0e0b/pdf",
+              "title": "journal article"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-first-laser-return"
+      ],
+      "entity_name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-laser-success-rates"
+    },
+    {
+      "id": "ch3-powered-descent",
+      "entity_id": "chandrayaan3-lander",
+      "title": "Braking, hover, and retargeting",
+      "statement": "Kumar et al. describe rough braking from 30 km to 7.4 km altitude, reducing most of the initial velocity (∼1.68 km/s) with four 800 N engines. They describe a second hover of up to 22 s at 150 m for hazard-camera site selection, retargeting to the hazard-free site at 60 m with zero velocity, and descent to 10 m with a commanded vertical velocity of −1 m/s.",
+      "keywords": [
+        "descent",
+        "braking",
+        "hover",
+        "retargeting",
+        "hazards"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The initial velocity is approximate, the hover duration is an upper limit, and the final velocity quoted is commanded."
+      },
+      "limitations": [
+        "The preprint distinguishes simulated bounds from realized flight performance, but the excerpts do not provide the flight time series."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "It begins with the Rough Braking phase from 30 km to 7.4 km altitude, where most of the initial velocity (∼1.68 km/s) is reduced by firing four 800 N engines.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports",
+          "citation": "Kumar, S., Chakrabarti, D., Rallapalli, A., Bharat Kumar GVP & Kakula, A. K. (2026). Real-Time Retargeting Using Controllability Boundary for Chandrayaan-3 Lunar Landing. arXiv:2605.29412v1.",
+          "excerpt_locator": "Section II",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "source_urls": [
+            {
+              "id": "ch3-kumar-2026-powered-descent",
+              "url": "https://arxiv.org/pdf/2605.29412",
+              "title": "preprint"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "A second hover of up to 22 s is performed at 150 m, during which the hazard camera identifies a safe landing site. Subsequently, the lander retargets to the hazard-free site at 60 m altitude with zero velocity, then descends to 10 m with a commanded vertical velocity of −1 m/s.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "supports",
+          "citation": "Kumar, S., Chakrabarti, D., Rallapalli, A., Bharat Kumar GVP & Kakula, A. K. (2026). Real-Time Retargeting Using Controllability Boundary for Chandrayaan-3 Lunar Landing. arXiv:2605.29412v1.",
+          "excerpt_locator": "Section II",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "source_urls": [
+            {
+              "id": "ch3-kumar-2026-powered-descent",
+              "url": "https://arxiv.org/pdf/2605.29412",
+              "title": "preprint"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e",
+          "excerpt": "The blue traces denote the performance bounds predicted by Monte Carlo simulations of the proposed guidance approach, while the black traces represent the realized flight performance, which remains well within the anticipated bounds.",
+          "source_ids": [
+            "ch3-kumar-2026-powered-descent"
+          ],
+          "relation": "qualifies",
+          "citation": "Kumar, S., Chakrabarti, D., Rallapalli, A., Bharat Kumar GVP & Kakula, A. K. (2026). Real-Time Retargeting Using Controllability Boundary for Chandrayaan-3 Lunar Landing. arXiv:2605.29412v1.",
+          "excerpt_locator": "Section V, discussion of Fig. 6",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+          "source_urls": [
+            {
+              "id": "ch3-kumar-2026-powered-descent",
+              "url": "https://arxiv.org/pdf/2605.29412",
+              "title": "preprint"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-landing-coordinates",
+        "ch3-traverse-and-primary-data"
+      ],
+      "entity_name": "Vikram lander",
+      "aliases": [
+        "vikram lander"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-powered-descent"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

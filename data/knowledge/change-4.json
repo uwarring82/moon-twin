@@ -1,0 +1,1566 @@
+{
+  "schema_version": "0.1.0",
+  "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+  "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+  "entities": [
+    {
+      "id": "change4-lander",
+      "name": "Chang'e 4 lander",
+      "aliases": [
+        "chang'e 4 lander"
+      ],
+      "description": "Landing position and descent."
+    },
+    {
+      "id": "change4-rover",
+      "name": "Yutu-2 rover",
+      "aliases": [
+        "yutu-2 rover"
+      ],
+      "description": "Traverse and tracks."
+    },
+    {
+      "id": "change4-terrain",
+      "name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "description": "Site geology and subsurface layering."
+    },
+    {
+      "id": "change4-observations",
+      "name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "description": "Spectra, radar and radiation measurements."
+    },
+    {
+      "id": "change4-surface-mechanics",
+      "name": "Chang'e 4 surface mechanics",
+      "aliases": [
+        "chang'e 4 surface mechanics"
+      ],
+      "description": "Regolith properties and wheel-soil behaviour."
+    },
+    {
+      "id": "change4-validation",
+      "name": "Chang'e 4 limits",
+      "aliases": [
+        "chang'e 4 limits"
+      ],
+      "description": "Disagreements, missing data and what is not known."
+    }
+  ],
+  "claims": [
+    {
+      "id": "ce4-lander-coordinates",
+      "entity_id": "change4-lander",
+      "title": "Published lander coordinates differ",
+      "statement": "Liu et al. report 177.5991°E, 45.4446°S with an elevation of −5935 m. Robinson’s 2019 LROC product gives 45.4561°S, 177.5885°E, and the 2020 LROC refinement gives 45.4562°S, 177.5885 °E with an uncertainty of 13 meters (95% confidence interval).",
+      "keywords": [
+        "lander",
+        "coordinates",
+        "elevation",
+        "LROC"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Liu et al. report horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ), respectively, whereas the refined LROC product quotes a confidence interval."
+      },
+      "limitations": [
+        "The quoted uncertainties do not establish how to register the coordinate solutions to one another."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "We confirmed that the precise location of the landing site is 177.5991°E, 45.4446°S with an elevation of −5935 m.",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-first-look.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "3d4770fb4f751e627443405c586c60e912391c60c876c3c301f9c301e644ed5c",
+          "excerpt": "Arrow shows location of Chang'e 4 lander with coordinates -5927 elevation, 45.4561°S latitude, 177.5885°E longitude.",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-first-look"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "With more observations in hand, the LROC team refined the lander coordinates to be 45.4562°S, 177.5885 °E, with an uncertainty of 13 meters (95% confidence interval).",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "The horizontal and the vertical RMS errors of the landing site are 0.7 m (1δ) and 1.0 m (1δ) respectively (see the Methods section for details).",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-registration-limit",
+        "ce4-descent-hover"
+      ]
+    },
+    {
+      "id": "ce4-descent-hover",
+      "entity_id": "change4-lander",
+      "title": "Hover and southwest descent maneuver",
+      "statement": "Liu et al. reconstruct a hover for ~13 s at 99 m above the lunar surface, followed by movement of 12 m to the southwest across a crater with a diameter of 25 m. The altitude decreased to 30 m and the velocity changed to ~1.5 m/s.",
+      "keywords": [
+        "descent",
+        "hover",
+        "altitude",
+        "velocity",
+        "crater"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The hover duration and velocity are quoted as approximate, and the excerpt gives no maneuver-specific error bounds."
+      },
+      "limitations": [
+        "The excerpt describes only part of the descent trajectory."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "At an altitude of 99 m above the lunar surface (B in Fig. 1), CE-4 hovered for ~13 s. Then, the trajectory moved 12 m to the southwest and crossed the crater with a diameter of 25 m. The altitude above the lunar surface decreased to 30 m, and the velocity changed to ~1.5 m/s.",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-touchdown-setting",
+        "ce4-lander-coordinates"
+      ]
+    },
+    {
+      "id": "ce4-touchdown-setting",
+      "entity_id": "change4-lander",
+      "title": "Touchdown near a degraded crater rim",
+      "statement": "Liu et al. interpret the LCAM and PCAM images as showing touchdown on a gentle slope of a degraded crater, 8.35 m from the rim of a 25 m crater to the north. The lander was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.",
+      "keywords": [
+        "touchdown",
+        "slope",
+        "crater",
+        "rim",
+        "imagery"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives no uncertainty for the rim distance or crater dimensions."
+      },
+      "limitations": [
+        "The described setting is local to the lander."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "The images of the LCAM and Yutu-2 panoramic camera (PCAM) (Fig. 5) show that CE-4 landed on a gentle slope of a degraded crater, only 8.35 m from the rim of a 25 m crater to the north and was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-descent-hover"
+      ]
+    },
+    {
+      "id": "ce4-orbital-track-distances",
+      "entity_id": "change4-rover",
+      "title": "Traverse distances estimated from orbital tracks",
+      "statement": "Robinson’s June 2019 LROC post reports 186 meters from the rover tracks. The 2020 LROC product estimates 502 meters through 18 Oct 2020 and treats it as a lower limit because Yutu-2 may have backtracked.",
+      "keywords": [
+        "Yutu-2",
+        "traverse",
+        "tracks",
+        "LROC",
+        "backtracking"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No numerical error bounds are quoted, and possible backtracking makes the later estimate a lower limit."
+      },
+      "limitations": [
+        "The estimates cover different dates.",
+        "Some track portions are only faintly visible."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "LROC has now imaged the site five times (since the landing) and observed Yutu-2 to have traveled a total of 186 meters (distance measured using the rover tracks).",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "If you squint, portions of the rover tracks are visible as a dark path in the images from April, May, and possibly June.",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-march-2022-traverse",
+        "ce4-unresolved-tracks"
+      ]
+    },
+    {
+      "id": "ce4-march-2022-traverse",
+      "entity_id": "change4-rover",
+      "title": "Traverse total as of March 2022",
+      "statement": "Di et al. report that Yutu-2 had traversed 1087.1 m as of 9 March 2022. The LROC estimate of 502 meters is a track-based lower limit through the earlier date of 18 Oct 2020.",
+      "keywords": [
+        "Yutu-2",
+        "traverse",
+        "distance",
+        "mapping",
+        "tracks"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Di et al.’s excerpt does not quote an uncertainty for the traverse total."
+      },
+      "limitations": [
+        "The excerpts do not provide a comparison at a shared cutoff date."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a",
+          "excerpt": "As of 9 March 2022, the rover Yutu-2 (Jade Rabbit-2) had traversed 1087.1 m",
+          "source_ids": [
+            "ce4-di-2022-traverse-mapping"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-orbital-track-distances",
+        "ce4-unresolved-tracks"
+      ]
+    },
+    {
+      "id": "ce4-crater-basalt-setting",
+      "entity_id": "change4-terrain",
+      "title": "Von Kármán crater and basalt fill",
+      "statement": "Chisenga et al. describe Von Kármán as a pre-Nectarian crater ~186 km in diameter within the South Pole-Aitken Basin and report mare basalt filling around 3.6 Ga in the Imbrian period. They interpret the high-density anomaly ending at the edge of the landing site as suggesting feldspathic crust overlain by considerable mare basalt.",
+      "keywords": [
+        "Von Kármán",
+        "basalt",
+        "crust",
+        "density",
+        "South Pole-Aitken"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The diameter and fill age are approximate, and the crustal configuration is an interpretation of the anomaly."
+      },
+      "limitations": [
+        "The anomaly excerpt does not quantify the basalt thickness at the site."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "The Von Kármán Crater is a pre-Nectarian crater with a diameter of ~186 km [1] within the largest known impact structure on the farside of the Moon, the South Pole-Aitken (SPA) Basin (Figure 1) [2].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "Subsequently, the Von Kármán Crater was filled with mare basalt around 3.6 Ga in the Imbrian period [2,5,6].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "The high-density anomaly ends on the edge of the Chang’E-4 landing site (red star on Figure 4), which suggests that the landing site is directly above the feldspathic crust, overlain by considerable amount of mare basalt [13].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-surface-origin-disagreement",
+        "ce4-deep-radar-reflectors"
+      ]
+    },
+    {
+      "id": "ce4-surface-origin-disagreement",
+      "entity_id": "change4-terrain",
+      "title": "Conflicting interpretations of surface origin",
+      "statement": "Di et al. and Lin et al. attribute the explored surface material mainly to Finsen, with possible contributions from Alder, rather than to underlying mare basalt. Ding et al. instead attribute site regolith mainly to in-situ weathering of local basalt that erupted 390 million years ago, with contributions from Finsen, Zhinyu, and other craters.",
+      "keywords": [
+        "regolith",
+        "provenance",
+        "Finsen",
+        "Alder",
+        "Zhinyu",
+        "basalt"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts do not give numerical fractions for the contributions of the proposed sources."
+      },
+      "limitations": [
+        "The sources describe explored surface material or site regolith and do not establish that they refer to the same material at the same scale."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a",
+          "excerpt": "This superimposition relationship indicates that the surface material explored by the Yutu-2 rover should be lunar deep interior material excavated from the nearby Finsen crater with possible contributions from Alder crater, not the underlying mare basalt (Di et al., 2019).",
+          "source_ids": [
+            "ce4-di-2022-traverse-mapping"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "These surface materials were delivered mainly from the neighboring Finsen crater, with possible additional contributions from Alder crater, but not from the underlying mare basalts.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "The regolith of the CE-4 site was mainly produced by in-situ weathering of the local basalt that erupted 390 million years ago27,45, although a certain amount of impact-ejected materials had contributed to the region from Finsen, Zhinyu, and other craters.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-crater-basalt-setting"
+      ]
+    },
+    {
+      "id": "ce4-shallow-radar-units",
+      "entity_id": "change4-terrain",
+      "title": "Three shallow radar units",
+      "statement": "Li et al. interpret Unit 1 (up to 12 m) as lunar regolith, Unit 2 (12 to 24 m) as coarser material with embedded rocks, and Unit 3 (24 to 40 m) as alternating coarse and fine layers.",
+      "keywords": [
+        "radar",
+        "layering",
+        "regolith",
+        "rocks",
+        "depth"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quoted intervals have no stated error bounds, and the analysis assumes radar velocity does not appreciably change with depth or vary across the section."
+      },
+      "limitations": [
+        "The shallow analysis does not establish material properties at the base of the ejecta."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "The subsurface can be divided into three units: Unit 1 (up to 12 m) consists of lunar regolith, unit 2 (depth range, 12 to 24 m) consists of coarser materials with embedded rocks, and unit 3 (depth range, 24 to 40 m) contains alternating layers of coarse and fine materials.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Given the lack of any other information, we assumed that this velocity does not appreciably change with depth and that it does not vary across the entire radar section.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-radar-depth-limits",
+        "ce4-shallow-density-models"
+      ]
+    },
+    {
+      "id": "ce4-deep-radar-reflectors",
+      "entity_id": "change4-terrain",
+      "title": "Deep reflectors and interpreted lava layers",
+      "statement": "Lai et al. report reflectors A through E at 51.8 ± 1.1 m, 63.2 ± 1.2 m, 96.2 ± 3.2 m, 130.2 ± 3.7 m, and 225.8 ± 5.5 m, respectively. They interpret the radargram as evidence of multiple lava-infilling events that produced 12, 33, 34, and 96 m-thick lava layers.",
+      "keywords": [
+        "radar",
+        "reflectors",
+        "depth",
+        "lava",
+        "infilling"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The reflector depths have quoted uncertainties, but the excerpt provides no separate uncertainties for the lava-layer thicknesses."
+      },
+      "limitations": [
+        "The lava interpretation is based on the radargram.",
+        "The top of the CH-1 signal is saturated."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The prominent and continuous subsurface reflectors A–E at depths of (A) 51.8 ± 1.1 m, (B) 63.2 ± 1.2 m, (C) 96.2 ± 3.2 m, (D) 130.2 ± 3.7 m, and (E) 225.8 ± 5.5 m can be observed both in the processed radar image and aggregated data traces displayed in terms of signal strength (dB, yellow line) (Fig. 1a).",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The radargram provides direct evidence of multiple lava-infilling events having occurred within the VK crater, resulting in 12, 33, 34, and 96 m-thick lava layers at the CE-4 site.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The penetrating depth of LPR CH-1 can reach up to ~330 m (Supplementary Note 2 and Supplementary Fig. 2), although the top section of the radar signals becomes saturated due to the strong coupling effects from the electromagnetic interaction with the metal in the rover.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-radar-depth-limits",
+        "ce4-radar-loss-tangent"
+      ]
+    },
+    {
+      "id": "ce4-radar-loss-tangent",
+      "entity_id": "change4-terrain",
+      "title": "Loss tangent estimates by source and correction",
+      "statement": "Li et al. estimate tanδ = (5 ± 2) × 10−3 and argue it appears to preclude an intact, dense lava flow in the shallow sequence, which they say would yield tanδ >10−2. Lai et al. report tanδ = 0.0060 ± 0.0001 for R2, tanδ = 0.0051 ± 0.0001 for R3, and tanδ = 0.0041 ± 0.0001 for R4.",
+      "keywords": [
+        "radar",
+        "loss tangent",
+        "correction",
+        "lava",
+        "penetration"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each estimate has a quoted uncertainty, and Lai et al.’s estimates vary with the correction used."
+      },
+      "limitations": [
+        "Li et al.’s inference about dense lava applies to the sequence they analyzed, not to all depths."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "for the CE-4 landing site, was estimated to be tanδ = (5 ± 2) × 10−3; this value appears to preclude an intact, dense lava flow layer in this sequence, because such a material would increase the loss tangent (tanδ >10−2) and prevent deep penetration (21).",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "For R2 correction, tanδ = 0.0060 ± 0.0001; for R3 correction, tanδ = 0.0051 ± 0.0001; for R4 correction, tanδ = 0.0041 ± 0.0001.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units",
+        "ce4-deep-radar-reflectors"
+      ]
+    },
+    {
+      "id": "ce4-shallow-density-models",
+      "entity_id": "change4-terrain",
+      "title": "Two shallow density model estimates",
+      "statement": "Li et al. report that two models reach different asymptotic densities at about 5.8 m depth: 1.90 ± 0.08 g/cm3 and 1.67 ± 0.07 g/cm3, respectively.",
+      "keywords": [
+        "density",
+        "radar",
+        "models",
+        "depth",
+        "regolith"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each asymptotic value has its own quoted uncertainty, and the depth is approximate."
+      },
+      "limitations": [
+        "The densities depend on the model used."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Applying two different models (22, 23), we obtained two slightly different trends reaching the asymptotic values 1.90 ± 0.08 g/cm3 (22) and 1.67 ± 0.07 g/cm3 (23) at about 5.8 m depth.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units"
+      ]
+    },
+    {
+      "id": "ce4-spectral-origin-disagreement",
+      "entity_id": "change4-observations",
+      "title": "Conflicting spectral provenance interpretations",
+      "statement": "Li et al. interpret initial VNIS observations as low-calcium (ortho)pyroxene and olivine that may originate from the mantle, and suggest transport by the impact that formed the nearby 72-km-diameter Finsen crater. Lin et al. favor differentiated impact-melt-pond rocks over original lower crust or mantle for the analyzed regolith and boulder. Zeng et al. found no olivine-rich materials at the site and suggest a non-mantle source while not ruling out a lower-crust contribution.",
+      "keywords": [
+        "VNIS",
+        "mantle",
+        "olivine",
+        "Finsen",
+        "impact melt",
+        "lower crust"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The source interpretations differ, and Zeng et al. caution that space weathering may cause olivine content to be underestimated."
+      },
+      "limitations": [
+        "The excerpts do not identify a single source that reconciles the spectral interpretations."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "dffcbe68ba9d98c2a27ffa450f9f1e618910c32ab2c2aaa1a7a431d8f8a2adf2",
+          "excerpt": "Here we report on the initial spectral observations of the Visible and Near Infrared Spectrometer (VNIS)7 onboard Yutu-2, which we interpret to represent the presence of low-calcium (ortho)pyroxene and olivine, materials that may originate from the lunar mantle.",
+          "source_ids": [
+            "ce4-li-2019-vnis-mantle"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "dffcbe68ba9d98c2a27ffa450f9f1e618910c32ab2c2aaa1a7a431d8f8a2adf2",
+          "excerpt": "Geological context6 suggests that these materials were excavated from below the SPA floor by the nearby 72-km-diameter Finsen impact crater event, and transported to the landing site.",
+          "source_ids": [
+            "ce4-li-2019-vnis-mantle"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "Hence, the sources of the regolith and the rock boulder analysed by Yutu-2 are unlikely to be representative of the original lunar lower crust or the mantle as claimed by the previous study [44], but rather are the differentiated rocks from the impact melt pond.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "Furthermore, no olivine-rich materials were found at the CE-4 landing site with low–medium Mg #, suggesting that the source might not be the lunar mantle, although the possibility of the mixture’s coming from the lower crust cannot be ruled out.",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "In view of the effects of space weathering, olivine content may be underestimated,",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-olivine-norite-composition",
+        "ce4-vnis-minerals-and-chemistry",
+        "ce4-surface-origin-disagreement"
+      ]
+    },
+    {
+      "id": "ce4-olivine-norite-composition",
+      "entity_id": "change4-observations",
+      "title": "Estimated olivine-norite rock composition",
+      "statement": "Lin et al. report that the rock may consist of 38.1 ± 5.4% low-Ca pyroxene, 13.9 ± 5.1% olivine and 48.0 ± 3.1% plagioclase, and refer to it as olivine-norite.",
+      "keywords": [
+        "rock",
+        "olivine-norite",
+        "pyroxene",
+        "olivine",
+        "plagioclase"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each mineral proportion has a quoted uncertainty, and the composition is presented as possible rather than definitive."
+      },
+      "limitations": [
+        "The proportions describe the analyzed rock, not the entire landing site."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "The rock may consist of 38.1 ± 5.4% low-Ca pyroxene, 13.9 ± 5.1% olivine and 48.0 ± 3.1% plagioclase, referred to as olivine-norite.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-vnis-minerals-and-chemistry"
+      ]
+    },
+    {
+      "id": "ce4-vnis-minerals-and-chemistry",
+      "entity_id": "change4-observations",
+      "title": "VNIS mineral and chemical estimates",
+      "statement": "Zeng et al. report that plagioclase and pyroxene dominate, with little olivine, and that 50 of 86 observations show higher LCP than HCP in pyroxene. They estimate 7.42–18.82 wt% FeO and 1.48–2.1 wt% TiO2, with a low-medium Mg number (Mg # ~ 55).",
+      "keywords": [
+        "VNIS",
+        "plagioclase",
+        "pyroxene",
+        "olivine",
+        "FeO",
+        "TiO2"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The chemical contents are quoted as ranges, the Mg number is approximate, and olivine content may be underestimated because of space weathering."
+      },
+      "limitations": [
+        "The estimates describe the materials represented in the VNIS observations."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "We find that CE-4 materials are dominated by plagioclase and pyroxene and feature little olivine, with 50 of 86 observations showing higher LCP than HCP in pyroxene.",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "Estimates of chemical content are 7.42–18.82 wt% FeO and 1.48–2.1 wt% ­TiO2, with a low-medium Mg number (Mg # ~ 55).",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "In view of the effects of space weathering, olivine content may be underestimated,",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-olivine-norite-composition"
+      ]
+    },
+    {
+      "id": "ce4-absorbed-dose-rates",
+      "entity_id": "change4-observations",
+      "title": "Total absorbed and neutral particle dose rates",
+      "statement": "Zhang et al. report an average total absorbed dose rate in silicon of 13.2 ± 1 μGy/hour and a neutral particle dose rate of 3.1 ± 0.5 μGy/hour.",
+      "keywords": [
+        "LND",
+        "radiation",
+        "absorbed dose",
+        "silicon",
+        "neutral particles"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Both rates have quoted uncertainties, and Zhang et al. state that the shielding provided by the lander is unknown to them."
+      },
+      "limitations": [
+        "No SPE was observed during the reported period."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "We measured an average total absorbed dose rate in silicon of 13.2 ± 1 μGy/hour and a neutral particle dose rate of 3.1 ± 0.5 μGy/hour.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "While we can model the shielding provided by the LND instrument itself, the shielding provided by the lander (Fig. 1) is not known to us.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "In the time period reported here, no SPE was observed from the surface of the Moon. Such events can increase the dose by orders of magnitude behind only thin shielding (32).",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-dose-equivalent"
+      ]
+    },
+    {
+      "id": "ce4-dose-equivalent",
+      "entity_id": "change4-observations",
+      "title": "Dose equivalent and radiation quality factor",
+      "statement": "Zhang et al. report an average quality factor of 〈Q〉 = 4.3 ± 0.7 and an LND average dose equivalent of 1369 μSv/day on the lunar surface. They observed no SPE in the reported period and note that such events can increase the dose by orders of magnitude behind only thin shielding.",
+      "keywords": [
+        "LND",
+        "dose equivalent",
+        "quality factor",
+        "radiation",
+        "shielding"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quality factor has a quoted uncertainty, but the dose-equivalent excerpt does not give one and Zhang et al. do not know the lander shielding."
+      },
+      "limitations": [
+        "The reported average does not include an observed SPE."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "we obtain an average quality factor of 〈Q〉 = 4.3 ± 0.7",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "LND measured an average dose equivalent of 1369 μSv/day on the surface of the Moon.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "While we can model the shielding provided by the LND instrument itself, the shielding provided by the lander (Fig. 1) is not known to us.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "In the time period reported here, no SPE was observed from the surface of the Moon. Such events can increase the dose by orders of magnitude behind only thin shielding (32).",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-absorbed-dose-rates"
+      ]
+    },
+    {
+      "id": "ce4-wheel-slip-and-soil",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Mild slip, skid, and soil adhering to wheels",
+      "statement": "Ding et al. (2022) report varying degrees of mild slip and skid, which they interpret as indicating relatively flat terrain at large scales with scattered local gentle slopes. They interpret cloddy soil sticking to the wheels as evidence of greater cohesion than encountered at other lunar landing sites.",
+      "keywords": [
+        "wheels",
+        "slip",
+        "skid",
+        "slopes",
+        "cohesion"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt gives no numerical slip, skid, slope, or cohesion values for these observations."
+      },
+      "limitations": [
+        "The cohesion comparison is inferred from soil adhering to the wheels."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "During its journey, Yutu-2 has experienced varying degrees of mild slip and skid, indicating that the terrain is relatively flat at large scales but scattered with local gentle slopes.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "Cloddy soil sticking on its wheels implies a greater cohesion of the lunar soil than encountered at other lunar landing sites.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-friction-and-cohesion",
+        "ce4-bearing-capacity"
+      ]
+    },
+    {
+      "id": "ce4-friction-and-cohesion",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Estimated friction angle and cohesion",
+      "statement": "Ding et al. (2024) estimate an internal friction angle of 21.5°−42.0° and associated cohesion of 520-3154 Pa at the Chang’E-4 operational site.",
+      "keywords": [
+        "regolith",
+        "friction angle",
+        "cohesion",
+        "terramechanics",
+        "homogeneity"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The parameters are reported as ranges without a stated confidence level in the excerpt."
+      },
+      "limitations": [
+        "The parameter identification assumes homogeneous terrain and constant regolith parameters."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "We estimate internal friction angle within 21.5°−42.0° and associated cohesion of 520-3154 Pa in the Chang’E-4 operational site.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "Admittedly, the terrain is assumed to be homogeneous and the regolith parameters are assumed to be constant for the above parameter identification process.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-wheel-slip-and-soil",
+        "ce4-bearing-capacity"
+      ]
+    },
+    {
+      "id": "ce4-bearing-capacity",
+      "entity_id": "change4-surface-mechanics",
+      "title": "Wheel sinkage and bearing capacity",
+      "statement": "Ding et al. (2024) estimate a bearing capacity of approximately 4 kPa with an average wheel sinkage of 8 mm along the rover’s trace. Ding et al. (2022) compare the regolith’s bearing properties to dry sand and sandy loam on Earth and report greater bearing strength than identified during the Apollo missions.",
+      "keywords": [
+        "sinkage",
+        "bearing capacity",
+        "regolith",
+        "wheels",
+        "Apollo"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The bearing capacity is approximate, and the excerpts give no confidence interval or numerical margin for the Apollo comparison."
+      },
+      "limitations": [
+        "The quoted sinkage is an average along the rover’s trace."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "With an average wheel sinkage of 8 mm along the rover’s trace, the estimated bearing capacity reached approximately 4 kPa.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb",
+          "excerpt": "Further identification results indicate that the regolith resembles dry sand and sandy loam on Earth in bearing properties, demonstrating greater bearing strength than that identified during the Apollo missions.",
+          "source_ids": [
+            "ce4-ding-2022-locomotion"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-friction-and-cohesion",
+        "ce4-wheel-slip-and-soil"
+      ]
+    },
+    {
+      "id": "ce4-registration-limit",
+      "entity_id": "change4-validation",
+      "title": "Cross-product registration is not established",
+      "statement": "Liu et al. report deviations of 226 m in latitude and 348 m in longitude, totaling 415 m, between two sets of terrain data on the lunar farside. These offsets are distinct from Liu et al.’s horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ) and LROC’s refined position uncertainty of 13 meters (95% confidence interval). The excerpts do not establish a registration transformation between the published lander solutions.",
+      "keywords": [
+        "registration",
+        "coordinates",
+        "terrain data",
+        "RMS",
+        "LROC"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The terrain-data offsets and the quoted position uncertainties describe different quantities."
+      },
+      "limitations": [
+        "The excerpts do not supply primary registration control data or a transformation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "our results show a 226 m deviation along the latitude direction and a 348 m deviation along the longitude direction. The total positional deviation is 415 m, which reflects the deviation of the two sets of terrain data on the lunar farside",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "The horizontal and the vertical RMS errors of the landing site are 0.7 m (1δ) and 1.0 m (1δ) respectively (see the Methods section for details).",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "qualifies"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "With more observations in hand, the LROC team refined the lander coordinates to be 45.4562°S, 177.5885 °E, with an uncertainty of 13 meters (95% confidence interval).",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-lander-coordinates"
+      ]
+    },
+    {
+      "id": "ce4-unresolved-tracks",
+      "entity_id": "change4-validation",
+      "title": "A complete track history is not resolved",
+      "statement": "Robinson describes only portions of a dark track path visible in April, May, and possibly June imagery; the 2020 LROC product notes possible backtracking and treats its 502 meters estimate through 18 Oct 2020 as a lower limit. The excerpts do not resolve the complete track history or provide the primary track imagery or a segment-by-segment trace.",
+      "keywords": [
+        "tracks",
+        "visibility",
+        "backtracking",
+        "imagery",
+        "traverse"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Visibility in June is described as possible, and the extent of any backtracking is not given."
+      },
+      "limitations": [
+        "The excerpts do not allow a segment-by-segment reconstruction."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "If you squint, portions of the rover tracks are visible as a dark path in the images from April, May, and possibly June.",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "supports"
+        }
+      ],
+      "related_claims": [
+        "ce4-orbital-track-distances",
+        "ce4-march-2022-traverse"
+      ]
+    },
+    {
+      "id": "ce4-radar-depth-limits",
+      "entity_id": "change4-validation",
+      "title": "Shallow and deep radar results have different limits",
+      "statement": "Li et al. report no detectable signal below 40 m in their shallow analysis, leaving the properties at the base of the ejecta undetermined; they infer that the upper contact of the mare basal layer is deeper than 40 m. Lai et al. report that CH-1 can reach up to ~330 m but that its top section is saturated by coupling with metal in the rover.",
+      "keywords": [
+        "radar",
+        "penetration",
+        "saturation",
+        "ejecta",
+        "basal contact"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The shallow analysis does not give an exact basal-contact depth, and the deep analysis quotes an approximate maximum penetration."
+      },
+      "limitations": [
+        "The shallow non-detection does not describe the reach of CH-1.",
+        "The excerpts do not provide primary radar traces for independent comparison."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The penetrating depth of LPR CH-1 can reach up to ~330 m (Supplementary Note 2 and Supplementary Fig. 2), although the top section of the radar signals becomes saturated due to the strong coupling effects from the electromagnetic interaction with the metal in the rover.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Given the lack of any other information, we assumed that this velocity does not appreciably change with depth and that it does not vary across the entire radar section.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies"
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units",
+        "ce4-deep-radar-reflectors",
+        "ce4-radar-loss-tangent"
+      ]
+    }
+  ]
+}

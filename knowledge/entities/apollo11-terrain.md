@@ -2,9 +2,9 @@
 
 Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:6158cac6ade5e103b4bb1492a4d4a41f463c71a48a0ffb4f7df2273dda0867df
+Knowledge snapshot: sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Orbital imagery is a later reference survey

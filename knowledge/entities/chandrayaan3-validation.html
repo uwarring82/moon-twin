@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandrayaan-3 limits · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="chandrayaan3-validation.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Chandrayaan-3 limits</h1><p>Disagreements, missing data and what is not known.</p><p>This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="chandrayaan3-validation.json">Structured records</a> · <a href="chandrayaan3-validation.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#ch3-isotope-gap">No isotope test of solar-wind implantation</a> <a href="#ch3-site-registration">Common coordinate registration is not established</a> <a href="#ch3-touchdown-time-disagreement">Touchdown time differs between papers</a> <a href="#ch3-traverse-and-primary-data">Unresolved traverse and missing primary data</a></nav>
+<section id="ch3-isotope-gap"><h2>No isotope test of solar-wind implantation</h2><p>Sinha et al. report a mean S abundance of 1200 ± 200 ppm at the landing site, but state that APXS did not perform isotope-level measurements. They therefore could not examine the ³²S implantation alternative with those APXS data.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ch3-isotope-gap-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The quoted ± 200 ppm concerns elemental abundance and does not constrain isotope composition.</p>
+<h3>Limitations</h3><ul><li>The lack of isotope-level measurements neither confirms nor excludes ³²S implantation.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ch3-isotope-gap-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json">data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json</a><br>json-pointer: <code>/excerpts/3/quote</code></p>
+<blockquote>However, the APXS experiment aboard the Chandrayaan-3 mission did not perform isotope-level measurements; therefore, this scenario cannot be examined.</blockquote>
+<p>Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth &amp; Environment 6, 321. · Discussion, solar-wind implantation alternative</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s43247-025-02305-1.pdf">ch3-sinha-2025-volatiles-sulfur</a></p>
+<details><summary>Byte identity</summary><code>f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621</code></details></div>
+<div id="ch3-isotope-gap-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json">data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>the S content (mean abundance: 1200 ± 200 ppm) in the landing site is higher relative to the highland soils from Apollo 16 (290-900 ppm) and Luna 20 (800 ppm) landing sites.</blockquote>
+<p>Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth &amp; Environment 6, 321. · Discussion of Fig. 4</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s43247-025-02305-1.pdf">ch3-sinha-2025-volatiles-sulfur</a></p>
+<details><summary>Byte identity</summary><code>f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621</code></details></div>
+<div id="ch3-isotope-gap-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json">data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json</a><br>json-pointer: <code>/excerpts/4/quote</code></p>
+<blockquote>A different possibility (Supplementary Discussion 1), which hypothesizes 32S implantation into highland soils, would elevate S abundance while decreasing 34S values61.</blockquote>
+<p>Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth &amp; Environment 6, 321. · discussion, paragraph on origin of sulfur</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s43247-025-02305-1.pdf">ch3-sinha-2025-volatiles-sulfur</a></p>
+<details><summary>Byte identity</summary><code>f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621</code></details></div>
+</div></section>
+<section id="ch3-site-registration"><h2>Common coordinate registration is not established</h2><p>Sun et al. give an initial array position of 69.3724° S, 32.3207° E, whereas Cascioli et al. list CH3 LROC and fitted positions of (32.31870, −69.37400) and (32.31832, −69.37391), respectively, in longitude E and latitude order. Tungathurthi reports ∼30 m horizontal accuracy for alignment to an LROC NAC stereo DEM, but a separate LOLA alignment moved the mapped lander feature from 5.97 km to 7.78 km from ISRO&#x27;s announced coordinates. The excerpts do not establish a common registration for the reported touchdown, hop, array, and terrain positions.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ch3-site-registration-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The ∼30 m accuracy applies to the reported DEM alignment and is not a shared positional uncertainty for the other products.</p>
+<h3>Limitations</h3><ul><li>The LROC and fitted entries in Cascioli et al. are distinct from Sun et al.&#x27;s initial orbit solution.</li><li>Cross-source coordinate differences cannot establish the physical hop distance from these excerpts.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ch3-site-registration-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json">data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json</a><br>json-pointer: <code>/excerpts/2/quote</code></p>
+<blockquote>The LRA location was 69.3724° S latitude and 32.3207° E longitude, based on the initial orbit solution by the LRO Flight Dynamics team.</blockquote>
+<p>Sun, X. et al. (2024). First laser ranging results from the Lunar Reconnaissance Orbiter to the miniature laser retroreflector array on Chandrayaan-3. 55th Lunar and Planetary Science Conference, abstract 2259. · Results</p>
+<p>Underlying sources: <a href="https://www.hou.usra.edu/meetings/lpsc2024/pdf/2259.pdf">ch3-sun-2024-lra-first-ranging</a></p>
+<details><summary>Byte identity</summary><code>4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70</code></details></div>
+<div id="ch3-site-registration-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json">data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>CH3 LROC Fit Difference 32.31870 32.31832 −0.00038 −69.37400 −69.37391 0.00009</blockquote>
+<p>Cascioli, G. et al. (2025). First Use of Laser Ranging to Surface Retroreflectors for Orbit Determination: LRO-LOLA at the Moon. The Planetary Science Journal 6, 247. · Table 4, CH3 block (columns: longitude E, latitude)</p>
+<p>Underlying sources: <a href="https://iopscience.iop.org/article/10.3847/PSJ/ae0e0b/pdf">ch3-cascioli-2025-lra-orbit-determination</a></p>
+<details><summary>Byte identity</summary><code>f3225b0b10b743a4092200807ddf7518960ce0910cea893558de081c39225ba8</code></details></div>
+<div id="ch3-site-registration-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json">data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>Geodetic alignment to an LROC NAC stereo DEM (M. R. Henriksen et al. 2017) achieves ∼30 m horizontal accuracy. Pixel-wise validation against the same surface at 3 m resolution confirms negligible vertical bias (median ∆z = +0.28 m) and robust dispersion (NMAD = 2.88 m).</blockquote>
+<p>Tungathurthi, C. (2026). Geodetically Anchored 0.30 m Digital Elevation Model of the Chandrayaan-3 Vikram Landing Site from Chandrayaan-2 OHRC Stereo Imagery. arXiv:2602.14993v1. · Abstract</p>
+<p>Underlying sources: <a href="https://arxiv.org/pdf/2602.14993">ch3-tungathurthi-2026-ohrc-dem</a></p>
+<details><summary>Byte identity</summary><code>57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa</code></details></div>
+<div id="ch3-site-registration-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json">data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json</a><br>json-pointer: <code>/excerpts/2/quote</code></p>
+<blockquote>post-alignment verification revealed that the LOLA alignment failed to constrain horizontal position. The Vikram lander feature, which could be located in the DEM by visual inspection, moved from 5.97 km to 7.78 km from ISRO’s announced coordinates ( Indian Space Research Organisation 2023) after alignment — the procedure made horizontal positioning worse.</blockquote>
+<p>Tungathurthi, C. (2026). Geodetically Anchored 0.30 m Digital Elevation Model of the Chandrayaan-3 Vikram Landing Site from Chandrayaan-2 OHRC Stereo Imagery. arXiv:2602.14993v1. · Section 5.2</p>
+<p>Underlying sources: <a href="https://arxiv.org/pdf/2602.14993">ch3-tungathurthi-2026-ohrc-dem</a></p>
+<details><summary>Byte identity</summary><code>57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa</code></details></div>
+<div id="ch3-site-registration-evidence-5"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json">data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>We find that the lander has been displaced nearly ∼50 cm (−69.373464°S, 32.319811°E) away in the northwest direction from its initial</blockquote>
+<p>Durga Prasad, K. et al. (2026). In Situ Temperatures, Regolith Properties, and Evidence of Erosion at Chandrayaan-3 Post-hop Location from ChaSTE Twilight Observations. The Astrophysical Journal 1001, 135. · Section 2.2</p>
+<p>Underlying sources: <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae5228/pdf">ch3-durgaprasad-2026-hop-twilight</a></p>
+<details><summary>Byte identity</summary><code>4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a</code></details></div>
+<div id="ch3-site-registration-evidence-6"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json">data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>The Chandrayaan-3 landing site is located about 600 kilometers from the south pole (69.3741°S, 32.32°E, 532 m elevation).</blockquote>
+<p>Robinson, M. (2023). Chandrayaan-3 Landing Site. LROC image post 1314, NASA/GSFC/Arizona State University, 5 September 2023. NAC M1447750764LR. · Second figure caption</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1314">ch3-lroc-2023-landing-site</a></p>
+<details><summary>Byte identity</summary><code>3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821</code></details></div>
+</div></section>
+<section id="ch3-touchdown-time-disagreement"><h2>Touchdown time differs between papers</h2><p>Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. give 12:34 UTC. The two statements are recorded without resolution here.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ch3-touchdown-time-disagreement-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Neither excerpt quotes a timing uncertainty.</p>
+<h3>Limitations</h3><ul><li>No mission data product with the touchdown time is packaged.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ch3-touchdown-time-disagreement-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json">data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json</a><br>json-pointer: <code>/excerpts/3/quote</code></p>
+<blockquote>The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.</blockquote>
+<p>Mathew, N. et al. (2025). Thermal conductivity of high latitude lunar regolith measured by Chandra’s Surface Thermophysical Experiment (ChaSTE) onboard Chandrayaan 3 lander. Scientific Reports 15, 7535. · In-situ conductivity estimation section</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s41598-025-91866-4.pdf">ch3-mathew-2025-chaste-conductivity</a></p>
+<details><summary>Byte identity</summary><code>40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987</code></details></div>
+<div id="ch3-touchdown-time-disagreement-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json">data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json</a><br>json-pointer: <code>/excerpts/6/quote</code></p>
+<blockquote>successful touch down at 12:34 UTC</blockquote>
+<p>Durga Prasad, K. et al. (2025). Higher surface temperatures near south polar region of the Moon measured by ChaSTE experiment on-board Chandrayaan-3. Communications Earth &amp; Environment 6, 153. · main text, sentence &#x27;Chandrayaan-3&#x27;s Vikram lander had a successful touch down&#x27;</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s43247-025-02114-6.pdf">ch3-durgaprasad-2025-chaste-temperature</a></p>
+<details><summary>Byte identity</summary><code>8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003</code></details></div>
+</div></section>
+<section id="ch3-traverse-and-primary-data"><h2>Unresolved traverse and missing primary data</h2><p>Ray et al. report 23 APXS points on a traverse of ~103 m, but the excerpts give neither point coordinates nor a continuous track, so the traverse cannot be reconstructed here. Kumar et al. describe realized flight traces without supplying the underlying flight time series in the excerpts, and Onodera and Kawamura describe analyzing about 100 natural moonquake candidates without supplying the candidate waveforms here.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ch3-traverse-and-primary-data-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The track geometry, flight time series, and candidate waveforms are unknown from the supplied excerpts.</p>
+<h3>Limitations</h3><ul><li>Absence from the excerpts does not establish that the data are unavailable elsewhere.</li><li>The reported summaries cannot substitute for the underlying records.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ch3-traverse-and-primary-data-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json">data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.</blockquote>
+<p>Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. &amp; Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25. · Methods, APXS measurements</p>
+<p>Underlying sources: <a href="https://www.nature.com/articles/s44453-026-00041-0.pdf">ch3-ray-2026-apxs-highland</a></p>
+<details><summary>Byte identity</summary><code>11b77837608e2d7da42aaadd0cf60cd05a9c661fbbebc524353891f297cb779b</code></details></div>
+<div id="ch3-traverse-and-primary-data-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json">data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json</a><br>json-pointer: <code>/excerpts/3/quote</code></p>
+<blockquote>The blue traces denote the performance bounds predicted by Monte Carlo simulations of the proposed guidance approach, while the black traces represent the realized flight performance, which remains well within the anticipated bounds.</blockquote>
+<p>Kumar, S., Chakrabarti, D., Rallapalli, A., Bharat Kumar GVP &amp; Kakula, A. K. (2026). Real-Time Retargeting Using Controllability Boundary for Chandrayaan-3 Lunar Landing. arXiv:2605.29412v1. · Section V, discussion of Fig. 6</p>
+<p>Underlying sources: <a href="https://arxiv.org/pdf/2605.29412">ch3-kumar-2026-powered-descent</a></p>
+<details><summary>Byte identity</summary><code>317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e</code></details></div>
+<div id="ch3-traverse-and-primary-data-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json">data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>To investigate the origin of about 100 natural moonquake candidates provided by the ILSA team, we analyzed them mainly in the frequency domain.</blockquote>
+<p>Onodera, K. &amp; Kawamura, T. (2025). Analysis of Chandrayaan-3 Lunar Seismic Data: Performance Evaluation and Interpretation of Potential Natural Seismic Events. Earth and Space Science. Publisher abstract as deposited with Crossref. · Abstract</p>
+<p>Underlying sources: <a href="https://api.crossref.org/works/10.1029/2025EA004307">ch3-onodera-2025-ilsa-reanalysis</a></p>
+<details><summary>Byte identity</summary><code>bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

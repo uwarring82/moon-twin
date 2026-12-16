@@ -1,0 +1,587 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:0fab831e760bdb98137f7bd85107427fab76a455967f992386ede4d2eaa16ec8",
+  "entity": {
+    "id": "change4-observations",
+    "name": "Chang'e 4 observations",
+    "aliases": [
+      "chang'e 4 observations"
+    ],
+    "description": "Spectra, radar and radiation measurements."
+  },
+  "claims": [
+    {
+      "id": "ce4-absorbed-dose-rates",
+      "entity_id": "change4-observations",
+      "title": "Total absorbed and neutral particle dose rates",
+      "statement": "Zhang et al. report an average total absorbed dose rate in silicon of 13.2 ± 1 μGy/hour and a neutral particle dose rate of 3.1 ± 0.5 μGy/hour.",
+      "keywords": [
+        "LND",
+        "radiation",
+        "absorbed dose",
+        "silicon",
+        "neutral particles"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Both rates have quoted uncertainties, and Zhang et al. state that the shielding provided by the lander is unknown to them."
+      },
+      "limitations": [
+        "No SPE was observed during the reported period."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "We measured an average total absorbed dose rate in silicon of 13.2 ± 1 μGy/hour and a neutral particle dose rate of 3.1 ± 0.5 μGy/hour.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "While we can model the shielding provided by the LND instrument itself, the shielding provided by the lander (Fig. 1) is not known to us.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Discussion, shielding",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "In the time period reported here, no SPE was observed from the surface of the Moon. Such events can increase the dose by orders of magnitude behind only thin shielding (32).",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Discussion, final paragraphs",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-dose-equivalent"
+      ],
+      "entity_name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-absorbed-dose-rates"
+    },
+    {
+      "id": "ce4-dose-equivalent",
+      "entity_id": "change4-observations",
+      "title": "Dose equivalent and radiation quality factor",
+      "statement": "Zhang et al. report an average quality factor of 〈Q〉 = 4.3 ± 0.7 and an LND average dose equivalent of 1369 μSv/day on the lunar surface. They observed no SPE in the reported period and note that such events can increase the dose by orders of magnitude behind only thin shielding.",
+      "keywords": [
+        "LND",
+        "dose equivalent",
+        "quality factor",
+        "radiation",
+        "shielding"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quality factor has a quoted uncertainty, but the dose-equivalent excerpt does not give one and Zhang et al. do not know the lander shielding."
+      },
+      "limitations": [
+        "The reported average does not include an observed SPE."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "we obtain an average quality factor of 〈Q〉 = 4.3 ± 0.7",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "LND measured an average dose equivalent of 1369 μSv/day on the surface of the Moon.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "supports",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "While we can model the shielding provided by the LND instrument itself, the shielding provided by the lander (Fig. 1) is not known to us.",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Discussion, shielding",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0",
+          "excerpt": "In the time period reported here, no SPE was observed from the surface of the Moon. Such events can increase the dose by orders of magnitude behind only thin shielding (32).",
+          "source_ids": [
+            "ce4-zhang-2020-lnd-dose"
+          ],
+          "relation": "qualifies",
+          "citation": "Zhang S, Wimmer-Schweingruber RF, Yu J, Wang C, Fu Q, Zou Y, et al. (2020). First measurements of the radiation dose on the lunar surface. Science Advances 6, eaaz1334.",
+          "excerpt_locator": "Discussion, final paragraphs",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+          "source_urls": [
+            {
+              "id": "ce4-zhang-2020-lnd-dose",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7518862/fullTextXML",
+              "title": "First measurements of the radiation dose on the lunar surface"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-absorbed-dose-rates"
+      ],
+      "entity_name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-dose-equivalent"
+    },
+    {
+      "id": "ce4-olivine-norite-composition",
+      "entity_id": "change4-observations",
+      "title": "Estimated olivine-norite rock composition",
+      "statement": "Lin et al. report that the rock may consist of 38.1 ± 5.4% low-Ca pyroxene, 13.9 ± 5.1% olivine and 48.0 ± 3.1% plagioclase, and refer to it as olivine-norite.",
+      "keywords": [
+        "rock",
+        "olivine-norite",
+        "pyroxene",
+        "olivine",
+        "plagioclase"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each mineral proportion has a quoted uncertainty, and the composition is presented as possible rather than definitive."
+      },
+      "limitations": [
+        "The proportions describe the analyzed rock, not the entire landing site."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "The rock may consist of 38.1 ± 5.4% low-Ca pyroxene, 13.9 ± 5.1% olivine and 48.0 ± 3.1% plagioclase, referred to as olivine-norite.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "supports",
+          "citation": "Lin H, He Z, Yang W, Lin Y, Xu R, Zhang C, et al. (2020). Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool. National Science Review 7, 913-920.",
+          "excerpt_locator": "Abstract / Results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "source_urls": [
+            {
+              "id": "ce4-lin-2020-vnis-olivine-norite",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8288882/fullTextXML",
+              "title": "Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-vnis-minerals-and-chemistry"
+      ],
+      "entity_name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-olivine-norite-composition"
+    },
+    {
+      "id": "ce4-spectral-origin-disagreement",
+      "entity_id": "change4-observations",
+      "title": "Conflicting spectral provenance interpretations",
+      "statement": "Li et al. interpret initial VNIS observations as low-calcium (ortho)pyroxene and olivine that may originate from the mantle, and suggest transport by the impact that formed the nearby 72-km-diameter Finsen crater. Lin et al. favor differentiated impact-melt-pond rocks over original lower crust or mantle for the analyzed regolith and boulder. Zeng et al. found no olivine-rich materials at the site and suggest a non-mantle source while not ruling out a lower-crust contribution.",
+      "keywords": [
+        "VNIS",
+        "mantle",
+        "olivine",
+        "Finsen",
+        "impact melt",
+        "lower crust"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The source interpretations differ, and Zeng et al. caution that space weathering may cause olivine content to be underestimated."
+      },
+      "limitations": [
+        "The excerpts do not identify a single source that reconciles the spectral interpretations."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "dffcbe68ba9d98c2a27ffa450f9f1e618910c32ab2c2aaa1a7a431d8f8a2adf2",
+          "excerpt": "Here we report on the initial spectral observations of the Visible and Near Infrared Spectrometer (VNIS)7 onboard Yutu-2, which we interpret to represent the presence of low-calcium (ortho)pyroxene and olivine, materials that may originate from the lunar mantle.",
+          "source_ids": [
+            "ce4-li-2019-vnis-mantle"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Liu D, Liu B, Ren X, Liu J, He Z, et al. (2019). Chang’E-4 initial spectroscopic identification of lunar far-side mantle-derived materials. Nature 569, 378-382.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2019-vnis-mantle",
+              "url": "https://www.nature.com/articles/s41586-019-1189-0",
+              "title": "Chang’E-4 initial spectroscopic identification of lunar far-side mantle-derived materials"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "dffcbe68ba9d98c2a27ffa450f9f1e618910c32ab2c2aaa1a7a431d8f8a2adf2",
+          "excerpt": "Geological context6 suggests that these materials were excavated from below the SPA floor by the nearby 72-km-diameter Finsen impact crater event, and transported to the landing site.",
+          "source_ids": [
+            "ce4-li-2019-vnis-mantle"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Liu D, Liu B, Ren X, Liu J, He Z, et al. (2019). Chang’E-4 initial spectroscopic identification of lunar far-side mantle-derived materials. Nature 569, 378-382.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2019-vnis-mantle",
+              "url": "https://www.nature.com/articles/s41586-019-1189-0",
+              "title": "Chang’E-4 initial spectroscopic identification of lunar far-side mantle-derived materials"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "Hence, the sources of the regolith and the rock boulder analysed by Yutu-2 are unlikely to be representative of the original lunar lower crust or the mantle as claimed by the previous study [44], but rather are the differentiated rocks from the impact melt pond.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "qualifies",
+          "citation": "Lin H, He Z, Yang W, Lin Y, Xu R, Zhang C, et al. (2020). Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool. National Science Review 7, 913-920.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "source_urls": [
+            {
+              "id": "ce4-lin-2020-vnis-olivine-norite",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8288882/fullTextXML",
+              "title": "Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "Furthermore, no olivine-rich materials were found at the CE-4 landing site with low–medium Mg #, suggesting that the source might not be the lunar mantle, although the possibility of the mixture’s coming from the lower crust cannot be ruled out.",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies",
+          "citation": "Zeng Q, Chen S, Zhang Y, Mu Y, et al. (2021). Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission. Scientific Reports 11, 15435.",
+          "excerpt_locator": "Discussion, Fig. 4 text",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "source_urls": [
+            {
+              "id": "ce4-zeng-2021-vnis-21days",
+              "url": "https://www.nature.com/articles/s41598-021-93694-8.pdf",
+              "title": "Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "In view of the effects of space weathering, olivine content may be underestimated,",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies",
+          "citation": "Zeng Q, Chen S, Zhang Y, Mu Y, et al. (2021). Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission. Scientific Reports 11, 15435.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "source_urls": [
+            {
+              "id": "ce4-zeng-2021-vnis-21days",
+              "url": "https://www.nature.com/articles/s41598-021-93694-8.pdf",
+              "title": "Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-olivine-norite-composition",
+        "ce4-vnis-minerals-and-chemistry",
+        "ce4-surface-origin-disagreement"
+      ],
+      "entity_name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-spectral-origin-disagreement"
+    },
+    {
+      "id": "ce4-vnis-minerals-and-chemistry",
+      "entity_id": "change4-observations",
+      "title": "VNIS mineral and chemical estimates",
+      "statement": "Zeng et al. report that plagioclase and pyroxene dominate, with little olivine, and that 50 of 86 observations show higher LCP than HCP in pyroxene. They estimate 7.42–18.82 wt% FeO and 1.48–2.1 wt% TiO2, with a low-medium Mg number (Mg # ~ 55).",
+      "keywords": [
+        "VNIS",
+        "plagioclase",
+        "pyroxene",
+        "olivine",
+        "FeO",
+        "TiO2"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The chemical contents are quoted as ranges, the Mg number is approximate, and olivine content may be underestimated because of space weathering."
+      },
+      "limitations": [
+        "The estimates describe the materials represented in the VNIS observations."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "We find that CE-4 materials are dominated by plagioclase and pyroxene and feature little olivine, with 50 of 86 observations showing higher LCP than HCP in pyroxene.",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "supports",
+          "citation": "Zeng Q, Chen S, Zhang Y, Mu Y, et al. (2021). Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission. Scientific Reports 11, 15435.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "source_urls": [
+            {
+              "id": "ce4-zeng-2021-vnis-21days",
+              "url": "https://www.nature.com/articles/s41598-021-93694-8.pdf",
+              "title": "Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "Estimates of chemical content are 7.42–18.82 wt% FeO and 1.48–2.1 wt% ­TiO2, with a low-medium Mg number (Mg # ~ 55).",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "supports",
+          "citation": "Zeng Q, Chen S, Zhang Y, Mu Y, et al. (2021). Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission. Scientific Reports 11, 15435.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "source_urls": [
+            {
+              "id": "ce4-zeng-2021-vnis-21days",
+              "url": "https://www.nature.com/articles/s41598-021-93694-8.pdf",
+              "title": "Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5",
+          "excerpt": "In view of the effects of space weathering, olivine content may be underestimated,",
+          "source_ids": [
+            "ce4-zeng-2021-vnis-21days"
+          ],
+          "relation": "qualifies",
+          "citation": "Zeng Q, Chen S, Zhang Y, Mu Y, et al. (2021). Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission. Scientific Reports 11, 15435.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/e7cb90658def7eb18534c3ac0600f20d903b3d81/data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+          "source_urls": [
+            {
+              "id": "ce4-zeng-2021-vnis-21days",
+              "url": "https://www.nature.com/articles/s41598-021-93694-8.pdf",
+              "title": "Mineralogical and chemical properties inversed from 21-lunar-day VNIS observations taken during the Chang’E-4 mission"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-olivine-norite-composition"
+      ],
+      "entity_name": "Chang'e 4 observations",
+      "aliases": [
+        "chang'e 4 observations"
+      ],
+      "reviewed_against": "e7cb90658def7eb18534c3ac0600f20d903b3d81",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-vnis-minerals-and-chemistry"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}
