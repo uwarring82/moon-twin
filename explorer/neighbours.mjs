@@ -1,4 +1,4 @@
-// Links to the neighbouring layers. A layer that is missing, malformed or marked unavailable is left out;
+// Links to related projects. A layer that is missing, malformed or marked unavailable is left out;
 // with no usable layer the slot stays hidden. Never throws.
 export function usableLayers(config){
   const rows=config&&Array.isArray(config.layers)?config.layers:[];

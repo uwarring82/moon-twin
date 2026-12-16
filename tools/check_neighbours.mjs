@@ -7,29 +7,51 @@ function fakeSlot(){
   const slot={hidden:true,children:[],ownerDocument:{createElement:()=>({})},replaceChildren(){this.children=[]},append(x){this.children.push(x)}};
   return slot;
 }
-test('private layers are not shown as published',()=>{
-  assert.deepEqual(usableLayers(config),[]);
+test('only the public human-vision prototype is shown today',()=>{
+  assert.deepEqual(usableLayers(config).map(row=>row.id),['human-vision']);
+  const slot=fakeSlot();
+  assert.equal(renderNeighbours(slot,config),1);
+  assert.equal(slot.hidden,false);
+  assert.equal(slot.children[0].textContent,'Human vision model (research prototype, not used here)');
+  assert.equal(slot.children[0].href,'https://github.com/uwarring82/human-vision-model');
 });
-test('both layers appear when available, pinned and https',()=>{
-  const layers=usableLayers({layers:config.layers.map(row=>({...row,available:true}))});
+test('private layers stay unavailable and hidden',()=>{
+  const layers=config.layers.filter(row=>row.id!=='human-vision');
   assert.deepEqual(layers.map(row=>row.id),['technical','cultural']);
+  assert(layers.every(row=>row.available===false));
+  const slot=fakeSlot();
+  assert.equal(renderNeighbours(slot,{layers}),0);
+  assert.equal(slot.hidden,true);
+});
+test('all three entries appear when available, pinned and https',()=>{
+  const layers=usableLayers({layers:config.layers.map(row=>({...row,available:true}))});
+  assert.deepEqual(layers.map(row=>row.id),['technical','cultural','human-vision']);
   assert(config.layers.every(row=>/^[0-9a-f]{8}$/.test(row.pinned_commit)));
   assert.match(config.note,/private/);
 });
-test('a missing layer is dropped and the other still shows',()=>{
+test('missing and malformed entries leave the public prototype visible',()=>{
   const slot=fakeSlot();
-  assert.equal(renderNeighbours(slot,{layers:[{...config.layers[0],available:true},config.layers[1]]}),1);
-  assert.equal(slot.hidden,false);
-  assert.equal(slot.children[0].textContent,'Technical layer');
+  const humanVision=config.layers.find(row=>row.id==='human-vision');
+  for(const layers of [[humanVision],[null,{...config.layers[0],available:true,url:''},humanVision]]){
+    assert.equal(renderNeighbours(slot,{layers}),1);
+    assert.equal(slot.hidden,false);
+    assert.equal(slot.children[0].textContent,humanVision.label);
+  }
 });
-test('no layer, a malformed config or a failed load hides the slot',async()=>{
+test('no layer or a malformed config hides and clears the slot',()=>{
   for(const bad of [null,{},{layers:'x'},{layers:[null,{label:'x',url:'javascript:alert(1)'}]},{layers:[]}]){
     const slot=fakeSlot();
+    renderNeighbours(slot,config);
     assert.equal(renderNeighbours(slot,bad),0);
     assert.equal(slot.hidden,true);
+    assert.deepEqual(slot.children,[]);
   }
+});
+test('a failed load hides and clears previously shown links',async(t)=>{
   const slot=fakeSlot();
-  globalThis.fetch=async()=>{throw new Error('offline')};
+  renderNeighbours(slot,config);
+  t.mock.method(globalThis,'fetch',async()=>{throw new Error('offline')});
   assert.equal(await loadNeighbours(slot),0);
   assert.equal(slot.hidden,true);
+  assert.deepEqual(slot.children,[]);
 });
