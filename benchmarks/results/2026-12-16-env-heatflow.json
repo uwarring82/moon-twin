@@ -1,0 +1,1244 @@
+{
+ "schema_version": "env-result-0.1.0",
+ "generated": "2026-12-16T08:12:12+01:00",
+ "model_commit": "57003ea21ee04b74a4aeb6a13fa5f29e9537caea",
+ "comparison_kind": "consistency_check",
+ "run_by": "Claude Sonnet 5.5 session moon-env-lead-1216, on a Mac; scratch-scale run, not a lab record",
+ "command": "node benchmarks/environment/run-env.mjs --case ID [--h 0.07] [--obs benchmarks/environment/ID-reference.json] --commit HASH",
+ "runs": [
+  {
+   "role": "primary",
+   "case_id": "B102",
+   "H": 0.06,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 0.84,
+     "median_K": 252.925,
+     "rows": 5815,
+     "finite_rows": 5815,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 49,
+     "finite_flagged_rows": 49,
+     "model_K": 244.44087893660145,
+     "residual_K": -8.484121063398561
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 0.91,
+     "median_K": 252.9985,
+     "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.6339477636554,
+     "residual_K": -8.364552236344593
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.01,
+     "median_K": 253.044,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.90903401874152,
+     "residual_K": -8.134965981258489
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 1.29,
+     "median_K": 253.291,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 245.67743298299087,
+     "residual_K": -7.613567017009132
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 1.39,
+     "median_K": 253.389,
+     "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 245.9507435241075,
+     "residual_K": -7.438256475892501
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 0.87,
+     "median_K": 250.8117,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:47:39Z",
+     "last_utc": "1974-06-28T13:20:36Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.52364422945476,
+     "residual_K": -6.288055770545242
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 0.97,
+     "median_K": 250.994,
+     "rows": 5309,
+     "finite_rows": 5309,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:43Z",
+     "last_utc": "1974-06-30T23:20:36Z",
+     "distinct_utc_days": 363,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.79899951670706,
+     "residual_K": -6.195000483292944
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 8.017702638197795,
+     "modelGradient_K_m": 2.7450738290166052,
+     "observedGradient_K_m": 0.8288438256658488,
+     "gradientResidual_K_m": 1.9162300033507564
+    },
+    {
+     "probe": "2",
+     "rms_K": 6.241701545311468,
+     "modelGradient_K_m": 2.75355287252296,
+     "observedGradient_K_m": 1.8229999999999797,
+     "gradientResidual_K_m": 0.9305528725229804
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 243.08090042758602
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 243.47194901385228
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 244.330525212797
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 244.4132905056503
+    },
+    {
+     "depth_m": 0.84,
+     "mean_K": 244.44087893660145
+    },
+    {
+     "depth_m": 0.87,
+     "mean_K": 244.52364422945476
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 244.6339477636554
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 244.77149089119845
+    },
+    {
+     "depth_m": 0.97,
+     "mean_K": 244.79899951670706
+    },
+    {
+     "depth_m": 1.01,
+     "mean_K": 244.90903401874152
+    },
+    {
+     "depth_m": 1.29,
+     "mean_K": 245.67743298299087
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 245.7048501807684
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 245.92343424755762
+    },
+    {
+     "depth_m": 1.39,
+     "mean_K": 245.9507435241075
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 246.98600944749327
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 248.42003738860967
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 101
+   },
+   "sha256": {
+    "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "obs": "549cc5dddbc173fb04c5caa37a1cce6754d97788b6a7c5a9a7fffadbd0f88337",
+    "models": {
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "sensitivity",
+   "case_id": "B102",
+   "H": 0.07,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 0.84,
+     "median_K": 252.925,
+     "rows": 5815,
+     "finite_rows": 5815,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 49,
+     "finite_flagged_rows": 49,
+     "model_K": 244.2144382924319,
+     "residual_K": -8.710561707568104
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 0.91,
+     "median_K": 252.9985,
+     "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.40776637611938,
+     "residual_K": -8.590733623880624
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.01,
+     "median_K": 253.044,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.6832189767853,
+     "residual_K": -8.360781023214713
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 1.29,
+     "median_K": 253.291,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 245.4526389050704,
+     "residual_K": -7.83836109492961
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 1.39,
+     "median_K": 253.389,
+     "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 245.72631151407523,
+     "residual_K": -7.662688485924775
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 0.87,
+     "median_K": 250.8117,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:47:39Z",
+     "last_utc": "1974-06-28T13:20:36Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.29731481434763,
+     "residual_K": -6.5143851856523725
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 0.97,
+     "median_K": 250.994,
+     "rows": 5309,
+     "finite_rows": 5309,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:43Z",
+     "last_utc": "1974-06-30T23:20:36Z",
+     "distinct_utc_days": 363,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 244.57303793651892,
+     "residual_K": -6.420962063481085
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 8.242984268610517,
+     "modelGradient_K_m": 2.7487242494522772,
+     "observedGradient_K_m": 0.8288438256658488,
+     "gradientResidual_K_m": 1.9198804237864284
+    },
+    {
+     "probe": "2",
+     "rms_K": 6.467842305116536,
+     "modelGradient_K_m": 2.757231221712858,
+     "observedGradient_K_m": 1.8229999999999797,
+     "gradientResidual_K_m": 0.9342312217128781
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 242.85189608970472
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 243.24406014977887
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 244.10393626321095
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 244.18681278512668
+    },
+    {
+     "depth_m": 0.84,
+     "mean_K": 244.2144382924319
+    },
+    {
+     "depth_m": 0.87,
+     "mean_K": 244.29731481434763
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 244.40776637611938
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 244.54549267645234
+    },
+    {
+     "depth_m": 0.97,
+     "mean_K": 244.57303793651892
+    },
+    {
+     "depth_m": 1.01,
+     "mean_K": 244.6832189767853
+    },
+    {
+     "depth_m": 1.29,
+     "mean_K": 245.4526389050704
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 245.48009249905084
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 245.69896607862137
+    },
+    {
+     "depth_m": 1.39,
+     "mean_K": 245.72631151407523
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 246.76294611686222
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 248.19886168984533
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 104
+   },
+   "sha256": {
+    "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "obs": "549cc5dddbc173fb04c5caa37a1cce6754d97788b6a7c5a9a7fffadbd0f88337",
+    "models": {
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "primary",
+   "case_id": "B103",
+   "H": 0.06,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11A",
+     "depth_m": 1.3,
+     "median_K": 255.292,
+     "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.7420625959359,
+     "residual_K": -5.54993740406411
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11A",
+     "depth_m": 1.4,
+     "median_K": 255.3885,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.0088175456204,
+     "residual_K": -5.379682454379605
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11B",
+     "depth_m": 1.67,
+     "median_K": 255.7095,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.72761354577977,
+     "residual_K": -4.981886454220216
+    },
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 1.77,
+     "median_K": 255.819,
+     "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.99302885071654,
+     "residual_K": -4.825971149283447
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 1.85,
+     "median_K": 255.9545,
+     "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.20536109466596,
+     "residual_K": -4.749138905334036
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.95,
+     "median_K": 256.05,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.469976390565,
+     "residual_K": -4.580023609435017
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 2.23,
+     "median_K": 256.36,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.20902961721876,
+     "residual_K": -4.150970382781253
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 2.33,
+     "median_K": 256.466,
+     "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.4720813091171,
+     "residual_K": -3.993918690882907
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21A",
+     "depth_m": 1.31,
+     "median_K": 256.0975,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.76883131889093,
+     "residual_K": -6.328668681109093
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21A",
+     "depth_m": 1.4,
+     "median_K": 256.1375,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.0088175456204,
+     "residual_K": -6.1286824543796
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21B",
+     "depth_m": 1.69,
+     "median_K": 256.3235,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.78069660676712,
+     "residual_K": -5.5428033932329015
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21B",
+     "depth_m": 1.78,
+     "median_K": 256.4115,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.0195703812102,
+     "residual_K": -5.3919296187897885
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22A",
+     "depth_m": 1.86,
+     "median_K": 256.501,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.23190262515962,
+     "residual_K": -5.2690973748403565
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22A",
+     "depth_m": 1.96,
+     "median_K": 256.5319,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.49637114865976,
+     "residual_K": -5.035528851340246
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 2.24,
+     "median_K": 256.7337,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.23542437531353,
+     "residual_K": -4.498275624686471
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 2.34,
+     "median_K": 256.8395,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.4983017429237,
+     "residual_K": -4.341198257076286
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 4.803187182859669,
+     "modelGradient_K_m": 2.650636903030432,
+     "observedGradient_K_m": 1.1563811522319885,
+     "gradientResidual_K_m": 1.4942557507984437
+    },
+    {
+     "probe": "2",
+     "rms_K": 5.357340690970292,
+     "modelGradient_K_m": 2.650287344370033,
+     "observedGradient_K_m": 0.719724524622116,
+     "gradientResidual_K_m": 1.930562819747917
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 247.18033479343762
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 247.56211223245418
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 248.4002906747495
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 248.4810915663876
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 248.6965122309384
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 248.8307957449731
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 249.7420625959359
+    },
+    {
+     "depth_m": 1.31,
+     "mean_K": 249.76883131889093
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 249.95548768617357
+    },
+    {
+     "depth_m": 1.4,
+     "mean_K": 250.0088175456204
+    },
+    {
+     "depth_m": 1.67,
+     "mean_K": 250.72761354577977
+    },
+    {
+     "depth_m": 1.69,
+     "mean_K": 250.78069660676712
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 250.99302885071654
+    },
+    {
+     "depth_m": 1.78,
+     "mean_K": 251.0195703812102
+    },
+    {
+     "depth_m": 1.85,
+     "mean_K": 251.20536109466596
+    },
+    {
+     "depth_m": 1.86,
+     "mean_K": 251.23190262515962
+    },
+    {
+     "depth_m": 1.95,
+     "mean_K": 251.469976390565
+    },
+    {
+     "depth_m": 1.96,
+     "mean_K": 251.49637114865976
+    },
+    {
+     "depth_m": 2.23,
+     "mean_K": 252.20902961721876
+    },
+    {
+     "depth_m": 2.24,
+     "mean_K": 252.23542437531353
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 252.39342000769742
+    },
+    {
+     "depth_m": 2.33,
+     "mean_K": 252.4720813091171
+    },
+    {
+     "depth_m": 2.34,
+     "mean_K": 252.4983017429237
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 78
+   },
+   "sha256": {
+    "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "obs": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2",
+    "models": {
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "sensitivity",
+   "case_id": "B103",
+   "H": 0.07,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11A",
+     "depth_m": 1.3,
+     "median_K": 255.292,
+     "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.51920666900278,
+     "residual_K": -5.772793330997217
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11A",
+     "depth_m": 1.4,
+     "median_K": 255.3885,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.78631497387357,
+     "residual_K": -5.6021850261264206
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11B",
+     "depth_m": 1.67,
+     "median_K": 255.7095,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.5060618378627,
+     "residual_K": -5.203438162137303
+    },
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 1.77,
+     "median_K": 255.819,
+     "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.7718275404078,
+     "residual_K": -5.04717245959219
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 1.85,
+     "median_K": 255.9545,
+     "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.9844401024439,
+     "residual_K": -4.970059897556098
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.95,
+     "median_K": 256.05,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.2494040383229,
+     "residual_K": -4.800595961677118
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 2.23,
+     "median_K": 256.36,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.9894293493853,
+     "residual_K": -4.370570650614724
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 2.33,
+     "median_K": 256.466,
+     "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.25282624518633,
+     "residual_K": -4.213173754813681
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21A",
+     "depth_m": 1.31,
+     "median_K": 256.0975,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.54601093871594,
+     "residual_K": -6.551489061284087
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21A",
+     "depth_m": 1.4,
+     "median_K": 256.1375,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 249.78631497387357,
+     "residual_K": -6.351185026126416
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21B",
+     "depth_m": 1.69,
+     "median_K": 256.3235,
+     "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.55921497837173,
+     "residual_K": -5.764285021628297
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21B",
+     "depth_m": 1.78,
+     "median_K": 256.4115,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 250.79840411066232,
+     "residual_K": -5.6130958893376715
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22A",
+     "depth_m": 1.86,
+     "median_K": 256.501,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.01101667269842,
+     "residual_K": -5.489983327301559
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22A",
+     "depth_m": 1.96,
+     "median_K": 256.5319,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 251.27583351371797,
+     "residual_K": -5.256066486282037
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 2.24,
+     "median_K": 256.7337,
+     "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.01585882478037,
+     "residual_K": -4.7178411752196325
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 2.34,
+     "median_K": 256.8395,
+     "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
+     "flagged_rows": 0,
+     "finite_flagged_rows": 0,
+     "model_K": 252.2790810131408,
+     "residual_K": -4.56041898685919
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 5.023187189502365,
+     "modelGradient_K_m": 2.65413317426695,
+     "observedGradient_K_m": 1.1563811522319885,
+     "gradientResidual_K_m": 1.4977520220349616
+    },
+    {
+     "probe": "2",
+     "rms_K": 5.57690534663104,
+     "modelGradient_K_m": 2.6537828431850814,
+     "observedGradient_K_m": 0.719724524622116,
+     "gradientResidual_K_m": 1.9340583185629654
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 246.95331131107164
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 247.3361896205713
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 248.17564554281287
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 248.25655520533041
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 248.47226563214173
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 248.60672809818746
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 249.51920666900278
+    },
+    {
+     "depth_m": 1.31,
+     "mean_K": 249.54601093871594
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 249.73291449126776
+    },
+    {
+     "depth_m": 1.4,
+     "mean_K": 249.78631497387357
+    },
+    {
+     "depth_m": 1.67,
+     "mean_K": 250.5060618378627
+    },
+    {
+     "depth_m": 1.69,
+     "mean_K": 250.55921497837173
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 250.7718275404078
+    },
+    {
+     "depth_m": 1.78,
+     "mean_K": 250.79840411066232
+    },
+    {
+     "depth_m": 1.85,
+     "mean_K": 250.9844401024439
+    },
+    {
+     "depth_m": 1.86,
+     "mean_K": 251.01101667269842
+    },
+    {
+     "depth_m": 1.95,
+     "mean_K": 251.2494040383229
+    },
+    {
+     "depth_m": 1.96,
+     "mean_K": 251.27583351371797
+    },
+    {
+     "depth_m": 2.23,
+     "mean_K": 251.9894293493853
+    },
+    {
+     "depth_m": 2.24,
+     "mean_K": 252.01585882478037
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 252.17406194132286
+    },
+    {
+     "depth_m": 2.33,
+     "mean_K": 252.25282624518633
+    },
+    {
+     "depth_m": 2.34,
+     "mean_K": 252.2790810131408
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 82
+   },
+   "sha256": {
+    "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "obs": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2",
+    "models": {
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  }
+ ],
+ "cross_check": {
+  "what": "Separate explicit finite-difference solver written by the lead, no deep-profile correction, Apollo 15 latitude, 1.5 m domain, 500 periods",
+  "script": "benchmarks/environment/crosscheck-column.py",
+  "surface_mean_K": 204.55,
+  "mean_at_0.84m_K": 243.76
+ }
+}
