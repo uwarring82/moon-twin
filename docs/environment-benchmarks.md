@@ -34,19 +34,18 @@ No site has an environment accuracy claim.
 
 1. Selection, metrics and roles are fixed in the case file before a run. No pass threshold is set this round.
 2. Parameters come from publications and are not changed to reduce a residual. The sensitivity run (H = 0.07 m) is reported beside the primary run and never replaces it.
-3. B104 is unblinded once, after the model commit is written into the case file. ChaSTE data are behind an ISSDC PRADAN registration; creating an account is the owner's decision.
+3. B104 is unblinded once, after model, scorer and reading rule are committed. ChaSTE values are read from the figures of the published paper (owner's decision; no PRADAN account). Case revision 2 records that the first model predictions had been seen, though no observation, when the scoring rules were completed.
 4. Results go to `benchmarks/results/` with model, commit, time and inputs, and inference is marked as inference. The slab is reported beside the candidate wherever it applies.
 5. No environment accuracy is claimed for a landing site until that site's case has run.
 
 ## First results, 16 December 2026
 
-Model commit `e154909`. The multi-layer column (`benchmarks/environment/`) is 4 to 8 K colder than the Apollo 15 and 17 sensors and its gradient is too steep: [table and caveats](../benchmarks/results/2026-12-16-env-heatflow.md). ChaSTE predictions are [recorded before unblinding](../benchmarks/results/2026-12-16-env-chaste-prediction.json); B104 has not been compared.
+Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 to 8.5 K colder than the Apollo 15 and 17 sensors and its gradient is too steep: [table and caveats](../benchmarks/results/2026-12-16-env-heatflow.md). ChaSTE predictions are [recorded before unblinding](../benchmarks/results/2026-12-16-env-chaste-prediction.json); B104 has not been compared.
 
 ## Open questions
 
 - Scale height H: 0.06 m in the parameter table of the preprint, 0.068 m as its fitted mean, 0.07 m in the authors' `heat1d` code.
 - The journal version of Hayne et al. 2017 has not been read.
 - Langseth, Keihm and Peters 1976 and Nagihara et al. 2018 have not been read in full.
-- ChaSTE data terms are not verified.
 - Why the column is colder than the Apollo probes: global albedo and conductivity, probe disturbance, or both.
 - The B104 slope azimuth (due north) is an inference until site terrain is available.

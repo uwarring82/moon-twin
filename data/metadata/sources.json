@@ -100,7 +100,7 @@
     },
     {
       "path": "benchmarks/cases/B104.json",
-      "sha256": "2dc0fb1b7be7b7d926f0a2e7a589462866be37978e335c077ddb849fc029423f"
+      "sha256": "338cde64e008ee1327ba1992fbf4b07cd556cfda092f6397b02fc4dc4afb2dc2"
     },
     {
       "path": "benchmarks/cases/B105.json",
@@ -124,11 +124,15 @@
     },
     {
       "path": "benchmarks/environment/B102-reference.json",
-      "sha256": "55063034e89202b1fd632fa24440a9adda51f038c480fe15fda3b0e1bcf22266"
+      "sha256": "549cc5dddbc173fb04c5caa37a1cce6754d97788b6a7c5a9a7fffadbd0f88337"
     },
     {
       "path": "benchmarks/environment/B103-reference.json",
-      "sha256": "3d4154360999fd6d9e74c7d3d176b403487171fc882dfcf4ceb78e860cfa3bb5"
+      "sha256": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2"
+    },
+    {
+      "path": "benchmarks/environment/crosscheck-column.py",
+      "sha256": "7d3e4bbb50423dd811ba2d5342fb4d6b50a626b1ab2dcb1e74180d7374a754c8"
     },
     {
       "path": "benchmarks/environment/forcing.mjs",
@@ -136,19 +140,23 @@
     },
     {
       "path": "benchmarks/environment/reduce-apollo-hfe.py",
-      "sha256": "fe52957bde5e939cf9c62687f1d7a815169b540dab8dcde004386222624c68a1"
+      "sha256": "0b5c3d71710b2a44b75f172f7c3e823d1db89fe4b2fcf39e6d9b46c8c928df31"
     },
     {
       "path": "benchmarks/environment/regolith-column.mjs",
-      "sha256": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4"
+      "sha256": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a"
     },
     {
       "path": "benchmarks/environment/regolith-column.test.mjs",
-      "sha256": "d3ce7433f2e45c9cf8999495a48969129bba2fec159fb472f6bc99304c8614af"
+      "sha256": "51739120a0ab9eb8939b2f5caf124b01eec01a4acd94cda4cb563f3ae2c11e06"
     },
     {
       "path": "benchmarks/environment/run-env.mjs",
-      "sha256": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae"
+      "sha256": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4"
+    },
+    {
+      "path": "benchmarks/environment/score-b104.mjs",
+      "sha256": "c460d394f6346ee7e59a7d8ae4f06f0befac11376864d49119a25e4e13003eb5"
     },
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
@@ -272,15 +280,15 @@
     },
     {
       "path": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
-      "sha256": "b9822dab48d580817d9abd0f88c3382a8c4c1f2701cbb6b6955f2f1d829c09e2"
+      "sha256": "7a8491a793efb877c86dc2add375016c9c0866503c2aafe36d2099921a8f9b94"
     },
     {
       "path": "benchmarks/results/2026-12-16-env-heatflow.json",
-      "sha256": "4817ec6023755404e383b411024f61fb7550eff3c380081d76576fbf08e9f2b5"
+      "sha256": "bb1497e5381c929d9e11d20823e7c63ae6d304a0c10d208eab69b2090d58c612"
     },
     {
       "path": "benchmarks/results/2026-12-16-env-heatflow.md",
-      "sha256": "7a5ce8398b896e709b0541f41070bf2c24964facd3abad998f9ec0c622ce83f7"
+      "sha256": "7632e4eaa24b97e6fedf2382bf2bbc5cf0d2c6f0b407d7c7184868b66917e416"
     },
     {
       "path": "benchmarks/run.mjs",
@@ -368,7 +376,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "a0c976ab79dc9213624fbcb15fde3e17ac589a1a53e3a73fdb226a4c6fe695cf"
+      "sha256": "828f4d72185117e39ff69935a94cf38c50dc8536ce0b6dd86ed82ea0cbeb5908"
     },
     {
       "path": "data/metadata/project.json",
@@ -532,7 +540,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "fd7103e8487918990d827934679fe5c1b556932940c7b6e894fc3f35db869898"
+      "sha256": "3522d7c1298d42318472621b77ceb0c75ff047dc23a3c245d7ebd87e197d31d3"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -540,7 +548,7 @@
     },
     {
       "path": "docs/environment-benchmarks.md",
-      "sha256": "90d7cc0b2943a8ee7b470bdf4ee32dfe6d1260dcf64aef06fcf7e4be314a8f90"
+      "sha256": "a6355307468334769bb381c71b08129f2ac444308cf60a9bc93024d772976579"
     },
     {
       "path": "docs/fair.md",
@@ -11471,33 +11479,6 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 570,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5908",
-          "context": "repository_reference"
-        }
-      ],
-      "bundled_derivative_rights": [],
-      "doi": null,
-      "publisher": null,
-      "title": null,
-      "evidence_status": "citation_only_not_independently_vetted",
-      "upstream_license": null,
-      "upstream_content_machine_readability": "not_verified",
-      "metadata_gaps": {
-        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
-        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
-        "publisher": "Not recorded in the curated source catalogue.",
-        "title": "Not recorded in the curated source catalogue.",
-        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
-      }
-    },
-    {
-      "id": "url-17415203b4fcd3f89d8e",
-      "url": "https://pradan.issdc.gov.in/ch3/",
-      "catalogue_entries": [],
-      "occurrences": [
-        {
-          "path": "benchmarks/cases/B104.json",
-          "line": 21,
-          "url": "https://pradan.issdc.gov.in/ch3/",
           "context": "repository_reference"
         }
       ],
@@ -25439,7 +25420,7 @@
         },
         {
           "path": "benchmarks/environment/reduce-apollo-hfe.py",
-          "line": 10,
+          "line": 11,
           "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
           "context": "implementation_reference"
         }

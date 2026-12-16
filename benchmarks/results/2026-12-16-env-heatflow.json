@@ -1,10 +1,10 @@
 {
  "schema_version": "env-result-0.1.0",
- "generated": "2026-12-16T07:49:12+01:00",
- "model_commit": "e15490986c1abb06deba0337285d35404e801912",
+ "generated": "2026-12-16T08:12:12+01:00",
+ "model_commit": "57003ea21ee04b74a4aeb6a13fa5f29e9537caea",
  "comparison_kind": "consistency_check",
  "run_by": "Claude Sonnet 5.5 session moon-env-lead-1216, on a Mac; scratch-scale run, not a lab record",
- "command": "node benchmarks/environment/run-env.mjs --case ID [--h 0.07] [--obs benchmarks/environment/ID-reference.json]",
+ "command": "node benchmarks/environment/run-env.mjs --case ID [--h 0.07] [--obs benchmarks/environment/ID-reference.json] --commit HASH",
  "runs": [
   {
    "role": "primary",
@@ -18,9 +18,15 @@
      "depth_m": 0.84,
      "median_K": 252.925,
      "rows": 5815,
+     "finite_rows": 5815,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 49,
-     "model_K": 244.5160008326116,
-     "residual_K": -8.408999167388401
+     "finite_flagged_rows": 49,
+     "model_K": 244.44087893660145,
+     "residual_K": -8.484121063398561
     },
     {
      "probe": "1",
@@ -28,9 +34,15 @@
      "depth_m": 0.91,
      "median_K": 252.9985,
      "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 0,
-     "model_K": 244.70933694419128,
-     "residual_K": -8.289163055808729
+     "finite_flagged_rows": 0,
+     "model_K": 244.6339477636554,
+     "residual_K": -8.364552236344593
     },
     {
      "probe": "1",
@@ -38,9 +50,15 @@
      "depth_m": 1.01,
      "median_K": 253.044,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 244.98444235126397,
-     "residual_K": -8.059557648736046
+     "finite_flagged_rows": 0,
+     "model_K": 244.90903401874152,
+     "residual_K": -8.134965981258489
     },
     {
      "probe": "1",
@@ -48,9 +66,15 @@
      "depth_m": 1.29,
      "median_K": 253.291,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 245.7526703327567,
-     "residual_K": -7.538329667243289
+     "finite_flagged_rows": 0,
+     "model_K": 245.67743298299087,
+     "residual_K": -7.613567017009132
     },
     {
      "probe": "1",
@@ -58,9 +82,15 @@
      "depth_m": 1.39,
      "median_K": 253.389,
      "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 0,
-     "model_K": 246.02586947034422,
-     "residual_K": -7.363130529655791
+     "finite_flagged_rows": 0,
+     "model_K": 245.9507435241075,
+     "residual_K": -7.438256475892501
     },
     {
      "probe": "2",
@@ -68,9 +98,15 @@
      "depth_m": 0.87,
      "median_K": 250.8117,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:47:39Z",
+     "last_utc": "1974-06-28T13:20:36Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 244.59889141624888,
-     "residual_K": -6.212808583751126
+     "finite_flagged_rows": 0,
+     "model_K": 244.52364422945476,
+     "residual_K": -6.288055770545242
     },
     {
      "probe": "2",
@@ -78,104 +114,111 @@
      "depth_m": 0.97,
      "median_K": 250.994,
      "rows": 5309,
+     "finite_rows": 5309,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:43Z",
+     "last_utc": "1974-06-30T23:20:36Z",
+     "distinct_utc_days": 363,
      "flagged_rows": 0,
-     "model_K": 244.8744001884349,
-     "residual_K": -6.119599811565109
+     "finite_flagged_rows": 0,
+     "model_K": 244.79899951670706,
+     "residual_K": -6.195000483292944
     }
    ],
    "probes": [
     {
      "probe": "1",
-     "rms_K": 7.942544504439523,
-     "modelGradient_K_m": 2.7448776431532904,
+     "rms_K": 8.017702638197795,
+     "modelGradient_K_m": 2.7450738290166052,
      "observedGradient_K_m": 0.8288438256658488,
-     "gradientResidual_K_m": 1.9160338174874416
+     "gradientResidual_K_m": 1.9162300033507564
     },
     {
      "probe": "2",
-     "rms_K": 6.166380313929697,
-     "modelGradient_K_m": 2.755087721860151,
+     "rms_K": 6.241701545311468,
+     "modelGradient_K_m": 2.75355287252296,
      "observedGradient_K_m": 1.8229999999999797,
-     "gradientResidual_K_m": 0.9320877218601711
+     "gradientResidual_K_m": 0.9305528725229804
     }
    ],
    "profile": [
     {
      "depth_m": 0.35,
-     "mean_K": 243.1297366250535
+     "mean_K": 243.08090042758602
     },
     {
      "depth_m": 0.49,
-     "mean_K": 243.5377279133381
+     "mean_K": 243.47194901385228
     },
     {
      "depth_m": 0.8,
-     "mean_K": 244.40548005442866
+     "mean_K": 244.330525212797
     },
     {
      "depth_m": 0.83,
-     "mean_K": 244.4883706380659
+     "mean_K": 244.4132905056503
     },
     {
      "depth_m": 0.84,
-     "mean_K": 244.5160008326116
+     "mean_K": 244.44087893660145
     },
     {
      "depth_m": 0.87,
-     "mean_K": 244.59889141624888
+     "mean_K": 244.52364422945476
     },
     {
      "depth_m": 0.91,
-     "mean_K": 244.70933694419128
+     "mean_K": 244.6339477636554
     },
     {
      "depth_m": 0.96,
-     "mean_K": 244.8468896477276
+     "mean_K": 244.77149089119845
     },
     {
      "depth_m": 0.97,
-     "mean_K": 244.8744001884349
+     "mean_K": 244.79899951670706
     },
     {
      "depth_m": 1.01,
-     "mean_K": 244.98444235126397
+     "mean_K": 244.90903401874152
     },
     {
      "depth_m": 1.29,
-     "mean_K": 245.7526703327567
+     "mean_K": 245.67743298299087
     },
     {
      "depth_m": 1.3,
-     "mean_K": 245.7800783006193
+     "mean_K": 245.7048501807684
     },
     {
      "depth_m": 1.38,
-     "mean_K": 245.99857181711582
+     "mean_K": 245.92343424755762
     },
     {
      "depth_m": 1.39,
-     "mean_K": 246.02586947034422
+     "mean_K": 245.9507435241075
     },
     {
      "depth_m": 1.77,
-     "mean_K": 247.06068741253347
+     "mean_K": 246.98600944749327
     },
     {
      "depth_m": 2.3,
-     "mean_K": 248.49408468095385
+     "mean_K": 248.42003738860967
     }
    ],
    "slab": "not applicable",
    "convergence": {
     "converged": true,
-    "periods": 64
+    "periods": 101
    },
    "sha256": {
     "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "obs": "549cc5dddbc173fb04c5caa37a1cce6754d97788b6a7c5a9a7fffadbd0f88337",
     "models": {
-     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
      "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
-     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
      "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
      "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
      "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
@@ -196,9 +239,15 @@
      "depth_m": 0.84,
      "median_K": 252.925,
      "rows": 5815,
+     "finite_rows": 5815,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 49,
-     "model_K": 244.28453848658398,
-     "residual_K": -8.640461513416028
+     "finite_flagged_rows": 49,
+     "model_K": 244.2144382924319,
+     "residual_K": -8.710561707568104
     },
     {
      "probe": "1",
@@ -206,9 +255,15 @@
      "depth_m": 0.91,
      "median_K": 252.9985,
      "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 0,
-     "model_K": 244.47811722107136,
-     "residual_K": -8.52038277892865
+     "finite_flagged_rows": 0,
+     "model_K": 244.40776637611938,
+     "residual_K": -8.590733623880624
     },
     {
      "probe": "1",
@@ -216,9 +271,15 @@
      "depth_m": 1.01,
      "median_K": 253.044,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 244.75358797877598,
-     "residual_K": -8.290412021224029
+     "finite_flagged_rows": 0,
+     "model_K": 244.6832189767853,
+     "residual_K": -8.360781023214713
     },
     {
      "probe": "1",
@@ -226,9 +287,15 @@
      "depth_m": 1.29,
      "median_K": 253.291,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:43Z",
+     "last_utc": "1974-06-28T13:42:16Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 245.52284847676225,
-     "residual_K": -7.768151523237748
+     "finite_flagged_rows": 0,
+     "model_K": 245.4526389050704,
+     "residual_K": -7.83836109492961
     },
     {
      "probe": "1",
@@ -236,9 +303,15 @@
      "depth_m": 1.39,
      "median_K": 253.389,
      "rows": 5821,
+     "finite_rows": 5821,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:26Z",
+     "last_utc": "1974-06-30T23:19:46Z",
+     "distinct_utc_days": 365,
      "flagged_rows": 0,
-     "model_K": 245.79641704345573,
-     "residual_K": -7.592582956544277
+     "finite_flagged_rows": 0,
+     "model_K": 245.72631151407523,
+     "residual_K": -7.662688485924775
     },
     {
      "probe": "2",
@@ -246,9 +319,15 @@
      "depth_m": 0.87,
      "median_K": 250.8117,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:47:39Z",
+     "last_utc": "1974-06-28T13:20:36Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 244.36753249632073,
-     "residual_K": -6.444167503679267
+     "finite_flagged_rows": 0,
+     "model_K": 244.29731481434763,
+     "residual_K": -6.5143851856523725
     },
     {
      "probe": "2",
@@ -256,104 +335,111 @@
      "depth_m": 0.97,
      "median_K": 250.994,
      "rows": 5309,
+     "finite_rows": 5309,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:51:43Z",
+     "last_utc": "1974-06-30T23:20:36Z",
+     "distinct_utc_days": 363,
      "flagged_rows": 0,
-     "model_K": 244.64339967569413,
-     "residual_K": -6.350600324305873
+     "finite_flagged_rows": 0,
+     "model_K": 244.57303793651892,
+     "residual_K": -6.420962063481085
     }
    ],
    "probes": [
     {
      "probe": "1",
-     "rms_K": 8.172844344362995,
-     "modelGradient_K_m": 2.7485431816912382,
+     "rms_K": 8.242984268610517,
+     "modelGradient_K_m": 2.7487242494522772,
      "observedGradient_K_m": 0.8288438256658488,
-     "gradientResidual_K_m": 1.9196993560253894
+     "gradientResidual_K_m": 1.9198804237864284
     },
     {
      "probe": "2",
-     "rms_K": 6.397554974150271,
-     "modelGradient_K_m": 2.7586717937339253,
+     "rms_K": 6.467842305116536,
+     "modelGradient_K_m": 2.757231221712858,
      "observedGradient_K_m": 1.8229999999999797,
-     "gradientResidual_K_m": 0.9356717937339456
+     "gradientResidual_K_m": 0.9342312217128781
     }
    ],
    "profile": [
     {
      "depth_m": 0.35,
-     "mean_K": 242.89728177319665
+     "mean_K": 242.85189608970472
     },
     {
      "depth_m": 0.49,
-     "mean_K": 243.30538864719833
+     "mean_K": 243.24406014977887
     },
     {
      "depth_m": 0.8,
-     "mean_K": 244.17387980693502
+     "mean_K": 244.10393626321095
     },
     {
      "depth_m": 0.83,
-     "mean_K": 244.25687381667177
+     "mean_K": 244.18681278512668
     },
     {
      "depth_m": 0.84,
-     "mean_K": 244.28453848658398
+     "mean_K": 244.2144382924319
     },
     {
      "depth_m": 0.87,
-     "mean_K": 244.36753249632073
+     "mean_K": 244.29731481434763
     },
     {
      "depth_m": 0.91,
-     "mean_K": 244.47811722107136
+     "mean_K": 244.40776637611938
     },
     {
      "depth_m": 0.96,
-     "mean_K": 244.6158525999237
+     "mean_K": 244.54549267645234
     },
     {
      "depth_m": 0.97,
-     "mean_K": 244.64339967569413
+     "mean_K": 244.57303793651892
     },
     {
      "depth_m": 1.01,
-     "mean_K": 244.75358797877598
+     "mean_K": 244.6832189767853
     },
     {
      "depth_m": 1.29,
-     "mean_K": 245.52284847676225
+     "mean_K": 245.4526389050704
     },
     {
      "depth_m": 1.3,
-     "mean_K": 245.55029345280312
+     "mean_K": 245.48009249905084
     },
     {
      "depth_m": 1.38,
-     "mean_K": 245.7690824638167
+     "mean_K": 245.69896607862137
     },
     {
      "depth_m": 1.39,
-     "mean_K": 245.79641704345573
+     "mean_K": 245.72631151407523
     },
     {
      "depth_m": 1.77,
-     "mean_K": 246.83263324759517
+     "mean_K": 246.76294611686222
     },
     {
      "depth_m": 2.3,
-     "mean_K": 248.2679597987799
+     "mean_K": 248.19886168984533
     }
    ],
    "slab": "not applicable",
    "convergence": {
     "converged": true,
-    "periods": 67
+    "periods": 104
    },
    "sha256": {
     "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "obs": "549cc5dddbc173fb04c5caa37a1cce6754d97788b6a7c5a9a7fffadbd0f88337",
     "models": {
-     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
      "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
-     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
      "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
      "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
      "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
@@ -374,9 +460,15 @@
      "depth_m": 1.3,
      "median_K": 255.292,
      "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 249.81372131897052,
-     "residual_K": -5.4782786810294795
+     "finite_flagged_rows": 0,
+     "model_K": 249.7420625959359,
+     "residual_K": -5.54993740406411
     },
     {
      "probe": "1",
@@ -384,9 +476,15 @@
      "depth_m": 1.4,
      "median_K": 255.3885,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.08037000668867,
-     "residual_K": -5.308129993311326
+     "finite_flagged_rows": 0,
+     "model_K": 250.0088175456204,
+     "residual_K": -5.379682454379605
     },
     {
      "probe": "1",
@@ -394,9 +492,15 @@
      "depth_m": 1.67,
      "median_K": 255.7095,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.7988693790676,
-     "residual_K": -4.9106306209323805
+     "finite_flagged_rows": 0,
+     "model_K": 250.72761354577977,
+     "residual_K": -4.981886454220216
     },
     {
      "probe": "1",
@@ -404,9 +508,15 @@
      "depth_m": 1.77,
      "median_K": 255.819,
      "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.06417264343366,
-     "residual_K": -4.754827356566324
+     "finite_flagged_rows": 0,
+     "model_K": 250.99302885071654,
+     "residual_K": -4.825971149283447
     },
     {
      "probe": "1",
@@ -414,9 +524,15 @@
      "depth_m": 1.85,
      "median_K": 255.9545,
      "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.2764152549265,
-     "residual_K": -4.678084745073505
+     "finite_flagged_rows": 0,
+     "model_K": 251.20536109466596,
+     "residual_K": -4.749138905334036
     },
     {
      "probe": "1",
@@ -424,9 +540,15 @@
      "depth_m": 1.95,
      "median_K": 256.05,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 251.54091878203275,
-     "residual_K": -4.509081217967264
+     "finite_flagged_rows": 0,
+     "model_K": 251.469976390565,
+     "residual_K": -4.580023609435017
     },
     {
      "probe": "1",
@@ -434,9 +556,15 @@
      "depth_m": 2.23,
      "median_K": 256.36,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 252.2796596912052,
-     "residual_K": -4.080340308794803
+     "finite_flagged_rows": 0,
+     "model_K": 252.20902961721876,
+     "residual_K": -4.150970382781253
     },
     {
      "probe": "1",
@@ -444,9 +572,15 @@
      "depth_m": 2.33,
      "median_K": 256.466,
      "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 252.54260044811983,
-     "residual_K": -3.9233995518801805
+     "finite_flagged_rows": 0,
+     "model_K": 252.4720813091171,
+     "residual_K": -3.993918690882907
     },
     {
      "probe": "2",
@@ -454,9 +588,15 @@
      "depth_m": 1.31,
      "median_K": 256.0975,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 249.84048156973986,
-     "residual_K": -6.25701843026016
+     "finite_flagged_rows": 0,
+     "model_K": 249.76883131889093,
+     "residual_K": -6.328668681109093
     },
     {
      "probe": "2",
@@ -464,9 +604,15 @@
      "depth_m": 1.4,
      "median_K": 256.1375,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.08037000668867,
-     "residual_K": -6.057129993311321
+     "finite_flagged_rows": 0,
+     "model_K": 250.0088175456204,
+     "residual_K": -6.1286824543796
     },
     {
      "probe": "2",
@@ -474,9 +620,15 @@
      "depth_m": 1.69,
      "median_K": 256.3235,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.8519300319408,
-     "residual_K": -5.471569968059214
+     "finite_flagged_rows": 0,
+     "model_K": 250.78069660676712,
+     "residual_K": -5.5428033932329015
     },
     {
      "probe": "2",
@@ -484,9 +636,15 @@
      "depth_m": 1.78,
      "median_K": 256.4115,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.09070296987028,
-     "residual_K": -5.320797030129711
+     "finite_flagged_rows": 0,
+     "model_K": 251.0195703812102,
+     "residual_K": -5.3919296187897885
     },
     {
      "probe": "2",
@@ -494,9 +652,15 @@
      "depth_m": 1.86,
      "median_K": 256.501,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.30294558136308,
-     "residual_K": -5.1980544186369
+     "finite_flagged_rows": 0,
+     "model_K": 251.23190262515962,
+     "residual_K": -5.2690973748403565
     },
     {
      "probe": "2",
@@ -504,9 +668,15 @@
      "depth_m": 1.96,
      "median_K": 256.5319,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 251.56730238593175,
-     "residual_K": -4.9645976140682535
+     "finite_flagged_rows": 0,
+     "model_K": 251.49637114865976,
+     "residual_K": -5.035528851340246
     },
     {
      "probe": "2",
@@ -514,9 +684,15 @@
      "depth_m": 2.24,
      "median_K": 256.7337,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 252.30604329510422,
-     "residual_K": -4.427656704895782
+     "finite_flagged_rows": 0,
+     "model_K": 252.23542437531353,
+     "residual_K": -4.498275624686471
     },
     {
      "probe": "2",
@@ -524,132 +700,139 @@
      "depth_m": 2.34,
      "median_K": 256.8395,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 252.5688098458371,
-     "residual_K": -4.270690154162878
+     "finite_flagged_rows": 0,
+     "model_K": 252.4983017429237,
+     "residual_K": -4.341198257076286
     }
    ],
    "probes": [
     {
      "probe": "1",
-     "rms_K": 4.732454292046668,
-     "modelGradient_K_m": 2.6495280209024896,
+     "rms_K": 4.803187182859669,
+     "modelGradient_K_m": 2.650636903030432,
      "observedGradient_K_m": 1.1563811522319885,
-     "gradientResidual_K_m": 1.4931468686705012
+     "gradientResidual_K_m": 1.4942557507984437
     },
     {
      "probe": "2",
-     "rms_K": 5.286752309330449,
-     "modelGradient_K_m": 2.6491770632473686,
+     "rms_K": 5.357340690970292,
+     "modelGradient_K_m": 2.650287344370033,
      "observedGradient_K_m": 0.719724524622116,
-     "gradientResidual_K_m": 1.9294525386252526
+     "gradientResidual_K_m": 1.930562819747917
     }
    ],
    "profile": [
     {
      "depth_m": 0.35,
-     "mean_K": 247.2262191082432
+     "mean_K": 247.18033479343762
     },
     {
      "depth_m": 0.49,
-     "mean_K": 247.62448111508513
+     "mean_K": 247.56211223245418
     },
     {
      "depth_m": 0.8,
-     "mean_K": 248.4716465151971
+     "mean_K": 248.4002906747495
     },
     {
      "depth_m": 0.83,
-     "mean_K": 248.55257300889875
+     "mean_K": 248.4810915663876
     },
     {
      "depth_m": 0.91,
-     "mean_K": 248.76830391188105
+     "mean_K": 248.6965122309384
     },
     {
      "depth_m": 0.96,
-     "mean_K": 248.90260038469728
+     "mean_K": 248.8307957449731
     },
     {
      "depth_m": 1.3,
-     "mean_K": 249.81372131897052
+     "mean_K": 249.7420625959359
     },
     {
      "depth_m": 1.31,
-     "mean_K": 249.84048156973986
+     "mean_K": 249.76883131889093
     },
     {
      "depth_m": 1.38,
-     "mean_K": 250.02706188785015
+     "mean_K": 249.95548768617357
     },
     {
      "depth_m": 1.4,
-     "mean_K": 250.08037000668867
+     "mean_K": 250.0088175456204
     },
     {
      "depth_m": 1.67,
-     "mean_K": 250.7988693790676
+     "mean_K": 250.72761354577977
     },
     {
      "depth_m": 1.69,
-     "mean_K": 250.8519300319408
+     "mean_K": 250.78069660676712
     },
     {
      "depth_m": 1.77,
-     "mean_K": 251.06417264343366
+     "mean_K": 250.99302885071654
     },
     {
      "depth_m": 1.78,
-     "mean_K": 251.09070296987028
+     "mean_K": 251.0195703812102
     },
     {
      "depth_m": 1.85,
-     "mean_K": 251.2764152549265
+     "mean_K": 251.20536109466596
     },
     {
      "depth_m": 1.86,
-     "mean_K": 251.30294558136308
+     "mean_K": 251.23190262515962
     },
     {
      "depth_m": 1.95,
-     "mean_K": 251.54091878203275
+     "mean_K": 251.469976390565
     },
     {
      "depth_m": 1.96,
-     "mean_K": 251.56730238593175
+     "mean_K": 251.49637114865976
     },
     {
      "depth_m": 2.23,
-     "mean_K": 252.2796596912052
+     "mean_K": 252.20902961721876
     },
     {
      "depth_m": 2.24,
-     "mean_K": 252.30604329510422
+     "mean_K": 252.23542437531353
     },
     {
      "depth_m": 2.3,
-     "mean_K": 252.463972254968
+     "mean_K": 252.39342000769742
     },
     {
      "depth_m": 2.33,
-     "mean_K": 252.54260044811983
+     "mean_K": 252.4720813091171
     },
     {
      "depth_m": 2.34,
-     "mean_K": 252.5688098458371
+     "mean_K": 252.4983017429237
     }
    ],
    "slab": "not applicable",
    "convergence": {
     "converged": true,
-    "periods": 42
+    "periods": 78
    },
    "sha256": {
     "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "obs": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2",
     "models": {
-     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
      "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
-     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
      "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
      "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
      "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
@@ -670,9 +853,15 @@
      "depth_m": 1.3,
      "median_K": 255.292,
      "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 249.59520085375848,
-     "residual_K": -5.696799146241517
+     "finite_flagged_rows": 0,
+     "model_K": 249.51920666900278,
+     "residual_K": -5.772793330997217
     },
     {
      "probe": "1",
@@ -680,9 +869,15 @@
      "depth_m": 1.4,
      "median_K": 255.3885,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 249.86219595952224,
-     "residual_K": -5.526304040477754
+     "finite_flagged_rows": 0,
+     "model_K": 249.78631497387357,
+     "residual_K": -5.6021850261264206
     },
     {
      "probe": "1",
@@ -690,9 +885,15 @@
      "depth_m": 1.67,
      "median_K": 255.7095,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:40:37Z",
+     "last_utc": "1974-06-28T13:36:23Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.58162746874552,
-     "residual_K": -5.127872531254468
+     "finite_flagged_rows": 0,
+     "model_K": 250.5060618378627,
+     "residual_K": -5.203438162137303
     },
     {
      "probe": "1",
@@ -700,9 +901,15 @@
      "depth_m": 1.77,
      "median_K": 255.819,
      "rows": 9553,
+     "finite_rows": 9553,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 250.84727421689587,
-     "residual_K": -4.9717257831041195
+     "finite_flagged_rows": 0,
+     "model_K": 250.7718275404078,
+     "residual_K": -5.04717245959219
     },
     {
      "probe": "1",
@@ -710,9 +917,15 @@
      "depth_m": 1.85,
      "median_K": 255.9545,
      "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.05979161541615,
-     "residual_K": -4.894708384583851
+     "finite_flagged_rows": 0,
+     "model_K": 250.9844401024439,
+     "residual_K": -4.970059897556098
     },
     {
      "probe": "1",
@@ -720,9 +933,15 @@
      "depth_m": 1.95,
      "median_K": 256.05,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 251.32463690233877,
-     "residual_K": -4.725363097661244
+     "finite_flagged_rows": 0,
+     "model_K": 251.2494040383229,
+     "residual_K": -4.800595961677118
     },
     {
      "probe": "1",
@@ -730,9 +949,15 @@
      "depth_m": 2.23,
      "median_K": 256.36,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:48:08Z",
+     "last_utc": "1974-06-28T13:42:40Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 252.06433071012552,
-     "residual_K": -4.295669289874496
+     "finite_flagged_rows": 0,
+     "model_K": 251.9894293493853,
+     "residual_K": -4.370570650614724
     },
     {
      "probe": "1",
@@ -740,9 +965,15 @@
      "depth_m": 2.33,
      "median_K": 256.466,
      "rows": 9557,
+     "finite_rows": 9557,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:07:49Z",
+     "last_utc": "1974-06-30T23:34:43Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 252.32760985760854,
-     "residual_K": -4.138390142391472
+     "finite_flagged_rows": 0,
+     "model_K": 252.25282624518633,
+     "residual_K": -4.213173754813681
     },
     {
      "probe": "2",
@@ -750,9 +981,15 @@
      "depth_m": 1.31,
      "median_K": 256.0975,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 249.6219959668697,
-     "residual_K": -6.475504033130335
+     "finite_flagged_rows": 0,
+     "model_K": 249.54601093871594,
+     "residual_K": -6.551489061284087
     },
     {
      "probe": "2",
@@ -760,9 +997,15 @@
      "depth_m": 1.4,
      "median_K": 256.1375,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 249.86219595952224,
-     "residual_K": -6.275304040477749
+     "finite_flagged_rows": 0,
+     "model_K": 249.78631497387357,
+     "residual_K": -6.351185026126416
     },
     {
      "probe": "2",
@@ -770,9 +1013,15 @@
      "depth_m": 1.69,
      "median_K": 256.3235,
      "rows": 145,
+     "finite_rows": 145,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:32:01Z",
+     "last_utc": "1974-06-28T13:27:39Z",
+     "distinct_utc_days": 145,
      "flagged_rows": 0,
-     "model_K": 250.6347568183756,
-     "residual_K": -5.688743181624432
+     "finite_flagged_rows": 0,
+     "model_K": 250.55921497837173,
+     "residual_K": -5.764285021628297
     },
     {
      "probe": "2",
@@ -780,9 +1029,15 @@
      "depth_m": 1.78,
      "median_K": 256.4115,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 250.87383889171088,
-     "residual_K": -5.5376611082891145
+     "finite_flagged_rows": 0,
+     "model_K": 250.79840411066232,
+     "residual_K": -5.6130958893376715
     },
     {
      "probe": "2",
@@ -790,9 +1045,15 @@
      "depth_m": 1.86,
      "median_K": 256.501,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 251.08635629023118,
-     "residual_K": -5.4146437097687965
+     "finite_flagged_rows": 0,
+     "model_K": 251.01101667269842,
+     "residual_K": -5.489983327301559
     },
     {
      "probe": "2",
@@ -800,9 +1061,15 @@
      "depth_m": 1.96,
      "median_K": 256.5319,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 251.35105453833117,
-     "residual_K": -5.180845461668838
+     "finite_flagged_rows": 0,
+     "model_K": 251.27583351371797,
+     "residual_K": -5.256066486282037
     },
     {
      "probe": "2",
@@ -810,9 +1077,15 @@
      "depth_m": 2.24,
      "median_K": 256.7337,
      "rows": 146,
+     "finite_rows": 146,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-03T00:24:47Z",
+     "last_utc": "1974-06-28T13:20:49Z",
+     "distinct_utc_days": 146,
      "flagged_rows": 0,
-     "model_K": 252.0907483461179,
-     "residual_K": -4.642951653882108
+     "finite_flagged_rows": 0,
+     "model_K": 252.01585882478037,
+     "residual_K": -4.7178411752196325
     },
     {
      "probe": "2",
@@ -820,132 +1093,139 @@
      "depth_m": 2.34,
      "median_K": 256.8395,
      "rows": 9521,
+     "finite_rows": 9521,
+     "non_finite_rows": 0,
+     "first_utc": "1973-07-01T00:08:38Z",
+     "last_utc": "1974-06-30T23:35:32Z",
+     "distinct_utc_days": 362,
      "flagged_rows": 0,
-     "model_K": 252.35385291180395,
-     "residual_K": -4.485647088196032
+     "finite_flagged_rows": 0,
+     "model_K": 252.2790810131408,
+     "residual_K": -4.56041898685919
     }
    ],
    "probes": [
     {
      "probe": "1",
-     "rms_K": 4.948143149367537,
-     "modelGradient_K_m": 2.6529553529961825,
+     "rms_K": 5.023187189502365,
+     "modelGradient_K_m": 2.65413317426695,
      "observedGradient_K_m": 1.1563811522319885,
-     "gradientResidual_K_m": 1.496574200764194
+     "gradientResidual_K_m": 1.4977520220349616
     },
     {
      "probe": "2",
-     "rms_K": 5.502006893873151,
-     "modelGradient_K_m": 2.652603628599199,
+     "rms_K": 5.57690534663104,
+     "modelGradient_K_m": 2.6537828431850814,
      "observedGradient_K_m": 0.719724524622116,
-     "gradientResidual_K_m": 1.932879103977083
+     "gradientResidual_K_m": 1.9340583185629654
     }
    ],
    "profile": [
     {
      "depth_m": 0.35,
-     "mean_K": 247.00329181905346
+     "mean_K": 246.95331131107164
     },
     {
      "depth_m": 0.49,
-     "mean_K": 247.4028512555888
+     "mean_K": 247.3361896205713
     },
     {
      "depth_m": 0.8,
-     "mean_K": 248.2513654390842
+     "mean_K": 248.17564554281287
     },
     {
      "depth_m": 0.83,
-     "mean_K": 248.33239986604835
+     "mean_K": 248.25655520533041
     },
     {
      "depth_m": 0.91,
-     "mean_K": 248.54841809128885
+     "mean_K": 248.47226563214173
     },
     {
      "depth_m": 0.96,
-     "mean_K": 248.68289047946553
+     "mean_K": 248.60672809818746
     },
     {
      "depth_m": 1.3,
-     "mean_K": 249.59520085375848
+     "mean_K": 249.51920666900278
     },
     {
      "depth_m": 1.31,
-     "mean_K": 249.6219959668697
+     "mean_K": 249.54601093871594
     },
     {
      "depth_m": 1.38,
-     "mean_K": 249.80881860706023
+     "mean_K": 249.73291449126776
     },
     {
      "depth_m": 1.4,
-     "mean_K": 249.86219595952224
+     "mean_K": 249.78631497387357
     },
     {
      "depth_m": 1.67,
-     "mean_K": 250.58162746874552
+     "mean_K": 250.5060618378627
     },
     {
      "depth_m": 1.69,
-     "mean_K": 250.6347568183756
+     "mean_K": 250.55921497837173
     },
     {
      "depth_m": 1.77,
-     "mean_K": 250.84727421689587
+     "mean_K": 250.7718275404078
     },
     {
      "depth_m": 1.78,
-     "mean_K": 250.87383889171088
+     "mean_K": 250.79840411066232
     },
     {
      "depth_m": 1.85,
-     "mean_K": 251.05979161541615
+     "mean_K": 250.9844401024439
     },
     {
      "depth_m": 1.86,
-     "mean_K": 251.08635629023118
+     "mean_K": 251.01101667269842
     },
     {
      "depth_m": 1.95,
-     "mean_K": 251.32463690233877
+     "mean_K": 251.2494040383229
     },
     {
      "depth_m": 1.96,
-     "mean_K": 251.35105453833117
+     "mean_K": 251.27583351371797
     },
     {
      "depth_m": 2.23,
-     "mean_K": 252.06433071012552
+     "mean_K": 251.9894293493853
     },
     {
      "depth_m": 2.24,
-     "mean_K": 252.0907483461179
+     "mean_K": 252.01585882478037
     },
     {
      "depth_m": 2.3,
-     "mean_K": 252.24888069502225
+     "mean_K": 252.17406194132286
     },
     {
      "depth_m": 2.33,
-     "mean_K": 252.32760985760854
+     "mean_K": 252.25282624518633
     },
     {
      "depth_m": 2.34,
-     "mean_K": 252.35385291180395
+     "mean_K": 252.2790810131408
     }
    ],
    "slab": "not applicable",
    "convergence": {
     "converged": true,
-    "periods": 45
+    "periods": 82
    },
    "sha256": {
     "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "obs": "fbd05d71565ffddad007a2ef851cd190bb0c305103eb3e8d6cac065f644b98d2",
     "models": {
-     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "regolith-column.mjs": "c390576da5100353d424a700e65bb167437d2cd1b8d7bd1889bc8602c1ad212a",
      "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
-     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "run-env.mjs": "d696eab3af12152574c6ffc3f781a1b8f79b00a75dc717d3ff08dd45e26fa1c4",
      "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
      "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
      "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
@@ -957,15 +1237,8 @@
  ],
  "cross_check": {
   "what": "Separate explicit finite-difference solver written by the lead, no deep-profile correction, Apollo 15 latitude, 1.5 m domain, 500 periods",
-  "surface_mean_K": {
-   "column": 204.54,
-   "separate": 204.55
-  },
-  "mean_at_0.84m_K": {
-   "column_tolerance_0.001": 244.39,
-   "separate": 243.76
-  },
-  "script_committed": false
- },
- "numerics_note": "The default spin-up tolerance of 0.01 K leaves the 0.84 m mean about 0.1 K above the value at 0.001 K tolerance."
+  "script": "benchmarks/environment/crosscheck-column.py",
+  "surface_mean_K": 204.55,
+  "mean_at_0.84m_K": 243.76
+ }
 }
