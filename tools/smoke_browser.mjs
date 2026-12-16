@@ -6,6 +6,7 @@ import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
+import {siteViews} from '../explorer/site-selection.mjs';
 import {checkArtifactInspection} from './inspection_browser_checks.mjs';
 
 // The explicit publication-only route remains separate from the default full
@@ -338,6 +339,30 @@ async function checkEvidenceMenu(name) {
   await pressEnter();
   assert(!await run("document.querySelector('#scene-evidence').open"),name+' native disclosure closes with keyboard');
 }
+const landingSites = ['apollo11','change-4','chandrayaan-3','luna-17'];
+async function checkLandingLinks(selector) {
+  const links=await run(`[...document.querySelectorAll('${selector} a[href*="?site="]')].map(a=>{
+    const url=new URL(a.href), r=a.getBoundingClientRect();
+    return {id:url.searchParams.get('site'), path:url.pathname, text:a.textContent,
+      visible:a.checkVisibility() && r.height>0 && r.left>=0 && r.right<=innerWidth};
+  })`);
+  assert.deepEqual(links.map(link=>link.id).sort(),[...landingSites].sort(),selector+' offers all four destinations');
+  for(const link of links) {
+    assert.equal(link.path,new URL('surface.html',base).pathname);
+    assert(link.visible && link.text.trim(),selector+' exposes a visible named link for '+link.id);
+  }
+}
+async function openSiteMenu(id) {
+  await run("document.querySelector('#site-switch summary').focus()");
+  await pressEnter();
+  await checkLandingLinks('#site-switch');
+  assert.equal(await run("new URL(document.querySelector('#site-switch [aria-current=page]').href).searchParams.get('site')"),id);
+  assert(await run(`(() => {
+    const rect=document.querySelector('#site-switch nav').getBoundingClientRect();
+    return rect.top>=0 && rect.bottom<=innerHeight && rect.left>=0 && rect.right<=innerWidth;
+  })()`),'site menu fits the viewport');
+}
+
 async function checkRendererFallback() {
   const path='surface.html?mode=replay&time=1969-07-21T18:00:00Z';
   const blockedContext=await command('Page.addScriptToEvaluateOnNewDocument',{source:`
@@ -387,6 +412,12 @@ async function checkRendererFallback() {
       await followLink('#scene-fallback a[href="docs/apollo11-site.html"]','docs/apollo11-site.html');
       await until(()=>run("document.querySelectorAll('#site-plan [data-feature]').length===94"),'2D map without WebGL');
       assert.equal(await run("document.querySelectorAll('#equipment-rows tr').length"),8);
+      await visit('surface.html?site=luna-17');
+      await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'regional fallback');
+      assert(await run("document.querySelector('#status').checkVisibility() && document.querySelector('#status').getBoundingClientRect().left>=0"));
+      await openSiteMenu('luna-17');
+      await followLink('#site-switch a[href="docs/sites.html"]','docs/sites.html');
+      await checkLandingLinks('main');
     }
   } finally {
     await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:blockedContext.identifier});
@@ -415,6 +446,9 @@ async function checkRendererFallback() {
     assert.equal(await run('document.body.dataset.sceneState'),'pending');
     assert(await run("document.querySelector('#scene-fallback').checkVisibility() && document.querySelector('noscript').textContent.includes('reading routes')"),'script-free entry retains reading routes');
     await checkEvidenceMenu('no-javascript-mobile');
+    await run("document.querySelector('#site-switch summary').focus()");
+    await pressEnter();
+    await checkLandingLinks('#site-switch');
     await followLink('#scene-fallback a[href="knowledge/index.html"]','knowledge/index.html');
     await followLink('a[href="entities/apollo11-flag.html"]','knowledge/entities/apollo11-flag.html');
     assert(await run("document.querySelector('#a11-flag-pose-unresolved').textContent.includes('Uncertainty: unknown')"),
@@ -564,16 +598,31 @@ async function checkSite() {
   await checkSceneStartupAccess();
   for(const [width,height,mobile] of [[1280,800,false],[390,844,true]]) {
     await metrics(width,height,mobile);
-    for(const id of ['apollo11','change-4','chandrayaan-3','luna-17']) {
-      await visit('surface.html?site='+id);
+    await visit('index.html');
+    await run("document.querySelector('header a[href=\"#landing-sites\"]').click()");
+    await checkLandingLinks('#landing-sites');
+    // Follow the public entry, then navigate directly between scenes in both directions.
+    const route=mobile ? [...landingSites].reverse() : landingSites;
+    for(const [index,id] of route.entries()) {
+      const selector=index ? '#site-switch' : '#landing-sites';
+      await followLink(`${selector} a[href*="?site=${id}"]`,'surface.html');
       await until(()=>run("document.body.dataset.sceneState==='ready' && document.querySelector('#status').hidden"),'site '+id);
       assert(await run('document.documentElement.scrollWidth<=innerWidth'),'site layout fits viewport');
+      assert.equal(await run("new URLSearchParams(location.search).get('site')"),id);
+      assert.equal(await run("Date.parse(new URLSearchParams(location.search).get('time'))"),Date.parse(siteViews[id].utc));
+      assert.equal(await run("document.body.dataset.site || 'apollo11'"),id);
       if(id!=='apollo11') {
         assert.equal(await run("document.querySelector('#space').dataset.apolloLayers"),'off');
         assert.equal(await run("document.querySelector('#space').dataset.equipmentVisible"),'lander');
         assert.equal(await run("document.querySelectorAll('#originals, #soil-panel, #artifact-inspector').length"),0);
         assert(await run("document.querySelector('#site-limits').textContent.includes('No accuracy claimed')"));
         assert.equal(await run("!!document.querySelector('#site-travel option[value=walk]')"),id!=='luna-17');
+        assert.equal(await run("document.querySelector('#site-earth').disabled"),id==='change-4');
+        assert.equal(await run("document.querySelector('#space').dataset.site"),id);
+        if(id!=='luna-17') {
+          await run("{const t=document.querySelector('#site-travel'); t.value='walk'; t.dispatchEvent(new Event('change'));}");
+          assert(await run("document.querySelector('[data-key=KeyE]').disabled && document.activeElement.id==='space'"));
+        }
         await run("document.querySelector('#site-earth').click()");
         await run("document.querySelector('#site-start').click()");
         await run("{const c=document.querySelector('#display-scale');c.value='logarithmic';c.dispatchEvent(new Event('change'));}");
@@ -581,6 +630,11 @@ async function checkSite() {
         if(id==='chandrayaan-3') assert(await run("document.querySelector('#site-limits').textContent.includes('before landing')"));
       }
       await retainScene(id+(mobile?'-phone':'-desktop'));
+      await openSiteMenu(id);
+      if(index===route.length-1) {
+        await pressEscape();
+        assert(await run("!document.querySelector('#site-switch').open && document.activeElement.matches('#site-switch summary')"));
+      }
     }
   }
   await metrics(1040,700);

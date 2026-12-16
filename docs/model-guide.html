@@ -17,7 +17,7 @@
     <nav aria-label="Main">
       <a href="../index.html">Welcome</a>
       <a href="apollo11.html">Apollo 11</a>
-      <a href="../surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore</a>
+      <a href="../index.html#landing-sites">Landing sites</a>
       <a href="../atlas.html">Atlas</a>
     </nav>
   </header>
@@ -27,7 +27,7 @@
       <p class="kicker">Measurements, models and comparisons</p>
       <h1>How Moon Twin works</h1>
       <p class="lede">A virtual Moon becomes scientifically useful when you can follow a scene back to its evidence, understand the calculation, and examine where it disagrees with a reference.</p>
-      <p>Moon Twin begins with a working landscape around Apollo 11. Spacecraft surveys shape the ground, mission records constrain historical state, and physical models describe the sky and selected surface processes. Their reliability differs. This guide explains what each layer contributes and how to inspect it.</p>
+      <p>The <a href="../index.html#landing-sites">surface explorer</a> opens four surveyed landscapes. Walk or fly at Apollo 11, Chang’e 4 and Chandrayaan-3, or fly over Luna 17. All four views calculate the local sky. The historical reconstruction, soil experiments and observation feeds described here apply to Apollo 11.</p>
     </div>
     <div class="reading-layout">
       <nav class="contents" aria-label="Guide chapters">
@@ -67,7 +67,8 @@
 
         <section class="chapter" id="terrain">
           <h2>2. Surveyed ground</h2>
-          <p>The close landscape covers a 512-metre-wide square around Eagle with elevation samples every 2 metres. A surrounding 10-kilometre survey supplies the regional terrain. The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights. <a href="assumptions.html#terrain">Terrain assumptions</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC stereo survey</a>.</p>
+          <p>Beyond Apollo 11, each view marks the lander position in cyan. Chang’e 4 uses a survey from after landing. The Vikram survey predates Chandrayaan-3. At Luna 17, the regional survey cannot resolve Lunokhod 1 or its tracks. See the <a href="sites.html">map and position sources</a> and <a href="assumptions.html#site-explorer">site-specific limits</a>.</p>
+          <p>At Apollo 11 the close landscape covers a 512-metre-wide square around Eagle with elevation samples every 2 metres. A surrounding 10-kilometre survey supplies the regional terrain. The close orbital photograph has finer, 0.5-metre pixels; image detail does not increase the resolution of the measured heights. <a href="assumptions.html#terrain">Terrain assumptions</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11">LROC stereo survey</a>.</p>
           <p>The walking surface follows the terrain mesh. Fine grain texture, scattered rocks and their positions include illustrative detail. In historical replay, later orbital photographs are an optional reference overlay: they cannot show how the site looked before landing. <a href="assumptions.html#optics">Appearance and reconstruction</a>.</p>
           <details class="technical">
             <summary>Height references and survey boundaries</summary>
@@ -93,7 +94,7 @@
           <p>Geometric contact times describe the meeting of apparent circular discs. Terrain can separately obstruct the view. Moon Twin accounts for overlapping Earth and terrain masks when estimating the visible solar area. Eclipse colour, atmospheric glow and screen adaptation remain illustrative. <a href="assumptions.html#eclipses">Eclipse geometry and limitations</a> · <a href="assumptions.html#optics">Visual appearance</a>.</p>
           <details class="technical">
             <summary>Observer, clocks and reference conventions</summary>
-            <p>The production sky uses Astronomy Engine and a fixed Eagle reference observer. Terrain, light and sky share its tangent frame. The archived Horizons reference uses a high-precision mean-Earth lunar frame; matching frame and observer corrections remains unfinished. UTC, Terrestrial Time (TT) and Barycentric Dynamical Time (TDB) require distinct conversions. The benchmark’s isolated clock experiment changes some discrepancies favourably and others unfavourably, so it has not become a production correction. <a href="assumptions.html#sky">Sky model and time evidence</a>.</p>
+            <p>The sky calculation uses Astronomy Engine in a local frame at the selected landing position. The Apollo 11 view and its benchmarks use a fixed reference observer at Eagle. The archived Horizons reference uses a high-precision mean-Earth lunar frame; matching frame and observer corrections remains unfinished. UTC, Terrestrial Time (TT) and Barycentric Dynamical Time (TDB) require distinct conversions. The benchmark’s isolated clock experiment changes some discrepancies favourably and others unfavourably, so it has not become a production correction. <a href="assumptions.html#sky">Sky model and time evidence</a>.</p>
           </details>
         </section>
 

@@ -4,6 +4,19 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 [Explore Moon Twin in your browser](https://uwarring82.github.io/moon-twin/) · [How Moon Twin works](https://uwarring82.github.io/moon-twin/docs/model-guide.html) · [Apollo 11 site guide](https://uwarring82.github.io/moon-twin/docs/apollo11.html) · [Guided films and transcripts](https://uwarring82.github.io/moon-twin/#tours)
 
+## Explore four landing sites
+
+Choose a mission on the [welcome page](https://uwarring82.github.io/moon-twin/#landing-sites) or switch with **Landing Sites** (**Sites** on phones) in the surface explorer. Each opens at its own daylight epoch. The [map and sources](https://uwarring82.github.io/moon-twin/docs/sites.html) remain readable without WebGL.
+
+| Landing site | Available in the explorer |
+| --- | --- |
+| [Apollo 11](https://uwarring82.github.io/moon-twin/surface.html?site=apollo11&mode=replay&time=1969-07-21T18:00:00Z) | Walk or fly around Tranquility Base, inspect reconstructed hardware and replay historical states. |
+| [Chang’e 4](https://uwarring82.github.io/moon-twin/surface.html?site=change-4) | Walk or fly over the far side in Von Kármán crater. |
+| [Chandrayaan-3](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3) | Walk or fly around Vikram’s mapped position on terrain surveyed before landing. |
+| [Luna 17](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17) | Fly over Mare Imbrium. The regional survey cannot resolve the rover or its tracks. |
+
+The three sites beyond Apollo 11 show surveyed terrain, a cyan lander marker and a sky calculated at the selected site and UTC. Their lander positions lack independent absolute registration. Detailed equipment, mission history and soil experiments remain specific to Apollo 11.
+
 ## Development direction
 
 The [Moon Twin roadmap](docs/roadmap.md) guides three connected directions:
@@ -37,7 +50,7 @@ Start the local server from the repository root with Python 3.9 or newer.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the Tranquility Base explorer](http://127.0.0.1:8000/surface.html) in a browser with WebGL 2. At the default epoch you start beside Eagle at an eye height of 1.65 m. Drag to look, use **WASD** to walk, or choose **Regional overlook** for a flyover. **E / Q** change flight height. Touch controls and a clickable survey map are also available. All scene assets ship with the checkout.
+Choose among [all four sites locally](http://127.0.0.1:8000/#landing-sites) or open [the Tranquility Base explorer](http://127.0.0.1:8000/surface.html) in a browser with WebGL 2. At the default epoch you start beside Eagle at an eye height of 1.65 m. Drag to look, use **WASD** to walk, or choose **Regional overlook** for a flyover. **E / Q** change flight height. Touch controls and a clickable survey map are also available. All scene assets ship with the checkout.
 
 **Evidence & access** in the explorer identifies surveyed terrain, reconstructed hardware, computed quantities, spacecraft observations, illustrative detail and unknowns. Its reading routes remain available if the 3D scene cannot start. The [2D site plan](docs/apollo11-site.html) needs JavaScript but no WebGL; the [scientific guide](docs/model-guide.html), [equipment history](docs/apollo11-equipment.html) and dated [state of the model](docs/model-status.html) also work without JavaScript.
 
@@ -75,7 +88,7 @@ Open the [local sky atlas](http://127.0.0.1:8000/atlas.html) or select **Sky & t
 | The Moon’s origin, interior, rocks, regolith, exosphere, dust, water and radiation | [Science and data categories](docs/science.md) · [Source catalogue](data/sources.tsv) · [Physical parameters and constraints](data/body.json) |
 | Gas from the soil, natural impact ejecta, and human-made orbital debris | [Surface weather experiment](atlas.html#weather) · [Physics, LADEE measurements and weather priorities](docs/lunar-weather.md) |
 | Surface charging, crustal magnetism, plasma, induction and radio | [Map, measurements and research findings](docs/electromagnetism.md) · [View the magnetic map](atlas.html#magnetism) |
-| Landing sites of four countries (draft list) | [Site page](docs/sites.html) · [Site playbook](docs/site-playbook.md) · [Sources and limits](docs/site-candidates.md) |
+| Four landing sites | [Surface explorer](https://uwarring82.github.io/moon-twin/#landing-sites) · [Site page](docs/sites.html) · [Site playbook](docs/site-playbook.md) · [Sources and limits](docs/site-candidates.md) |
 | Terrain, gravity and vertical reference systems | [Terrain guide](docs/terrain.md) · [Grid dimensions, sources and checksums](data/terrain/grids.json) |
 | The Sun, Earth, planets, eclipses, tides, solar wind and irradiance | [Solar System inputs and atlas integration](docs/solar-system.md) · [JPL state vectors](data/environment/solar-system.json) · [Observation provenance](data/environment/observations.json) |
 | Mission history and the objects left on the Moon | [123 mission and payload entries](data/missions/missions.csv) · [96 surface-event records](data/missions/surface-events.csv) · [Five programme dossiers and their manifests](docs/missions.md) |
