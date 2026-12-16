@@ -408,7 +408,7 @@ def benchmark_document_metadata(record, path, content):
         return
     if content.get("case_id"):
         record["native_metadata"].append({"path": path, "pointer": "/", "record": content,
-                                          "is_based_on": [content["manifest"]]})
+                                          "is_based_on": [content["manifest"]] if "manifest" in content else []})
         criteria = content.get("criteria", [])
         record["units"] = [{"quantity": row["quantity"], "unit": row["unit"]}
                            for row in criteria] if isinstance(criteria, list) else []

@@ -1,0 +1,971 @@
+{
+ "schema_version": "env-result-0.1.0",
+ "generated": "2026-12-16T07:49:12+01:00",
+ "model_commit": "e15490986c1abb06deba0337285d35404e801912",
+ "comparison_kind": "consistency_check",
+ "run_by": "Claude Sonnet 5.5 session moon-env-lead-1216, on a Mac; scratch-scale run, not a qsim-ops record",
+ "command": "node benchmarks/environment/run-env.mjs --case ID [--h 0.07] [--obs benchmarks/environment/ID-reference.json]",
+ "runs": [
+  {
+   "role": "primary",
+   "case_id": "B102",
+   "H": 0.06,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 0.84,
+     "median_K": 252.925,
+     "rows": 5815,
+     "flagged_rows": 49,
+     "model_K": 244.5160008326116,
+     "residual_K": -8.408999167388401
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 0.91,
+     "median_K": 252.9985,
+     "rows": 5821,
+     "flagged_rows": 0,
+     "model_K": 244.70933694419128,
+     "residual_K": -8.289163055808729
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.01,
+     "median_K": 253.044,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 244.98444235126397,
+     "residual_K": -8.059557648736046
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 1.29,
+     "median_K": 253.291,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 245.7526703327567,
+     "residual_K": -7.538329667243289
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 1.39,
+     "median_K": 253.389,
+     "rows": 5821,
+     "flagged_rows": 0,
+     "model_K": 246.02586947034422,
+     "residual_K": -7.363130529655791
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 0.87,
+     "median_K": 250.8117,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 244.59889141624888,
+     "residual_K": -6.212808583751126
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 0.97,
+     "median_K": 250.994,
+     "rows": 5309,
+     "flagged_rows": 0,
+     "model_K": 244.8744001884349,
+     "residual_K": -6.119599811565109
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 7.942544504439523,
+     "modelGradient_K_m": 2.7448776431532904,
+     "observedGradient_K_m": 0.8288438256658488,
+     "gradientResidual_K_m": 1.9160338174874416
+    },
+    {
+     "probe": "2",
+     "rms_K": 6.166380313929697,
+     "modelGradient_K_m": 2.755087721860151,
+     "observedGradient_K_m": 1.8229999999999797,
+     "gradientResidual_K_m": 0.9320877218601711
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 243.1297366250535
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 243.5377279133381
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 244.40548005442866
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 244.4883706380659
+    },
+    {
+     "depth_m": 0.84,
+     "mean_K": 244.5160008326116
+    },
+    {
+     "depth_m": 0.87,
+     "mean_K": 244.59889141624888
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 244.70933694419128
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 244.8468896477276
+    },
+    {
+     "depth_m": 0.97,
+     "mean_K": 244.8744001884349
+    },
+    {
+     "depth_m": 1.01,
+     "mean_K": 244.98444235126397
+    },
+    {
+     "depth_m": 1.29,
+     "mean_K": 245.7526703327567
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 245.7800783006193
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 245.99857181711582
+    },
+    {
+     "depth_m": 1.39,
+     "mean_K": 246.02586947034422
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 247.06068741253347
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 248.49408468095385
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 64
+   },
+   "sha256": {
+    "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "models": {
+     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "sensitivity",
+   "case_id": "B102",
+   "H": 0.07,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 0.84,
+     "median_K": 252.925,
+     "rows": 5815,
+     "flagged_rows": 49,
+     "model_K": 244.28453848658398,
+     "residual_K": -8.640461513416028
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 0.91,
+     "median_K": 252.9985,
+     "rows": 5821,
+     "flagged_rows": 0,
+     "model_K": 244.47811722107136,
+     "residual_K": -8.52038277892865
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.01,
+     "median_K": 253.044,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 244.75358797877598,
+     "residual_K": -8.290412021224029
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 1.29,
+     "median_K": 253.291,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 245.52284847676225,
+     "residual_K": -7.768151523237748
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 1.39,
+     "median_K": 253.389,
+     "rows": 5821,
+     "flagged_rows": 0,
+     "model_K": 245.79641704345573,
+     "residual_K": -7.592582956544277
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 0.87,
+     "median_K": 250.8117,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 244.36753249632073,
+     "residual_K": -6.444167503679267
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 0.97,
+     "median_K": 250.994,
+     "rows": 5309,
+     "flagged_rows": 0,
+     "model_K": 244.64339967569413,
+     "residual_K": -6.350600324305873
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 8.172844344362995,
+     "modelGradient_K_m": 2.7485431816912382,
+     "observedGradient_K_m": 0.8288438256658488,
+     "gradientResidual_K_m": 1.9196993560253894
+    },
+    {
+     "probe": "2",
+     "rms_K": 6.397554974150271,
+     "modelGradient_K_m": 2.7586717937339253,
+     "observedGradient_K_m": 1.8229999999999797,
+     "gradientResidual_K_m": 0.9356717937339456
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 242.89728177319665
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 243.30538864719833
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 244.17387980693502
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 244.25687381667177
+    },
+    {
+     "depth_m": 0.84,
+     "mean_K": 244.28453848658398
+    },
+    {
+     "depth_m": 0.87,
+     "mean_K": 244.36753249632073
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 244.47811722107136
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 244.6158525999237
+    },
+    {
+     "depth_m": 0.97,
+     "mean_K": 244.64339967569413
+    },
+    {
+     "depth_m": 1.01,
+     "mean_K": 244.75358797877598
+    },
+    {
+     "depth_m": 1.29,
+     "mean_K": 245.52284847676225
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 245.55029345280312
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 245.7690824638167
+    },
+    {
+     "depth_m": 1.39,
+     "mean_K": 245.79641704345573
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 246.83263324759517
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 248.2679597987799
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 67
+   },
+   "sha256": {
+    "case": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba",
+    "models": {
+     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "primary",
+   "case_id": "B103",
+   "H": 0.06,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11A",
+     "depth_m": 1.3,
+     "median_K": 255.292,
+     "rows": 9553,
+     "flagged_rows": 0,
+     "model_K": 249.81372131897052,
+     "residual_K": -5.4782786810294795
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11A",
+     "depth_m": 1.4,
+     "median_K": 255.3885,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.08037000668867,
+     "residual_K": -5.308129993311326
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11B",
+     "depth_m": 1.67,
+     "median_K": 255.7095,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.7988693790676,
+     "residual_K": -4.9106306209323805
+    },
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 1.77,
+     "median_K": 255.819,
+     "rows": 9553,
+     "flagged_rows": 0,
+     "model_K": 251.06417264343366,
+     "residual_K": -4.754827356566324
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 1.85,
+     "median_K": 255.9545,
+     "rows": 9557,
+     "flagged_rows": 0,
+     "model_K": 251.2764152549265,
+     "residual_K": -4.678084745073505
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.95,
+     "median_K": 256.05,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 251.54091878203275,
+     "residual_K": -4.509081217967264
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 2.23,
+     "median_K": 256.36,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 252.2796596912052,
+     "residual_K": -4.080340308794803
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 2.33,
+     "median_K": 256.466,
+     "rows": 9557,
+     "flagged_rows": 0,
+     "model_K": 252.54260044811983,
+     "residual_K": -3.9233995518801805
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21A",
+     "depth_m": 1.31,
+     "median_K": 256.0975,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 249.84048156973986,
+     "residual_K": -6.25701843026016
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21A",
+     "depth_m": 1.4,
+     "median_K": 256.1375,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.08037000668867,
+     "residual_K": -6.057129993311321
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21B",
+     "depth_m": 1.69,
+     "median_K": 256.3235,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.8519300319408,
+     "residual_K": -5.471569968059214
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21B",
+     "depth_m": 1.78,
+     "median_K": 256.4115,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 251.09070296987028,
+     "residual_K": -5.320797030129711
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22A",
+     "depth_m": 1.86,
+     "median_K": 256.501,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 251.30294558136308,
+     "residual_K": -5.1980544186369
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22A",
+     "depth_m": 1.96,
+     "median_K": 256.5319,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 251.56730238593175,
+     "residual_K": -4.9645976140682535
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 2.24,
+     "median_K": 256.7337,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 252.30604329510422,
+     "residual_K": -4.427656704895782
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 2.34,
+     "median_K": 256.8395,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 252.5688098458371,
+     "residual_K": -4.270690154162878
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 4.732454292046668,
+     "modelGradient_K_m": 2.6495280209024896,
+     "observedGradient_K_m": 1.1563811522319885,
+     "gradientResidual_K_m": 1.4931468686705012
+    },
+    {
+     "probe": "2",
+     "rms_K": 5.286752309330449,
+     "modelGradient_K_m": 2.6491770632473686,
+     "observedGradient_K_m": 0.719724524622116,
+     "gradientResidual_K_m": 1.9294525386252526
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 247.2262191082432
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 247.62448111508513
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 248.4716465151971
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 248.55257300889875
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 248.76830391188105
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 248.90260038469728
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 249.81372131897052
+    },
+    {
+     "depth_m": 1.31,
+     "mean_K": 249.84048156973986
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 250.02706188785015
+    },
+    {
+     "depth_m": 1.4,
+     "mean_K": 250.08037000668867
+    },
+    {
+     "depth_m": 1.67,
+     "mean_K": 250.7988693790676
+    },
+    {
+     "depth_m": 1.69,
+     "mean_K": 250.8519300319408
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 251.06417264343366
+    },
+    {
+     "depth_m": 1.78,
+     "mean_K": 251.09070296987028
+    },
+    {
+     "depth_m": 1.85,
+     "mean_K": 251.2764152549265
+    },
+    {
+     "depth_m": 1.86,
+     "mean_K": 251.30294558136308
+    },
+    {
+     "depth_m": 1.95,
+     "mean_K": 251.54091878203275
+    },
+    {
+     "depth_m": 1.96,
+     "mean_K": 251.56730238593175
+    },
+    {
+     "depth_m": 2.23,
+     "mean_K": 252.2796596912052
+    },
+    {
+     "depth_m": 2.24,
+     "mean_K": 252.30604329510422
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 252.463972254968
+    },
+    {
+     "depth_m": 2.33,
+     "mean_K": 252.54260044811983
+    },
+    {
+     "depth_m": 2.34,
+     "mean_K": 252.5688098458371
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 42
+   },
+   "sha256": {
+    "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "models": {
+     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  },
+  {
+   "role": "sensitivity",
+   "case_id": "B103",
+   "H": 0.07,
+   "A0": 0.12,
+   "residuals": [
+    {
+     "probe": "1",
+     "sensor": "TG11A",
+     "depth_m": 1.3,
+     "median_K": 255.292,
+     "rows": 9553,
+     "flagged_rows": 0,
+     "model_K": 249.59520085375848,
+     "residual_K": -5.696799146241517
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11A",
+     "depth_m": 1.4,
+     "median_K": 255.3885,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 249.86219595952224,
+     "residual_K": -5.526304040477754
+    },
+    {
+     "probe": "1",
+     "sensor": "TR11B",
+     "depth_m": 1.67,
+     "median_K": 255.7095,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.58162746874552,
+     "residual_K": -5.127872531254468
+    },
+    {
+     "probe": "1",
+     "sensor": "TG11B",
+     "depth_m": 1.77,
+     "median_K": 255.819,
+     "rows": 9553,
+     "flagged_rows": 0,
+     "model_K": 250.84727421689587,
+     "residual_K": -4.9717257831041195
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12A",
+     "depth_m": 1.85,
+     "median_K": 255.9545,
+     "rows": 9557,
+     "flagged_rows": 0,
+     "model_K": 251.05979161541615,
+     "residual_K": -4.894708384583851
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12A",
+     "depth_m": 1.95,
+     "median_K": 256.05,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 251.32463690233877,
+     "residual_K": -4.725363097661244
+    },
+    {
+     "probe": "1",
+     "sensor": "TR12B",
+     "depth_m": 2.23,
+     "median_K": 256.36,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 252.06433071012552,
+     "residual_K": -4.295669289874496
+    },
+    {
+     "probe": "1",
+     "sensor": "TG12B",
+     "depth_m": 2.33,
+     "median_K": 256.466,
+     "rows": 9557,
+     "flagged_rows": 0,
+     "model_K": 252.32760985760854,
+     "residual_K": -4.138390142391472
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21A",
+     "depth_m": 1.31,
+     "median_K": 256.0975,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 249.6219959668697,
+     "residual_K": -6.475504033130335
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21A",
+     "depth_m": 1.4,
+     "median_K": 256.1375,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 249.86219595952224,
+     "residual_K": -6.275304040477749
+    },
+    {
+     "probe": "2",
+     "sensor": "TR21B",
+     "depth_m": 1.69,
+     "median_K": 256.3235,
+     "rows": 145,
+     "flagged_rows": 0,
+     "model_K": 250.6347568183756,
+     "residual_K": -5.688743181624432
+    },
+    {
+     "probe": "2",
+     "sensor": "TG21B",
+     "depth_m": 1.78,
+     "median_K": 256.4115,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 250.87383889171088,
+     "residual_K": -5.5376611082891145
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22A",
+     "depth_m": 1.86,
+     "median_K": 256.501,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 251.08635629023118,
+     "residual_K": -5.4146437097687965
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22A",
+     "depth_m": 1.96,
+     "median_K": 256.5319,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 251.35105453833117,
+     "residual_K": -5.180845461668838
+    },
+    {
+     "probe": "2",
+     "sensor": "TR22B",
+     "depth_m": 2.24,
+     "median_K": 256.7337,
+     "rows": 146,
+     "flagged_rows": 0,
+     "model_K": 252.0907483461179,
+     "residual_K": -4.642951653882108
+    },
+    {
+     "probe": "2",
+     "sensor": "TG22B",
+     "depth_m": 2.34,
+     "median_K": 256.8395,
+     "rows": 9521,
+     "flagged_rows": 0,
+     "model_K": 252.35385291180395,
+     "residual_K": -4.485647088196032
+    }
+   ],
+   "probes": [
+    {
+     "probe": "1",
+     "rms_K": 4.948143149367537,
+     "modelGradient_K_m": 2.6529553529961825,
+     "observedGradient_K_m": 1.1563811522319885,
+     "gradientResidual_K_m": 1.496574200764194
+    },
+    {
+     "probe": "2",
+     "rms_K": 5.502006893873151,
+     "modelGradient_K_m": 2.652603628599199,
+     "observedGradient_K_m": 0.719724524622116,
+     "gradientResidual_K_m": 1.932879103977083
+    }
+   ],
+   "profile": [
+    {
+     "depth_m": 0.35,
+     "mean_K": 247.00329181905346
+    },
+    {
+     "depth_m": 0.49,
+     "mean_K": 247.4028512555888
+    },
+    {
+     "depth_m": 0.8,
+     "mean_K": 248.2513654390842
+    },
+    {
+     "depth_m": 0.83,
+     "mean_K": 248.33239986604835
+    },
+    {
+     "depth_m": 0.91,
+     "mean_K": 248.54841809128885
+    },
+    {
+     "depth_m": 0.96,
+     "mean_K": 248.68289047946553
+    },
+    {
+     "depth_m": 1.3,
+     "mean_K": 249.59520085375848
+    },
+    {
+     "depth_m": 1.31,
+     "mean_K": 249.6219959668697
+    },
+    {
+     "depth_m": 1.38,
+     "mean_K": 249.80881860706023
+    },
+    {
+     "depth_m": 1.4,
+     "mean_K": 249.86219595952224
+    },
+    {
+     "depth_m": 1.67,
+     "mean_K": 250.58162746874552
+    },
+    {
+     "depth_m": 1.69,
+     "mean_K": 250.6347568183756
+    },
+    {
+     "depth_m": 1.77,
+     "mean_K": 250.84727421689587
+    },
+    {
+     "depth_m": 1.78,
+     "mean_K": 250.87383889171088
+    },
+    {
+     "depth_m": 1.85,
+     "mean_K": 251.05979161541615
+    },
+    {
+     "depth_m": 1.86,
+     "mean_K": 251.08635629023118
+    },
+    {
+     "depth_m": 1.95,
+     "mean_K": 251.32463690233877
+    },
+    {
+     "depth_m": 1.96,
+     "mean_K": 251.35105453833117
+    },
+    {
+     "depth_m": 2.23,
+     "mean_K": 252.06433071012552
+    },
+    {
+     "depth_m": 2.24,
+     "mean_K": 252.0907483461179
+    },
+    {
+     "depth_m": 2.3,
+     "mean_K": 252.24888069502225
+    },
+    {
+     "depth_m": 2.33,
+     "mean_K": 252.32760985760854
+    },
+    {
+     "depth_m": 2.34,
+     "mean_K": 252.35385291180395
+    }
+   ],
+   "slab": "not applicable",
+   "convergence": {
+    "converged": true,
+    "periods": 45
+   },
+   "sha256": {
+    "case": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d",
+    "models": {
+     "regolith-column.mjs": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4",
+     "forcing.mjs": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815",
+     "run-env.mjs": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae",
+     "../../explorer/soil.mjs": "e3c4a924d7c704f26aa3e377964aca002fd32e6725f2a3b90c1ba6a65d430661",
+     "../../explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+     "../../explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85",
+     "../../explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+     "../../explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d"
+    }
+   }
+  }
+ ],
+ "cross_check": {
+  "what": "Separate explicit finite-difference solver written by the lead, no deep-profile correction, Apollo 15 latitude, 1.5 m domain, 500 periods",
+  "surface_mean_K": {
+   "column": 204.54,
+   "separate": 204.55
+  },
+  "mean_at_0.84m_K": {
+   "column_tolerance_0.001": 244.39,
+   "separate": 243.76
+  },
+  "script_committed": false
+ },
+ "numerics_note": "The default spin-up tolerance of 0.01 K leaves the 0.84 m mean about 0.1 K above the value at 0.001 K tolerance."
+}

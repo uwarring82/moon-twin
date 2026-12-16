@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "211de16289dbc535a47ce55b59cd972ca59cfff1d6875e67fc54bef200a8f3c4"
+    "sha256": "e92219e10b30291b33787132401458f6753d568eb9864d3506c2c388ac10578d"
   },
   "inputs": [
     {
@@ -87,6 +87,30 @@
       "sha256": "2566377db931b8e6700a7865f6771b2c52e88b3689d4c47006f26ee0afd4a609"
     },
     {
+      "path": "benchmarks/cases/B101.json",
+      "sha256": "5418cf5c2af0e066e0bf482eec30974a3e1bb6a9861020b9f330eeae38d9c2d6"
+    },
+    {
+      "path": "benchmarks/cases/B102.json",
+      "sha256": "e6fced386e3560aca5d8dc862f494383a7cedda9a9af63606f916d0eb154b5ba"
+    },
+    {
+      "path": "benchmarks/cases/B103.json",
+      "sha256": "da065e86946e0d13cd822cf3d462cb15714921c6f751342befbd06d8f269751d"
+    },
+    {
+      "path": "benchmarks/cases/B104.json",
+      "sha256": "512c589279471d2dcee75b45237cb3039aaa3161079420d8fdf7fb7e09b374ad"
+    },
+    {
+      "path": "benchmarks/cases/B105.json",
+      "sha256": "2ce8b07d6d42a99c87686dea1dc23e1f14b9a03becc827c1999fd25403cd1f37"
+    },
+    {
+      "path": "benchmarks/cases/B106.json",
+      "sha256": "64a89abd6a114b9ee6ce453d608b6006541b44a2db7f891929f3137c22b3e5f1"
+    },
+    {
       "path": "benchmarks/clock.mjs",
       "sha256": "115a8f0226bcd778c912ad122aa9c4944adec0ac76f6c6a591445d933fdcd346"
     },
@@ -97,6 +121,34 @@
     {
       "path": "benchmarks/contact-bias-diagnostic.test.mjs",
       "sha256": "527617df0eb2ec44048ef115368027f6f747b47f30f80cc3012f190e2f6834de"
+    },
+    {
+      "path": "benchmarks/environment/B102-reference.json",
+      "sha256": "55063034e89202b1fd632fa24440a9adda51f038c480fe15fda3b0e1bcf22266"
+    },
+    {
+      "path": "benchmarks/environment/B103-reference.json",
+      "sha256": "3d4154360999fd6d9e74c7d3d176b403487171fc882dfcf4ceb78e860cfa3bb5"
+    },
+    {
+      "path": "benchmarks/environment/forcing.mjs",
+      "sha256": "81fef18f765d235f6646ed2761a311e27148dc11abe2949cff40ba64643fb815"
+    },
+    {
+      "path": "benchmarks/environment/reduce-apollo-hfe.py",
+      "sha256": "fe52957bde5e939cf9c62687f1d7a815169b540dab8dcde004386222624c68a1"
+    },
+    {
+      "path": "benchmarks/environment/regolith-column.mjs",
+      "sha256": "da76d66505eb4bb3dd48128355aeadfa53afdb649d39bc9535f5dba2b820dcb4"
+    },
+    {
+      "path": "benchmarks/environment/regolith-column.test.mjs",
+      "sha256": "d3ce7433f2e45c9cf8999495a48969129bba2fec159fb472f6bc99304c8614af"
+    },
+    {
+      "path": "benchmarks/environment/run-env.mjs",
+      "sha256": "590152445221532ba7b981aaec43a6af542a2341a08dee8a4627c770fc31d3ae"
     },
     {
       "path": "benchmarks/fixtures/apollo11-photographs/v1/README.md",
@@ -219,6 +271,18 @@
       "sha256": "d40814453f9ca7623e466b19a516e384db41ddc58b86e1145e51330f06347179"
     },
     {
+      "path": "benchmarks/results/2026-12-16-env-chaste-prediction.json",
+      "sha256": "e3ed007301a87507625ae205c79fe8da1bf3fe56c112ef0643f39c1a5a732311"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-heatflow.json",
+      "sha256": "0789da4a747a7c0b66e60e974eefc81f8ddb1f00940aa15585fbb106f8116d6e"
+    },
+    {
+      "path": "benchmarks/results/2026-12-16-env-heatflow.md",
+      "sha256": "6b3cef29e048254b814bf52d38ab8dd29c3274bf95f159c1acbd50792ac67986"
+    },
+    {
       "path": "benchmarks/run.mjs",
       "sha256": "bd88af1814677094b9a694b58672141ee11715c93ed3691fb7d16b8eb0b1ae35"
     },
@@ -304,7 +368,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "e46aba9d59c339c59c672ce8822aa9bc78af3c80d87bb71b4e5050bd7d037ec5"
+      "sha256": "a0c976ab79dc9213624fbcb15fde3e17ac589a1a53e3a73fdb226a4c6fe695cf"
     },
     {
       "path": "data/metadata/project.json",
@@ -468,11 +532,15 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "1bb11b3f60cffd8dede9de01e826de2cdacd1adc544210e7109380abdc656f40"
+      "sha256": "fd7103e8487918990d827934679fe5c1b556932940c7b6e894fc3f35db869898"
     },
     {
       "path": "docs/electromagnetism.md",
       "sha256": "464e3edf222ae9b21b848e2fa900c8722b6a459f78cc950b24a487e34381573c"
+    },
+    {
+      "path": "docs/environment-benchmarks.md",
+      "sha256": "01aa19e858e3ecea11b248f638f0d85056ba77a693736fea70a9489299bf586d"
     },
     {
       "path": "docs/fair.md",
@@ -648,7 +716,7 @@
     },
     {
       "path": "docs/lunar-weather.md",
-      "sha256": "d98a610b29eb4e4ac8d3ac32a631433d0649ce9ce12455abe2497a4e4df39816"
+      "sha256": "05ef1d1fb13747917818ca1af45a7cefb955fa70ce89e6f8ad310786794dc26c"
     },
     {
       "path": "docs/missions.md",
@@ -1147,7 +1215,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 220,
+          "line": 222,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
           "context": "repository_reference"
         },
@@ -2379,13 +2447,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 183,
+          "line": 185,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
@@ -2457,7 +2525,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 183,
+          "line": 185,
           "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
           "context": "repository_reference"
         }
@@ -2511,7 +2579,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 222,
+          "line": 224,
           "url": "https://images.nasa.gov/details/as11-40-5874",
           "context": "repository_reference"
         }
@@ -2613,12 +2681,6 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 206,
-          "url": "https://images.nasa.gov/details/as11-40-5927",
-          "context": "repository_reference"
-        },
-        {
-          "path": "docs/assumptions.html",
           "line": 208,
           "url": "https://images.nasa.gov/details/as11-40-5927",
           "context": "repository_reference"
@@ -2626,6 +2688,12 @@
         {
           "path": "docs/assumptions.html",
           "line": 210,
+          "url": "https://images.nasa.gov/details/as11-40-5927",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 212,
           "url": "https://images.nasa.gov/details/as11-40-5927",
           "context": "repository_reference"
         },
@@ -2685,13 +2753,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 210,
+          "line": 212,
           "url": "https://images.nasa.gov/details/as11-40-5948",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 222,
+          "line": 224,
           "url": "https://images.nasa.gov/details/as11-40-5948",
           "context": "repository_reference"
         },
@@ -2803,7 +2871,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 214,
+          "line": 216,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "context": "repository_reference"
         },
@@ -2971,7 +3039,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 224,
+          "line": 226,
           "url": "https://archive.org/details/Apollo11Audio",
           "context": "repository_reference"
         }
@@ -3091,7 +3159,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 228,
+          "line": 230,
           "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
           "context": "repository_reference"
         }
@@ -3163,7 +3231,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
           "context": "repository_reference"
         }
@@ -3235,7 +3303,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
           "context": "repository_reference"
         }
@@ -3379,7 +3447,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 170,
+          "line": 172,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
           "context": "repository_reference"
         }
@@ -3451,7 +3519,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 170,
+          "line": 172,
           "url": "https://ntrs.nasa.gov/citations/19700025193",
           "context": "repository_reference"
         }
@@ -3517,7 +3585,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 183,
+          "line": 185,
           "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
           "context": "repository_reference"
         }
@@ -3583,7 +3651,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 222,
+          "line": 224,
           "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
           "context": "repository_reference"
         }
@@ -3643,7 +3711,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://3d.si.edu/object/nasm_A19730062000",
           "context": "repository_reference"
         }
@@ -3703,13 +3771,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 220,
+          "line": 222,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 222,
+          "line": 224,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
@@ -3829,7 +3897,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 191,
+          "line": 193,
           "url": "https://ntrs.nasa.gov/citations/19690027073",
           "context": "repository_reference"
         }
@@ -3883,7 +3951,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 224,
+          "line": 226,
           "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
           "context": "repository_reference"
         }
@@ -4087,7 +4155,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 156,
+          "line": 158,
           "url": "https://doi.org/10.3847/PSJ/acf19b",
           "context": "repository_reference"
         },
@@ -4487,7 +4555,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 160,
+          "line": 162,
           "url": "https://doi.org/10.1002/2015GL064120",
           "context": "repository_reference"
         },
@@ -4594,7 +4662,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 156,
+          "line": 158,
           "url": "https://doi.org/10.1002/2017JE005352",
           "context": "repository_reference"
         },
@@ -4653,7 +4721,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 252,
+          "line": 254,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -5112,7 +5180,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 250,
+          "line": 252,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -5152,6 +5220,12 @@
         }
       ],
       "occurrences": [
+        {
+          "path": "benchmarks/cases/B101.json",
+          "line": 16,
+          "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
+          "context": "repository_reference"
+        },
         {
           "path": "benchmarks/references.json",
           "line": 151,
@@ -5309,7 +5383,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 242,
+          "line": 244,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -5517,7 +5591,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 250,
+          "line": 252,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -5612,7 +5686,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 244,
+          "line": 246,
           "url": "https://ssd.jpl.nasa.gov/astro_par.html",
           "context": "repository_reference"
         },
@@ -5708,7 +5782,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 202,
+          "line": 204,
           "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_HAPKEPARAMMAP/WAC_HAPKEPARAMMAP_643NM.IMG",
           "context": "repository_reference"
         }
@@ -6343,13 +6417,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 168,
+          "line": 170,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 226,
+          "line": 228,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
           "context": "repository_reference"
         },
@@ -7542,13 +7616,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 166,
+          "line": 168,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 185,
+          "line": 187,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
@@ -7762,7 +7836,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 258,
+          "line": 260,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -7810,7 +7884,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 252,
+          "line": 254,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -7864,7 +7938,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 172,
+          "line": 174,
           "url": "https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html",
           "context": "repository_reference"
         }
@@ -9265,7 +9339,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 194,
+          "line": 196,
           "url": "https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1",
           "context": "repository_reference"
         },
@@ -9612,7 +9686,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 252,
+          "line": 254,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -9892,6 +9966,33 @@
       }
     },
     {
+      "id": "url-034cbf9bc9f4b0cd861d",
+      "url": "https://github.com/phayne/heat1d",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 148,
+          "url": "https://github.com/phayne/heat1d",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-039a0de25f05b7b3288f",
       "url": "https://github.com/uwarring82/moon-twin/blob/806279e59009c098cdc61b41dea215cd44d3654b/data/validation/plan.json",
       "catalogue_entries": [],
@@ -10138,7 +10239,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 200,
+          "line": 202,
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK11525/",
           "context": "repository_reference"
         },
@@ -10291,7 +10392,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 214,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_craterlets.mjs",
           "context": "repository_reference"
         }
@@ -10420,7 +10521,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 178,
+          "line": 180,
           "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf#page=168",
           "context": "repository_reference"
         },
@@ -10542,6 +10643,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 996,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5956",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-0d987bcd8073365de1ac",
+      "url": "https://www.hou.usra.edu/meetings/lpsc2015/pdf/2949.pdf",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B105.json",
+          "line": 11,
+          "url": "https://www.hou.usra.edu/meetings/lpsc2015/pdf/2949.pdf",
           "context": "repository_reference"
         }
       ],
@@ -10762,7 +10890,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 262,
+          "line": 264,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
           "context": "repository_reference"
         },
@@ -11362,6 +11490,33 @@
       }
     },
     {
+      "id": "url-17415203b4fcd3f89d8e",
+      "url": "https://pradan.issdc.gov.in/ch3/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B104.json",
+          "line": 20,
+          "url": "https://pradan.issdc.gov.in/ch3/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-177ea23354231a8c0e69",
       "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/f59268bd-1569-406c-a45f-25be8d151570/content",
       "catalogue_entries": [],
@@ -11773,7 +11928,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 200,
+          "line": 202,
           "url": "https://www.solarsystemscope.com/textures/",
           "context": "repository_reference"
         },
@@ -11961,6 +12116,32 @@
       }
     },
     {
+      "id": "url-2374b1283c88a4a841fc",
+      "url": "https://doi.org/10.1126/sciadv.abk1760",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B106.json",
+          "line": 14,
+          "url": "https://doi.org/10.1126/sciadv.abk1760",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": "10.1126/sciadv.abk1760",
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue."
+      }
+    },
+    {
       "id": "url-23fd2597f6fd05d0b981",
       "url": "https://en.wikipedia.org/wiki/Space_Launch_System",
       "catalogue_entries": [],
@@ -12102,7 +12283,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 230,
+          "line": 232,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "context": "repository_reference"
         },
@@ -12162,7 +12343,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 210,
+          "line": 212,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/drapes.mjs",
           "context": "repository_reference"
         }
@@ -12516,7 +12697,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 214,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/craterlets.mjs",
           "context": "repository_reference"
         }
@@ -13045,7 +13226,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 210,
+          "line": 212,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_drapes.mjs",
           "context": "repository_reference"
         }
@@ -13183,7 +13364,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 192,
+          "line": 194,
           "url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
           "context": "repository_reference"
         }
@@ -13342,13 +13523,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 224,
+          "line": 226,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 228,
+          "line": 230,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         }
@@ -13954,7 +14135,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 214,
           "url": "https://arxiv.org/abs/1902.07746",
           "context": "repository_reference"
         }
@@ -14485,7 +14666,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 191,
+          "line": 193,
           "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
           "context": "repository_reference"
         }
@@ -15109,7 +15290,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 158,
+          "line": 160,
           "url": "https://www.hou.usra.edu/meetings/lunarvolatiles2018/pdf/5004.pdf",
           "context": "repository_reference"
         }
@@ -16183,7 +16364,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 196,
+          "line": 198,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
           "context": "repository_reference"
         },
@@ -17224,7 +17405,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 185,
+          "line": 187,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
           "context": "repository_reference"
         },
@@ -18148,7 +18329,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15",
           "context": "repository_reference"
         },
@@ -18562,7 +18743,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 230,
+          "line": 232,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
           "context": "repository_reference"
         }
@@ -18757,7 +18938,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 228,
+          "line": 230,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
           "context": "repository_reference"
         }
@@ -18916,13 +19097,46 @@
       }
     },
     {
+      "id": "url-821e9941de080320c472",
+      "url": "https://pds-geosciences.wustl.edu/missions/apollo/a15_17_hfe_concatenated.htm",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B102.json",
+          "line": 11,
+          "url": "https://pds-geosciences.wustl.edu/missions/apollo/a15_17_hfe_concatenated.htm",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/cases/B103.json",
+          "line": 11,
+          "url": "https://pds-geosciences.wustl.edu/missions/apollo/a15_17_hfe_concatenated.htm",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-82f126da4af3833ee5ad",
       "url": "https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 194,
+          "line": 196,
           "url": "https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf",
           "context": "repository_reference"
         },
@@ -18955,7 +19169,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 271,
+          "line": 273,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "context": "repository_reference"
         },
@@ -19087,13 +19301,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 168,
+          "line": 170,
           "url": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 226,
+          "line": 228,
           "url": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
           "context": "repository_reference"
         }
@@ -19870,7 +20084,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 224,
+          "line": 226,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
           "context": "repository_reference"
         }
@@ -22725,7 +22939,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 208,
+          "line": 210,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
           "context": "repository_reference"
         }
@@ -23148,7 +23362,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 208,
+          "line": 210,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_panels.mjs",
           "context": "repository_reference"
         }
@@ -23229,7 +23443,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 262,
+          "line": 264,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
           "context": "repository_reference"
         },
@@ -23328,7 +23542,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 224,
+          "line": 226,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
           "context": "repository_reference"
         }
@@ -23357,6 +23571,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 480,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5899",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-bd3f4ad2c1d6f404fd8f",
+      "url": "https://arxiv.org/abs/1711.00977",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 148,
+          "url": "https://arxiv.org/abs/1711.00977",
           "context": "repository_reference"
         }
       ],
@@ -23523,7 +23764,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 202,
+          "line": 204,
           "url": "https://doi.org/10.1002/2013JE004580",
           "context": "repository_reference"
         }
@@ -24329,7 +24570,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 158,
+          "line": 160,
           "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ar",
           "context": "repository_reference"
         },
@@ -24931,13 +25172,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 174,
+          "line": 176,
           "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=85",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 176,
+          "line": 178,
           "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=25",
           "context": "repository_reference"
         }
@@ -24991,7 +25232,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 206,
+          "line": 208,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
           "context": "repository_reference"
         }
@@ -25180,6 +25421,45 @@
       }
     },
     {
+      "id": "url-d23510358e119451d06f",
+      "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/environment/B102-reference.json",
+          "line": 10,
+          "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/environment/B103-reference.json",
+          "line": 10,
+          "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "benchmarks/environment/reduce-apollo-hfe.py",
+          "line": 10,
+          "url": "https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a15_17_hfe_concatenated/data/depth/",
+          "context": "implementation_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-d25be394cc7f6e2a99e1",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/benchmarks/results/2026-12-12-baseline.md",
       "catalogue_entries": [],
@@ -25219,7 +25499,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 190,
+          "line": 192,
           "url": "https://arxiv.org/abs/1211.1844",
           "context": "repository_reference"
         }
@@ -25357,7 +25637,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 185,
+          "line": 187,
           "url": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
           "context": "repository_reference"
         },
@@ -26350,7 +26630,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 206,
+          "line": 208,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
           "context": "repository_reference"
         }
@@ -26404,13 +26684,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 202,
+          "line": 204,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 204,
+          "line": 206,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
           "context": "repository_reference"
         }
@@ -26872,7 +27152,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 156,
+          "line": 158,
           "url": "https://physics.nist.gov/cuu/Constants/",
           "context": "repository_reference"
         }
@@ -27313,13 +27593,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 202,
+          "line": 204,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 204,
+          "line": 206,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
           "context": "repository_reference"
         }
@@ -27468,7 +27748,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 178,
+          "line": 180,
           "url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf#page=175",
           "context": "repository_reference"
         },
@@ -27798,7 +28078,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 214,
+          "line": 216,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs",
           "context": "repository_reference"
         },
@@ -27914,6 +28194,33 @@
           "path": "data/environment/observations.json",
           "line": 4,
           "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=OMNI_HRO_1MIN¶meters=Time%2CBX_GSE%2CBY_GSE%2CBZ_GSE%2Cflow_speed%2Cproton_density&time.min=2025-03-14T06%3A58%3A00Z&time.max=2025-03-14T07%3A00%3A00Z&format=json",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-fafa2ad53f2c230b794c",
+      "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "benchmarks/cases/B106.json",
+          "line": 19,
+          "url": "https://pds-ppi.igpp.ucla.edu/data/lro-crater/",
           "context": "repository_reference"
         }
       ],
