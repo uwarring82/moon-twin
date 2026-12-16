@@ -1,0 +1,354 @@
+{
+  "scope": "Sensitivity experiment on one event and one site; related models share ephemeris ancestry; the explicit Earth treatment is a first-order implementation with Sun-centred frame, not Horizons' algorithm; not a physical uncertainty.",
+  "benchmark_case": "B002",
+  "site": {
+    "latitude_deg": 0.67416,
+    "longitude_east_deg": 23.47314,
+    "height_km": 0
+  },
+  "production_radii_km": {
+    "Sun": 695700,
+    "Earth": 6378.137,
+    "Mercury": 2439.7,
+    "Venus": 6051.8,
+    "Mars": 3396.2,
+    "Jupiter": 71492,
+    "Saturn": 60268,
+    "Uranus": 25559,
+    "Neptune": 24764
+  },
+  "definitions": {
+    "residual_s": "Model epoch minus the unchanged linear 30 s reference epoch, in seconds, for every model report.",
+    "delta_from_I0_s": "Reported epoch minus the refined I0 model epoch, in seconds.",
+    "statistics": "Population moments over four signed model residuals; mean-square fraction = mean^2 / mean(residual^2), null if all residuals are zero.",
+    "epoch_precision": "ISO UTC strings have milliseconds; epoch_ms retains the numerical root for residual arithmetic.",
+    "earth_direction_shift_arcsec": "Unsigned angle between intervention and production Earth directions at an I0 contact epoch.",
+    "earth_sun_separation_shift_arcsec": "Intervention minus production Earth-Sun separation at an I0 contact epoch; Sun stays production.",
+    "I6c": "Declared in advance as the treatment the apparent reference describes: Earth light-time followed by first-order aberration; the only combination."
+  },
+  "approximations": [
+    "Earth angular radius remains production; the retarded range differs by about 1e-6 relative.",
+    "Sun-centred EQJ frame; the Sun-versus-barycentre velocity offset, about 13 m/s, is neglected.",
+    "Observer velocity is the central difference of E+M over +/-60 s, in AU/day; site rotation, about 4.6 m/s, is neglected.",
+    "Earth light-time uses three iterations with the reception observer fixed; aberration is normalize(d0 + V/C_AUDAY).",
+    "Only Earth azimuth and altitude change in intervention skies; all other fields retain production values."
+  ],
+  "reference": {
+    "method": "linear_gap_interpolation",
+    "sample_seconds": 30,
+    "sample_count": 721,
+    "contacts": {
+      "start": {
+        "epoch_ms": 1741927337679.002,
+        "epoch_utc": "2025-03-14T04:42:17.679Z"
+      },
+      "totalStart": {
+        "epoch_ms": 1741931788392.8994,
+        "epoch_utc": "2025-03-14T05:56:28.392Z"
+      },
+      "totalEnd": {
+        "epoch_ms": 1741940622403.0928,
+        "epoch_utc": "2025-03-14T08:23:42.403Z"
+      },
+      "end": {
+        "epoch_ms": 1741945077394.2383,
+        "epoch_utc": "2025-03-14T09:37:57.394Z"
+      }
+    }
+  },
+  "provenance": {
+    "sha256": {
+      "benchmarks/cases/B002.json": "911fa4526d1e820e3fe55efa40aa2ec7fd5da652d5492c6fcbf581925f53e667",
+      "benchmarks/fixtures/horizons/v1/manifest.json": "b1b620c0a157826355fa007c37e4586b19733236b247c00b0302af2cb81e0c0b",
+      "benchmarks/fixtures/horizons/v1/acquisition-script.py": "8f9d6bad3d5614034bb643ec653929ec18f2f349c2b41e7eb16723a1edf38c0d",
+      "benchmarks/fixtures/horizons/v1/query-spec.json": "889c090adc20fffed2ba947c6aaad0faf1932f0f21f2bb9c5842b6261343b285",
+      "benchmarks/fixtures/horizons/v1/points-sun.json": "6799869fb7071a429f8d5ba18c4f7c0ff3cb244b8103b714ea05d67c5486e289",
+      "benchmarks/fixtures/horizons/v1/points-earth.json": "ec48e902a2948fa311c3be2501b38db74c33965d71e776acd3b5291666628131",
+      "benchmarks/fixtures/horizons/v1/eclipse-sun.json": "0ba765c1c831d3ec10149b65333cf38b1d5baac92e592d4aaf434b547eff30b4",
+      "benchmarks/fixtures/horizons/v1/eclipse-earth.json": "d7c328cdb7cce52d16164ed1bd69cdcc45ff19d0cd38c0c25912a1bc03b269e6",
+      "benchmarks/contact-bias-increment2.mjs": "61ce15fa900270ded7e816a2bb802f9ef9817f493242b78ee1a532308f3dc4a2",
+      "benchmarks/contact-bias-increment2.test.mjs": "3ee0900f298f94971af04e1238379e83670ad238a0e4644fd0fbd7127af99bcf",
+      "benchmarks/contact-bias-diagnostic.mjs": "a92fbee1916fa8bc861a5fffdaa8c684ee50c97be5500dba563a23acebf665d0",
+      "benchmarks/model-contacts.mjs": "6400cfacfdb2b67a51bbfeaefe1ae1f7d27c8b90d8e904211f6bced625a1bea6",
+      "benchmarks/horizons.mjs": "46d2a2df5df5e729c73e723e3dd144c29019c15b7dd5d0150f2bdd3f26770653",
+      "benchmarks/metrics.mjs": "b8e1c9e805598379f3c6ae111649beba8aaf7cba76050ec99864ef260c71b19c",
+      "explorer/ephemeris.mjs": "e4a5bc16b9ebc20537551aceb94920b12749ec53fe07635c9e6a6d09d306bd6e",
+      "explorer/vision.mjs": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585",
+      "explorer/history.mjs": "0b35bd2c4c54cab20febb9e1e73599dd0b7b80c7f698236cb252b40e554a564d",
+      "explorer/vendor/astronomy-2.1.19.mjs": "0f021819610b1f9e2b88720a4a5d5cb2a85243793cf3f7a767c2cf27510f8e85"
+    },
+    "interventions_declared": [
+      "I6a",
+      "I6b",
+      "I6c",
+      "I6v"
+    ]
+  },
+  "baseline": {
+    "id": "I0",
+    "name": "baseline",
+    "contacts": {
+      "start": {
+        "epoch_ms": 1741927334743.1946,
+        "epoch_utc": "2025-03-14T04:42:14.743Z",
+        "residual_s": -2.935807373046875,
+        "delta_from_I0_s": 0
+      },
+      "totalStart": {
+        "epoch_ms": 1741931785297.0886,
+        "epoch_utc": "2025-03-14T05:56:25.297Z",
+        "residual_s": -3.095810791015625,
+        "delta_from_I0_s": 0
+      },
+      "totalEnd": {
+        "epoch_ms": 1741940620234.8328,
+        "epoch_utc": "2025-03-14T08:23:40.234Z",
+        "residual_s": -2.168260009765625,
+        "delta_from_I0_s": 0
+      },
+      "end": {
+        "epoch_ms": 1741945075071.869,
+        "epoch_utc": "2025-03-14T09:37:55.071Z",
+        "residual_s": -2.322369384765625,
+        "delta_from_I0_s": 0
+      }
+    },
+    "summary": {
+      "mean_residual_s": -2.6305618896484377,
+      "rms_s": 2.6597819654367667,
+      "rms_about_mean_s": 0.39317203409183554,
+      "mean_square_fraction_due_to_common_mean": 0.9781489070333812
+    }
+  },
+  "interventions": [
+    {
+      "id": "I6a",
+      "name": "Earth light-time only",
+      "light_time": true,
+      "aberration": false,
+      "contacts": {
+        "start": {
+          "epoch_ms": 1741927291686.8591,
+          "epoch_utc": "2025-03-14T04:41:31.686Z",
+          "residual_s": -45.99214282226563,
+          "delta_from_I0_s": -43.05633544921875
+        },
+        "totalStart": {
+          "epoch_ms": 1741931743441.925,
+          "epoch_utc": "2025-03-14T05:55:43.441Z",
+          "residual_s": -44.95097436523437,
+          "delta_from_I0_s": -41.85516357421875
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940573488.922,
+          "epoch_utc": "2025-03-14T08:22:53.488Z",
+          "residual_s": -48.914170654296875,
+          "delta_from_I0_s": -46.74591064453125
+        },
+        "end": {
+          "epoch_ms": 1741945029539.9475,
+          "epoch_utc": "2025-03-14T09:37:09.539Z",
+          "residual_s": -47.85429077148437,
+          "delta_from_I0_s": -45.53192138671875
+        }
+      },
+      "summary": {
+        "mean_residual_s": -46.92789465332031,
+        "rms_s": 46.95342515143887,
+        "rms_about_mean_s": 1.5481721023979274,
+        "mean_square_fraction_due_to_common_mean": 0.9989128138342155
+      },
+      "at_I0_contacts": {
+        "start": {
+          "epoch_ms": 1741927334743.1946,
+          "epoch_utc": "2025-03-14T04:42:14.743Z",
+          "earth_direction_shift_arcsec": 20.603008148326996,
+          "earth_sun_separation_shift_arcsec": -19.23239691773837
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785297.0886,
+          "epoch_utc": "2025-03-14T05:56:25.297Z",
+          "earth_direction_shift_arcsec": 20.60246952025852,
+          "earth_sun_separation_shift_arcsec": -16.975722130385186
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620234.8328,
+          "epoch_utc": "2025-03-14T08:23:40.234Z",
+          "earth_direction_shift_arcsec": 20.59534122702984,
+          "earth_sun_separation_shift_arcsec": 18.99482816329727
+        },
+        "end": {
+          "epoch_ms": 1741945075071.869,
+          "epoch_utc": "2025-03-14T09:37:55.071Z",
+          "earth_direction_shift_arcsec": 20.58869649314164,
+          "earth_sun_separation_shift_arcsec": 20.31256037478535
+        }
+      }
+    },
+    {
+      "id": "I6b",
+      "name": "Earth aberration only",
+      "light_time": false,
+      "aberration": true,
+      "contacts": {
+        "start": {
+          "epoch_ms": 1741927379260.7117,
+          "epoch_utc": "2025-03-14T04:42:59.260Z",
+          "residual_s": 41.58170971679687,
+          "delta_from_I0_s": 44.51751708984375
+        },
+        "totalStart": {
+          "epoch_ms": 1741931828614.3494,
+          "epoch_utc": "2025-03-14T05:57:08.614Z",
+          "residual_s": 40.22144995117188,
+          "delta_from_I0_s": 43.3172607421875
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940668444.6716,
+          "epoch_utc": "2025-03-14T08:24:28.444Z",
+          "residual_s": 46.041578857421875,
+          "delta_from_I0_s": 48.2098388671875
+        },
+        "end": {
+          "epoch_ms": 1741945122066.803,
+          "epoch_utc": "2025-03-14T09:38:42.066Z",
+          "residual_s": 44.67256469726563,
+          "delta_from_I0_s": 46.99493408203125
+        }
+      },
+      "summary": {
+        "mean_residual_s": 43.12932580566407,
+        "rms_s": 43.19221179640539,
+        "rms_about_mean_s": 2.32989600935769,
+        "mean_square_fraction_due_to_common_mean": 0.9970902063827003
+      },
+      "at_I0_contacts": {
+        "start": {
+          "epoch_ms": 1741927334743.1946,
+          "epoch_utc": "2025-03-14T04:42:14.743Z",
+          "earth_direction_shift_arcsec": 21.277458531253384,
+          "earth_sun_separation_shift_arcsec": 19.897472246591086
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785297.0886,
+          "epoch_utc": "2025-03-14T05:56:25.297Z",
+          "earth_direction_shift_arcsec": 21.27674745394241,
+          "earth_sun_separation_shift_arcsec": 17.627068619667916
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620234.8328,
+          "epoch_utc": "2025-03-14T08:23:40.234Z",
+          "earth_direction_shift_arcsec": 21.26927358424734,
+          "earth_sun_separation_shift_arcsec": -19.563122545565157
+        },
+        "end": {
+          "epoch_ms": 1741945075071.869,
+          "epoch_utc": "2025-03-14T09:37:55.071Z",
+          "earth_direction_shift_arcsec": 21.262455720052657,
+          "earth_sun_separation_shift_arcsec": -20.964156161266168
+        }
+      }
+    },
+    {
+      "id": "I6c",
+      "name": "Earth light-time and aberration",
+      "light_time": true,
+      "aberration": true,
+      "contacts": {
+        "start": {
+          "epoch_ms": 1741927336201.6296,
+          "epoch_utc": "2025-03-14T04:42:16.201Z",
+          "residual_s": -1.477372314453125,
+          "delta_from_I0_s": 1.45843505859375
+        },
+        "totalStart": {
+          "epoch_ms": 1741931786752.777,
+          "epoch_utc": "2025-03-14T05:56:26.752Z",
+          "residual_s": -1.640122314453125,
+          "delta_from_I0_s": 1.4556884765625
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940621705.1697,
+          "epoch_utc": "2025-03-14T08:23:41.705Z",
+          "residual_s": -0.697923095703125,
+          "delta_from_I0_s": 1.4703369140625
+        },
+        "end": {
+          "epoch_ms": 1741945076537.6282,
+          "epoch_utc": "2025-03-14T09:37:56.537Z",
+          "residual_s": -0.856610107421875,
+          "delta_from_I0_s": 1.46575927734375
+        }
+      },
+      "summary": {
+        "mean_residual_s": -1.1680069580078125,
+        "rms_s": 1.2342515632492437,
+        "rms_about_mean_s": 0.3989193745965946,
+        "mean_square_fraction_due_to_common_mean": 0.8955369054140294
+      },
+      "at_I0_contacts": {
+        "start": {
+          "epoch_ms": 1741927334743.1946,
+          "epoch_utc": "2025-03-14T04:42:14.743Z",
+          "earth_direction_shift_arcsec": 0.6772323718832495,
+          "earth_sun_separation_shift_arcsec": 0.6519917224432348
+        },
+        "totalStart": {
+          "epoch_ms": 1741931785297.0886,
+          "epoch_utc": "2025-03-14T05:56:25.297Z",
+          "earth_direction_shift_arcsec": 0.6770391990632803,
+          "earth_sun_separation_shift_arcsec": 0.5916125703035569
+        },
+        "totalEnd": {
+          "epoch_ms": 1741940620234.8328,
+          "epoch_utc": "2025-03-14T08:23:40.234Z",
+          "earth_direction_shift_arcsec": 0.6766541874267351,
+          "earth_sun_separation_shift_arcsec": -0.5968065056529692
+        },
+        "end": {
+          "epoch_ms": 1741945075071.869,
+          "epoch_utc": "2025-03-14T09:37:55.071Z",
+          "earth_direction_shift_arcsec": 0.6764620362785677,
+          "earth_sun_separation_shift_arcsec": -0.6543279112296574
+        }
+      }
+    }
+  ],
+  "validation": {
+    "id": "I6v",
+    "name": "Sun routine validation; no contact experiment",
+    "contacts": {
+      "start": {
+        "epoch_ms": 1741927334743.1946,
+        "epoch_utc": "2025-03-14T04:42:14.743Z",
+        "light_time_s": 497.42849590544927,
+        "explicit_vs_production_arcsec": 0.7317746926798689,
+        "aberration_off_vs_production_arcsec": 20.545458246377613
+      },
+      "totalStart": {
+        "epoch_ms": 1741931785297.0886,
+        "epoch_utc": "2025-03-14T05:56:25.297Z",
+        "light_time_s": 497.43603724923616,
+        "explicit_vs_production_arcsec": 0.7318753814608927,
+        "aberration_off_vs_production_arcsec": 20.545134575755203
+      },
+      "totalEnd": {
+        "epoch_ms": 1741940620234.8328,
+        "epoch_utc": "2025-03-14T08:23:40.234Z",
+        "light_time_s": 497.4506124385728,
+        "explicit_vs_production_arcsec": 0.7318491218523906,
+        "aberration_off_vs_production_arcsec": 20.544511553017628
+      },
+      "end": {
+        "epoch_ms": 1741945075071.869,
+        "epoch_utc": "2025-03-14T09:37:55.071Z",
+        "light_time_s": 497.457762425726,
+        "explicit_vs_production_arcsec": 0.7317220542490263,
+        "aberration_off_vs_production_arcsec": 20.544207233936746
+      }
+    },
+    "max_explicit_vs_production_arcsec": 0.7318753814608927,
+    "threshold_arcsec": 0.5,
+    "note": "I6a-I6c are not interpretable: explicit Sun validation is non-finite or exceeds 0.5 arcsec."
+  }
+}
