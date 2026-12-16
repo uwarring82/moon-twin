@@ -406,7 +406,8 @@ def benchmark_document_metadata(record, path, content):
     """Keep case roles and historical result lineage separate from raw evidence."""
     if not isinstance(content, dict):
         return
-    if content.get("case_id"):
+    # A result that lists its input hashes is not itself a case declaration.
+    if content.get("case_id") and not isinstance(content.get("sha256"), dict):
         record["native_metadata"].append({"path": path, "pointer": "/", "record": content,
                                           "is_based_on": [content["manifest"]] if "manifest" in content else []})
         criteria = content.get("criteria", [])
