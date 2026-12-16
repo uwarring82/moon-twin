@@ -1,0 +1,50 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B102",
+  "title": "Apollo 15 heat-flow subsurface temperatures",
+  "status": "frozen",
+  "role": "consistency_check",
+  "comparison_kind": "observational_in_situ",
+  "protocol": "docs/environment-benchmarks.md",
+  "reference": {
+    "product": "urn:nasa:pds:a15_17_hfe_concatenated, depth/ tables",
+    "url": "https://pds-geosciences.wustl.edu/missions/apollo/a15_17_hfe_concatenated.htm",
+    "paper": "Nagihara et al. 2018, doi:10.1029/2018JE005579 (full text not yet read)",
+    "account_required": false,
+    "rights": "PDS archived data: public domain, cite as a publication"
+  },
+  "instrument": {
+    "site": "Hadley-Apennine",
+    "sensor_depths_note": "gradient-bridge sensors reported at 35, 49, 83, 91, 96, 138 cm (LPSC 2015 #1243, Fig. 3); the depth tables are authoritative"
+  },
+  "models": {
+    "baseline": "explorer/soil.mjs single slab, unchanged",
+    "candidate": "benchmarks/environment/regolith-column.mjs multi-layer column, defaults H = 0.06 m, A0 = 0.12",
+    "sensitivity_only": [
+      "H = 0.07 m"
+    ],
+    "tuning": "No parameter is changed to reduce a residual of any frozen case."
+  },
+  "selection": {
+    "window_utc": [
+      "1973-07-01T00:00:00Z",
+      "1974-06-30T23:59:59Z"
+    ],
+    "sensors": "every sensor in the depth tables with depth >= 0.80 m",
+    "statistic": "per-sensor median temperature over the window; missing data stay missing and coverage is reported",
+    "gradient": "per probe, least-squares slope of the medians against depth where at least two sensors qualify"
+  },
+  "metrics": [
+    "signed residual model minus observation per sensor, K",
+    "RMS residual per probe, K",
+    "signed gradient residual per probe, K/m"
+  ],
+  "observation_operator": "Model: time mean of the periodic column temperature at each sensor depth, flat horizontal surface at the site latitude. Probe disturbance of the regolith, rod conduction and local topography are not modeled. The slab has no depth and is reported as not applicable.",
+  "independence": "Not independent: the candidate's Ks and Kd were adjusted to Apollo 15/17 probe temperatures (Hayne 2017 appendix).",
+  "criteria": {
+    "pass_threshold": null,
+    "note": "Consistency check. Site albedo and heat flow are not adjusted; the model uses global defaults."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "results": null
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "env-0.1.0",
+  "case_id": "B104",
+  "title": "Chandrayaan-3 ChaSTE regolith temperature profile (held-out site)",
+  "status": "frozen",
+  "role": "holdout",
+  "comparison_kind": "observational_in_situ",
+  "protocol": "docs/environment-benchmarks.md",
+  "target": {
+    "latitude_deg": -69.373,
+    "longitude_east_deg": 32.319,
+    "slope_deg": 6.0,
+    "slope_azimuth_deg": 0.0,
+    "slope_azimuth_basis": "inference: the paper says sunward; taken as due north. The sites lead's terrain may replace it before the model freeze, with a new revision.",
+    "local_slope_source": "Durga Prasad et al. 2025"
+  },
+  "reference": {
+    "paper": "Durga Prasad et al. 2025, Commun. Earth Environ. 6, 153, doi:10.1038/s43247-025-02114-6",
+    "paper_licence": "CC BY-NC-ND 4.0",
+    "data": "ISSDC PRADAN https://pradan.issdc.gov.in/ch3/",
+    "account_required": true,
+    "rights": "Terms not verified; assume no redistribution. Do not commit ChaSTE data to this repository until the terms are read."
+  },
+  "instrument": {
+    "sensors": 10,
+    "span_m": 0.094,
+    "penetration_m": 0.1,
+    "sensor_depths": "not given in the paper text; taken from the data product or figure at unblinding"
+  },
+  "selection": {
+    "window_utc": [
+      "2023-08-24T00:00:00Z",
+      "2023-09-02T23:59:59Z"
+    ],
+    "sensors": "all sensors and all valid times in the window; no sensor or time is dropped for disagreeing",
+    "sensor_depth_rule": "depths as published; a sensor above the surface is reported separately"
+  },
+  "models": {
+    "baseline": "explorer/soil.mjs single slab, unchanged",
+    "candidate": "benchmarks/environment/regolith-column.mjs multi-layer column, defaults H = 0.06 m, A0 = 0.12",
+    "sensitivity_only": [
+      "H = 0.07 m"
+    ],
+    "tuning": "No parameter is changed to reduce a residual of any frozen case."
+  },
+  "metrics": [
+    "mean signed residual per sensor, K",
+    "RMS residual per sensor and over all sensor-times, K (primary: all sensor-times)",
+    "residual in the time and value of each sensor's maximum",
+    "slab: the same surface metrics against the shallowest subsurface-contact sensor only"
+  ],
+  "holdout": {
+    "rule": "No ChaSTE temperature or derived property is read into the project until the candidate model commit is recorded here (model_commit). Then the values are obtained once, the case is run once, and the result is retained whatever it shows. Any model change after that demotes this case to development.",
+    "model_commit": null
+  },
+  "independence": "Unused for any parameter choice. Not blind: announced headline values are public and may be background knowledge of the people and AI models involved; a research helper's web search displayed ChaSTE values on 2026-12-16 and did not report them.",
+  "criteria": {
+    "pass_threshold": null,
+    "note": "One high-latitude site with one short window cannot establish general accuracy."
+  },
+  "freeze_rule": "Quantity, selection rule, metrics and roles are fixed by the commit that adds this file. A later change needs a new revision with its reason; a change made after model numbers for this case were seen demotes the case to development.",
+  "results": null
+}
