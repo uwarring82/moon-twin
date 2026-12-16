@@ -48,6 +48,16 @@ Model commit `57003ea`. The multi-layer column (`benchmarks/environment/`) is 4 
 
 [`crater-dose.mjs`](../benchmarks/environment/crater-dose.mjs) reads the RadLab CSV and computes the four metrics over the intervals in the case file; [`check_crater.mjs`](../tools/check_crater.mjs) tests it on synthetic rows. First draft by the WebUI build helper (job `c1fb7a6a51e14133881233dcff49c26e`), reviewed and run by the session. A live fetch over 3 to 6 January 2019 worked. The 2021 values have not been fetched; they stay unread until a radiation model and the case's role are declared. Run once with `node benchmarks/environment/crater-dose.mjs --fetch --save <file>`.
 
+## Notes for reading B107, from the pre-merge review
+
+The frozen case, run and scorer are unchanged. The review (WebUI jobs `e1a4b22468b141ba895f9697a67d8dfb` on the run and scorer) raised points to respect when the reference is read:
+
+- Write every observation timestamp with `Z`; a timestamp without an offset would be taken as local time.
+- Prepare continuous curves on the 6 h UTC grid inside the paper's span; the scorer does not check the cadence, and a sample outside the predicted window stops it.
+- A sensor deeper than the predicted column (0.12 m) stops the scorer.
+- The primary run uses the frozen H = 0.06 m and the frozen window. `--h` and `--from` can change predictions and are not part of the primary run.
+- If the paper gives a slope or dates and the frozen code is rerun with them, report the result as conditioned on that metadata, beside the committed flat-ground prediction.
+
 ## Open questions
 
 - Scale height H: 0.06 m in the parameter table of the preprint, 0.068 m as its fitted mean, 0.07 m in the authors' `heat1d` code.

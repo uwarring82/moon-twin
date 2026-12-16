@@ -38,6 +38,15 @@ test('rejects a header missing any required column', () => {
   }
 });
 
+test('rejects a header with any duplicate required column', () => {
+  for (const name of columns) {
+    assert.throws(
+      () => parseRadlabCsv(`${header},"${name}"`),
+      new RegExp(`Duplicate required column: ${name}`),
+    );
+  }
+});
+
 test('rejects any row with a different instrument', () => {
   assert.throws(
     () => parseRadlabCsv(csv(row(0, 1), row(1, '', 'OTHER'))),
@@ -55,7 +64,16 @@ test('rejects malformed timestamps, even when the rate is empty', () => {
 });
 
 test('rejects duplicate timestamps, even when one rate is empty', () => {
-  assert.throws(() => parseRadlabCsv(csv(row(0, ''), row(0, 2))), /Duplicate timestamp/);
+  assert.throws(() => parseRadlabCsv(csv(row(0, ''), row(0, 2))), /Duplicate timestamp hour/);
+});
+
+test('rejects distinct timestamps in the same UTC hour regardless of rates', () => {
+  for (const [first, second] of [[1, 2], ['', 2], [1, ''], ['', '']]) {
+    assert.throws(
+      () => parseRadlabCsv(csv(row(0, first), `2024-01-01T00:30:00,CRaTER-D1D2,${second},LRO`)),
+      /Duplicate timestamp hour/,
+    );
+  }
 });
 
 test('rejects malformed quoting and a wrong field count', () => {
@@ -82,9 +100,19 @@ test('uses half-open UTC intervals and does not fill missing or null hours', () 
   // Quiet: mean 4, sample variance (4 + 0 + 4) / 2 = 4.
   // Event: excesses -1, 6, 1; peak excess 6 and total excess dose 6.
   assert.deepEqual(summarise(rows, intervals), {
-    quiet: { n: 3, mean: 4, sd: 2 },
-    event: { n: 3, peakExcess: 6, excessDose: 6 },
+    quiet: { n: 3, missing: 1, mean: 4, sd: 2 },
+    event: { n: 3, missing: 2, peakExcess: 6, excessDose: 6 },
   });
+});
+
+test('reports missing hours using only whole hours in each interval', () => {
+  const rows = parseRadlabCsv(csv(row(0, 2), row(1, 4), row(6, 3), row(7, ''), row(8, 5)));
+  const summary = summarise(rows, {
+    quiet: [t(0), '2024-01-01T03:30:00'],
+    event: [t(6), '2024-01-01T09:30:00'],
+  });
+  assert.equal(summary.quiet.missing, 1);
+  assert.equal(summary.event.missing, 1);
 });
 
 test('rejects fewer than two valid quiet samples', () => {

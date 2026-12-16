@@ -10,6 +10,7 @@ const CASE_URL = new URL('../cases/B106.json', import.meta.url);
 const API_URL = 'https://visualization.osdr.nasa.gov/radlab/api/';
 const MAX_BYTES = 2_000_000;
 const TIMEOUT_MS = 120_000;
+const HOUR_MS = 3_600_000;
 
 function* csvRecords(text) {
   let fields = [];
@@ -83,6 +84,7 @@ export function parseRadlabCsv(text) {
   const [timeCol, instrumentCol, rateCol] = COLUMNS.map((name) => {
     const index = header.indexOf(name);
     if (index === -1) throw new Error(`Missing required column: ${name}`);
+    if (header.lastIndexOf(name) !== index) throw new Error(`Duplicate required column: ${name}`);
     return index;
   });
 
@@ -99,8 +101,9 @@ export function parseRadlabCsv(text) {
     }
     const t = fields[timeCol];
     timestampMs(t);
-    if (seen.has(t)) throw new Error(`Duplicate timestamp: ${t}`);
-    seen.add(t);
+    const hour = t.slice(0, 13);
+    if (seen.has(hour)) throw new Error(`Duplicate timestamp hour: ${hour}`);
+    seen.add(hour);
 
     const raw = fields[rateCol].trim();
     const number = raw === '' ? NaN : Number(raw);
@@ -144,8 +147,8 @@ export function summarise(rows, { quiet: [quietStart, quietEnd], event: [eventSt
   }
 
   return {
-    quiet: { n: quietN, mean, sd: Math.sqrt(m2 / (quietN - 1)) },
-    event: { n: eventRates.length, peakExcess: peak - mean, excessDose },
+    quiet: { n: quietN, missing: Math.floor((qe - qs) / HOUR_MS) - quietN, mean, sd: Math.sqrt(m2 / (quietN - 1)) },
+    event: { n: eventRates.length, missing: Math.floor((ee - es) / HOUR_MS) - eventRates.length, peakExcess: peak - mean, excessDose },
   };
 }
 
