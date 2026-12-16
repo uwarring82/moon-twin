@@ -283,7 +283,12 @@
     <p>Later orbital photographs are an optional reference overlay, disabled by default in historical replay. The fine soil texture repeats an unregistered close-up Apollo 11 photograph. Scattered rocks and their locations are illustrative. Sky &amp; time sets the observing epoch in UTC. Select a body to aim the camera, and use the magnification button to switch between 1× and 6×. Eclipse replay opens at your chosen magnification. Screen exposure adjusts more slowly as the scene darkens, and stars emerge gradually.</p>
     <p class="guide-sources"><a href="docs/apollo11.html" target="_blank" rel="noopener">Apollo 11 site guide ↗</a> · <a href="docs/model-guide.html" target="_blank" rel="noopener">How Moon Twin works ↗</a> · <a href="docs/assumptions.html" target="_blank" rel="noopener">Assumptions and verification ↗</a> · <a href="docs/reuse.html" target="_blank" rel="noopener">Sources and reuse ↗</a></p>
   </dialog>
-  <script>
+  <script type="module">
+    import {selectSite} from "./explorer/site-selection.mjs";
+    if(selectSite(location.search)!=="apollo11") {
+      import("./explorer/site-explorer.js");
+    } else {
+      import("./explorer/originals-panel.js");
     const loadStatus = document.getElementById('status');
     const fallback = document.getElementById('scene-fallback');
     const guide = document.getElementById('guide');
@@ -348,7 +353,7 @@
         showFallback('The 3D view could not start. You can continue with the 2D site plan, historical summaries and sources below.');
       });
     }
+    }
   </script>
-  <script type="module" src="explorer/originals-panel.js"></script>
 </body>
 </html>

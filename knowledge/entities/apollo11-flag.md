@@ -4,7 +4,7 @@ Historical presence, supported standing interval and unresolved post-ascent pose
 
 This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:f8871846c2ed625897521371c3697b901a7a895f6118b4c6563ae0b478fb7f0c
+Knowledge snapshot: sha256:73b662d855d8f380e855ee95258f8116ef41a1455b419740fb625eee6e1b5762
 Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## The flag was left on the Moon

@@ -24,12 +24,12 @@ const unit = v => scale(v,1/Math.hypot(...v));
 const turn = (a,b,angle) => add(scale(a,Math.cos(angle)),scale(b,Math.sin(angle)));
 const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
 
-function moonFrame(time) {
+export function moonFrame(time,position={longitude_east_deg:23.47314,latitude_deg:.67416}) {
   const axis = RotationAxis('Moon',time), pole = xyz(axis.north);
   const ra = axis.ra*15*RAD, node = [-Math.sin(ra), Math.cos(ra), 0];
   const prime = turn(node,cross(pole,node),axis.spin*RAD);
-  const equator = turn(prime,cross(pole,prime),23.47314*RAD);
-  const up = turn(equator,pole,.67416*RAD);
+  const equator = turn(prime,cross(pole,prime),position.longitude_east_deg*RAD);
+  const up = turn(equator,pole,position.latitude_deg*RAD);
   const east = cross(pole,equator), south = cross(east,up);
   return {up, project:v=>[dot(east,v),dot(up,v),dot(south,v)]};
 }
@@ -44,8 +44,8 @@ export function uncovered(sun, occulter, separation) {
   return clamp(1-area/(Math.PI*sun*sun),0,1);
 }
 
-function observerAt(date) {
-  const time=MakeTime(date), frame=moonFrame(time);
+function observerAt(date,position) {
+  const time=MakeTime(date), frame=moonFrame(time,position);
   return {time,frame,observer:add(xyz(GeoMoon(time)),scale(frame.up,1737.4/KM_PER_AU)),
     solar:xyz(GeoVector('Sun',time,true))};
 }
@@ -138,13 +138,13 @@ function solarLight(sun,earth) {
 }
 
 // Thermal history needs just the two discs that determine the direct solar beam.
-export function solarAt(date) {
-  const observer=observerAt(date), sun=bodyAt('Sun',observer), earth=bodyAt('Earth',observer);
+export function solarAt(date,position) {
+  const observer=observerAt(date,position), sun=bodyAt('Sun',observer), earth=bodyAt('Earth',observer);
   return {sun, earth, ...solarLight(sun,earth)};
 }
 
-export function skyAt(date) {
-  const observer=observerAt(date), {time,frame}=observer;
+export function skyAt(date,position) {
+  const observer=observerAt(date,position), {time,frame}=observer;
   const bodies=Object.fromEntries(Object.keys(radiusKm).map(name=>[name,bodyAt(name,observer)]));
   const earth = bodies.Earth, sun = bodies.Sun;
   const emission = time.AddDays(-earth.distance/(KM_PER_AU*C_AUDAY));
@@ -166,14 +166,14 @@ export function skyAt(date) {
     basis:[[1,0,0],[0,1,0],[0,0,1]].map(frame.project)};
 }
 
-export function initialObservation(search) {
+export function initialObservation(search,defaultUTC=Object.values(presets)[0]) {
   const params = new URLSearchParams(search);
-  const value = params.get('time') || Object.values(presets)[0];
+  const value = params.get('time') || defaultUTC;
   const date = new Date(value);
   // URL epochs always carry an explicit time zone. Input fields are explicitly UTC.
   const valid = /(?:Z|[+-]\d\d:\d\d)$/i.test(value) && date.getUTCFullYear()>=1900 && date.getUTCFullYear()<=2100;
   const target = params.get('target');
-  return {date:valid ? date : new Date(Object.values(presets)[0]), target:Object.hasOwn(radiusKm,target) ? target : 'Earth'};
+  return {date:valid ? date : new Date(defaultUTC), target:Object.hasOwn(radiusKm,target) ? target : 'Earth'};
 }
 
 export function eyesURL(path,date,rate=0) {

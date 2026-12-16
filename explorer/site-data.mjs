@@ -3,16 +3,21 @@
 export const apollo11SiteURL=new URL('../data/sites/apollo11/site.json',import.meta.url);
 
 export async function loadApollo11Site() {
-  const response=await fetch(apollo11SiteURL);
-  if(!response.ok) throw new Error('Apollo 11 mapping unavailable ('+response.status+')');
+  return loadSite('apollo11');
+}
+
+export async function loadSite(id) {
+  if(!['apollo11','change-4','chandrayaan-3','luna-17'].includes(id)) id='apollo11';
+  const response=await fetch(new URL('../data/sites/'+id+'/site.json',import.meta.url));
+  if(!response.ok) throw new Error('Site mapping unavailable ('+response.status+')');
   const site=await response.json();
   if(site.schema_version!=='1.0.0' || !Array.isArray(site.equipment) || !Array.isArray(site.traverses) || !Array.isArray(site.photo_stations)) {
-    throw new Error('Unsupported Apollo 11 mapping');
+    throw new Error('Unsupported site mapping');
   }
   const ids=new Set();
   for(const point of [...site.equipment,...site.photo_stations]) {
     if(typeof point.id!=='string' || ids.has(point.id) || !Number.isFinite(point.east_m) || !Number.isFinite(point.north_m)) {
-      throw new Error('Invalid Apollo 11 mapped position');
+      throw new Error('Invalid site mapped position');
     }
     ids.add(point.id);
   }
