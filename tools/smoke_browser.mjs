@@ -57,11 +57,11 @@ async function run(expression) {
   if (response.exceptionDetails) throw Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
   return response.result.value;
 }
-async function visit(path) {
+async function visit(path, expectedPath = path) {
   const url = new URL(path, base);
   const previous = await run('performance.timeOrigin');
   await command('Page.navigate', {url:url.href});
-  await pageReady(url, previous);
+  await pageReady(new URL(expectedPath, base), previous);
 }
 async function pageReady(url, previous) {
   await until(() => run(`location.pathname === ${JSON.stringify(url.pathname)} &&
@@ -546,7 +546,9 @@ async function checkSite() {
   if (process.env.MOON_SCREENSHOT_DIR) await mkdir(process.env.MOON_SCREENSHOT_DIR,{recursive:true});
   await checkGlobe({command,metrics,run,until,visit,visitorOnly});
   await metrics(1280,800);
-  await visit('');
+  await visit('#landing-sites');
+  assert.equal(await run("document.querySelector(':target')?.id"),'landing-sites');
+  await visit('index.html');
   await until(() => run(`document.querySelector('.frame img')?.naturalWidth > 0 &&
     [...document.querySelectorAll('video')].map(v=>v.duration).join(',') === '30,100,300'`), 'hero and three playable films');
   if (process.env.MOON_SITE_SCREENSHOT) {

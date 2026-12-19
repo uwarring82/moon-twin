@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Keep explicit index.html links and bookmarked sections on the visitor guide.
+    // Without module support the guide remains available at the root as well.
+    if (location.pathname.endsWith('/') && !location.hash && 'noModule' in HTMLScriptElement.prototype) {
+      location.replace('globe.html' + location.search);
+    }
+  </script>
   <meta name="theme-color" content="#f5f3ed">
   <meta name="description" content="Explore measured lunar terrain at Apollo 11, Chang’e 4, Chandrayaan-3 and Luna 17. Change the observing time and trace each landscape back to its sources.">
   <title>Moon Twin · The Moon, layer by layer</title>
@@ -14,7 +21,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
-    <a class="brand" href="./" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <a class="brand" href="globe.html" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
     <nav aria-label="Main"><a href="#landing-sites">Landing sites</a><a href="#concept">The idea</a><a href="docs/model-guide.html">Science</a><a href="#tours">Tours</a></nav>
   </header>
   <main id="main">

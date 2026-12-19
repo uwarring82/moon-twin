@@ -1,6 +1,6 @@
 # The Moon now
 
-Open [globe.html](../globe.html) over HTTP. The prototype leaves the established welcome page and existing surface URLs in place. The stand-alone preview links to the four public surface views on GitHub Pages.
+Open [Moon Twin](https://uwarring82.github.io/moon-twin/) to view the live globe. The [visitor guide](https://uwarring82.github.io/moon-twin/index.html), [landing sites](https://uwarring82.github.io/moon-twin/#landing-sites) and [films](https://uwarring82.github.io/moon-twin/#tours) remain directly accessible. With JavaScript disabled, the main address opens the guide.
 
 The opening view follows the disk as seen from Earth’s centre with lunar north up. Watch the moving boundary between day and night or turn the Moon to inspect the far side. Drag to rotate. Pinch or double-tap to zoom around a point. Zoom reaches 6× on phones and stops earlier on larger screens to limit softness. A tap reveals controls for four seconds. The crescent button returns to the current Earth-facing view.
 

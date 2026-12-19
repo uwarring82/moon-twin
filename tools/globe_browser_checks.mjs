@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 export async function checkGlobe({command,metrics,run,until,visit,visitorOnly}){
   await metrics(390,844,true);
-  await visit('globe.html');
+  await visit('', 'globe.html');
   const controls="document.querySelector('#entrance').classList.contains('controls-visible')";
   const labels="[...document.querySelectorAll('#reliefNames span')].filter(s=>getComputedStyle(s).visibility==='visible').length";
   await until(()=>run(`document.querySelector('#clock').dateTime && document.querySelectorAll('#sites li button').length===4 &&
