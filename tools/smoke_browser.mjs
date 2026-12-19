@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {siteViews} from '../explorer/site-selection.mjs';
+import {checkGlobe} from './globe_browser_checks.mjs';
 import {checkArtifactInspection} from './inspection_browser_checks.mjs';
 
 // The explicit publication-only route remains separate from the default full
@@ -543,6 +544,7 @@ async function checkSite() {
   };
   await Promise.all(['Runtime.enable','Page.enable','Network.enable'].map(method => command(method)));
   if (process.env.MOON_SCREENSHOT_DIR) await mkdir(process.env.MOON_SCREENSHOT_DIR,{recursive:true});
+  await checkGlobe({command,metrics,run,until,visit,visitorOnly});
   await metrics(1280,800);
   await visit('');
   await until(() => run(`document.querySelector('.frame img')?.naturalWidth > 0 &&

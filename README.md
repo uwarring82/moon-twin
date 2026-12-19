@@ -4,6 +4,10 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 [Explore Moon Twin in your browser](https://uwarring82.github.io/moon-twin/) · [How Moon Twin works](https://uwarring82.github.io/moon-twin/docs/model-guide.html) · [Apollo 11 site guide](https://uwarring82.github.io/moon-twin/docs/apollo11.html) · [Guided films and transcripts](https://uwarring82.github.io/moon-twin/#tours)
 
+## The Moon now
+
+Open [globe.html](globe.html) from a local HTTP checkout for the live entrance prototype. Tap once to reveal Explorer, or rotate and pinch to inspect the illuminated terrain. The globe uses the device clock in UTC. The separate surface views retain their selected epochs. [Model, controls and reproducibility](docs/live-moon.md)
+
 ## Explore four landing sites
 
 Choose a mission on the [welcome page](https://uwarring82.github.io/moon-twin/#landing-sites) or switch with **Landing Sites** (**Sites** on phones) in the surface explorer. Each opens at its own daylight epoch. The [map and sources](https://uwarring82.github.io/moon-twin/docs/sites.html) remain readable without WebGL.

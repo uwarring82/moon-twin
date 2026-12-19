@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191a1d">
+  <meta name="description" content="Turn the Moon in your hands. Explore LRO terrain in sunlight modelled for the current UTC, then visit four landing sites.">
+  <title>Moon Twin · The Moon now</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="globe/entrance.css">
+  <link rel="preload" as="image" href="globe/moon-globe.jpg">
+  <script type="module" src="globe/entrance.mjs"></script>
+</head>
+<body>
+  <main id="entrance">
+    <canvas id="moon" tabindex="0" data-label="canvas" aria-label="Interactive Moon"></canvas>
+    <div id="reliefNames" aria-hidden="true"></div>
+    <div class="liveTop">
+      <div class="liveIdentity">
+        <h1>Moon <em>Twin</em></h1>
+        <button id="info" data-label="info" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>
+        </button>
+      </div>
+      <div class="liveClock"><time id="clock"></time> UTC</div>
+    </div>
+    <div class="liveBottom">
+      <div class="zoom">
+        <button id="minus" data-label="zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="reset" data-label="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 13 13 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+        <button id="plus" data-label="zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+      </div>
+      <button id="explorer" aria-haspopup="dialog"><span data-copy="explorer">Explorer</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6Z"/></svg>
+      </button>
+    </div>
+    <p id="error" hidden><span data-copy="failed"></span> <a href="index.html#landing-sites" data-copy="home">Moon Twin overview</a></p>
+    <noscript><a href="index.html#landing-sites">Explore Moon Twin without the interactive globe</a></noscript>
+  </main>
+
+  <dialog id="details" aria-labelledby="aboutTitle">
+    <button class="close" data-label="back" autofocus>×</button>
+    <h2 id="aboutTitle" data-copy="sky"></h2>
+    <time id="timestamp"></time>
+    <dl>
+      <dt data-copy="phase"></dt><dd id="fraction"></dd>
+      <dt data-copy="subsolar"></dt><dd id="solar"></dd>
+      <dt data-copy="centre"></dt><dd id="centre"></dd>
+    </dl>
+    <p data-copy="tips"></p>
+    <p data-copy="note"></p>
+    <p class="credit"><a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA/GSFC · LROC/ASU · LOLA</a><br>
+      <a href="https://planetarynames.wr.usgs.gov/Page/MOON/target">IAU · USGS</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p>
+    <a class="out" href="docs/assumptions.html#sky"><span data-copy="sources"></span></a>
+  </dialog>
+  <dialog id="sites" aria-labelledby="siteTitle">
+    <button class="close" data-label="back" autofocus>×</button>
+    <h2 id="siteTitle" data-copy="sites"></h2>
+    <p data-copy="epochs"></p>
+    <ul>
+      <li><a href="surface.html?site=apollo11&amp;mode=replay&amp;time=1969-07-21T18:00:00Z">Apollo 11</a></li>
+      <li><a href="surface.html?site=change-4">Chang’e 4</a></li>
+      <li><a href="surface.html?site=chandrayaan-3">Chandrayaan-3</a></li>
+      <li><a href="surface.html?site=luna-17">Luna 17</a></li>
+    </ul>
+    <a class="out" href="index.html#landing-sites"><span data-copy="home"></span></a>
+  </dialog>
+</body>
+</html>

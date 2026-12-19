@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "f884851b3a587e54e51478c99709138a73c7e0dc75f7b367ff82d3944852da66"
+    "sha256": "5e2bee86c2016ae0864913f79091b486ab8754b02efba3cc1ec12a139a40e470"
   },
   "inputs": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9b5d1f42d6a4e520c512fc79c5c7fe64dde42b293148fd72b562814769c4bea2"
+      "sha256": "99da6ab1f37340f9d957662bc8eb7439aef66f40c69bb256d6f1df7b341b9a9d"
     },
     {
       "path": "archive/moonshots/apollo/DOSSIER.md",
@@ -412,7 +412,7 @@
     },
     {
       "path": "data/asset-provenance.tsv",
-      "sha256": "646f579ff418dac45201119610d5521a8799b1d8b997b059bc37e631f9111fd8"
+      "sha256": "9700cccc8c118eea7c406467c1d134009eceb4ba067a712672c903ab25ab404f"
     },
     {
       "path": "data/body.json",
@@ -492,7 +492,7 @@
     },
     {
       "path": "data/knowledge/apollo11.json",
-      "sha256": "79b7d08c9d60faf66eb910a68b8e2bce62e1605cd6e856b5ddef6d1b00e42dee"
+      "sha256": "5707c276a7dc5bcd1f82a83e4c743bfc6c655b2ecaf20435741576a87e31a86f"
     },
     {
       "path": "data/metadata/project.json",
@@ -636,7 +636,7 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c66681b46f4b2018eadf5cacaaafb6a7202a6a2715b623150162f75d2f513e15"
+      "sha256": "c920c81e4239df9a97d37863e46ab81ed85dc27bb8768f2d712bbd3afda820d8"
     },
     {
       "path": "data/terrain/grids.json",
@@ -708,7 +708,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "10df9af3c277928f0f2cffd3f17da695843f596f86f4c77e1475c98290e802ec"
+      "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c"
     },
     {
       "path": "docs/electromagnetism.md",
@@ -721,6 +721,10 @@
     {
       "path": "docs/fair.md",
       "sha256": "d2be0ac0e3d347b6263e25ea45763da4313d2a98b23f938460d32dd0b7e67700"
+    },
+    {
+      "path": "docs/globe-names.md",
+      "sha256": "267d662337927b643c8f7e02be935b9e497f67af5c4f7457e87ffb89d202b6d9"
     },
     {
       "path": "docs/handoffs/2026-12-12-apollo11-engineering.md",
@@ -891,6 +895,14 @@
       "sha256": "5c96a5174a3114044a730c5d02f78b06ad158b6975034eb415af03a3499dbba4"
     },
     {
+      "path": "docs/live-moon.md",
+      "sha256": "bd5a6d1050080889878b7c55c2b7844b8b24f355997eb492f6ae0079174fe29c"
+    },
+    {
+      "path": "docs/lunar-texture.md",
+      "sha256": "c04e0b1c9d7c3532754a94b9897fb8e5aedc59f5b50733caa84637d1f4c72272"
+    },
+    {
       "path": "docs/lunar-weather.md",
       "sha256": "05ef1d1fb13747917818ca1af45a7cefb955fa70ce89e6f8ad310786794dc26c"
     },
@@ -920,7 +932,7 @@
     },
     {
       "path": "docs/reuse.html",
-      "sha256": "0763ffb26f18de41d4f3df31e120958000c94889c85b4f7cfdc142244e307eb4"
+      "sha256": "c9b02e896a669b9fbe9e1b727db6e828b86f9c2ba4a0c0752eeef8b4436bcfba"
     },
     {
       "path": "docs/reviews/2026-12-13-integration-review.md",
@@ -1063,6 +1075,10 @@
       "sha256": "735dfc226c2c0502171cb23eef9d57b43061c48318c3cf840e93a541872ff966"
     },
     {
+      "path": "explorer/globe-sky.mjs",
+      "sha256": "e3e92b685ccaa3bc7998087abfc66df9fb2d3be7c41d201c7e6fef20090bafd2"
+    },
+    {
       "path": "explorer/hasselblad.mjs",
       "sha256": "598758a2848636cfb0598956d2a3f321f936941765cee38e2442e8d464fb0bdf"
     },
@@ -1199,8 +1215,36 @@
       "sha256": "835064ffb0f1db27bd4fbf5d1a4d92aec72cf7aa0a5248eed7ed31234702d585"
     },
     {
+      "path": "globe.html",
+      "sha256": "19e4cbcad24a55a01d8282834a3073eeb68bb67879a9e77cc8f7f8004919f281"
+    },
+    {
+      "path": "globe/entrance.mjs",
+      "sha256": "f4fc7da544b38788945c32c0c42969cb236981ed0bd5e831c72f147e92829314"
+    },
+    {
+      "path": "globe/labels.mjs",
+      "sha256": "4a35da2200f4e40279334ac659f26357fecad22042f735458f2da781b0c3890f"
+    },
+    {
+      "path": "globe/language.mjs",
+      "sha256": "cae9967d62443856d5d6896dc85fa886f7422a205e481e0ab8aa7264dcc713c8"
+    },
+    {
+      "path": "globe/names.json",
+      "sha256": "47daec21bfc827252326fcf89354eddd7ae21ef64412a487fc5e5d492622b9c3"
+    },
+    {
+      "path": "globe/navigation.mjs",
+      "sha256": "3b5c292cbe7eee23c24d63e3253ea50cd29696da16309a845d4361e4a5589b5a"
+    },
+    {
+      "path": "globe/render.mjs",
+      "sha256": "43536d65fd4fe60bb4935d45368c4c563fb5bbc99298d07797b24cd0152de2bc"
+    },
+    {
       "path": "index.html",
-      "sha256": "f4085317d617d7cfe63bf48bc74707f0828f1a786294c5d774e53cbf445fa896"
+      "sha256": "ce6678fae1f6d7bd9c21fcd543c5fdfa5b12ead5704ee77db1ed467947b2820c"
     },
     {
       "path": "lunar_weather.py",
@@ -1281,6 +1325,10 @@
     {
       "path": "tools/footprint_render_checks.mjs",
       "sha256": "af1de19d6c2e08198d5dc11d527edbfd87fe25654e8863b8d7b714ac1133d10d"
+    },
+    {
+      "path": "tools/globe_browser_checks.mjs",
+      "sha256": "95fc04407c8a54e3cced85ffcdb338312b78bf0dd945972c7e8f9cfff994d3ee"
     },
     {
       "path": "tools/horizons_reference.mjs",
@@ -1475,7 +1523,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 233,
+          "line": 237,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm",
           "context": "repository_reference"
         },
@@ -2707,13 +2755,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 193,
+          "line": 197,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
           "context": "repository_reference"
         },
@@ -2785,7 +2833,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 193,
+          "line": 197,
           "url": "https://www.nasa.gov/history/flag-day-flying-high-the-stars-and-stripes-in-space/",
           "context": "repository_reference"
         }
@@ -2839,7 +2887,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 239,
           "url": "https://images.nasa.gov/details/as11-40-5874",
           "context": "repository_reference"
         }
@@ -2941,19 +2989,19 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 219,
-          "url": "https://images.nasa.gov/details/as11-40-5927",
-          "context": "repository_reference"
-        },
-        {
-          "path": "docs/assumptions.html",
-          "line": 221,
-          "url": "https://images.nasa.gov/details/as11-40-5927",
-          "context": "repository_reference"
-        },
-        {
-          "path": "docs/assumptions.html",
           "line": 223,
+          "url": "https://images.nasa.gov/details/as11-40-5927",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 225,
+          "url": "https://images.nasa.gov/details/as11-40-5927",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 227,
           "url": "https://images.nasa.gov/details/as11-40-5927",
           "context": "repository_reference"
         },
@@ -3013,13 +3061,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 223,
+          "line": 227,
           "url": "https://images.nasa.gov/details/as11-40-5948",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 239,
           "url": "https://images.nasa.gov/details/as11-40-5948",
           "context": "repository_reference"
         },
@@ -3131,7 +3179,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 227,
+          "line": 231,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-hass.html",
           "context": "repository_reference"
         },
@@ -3299,7 +3347,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 241,
           "url": "https://archive.org/details/Apollo11Audio",
           "context": "repository_reference"
         }
@@ -3419,7 +3467,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 241,
+          "line": 245,
           "url": "https://images.nasa.gov/details/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795",
           "context": "repository_reference"
         }
@@ -3491,7 +3539,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ap11_reflector.html",
           "context": "repository_reference"
         }
@@ -3563,7 +3611,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
           "context": "repository_reference"
         }
@@ -3707,7 +3755,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 180,
+          "line": 184,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=5952&mission=AS11&roll=40",
           "context": "repository_reference"
         }
@@ -3779,7 +3827,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 180,
+          "line": 184,
           "url": "https://ntrs.nasa.gov/citations/19700025193",
           "context": "repository_reference"
         }
@@ -3845,7 +3893,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 193,
+          "line": 197,
           "url": "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/",
           "context": "repository_reference"
         }
@@ -3911,7 +3959,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 239,
           "url": "https://science.nasa.gov/resource/apollo-11-seismic-experiment/",
           "context": "repository_reference"
         }
@@ -3971,7 +4019,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://3d.si.edu/object/nasm_A19730062000",
           "context": "repository_reference"
         }
@@ -4031,13 +4079,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 233,
+          "line": 237,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 235,
+          "line": 239,
           "url": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf",
           "context": "repository_reference"
         },
@@ -4157,7 +4205,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 201,
+          "line": 205,
           "url": "https://ntrs.nasa.gov/citations/19690027073",
           "context": "repository_reference"
         }
@@ -4211,7 +4259,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 241,
           "url": "https://archive.org/download/Apollo11Audio/AS11_TEC.pdf",
           "context": "repository_reference"
         }
@@ -4415,7 +4463,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 166,
+          "line": 170,
           "url": "https://doi.org/10.3847/PSJ/acf19b",
           "context": "repository_reference"
         },
@@ -4815,7 +4863,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 170,
+          "line": 174,
           "url": "https://doi.org/10.1002/2015GL064120",
           "context": "repository_reference"
         },
@@ -4922,7 +4970,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 166,
+          "line": 170,
           "url": "https://doi.org/10.1002/2017JE005352",
           "context": "repository_reference"
         },
@@ -4981,7 +5029,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 265,
+          "line": 269,
           "url": "https://spdf.gsfc.nasa.gov/research/lunasox/Data_browser.html",
           "context": "repository_reference"
         },
@@ -5440,7 +5488,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 263,
+          "line": 267,
           "url": "https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Alunar-crust-magnetic.field-map",
           "context": "repository_reference"
         },
@@ -5506,7 +5554,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 154,
+          "line": 158,
           "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm",
           "context": "repository_reference"
         },
@@ -5661,7 +5709,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 255,
+          "line": 259,
           "url": "https://doi.org/10.1038/nature14479",
           "context": "repository_reference"
         },
@@ -5720,7 +5768,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 154,
+          "line": 158,
           "url": "https://doi.org/10.1029/2011JE003987",
           "context": "repository_reference"
         },
@@ -5869,7 +5917,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 263,
+          "line": 267,
           "url": "https://doi.org/10.1029/2020JE006667",
           "context": "repository_reference"
         },
@@ -5935,6 +5983,156 @@
       }
     },
     {
+      "id": "globe-iau",
+      "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+      "catalogue_entries": [
+        {
+          "id": "globe-iau",
+          "category": "terrain",
+          "publisher": "IAU WGPSN and USGS Astrogeology",
+          "product": "Gazetteer of Planetary Nomenclature, Moon",
+          "evidence": "adopted nomenclature",
+          "coverage_and_use": "Feature centres for 72 lunar names, LOLA 2011 control",
+          "limitation": "Centres are cartographic anchors. No boundaries are implied.",
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 81,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 138,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 122,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/globe-names.md",
+          "line": 3,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/reuse.html",
+          "line": 33,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        },
+        {
+          "path": "globe.html",
+          "line": 53,
+          "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [
+        {
+          "path": "globe/names.json",
+          "terms": "Retain IAU spellings, feature links and attribution",
+          "reference": "https://planetarynames.wr.usgs.gov/Page/Rules"
+        }
+      ],
+      "doi": null,
+      "publisher": "IAU WGPSN and USGS Astrogeology",
+      "title": "Gazetteer of Planetary Nomenclature, Moon",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "globe-lro",
+      "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+      "catalogue_entries": [
+        {
+          "id": "globe-lro",
+          "category": "terrain",
+          "publisher": "NASA/GSFC Scientific Visualization Studio",
+          "product": "CGI Moon Kit, SVS 4720",
+          "evidence": "observations and processed maps",
+          "coverage_and_use": "LROC WAC colour, LOLA polar reflectance and elevation for the live globe",
+          "limitation": "Illumination is computed locally. Polar detail is coarser.",
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/"
+        }
+      ],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 80,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "data/sources.tsv",
+          "line": 137,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/assumptions.html",
+          "line": 122,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/live-moon.md",
+          "line": 17,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/lunar-texture.md",
+          "line": 3,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/reuse.html",
+          "line": 33,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "globe.html",
+          "line": 52,
+          "url": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [
+        {
+          "path": "globe/moon-globe.jpg",
+          "terms": "Retain credits and consult upstream NASA and LROC terms",
+          "reference": "docs/reuse.html"
+        }
+      ],
+      "doi": null,
+      "publisher": "NASA/GSFC Scientific Visualization Studio",
+      "title": "CGI Moon Kit, SVS 4720",
+      "evidence_status": "catalogued",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "gm-de440",
       "url": "https://ssd.jpl.nasa.gov/astro_par.html",
       "catalogue_entries": [
@@ -5964,7 +6162,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 257,
+          "line": 261,
           "url": "https://ssd.jpl.nasa.gov/astro_par.html",
           "context": "repository_reference"
         },
@@ -6060,7 +6258,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 216,
           "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_HAPKEPARAMMAP/WAC_HAPKEPARAMMAP_643NM.IMG",
           "context": "repository_reference"
         }
@@ -6719,13 +6917,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 178,
+          "line": 182,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 239,
+          "line": 243,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11",
           "context": "repository_reference"
         },
@@ -6779,7 +6977,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 120,
+          "line": 124,
           "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
           "context": "repository_reference"
         },
@@ -7642,7 +7840,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 150,
+          "line": 154,
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
           "context": "repository_reference"
         }
@@ -7714,7 +7912,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
           "context": "repository_reference"
         },
@@ -8008,13 +8206,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 176,
+          "line": 180,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 195,
+          "line": 199,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
@@ -8026,7 +8224,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 35,
+          "line": 36,
           "url": "https://science.nasa.gov/3d-resources/apollo-lunar-module/",
           "context": "repository_reference"
         },
@@ -8228,7 +8426,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 271,
+          "line": 275,
           "url": "https://www.spaceweather.gov/products/solar-wind",
           "context": "repository_reference"
         },
@@ -8276,7 +8474,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 265,
+          "line": 269,
           "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
           "context": "repository_reference"
         },
@@ -8330,7 +8528,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 182,
+          "line": 186,
           "url": "https://docs.opencv.org/4.13.0/d9/dab/tutorial_homography.html",
           "context": "repository_reference"
         }
@@ -9653,7 +9851,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://pgda.gsfc.nasa.gov/products/67",
           "context": "repository_reference"
         }
@@ -9785,7 +9983,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 204,
+          "line": 208,
           "url": "https://www.lpi.usra.edu/lunar/samples/atlas/compendium/10084.pdf#page=1",
           "context": "repository_reference"
         },
@@ -10126,13 +10324,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 150,
+          "line": 154,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 265,
+          "line": 269,
           "url": "https://lasp.colorado.edu/tsis/data/tsi-data/",
           "context": "repository_reference"
         },
@@ -10217,8 +10415,35 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 13,
+          "line": 17,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?site=apollo11&mode=replay&time=1969-07-21T18:00:00Z",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-01a8bae74470c5da7dd0",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_16_uint.tif",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/lunar-texture.md",
+          "line": 6,
+          "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_16_uint.tif",
           "context": "repository_reference"
         }
       ],
@@ -10301,6 +10526,33 @@
           "line": 54,
           "url": "https://en.wikipedia.org/wiki/Luna_16",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-02ac9d3c0f400d41476a",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1296",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 32,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1296",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -10445,7 +10697,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 156,
+          "line": 160,
           "url": "https://github.com/phayne/heat1d",
           "context": "repository_reference"
         }
@@ -10499,7 +10751,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 16,
+          "line": 20,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?site=luna-17",
           "context": "repository_reference"
         }
@@ -10528,6 +10780,33 @@
           "path": "data/environment/observations.json",
           "line": 54,
           "url": "https://pds-ppi.igpp.ucla.edu/data/lunar_crust_magnetic.field_map/data/Bm_30km_65S65N_0E360E.xml",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-04f47e96d100afe96fbe",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5224",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 29,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5224",
           "context": "repository_reference"
         }
       ],
@@ -10739,7 +11018,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 210,
+          "line": 214,
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK11525/",
           "context": "repository_reference"
         },
@@ -10892,7 +11171,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 225,
+          "line": 229,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_craterlets.mjs",
           "context": "repository_reference"
         }
@@ -10919,7 +11198,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 39,
+          "line": 40,
           "url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD",
           "context": "repository_reference"
         },
@@ -11021,7 +11300,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 188,
+          "line": 192,
           "url": "https://ntrs.nasa.gov/api/citations/19720005742/downloads/19720005742.pdf#page=168",
           "context": "repository_reference"
         },
@@ -11186,6 +11465,33 @@
       }
     },
     {
+      "id": "url-0d111d304c9e106edf48",
+      "url": "https://planetarynames.wr.usgs.gov/GIS_Downloads",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/globe-names.md",
+          "line": 11,
+          "url": "https://planetarynames.wr.usgs.gov/GIS_Downloads",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-0d38d3364a50fe3ff9d1",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5858",
       "catalogue_entries": [],
@@ -11327,7 +11633,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 29,
+          "line": 33,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-21T18:00:00Z",
           "context": "repository_reference"
         }
@@ -11468,7 +11774,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 275,
+          "line": 279,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/fair.md",
           "context": "repository_reference"
         },
@@ -11585,13 +11891,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 124,
+          "line": 128,
           "url": "https://svs.gsfc.nasa.gov/4851/",
           "context": "repository_reference"
         },
         {
           "path": "docs/reuse.html",
-          "line": 37,
+          "line": 38,
           "url": "https://svs.gsfc.nasa.gov/4851/",
           "context": "repository_reference"
         },
@@ -11864,7 +12170,7 @@
         },
         {
           "path": "README.md",
-          "line": 108,
+          "line": 112,
           "url": "https://github.com/uwarring82/moon-twin/issues/11",
           "context": "repository_reference"
         },
@@ -12221,6 +12527,33 @@
       }
     },
     {
+      "id": "url-18d7961e3aabb6809c8f",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/lunar-texture.md",
+          "line": 24,
+          "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-195ae8657c4dfa086473",
       "url": "https://cesium.com/platform/cesium-ion/content/cesium-moon/",
       "catalogue_entries": [],
@@ -12248,6 +12581,33 @@
       }
     },
     {
+      "id": "url-1a93e9f7f2e9e7aa593a",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4749",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 47,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4749",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-1b0e5bb5cda607726d94",
       "url": "https://arxiv.org/abs/2404.16130",
       "catalogue_entries": [],
@@ -12256,6 +12616,33 @@
           "path": "docs/knowledge-access.md",
           "line": 194,
           "url": "https://arxiv.org/abs/2404.16130",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-1b47c0521c4e47689501",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4004",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 18,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4004",
           "context": "repository_reference"
         }
       ],
@@ -12461,6 +12848,33 @@
       }
     },
     {
+      "id": "url-1f14d02f08c5da5b693e",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3689",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 12,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3689",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-1fa4d9506928ac9348ba",
       "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11",
       "catalogue_entries": [],
@@ -12496,6 +12910,33 @@
           "path": "data/missions/surface-events.csv",
           "line": 63,
           "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Luna%2024/feature_highlights",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-1fb7bc6718b290a1d04a",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4775",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 44,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4775",
           "context": "repository_reference"
         }
       ],
@@ -12683,7 +13124,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 210,
+          "line": 214,
           "url": "https://www.solarsystemscope.com/textures/",
           "context": "repository_reference"
         },
@@ -12695,7 +13136,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 36,
+          "line": 37,
           "url": "https://www.solarsystemscope.com/textures/",
           "context": "repository_reference"
         },
@@ -13074,7 +13515,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 69,
+          "line": 73,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?time=1969-07-20T20:17:30Z&rate=1",
           "context": "repository_reference"
         }
@@ -13101,7 +13542,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 243,
+          "line": 247,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/afj/ap11fj/pdf/19700014995_as11-trajectory-reconstruction-vol1.pdf#page=14",
           "context": "repository_reference"
         },
@@ -13161,7 +13602,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 223,
+          "line": 227,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/drapes.mjs",
           "context": "repository_reference"
         }
@@ -13221,7 +13662,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 38,
+          "line": 39,
           "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/V/137D",
           "context": "repository_reference"
         }
@@ -13283,6 +13724,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 133,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5864",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-28ec7fe5305c57ed6113",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/561",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 54,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/561",
           "context": "repository_reference"
         }
       ],
@@ -13482,13 +13950,40 @@
       }
     },
     {
+      "id": "url-2b4eb38b6093fa89a680",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1979",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 63,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1979",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-2bc02a059667d5300896",
       "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lola_selene_kaguya_tc_dem_merge_60n60s_59m",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lola_selene_kaguya_tc_dem_merge_60n60s_59m",
           "context": "repository_reference"
         }
@@ -13548,7 +14043,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 225,
+          "line": 229,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/craterlets.mjs",
           "context": "repository_reference"
         }
@@ -13577,6 +14072,33 @@
           "path": "docs/handoffs/2026-12-12-apollo11-equipment.md",
           "line": 10,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?mode=replay&time=1969-07-21T06:00:00Z&feature=flag",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-2c22be2a36376172b4a7",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3994",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 21,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3994",
           "context": "repository_reference"
         }
       ],
@@ -13722,6 +14244,33 @@
       }
     },
     {
+      "id": "url-2e148d32da74a1adfd41",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1236",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 36,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1236",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-2e727b2a512151883a51",
       "url": "https://images.nasa.gov/details/as11-40-5868",
       "catalogue_entries": [],
@@ -13809,7 +14358,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://doi.org/10.1016/j.icarus.2015.07.039",
           "context": "repository_reference"
         }
@@ -13864,6 +14413,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 842,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5939",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-318744e1d2d0be2dcd72",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4757",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 35,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4757",
           "context": "repository_reference"
         }
       ],
@@ -14023,7 +14599,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 127,
+          "line": 131,
           "url": "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history",
           "context": "repository_reference"
         }
@@ -14077,7 +14653,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 223,
+          "line": 227,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_drapes.mjs",
           "context": "repository_reference"
         }
@@ -14104,7 +14680,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 14,
+          "line": 18,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?site=change-4",
           "context": "repository_reference"
         }
@@ -14242,7 +14818,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 202,
+          "line": 206,
           "url": "https://ntrs.nasa.gov/api/citations/19720005716/downloads/19720005716.pdf?attachment=true#page=4",
           "context": "repository_reference"
         }
@@ -14422,19 +14998,73 @@
       }
     },
     {
+      "id": "url-360dc8994839acefb3d4",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4018",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 20,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4018",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-376d3e7d526342b074df",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1167",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 61,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1167",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-378929df126476e74868",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 241,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 241,
+          "line": 245,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_originals.mjs",
           "context": "repository_reference"
         }
@@ -14794,13 +15424,19 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 34,
+          "line": 33,
           "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
           "context": "repository_reference"
         },
         {
           "path": "docs/reuse.html",
           "line": 35,
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/reuse.html",
+          "line": 36,
           "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
           "context": "repository_reference"
         },
@@ -14896,6 +15532,33 @@
           "line": 67,
           "url": "https://en.wikipedia.org/wiki/Lunar_Gateway",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-3c4ee3ffd8df5189c1e9",
+      "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2026",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 120,
+          "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2026",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -15067,7 +15730,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 225,
+          "line": 229,
           "url": "https://arxiv.org/abs/1902.07746",
           "context": "repository_reference"
         }
@@ -15214,7 +15877,7 @@
         },
         {
           "path": "index.html",
-          "line": 147,
+          "line": 148,
           "url": "https://github.com/uwarring82/moon-twin",
           "context": "repository_reference"
         },
@@ -15313,13 +15976,19 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 120,
+          "line": 124,
           "url": "https://github.com/cosinekitty/astronomy",
           "context": "repository_reference"
         },
         {
           "path": "docs/solar-system.md",
           "line": 9,
+          "url": "https://github.com/cosinekitty/astronomy",
+          "context": "repository_reference"
+        },
+        {
+          "path": "globe.html",
+          "line": 53,
           "url": "https://github.com/cosinekitty/astronomy",
           "context": "repository_reference"
         }
@@ -15418,7 +16087,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 9,
+          "line": 13,
           "url": "https://uwarring82.github.io/moon-twin/docs/sites.html",
           "context": "repository_reference"
         }
@@ -15501,6 +16170,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 1044,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5962",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-460dfa13794f13af5366",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4770",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 69,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4770",
           "context": "repository_reference"
         }
       ],
@@ -15643,7 +16339,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 201,
+          "line": 205,
           "url": "https://www.lpi.usra.edu/lunar/documents/NASA-SP-214.pdf",
           "context": "repository_reference"
         }
@@ -15859,6 +16555,33 @@
       }
     },
     {
+      "id": "url-4a9e55acfdfa9d835eb0",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4003",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 19,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4003",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-4b072ff2f24728bff8e7",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5861",
       "catalogue_entries": [],
@@ -16012,6 +16735,33 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-4d3425a25594405b1288",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3554",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 72,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3554",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -16354,7 +17104,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 168,
+          "line": 172,
           "url": "https://www.hou.usra.edu/meetings/lunarvolatiles2018/pdf/5004.pdf",
           "context": "repository_reference"
         }
@@ -16510,6 +17260,33 @@
       }
     },
     {
+      "id": "url-5292aaa5a73361ddda4c",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3673",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 7,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3673",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-529a4c1a564c6fd96eaf",
       "url": "https://uwarring82.github.io/moon-twin/",
       "catalogue_entries": [],
@@ -16534,13 +17311,13 @@
         },
         {
           "path": "README.md",
-          "line": 9,
+          "line": 13,
           "url": "https://uwarring82.github.io/moon-twin/#landing-sites",
           "context": "repository_reference"
         },
         {
           "path": "README.md",
-          "line": 91,
+          "line": 95,
           "url": "https://uwarring82.github.io/moon-twin/#landing-sites",
           "context": "repository_reference"
         },
@@ -16606,7 +17383,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 124,
+          "line": 128,
           "url": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=V/137D",
           "context": "repository_reference"
         },
@@ -16786,7 +17563,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 36,
+          "line": 37,
           "url": "https://creativecommons.org/licenses/by/4.0/",
           "context": "repository_reference"
         },
@@ -16999,6 +17776,33 @@
       }
     },
     {
+      "id": "url-55ad30cfaa131e874966",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3677",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 11,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3677",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-567bbbc8623c1f4ff025",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5953",
       "catalogue_entries": [],
@@ -17034,6 +17838,33 @@
           "path": "data/missions/surface-events.csv",
           "line": 76,
           "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/GRAIL%20A/feature_highlights",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-57fdcadad6e51dbe930b",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3671",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 10,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3671",
           "context": "repository_reference"
         }
       ],
@@ -17341,6 +18172,33 @@
       }
     },
     {
+      "id": "url-5d33604039783eb39d27",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1261",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 64,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1261",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-5e5d85eb5cc46de98cb8",
       "url": "https://science.nasa.gov/mission/lunar-orbiter-3/",
       "catalogue_entries": [],
@@ -17349,6 +18207,33 @@
           "path": "data/missions/missions.csv",
           "line": 49,
           "url": "https://science.nasa.gov/mission/lunar-orbiter-3/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-5e807ce2b54612db7a0f",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3684",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 8,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3684",
           "context": "repository_reference"
         }
       ],
@@ -17455,6 +18340,33 @@
       }
     },
     {
+      "id": "url-5f9207655873b54ba828",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4627",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 37,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4627",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-5ff49d36d83900de8a44",
       "url": "https://www.lroc.asu.edu/images/1406",
       "catalogue_entries": [],
@@ -17509,6 +18421,33 @@
       }
     },
     {
+      "id": "url-603b35b84d407329f011",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3694",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 17,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3694",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-60c3e5fb9bc58bc5e0b3",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
       "catalogue_entries": [],
@@ -17521,7 +18460,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 206,
+          "line": 210,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/terrain.md",
           "context": "repository_reference"
         },
@@ -17631,6 +18570,33 @@
           "path": "data/validation/horizons-2025-03-14-sun.json",
           "line": 1,
           "url": "https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-6234cc8fd38a0d2984e2",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/16070",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 22,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/16070",
           "context": "repository_reference"
         }
       ],
@@ -17962,6 +18928,33 @@
       }
     },
     {
+      "id": "url-65ea138ec2a9d8438235",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1381",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 68,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1381",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-66293cfd3bb2e8e5fd4e",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5905",
       "catalogue_entries": [],
@@ -18139,7 +19132,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 127,
+          "line": 131,
           "url": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/time.html",
           "context": "repository_reference"
         }
@@ -18232,7 +19225,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 39,
+          "line": 40,
           "url": "https://keithito.com/LJ-Speech-Dataset/",
           "context": "repository_reference"
         },
@@ -18367,13 +19360,40 @@
       }
     },
     {
+      "id": "url-696bd01ee9d6dc72a395",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6108",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 43,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6108",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-6974e41a7e782ad2c4db",
       "url": "https://uwarring82.github.io/moon-twin/docs/apollo11-site.html",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "README.md",
-          "line": 29,
+          "line": 33,
           "url": "https://uwarring82.github.io/moon-twin/docs/apollo11-site.html",
           "context": "repository_reference"
         },
@@ -18601,7 +19621,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 195,
+          "line": 199,
           "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
           "context": "repository_reference"
         },
@@ -19045,6 +20065,33 @@
       }
     },
     {
+      "id": "url-7138ef3b326ae7f2a282",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6440",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 39,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6440",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-7155b66c7d727bc342a1",
       "url": "https://science.nasa.gov/mission/pioneer-p-3-able-4b/",
       "catalogue_entries": [],
@@ -19258,7 +20305,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 34,
+          "line": 35,
           "url": "https://images.nasa.gov/",
           "context": "repository_reference"
         }
@@ -19312,7 +20359,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 144,
+          "line": 148,
           "url": "https://science.nasa.gov/image-article/apod-2025-march-19-blue-ghost-s-diamond-ring/",
           "context": "repository_reference"
         },
@@ -19377,6 +20424,33 @@
           "path": "docs/handoffs/2026-12-13-retrieval-validation.md",
           "line": 26,
           "url": "https://github.com/uwarring82/moon-twin/actions/runs/49120873313",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-7451b0c7a96bdecae3ea",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/753",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 50,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/753",
           "context": "repository_reference"
         }
       ],
@@ -19609,7 +20683,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://apollojournals.org/alsj/a11/a11TVManual.pdf#page=15",
           "context": "repository_reference"
         },
@@ -19663,6 +20737,33 @@
           "line": 344,
           "url": "https://cdaweb.gsfc.nasa.gov/hapi",
           "context": "implementation_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-77b4e1e2261208f8177d",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3678",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 3,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3678",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -19738,6 +20839,33 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-795ee555ff6d18e656cb",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3685",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 14,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3685",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -19842,6 +20970,33 @@
           "path": "docs/handoffs/2026-12-13-visual-fidelity-v2.md",
           "line": 128,
           "url": "https://uwarring82.github.io/moon-twin/docs/visual-fidelity.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-7c08e8c88ced183e8f97",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5368",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 51,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5368",
           "context": "repository_reference"
         }
       ],
@@ -20023,6 +21178,39 @@
       }
     },
     {
+      "id": "url-7db4d9aa6b2e1046b8ef",
+      "url": "https://planetarynames.wr.usgs.gov/Page/Rules",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "data/asset-provenance.tsv",
+          "line": 81,
+          "url": "https://planetarynames.wr.usgs.gov/Page/Rules",
+          "context": "repository_reference"
+        },
+        {
+          "path": "docs/globe-names.md",
+          "line": 7,
+          "url": "https://planetarynames.wr.usgs.gov/Page/Rules",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-7db583a6a56336834bad",
       "url": "https://www.lroc.asu.edu/posts/1360",
       "catalogue_entries": [],
@@ -20050,13 +21238,40 @@
       }
     },
     {
+      "id": "url-7dd51727bfdd0f448dbf",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3676",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 16,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3676",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-7e0189dbedb2dd69ff00",
       "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 243,
+          "line": 247,
           "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
           "context": "repository_reference"
         }
@@ -20164,8 +21379,35 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://www.isas.jaxa.jp/en/researchers/data-policy/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-7f1823575af5d75ffadd",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3837",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 46,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3837",
           "context": "repository_reference"
         }
       ],
@@ -20193,6 +21435,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 562,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5907",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-80555308faf79b2db190",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3683",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 13,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3683",
           "context": "repository_reference"
         }
       ],
@@ -20308,14 +21577,68 @@
       }
     },
     {
+      "id": "url-80b1da3523a790ed79c1",
+      "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/globe-names.md",
+          "line": 11,
+          "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-80c457b5350ba86ce17a",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 241,
+          "line": 245,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-television.json",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-80cc9e1d4a6c54af1537",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4886",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 60,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4886",
           "context": "repository_reference"
         }
       ],
@@ -20386,7 +21709,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 138,
+          "line": 142,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/scientific-validation.md",
           "context": "repository_reference"
         },
@@ -20419,6 +21742,33 @@
       }
     },
     {
+      "id": "url-812cd1acdde37e0ff1c6",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5040",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 27,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5040",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-81648649e403f470fe26",
       "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Luna%2016/feature_highlights",
       "catalogue_entries": [],
@@ -20427,6 +21777,33 @@
           "path": "data/missions/surface-events.csv",
           "line": 37,
           "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Luna%2016/feature_highlights",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-816e050886a0eba786fb",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5450",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 38,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5450",
           "context": "repository_reference"
         }
       ],
@@ -20512,7 +21889,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 204,
+          "line": 208,
           "url": "https://www.lpi.usra.edu/meetings/lpsc2000/pdf/1306.pdf",
           "context": "repository_reference"
         },
@@ -20545,7 +21922,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 284,
+          "line": 288,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/research.md",
           "context": "repository_reference"
         },
@@ -20704,13 +22081,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 178,
+          "line": 182,
           "url": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 239,
+          "line": 243,
           "url": "https://www.hou.usra.edu/meetings/lpsc2019/pdf/3089.pdf",
           "context": "repository_reference"
         }
@@ -21246,6 +22623,33 @@
       }
     },
     {
+      "id": "url-8c300e522ddfab3fb401",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6163",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 33,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6163",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-8c7e68bdc4f7d3ed0f24",
       "url": "https://images-assets.nasa.gov/video/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795/KSC-20090716-MH-NAS01-0001-Apollo_11_Restored_Moonwalk-HM_795~small.mp4",
       "catalogue_entries": [],
@@ -21546,7 +22950,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 241,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/align_apollo11_radio.py",
           "context": "repository_reference"
         }
@@ -21719,6 +23123,33 @@
           "path": "data/missions/surface-events.csv",
           "line": 22,
           "url": "http://www.lroc.asu.edu/featured_sites/lroc_features/Surveyor%205/feature_highlights",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-927a2f8ebbb0a822d694",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3691",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 6,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3691",
           "context": "repository_reference"
         }
       ],
@@ -22032,7 +23463,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 59,
+          "line": 63,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?soil=1",
           "context": "repository_reference"
         }
@@ -22080,6 +23511,33 @@
       }
     },
     {
+      "id": "url-984b6c3e62f294af1bec",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/2482",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 40,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2482",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-985cf48587b7804872ec",
       "url": "https://commons.wikimedia.org/wiki/Category:Artemis_program",
       "catalogue_entries": [],
@@ -22089,6 +23547,33 @@
           "line": 68,
           "url": "https://commons.wikimedia.org/wiki/Category:Artemis_program",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-98773879a1cd861dd057",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/2054",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 55,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2054",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -22127,6 +23612,33 @@
           "path": "docs/reviews/2026-12-13-integration-review.md",
           "line": 22,
           "url": "https://github.com/uwarring82/moon-twin/pull/17#pullrequestreview-6320335264",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-9919da2e6c7c76b7a314",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/990",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 57,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/990",
           "context": "repository_reference"
         }
       ],
@@ -22239,6 +23751,33 @@
       }
     },
     {
+      "id": "url-99ed7cf1767bb00a9868",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/380",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 34,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/380",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-9a14ebcff5de2bdcea6e",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5897",
       "catalogue_entries": [],
@@ -22293,13 +23832,40 @@
       }
     },
     {
+      "id": "url-9a6c25383e9135185552",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/2252",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 49,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2252",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-9ba9f2448a29ca1380c3",
       "url": "https://doi.org/10.1134/S1063773712050015",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 38,
+          "line": 39,
           "url": "https://doi.org/10.1134/S1063773712050015",
           "context": "repository_reference"
         }
@@ -22352,25 +23918,25 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 31,
+          "line": 35,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
         {
           "path": "index.html",
-          "line": 115,
+          "line": 116,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
         {
           "path": "index.html",
-          "line": 126,
+          "line": 127,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
         {
           "path": "index.html",
-          "line": 137,
+          "line": 138,
           "url": "https://github.com/uwarring82/moon-twin/tree/0b936b37e4d4e24644807c0960e7271e587e02b4",
           "context": "repository_reference"
         },
@@ -22648,6 +24214,33 @@
           "path": "data/environment/solar-system.json",
           "line": 119,
           "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%275%27&CENTER=%27500%400%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272460748.791666667%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-9e9810a27c9e63be661a",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3679",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 15,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3679",
           "context": "repository_reference"
         }
       ],
@@ -22982,6 +24575,33 @@
       }
     },
     {
+      "id": "url-a3c5571dd9de2bb826c4",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6300",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 25,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6300",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-a47f19fe2f5b14cf3bb0",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5920",
       "catalogue_entries": [],
@@ -23069,13 +24689,40 @@
       }
     },
     {
+      "id": "url-a65144ffb0c577bbb386",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4395",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 2,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4395",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-a67145704665790a7722",
       "url": "https://darts.isas.jaxa.jp/missions/kaguya/faq.html",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://darts.isas.jaxa.jp/missions/kaguya/faq.html",
           "context": "repository_reference"
         }
@@ -23666,7 +25313,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 37,
+          "line": 38,
           "url": "https://www.cosmos.esa.int/web/gaia-users/license",
           "context": "repository_reference"
         },
@@ -24077,7 +25724,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 39,
+          "line": 40,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tours/production.md",
           "context": "repository_reference"
         }
@@ -24272,6 +25919,87 @@
       }
     },
     {
+      "id": "url-b2799f79443461e7aa37",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4668",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 71,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4668",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-b29ef90fd716639a2886",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/lunar-texture.md",
+          "line": 5,
+          "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-b2b24122f3141c26f317",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1694",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 52,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1694",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-b3c2228e69a0c73231d3",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5852",
       "catalogue_entries": [],
@@ -24413,7 +26141,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 87,
+          "line": 91,
           "url": "https://eyes.nasa.gov/apps/solar-system/#/earth/moons/moon",
           "context": "repository_reference"
         },
@@ -24629,7 +26357,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 221,
+          "line": 225,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/panels.mjs",
           "context": "repository_reference"
         }
@@ -24746,6 +26474,33 @@
           "line": 64,
           "url": "https://en.wikipedia.org/wiki/Artemis_1",
           "context": "historical_archive"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-b6e427c915a2f4b30365",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3674",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 4,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3674",
+          "context": "repository_reference"
         }
       ],
       "bundled_derivative_rights": [],
@@ -24992,6 +26747,33 @@
       }
     },
     {
+      "id": "url-ba83a72388931feb1742",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5141",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 28,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5141",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-ba8c8b8228d6427fb8b6",
       "url": "https://en.wikipedia.org/wiki/Earthrise",
       "catalogue_entries": [],
@@ -25052,7 +26834,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 221,
+          "line": 225,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_panels.mjs",
           "context": "repository_reference"
         }
@@ -25081,6 +26863,33 @@
           "path": "data/engineering/apollo11/registry.json",
           "line": 1136,
           "url": "https://www.apollojournals.org/alsj/tools/tools11.jpg",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-bb6d767a12c158a0140d",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3904",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 56,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3904",
           "context": "repository_reference"
         }
       ],
@@ -25133,7 +26942,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 275,
+          "line": 279,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/observation-streams.md",
           "context": "repository_reference"
         },
@@ -25220,6 +27029,33 @@
       }
     },
     {
+      "id": "url-bc1d9aa02e11abd07827",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3472",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 58,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3472",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-bc276d4d1a9755bd7042",
       "url": "https://uwarring82.github.io/moon-twin/surface.html",
       "catalogue_entries": [],
@@ -25232,7 +27068,7 @@
         },
         {
           "path": "README.md",
-          "line": 75,
+          "line": 79,
           "url": "https://uwarring82.github.io/moon-twin/surface.html",
           "context": "repository_reference"
         }
@@ -25259,7 +27095,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 237,
+          "line": 241,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/data/originals/apollo11-radio.json",
           "context": "repository_reference"
         }
@@ -25313,7 +27149,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 156,
+          "line": 160,
           "url": "https://arxiv.org/abs/1711.00977",
           "context": "repository_reference"
         }
@@ -25481,7 +27317,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 216,
           "url": "https://doi.org/10.1002/2013JE004580",
           "context": "repository_reference"
         }
@@ -25588,7 +27424,7 @@
       "occurrences": [
         {
           "path": "docs/reuse.html",
-          "line": 37,
+          "line": 38,
           "url": "https://creativecommons.org/licenses/by-nc/3.0/igo/",
           "context": "repository_reference"
         },
@@ -25672,7 +27508,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 138,
+          "line": 142,
           "url": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=10&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
           "context": "repository_reference"
         }
@@ -26002,6 +27838,33 @@
       }
     },
     {
+      "id": "url-c42a5c2dc4b45b996f25",
+      "url": "https://science.nasa.gov/svs/moon-phase-and-libration-2026/",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/assumptions.html",
+          "line": 120,
+          "url": "https://science.nasa.gov/svs/moon-phase-and-libration-2026/",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-c44d524358dab3cde272",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5917",
       "catalogue_entries": [],
@@ -26035,8 +27898,35 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 122,
+          "line": 126,
           "url": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-c50a2d971f1c5bdc6726",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6298",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 24,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6298",
           "context": "repository_reference"
         }
       ],
@@ -26130,6 +28020,33 @@
           "path": "docs/handoffs/2026-12-12-apollo11-photographic.md",
           "line": 75,
           "url": "https://github.com/uwarring82/moon-twin/commit/c5d05b14a3c221d5082608fa5e6e17346934b37f",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-c63bfc2faab7ac7da962",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/6299",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 23,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/6299",
           "context": "repository_reference"
         }
       ],
@@ -26263,7 +28180,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 138,
+          "line": 142,
           "url": "https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
           "context": "repository_reference"
         }
@@ -26371,7 +28288,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 168,
+          "line": 172,
           "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ar",
           "context": "repository_reference"
         },
@@ -26545,7 +28462,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 15,
+          "line": 19,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3",
           "context": "repository_reference"
         }
@@ -26701,6 +28618,33 @@
       }
     },
     {
+      "id": "url-ca5fa060b9889b9e3988",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/2365",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 53,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2365",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-ca675452b9d1f464a56a",
       "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=399&CENTER=%27coord%40301%27&COORD_TYPE=GEODETIC&SITE_COORD=%2723.47314%2C0.67416%2C0%27&EPHEM_TYPE=OBSERVER&QUANTITIES=%274%2C13%27&START_TIME=%272025-03-14+04%3A00%27&STOP_TIME=%272025-03-14+10%3A00%27&STEP_SIZE=%271+m%27&ANG_FORMAT=DEG&CSV_FORMAT=YES&EXTRA_PREC=YES&OBJ_DATA=NO",
       "catalogue_entries": [],
@@ -26788,7 +28732,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 98,
+          "line": 102,
           "url": "https://github.com/uwarring82/human-vision-model",
           "context": "repository_reference"
         },
@@ -26823,6 +28767,33 @@
           "path": "docs/reviews/2026-12-15-consolidated-assessment.md",
           "line": 72,
           "url": "https://catalog.data.gov/dataset/artemis-p1-field-plasma-merged-data-near-moon",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-cb4374104547550f2baa",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5565",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 30,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5565",
           "context": "repository_reference"
         }
       ],
@@ -26976,6 +28947,33 @@
       }
     },
     {
+      "id": "url-cd449fce655ff9a8df77",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/2582",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 66,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2582",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-cd812198c8b535478dd0",
       "url": "https://www.nasa.gov/the-apollo-program/",
       "catalogue_entries": [],
@@ -27060,13 +29058,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 184,
+          "line": 188,
           "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=85",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 186,
+          "line": 190,
           "url": "https://repository.hou.usra.edu/server/api/core/bitstreams/75e0200e-566b-4fab-91ad-102aad8e90c0/content#page=25",
           "context": "repository_reference"
         }
@@ -27120,8 +29118,35 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 219,
+          "line": 223,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_foil.mjs",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-cf469736a7a32d01ab7f",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3418",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 65,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3418",
           "context": "repository_reference"
         }
       ],
@@ -27228,7 +29253,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 86,
+          "line": 90,
           "url": "https://uwarring82.github.io/earth-phases/",
           "context": "repository_reference"
         }
@@ -27354,7 +29379,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 129,
+          "line": 133,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/benchmarks/results/2026-12-12-baseline.md",
           "context": "repository_reference"
         }
@@ -27387,7 +29412,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 200,
+          "line": 204,
           "url": "https://arxiv.org/abs/1211.1844",
           "context": "repository_reference"
         }
@@ -27525,13 +29550,13 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 195,
+          "line": 199,
           "url": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
           "context": "repository_reference"
         },
         {
           "path": "docs/reuse.html",
-          "line": 35,
+          "line": 36,
           "url": "https://www.apollojournals.org/afj/ap11fj/photos/45.html",
           "context": "repository_reference"
         },
@@ -27549,6 +29574,33 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-d408da7ced3dffbd347d",
+      "url": "https://github.com/uwarring82/earth-twin/tree/4163cecbb1636642b85232df7ceb96576dffe9a6/src",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "docs/live-moon.md",
+          "line": 25,
+          "url": "https://github.com/uwarring82/earth-twin/tree/4163cecbb1636642b85232df7ceb96576dffe9a6/src",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -27954,6 +30006,33 @@
       }
     },
     {
+      "id": "url-d82451ce4171b106ca30",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5064",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 26,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5064",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-d851dace61d01dd195f4",
       "url": "https://images-assets.nasa.gov/image/as11-40-5948/as11-40-5948~thumb.jpg",
       "catalogue_entries": [],
@@ -28013,6 +30092,33 @@
           "path": "docs/visual-fidelity.html",
           "line": 144,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/docs/apollo11-lrrr-construction-v2.md",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-d8b7a66cf2847e558010",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3686",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 9,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3686",
           "context": "repository_reference"
         }
       ],
@@ -28137,7 +30243,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 35,
+          "line": 36,
           "url": "https://science.nasa.gov/resource/apollo-11-bootprint/",
           "context": "repository_reference"
         }
@@ -28485,6 +30591,33 @@
       }
     },
     {
+      "id": "url-df62d4b156a5c9778569",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4604",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 67,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4604",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-dfd45448278e3f4cb85f",
       "url": "https://images.nasa.gov/details/as11-40-5881",
       "catalogue_entries": [],
@@ -28518,8 +30651,35 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 219,
+          "line": 223,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/foil.mjs",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-e07311fea9ff09218cc9",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/4600",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 73,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/4600",
           "context": "repository_reference"
         }
       ],
@@ -28572,13 +30732,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 216,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 217,
+          "line": 221,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/explorer/photometry.mjs",
           "context": "repository_reference"
         }
@@ -28881,8 +31041,62 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 98,
+          "line": 102,
           "url": "https://github.com/uwarring82/moon-twin/issues/54",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-e865816798933adfdb73",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5567",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 31,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5567",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-e88b94bd43cf54543529",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/260",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 62,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/260",
           "context": "repository_reference"
         }
       ],
@@ -28908,7 +31122,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 86,
+          "line": 90,
           "url": "https://github.com/uwarring82/earth-phases/tree/da661d35ed4e0879a577ecff02a6c386a1636a2c",
           "context": "repository_reference"
         }
@@ -29115,13 +31329,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 154,
+          "line": 158,
           "url": "https://physics.nist.gov/cuu/Constants/",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 166,
+          "line": 170,
           "url": "https://physics.nist.gov/cuu/Constants/",
           "context": "repository_reference"
         }
@@ -29418,6 +31632,33 @@
       }
     },
     {
+      "id": "url-efeadc890c5d2b9c59e1",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3264",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 48,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3264",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-f03701214fd2e953c029",
       "url": "https://en.wikipedia.org/wiki/Luna_24",
       "catalogue_entries": [],
@@ -29568,20 +31809,74 @@
       }
     },
     {
+      "id": "url-f2819ac3949d9b538baa",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/1745",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 59,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/1745",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-f2a64a071ff75f9582c8",
       "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
       "catalogue_entries": [],
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 212,
+          "line": 216,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 217,
+          "line": 221,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/check_photometry.mjs",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f34131959ea0f66160bc",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5389",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 45,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5389",
           "context": "repository_reference"
         }
       ],
@@ -29607,13 +31902,13 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 122,
+          "line": 126,
           "url": "https://doi.org/10.3847/0004-6256/152/2/41",
           "context": "repository_reference"
         },
         {
           "path": "docs/assumptions.html",
-          "line": 150,
+          "line": 154,
           "url": "https://doi.org/10.3847/0004-6256/152/2/41",
           "context": "repository_reference"
         }
@@ -29756,7 +32051,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 188,
+          "line": 192,
           "url": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf#page=175",
           "context": "repository_reference"
         },
@@ -29795,7 +32090,7 @@
       "occurrences": [
         {
           "path": "README.md",
-          "line": 73,
+          "line": 77,
           "url": "https://uwarring82.github.io/moon-twin/surface.html?time=2025-03-14T06:58:51Z&target=Sun",
           "context": "repository_reference"
         }
@@ -29867,6 +32162,60 @@
           "reference": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
         }
       ],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f6d72a7916a23c28b250",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3868",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 70,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3868",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f8152e454d0090225d8f",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3665",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 5,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3665",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
       "doi": null,
       "publisher": null,
       "title": null,
@@ -30056,7 +32405,7 @@
         },
         {
           "path": "docs/reuse.html",
-          "line": 33,
+          "line": 34,
           "url": "https://lroc.im-ldi.com/about/terms",
           "context": "repository_reference"
         },
@@ -30122,7 +32471,7 @@
       "occurrences": [
         {
           "path": "docs/assumptions.html",
-          "line": 227,
+          "line": 231,
           "url": "https://github.com/uwarring82/moon-twin/blob/main/tools/capture_visuals.mjs",
           "context": "repository_reference"
         },
@@ -30157,6 +32506,33 @@
           "path": "data/originals/apollo11-photos.json",
           "line": 39,
           "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5853",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
+      "id": "url-f954297a8d85aa13f301",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/3090",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 41,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/3090",
           "context": "repository_reference"
         }
       ],
@@ -30728,6 +33104,33 @@
       }
     },
     {
+      "id": "url-fe1f611ac40507b49624",
+      "url": "https://planetarynames.wr.usgs.gov/Feature/5381",
+      "catalogue_entries": [],
+      "occurrences": [
+        {
+          "path": "globe/names.json",
+          "line": 42,
+          "url": "https://planetarynames.wr.usgs.gov/Feature/5381",
+          "context": "repository_reference"
+        }
+      ],
+      "bundled_derivative_rights": [],
+      "doi": null,
+      "publisher": null,
+      "title": null,
+      "evidence_status": "citation_only_not_independently_vetted",
+      "upstream_license": null,
+      "upstream_content_machine_readability": "not_verified",
+      "metadata_gaps": {
+        "upstream_license": "No licence is inferred from public availability; bundled derivative terms are recorded separately.",
+        "upstream_content_machine_readability": "This index makes citations machine-readable; it does not verify that an external page, PDF or image is machine-actionable.",
+        "publisher": "Not recorded in the curated source catalogue.",
+        "title": "Not recorded in the curated source catalogue.",
+        "doi": "No DOI is identified by this registered URL; one may exist elsewhere."
+      }
+    },
+    {
       "id": "url-fe88856020a4c54ed6d6",
       "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5918",
       "catalogue_entries": [],
@@ -30899,7 +33302,7 @@
         },
         {
           "path": "docs/assumptions.html",
-          "line": 126,
+          "line": 130,
           "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
           "context": "repository_reference"
         }
