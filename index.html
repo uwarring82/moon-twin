@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Keep explicit index.html links and bookmarked sections on the visitor guide.
+    // Without module support the guide remains available at the root as well.
+    if (location.pathname.endsWith('/') && !location.hash && 'noModule' in HTMLScriptElement.prototype) {
+      location.replace('globe.html' + location.search);
+    }
+  </script>
   <meta name="theme-color" content="#f5f3ed">
   <meta name="description" content="Explore measured lunar terrain at Apollo 11, Chang’e 4, Chandrayaan-3 and Luna 17. Change the observing time and trace each landscape back to its sources.">
   <title>Moon Twin · The Moon, layer by layer</title>
@@ -14,7 +21,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
-    <a class="brand" href="./" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
+    <a class="brand" href="globe.html" aria-label="Moon Twin home"><span class="moon" aria-hidden="true"></span>Moon Twin</a>
     <nav aria-label="Main"><a href="#landing-sites">Landing sites</a><a href="#concept">The idea</a><a href="docs/model-guide.html">Science</a><a href="#tours">Tours</a></nav>
   </header>
   <main id="main">
@@ -25,6 +32,7 @@
         <p class="lede">Fly over measured terrain or walk at ground level. Change the observing time and trace the view back to the observations and models behind it.</p>
         <a class="launch" href="#landing-sites">Explore four landing sites <span aria-hidden="true">↓</span></a>
         <p class="hint">WebGL 2 · Keyboard, mouse or touch</p>
+        <p class="hint"><a href="globe.html">View the Moon now</a></p>
         <a class="text-link" href="surface.html?mode=replay&amp;time=1969-07-21T18:00:00Z">Explore Tranquility Base →</a>
         <p class="entry-epoch">21 July 1969, 18:00 UTC · After Eagle’s ascent</p>
         <p class="hint"><a href="docs/apollo11.html">Apollo 11 guide</a> · <a href="docs/apollo11-site.html">2D site plan</a></p>

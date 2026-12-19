@@ -2,7 +2,11 @@
 
 Moon Twin collects the measurements, mission records and physical models needed to build a virtual replica of Earth’s Moon in its Solar System setting. Explore measured terrain, a crustal magnetic map, a Solar System reference epoch and a two-hour surface weather experiment. The local atlas and surface explorer share an observing time, sky target and eclipse replay.
 
-[Explore Moon Twin in your browser](https://uwarring82.github.io/moon-twin/) · [How Moon Twin works](https://uwarring82.github.io/moon-twin/docs/model-guide.html) · [Apollo 11 site guide](https://uwarring82.github.io/moon-twin/docs/apollo11.html) · [Guided films and transcripts](https://uwarring82.github.io/moon-twin/#tours)
+[View the Moon now](https://uwarring82.github.io/moon-twin/) · [Visitor guide](https://uwarring82.github.io/moon-twin/index.html) · [How Moon Twin works](https://uwarring82.github.io/moon-twin/docs/model-guide.html) · [Apollo 11 site guide](https://uwarring82.github.io/moon-twin/docs/apollo11.html) · [Guided films and transcripts](https://uwarring82.github.io/moon-twin/#tours)
+
+## The Moon now
+
+The [live globe](https://uwarring82.github.io/moon-twin/globe.html) opens facing Earth with lunar north up. Tap once to reveal Explorer, or rotate and pinch to inspect the illuminated terrain. The globe uses the device clock in UTC. The separate surface views retain their selected epochs. [Model, controls and reproducibility](docs/live-moon.md)
 
 ## Explore four landing sites
 

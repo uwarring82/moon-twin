@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "f884851b3a587e54e51478c99709138a73c7e0dc75f7b367ff82d3944852da66"
+    "sha256": "5e2bee86c2016ae0864913f79091b486ab8754b02efba3cc1ec12a139a40e470"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "c66681b46f4b2018eadf5cacaaafb6a7202a6a2715b623150162f75d2f513e15"
+      "sha256": "c920c81e4239df9a97d37863e46ab81ed85dc27bb8768f2d712bbd3afda820d8"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "10df9af3c277928f0f2cffd3f17da695843f596f86f4c77e1475c98290e802ec"
+      "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -1163,6 +1163,90 @@
       "title": "Sky and reference frames",
       "entries": [
         {
+          "title": "Live Moon · geocentric view and illumination",
+          "paragraphs": [
+            "The entrance takes device UTC in 1900–2100. Astronomy Engine 2.1.19 supplies the J2000 Moon and apparent Sun vectors and IAU lunar rotation. The orthographic camera looks from Earth’s centre, lunar north up, until the visitor turns the globe. East longitude and planetocentric latitude are in degrees. Geometric illuminated fraction equals (1 + cos α) / 2 for the Sun–Moon–Earth angle α, before eclipses. During possible eclipses, each surface point on a 1,737.4 km sphere sees the overlap of uniform solar and terrestrial disks with the angular radii below. The display neglects atmospheric refraction, lunar light travel time, the terrestrial observing site and local horizon relief. The device clock sets the time accuracy. Compare future libration residuals against an independent frame solution. NASA phase and libration · USNO primary phases · Directions · Phase and local-sky checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../globe.html",
+              "label": "entrance",
+              "path": "globe.html"
+            },
+            {
+              "href": "https://science.nasa.gov/svs/moon-phase-and-libration-2026/",
+              "label": "NASA phase and libration"
+            },
+            {
+              "href": "https://aa.usno.navy.mil/calculated/moon/phases?year=2026",
+              "label": "USNO primary phases"
+            },
+            {
+              "href": "../explorer/globe-sky.mjs",
+              "label": "Directions",
+              "path": "explorer/globe-sky.mjs"
+            },
+            {
+              "href": "../tools/check_globe_sky.mjs",
+              "label": "Phase and local-sky checks",
+              "path": "tools/check_globe_sky.mjs"
+            }
+          ],
+          "id": "sky:dc17d0725bab",
+          "source_ids": [
+            "url-3c4ee3ffd8df5189c1e9",
+            "url-c42a5c2dc4b45b996f25"
+          ],
+          "repository_links": [
+            "globe.html",
+            "explorer/globe-sky.mjs",
+            "tools/check_globe_sky.mjs"
+          ]
+        },
+        {
+          "title": "Live Moon · measured relief and illustrative rendering",
+          "paragraphs": [
+            "The NASA SVS CGI Moon Kit provides the LROC WAC mosaic with polar LOLA reflectance and the LOLA 16 pixels per degree elevation grid, sampled in 0.5 m steps relative to 1,737.4 km after subtracting 20,000 counts. The 4,096 × 2,048 display texture stores greyscale and two estimated slopes, clipped to approximately ±0.5 m/m. A 1.55× slope gain, 0.39 power response, soft terminator over ±1/120 in solar incidence cosine on the sphere, silver to warm tint and cool night fill make relief legible. These display choices have no photometric calibration. Terrain does not displace the limb or cast long shadows. Future calibration needs near-terminator image comparisons. IAU/USGS feature centres use LOLA 2011 control, rounded to 0.01°. Map conversion · Lighting · Slope, eclipse and annotation checks"
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "https://science.nasa.gov/svs/cgi-moon-kit/",
+              "label": "NASA SVS CGI Moon Kit"
+            },
+            {
+              "href": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+              "label": "IAU/USGS"
+            },
+            {
+              "href": "../tools/make-moon-globe.cjs",
+              "label": "Map conversion",
+              "path": "tools/make-moon-globe.cjs"
+            },
+            {
+              "href": "../globe/render.mjs",
+              "label": "Lighting",
+              "path": "globe/render.mjs"
+            },
+            {
+              "href": "../tools/check_globe.mjs",
+              "label": "Slope, eclipse and annotation checks",
+              "path": "tools/check_globe.mjs"
+            }
+          ],
+          "id": "sky:23377a44b60e",
+          "source_ids": [
+            "globe-iau",
+            "globe-lro"
+          ],
+          "repository_links": [
+            "tools/make-moon-globe.cjs",
+            "globe/render.mjs",
+            "tools/check_globe.mjs"
+          ]
+        },
+        {
           "title": "Observer and apparent positions · physical model",
           "paragraphs": [
             "Astronomy Engine 2.1.19 supplies the lunar position and rotation, planetary directions and apparent magnitudes. The viewer places an observer on the reference sphere at Eagle, subtracts its position, then projects into local east, up and south. Azimuth runs clockwise from north. Every viewpoint uses Eagle's sky solution in the same fixed tangent frame as terrain and lights. Rotation of local vertical away from Eagle is not by itself a sky-direction error. Finite-distance observer parallax, absolute reference height and lunar frame realization remain unvalidated away from the station. Earth’s orientation accounts for light travel time. Astronomy Engine documentation · NAIF lunar frame definitions"
@@ -1302,6 +1386,52 @@
       ],
       "links": [
         {
+          "href": "../globe.html",
+          "label": "entrance",
+          "path": "globe.html"
+        },
+        {
+          "href": "https://science.nasa.gov/svs/moon-phase-and-libration-2026/",
+          "label": "NASA phase and libration"
+        },
+        {
+          "href": "https://aa.usno.navy.mil/calculated/moon/phases?year=2026",
+          "label": "USNO primary phases"
+        },
+        {
+          "href": "../explorer/globe-sky.mjs",
+          "label": "Directions",
+          "path": "explorer/globe-sky.mjs"
+        },
+        {
+          "href": "../tools/check_globe_sky.mjs",
+          "label": "Phase and local-sky checks",
+          "path": "tools/check_globe_sky.mjs"
+        },
+        {
+          "href": "https://science.nasa.gov/svs/cgi-moon-kit/",
+          "label": "NASA SVS CGI Moon Kit"
+        },
+        {
+          "href": "https://planetarynames.wr.usgs.gov/Page/MOON/target",
+          "label": "IAU/USGS"
+        },
+        {
+          "href": "../tools/make-moon-globe.cjs",
+          "label": "Map conversion",
+          "path": "tools/make-moon-globe.cjs"
+        },
+        {
+          "href": "../globe/render.mjs",
+          "label": "Lighting",
+          "path": "globe/render.mjs"
+        },
+        {
+          "href": "../tools/check_globe.mjs",
+          "label": "Slope, eclipse and annotation checks",
+          "path": "tools/check_globe.mjs"
+        },
+        {
           "href": "https://github.com/cosinekitty/astronomy",
           "label": "Astronomy Engine documentation"
         },
@@ -1386,12 +1516,16 @@
       ],
       "location": "docs/assumptions.html#sky",
       "source_ids": [
+        "globe-iau",
+        "globe-lro",
         "lunar-frame",
         "url-11dec650655a671faf05",
         "url-31e225e896104ad78d47",
+        "url-3c4ee3ffd8df5189c1e9",
         "url-43cd2b0c74ae84c5c2f2",
         "url-52c364ad29fff141a286",
         "url-674200ede58b65cd955b",
+        "url-c42a5c2dc4b45b996f25",
         "url-c4c4f091278d19ab017b",
         "url-d25be394cc7f6e2a99e1",
         "url-f43ee8d31281f038a1c9",

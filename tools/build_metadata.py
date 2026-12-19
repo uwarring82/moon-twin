@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = ("data/metadata/sources.json", "data/metadata/assumptions.json",
            "data/metadata/inventory.json", "ro-crate-metadata.json", "CITATION.cff")
 TEXT_SUFFIXES = {".md", ".html", ".json", ".csv", ".tsv", ".xml", ".lbl", ".txt", ".cff", ".history"}
-PROJECT_DIRS = {"data", "docs", "explorer", "tools", "tours", "archive", "schemas", ".github", "benchmarks", "knowledge", "evals"}
-MIME = {".mjs": "text/javascript", ".js": "text/javascript", ".py": "text/x-python",
+PROJECT_DIRS = {"globe", "data", "docs", "explorer", "tools", "tours", "archive", "schemas", ".github", "benchmarks", "knowledge", "evals"}
+MIME = {".cjs": "text/javascript", ".mjs": "text/javascript", ".js": "text/javascript", ".py": "text/x-python",
         ".md": "text/markdown", ".tsv": "text/tab-separated-values",
         ".cff": "application/yaml", ".i16": "application/octet-stream",
         ".img": "application/octet-stream", ".lbl": "text/plain",
@@ -580,6 +580,14 @@ def inventory_export(paths, url_ids, catalogue, assets):
             record["native_metadata"].append({"path": "data/asset-provenance.tsv", "key": path, "record": row})
             record["rights"] = {"terms": row["rights"], "reference": row["rights_reference"], "scope": "this bundled derivative"}
             record["source_ids"] += source_ids_for(row["source"], url_ids)
+        if path == "globe/moon-globe.jpg":
+            record["coordinate_frame"] = "Lunar equirectangular, west edge 180° W, north up, longitude increasing east"
+            record["units"] = [{"quantity": "east and north slopes", "unit": "m/m", "decoding": "(G or B - 128) / 256, lossy display texture"}]
+            record["native_metadata"].append({"path": "tools/make-moon-globe.cjs",
+                "record": {"code": "tools/make-moon-globe.cjs", "sha256": digest(ROOT / "tools/make-moon-globe.cjs")}})
+        if path == "globe/names.json":
+            record["coordinate_frame"] = "IAU/USGS Moon, LOLA 2011 control, planetocentric latitude and east longitude"
+            record["units"] = [{"quantity": "latitude, longitude and display angle", "unit": "degree"}]
         if path in terrain_records:
             row = terrain_records[path]
             record["native_metadata"].append({"path": "data/terrain/grids.json", "key": source.name, "record": row})
