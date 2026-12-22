@@ -1,6 +1,7 @@
 import {selectSite,siteViews,sitePosition,siteLimits} from './site-selection.mjs';
 import {loadSite} from './site-data.mjs';
 import {initialObservation,skyAt} from './ephemeris.mjs';
+import {earthURL} from './links.mjs';
 
 const id=selectSite(location.search), settings=siteViews[id];
 // The masthead, site picker and reading links work independently of WebGL.
@@ -28,6 +29,7 @@ $('main').innerHTML=`
       <p>The cyan dot marks the reported lander position. Hardware and rover tracks are unresolved.</p>
       <label>Observing time · UTC <input id="site-time" type="datetime-local" step="1" min="1900-01-01T00:00" max="2100-12-31T23:59:59"></label>
       <p id="site-sky"></p>
+      <a id="site-earth-link" hidden>Same instant on Earth (model of sunlight, not an image)</a>
       <div class="site-row"><button id="site-sun">Look at Sun</button><button id="site-earth">Look at Earth</button></div>
       <label>Surface display comparison <select id="display-scale"><option value="off">Off · current view</option><option value="linear">Linear</option><option value="logarithmic">Logarithmic</option></select></label>
       <p id="display-scale-note">These scales compare relative brightness. Neither simulates human vision. <a href="docs/assumptions.html#display-comparison">Details and limits</a>.</p>
@@ -51,7 +53,10 @@ try {
   for(const point of site.equipment) $('#site-equipment').add(new Option(point.name,point.id));
   // A placeholder, so that choosing the only mapped point still fires change.
   $('#site-equipment').prepend(new Option('Go to…','',true,true));
-  let date=initialObservation(location.search,settings.utc).date;
+  const requested=initialObservation(location.search,settings.utc);
+  let date=requested.date;
+  const notice=$('#requestedTime');
+  notice.hidden=!requested.rejectedTime;
   const {makeSiteScene}=await import('./site-scene.js');
   const scene=await makeSiteScene($('#space'),id,site,settings);
   function update() {
@@ -65,12 +70,14 @@ try {
       button.textContent=altitude<0 ? name+' below horizon' : 'Look at '+name;
       return name+' '+altitude.toFixed(1)+'°';
     }).join(' · ')+' elevation';
+    const earth=earthURL(date);
+    $('#site-earth-link').hidden=!earth; $('#site-earth-link').href=earth||'';
     const url=new URL(location.href); url.searchParams.set('time',date.toISOString());
     history.replaceState(null,'',url);
   }
   $('#site-time').onchange=()=>{
     if(!$('#site-time').value || !$('#site-time').checkValidity()) return;
-    date=new Date($('#site-time').value+'Z'); update();
+    date=new Date($('#site-time').value+'Z'); notice.hidden=true; update();
   };
   function focusView() {
     $('#space').focus({preventScroll:true});

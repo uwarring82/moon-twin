@@ -4,6 +4,8 @@ import {spawnSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
 import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
+import {earthURL} from '../explorer/links.mjs';
+import {initialObservation,skyAt} from '../explorer/ephemeris.mjs';
 import {initialMode,observationPolicy} from '../explorer/observation-mode.mjs';
 import {normalizeNoaa,utcMilliseconds,validateObservation,selectObservation,promoteObservation,
   fetchBytes,fetchNoaa,sha256} from '../explorer/observations.mjs';
@@ -38,7 +40,7 @@ test('linked playback respects reduced motion and retains the selected speed',()
       initialObservation:search=>({date:new Date(new URLSearchParams(search).get('time')),target:'Earth'}),
       presets:{},radiusKm:{Earth:1},timeMin:Date.parse('1900-01-01'),timeMax:Date.parse('2101-01-01'),
       eclipseAt:()=>null,skyAt:()=>({bodies:{Earth:{altitude:1,azimuth:2}}}),
-      performance:{now:()=>now},document:{activeElement:null},window:{addEventListener(){}},
+      earthURL,performance:{now:()=>now},document:{activeElement:null,getElementById:()=>null},window:{addEventListener(){}},
       history:{replaceState(){}},Option:function(text,value){this.text=text;this.value=value;},
       setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id)};
     if(reduced!==undefined) context.matchMedia=query=>{
@@ -173,4 +175,32 @@ test('browser evidence export retains every provider byte and the exact transfor
   }
   assert.equal(await sha256(new TextEncoder().encode(result.transform_source.text)),result.manifest.transform.sha256);
   assert.equal(result.manifest.lunar_surface_estimate,null);
+});
+
+test('shared link examples preserve the instant and finite sunlight',()=>{
+  const contract=read('docs/links.json');
+  assert.ok(Object.hasOwn(contract.topics,'day-night'));
+  for(const topic of Object.values(contract.topics)){
+    for(const example of topic.examples['moon-twin']){
+      const state=initialObservation(new URL(example.url).search);
+      assert.equal(+state.date,Date.parse(example.instant));
+      assert.equal(state.rejectedTime,false);
+      assert.ok(Number.isFinite(skyAt(state.date).sunlight));
+    }
+    for(const example of topic.examples['earth-twin'])assert.equal(earthURL(new Date(example.instant)),example.url);
+  }
+  assert.equal(earthURL(new Date('2026-12-22T11:00:59.999Z')),contract.topics['day-night'].examples['earth-twin'][0].url);
+  for(const value of ['invalid','1999-12-31T23:59:59Z','2031-01-01T00:00Z'])assert.equal(earthURL(new Date(value)),null);
+});
+test('rejected linked times retain the existing fallback and are reported',()=>{
+  const fallback=initialObservation('').date;
+  assert.equal(initialObservation('').rejectedTime,false);
+  for(const value of ['', 'bad','2026-02-30T12:00Z','2026-01-01T24:00Z',
+    '2026-12-22T11:00','1899-12-31T23:59Z','2101-01-01T00:00Z']){
+    const state=initialObservation('?time='+encodeURIComponent(value));
+    assert.equal(state.rejectedTime,true,value);
+    assert.equal(+state.date,+fallback,value);
+  }
+  for(const value of ['2028-02-29T00:00Z','2026-12-22T12:00:00+01:00'])
+    assert.equal(initialObservation('?time='+encodeURIComponent(value)).rejectedTime,false,value);
 });
