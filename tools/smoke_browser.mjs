@@ -65,7 +65,9 @@ async function visit(path, expectedPath = path) {
 }
 async function pageReady(url, previous) {
   await until(() => run(`location.pathname === ${JSON.stringify(url.pathname)} &&
-    performance.timeOrigin !== ${previous} && document.readyState === 'complete'`), url.pathname);
+    performance.timeOrigin !== ${previous} && document.readyState === 'complete'`)
+    // A redirect can replace the document while this question is in flight; ask again. Any other error fails.
+    .catch(error => { if (error.message === 'Inspected target navigated or closed') return false; throw error; }), url.pathname);
 }
 async function followLink(selector, path) {
   const previous = await run('performance.timeOrigin');
