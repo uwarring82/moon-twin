@@ -1,6 +1,8 @@
 import {eclipseAt, findEclipse, initialObservation, presets, radiusKm, skyAt, timeMin, timeMax} from './ephemeris.mjs';
 import {initialMode, observationModes} from './observation-mode.mjs';
 
+import {earthURL} from './links.mjs';
+
 export const utcStamp = date => date.toISOString().slice(0,19).replace('T',' ')+' UTC';
 function setPlaybackParams(url,state) {
   url.searchParams.set('mode',state.mode);
@@ -25,6 +27,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     <small data-mode-note></small>
     <label>Observation <select data-preset><option value="">Custom time</option></select></label>
     <label>Time in UTC <input data-date type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59" required></label>
+    <a data-earth hidden>Same instant on Earth (model of sunlight, not an image)</a>
     <div class="clock-row"><button data-play>Play</button><select data-rate aria-label="Time playback speed">
       <option value="-86400">−1 day / sec</option><option value="-600">−10 min / sec</option>
       <option value="1">Real time</option><option value="120">2 min / sec</option>
@@ -40,6 +43,8 @@ export function observe(root,onChange,{frameDriven=false}={}) {
   const params=new URLSearchParams(location.search);
   const requestedRate=Number(params.get('rate')), requestedPeak=Date.parse(params.get('replay'));
   const state=initialObservation(location.search);
+  const fallbackTime=+state.date;
+  let rejectedTime=state.rejectedTime,lastLink=-Infinity,initialized=false;
   state.mode=initialMode(location.search);
   state.rate=0;
   let event=null, stopAt=timeMax, origin=0, clockStart=0, timer, lastURL=0, lastReport=0, paused=null;
@@ -62,6 +67,13 @@ export function observe(root,onChange,{frameDriven=false}={}) {
   function report(kind) {
     if(paused && kind!=='target') { paused.remove(); paused=null; }
     lastReport=performance.now();
+    if(initialized&&+state.date!==fallbackTime) rejectedTime=false;
+    const notice=document.getElementById('requestedTime');
+    if(notice) notice.hidden=!rejectedTime;
+    if(kind!=='tick'||lastReport-lastLink>=1000) {
+      const href=earthURL(state.date);
+      el('earth').hidden=!href;el('earth').href=href||'';lastLink=lastReport;
+    }
     if(kind!=='target') state.sky=skyAt(state.date);
     const target=state.sky.bodies[state.target];
     const iso=state.date.toISOString();
@@ -87,6 +99,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
   }
   function stop() { clearInterval(timer); state.rate=0; stopAt=timeMax; }
   function jump(ms,which=null,kind='time',mode=state.mode==='now'?'replay':state.mode) {
+    if(initialized) rejectedTime=false;
     state.mode=mode;
     stop(); state.date=new Date(ms);
     event=which??eclipseAt(ms); state.replay=kind==='replay' ? event.peak : null; showEvent(); report(kind);
@@ -170,5 +183,6 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     tick(now,now-lastReport<200);
     return true;
   }
+  initialized=true;
   return {state,select,setMode,advanceFrame,jump:ms=>jump(ms)};
 }

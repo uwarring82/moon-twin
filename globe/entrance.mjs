@@ -1,3 +1,4 @@
+import {earthURL} from '../explorer/links.mjs';
 import {globeSky} from '../explorer/globe-sky.mjs';
 import {renderer} from './render.mjs';
 import {chooseLanguage,coordinates,strings} from './language.mjs';
@@ -90,6 +91,8 @@ function tick(force=false){
   clearTimeout(clockTimer);
   if(document.hidden)return;
   const ms=Date.now(), iso=new Date(ms).toISOString();
+  const href=earthURL(new Date(ms));
+  $('earthLink').hidden=!href;$('earthLink').href=href||'';
   $('clock').dateTime=$('timestamp').dateTime=iso;
   $('clock').textContent=iso.slice(11,19);
   $('clock').title=$('timestamp').textContent=iso.slice(0,10)+' · '+iso.slice(11,19)+' UTC';

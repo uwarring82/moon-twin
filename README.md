@@ -8,6 +8,10 @@ Moon Twin collects the measurements, mission records and physical models needed 
 
 The [live globe](https://uwarring82.github.io/moon-twin/globe.html) opens facing Earth with lunar north up. Tap once to reveal Explorer, or rotate and pinch to inspect the illuminated terrain. The globe uses the device clock in UTC. The separate surface views retain their selected epochs. [Model, controls and reproducibility](docs/live-moon.md)
 
+## Links to Earth Twin
+
+The lunar globe and the landing sites link to day and night on Earth at the same instant (a model of sunlight, not an image). The shared way of writing these links is in [`docs/links.json`](docs/links.json); Moon Twin changes that file first, and Earth Twin then copies it and updates the commit it names.
+
 ## Explore four landing sites
 
 Choose a mission on the [welcome page](https://uwarring82.github.io/moon-twin/#landing-sites) or switch with **Landing Sites** (**Sites** on phones) in the surface explorer. Each opens at its own daylight epoch. The [map and sources](https://uwarring82.github.io/moon-twin/docs/sites.html) remain readable without WebGL.

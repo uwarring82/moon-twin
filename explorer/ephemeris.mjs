@@ -168,12 +168,16 @@ export function skyAt(date,position) {
 
 export function initialObservation(search,defaultUTC=Object.values(presets)[0]) {
   const params = new URLSearchParams(search);
-  const value = params.get('time') || defaultUTC;
+  const value = params.has('time') ? params.get('time') : defaultUTC;
   const date = new Date(value);
   // URL epochs always carry an explicit time zone. Input fields are explicitly UTC.
-  const valid = /(?:Z|[+-]\d\d:\d\d)$/i.test(value) && date.getUTCFullYear()>=1900 && date.getUTCFullYear()<=2100;
+  const parts=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-](\d{2}):(\d{2}))$/i.exec(value);
+  const calendar=parts&&new Date(Date.UTC(+parts[1],+parts[2]-1,+parts[3]));
+  const valid = !!parts && calendar.getUTCFullYear()===+parts[1] && calendar.getUTCMonth()===+parts[2]-1 && calendar.getUTCDate()===+parts[3]
+    && +parts[4]<24 && +parts[5]<60 && +(parts[6]||0)<60 && +(parts[8]||0)<24 && +(parts[9]||0)<60
+    && Number.isFinite(+date) && date.getUTCFullYear()>=1900 && date.getUTCFullYear()<=2100;
   const target = params.get('target');
-  return {date:valid ? date : new Date(defaultUTC), target:Object.hasOwn(radiusKm,target) ? target : 'Earth'};
+  return {date:valid ? date : new Date(defaultUTC), rejectedTime:params.has('time')&&!valid, target:Object.hasOwn(radiusKm,target) ? target : 'Earth'};
 }
 
 export function eyesURL(path,date,rate=0) {
