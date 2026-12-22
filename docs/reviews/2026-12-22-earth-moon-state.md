@@ -1,15 +1,15 @@
 # Earth Twin and Moon Twin side by side · 22 December 2026
 
-By session twins-lead-1222 (Claude Sonnet 5.6), with two independent Codex reviews. States: [moon-twin `c7a1c9a`](https://github.com/uwarring82/moon-twin/commit/c7a1c9a), [earth-twin `4163cec`](https://github.com/uwarring82/earth-twin/commit/4163cec), [moon-commons `820364a`](https://github.com/uwarring82/moon-commons/commit/820364a). Both twins' latest main passed CI; Earth Twin's live revision equals its main.
+By session twins-lead-1222 (Claude Sonnet 5.6), with two independent Codex reviews. States: [moon-twin `c7a1c9a`](https://github.com/uwarring82/moon-twin/commit/c7a1c9a), [earth-twin `4163cec`](https://github.com/uwarring82/earth-twin/commit/4163cec), [moon-commons `820364a`](https://github.com/uwarring82/moon-commons/commit/820364a). GitHub Actions shows success for both main commits, and Earth Twin's published `revision.txt` named the same commit (both read 22 December).
 
 | | [Moon Twin](https://uwarring82.github.io/moon-twin/) | [Earth Twin](https://uwarring82.github.io/earth-twin/) |
 | --- | --- | --- |
 | Opens on | Sunlit globe at current UTC, four landing sites | Sunlit globe with clouds at current UTC, 93 faint place names |
 | Behind it | Surface explorer at four sites (Apollo 11 in detail), sky atlas, visitor guide, three films, 21 cited claims | Solar, relief, water and cloud layers, field sites, irradiance lab, cloud-forecast and tide studies |
 | Browser check (1366 and 390 px) | Globe, guide, atlas, surface load; one connection reset on a first phone load, clean on retry | Globe and explorer render; only errors: no favicon, one blocked cloud request |
-| Download | Globe 4.4 MB, surface view 9.6 MB (local, uncompressed) | One HTML file, 8.55 MB, 2.9 MB compressed, studies included even for the entrance |
+| Download | Local server, uncompressed, counted by the browser: globe 4.4 MB, surface view 9.6 MB | One HTML file of 8.55 MB, studies included even for the entrance; 2.9 MB compressed from the live site (`curl` with gzip) |
 | Tests here | Node 251/251 and link tests pass with a symlink-free `TMPDIR`; four fail on a default macOS one | Node 146/146 and `scripts/check.py` pass |
-| Sourced | Strong: measured, computed, reconstructed and illustrative kept apart | Strong for the studies; thin for places: each label has a source, the build drops it |
+| Sourced | Measured, computed, reconstructed and illustrative content kept apart; 21 cited claims for Apollo 11 | Studies document their sources; each of the 93 place labels has one in the input file, the build drops it |
 | Missing | Background for the three newer sites (PR #62 open) | Any place a visitor can choose to go to with its story; Point Nemo |
 | Open work | [PR #62](https://github.com/uwarring82/moon-twin/pull/62) (site evidence, drafted by models, not yet reviewed by a person); issues #1, #11, #13, #14, #54 | No open pull requests or issues seen; five `research/*` branches, none unmerged |
 
@@ -21,27 +21,27 @@ By session twins-lead-1222 (Claude Sonnet 5.6), with two independent Codex revie
 
 ## What a visitor notices
 
-- Both globes rest without any visible control or hint; a first visitor must guess to tap.
+- At both tested widths neither globe shows a control or hint at rest. First-time visitors were not observed.
 - Moon globe: if a script module fails to load, the fallback link stays hidden (`globe.html:37`, code read).
-- Earth globe: after a failed load the entrance never retries (`src/entrance.js`, `loading` is not cleared; code read).
+- Earth globe: if loading the maps fails, `loading` stays set and the entrance makes no second attempt on that page (`src/entrance.js`; code read).
 
 ## Claude and Codex compared
 
-Agreed on the picture above. Codex had source files only, no browser.
+Codex had source files only: it could not check browser behaviour or download sizes. Its source reading agrees with the table where the two overlap.
 - Codex suspected the Earth phone navigation overflows (`look.css`); at 390 px I saw all three tabs in one row. Widths below that are untested.
 - Codex could not judge download size; measured above.
 - Checked and confirmed from Codex: the two code defects above, and the dropped label sources. Its other findings are leads, not yet checked: Earth routes such as `#relief` reset the chosen clock; contradictory no-JavaScript advice in `surface.html`; no reduced-motion handling in Earth playback.
 
 ## Point Nemo, first results
 
-Own calculation, WGS 84 distance to the nearest outline vertex in OpenStreetMap (read 22 December):
+Own calculation: WGS 84 distance to the nearest outline vertex of three islands in OpenStreetMap (read 22 December). This is not a search over all coasts, nor to the nearest point between vertices.
 
 | Point | Ducie | Motu Nui | Maher Island |
 | --- | --- | --- | --- |
 | Usually quoted 48°52.6′S 123°23.6′W | 2686.5 km | 2689.2 km | 2715.1 km |
 | Lukatela's alternative 49°00.15′S 123°23.51′W | 2700.5 km | 2701.1 km | 2701.1 km |
 
-With today's outlines the quoted point is not equidistant from the three coasts; the alternative about 14 km south is, to 0.6 km. The quoted point rests on an older coastline set (Digital Chart of the World), [per this account](https://inaccessibility.net/nemo). Only these three islands were tested, not every coast. Depth at the quoted point in [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) (60″ grid): 3524 m, between 3346 and 3880 m within half a degree. The often repeated "about 4000 m" is not what this grid shows. The count of spacecraft brought down in the region still needs its primary source.
+For these outlines the three distances spread over 28.6 km at the quoted point and over 0.6 km at the alternative about 14 km south. The quoted point rests on an older coastline set (Digital Chart of the World), [per this account](https://inaccessibility.net/nemo). Depth at the quoted point in [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) (nearest cell of the 60″ grid): 3524 m; the cells within ±0.5° of latitude and longitude range from 3346 to 3880 m. The often repeated "about 4000 m" is not what this grid shows. The count of spacecraft brought down in the region still needs its primary source.
 
 ## Limits
 
