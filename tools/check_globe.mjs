@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {basis,move,maxZoom,attach} from '../globe/navigation.mjs';
 import {layout} from '../globe/labels.mjs';
 import {strings,chooseLanguage,coordinates} from '../globe/language.mjs';
@@ -10,6 +11,51 @@ import {software,eclipse,transmission} from '../globe/render.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const names=JSON.parse(read('globe/names.json'));
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8);
+test('classic fallback waits for load, handles module failure and yields to startup',()=>{
+  const html=read('globe.html'),code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  assert.match(html,/<span data-copy="failed">The Moon could not be displayed\.<\/span>/);
+  assert.ok(html.indexOf('<script>')<html.indexOf('type="module"'));
+  assert.match(read('globe/entrance.mjs'),/window\.moonEntranceStarted=true/);
+  for(const started of [false,true])for(const event of ['load','error']){
+    const listeners={},error={hidden:true},window={moonEntranceStarted:started,
+      addEventListener:(name,fn)=>listeners[name]=fn};
+    const document={readyState:'loading',getElementById:()=>error,
+      addEventListener:(name,fn)=>listeners[name]=fn};
+    runInNewContext(code,{window,document});
+    assert.equal(error.hidden,true,'slow loading must remain quiet');
+    if(event==='error'){
+      listeners.error({target:{id:'globeModule'}});
+      assert.equal(error.hidden,true,'wait for the error element to be parsed');
+      listeners.DOMContentLoaded();
+    }else listeners.load();
+    assert.equal(error.hidden,started);
+  }
+});
+test('hint is translated, inert and permanently dismissed by input or eight seconds',()=>{
+  for(const copy of Object.values(strings))assert.ok(copy.hint.trim());
+  assert.equal(strings.en.hint,'Tap or click for controls');
+  assert.match(read('globe.html'),/id="firstHint"[^>]*aria-hidden="true"[^>]*hidden/);
+  const css=read('globe/entrance.css');
+  assert.match(css,/#firstHint\{[^}]*pointer-events:none;transition:none/);
+  assert.ok(css.includes('body:has(dialog[open]) #firstHint'));
+  assert.ok(css.includes('#entrance:has(#error:not([hidden])) #firstHint'));
+  const source=read('globe/entrance.mjs');
+  assert.match(source,/function showControls\(\)\{\s*dismissHint\(\)/);
+  assert.match(source,/if\(draw\)\{[^}]*showHint\(\)/);
+  for(const action of ['keydown','pointerdown','timeout']){
+    const hint={hidden:true},events={},canvas={},timers=[];
+    const context={$:()=>hint,canvas,document:{addEventListener:(k,fn)=>events[k]=fn},
+      door:{addEventListener:(k,fn)=>events[k]=fn},clearTimeout(){},
+      setTimeout:(fn,ms)=>{assert.equal(ms,8000);timers.push(fn);return timers.length;}};
+    runInNewContext(source.slice(source.indexOf('let hintDone='),source.indexOf('function hideControls()')),context);
+    assert.equal(hint.hidden,true);
+    context.showHint();assert.equal(hint.hidden,false);
+    if(action==='timeout')timers[0]();else events[action]({target:canvas});
+    assert.equal(hint.hidden,true);
+    context.showHint();assert.equal(hint.hidden,true);
+    assert.equal(timers.length,1);
+  }
+});
 test('projected finger anchor survives a combined pinch and pan across the seam',()=>{
   const start={lat:12,lon:178,zoom:1.6}, a={x:22,y:-40},b={x:38,y:-10};
   const radius=170;

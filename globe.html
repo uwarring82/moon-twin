@@ -9,11 +9,24 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="globe/entrance.css">
   <link rel="preload" as="image" href="globe/moon-globe.jpg">
-  <script type="module" src="globe/entrance.mjs"></script>
+  <script>
+    (()=>{
+      const fallback=()=>{if(!window.moonEntranceStarted)document.getElementById('error').hidden=false;};
+      document.addEventListener('error',event=>{
+        if(event.target.id==='globeModule'){
+          if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallback,{once:true});
+          else fallback();
+        }
+      },true);
+      window.addEventListener('load',fallback,{once:true});
+    })();
+  </script>
+  <script id="globeModule" type="module" src="globe/entrance.mjs"></script>
 </head>
 <body>
   <main id="entrance">
     <canvas id="moon" tabindex="0" data-label="canvas" aria-label="Interactive Moon"></canvas>
+    <p id="firstHint" data-copy="hint" aria-hidden="true" hidden></p>
     <div id="reliefNames" aria-hidden="true"></div>
     <div class="liveTop">
       <div class="liveIdentity">
@@ -34,7 +47,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6Z"/></svg>
       </button>
     </div>
-    <p id="error" hidden><span data-copy="failed"></span> <a href="index.html#landing-sites" data-copy="home">Moon Twin overview</a></p>
+    <p id="error" hidden><span data-copy="failed">The Moon could not be displayed.</span> <a href="index.html#landing-sites" data-copy="home">Moon Twin overview</a></p>
     <noscript><a href="index.html#landing-sites">Explore Moon Twin without the interactive globe</a></noscript>
   </main>
 

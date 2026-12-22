@@ -32,11 +32,27 @@ function localize(){
   });
   request();
 }
+let hintDone=false, hintTimer;
+function dismissHint(){
+  hintDone=true;
+  clearTimeout(hintTimer);
+  $('firstHint').hidden=true;
+}
+function showHint(){
+  if(hintDone||hintTimer)return;
+  $('firstHint').hidden=false;
+  hintTimer=setTimeout(dismissHint,8000);
+}
+document.addEventListener('keydown',dismissHint,{capture:true});
+door.addEventListener('pointerdown',event=>{
+  if(event.target===canvas)dismissHint();
+},{capture:true});
 function hideControls(){
   clearTimeout(hideTimer);
   door.classList.remove('controls-visible');
 }
 function showControls(){
+  dismissHint();
   clearTimeout(hideTimer);
   if(details.open||sites.open)return;
   door.classList.add('controls-visible');
@@ -60,7 +76,7 @@ function paint(){
   if(!sky||!view)return;
   const r=radius();
   draw?.(view,r,sky,moving);
-  if(draw)names?.(view,r,sky.sun,lang);
+  if(draw){names?.(view,r,sky.sun,lang);showHint();}
   door.classList.toggle('zoomed',view.zoom>1.08);
   $('minus').disabled=view.zoom<=1;
   $('plus').disabled=view.zoom>=maxZoom(r);
@@ -185,3 +201,5 @@ read('data/sites/index.json').then(records=>{
   }
   localize();
 }).catch(console.warn);
+// Synchronous startup installed the module error handlers.
+window.moonEntranceStarted=true;
