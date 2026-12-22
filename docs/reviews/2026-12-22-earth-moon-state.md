@@ -32,16 +32,16 @@ Codex had source files only: it could not check browser behaviour or download si
 - Codex could not judge download size; measured above.
 - Checked and confirmed from Codex: the two code defects above, and the dropped label sources. Its other findings are leads, not yet checked: Earth routes such as `#relief` reset the chosen clock; contradictory no-JavaScript advice in `surface.html`; no reduced-motion handling in Earth playback.
 
-## Point Nemo, first results
+## Point Nemo
 
-Own calculation: WGS 84 distance to the nearest outline vertex of three islands in OpenStreetMap (read 22 December). This is not a search over all coasts, nor to the nearest point between vertices.
+Checked the same day against every segment of the [OpenStreetMap coastline file](https://osmdata.openstreetmap.de/data/coastlines.html) of 16 December 2026 (© OpenStreetMap contributors, ODbL), WGS 84 geodesics:
 
-| Point | Ducie | Motu Nui | Maher Island |
+| Position | Ducie | Motu Nui | Maher Island |
 | --- | --- | --- | --- |
-| Usually quoted 48°52.6′S 123°23.6′W | 2686.5 km | 2689.2 km | 2715.1 km |
-| Lukatela's alternative 49°00.15′S 123°23.51′W | 2700.5 km | 2701.1 km | 2701.1 km |
+| Often quoted 48°52.6′S 123°23.6′W | 2687.1 km | 2689.2 km | 2715.1 km |
+| 49.0026°S 123.3919°W | 2701.07 km | 2701.07 km | 2701.07 km |
 
-For these outlines the three distances spread over 28.6 km at the quoted point and over 0.6 km at the alternative about 14 km south. The quoted point rests on an older coastline set (Digital Chart of the World), [per this account](https://inaccessibility.net/nemo). Depth at the quoted point in [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) (nearest cell of the 60″ grid): 3524 m; the cells within ±0.5° of latitude and longitude range from 3346 to 3880 m. The often repeated "about 4000 m" is not what this grid shows. The count of spacecraft brought down in the region still needs its primary source.
+A search for the point farthest from all these coasts ends at the second position, 14 km south of the first. It equals the [result Hrvoje Lukatela published](https://www.lukatela.com/pointNemoRevisited/) for 2022 from OpenStreetMap data; the often quoted one is the 2002 result from the older Digital Chart of the World. Lukatela traces the difference mainly to the Antarctic coast, which is also the hardest to survey. Depth in [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74): about 3525 m at either position, not the often repeated 4000 m. NASA's January 2022 [transition report](https://www.nasa.gov/wp-content/uploads/2015/01/2022_iss_transition_report-final_tagged.pdf) plans to bring the space station's debris down over the region around Point Nemo; no checked count of earlier spacecraft is available.
 
 ## Limits
 
