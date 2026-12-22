@@ -42,7 +42,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
   const state=initialObservation(location.search);
   state.mode=initialMode(location.search);
   state.rate=0;
-  let event=null, stopAt=timeMax, origin=0, clockStart=0, timer, lastURL=0, lastReport=0;
+  let event=null, stopAt=timeMax, origin=0, clockStart=0, timer, lastURL=0, lastReport=0, paused=null;
   for(const [label,value] of Object.entries(presets)) el('preset').add(new Option(label,value));
   for(const name of Object.keys(radiusKm)) el('target').add(new Option(name,name));
   const contactTime=t=>new Date(Math.round(t/60000)*60000).toISOString().slice(0,16).replace('T',' ');
@@ -60,6 +60,7 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     el('event').append(visibility);
   }
   function report(kind) {
+    if(paused && kind!=='target') { paused.remove(); paused=null; }
     lastReport=performance.now();
     if(kind!=='target') state.sky=skyAt(state.date);
     const target=state.sky.bodies[state.target];
@@ -152,7 +153,17 @@ export function observe(root,onChange,{frameDriven=false}={}) {
     jump(+state.date,candidate,'replay');
   } else jump(+state.date);
   if(state.mode!=='now' && [...el('rate').options].some(o=>Number(o.value)===requestedRate)) {
-    el('rate').value=String(requestedRate); play();
+    el('rate').value=String(requestedRate);
+    if(typeof matchMedia!=='function' || !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+    else showPaused();
+  }
+  // Play lives in a closed panel, so a held link needs its own visible control.
+  function showPaused() {
+    if(!document.body) return;
+    paused=document.createElement('button'); paused.type='button'; paused.className='paused-link';
+    paused.textContent='Paused for reduced motion · Play';
+    paused.onclick=play;
+    document.body.append(paused);
   }
   function advanceFrame(now) {
     if(!state.rate) return false;

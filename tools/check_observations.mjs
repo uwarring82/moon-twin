@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {gunzipSync} from 'node:zlib';
 import {test} from 'node:test';
+import {runInNewContext} from 'node:vm';
 import {initialMode,observationPolicy} from '../explorer/observation-mode.mjs';
 import {normalizeNoaa,utcMilliseconds,validateObservation,selectObservation,promoteObservation,
   fetchBytes,fetchNoaa,sha256} from '../explorer/observations.mjs';
@@ -13,6 +14,65 @@ const live=read('data/environment/live/manifest.json'),replay=read('data/environ
 const config=read('data/environment/streams.json').now;
 const row=(time,value=2)=>({time_tag:time,source:'SOLAR1',active:true,bt:value,bx_gse:1,by_gse:0,bz_gse:1,
   overall_quality:0,max_data_flag:0,max_telemetry_flag:0});
+
+test('linked playback respects reduced motion and retains the selected speed',()=>{
+  // Run the real controller with a minimal DOM/clock; ephemeris math is independent.
+  const source=readFileSync(new URL('explorer/observation.js',root),'utf8')
+    .replace(/^import .* from .*;\n/gm,'').replace(/\bexport /g,'');
+  for(const reduced of [true,false,undefined]) for(const mode of ['replay','sandbox','now']) for(const rate of [3600,-600,123]) {
+    let now=0,id=0;
+    const timers=new Map(),elements=new Map(),linked='2025-03-14T06:58:51.000Z';
+    const location=new URL('https://example.test/?mode='+mode+'&time='+linked+'&rate='+rate);
+    const rootElement={
+      set innerHTML(html){
+        for(const [,key] of html.matchAll(/data-([\w-]+)/g)) elements.set(key,{value:'',options:[],add(option){this.options.push(option);}});
+        const options=html.match(/<select data-rate[^>]*>([\s\S]*?)<\/select>/)[1];
+        for(const [,value,selected] of options.matchAll(/<option value="([^"]+)"( selected)?>/g)) {
+          elements.get('rate').options.push({value});
+          if(selected) elements.get('rate').value=value;
+        }
+      },
+      querySelector:selector=>elements.get(selector.slice(6,-1))
+    };
+    const context={URL,URLSearchParams,Date,Number,Math,location,initialMode,observationModes:['replay','sandbox','now'],
+      initialObservation:search=>({date:new Date(new URLSearchParams(search).get('time')),target:'Earth'}),
+      presets:{},radiusKm:{Earth:1},timeMin:Date.parse('1900-01-01'),timeMax:Date.parse('2101-01-01'),
+      eclipseAt:()=>null,skyAt:()=>({bodies:{Earth:{altitude:1,azimuth:2}}}),
+      performance:{now:()=>now},document:{activeElement:null},window:{addEventListener(){}},
+      history:{replaceState(){}},Option:function(text,value){this.text=text;this.value=value;},
+      setInterval:fn=>{timers.set(++id,fn);return id;},clearInterval:id=>timers.delete(id)};
+    if(reduced!==undefined) context.matchMedia=query=>{
+      assert.equal(query,'(prefers-reduced-motion: reduce)');return {matches:reduced};
+    };
+    const observe=runInNewContext(source+'\nobserve;',context);
+    const controller=observe(rootElement,()=>{}),state=controller.state;
+    const valid=rate!==123,autoplay=mode==='now'||(valid&&!reduced);
+    assert.equal(state.rate,mode==='now'?1:autoplay?rate:0);
+    assert.equal(elements.get('rate').value,mode==='now'?'1':valid?String(rate):'600');
+    assert.equal(elements.get('play').textContent,autoplay?'Pause':'Play');
+    assert.equal(timers.size,autoplay?1:0);
+    assert.ok(!elements.get('play').disabled&&!elements.get('play').hidden);
+    if(mode==='now') {
+      assert.ok(Math.abs(+state.date-Date.now())<1000,'now still uses the real clock');
+      continue;
+    }
+    assert.equal(state.date.toISOString(),linked);
+    if(!autoplay) {
+      now=1000;
+      assert.equal(controller.advanceFrame(now),false);
+      assert.equal(state.date.toISOString(),linked,'paused load keeps linked time');
+      elements.get('play').onclick();
+      assert.equal(state.rate,valid?rate:600,'explicit Play uses the preselected speed');
+      assert.equal(timers.size,1);
+    }
+    now+=1000;
+    assert.equal(controller.advanceFrame(now),true);
+    assert.equal(+state.date,Date.parse(linked)+(valid?rate:600)*1000);
+    elements.get('play').onclick();
+    assert.equal(state.rate,0);
+    assert.equal(timers.size,0);
+  }
+});
 
 test('evidence modes make current data and visitor experiments mutually explicit',()=>{
   assert.equal(initialMode(''),'replay');
