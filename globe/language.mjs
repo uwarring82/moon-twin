@@ -27,6 +27,7 @@ const missions = ['Apollo 11', 'Chang’e 4', 'Chandrayaan-3', 'Luna 17'];
 
 export const strings = {
   en: {
+    hint: 'Tap or click for controls',
     title: 'Moon Twin',
     canvas: 'Moon globe. Drag or use arrow keys to rotate. Pinch or use + and − to zoom. Tap or press Enter for controls.',
     info: 'About this view', back: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
@@ -42,6 +43,7 @@ export const strings = {
     home: 'Moon Twin overview', locate: 'Centre on the globe', missions
   },
   de: {
+    hint: 'Tippen oder klicken für Bedienelemente',
     title: 'Moon Twin',
     canvas: 'Mondglobus. Zum Drehen ziehen oder Pfeiltasten verwenden. Mit zwei Fingern oder + und − zoomen. Antippen oder Eingabetaste drücken, um die Bedienelemente einzublenden.',
     info: 'Über diese Ansicht', back: 'Schließen', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern',
@@ -57,6 +59,7 @@ export const strings = {
     home: 'Moon Twin im Überblick', locate: 'Auf dem Globus zentrieren', missions
   },
   fr: {
+    hint: 'Touchez ou cliquez pour afficher les commandes',
     title: 'Moon Twin',
     canvas: 'Globe lunaire. Faites glisser ou utilisez les flèches pour le faire tourner. Pincez ou utilisez + et − pour zoomer. Touchez l’écran ou appuyez sur Entrée pour afficher les commandes.',
     info: 'À propos de cette vue', back: 'Fermer', zoomIn: 'Agrandir', zoomOut: 'Réduire',
@@ -72,6 +75,7 @@ export const strings = {
     home: 'Présentation de Moon Twin', locate: 'Centrer sur le globe', missions
   },
   es: {
+    hint: 'Toca o haz clic para ver los controles',
     title: 'Moon Twin',
     canvas: 'Globo lunar. Arrastra o usa las flechas para girar. Pellizca o usa + y − para ajustar el zoom. Toca la pantalla o pulsa Intro para ver los controles.',
     info: 'Acerca de esta vista', back: 'Cerrar', zoomIn: 'Acercar', zoomOut: 'Alejar',
@@ -87,6 +91,7 @@ export const strings = {
     home: 'Introducción a Moon Twin', locate: 'Centrar en el globo', missions
   },
   'zh-Hans': {
+    hint: '轻触或点击显示控件',
     title: 'Moon Twin',
     canvas: '月球仪。拖动或按方向键旋转，双指捏合、张开或按加减键缩放。轻触屏幕或按回车键显示控件。',
     info: '关于此视图', back: '关闭', zoomIn: '放大', zoomOut: '缩小',
