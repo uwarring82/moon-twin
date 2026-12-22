@@ -1,6 +1,6 @@
 # Earth Twin and Moon Twin side by side · 22 December 2026
 
-By session twins-lead-1222 (Claude Sonnet 5.6), with two independent Codex reviews. States: [moon-twin `c7a1c9a`](https://github.com/uwarring82/moon-twin/commit/c7a1c9a), [earth-twin `4163cec`](https://github.com/uwarring82/earth-twin/commit/4163cec), [moon-commons `820364a`](https://github.com/uwarring82/moon-commons/commit/820364a). GitHub Actions shows success for both main commits, and Earth Twin's published `revision.txt` named the same commit (both read 22 December).
+Prepared with AI assistance: Claude Sonnet 5.6, with two independent Codex reviews. States: [moon-twin `c7a1c9a`](https://github.com/uwarring82/moon-twin/commit/c7a1c9a), [earth-twin `4163cec`](https://github.com/uwarring82/earth-twin/commit/4163cec), [moon-commons `820364a`](https://github.com/uwarring82/moon-commons/commit/820364a). GitHub Actions shows success for both main commits, and Earth Twin's published `revision.txt` named the same commit (both read 22 December).
 
 | | [Moon Twin](https://uwarring82.github.io/moon-twin/) | [Earth Twin](https://uwarring82.github.io/earth-twin/) |
 | --- | --- | --- |
@@ -45,4 +45,4 @@ For these outlines the three distances spread over 28.6 km at the quoted point a
 
 ## Limits
 
-Screens were taken from local builds of the two main branches in headless Chrome, not on a physical phone. No screen-reader, slow-network or reduced-motion test yet. Codex run records, screenshots and the distance script are kept in the session's job folder, to be moved into the Earth Twin package with the Point Nemo work.
+Screens were taken from local builds of the two main branches in headless Chrome, not on a physical phone. No screen-reader, slow-network or reduced-motion test yet. Review records, screenshots and the distance script are kept outside this repository; the distance calculation is to move into the Earth Twin Point Nemo change.
