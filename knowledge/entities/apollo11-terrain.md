@@ -2,14 +2,16 @@
 
 Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Orbital imagery is a later reference survey
 
 Claim ID: a11-orbital-imagery-time
+
+Human review status was not recorded.
 
 The orbital texture is an optional later reference survey, disabled by default in Historical replay. Enabling it does not make the image an observation of the selected UTC, and the navigation map remains a modern reference.
 
@@ -43,6 +45,8 @@ Related claim IDs: a11-terrain-sampling, a11-terrain-datums, a11-rocks-illustrat
 
 Claim ID: a11-rocks-illustrative
 
+Human review status was not recorded.
+
 The scattered procedural rocks are synthetic display objects. Their shapes and positions do not form a measured rock inventory of Tranquility Base.
 
 Evidence: illustrative; assessment: implementation-documented.
@@ -69,6 +73,8 @@ Related claim IDs: a11-terrain-sampling, a11-orbital-imagery-time, a11-sandbox-f
 ## Visitor marks belong to Sandbox
 
 Claim ID: a11-sandbox-footprints
+
+Human review status was not recorded.
 
 Visitor footprints, dust and their terrain deformation belong to Sandbox interaction time, independent of historical UTC. They are hidden outside Sandbox and are not reconstructed astronaut tracks.
 
@@ -97,6 +103,8 @@ Related claim IDs: a11-terrain-sampling, a11-rocks-illustrative, a11-feeds-not-s
 ## Local and global height references differ
 
 Claim ID: a11-terrain-datums
+
+Human review status was not recorded.
 
 The close survey uses the Eagle centre sample as its height zero; the global LOLA grid uses a lunar reference sphere. Adding a coarse global height to every local height would introduce an unmeasured vertical tie.
 
@@ -133,6 +141,8 @@ Related claim IDs: a11-terrain-sampling, a11-orbital-imagery-time
 ## Close survey sampling does not resolve bootprints
 
 Claim ID: a11-terrain-sampling
+
+Human review status was not recorded.
 
 The close Apollo 11 terrain survey covers 512 by 512 metres using 2-metre elevation posts. Its finer 0.5-metre orbital image pixels do not establish elevation detail at that finer spacing.
 

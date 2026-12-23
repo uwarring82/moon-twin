@@ -2,7 +2,7 @@
 // with no usable layer the slot stays hidden. Never throws.
 export function usableLayers(config){
   const rows=config&&Array.isArray(config.layers)?config.layers:[];
-  return rows.filter(row=>row&&row.available!==false&&typeof row.label==='string'&&row.label&&typeof row.url==='string'&&/^https:\/\//.test(row.url));
+  return rows.filter(row=>row&&row.available===true&&/^[0-9a-f]{8,40}$/.test(row.pinned_commit)&&typeof row.label==='string'&&row.label&&typeof row.url==='string'&&/^https:\/\//.test(row.url));
 }
 export function renderNeighbours(slot,config){
   const layers=usableLayers(config);

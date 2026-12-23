@@ -7,9 +7,11 @@ Roadmap: [issue #11](https://github.com/uwarring82/moon-twin/issues/11).
 
 ## What this increment provides
 
-The first slice contains 21 reviewed claims across six entities: the Apollo 11
-flag, Eagle, terrain and visitor marks, spacecraft observation context, surface
-gauges, and model comparisons. Each claim retains its supporting or qualifying
+The index covers Apollo 11, Chang’e 4, Chandrayaan-3 and Luna 17. Start with
+the [mission field guide](mission-artifacts.html) to view the exhibits. The
+manifest’s `mission_archive` lists each catalogue, its schema and direct links
+to the explorer, field guide, local image and source. Each claim retains its
+human review status alongside its supporting or qualifying
 repository excerpts, exact locators, whole-file SHA-256 values, source IDs,
 applicability, assessment and limitations. These are curated summaries of the
 existing evidence, not newly acquired measurements or independently validated
@@ -78,6 +80,7 @@ statuses in this slice; it does not fabricate numerical uncertainties.
 Use Python 3.9 or newer from the repository root. Generation and retrieval use
 the standard library and retained files only.
 
+    python3 -B tools/build_mission_guide.py
     python3 -B tools/build_knowledge.py
     python3 -B tools/build_metadata.py
     python3 -B tools/build_knowledge.py --check
@@ -109,6 +112,12 @@ explicit UTC/mode, temporal applicability is not evaluated and records from
 different historical intervals can be returned. The tool does not infer a clock
 from words such as "still" or "now".
 
+Try `python3 -B tools/query_knowledge.py "photograph of Yutu-2"`. For media
+queries the search also checks exhibit titles, labels and kinds. The
+`artifact_results` array lists distinct matching exhibits linked to the returned
+claims, with attribution and source URLs. Other examples include “When did
+Vikram land?” and “How far did Lunokhod 1 travel?”.
+
 The baseline uses disclosed lexical fields and vocabulary normalizations.
 It does not perform semantic embedding search, graph expansion, numerical
 calculation or answer generation. Unsupported questions can return no match,
@@ -120,8 +129,8 @@ not independent holdouts or a general retrieval-accuracy estimate. Compare
 future lexical, semantic and graph-assisted variants on separate held-out
 questions before making performance claims.
 
-The [first separate retrieval evaluation](retrieval-validation.md) freezes this
-implementation and preserves those 18 fixtures. It reports 28 independently
+The [first separate retrieval evaluation](retrieval-validation.md) freezes the
+earlier Apollo-only implementation and preserves those 18 fixtures. It reports 28 independently
 authored/adjudicated production questions and four separate synthetic stress
 cases. All production queries returned no-match; the 24 evidence-bearing cases
 therefore have zero recall. The evidence records remain useful for direct
@@ -135,16 +144,25 @@ The knowledge snapshot hashes the sorted input/producer hash manifest. It can
 be reproduced without Git metadata or previous generated outputs. Producer
 dependencies include the reused schema checker and metadata module.
 
-The review baseline identifies the commit against which the scientific sources
-were reviewed. It is not the eventual commit containing the generated files.
-The source URLs point to that baseline; input hashes identify the actual bytes.
-Do not replace it with the current HEAD on every build: that would make the
-output change merely because it was committed.
+Start with the exhibit claims in the [review queue](../knowledge/review-queue.md).
+Compare the statement, qualifications and exhibit text to the original source.
+For a completed check, set that claim’s `review_status.state` to
+`human-reviewed`, put the reviewer’s name in `review_status.reviewer` and
+the ISO calendar date (YYYY-MM-DD) in `review_status.date`. Leave both fields
+null while `human-review-pending`. The legacy Apollo 11 claims use
+`not-recorded` where no human decision is documented. Return a changed claim
+to pending until the revised text and support have been checked. Regenerate
+the guide, knowledge resources and FAIR metadata after any decision.
+
+The document field `reviewed_against` identifies the default source revision.
+An individual evidence record can specify `source_commit` to pin a newer
+excerpt. Input hashes identify the actual bytes. Keep these revisions stable
+across builds that leave the sources unchanged.
 
 If a cited source file changes, the build fails even if the quoted fragment
 survives. This deliberately conservative first version requires a reviewer to
 check the affected statements, update their support and hashes, and advance
-the review baseline to a commit containing those exact source bytes when needed.
+the source revision to a commit containing those exact source bytes when needed.
 Verify that each pinned source URL identifies those bytes. Never refresh hashes
 automatically to silence a failed check. Unrelated source edits may therefore
 require explicit re-review; a later version could add finer-grained drift rules.
@@ -192,3 +210,17 @@ server-side, and source text separate from instructions controlling tools.
 - [llms.txt proposal](https://llmstxt.org/).
 - [MCP resources](https://modelcontextprotocol.io/specification/latest/server/resources) and [tools](https://modelcontextprotocol.io/specification/latest/server/tools).
 - [Retrieval-augmented generation](https://arxiv.org/abs/2005.11401), [GraphRAG](https://arxiv.org/abs/2404.16130), [retrieval-augmented fine-tuning](https://arxiv.org/abs/2403.10131).
+
+### Reproducing the historical benchmark
+
+The exhibit-aware query tool has changed since the v1 preregistration. The
+[archived query implementation](../tools/frozen/query_knowledge_v1.py) must
+match the original Git object and its preregistered SHA-256. The replay adapter
+puts the pinned Git object back at its original path in an isolated checkout.
+It never imports the current query implementation for that score. The original
+evaluator, gold questions, results and human worksheets remain fixed.
+
+Run `python3 -B tools/reproduce_frozen_retrieval.py` and repeat with
+`--human-review` for the worksheet replay. Test the live implementation with
+`python3 -B tools/check_knowledge_query.py`. The historical benchmark score
+does not measure the performance of the exhibit-aware implementation.

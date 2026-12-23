@@ -3,7 +3,8 @@
 This module retrieves claims and their complete evidence/limitations; it does not
 generate answers, infer new facts, query live feeds, or assign confidence. Source
 hashes are retained verbatim; the knowledge build/check verifies source bytes.
-Only titles, statements, entity names, aliases and curated keywords are ranked.
+Rank titles, statements, entity names, aliases and curated keywords. For media
+queries, also match linked exhibit titles, labels and media kinds.
 Evidence excerpts and repeated limitation text do not create incidental matches.
 """
 
@@ -26,6 +27,7 @@ FIELDS = {"title": 4, "entity_name": 3, "aliases": 3, "keywords": 4, "statement"
 # A disclosed lexical heuristic: reject matches supported by less than half of
 # the query's inverse-document-frequency weight. This is not a confidence gate.
 MIN_QUERY_TERM_COVERAGE = 0.5
+MEDIA_TERMS = {"photo", "image", "panorama", "camera", "spectrum", "exhibit", "artifact", "illustration"}
 STOPWORDS = set("""
 a an the and or but if as at by for from in into of on onto to with without against
 about am are be been being can could did do does had has have is may might
@@ -36,6 +38,8 @@ tell explain find show give know see still currently current now today informati
 """.split())
 # Small, disclosed spelling/vocabulary normalizations, not a semantic model.
 TOKEN_ALIASES = {
+    "photograph": "photo", "picture": "image", "photography": "photo",
+    "travelled": "travel", "traveled": "travel",
     "standing": "upright", "stand": "upright", "modeled": "modelled",
     "archived": "archive", "covered": "cover", "coverage": "cover",
     "measured": "measure", "measurement": "measure",
@@ -110,6 +114,13 @@ def validate_index(index):
             raise ValueError(f"{label} must be an object")
         for key in ("id", "entity_id", "entity_name", "title", "statement", "evidence_type", "url"):
             _text(claim, key, label)
+        if not isinstance(claim.get("artifacts", []), list):
+            raise ValueError(f"{label}.artifacts must be a list")
+        for exhibit in claim.get("artifacts", []):
+            if not isinstance(exhibit, dict):
+                raise ValueError(f"{label}.artifacts must contain exhibit records")
+            for key in ("url", "source", "image", "label", "title", "kind"):
+                _text(exhibit, key, label + ".artifacts")
         if claim["id"] in ids:
             raise ValueError(f"duplicate claim id: {claim['id']}")
         ids.add(claim["id"])
@@ -186,6 +197,13 @@ def _applicability(claim, bounds, requested_utc, mode):
     return "within-declared-interval", "UTC lies within the declared half-open interval [valid_from, valid_until). " + note
 
 
+def exhibit_terms(exhibit):
+    terms = tokens(" ".join(exhibit[k] for k in ("title", "label", "kind")))
+    if terms & {"camera", "panorama", "photo"}:
+        terms.update(("photo", "image"))
+    return terms | {"artifact", "exhibit"}
+
+
 def search(index, query, *, entity=None, utc=None, mode=None, limit=5):
     """Return ranked claims with evidence intact, or an explicit no-match result.
 
@@ -207,9 +225,15 @@ def search(index, query, *, entity=None, utc=None, mode=None, limit=5):
         raise ValueError("entity must be an exact entity_id present in the index")
     requested_utc = None if utc is None else parse_utc(utc)
     query_tokens = tokens(query)
+    subject = {word for word in query_tokens - MEDIA_TERMS if not word.isnumeric()}
+    weights = FIELDS.copy()
+    if query_tokens & MEDIA_TERMS:
+        weights["artifacts"] = 4
     documents, frequency = [], Counter()
     for claim in index["claims"]:
         fields = {key: tokens(" ".join(claim[key]) if isinstance(claim[key], list) else claim[key]) for key in FIELDS}
+        if "artifacts" in weights:
+            fields["artifacts"] = set().union(*(exhibit_terms(a) for a in claim.get("artifacts", [])))
         frequency.update(set().union(*fields.values()))
         documents.append((claim, fields))
     term_weights = {token: 1 + math.log((len(documents) + 1) / (frequency[token] + 1)) for token in sorted(query_tokens)}
@@ -222,22 +246,33 @@ def search(index, query, *, entity=None, utc=None, mode=None, limit=5):
         if applicable is None:
             continue
         matched = query_tokens & set().union(*fields.values())
-        if not matched:
+        # A generic media word alone must not satisfy a named-subject request.
+        if not matched or ("artifacts" in weights and subject and not matched & subject):
             continue
         if sum(term_weights[token] for token in sorted(matched)) / query_weight < MIN_QUERY_TERM_COVERAGE:
             continue
         score = sum(weight * sum(term_weights[token] for token in sorted(query_tokens & fields[key]))
-                    for key, weight in FIELDS.items())
+                    for key, weight in weights.items())
         result = deepcopy(claim)
         result.update(score=round(score, 6), matched_terms=sorted(matched),
                       relevance_reason="Lexical matches: " + ", ".join(sorted(matched)) + ". Matched fields: "
-                      + ", ".join(key for key in FIELDS if query_tokens & fields[key])
+                      + ", ".join(key for key in weights if query_tokens & fields[key])
                       + ". At least half the query-term weight matches; this is a lexical heuristic.",
                       applicability_status=applicable[0], applicability_reason=applicable[1])
         results.append(result)
     results.sort(key=lambda result: (-result["score"], result["id"]))
+    # Surface distinct exhibits only from the returned claims, so entity,
+    # time and observation-mode restrictions apply to these links as well.
+    artifacts = {}
+    if "artifacts" in weights:
+        for claim in results[:limit]:
+            for exhibit in claim.get("artifacts", []):
+                matched = query_tokens & exhibit_terms(exhibit)
+                if matched & MEDIA_TERMS and (not subject or matched & subject):
+                    artifacts[exhibit["url"]] = dict(exhibit, matched_terms=sorted(matched))
     return {
         "status": "results" if results else "no-match",
+        "artifact_results": sorted(artifacts.values(), key=lambda a: (-len(a["matched_terms"]), a["url"]))[:limit],
         "snapshot_id": index["snapshot_id"],
         "query": query.strip(),
         "context": {"entity": entity, "utc": requested_utc.isoformat().replace("+00:00", "Z") if requested_utc else None,

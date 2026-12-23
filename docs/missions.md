@@ -2,6 +2,20 @@
 
 Two tables answer different historical questions. The first is a discovery index of 123 missions and payloads listed by NASA, including flybys, orbiters and unsuccessful attempts. The second contains 96 entries from the NSSDCA surface catalogue, including 18 with unknown positions. A single flight can leave several objects on the Moon. The Apollo 13 S-IVB entry records a booster impact during a mission whose crew returned to Earth. [Mission index](../data/missions/missions.csv) · [Surface events](../data/missions/surface-events.csv)
 
+## Robotic surface archives
+
+The [illustrated guide](mission-artifacts.html) and the site explorer read the same catalogues. Each record links the local image to its source, credit, terms, byte count and hash. Spacecraft images, terrestrial replicas, instrument records and explanatory drawings are identified separately. These displays do not extend the terrain registration or reconstruct a dated rover path.
+
+| Site | Records | Examples |
+| --- | --- | --- |
+| [Chang’e 4](../data/originals/change-4-artifacts.json) | 5 | Yutu-2 panorama, wheel observations and radar interpretation |
+| [Chandrayaan-3](../data/originals/chandrayaan-3-artifacts.json) | 8 | Vikram, Pragyan, ChaSTE, ILSA, LIBS and the hop |
+| [Luna 17](../data/originals/luna-17-artifacts.json) | 4 | Landing platform, Lunokhod replica, wheel photographs and laser return |
+
+<!-- claims:start -->78 claims cover the three robotic sites. Language models drafted and cross-checked these summaries. Independent human review is pending.<!-- claims:end --> See the [review queue](../knowledge/review-queue.md). Read the underlying passages and the limits attached to each claim. The vehicle illustrations are qualitative, with no tier upgrade or metrological validation implied.
+
+After editing a catalogue or its sources, update the image inventory and run `python3 -B tools/build_mission_guide.py`, `python3 -B tools/build_knowledge.py`, then `python3 -B tools/build_metadata.py`. Check with `node --test tools/check_mission_artifacts.mjs` and the publication suite.
+
 ## Using the records
 
 - The mission index retains NASA’s reported operator, table year, activity type, broad outcome where classified, and a reference. Repeated unnamed Luna attempts have the source’s launch label. Use individual mission reports for precise dates. The source table’s arrival column mixes different milestones and contains date errors, including the year of Ranger 6’s impact. [NASA mission table](https://science.nasa.gov/moon/missions/) · [Ranger 6 mission record](https://science.nasa.gov/mission/ranger-6/)
@@ -32,3 +46,13 @@ curl -fsSL https://science.nasa.gov/moon/missions/ -o /tmp/moon-missions.html
 curl -fsSL https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html -o /tmp/moon-sites.html
 python3 tools/import_missions.py /tmp/moon-missions.html /tmp/moon-sites.html --out /tmp/moon-extract
 ```
+
+## Compare with Earth Twin
+
+The [six comparisons](layers.html) pair records by a question. The [pair list](layers.json) is separate from the [UTC solar links](links.json). Each entry specifies a lunar site and artifact, a Point Nemo record, an interpretive question, the limits of the comparison and its public sources. The two explorers read local copies. Only following an external link contacts the other project. The display control uses the existing lunar linear and logarithmic scales on swatches. The human vision research prototype remains separate.
+
+To add a comparison, use a unique pair ID and existing destinations. Update both builds and check that each side lands on the partner record. Keep the measurement sources with the instruments, and attribute traditions and names to their own sources. A comparison is an invitation to inspect evidence and carries no review status of its own.
+
+## Standalone gallery
+
+From a clean checkout run `python3 -B tools/build_mission_gallery.py --output ../Moon-Twin-Mission-Gallery.html`. The output contains the revision, image credits, six illustrations, 17 images, the review summaries and the Three.js licence. Source links require a connection. Add `--paired` to link directly to the sibling file `Earth-Twin-Point-Nemo.html` built in Earth Twin with `python3 scripts/build.py --paired`. Keep both files together after extraction. The script-free field guide and the full terrain explorer remain separate.

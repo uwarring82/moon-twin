@@ -39,6 +39,20 @@ def index(*claims):
 
 
 class RetrievalTests(unittest.TestCase):
+    def test_entity_filter_preserves_each_sites_evidence(self):
+        records = []
+        for site in ('apollo11', 'change-4', 'chandrayaan-3', 'luna-17'):
+            record = claim(identifier=site + '-claim', entity=site + '-entity')
+            record['applicability']['site'] = site
+            record['evidence'][0]['citation'] = 'Synthetic citation for ' + site
+            record['evidence'][0]['excerpt_locator'] = 'Test page 2'
+            records.append(record)
+        source = index(*records)
+        for record in records:
+            result = retrieval.search(source, 'flag', entity=record['entity_id'])
+            self.assertEqual([row['id'] for row in result['results']], [record['id']])
+            self.assertEqual(result['results'][0]['evidence'], record['evidence'])
+
     def test_inclusive_start_exclusive_end_and_no_other_evidence_leak(self):
         before = claim("flag-before")
         before["applicability"].update(valid_from="1969-07-21T03:00:00Z", valid_until="1969-07-21T17:54:00.790Z")
@@ -177,12 +191,43 @@ class RetrievalTests(unittest.TestCase):
                 retrieval.load_index(path)
 
 
+class MissionQuestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = retrieval.load_index(retrieval.DEFAULT_INDEX)
+
+    def test_distance_and_touchdown(self):
+        for question, identifier in [
+            ("How far did Lunokhod 1 travel?", "l17-traverse-lengths"),
+            ("When did Vikram land?", "ch3-touchdown-time-disagreement"),
+        ]:
+            with self.subTest(question=question):
+                result = retrieval.search(self.index, question, limit=1)
+                claim = result["results"][0]
+                self.assertEqual(claim["id"], identifier)
+                self.assertIn("review_status", claim)
+                self.assertNotIn("reviewed summaries", result["context"]["scope"].lower())
+
+    def test_photograph_returns_exhibit_with_source_and_filtered_claim(self):
+        question = "photograph of Yutu-2"
+        result = retrieval.search(self.index, question, limit=1)
+        item = result["artifact_results"][0]
+        self.assertIn("site=change-4&artifact=rover", item["url"])
+        self.assertTrue(item["source"].startswith("https://"))
+        self.assertIn(result["results"][0]["id"], item["claim_ids"])
+        self.assertEqual(retrieval.search(self.index, question, entity="apollo11-flag")["artifact_results"], [])
+
+
 class DevelopmentQuestionTests(unittest.TestCase):
     """Curated development examples: these results are not held-out accuracy."""
 
     @classmethod
     def setUpClass(cls):
         cls.index = retrieval.load_index(retrieval.DEFAULT_INDEX)
+        # These curated questions measure the original Apollo 11 corpus. New site
+        # vocabulary should not change its lexical ranking regression baseline.
+        cls.index['claims'] = [row for row in cls.index['claims']
+                               if row['applicability']['site'] == 'apollo11']
         cls.cases = [json.loads(line) for line in (retrieval.ROOT / "evals/knowledge-qa.jsonl").read_text(encoding="utf-8").splitlines()
                      if line.strip()]
 

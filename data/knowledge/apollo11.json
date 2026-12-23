@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "reviewed_against": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
-  "scope": "Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
+  "scope": "Curated Apollo 11 access layer over existing repository evidence. Claims identify source passages. Each claim records its human review status separately. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
   "entities": [
     {
       "id": "apollo11-flag",
@@ -156,7 +156,12 @@
       "related_claims": [
         "a11-flag-pose-unresolved",
         "a11-flag-standing-interval"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-flag-pose-unresolved",
@@ -220,7 +225,12 @@
       "related_claims": [
         "a11-flag-left-behind",
         "a11-event-time-precision"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-flag-standing-interval",
@@ -307,7 +317,12 @@
         "a11-flag-left-behind",
         "a11-flag-pose-unresolved",
         "a11-event-time-precision"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-eagle-landed-geometry",
@@ -370,7 +385,12 @@
       "related_claims": [
         "a11-eagle-after-ascent",
         "a11-event-time-precision"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-eagle-after-ascent",
@@ -443,7 +463,12 @@
       "related_claims": [
         "a11-eagle-landed-geometry",
         "a11-event-time-precision"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-event-time-precision",
@@ -509,7 +534,12 @@
         "a11-eagle-landed-geometry",
         "a11-eagle-after-ascent",
         "a11-flag-pose-unresolved"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-terrain-sampling",
@@ -577,7 +607,12 @@
         "a11-rocks-illustrative",
         "a11-sandbox-footprints",
         "a11-orbital-imagery-time"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-terrain-datums",
@@ -656,7 +691,12 @@
       "related_claims": [
         "a11-terrain-sampling",
         "a11-orbital-imagery-time"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-rocks-illustrative",
@@ -717,7 +757,12 @@
         "a11-terrain-sampling",
         "a11-orbital-imagery-time",
         "a11-sandbox-footprints"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-sandbox-footprints",
@@ -779,7 +824,12 @@
         "a11-terrain-sampling",
         "a11-rocks-illustrative",
         "a11-feeds-not-surface-calibration"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-orbital-imagery-time",
@@ -847,7 +897,12 @@
         "a11-terrain-sampling",
         "a11-terrain-datums",
         "a11-rocks-illustrative"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-noaa-upstream-context",
@@ -913,7 +968,12 @@
         "a11-feeds-not-surface-calibration",
         "a11-argon-not-ambient-pressure",
         "a11-temperature-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-noaa-quality-and-age",
@@ -977,7 +1037,7 @@
           "path": "docs/assumptions.html",
           "kind": "text",
           "locator": "",
-          "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c",
+          "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
           "excerpt": "Current observation age expires after 900 s, independently of retrieval time.",
           "source_ids": [],
           "relation": "documents-implementation"
@@ -997,7 +1057,12 @@
       "related_claims": [
         "a11-noaa-upstream-context",
         "a11-feeds-not-surface-calibration"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-artemis-replay-coverage",
@@ -1072,7 +1137,12 @@
       "related_claims": [
         "a11-feeds-not-surface-calibration",
         "a11-b002-physical-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-feeds-not-surface-calibration",
@@ -1149,7 +1219,12 @@
         "a11-argon-not-ambient-pressure",
         "a11-temperature-accuracy-unknown",
         "a11-sandbox-footprints"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-argon-not-ambient-pressure",
@@ -1214,7 +1289,7 @@
           "path": "docs/assumptions.html",
           "kind": "text",
           "locator": "",
-          "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c",
+          "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
           "excerpt": "The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.",
           "source_ids": [
             "argon"
@@ -1226,7 +1301,12 @@
         "a11-feeds-not-surface-calibration",
         "a11-noaa-upstream-context",
         "a11-temperature-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-temperature-accuracy-unknown",
@@ -1302,7 +1382,12 @@
         "a11-feeds-not-surface-calibration",
         "a11-argon-not-ambient-pressure",
         "a11-b002-physical-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-b002-original-60s-gate",
@@ -1367,7 +1452,12 @@
       "related_claims": [
         "a11-b002-separate-5s-gate",
         "a11-b002-physical-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-b002-separate-5s-gate",
@@ -1443,7 +1533,12 @@
       "related_claims": [
         "a11-b002-original-60s-gate",
         "a11-b002-physical-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-b002-physical-accuracy-unknown",
@@ -1523,7 +1618,12 @@
         "a11-b002-separate-5s-gate",
         "a11-b008-conditional-diagnostic",
         "a11-temperature-accuracy-unknown"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "a11-b008-conditional-diagnostic",
@@ -1611,7 +1711,12 @@
       "related_claims": [
         "a11-b002-physical-accuracy-unknown",
         "a11-terrain-datums"
-      ]
+      ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      }
     }
   ]
 }

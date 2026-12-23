@@ -62,6 +62,7 @@
       <summary id="evidence-summary">Evidence<span class="originals-long"> &amp; access</span></summary>
       <div class="evidence-sheet">
         <h2>What supports the scene</h2>
+        <div id="site-knowledge"><p><a href="knowledge/index.html">Claims by site</a> · <a href="docs/sites.html">Landing sites and evidence</a> · <a href="docs/layers.html">Compare with Earth Twin</a></p></div>
         <p id="evidence-context">These evidence classes apply across observing modes. The scene’s selected time will appear here when the explorer is ready.</p>
         <dl class="evidence-classes">
           <div data-evidence-class="survey"><dt>Survey-derived terrain</dt><dd>The local 512 m survey has height samples every 2 m; its optional orbital image has 0.5 m pixels. These are modern surveys even when you rewind. Sampling does not establish accuracy. <a href="docs/model-guide.html#terrain">Terrain sources and scale</a>.</dd></div>
@@ -242,7 +243,7 @@
         </div>
         <section id="scene-fallback" class="scene-fallback" aria-labelledby="fallback-title">
           <div class="fallback-copy">
-            <noscript><p>The 3D explorer needs JavaScript. <a href="docs/sites.html">View all four landing sites and their sources</a>. The static reference on this page covers Apollo 11. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
+            <noscript><p>The 3D explorer needs JavaScript. <a href="docs/sites.html">View all four landing sites and their sources</a>. <a href="docs/mission-artifacts.html">Read the three robotic mission archives</a>. The static reference on this page covers Apollo 11. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
             <p class="eyebrow">Apollo 11 · reading and evidence</p>
             <h1 id="fallback-title">Explore Tranquility Base without the 3D view</h1>
             <p id="status" role="status">The site plan, historical summaries and sources below let you inspect the reconstruction without entering the scene.</p>
@@ -310,6 +311,50 @@
     const apollo = menu.querySelector('a[href*="?site=apollo11"]');
     const current = links.find(link => new URL(link.href).searchParams.get('site') === requested) || apollo;
     current.setAttribute('aria-current', 'page');
+    const selectedSite = new URL(current.href).searchParams.get('site');
+    const knowledgePanel = document.getElementById('site-knowledge');
+    if (selectedSite !== 'apollo11') {
+      const sheet = document.querySelector('#scene-evidence .evidence-sheet');
+      const heading = document.createElement('h2');
+      heading.textContent = current.querySelector('strong').textContent + ' evidence';
+      sheet.replaceChildren(heading, knowledgePanel);
+    }
+    // Load independently of terrain and WebGL so evidence survives scene failures.
+    fetch('knowledge/manifest.json').then(response => {
+      if (!response.ok) throw new Error('Knowledge manifest unavailable');
+      return response.json();
+    }).then(manifest => {
+      const resources = manifest.resources.filter(resource => resource.site === selectedSite);
+      const count = resources.reduce((total, resource) => total + resource.claim_ids.length, 0);
+      const summary = document.createElement('p');
+      summary.textContent = count + ' source-linked claims. ' + manifest.documents[selectedSite].review_summary;
+      const list = document.createElement('ul');
+      for (const resource of resources) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = resource.html;
+        link.textContent = resource.name;
+        item.append(link);
+        list.append(item);
+      }
+      knowledgePanel.prepend(summary, list);
+    }).catch(() => {
+      const status = document.createElement('p');
+      status.textContent = 'Claim counts are unavailable. Use the reading links below.';
+      knowledgePanel.prepend(status);
+    });
+    if (selectedSite !== 'apollo11') {
+      const evidence = document.getElementById('scene-evidence');
+      evidence.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          evidence.open = false;
+          evidence.querySelector('summary').focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!evidence.contains(event.target)) evidence.open = false;
+      });
+    }
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
         event.preventDefault();
@@ -327,7 +372,7 @@
       document.title = name + ' · Moon Twin';
       document.querySelector('.product').textContent = name;
       document.body.dataset.site = requested;
-      document.querySelectorAll('#sky-open, #originals, #scene-evidence, dialog').forEach(node => node.remove());
+      document.querySelectorAll('#sky-open, #originals, dialog').forEach(node => node.remove());
       const skip = document.querySelector('.skip-link');
       skip.href = '#site-title';
       skip.textContent = 'Skip to site controls and evidence';

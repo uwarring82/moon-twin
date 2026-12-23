@@ -1,0 +1,387 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
+  "entity": {
+    "id": "change4-validation",
+    "name": "Chang'e 4 limits",
+    "aliases": [
+      "chang'e 4 limits"
+    ],
+    "description": "Disagreements, missing data and what is not known."
+  },
+  "claims": [
+    {
+      "id": "ce4-radar-depth-limits",
+      "entity_id": "change4-validation",
+      "title": "Shallow and deep radar results have different limits",
+      "statement": "Li et al. report no detectable signal below 40 m in their shallow analysis, leaving the properties at the base of the ejecta undetermined; they infer that the upper contact of the mare basal layer is deeper than 40 m. Lai et al. report that CH-1 can reach up to ~330 m but that its top section is saturated by coupling with metal in the rover.",
+      "keywords": [
+        "radar",
+        "penetration",
+        "saturation",
+        "ejecta",
+        "basal contact"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "No validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The shallow analysis does not give an exact basal-contact depth, and the deep analysis quotes an approximate maximum penetration."
+      },
+      "limitations": [
+        "The shallow non-detection does not describe the reach of CH-1.",
+        "The excerpts do not provide primary radar traces for independent comparison."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The penetrating depth of LPR CH-1 can reach up to ~330 m (Supplementary Note 2 and Supplementary Fig. 2), although the top section of the radar signals becomes saturated due to the strong coupling effects from the electromagnetic interaction with the metal in the rover.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports",
+          "citation": "Lai J, Xu Y, Bugiolacchi R, Meng X, Xiao L, et al. (2020). First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside. Nature Communications 11, 3426.",
+          "excerpt_locator": "Results, lunar-penetrating radar",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "source_urls": [
+            {
+              "id": "ce4-lai-2020-lpr-deep",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7347897/fullTextXML",
+              "title": "First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Given the lack of any other information, we assumed that this velocity does not appreciably change with depth and that it does not vary across the entire radar section.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results, velocity analysis",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units",
+        "ce4-deep-radar-reflectors",
+        "ce4-radar-loss-tangent"
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
+      "entity_name": "Chang'e 4 limits",
+      "aliases": [
+        "chang'e 4 limits"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-radar-depth-limits",
+      "artifacts": [
+        {
+          "site": "change-4",
+          "id": "radar",
+          "title": "Beneath the rover",
+          "label": "Radar",
+          "kind": "Radar interpretation",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=radar",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#change-4-radar",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/yutu-radar.svg",
+          "alt": "Interpreted boundaries at 12 and 24 m divide the first 40 m into fine regolith, rockier deposits and alternating layers.",
+          "source": "https://doi.org/10.1126/sciadv.aay6898",
+          "credit": "Moon Twin after Li et al. (2020)",
+          "rights": "Project illustration",
+          "terms": "docs/reuse.html",
+          "claim_ids": [
+            "ce4-shallow-radar-units",
+            "ce4-radar-depth-limits"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
+    },
+    {
+      "id": "ce4-registration-limit",
+      "entity_id": "change4-validation",
+      "title": "Cross-product registration is not established",
+      "statement": "Liu et al. report deviations of 226 m in latitude and 348 m in longitude, totaling 415 m, between two sets of terrain data on the lunar farside. These offsets are distinct from Liu et al.’s horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ) and LROC’s refined position uncertainty of 13 meters (95% confidence interval). The excerpts do not establish a registration transformation between the published lander solutions.",
+      "keywords": [
+        "registration",
+        "coordinates",
+        "terrain data",
+        "RMS",
+        "LROC"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "No validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The terrain-data offsets and the quoted position uncertainties describe different quantities."
+      },
+      "limitations": [
+        "The excerpts do not supply primary registration control data or a transformation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "our results show a 226 m deviation along the latitude direction and a 348 m deviation along the longitude direction. The total positional deviation is 415 m, which reflects the deviation of the two sets of terrain data on the lunar farside",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "supports",
+          "citation": "Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229.",
+          "excerpt_locator": "Results, landing site information (comparison with LRO terrain data)",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "source_urls": [
+            {
+              "id": "ce4-liu-2019-landing-position",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML",
+              "title": "Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4",
+          "excerpt": "The horizontal and the vertical RMS errors of the landing site are 0.7 m (1δ) and 1.0 m (1δ) respectively (see the Methods section for details).",
+          "source_ids": [
+            "ce4-liu-2019-landing-position"
+          ],
+          "relation": "qualifies",
+          "citation": "Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+          "source_urls": [
+            {
+              "id": "ce4-liu-2019-landing-position",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML",
+              "title": "Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "With more observations in hand, the LROC team refined the lander coordinates to be 45.4562°S, 177.5885 °E, with an uncertainty of 13 meters (95% confidence interval).",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "qualifies",
+          "citation": "Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, traverse paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "source_urls": [
+            {
+              "id": "ce4-lroc-2020-rover-tracks",
+              "url": "https://lroc.im-ldi.com/images/1168",
+              "title": "LROC featured image 1168 (NAC M1357657468LR)"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-lander-coordinates"
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
+      "entity_name": "Chang'e 4 limits",
+      "aliases": [
+        "chang'e 4 limits"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-registration-limit",
+      "artifacts": [
+        {
+          "site": "change-4",
+          "id": "orbit",
+          "title": "A two-pixel lander",
+          "label": "From orbit",
+          "kind": "Orbital image · 30 Jan 2019",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=orbit",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#change-4-orbit",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/change4-orbit.png",
+          "alt": "Two white arrows point to a tiny bright speck near a crater in the enlarged orbital image.",
+          "source": "https://science.nasa.gov/resource/first-look-change-4/",
+          "credit": "NASA/GSFC/Arizona State University",
+          "rights": "NASA media guidelines",
+          "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "claim_ids": [
+            "ce4-lander-coordinates",
+            "ce4-registration-limit"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
+    },
+    {
+      "id": "ce4-unresolved-tracks",
+      "entity_id": "change4-validation",
+      "title": "A complete track history is not resolved",
+      "statement": "Robinson describes only portions of a dark track path visible in April, May, and possibly June imagery; the 2020 LROC product notes possible backtracking and treats its 502 meters estimate through 18 Oct 2020 as a lower limit. The excerpts do not resolve the complete track history or provide the primary track imagery or a segment-by-segment trace.",
+      "keywords": [
+        "tracks",
+        "visibility",
+        "backtracking",
+        "imagery",
+        "traverse"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "No validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Visibility in June is described as possible, and the extent of any backtracking is not given."
+      },
+      "limitations": [
+        "The excerpts do not allow a segment-by-segment reconstruction."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "If you squint, portions of the rover tracks are visible as a dark path in the images from April, May, and possibly June.",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "supports",
+          "citation": "Robinson M. (27 June 2019). LROC post 1109, Yutu-2 traverse and landing site as of 3 June 2019. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, paragraph 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "source_urls": [
+            {
+              "id": "ce4-robinson-2019-lroc-rover-june",
+              "url": "https://lroc.im-ldi.com/images/1109",
+              "title": "LROC featured image 1109 (NAC M1314237625L)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "supports",
+          "citation": "Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, traverse paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "source_urls": [
+            {
+              "id": "ce4-lroc-2020-rover-tracks",
+              "url": "https://lroc.im-ldi.com/images/1168",
+              "title": "LROC featured image 1168 (NAC M1357657468LR)"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-orbital-track-distances",
+        "ce4-march-2022-traverse"
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
+      "entity_name": "Chang'e 4 limits",
+      "aliases": [
+        "chang'e 4 limits"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-unresolved-tracks"
+    }
+  ],
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

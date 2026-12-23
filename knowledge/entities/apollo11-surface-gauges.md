@@ -2,14 +2,16 @@
 
 Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Argon momentum flux is not measured ambient pressure
 
 Claim ID: a11-argon-not-ambient-pressure
+
+Human review status was not recorded.
 
 The argon gauge reports equivalent surface momentum flux under a stationary local-column assumption with illustrative inventory. It is not an ambient pressure measurement at Eagle; comparison with LADEE spacecraft number density requires a transport model.
 
@@ -35,7 +37,7 @@ Uncertainty: unknown; Local inventory and transport are uncalibrated; physical a
   Source ladee-nms: [LADEE Neutral Mass Spectrometer](https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/LADEE/nms.html)
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
 - qualifies: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
-  SHA-256: 2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c
+  SHA-256: 1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7
   Excerpt: The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.
   Source argon: [He, Ne and Ar variability with LADEE NMS](https://doi.org/10.1002/2015GL064120)
 
@@ -44,6 +46,8 @@ Related claim IDs: a11-feeds-not-surface-calibration, a11-noaa-upstream-context,
 ## Surface temperature has no demonstrated local accuracy
 
 Claim ID: a11-temperature-accuracy-unknown
+
+Human review status was not recorded.
 
 The surface-temperature gauge is an uncalibrated model. No Diviner product has yet been fitted or independently used to validate its temperature accuracy; numerical convergence checks do not supply that accuracy.
 

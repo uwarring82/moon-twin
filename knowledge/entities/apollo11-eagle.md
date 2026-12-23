@@ -2,14 +2,16 @@
 
 Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Descent stage remains after ascent
 
 Claim ID: a11-eagle-after-ascent
+
+Human review status was not recorded.
 
 At the adopted ascent-ignition boundary, the ascent stage changes to departed while the descent stage remains at the site. Moon Twin then displays its descent-stage reconstruction.
 
@@ -44,6 +46,8 @@ Related claim IDs: a11-eagle-landed-geometry, a11-event-time-precision
 
 Claim ID: a11-eagle-landed-geometry
 
+Human review status was not recorded.
+
 Between the adopted touchdown and ascent boundaries, Eagle's ascent stage is attached to the descent stage and Moon Twin renders the complete NASA lunar-module geometry.
 
 Evidence: historical-reconstruction; assessment: implementation-documented.
@@ -73,6 +77,8 @@ Related claim IDs: a11-eagle-after-ascent, a11-event-time-precision
 ## Reported event digits are not timing error bars
 
 Claim ID: a11-event-time-precision
+
+Human review status was not recorded.
 
 Moon Twin retains reported mission-event precision but does not infer a timing uncertainty from the number of digits. Ascent engine ignition is used as the departure boundary without a resolved pad-clearance delay.
 

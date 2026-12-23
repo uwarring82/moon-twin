@@ -2,14 +2,16 @@
 
 Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## B002 preserves its original 60-second gate
 
 Claim ID: a11-b002-original-60s-gate
+
+Human review status was not recorded.
 
 B002 retains the original predeclared 60-second primary tolerance for the four March 2025 eclipse contacts at Eagle. Its historical baseline is preserved; this tolerance is not a statistical uncertainty.
 
@@ -40,6 +42,8 @@ Related claim IDs: a11-b002-separate-5s-gate, a11-b002-physical-accuracy-unknown
 ## Eclipse intercomparison leaves physical accuracy unknown
 
 Claim ID: a11-b002-physical-accuracy-unknown
+
+Human review status was not recorded.
 
 The eclipse checks compare geometric models and interpolated ephemerides with shared JPL ancestry. They provide no independent measured irradiance validation or complete physical uncertainty budget; reference/model uncertainties and their covariance remain unquantified.
 
@@ -75,6 +79,8 @@ Related claim IDs: a11-b002-original-60s-gate, a11-b002-separate-5s-gate, a11-b0
 
 Claim ID: a11-b002-separate-5s-gate
 
+Human review status was not recorded.
+
 B002 separately reports a 5-second contact claim against its archived reference series. The production sky test also enforces 5 seconds using a separately acquired one-minute Horizons series, while its sampled-peak tolerance remains 60 seconds.
 
 Evidence: computed; assessment: model-intercomparison.
@@ -108,6 +114,8 @@ Related claim IDs: a11-b002-original-60s-gate, a11-b002-physical-accuracy-unknow
 ## B008 is a conditional photographic diagnostic
 
 Claim ID: a11-b008-conditional-diagnostic
+
+Human review status was not recorded.
 
 B008 compares reflector aperture-centre projections with manually located features in one retained Apollo photograph. Fitted controls and check features share the same image and calibration. The residuals do not establish absolute dimensions, calibrated camera pose or independent physical accuracy.
 

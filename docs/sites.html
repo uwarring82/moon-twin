@@ -10,6 +10,7 @@
     .reading-intro { padding-bottom:0 }
     .site-map { max-width:900px; margin:2rem auto; background:#30343b; color:white }
     .site-map canvas { display:block; width:100%; height:auto }
+    .site-table summary { cursor:pointer; padding:.45rem 0; color:#903910 }
     .site-table small { display:block; font-weight:400; color:var(--muted) }
     .site-table caption { text-align:left; margin-bottom:1rem }
     @media (max-width:760px) {
@@ -33,7 +34,7 @@
     <div class="reading-intro">
       <p class="kicker">Surface explorer</p>
       <h1>Lunar landing sites</h1>
-      <p class="lede">Choose a mission to open its terrain in daylight. Use the Sites menu in the explorer to move between missions.</p>
+      <p class="lede">Choose a mission to open its terrain in daylight. Open the lander marker to examine the hardware. The <a href="mission-artifacts.html">mission artifact guide</a> also works without JavaScript.</p>
     </div>
     <div class="table-scroll">
       <table class="site-table">
@@ -44,25 +45,25 @@
             <th scope="row"><a href="../surface.html?site=apollo11&amp;mode=replay&amp;time=1969-07-21T18:00:00Z">Apollo 11 / Eagle ↗</a><small>USA · 1969 · T1 and higher</small></th>
             <td data-label="Exploration">Walk or fly at Tranquility Base. Inspect reconstructed hardware and mission records.</td>
             <td data-label="Latitude">0.674161450181</td><td data-label="East longitude">23.473156214813</td>
-            <td data-label="Evidence"><a href="../data/sites/apollo11/site.json">Plan and position source</a></td>
+            <td data-label="Evidence"><a href="../data/sites/apollo11/site.json">Plan and position source</a><details><summary>Evidence by topic</summary>Records<!-- evidence:apollo11 --> · <a href="../knowledge/entities/apollo11-eagle.html">Eagle lunar module</a> · <a href="../knowledge/entities/apollo11-flag.html">Apollo 11 flag</a> · <a href="../knowledge/entities/apollo11-observations.html">Spacecraft observation context</a> · <a href="../knowledge/entities/apollo11-surface-gauges.html">Modeled surface gauges</a> · <a href="../knowledge/entities/apollo11-terrain.html">Tranquility Base terrain and visitor marks</a> · <a href="../knowledge/entities/apollo11-validation.html">Apollo 11 model comparisons</a><!-- /evidence:apollo11 --></details></td>
           </tr>
           <tr>
             <th scope="row"><a href="../surface.html?site=change-4">Chang’e 4 / Yutu-2 ↗</a><small>China · 2019 · T1</small></th>
             <td data-label="Exploration">Walk or fly in Von Kármán crater on the far side. The survey followed the landing.</td>
             <td data-label="Latitude">-45.4561</td><td data-label="East longitude">177.5885</td>
-            <td data-label="Evidence"><a href="../data/sites/change-4/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1100">Position source</a></td>
+            <td data-label="Evidence"><a href="mission-artifacts.html#change-4">Lander, rover and radar</a><br><a href="../data/sites/change-4/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1100">Position source</a><details><summary>Evidence by topic</summary>Records<!-- evidence:change-4 --> · <a href="../knowledge/entities/change4-lander.html">Chang&#x27;e 4 lander</a> · <a href="../knowledge/entities/change4-observations.html">Chang&#x27;e 4 observations</a> · <a href="../knowledge/entities/change4-rover.html">Yutu-2 rover</a> · <a href="../knowledge/entities/change4-surface-mechanics.html">Chang&#x27;e 4 surface mechanics</a> · <a href="../knowledge/entities/change4-terrain.html">Von Kármán terrain</a> · <a href="../knowledge/entities/change4-validation.html">Chang&#x27;e 4 limits</a><!-- /evidence:change-4 --></details></td>
           </tr>
           <tr>
             <th scope="row"><a href="../surface.html?site=chandrayaan-3">Chandrayaan-3 / Vikram ↗</a><small>India · 2023 · T1</small></th>
             <td data-label="Exploration">Walk or fly near Vikram’s landing position. The survey predates the landing.</td>
             <td data-label="Latitude">-69.3741</td><td data-label="East longitude">32.32</td>
-            <td data-label="Evidence"><a href="../data/sites/chandrayaan-3/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1314">Position source</a></td>
+            <td data-label="Evidence"><a href="mission-artifacts.html#chandrayaan-3">Vikram, Pragyan and experiments</a><br><a href="../data/sites/chandrayaan-3/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/1314">Position source</a><details><summary>Evidence by topic</summary>Records<!-- evidence:chandrayaan-3 --> · <a href="../knowledge/entities/chandrayaan3-lander.html">Vikram lander</a> · <a href="../knowledge/entities/chandrayaan3-observations.html">Chandrayaan-3 observations</a> · <a href="../knowledge/entities/chandrayaan3-rover.html">Pragyan rover</a> · <a href="../knowledge/entities/chandrayaan3-surface-mechanics.html">Chandrayaan-3 soil properties</a> · <a href="../knowledge/entities/chandrayaan3-terrain.html">Chandrayaan-3 terrain</a> · <a href="../knowledge/entities/chandrayaan3-validation.html">Chandrayaan-3 limits</a><!-- /evidence:chandrayaan-3 --></details></td>
           </tr>
           <tr>
             <th scope="row"><a href="../surface.html?site=luna-17">Luna 17 / Lunokhod 1 ↗</a><small>USSR · 1970 · T1</small></th>
             <td data-label="Exploration">Fly over Mare Imbrium. Regional terrain with roughly 59 m source sampling leaves the rover and tracks unresolved.</td>
             <td data-label="Latitude">38.23764</td><td data-label="East longitude">-35.00163</td>
-            <td data-label="Evidence"><a href="../data/sites/luna-17/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/938">Position source</a></td>
+            <td data-label="Evidence"><a href="mission-artifacts.html#luna-17">Ramps, wheels and reflector</a><br><a href="../data/sites/luna-17/site.json">Plan</a> · <a href="https://lroc.im-ldi.com/images/938">Position source</a><details><summary>Evidence by topic</summary>Records<!-- evidence:luna-17 --> · <a href="../knowledge/entities/luna17-lander.html">Luna 17 lander</a> · <a href="../knowledge/entities/luna17-observations.html">Lunokhod 1 observations</a> · <a href="../knowledge/entities/luna17-rover.html">Lunokhod 1</a> · <a href="../knowledge/entities/luna17-surface-mechanics.html">Lunokhod 1 soil mechanics</a> · <a href="../knowledge/entities/luna17-terrain.html">Mare Imbrium terrain</a> · <a href="../knowledge/entities/luna17-validation.html">Luna 17 limits</a><!-- /evidence:luna-17 --></details></td>
           </tr>
         </tbody>
       </table>
@@ -73,7 +74,8 @@
     </figure>
     <section class="chapter">
       <h2>Reading the terrain</h2>
-      <p>T1 describes the minimum content for a site. It gives no accuracy rating. At the three sites beyond Apollo 11, cyan markers indicate the cited lander positions. These views do not reconstruct hardware or rover traverses. Absolute registration remains unvalidated.</p>
+      <p>T1 describes the minimum content for a site. It gives no accuracy rating. At the three sites beyond Apollo 11, cyan markers indicate the cited lander positions. The separate 3D illustrations show vehicle designs. The terrain carries no modelled hardware or inferred rover paths. Absolute registration remains unvalidated.</p>
+      <p><!-- claims:start -->78 claims cover the three robotic sites. Language models drafted and cross-checked these summaries. Independent human review is pending.<!-- claims:end --> <a href="../knowledge/review-queue.md" download>Download the review queue (Markdown)</a>. Each claim links to source passages and records its limits.</p>
       <p>The position sources for Chang’e 4 and Chandrayaan-3 do not specify a reference frame. Near Vikram, gaps in the elevation data begin about 680 m away. The displayed square extends 660 m east, west, north and south to avoid those gaps.</p>
       <p>The map uses the 1,440 × 720 LOLA <code>ldem_4.img</code> grid at 0.5 m per count. Illustrative shading exaggerates slopes. <a href="assumptions.html#site-explorer">Survey and viewing assumptions</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/site-playbook.md">How a site is added</a> · <a href="https://github.com/uwarring82/moon-twin/blob/main/docs/site-candidates.md">Source review</a></p>
     </section>

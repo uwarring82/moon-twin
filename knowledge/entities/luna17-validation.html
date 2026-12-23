@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna 17 limits · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="luna17-validation.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Luna 17 limits</h1><p>Disagreements, missing data and what is not known.</p><p>Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="luna17-validation.json">Structured records</a> · <a href="luna17-validation.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#l17-primary-records-missing">Lost metadata; primary readings not packaged</a> <a href="#l17-registration-unknown">Registration between products is unspecified</a> <a href="#l17-track-gaps">Unresolved wheel-track segments</a></nav>
+<section id="l17-primary-records-missing"><h2>Lost metadata; primary readings not packaged</h2><p>Kozlova et al. report that supplementary information, including timing information and exterior orientation parameters, was lost. The excerpts give a count of 537 PrOP cycles and composition ranges from four stations, but do not supply the individual PrOP readings or station-resolved composition measurements.</p>
+<p>Independent human review is pending.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="l17-primary-records-missing-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The excerpts do not establish which primary instrument records survive outside the quoted material.</p>
+<h3>Limitations</h3><ul><li>Reported loss of supplementary metadata does not imply loss of all primary data.</li><li>The quoted summaries cannot substitute for individual readings.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="l17-primary-records-missing-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json">data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>Unfortunately, a lot of supplementary information about the missions, the rovers and their instrumentation is lost, which includes timing information and exterior orientation parameters.</blockquote>
+<p>Kozlova, N. A., Zubarev, A. E., Karachevtseva, I. P., Nadezhdina, I. E., Kokhanov, A. A., Patraty, V. D., Mitrokhina, L. A., Oberst, J. (2014). Some aspects of modern photogrammetric image processing of Soviet Lunokhod panoramas and their implementation for new studies of lunar surface. ISPRS Archives XL-4, 121-126. · Abstract</p>
+<p>Underlying sources: <a href="https://isprs-archives.copernicus.org/articles/XL-4/121/2014/isprsarchives-XL-4-121-2014.pdf">l17-kozlova-2014-panoramas</a></p>
+<details><summary>Byte identity</summary><code>9263e4267eb8b8361dd197fd3c04eb6a4fa9d1b51df9a89994cd435d3c95a5ed</code></details></div>
+<div id="l17-primary-records-missing-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json">data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json</a><br>json-pointer: <code>/excerpts/2/quote</code></p>
+<blockquote>По трассе движения Лунохода-1 измерения проводились через каждые 15–30 м пути, а общее количество циклов измерений составило 537 (Леонович и др., 1978).</blockquote>
+<p>Базилевский А. Т., Маленков М. И., Волов В. А., Абдрахимов А. М., Козлова Н. А., Зубарев А. Э., Надеждина И. Е. (2021). Оценка прочности лунного грунта по глубине колеи колес луноходов. Астрономический вестник 55(4), 291-315. · Section comparing with PrOP, after Fig. 11</p>
+<p>Underlying sources: <a href="https://sciencejournals.ru/view-article/?j=astvest&amp;y=2021&amp;v=55&amp;n=4&amp;a=AstVest2104001Bazilevskii">l17-basilevsky-2021-track-strength</a></p>
+<details><summary>Byte identity</summary><code>61afd0ddb08122677f5779c55988c3892e8181d7151bacbf11c85ec1738e2a49</code></details></div>
+<div id="l17-primary-records-missing-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json">data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json</a><br>json-pointer: <code>/excerpts/8/quote</code></p>
+<blockquote>Although this instrument made measurements at almost every traverse station, measurements of sufﬁcient duration to provide good statistics of the data were made at only four stations. The following chemical compositions were measured at four stations (recalculated in mass % of oxides): SiO2–36.4 to 51.4%, FeO–10.3 to 16.7%, CaO–8.4 to 12.6%, Al2O3–11.3 to 18.9%, TiO2-o6.7%, K2O- o1.2–2.4%.</blockquote>
+<p>Basilevsky, A. T., Abdrakhimov, A. M., Head, J. W., Pieters, C. M., Wu, Y., Xiao, L. (2015). Geologic characteristics of the Luna 17/Lunokhod 1 and Chang&#x27;E-3/Yutu landing sites, Northwest Mare Imbrium of the Moon. Planetary and Space Science 117, 385-400. · Section 2.3</p>
+<p>Underlying sources: <a href="https://doi.org/10.1016/j.pss.2015.08.006">l17-basilevsky-2015-geology</a></p>
+<details><summary>Byte identity</summary><code>d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9</code></details></div>
+</div></section>
+<section id="l17-registration-unknown"><h2>Registration between products is unspecified</h2><p>The LROC coordinate table uses the mean Earth/polar axis (ME) system and quotes ±15 m orbital position uncertainty, while Murphy et al. quote one-sigma ranging solution errors of (0.026, 0.030, 0.025) meters in east, north and vertical. The excerpts do not provide a registration transform or residuals linking the orbital products, traverse map and laser-ranging solution.</p>
+<p>Independent human review is pending.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="l17-registration-unknown-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The uncertainty of alignment between the products is not stated in the excerpts.</p>
+<h3>Limitations</h3><ul><li>Orbital position uncertainty and laser-ranging solution errors are not estimates of map-to-ranging alignment.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="l17-registration-unknown-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-lroc-2016-coordinates.json">data/sites/luna-17/evidence/l17-lroc-2016-coordinates.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>The following table lists latitude and longitude coordinates in the mean Earth/polar axis (ME) coordinate system</blockquote>
+<p>LROC Science Operations Team (2016). LROC Coordinates of Robotic Spacecraft (Coordinates of Lunar Anthropogenic Targets), 28 July 2016. Arizona State University. · Introductory text</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf">l17-lroc-2016-coordinates</a></p>
+<details><summary>Byte identity</summary><code>4f2e8bebea1a24a1c44af389c83e37e9b4701b83e3218e9b95e68ff292e524a6</code></details></div>
+<div id="l17-registration-unknown-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-lroc-2016-coordinates.json">data/sites/luna-17/evidence/l17-lroc-2016-coordinates.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>The LRO spacecraft position was provided by the latest cross-over corrected spacecraft positioning kernels provided by the LRO LOLA team, with an orbital position uncertainty of ±15 m.</blockquote>
+<p>LROC Science Operations Team (2016). LROC Coordinates of Robotic Spacecraft (Coordinates of Lunar Anthropogenic Targets), 28 July 2016. Arizona State University. · Introductory text</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf">l17-lroc-2016-coordinates</a></p>
+<details><summary>Byte identity</summary><code>4f2e8bebea1a24a1c44af389c83e37e9b4701b83e3218e9b95e68ff292e524a6</code></details></div>
+<div id="l17-registration-unknown-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-murphy-2011-reflector.json">data/sites/luna-17/evidence/l17-murphy-2011-reflector.json</a><br>json-pointer: <code>/excerpts/4/quote</code></p>
+<blockquote>Using all 13 observations in Table 2, we find a position solution with one-sigma errors in the east, north and vertical directions of (0.026, 0.030, 0.025) meters, respectively.</blockquote>
+<p>Murphy, T. W., Jr., Adelberger, E. G., Battat, J. B. R., Hoyle, C. D., Johnson, N. H., McMillan, R. J., Michelsen, E. L., Stubbs, C. W., Swanson, H. E. (2011). Laser ranging to the lost Lunokhod 1 reflector. Icarus 211, 1103-1108 (text retrieved: arXiv:1009.5720v2). · Section 3</p>
+<p>Underlying sources: <a href="https://arxiv.org/pdf/1009.5720">l17-murphy-2011-reflector</a></p>
+<details><summary>Byte identity</summary><code>ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f</code></details></div>
+<div id="l17-registration-unknown-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json">data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>We used high resolution Digital Elevation Model (DEM) and orthoimage from photogrammetric processing of Lunar Reconnaissance Orbiter Camera (LROC) Narrow Angle Camera (NAC) stereo images [2] with a spatial resolution of 0.5 m/pixel (M150749234, M150756018).</blockquote>
+<p>Gusakova, E., Karachevtseva, I., Shingareva, K., Oberst, J., Peters, O., Wählisch, M., Robinson, M. S. (2012). Mapping and GIS-analyses of the Lunokhod-1 landing site. 43rd LPSC, abstract 1750. · Sources</p>
+<p>Underlying sources: <a href="https://www.lpi.usra.edu/meetings/lpsc2012/pdf/1750.pdf">l17-gusakova-2012-traverse</a></p>
+<details><summary>Byte identity</summary><code>71f53051c36700362700be946fb1535445c313a1039f3678db49066deec8fbf2</code></details></div>
+<div id="l17-registration-unknown-evidence-5"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json">data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>Unfortunately, a lot of supplementary information about the missions, the rovers and their instrumentation is lost, which includes timing information and exterior orientation parameters.</blockquote>
+<p>Kozlova, N. A., Zubarev, A. E., Karachevtseva, I. P., Nadezhdina, I. E., Kokhanov, A. A., Patraty, V. D., Mitrokhina, L. A., Oberst, J. (2014). Some aspects of modern photogrammetric image processing of Soviet Lunokhod panoramas and their implementation for new studies of lunar surface. ISPRS Archives XL-4, 121-126. · Abstract</p>
+<p>Underlying sources: <a href="https://isprs-archives.copernicus.org/articles/XL-4/121/2014/isprsarchives-XL-4-121-2014.pdf">l17-kozlova-2014-panoramas</a></p>
+<details><summary>Byte identity</summary><code>9263e4267eb8b8361dd197fd3c04eb6a4fa9d1b51df9a89994cd435d3c95a5ed</code></details></div>
+</div></section>
+<section id="l17-track-gaps"><h2>Unresolved wheel-track segments</h2><p>Gusakova et al. identified about 99% of the wheel tracks in their orthoimage. A DLR-hosted conference paper by Karachevtseva et al. likewise reports about 99% of the traverse identified and says about 1% (150 m) could not be identified because those parts were in shadow in the image used; it adds that in other places the rover perhaps left no footprints. The excerpts do not say where the unidentified segments lie.</p>
+<p>Independent human review is pending.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="l17-track-gaps-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Coverage figures are approximate; the stated 1% and 150 m do not match exactly (150 m is about 1.6% of 9.5 km), and gap locations are not given.</p>
+<h3>Limitations</h3><ul><li>High reported visibility does not establish an uninterrupted mapped traverse.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="l17-track-gaps-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json">data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>We identified about 99% of the Lunokhod’s wheel tracks in the orthoimage, which we determined to be 9.5 km long.</blockquote>
+<p>Gusakova, E., Karachevtseva, I., Shingareva, K., Oberst, J., Peters, O., Wählisch, M., Robinson, M. S. (2012). Mapping and GIS-analyses of the Lunokhod-1 landing site. 43rd LPSC, abstract 1750. · GIS-analyses</p>
+<p>Underlying sources: <a href="https://www.lpi.usra.edu/meetings/lpsc2012/pdf/1750.pdf">l17-gusakova-2012-traverse</a></p>
+<details><summary>Byte identity</summary><code>71f53051c36700362700be946fb1535445c313a1039f3678db49066deec8fbf2</code></details></div>
+<div id="l17-track-gaps-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json">data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>We identified about 99% of the Lunokhod’s traverse, which is approx. 9.5 km long, as measured in the GIS.</blockquote>
+<p>Karachevtseva, I. P., Peters, O., Oberst, J. et al. Analyses of the Lunokhod-1 Landing Site and Rover Traverse using LROC images, high resolution DEMs, and Geographical Information Systems (GIS). DLR elib 72994 (author conference paper). · Lunokhod-1 area mapping and geoanalyses</p>
+<p>Underlying sources: <a href="https://elib.dlr.de/72994/1/Paper_Lunokhod-1_(MIIGAiK)_LastEdition.doc">l17-karachevtseva-dlr-traverse</a></p>
+<details><summary>Byte identity</summary><code>2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95</code></details></div>
+<div id="l17-track-gaps-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json">data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>About 1% segments of the traverse (150 m) could not be identified as these parts of the traverse was in shadow in the image we used. In other places, the rover perhaps did not leave footprints due to properties of the soil [1].</blockquote>
+<p>Karachevtseva, I. P., Peters, O., Oberst, J. et al. Analyses of the Lunokhod-1 Landing Site and Rover Traverse using LROC images, high resolution DEMs, and Geographical Information Systems (GIS). DLR elib 72994 (author conference paper). · Lunokhod-1 area mapping and geoanalyses</p>
+<p>Underlying sources: <a href="https://elib.dlr.de/72994/1/Paper_Lunokhod-1_(MIIGAiK)_LastEdition.doc">l17-karachevtseva-dlr-traverse</a></p>
+<details><summary>Byte identity</summary><code>2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

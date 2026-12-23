@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
   "entity": {
     "id": "apollo11-surface-gauges",
     "name": "Modeled surface gauges",
@@ -96,7 +96,7 @@
           "path": "docs/assumptions.html",
           "kind": "text",
           "locator": "",
-          "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c",
+          "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
           "excerpt": "The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.",
           "source_ids": [
             "argon"
@@ -117,6 +117,12 @@
         "a11-noaa-upstream-context",
         "a11-temperature-accuracy-unknown"
       ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Human review status was not recorded.",
       "entity_name": "Modeled surface gauges",
       "aliases": [
         "surface gauges",
@@ -129,6 +135,8 @@
         "Diviner",
         "LADEE"
       ],
+      "reviewed_against": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "document_scope": "Curated Apollo 11 access layer over existing repository evidence. Claims identify source passages. Each claim records its human review status separately. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure"
     },
     {
@@ -224,6 +232,12 @@
         "a11-argon-not-ambient-pressure",
         "a11-b002-physical-accuracy-unknown"
       ],
+      "review_status": {
+        "state": "not-recorded",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Human review status was not recorded.",
       "entity_name": "Modeled surface gauges",
       "aliases": [
         "surface gauges",
@@ -236,8 +250,10 @@
         "Diviner",
         "LADEE"
       ],
+      "reviewed_against": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "document_scope": "Curated Apollo 11 access layer over existing repository evidence. Claims identify source passages. Each claim records its human review status separately. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown"
     }
   ],
-  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
 }

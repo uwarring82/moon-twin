@@ -2,14 +2,16 @@
 
 Upstream and archived spacecraft measurements, their coverage and quality policies, and their separation from lunar-surface inference.
 
-This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## ARTEMIS replay has a bounded observation interval
 
 Claim ID: a11-artemis-replay-coverage
+
+Human review status was not recorded.
 
 The bundled ARTEMIS P1 replay supplies spacecraft field and position context only from 06:58:00 UTC inclusive to 07:00:00 UTC exclusive on 14 March 2025. It is not a lunar surface measurement and is not extrapolated to other epochs.
 
@@ -45,6 +47,8 @@ Related claim IDs: a11-feeds-not-surface-calibration, a11-b002-physical-accuracy
 
 Claim ID: a11-feeds-not-surface-calibration
 
+Human review status was not recorded.
+
 The available observation feeds provide spacecraft context. Existing temperature, argon and footprint simulations remain illustrative models; their outputs do not become measurements or calibrated lunar-surface estimates when a feed is available.
 
 Evidence: project-status; assessment: implementation-documented.
@@ -78,6 +82,8 @@ Related claim IDs: a11-noaa-upstream-context, a11-artemis-replay-coverage, a11-a
 
 Claim ID: a11-noaa-quality-and-age
 
+Human review status was not recorded.
+
 NOAA active selects the provider's operational spacecraft and is not a quality flag. Nonzero flags are excluded from usable selections; zero flags are provisional, missing flags remain unassessed, and old observations remain stale even after a new retrieval.
 
 Evidence: project-status; assessment: implementation-documented.
@@ -102,7 +108,7 @@ Uncertainty: unknown; Absent per-sample uncertainty remains unknown; operational
   Excerpt: Retain all provider flags. Nonzero flags are conservatively flagged and excluded from usable selections; zero flags are provisional, not validated science quality. Missing flags remain unassessed. Null measurements remain null.
   Source noaa-swpc-rtsw: [Real-Time Solar Wind replacement operational JSON products](https://www.spaceweather.gov/products/solar-wind)
 - documents-implementation: [docs/assumptions.html](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html); text: (whole text).
-  SHA-256: 2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c
+  SHA-256: 1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7
   Excerpt: Current observation age expires after 900 s, independently of retrieval time.
 - qualifies: [data/environment/streams.json](https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/data/environment/streams.json); json-pointer: /now/uncertainty_reason.
   SHA-256: da51e01db2bdbb27d979613b517d41b38a01a0a35642c0ba5273d8661dbe95ea
@@ -114,6 +120,8 @@ Related claim IDs: a11-noaa-upstream-context, a11-feeds-not-surface-calibration
 ## NOAA supplies upstream spacecraft context
 
 Claim ID: a11-noaa-upstream-context
+
+Human review status was not recorded.
 
 In Now mode, NOAA solar-wind products describe upstream spacecraft observations near Earth–Sun L1. They are not propagated to the Moon and do not measure conditions at Eagle.
 

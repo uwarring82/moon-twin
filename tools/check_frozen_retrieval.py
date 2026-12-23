@@ -32,6 +32,7 @@ class FrozenReplayTests(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-qm", "Fictional preregistration")
         self.freeze = self.git("rev-parse", "HEAD").decode().strip()
+        self.write("tools/frozen/query_knowledge_v1.py", records["tools/query_knowledge.py"])
         self.write("evals/retrieval-v1/results.json", json.dumps({"freeze_commit": self.freeze}).encode())
         self.git("add", ".")
         self.git("commit", "-qm", "Fictional reviewed result")
@@ -52,8 +53,15 @@ class FrozenReplayTests(unittest.TestCase):
         self.write("knowledge/search-index.json", b"different maintained corpus")
         self.assertEqual(self.load()["knowledge/search-index.json"], b'{"fictional": true}\n')
 
+    def test_only_the_preregistered_query_implementation_is_replayed(self):
+        self.write("tools/query_knowledge.py", b"different live tool")
+        self.assertEqual(self.load()["tools/query_knowledge.py"], b"# Fictional algorithm\n")
+        (self.root / "tools/frozen/query_knowledge_v1.py").unlink()
+        with self.assertRaisesRegex(ValueError, "Current frozen input changed"):
+            self.load()
+
     def test_changed_gold_or_algorithm_is_rejected(self):
-        for path in ("evals/retrieval-v1/heldout.json", "tools/query_knowledge.py"):
+        for path in ("evals/retrieval-v1/heldout.json", "tools/frozen/query_knowledge_v1.py"):
             original = (self.root / path).read_bytes()
             self.write(path, original + b"changed")
             with self.assertRaisesRegex(ValueError, "Current frozen input changed"):

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chang&#x27;e 4 lander · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="change4-lander.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Chang&#x27;e 4 lander</h1><p>Landing position and descent.</p><p>Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="change4-lander.json">Structured records</a> · <a href="change4-lander.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#ce4-descent-hover">Hover and southwest descent maneuver</a> <a href="#ce4-lander-coordinates">Published lander coordinates differ</a> <a href="#ce4-touchdown-setting">Touchdown near a degraded crater rim</a></nav>
+<section id="ce4-descent-hover"><h2>Hover and southwest descent maneuver</h2><p>Liu et al. reconstruct a hover for ~13 s at 99 m above the lunar surface, followed by movement of 12 m to the southwest across a crater with a diameter of 25 m. The altitude decreased to 30 m and the velocity changed to ~1.5 m/s.</p>
+<p>Independent human review is pending.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ce4-descent-hover-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The hover duration and velocity are quoted as approximate, and the excerpt gives no maneuver-specific error bounds.</p>
+<h3>Limitations</h3><ul><li>The excerpt describes only part of the descent trajectory.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ce4-descent-hover-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json">data/sites/change-4/evidence/ce4-liu-2019-landing-position.json</a><br>json-pointer: <code>/excerpts/4/quote</code></p>
+<blockquote>At an altitude of 99 m above the lunar surface (B in Fig. 1), CE-4 hovered for ~13 s. Then, the trajectory moved 12 m to the southwest and crossed the crater with a diameter of 25 m. The altitude above the lunar surface decreased to 30 m, and the velocity changed to ~1.5 m/s.</blockquote>
+<p>Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229. · Results, descent trajectory</p>
+<p>Underlying sources: <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML">ce4-liu-2019-landing-position</a></p>
+<details><summary>Byte identity</summary><code>31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4</code></details></div>
+</div></section>
+<section id="ce4-lander-coordinates"><h2>Published lander coordinates differ</h2><p>Liu et al. report 177.5991°E, 45.4446°S with an elevation of −5935 m. Robinson’s 2019 LROC product gives 45.4561°S, 177.5885°E, and the 2020 LROC refinement gives 45.4562°S, 177.5885 °E with an uncertainty of 13 meters (95% confidence interval).</p>
+<p>Independent human review is pending.</p>
+<p><strong>historical-reconstruction</strong> · source-linked</p>
+<div id="ce4-lander-coordinates-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Liu et al. report horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ), respectively, whereas the refined LROC product quotes a confidence interval.</p>
+<h3>Limitations</h3><ul><li>The quoted uncertainties do not establish how to register the coordinate solutions to one another.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ce4-lander-coordinates-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json">data/sites/change-4/evidence/ce4-liu-2019-landing-position.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>We confirmed that the precise location of the landing site is 177.5991°E, 45.4446°S with an elevation of −5935 m.</blockquote>
+<p>Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229. · Abstract</p>
+<p>Underlying sources: <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML">ce4-liu-2019-landing-position</a></p>
+<details><summary>Byte identity</summary><code>31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4</code></details></div>
+<div id="ce4-lander-coordinates-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-first-look.json">data/sites/change-4/evidence/ce4-robinson-2019-lroc-first-look.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>Arrow shows location of Chang&#x27;e 4 lander with coordinates -5927 elevation, 45.4561°S latitude, 177.5885°E longitude.</blockquote>
+<p>Robinson M. (30 April 2019). LROC post 1100, Chang&#x27;e 4 landing site topographic model. NASA/GSFC/Arizona State University. · Image caption with arrow</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1100">ce4-robinson-2019-lroc-first-look</a></p>
+<details><summary>Byte identity</summary><code>3d4770fb4f751e627443405c586c60e912391c60c876c3c301f9c301e644ed5c</code></details></div>
+<div id="ce4-lander-coordinates-evidence-3"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json">data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>With more observations in hand, the LROC team refined the lander coordinates to be 45.4562°S, 177.5885 °E, with an uncertainty of 13 meters (95% confidence interval).</blockquote>
+<p>Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University. · Body text, traverse paragraph</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1168">ce4-lroc-2020-rover-tracks</a></p>
+<details><summary>Byte identity</summary><code>c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02</code></details></div>
+<div id="ce4-lander-coordinates-evidence-4"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json">data/sites/change-4/evidence/ce4-liu-2019-landing-position.json</a><br>json-pointer: <code>/excerpts/2/quote</code></p>
+<blockquote>The horizontal and the vertical RMS errors of the landing site are 0.7 m (1δ) and 1.0 m (1δ) respectively (see the Methods section for details).</blockquote>
+<p>Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229. · Discussion</p>
+<p>Underlying sources: <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML">ce4-liu-2019-landing-position</a></p>
+<details><summary>Byte identity</summary><code>31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4</code></details></div>
+</div></section>
+<section id="ce4-touchdown-setting"><h2>Touchdown near a degraded crater rim</h2><p>Liu et al. interpret the LCAM and PCAM images as showing touchdown on a gentle slope of a degraded crater, 8.35 m from the rim of a 25 m crater to the north. The lander was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.</p>
+<p>Independent human review is pending.</p>
+<p><strong>observation</strong> · source-linked</p>
+<div id="ce4-touchdown-setting-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. The excerpt gives no uncertainty for the rim distance or crater dimensions.</p>
+<h3>Limitations</h3><ul><li>The described setting is local to the lander.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ce4-touchdown-setting-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-liu-2019-landing-position.json">data/sites/change-4/evidence/ce4-liu-2019-landing-position.json</a><br>json-pointer: <code>/excerpts/5/quote</code></p>
+<blockquote>The images of the LCAM and Yutu-2 panoramic camera (PCAM) (Fig. 5) show that CE-4 landed on a gentle slope of a degraded crater, only 8.35 m from the rim of a 25 m crater to the north and was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.</blockquote>
+<p>Liu J, Ren X, Yan W, Li C, Zhang H, Jia Y, et al. (2019). Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lunar farside. Nature Communications 10, 4229. · Results, Fig. 5 discussion</p>
+<p>Underlying sources: <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6760200/fullTextXML">ce4-liu-2019-landing-position</a></p>
+<details><summary>Byte identity</summary><code>31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>
