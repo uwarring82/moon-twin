@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "dc383e6fe53cd8fd4881038d77ff87e925c9450cf440e95793182b5dc5697d47"
+      "sha256": "8e64bbd65c7c4e294779f4ab040813679779e97600f3efc002f0c75ddeaebe50"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -696,6 +696,79 @@
           ]
         },
         {
+          "title": "Chang’e 4 · why the far-side view omits Earth",
+          "paragraphs": [
+            "The local viewer skips the Earth globe and its textures only at Chang’e 4. The sky still uses the registered position of 45.4561° S, 177.5885° E from LROC. For this check we allow the sub-Earth point to range over ±8.5° longitude and ±7.5° latitude, with Earth at least 350,000 km from the lunar centre. These are conservative choices around the approximate optical librations and NASA’s perigee distance.",
+            "Across that range the largest dot product of the site normal and the Moon-to-Earth direction occurs at 7.5° S, 8.5° E. Its arcsine puts Earth’s centre at least 36.14° below the local horizontal. Surface parallax lowers it further. The sky mask drops by less than 4.36° at the 5,000 m flight ceiling on the 1,737.4 km sphere. Travel across the 5 km square tilts the mask by less than 0.12°. Even allowing 1.06° for Earth’s angular radius including the illustrative atmosphere (1.015 times the equatorial radius), the upper limb stays more than 30.6° below the mask.",
+            "The geometric check derives the margin from the site coordinates, terrain and renderer settings. It also checks the modelled sub-Earth point and distance at 00:00 UTC each day in 1900–2100. Those samples do not certify continuous ephemeris extrema or the actual terrain horizon. The browser check verifies the texture requests separately."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/site-scene.js",
+              "label": "local viewer",
+              "path": "explorer/site-scene.js"
+            },
+            {
+              "href": "../data/sites/change-4/site.json",
+              "label": "registered position",
+              "path": "data/sites/change-4/site.json"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/1100",
+              "label": "LROC"
+            },
+            {
+              "href": "https://ntrs.nasa.gov/api/citations/19650014096/downloads/19650014096.pdf#page=82",
+              "label": "approximate optical librations"
+            },
+            {
+              "href": "https://science.nasa.gov/moon/daily-moon-guide/",
+              "label": "NASA’s perigee distance"
+            },
+            {
+              "href": "../explorer/sky.js",
+              "label": "sky mask",
+              "path": "explorer/sky.js"
+            },
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "5 km square",
+              "path": "data/terrain/grids.json"
+            },
+            {
+              "href": "../tools/check_site_frames.mjs",
+              "label": "geometric check",
+              "path": "tools/check_site_frames.mjs"
+            },
+            {
+              "href": "../explorer/globe-sky.mjs",
+              "label": "modelled sub-Earth point and distance",
+              "path": "explorer/globe-sky.mjs"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "browser check",
+              "path": "tools/smoke_browser.mjs"
+            }
+          ],
+          "id": "terrain:3b0b9641b795",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-first-look",
+            "url-937882910cc76a4d252c",
+            "url-95247fa2dc0f23228e1c"
+          ],
+          "repository_links": [
+            "explorer/site-scene.js",
+            "data/sites/change-4/site.json",
+            "explorer/sky.js",
+            "data/terrain/grids.json",
+            "tools/check_site_frames.mjs",
+            "explorer/globe-sky.mjs",
+            "tools/smoke_browser.mjs"
+          ]
+        },
+        {
           "title": "Lander and rover illustrations in the mission archive",
           "paragraphs": [
             "The inspection views depict each unloaded lander with ramps extended and each rover in a separate display. The camera fits each vehicle individually in dimensionless units. The 32° vertical field of view, relative geometry, solar panel angles, gold and metal finishes and studio lighting are display choices. Reference photographs constrain the silhouette and major components. The illustrations have no registered position, observation time, common scale or calibrated reflectance. The cyan marker remains a lander annotation at any selected UTC. Terrain, lighting calculations and rover trajectories are independent of this archive.",
@@ -1063,6 +1136,53 @@
           "path": "tools/check_site_frames.mjs"
         },
         {
+          "href": "../explorer/site-scene.js",
+          "label": "local viewer",
+          "path": "explorer/site-scene.js"
+        },
+        {
+          "href": "../data/sites/change-4/site.json",
+          "label": "registered position",
+          "path": "data/sites/change-4/site.json"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/1100",
+          "label": "LROC"
+        },
+        {
+          "href": "https://ntrs.nasa.gov/api/citations/19650014096/downloads/19650014096.pdf#page=82",
+          "label": "approximate optical librations"
+        },
+        {
+          "href": "https://science.nasa.gov/moon/daily-moon-guide/",
+          "label": "NASA’s perigee distance"
+        },
+        {
+          "href": "../explorer/sky.js",
+          "label": "sky mask",
+          "path": "explorer/sky.js"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "5 km square",
+          "path": "data/terrain/grids.json"
+        },
+        {
+          "href": "../tools/check_site_frames.mjs",
+          "label": "geometric check",
+          "path": "tools/check_site_frames.mjs"
+        },
+        {
+          "href": "../explorer/globe-sky.mjs",
+          "label": "modelled sub-Earth point and distance",
+          "path": "explorer/globe-sky.mjs"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "browser check",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
           "href": "mission-artifacts.html",
           "label": "inspection views",
           "path": "docs/mission-artifacts.html"
@@ -1231,6 +1351,8 @@
         "url-7e67d9e05ae727fa5dd3",
         "url-9184dfd3c9cfb80280ed",
         "url-91fb425a62c48969a319",
+        "url-937882910cc76a4d252c",
+        "url-95247fa2dc0f23228e1c",
         "url-a286694d273964872134"
       ]
     },
