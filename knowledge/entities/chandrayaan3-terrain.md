@@ -4,7 +4,7 @@ Site geology and pre-landing terrain.
 
 Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:0d7de915a99474ede3cdabcb1d6b7d3f115dc53eec2f097c7e802f19896abf92
+Knowledge snapshot: sha256:e0b1878287fa74885f43b47a91039283e4683dbfcf799e5ce1e73cc6103d424d
 Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Terrain slopes near the lander

@@ -3,9 +3,11 @@ import {loadTerrain,terrainObstruction} from './terrain.js';
 import {makeSky} from './sky.js';
 import {makeDisplayComparison,displayComparisonSupported} from './display-comparison.js';
 
+export const siteFlightCeilingM=5000;
+
 export async function makeSiteScene(canvas,id,site,settings) {
-  // Chang'e 4 lies on the lunar far side. The Earth globe stays below
-  // the horizon, even at the highest viewpoint in this local flyover.
+  // The full globe stays below the sky mask even at the flight ceiling.
+  // See docs/assumptions.html#change4-earth and tools/check_site_frames.mjs.
   const [terrain,drawSky]=await Promise.all([
     loadTerrain(id),makeSky(new T.TextureLoader(),{includeEarth:id!=='change-4'})
   ]);
@@ -128,7 +130,7 @@ export async function makeSiteScene(canvas,id,site,settings) {
       const right=Number(held.has('KeyD'))-Number(held.has('KeyA'));
       camera.position.x+=(-Math.sin(heading)*forward+Math.cos(heading)*right)*speed;
       camera.position.z+=(-Math.cos(heading)*forward-Math.sin(heading)*right)*speed;
-      if(mode==='fly') height=clamp(height+(Number(held.has('KeyE'))-Number(held.has('KeyQ')))*speed,2,5000);
+      if(mode==='fly') height=clamp(height+(Number(held.has('KeyE'))-Number(held.has('KeyQ')))*speed,2,siteFlightCeilingM);
       position();
     }
     if(!dirty || !sky) return;

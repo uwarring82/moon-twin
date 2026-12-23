@@ -4,6 +4,8 @@ import {loadStars} from './stars.js';
 const asset = name => new URL('./assets/'+name,import.meta.url).href;
 const vec = a => new T.Vector3(...a);
 const globe = new T.SphereGeometry(1,64,40);
+export const skyLunarRadiusM=1737400, earthAtmosphereScale=1.015;
+export const horizonSine=eyeHeight=>-Math.sqrt(2*Math.max(0,eyeHeight)/skyLunarRadiusM);
 
 function starField(stars) {
   const positions=[], colors=[];
@@ -126,7 +128,7 @@ export async function makeSky(loader,{includeEarth=true}={}) {
     earth.scale.y*=6356.752/6378.137;
     earth.material.uniforms.light.value.fromArray(e.light);
     atmosphere.position.copy(earth.position); atmosphere.quaternion.copy(earth.quaternion);
-    atmosphere.scale.copy(earth.scale).multiplyScalar(1.015);
+    atmosphere.scale.copy(earth.scale).multiplyScalar(earthAtmosphereScale);
     atmosphere.visible=sky.solarFraction<1;
     atmosphere.material.uniforms.strength.value=(1-sky.solarFraction)**2;
     const axis=vec(e.direction), tangent=atmosphere.material.uniforms.sunward.value;
@@ -147,10 +149,9 @@ export async function makeSky(loader,{includeEarth=true}={}) {
       camera.fov=viewCamera.fov; camera.aspect=viewCamera.aspect; camera.zoom=viewCamera.zoom;
       camera.updateProjectionMatrix();
     }
-    const r=1737400;
     const up=mask.material.uniforms.up.value;
-    up.set(viewCamera.position.x,r+viewCamera.position.y,viewCamera.position.z).normalize();
-    mask.material.uniforms.horizon.value=-Math.sqrt(2*Math.max(0,eyeHeight)/r);
+    up.set(viewCamera.position.x,skyLunarRadiusM+viewCamera.position.y,viewCamera.position.z).normalize();
+    mask.material.uniforms.horizon.value=horizonSine(eyeHeight);
     renderer.render(scene,camera);
   };
 }
