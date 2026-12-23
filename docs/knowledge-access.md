@@ -154,6 +154,14 @@ null while `human-review-pending`. The legacy Apollo 11 claims use
 to pending until the revised text and support have been checked. Regenerate
 the guide, knowledge resources and FAIR metadata after any decision.
 
+Review the [editorial comparisons](layers.json) separately. Each pair uses the
+same review fields as a claim. Its two `find` entries locate supporting text.
+Check the question, interpretation and sources on both sides before signing
+the pair. The queue, comparison guide and manifest are generated from these
+fields. A review of one record leaves the other statuses unchanged. Regenerate
+with `python3 -B tools/build_mission_guide.py` and `python3 -B tools/build_knowledge.py`.
+The pair themes are independent of companion project layers.
+
 The document field `reviewed_against` identifies the default source revision.
 An individual evidence record can specify `source_commit` to pin a newer
 excerpt. Input hashes identify the actual bytes. Keep these revisions stable

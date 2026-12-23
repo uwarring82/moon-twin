@@ -4,7 +4,11 @@ import {makeSky} from './sky.js';
 import {makeDisplayComparison,displayComparisonSupported} from './display-comparison.js';
 
 export async function makeSiteScene(canvas,id,site,settings) {
-  const [terrain,drawSky]=await Promise.all([loadTerrain(id),makeSky(new T.TextureLoader())]);
+  // Chang'e 4 lies on the lunar far side. The Earth globe stays below
+  // the horizon, even at the highest viewpoint in this local flyover.
+  const [terrain,drawSky]=await Promise.all([
+    loadTerrain(id),makeSky(new T.TextureLoader(),{includeEarth:id!=='change-4'})
+  ]);
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.autoClear=false;

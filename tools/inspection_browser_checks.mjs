@@ -170,6 +170,7 @@ export async function checkArtifactInspection({run,visit,until,metrics,command,
   await visit(path+'&artifact=not-an-artifact');
   await ready();
   assert.equal(await run("document.querySelector('#space').dataset.inspectedArtifact"),'');
+  assert(await run("document.querySelector('#artifact-notice').checkVisibility() && !new URL(location.href).searchParams.has('artifact')"));
   await retainScene('inspection-unknown-link-surface');
 
   await visit(path+'&artifact=hasselblad');

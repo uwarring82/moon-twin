@@ -1,6 +1,5 @@
 import {selectSite,siteViews,sitePosition,siteLimits} from './site-selection.mjs';
 import {loadSite} from './site-data.mjs';
-import {initialObservation,skyAt} from './ephemeris.mjs';
 import {earthURL} from './links.mjs';
 
 const id=selectSite(location.search), settings=siteViews[id];
@@ -48,11 +47,30 @@ $('main').innerHTML=`
   </section>`;
 $('#site-title').textContent=$('.product').textContent;
 // The reading route also survives a failed gallery or graphics import.
-import('./mission-archive.js').then(({mountArchive})=>mountArchive(id)).catch(()=>{
+const direct=new URLSearchParams(location.search).has('artifact');
+const archive=import('./mission-archive.js').then(({mountArchive})=>mountArchive(id)).catch(error=>{
+  console.warn('Mission archive unavailable',error);
   $('.archive-guide').textContent='Open mission photographs and records →';
+  if(direct) {
+    $('#artifact-notice span').textContent='The archive could not load. The field guide is available below.';
+    $('#artifact-notice').hidden=false;
+  }
 });
 try {
-  const site=await loadSite(id);
+  // An incoming exhibit link may be a quick comparison on a metered connection.
+  // Resolve the dialog before requesting ephemerides, WebGL, terrain or sky.
+  if(direct) {
+    $('#status').textContent='Opening the mission archive…';
+    const dialog=await archive;
+    if(dialog?.open) {
+      document.body.dataset.sceneState='deferred';
+      await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));
+      $('#browse-artifacts').focus({preventScroll:true});
+    }
+    $('#status').textContent='Loading terrain…';
+  }
+  document.body.dataset.sceneState='loading';
+  const [site,{initialObservation,skyAt}]=await Promise.all([loadSite(id),import('./ephemeris.mjs')]);
   document.title=site.title+' · Moon Twin';
   $('#site-title').textContent=site.title;
   $('#site-limits').textContent=siteLimits(id,site);

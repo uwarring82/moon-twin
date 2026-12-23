@@ -142,7 +142,14 @@ def archive(base):
 NAVIGATION = """
 const archives=new Map();
 function openGallery(site,key,model=false) {
-  if(!Object.hasOwn(catalogs,site)) return;
+  const index=!Object.hasOwn(catalogs,site) ? -1 :
+    key===undefined ? 0 : catalogs[site].artifacts.findIndex(a=>a.id===key);
+  const notice=document.querySelector('#gallery-notice');
+  notice.hidden=index!==-1;
+  if(index===-1) {
+    notice.focus();
+    return;
+  }
   const previous=document.querySelector('#mission-archive');
   if(previous && previous!==archives.get(site)?.dialog) {
     previous.close();
@@ -158,7 +165,6 @@ function openGallery(site,key,model=false) {
   }
   const {dialog,show}=archives.get(site);
   if(!dialog.isConnected) document.body.append(dialog);
-  const index=Math.max(0,catalogs[site].artifacts.findIndex(a=>a.id===key));
   // The bytes are in the file. Decode the matching photo during inspection.
   if(model) dialog.querySelector('#record-original img').src=catalogs[site].artifacts[index].media.path;
   show(index,model);
@@ -253,6 +259,7 @@ def build(paired=False):
 <body><main id="overview">
 <header class="top"><div class="word">Moon Twin</div><small>Mission archive</small></header>
 <h1>Three robotic landings</h1>
+<p id="gallery-notice" hidden tabindex="-1" role="status">The requested artifact was not found. Choose a mission below.</p>
 <p class="lede">Turn a lander or rover in 3D, then switch to an image to see what the cameras and instruments recorded.</p>
 <noscript>Open this file in a browser with JavaScript to explore the vehicles. Source links are available under Credits.</noscript>
 <div class="catalog">{covers}</div>

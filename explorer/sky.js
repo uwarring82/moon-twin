@@ -45,11 +45,18 @@ function earthGlobe(land,clouds) {
   return new T.Mesh(globe,material);
 }
 
-export async function makeSky(loader) {
-  const [data,land,clouds,milkyWay]=await Promise.all([loadStars(),...['earth.webp','earth-cloud-reference.webp',
-    'milchstrasse.webp'].map(file=>loader.loadAsync(asset(file)))]);
-  land.colorSpace=milkyWay.colorSpace=T.SRGBColorSpace;
-  land.wrapS=clouds.wrapS=milkyWay.wrapS=T.RepeatWrapping;
+export async function makeSky(loader,{includeEarth=true}={}) {
+  const [data,milkyWay,land,clouds]=await Promise.all([
+    loadStars(),loader.loadAsync(asset('milchstrasse.webp')),
+    includeEarth && loader.loadAsync(asset('earth.webp')),
+    includeEarth && loader.loadAsync(asset('earth-cloud-reference.webp'))
+  ]);
+  milkyWay.colorSpace=T.SRGBColorSpace;
+  milkyWay.wrapS=T.RepeatWrapping;
+  if(includeEarth) {
+    land.colorSpace=T.SRGBColorSpace;
+    land.wrapS=clouds.wrapS=T.RepeatWrapping;
+  }
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(51,1,.1,1000);
   const equatorial=new T.Group(), stars=starField(data);
   // In the source image RA increases rightward from zero. Map that into equatorial XYZ.
@@ -64,8 +71,8 @@ export async function makeSky(loader) {
   galaxy.renderOrder=-2;
   equatorial.add(galaxy,stars); scene.add(equatorial);
   const sun=new T.Mesh(globe,new T.MeshBasicMaterial({color:0xfff9ea,toneMapped:false}));
-  const earth=earthGlobe(land,clouds);
-  const atmosphere=new T.Mesh(globe,new T.ShaderMaterial({
+  const earth=includeEarth && earthGlobe(land,clouds);
+  const atmosphere=includeEarth && new T.Mesh(globe,new T.ShaderMaterial({
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     uniforms:{strength:{value:0}, sunward:{value:new T.Vector3()}},
     vertexShader:`varying vec3 n,p;void main(){n=normalMatrix*normal;
@@ -75,7 +82,8 @@ export async function makeSky(loader) {
       float lit=.7+.3*dot(normalize(n),mat3(viewMatrix)*sunward);
       gl_FragColor=vec4(mix(vec3(.72,.12,.04),vec3(1.,.51,.13),lit*lit),rim*strength*lit);}`
   }));
-  scene.add(sun,earth,atmosphere);
+  scene.add(sun);
+  if(includeEarth) scene.add(earth,atmosphere);
   const planets=new Map();
   const point=new T.BufferGeometry();
   point.setAttribute('position',new T.Float32BufferAttribute([0,0,0],3));
@@ -92,6 +100,7 @@ export async function makeSky(loader) {
     equatorial.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(...sky.basis.map(vec)));
 
     for(const [name,body] of Object.entries(sky.bodies)) {
+      if(name==='Earth' && !includeEarth) continue;
       const distance=60+14*Math.log1p(body.distance/400000);
       const radius=distance*Math.sin(body.radius);
       if(name==='Earth' || name==='Sun') {
@@ -111,6 +120,7 @@ export async function makeSky(loader) {
         obj.material.size=1.6+intensity;
       }
     }
+    if(!includeEarth) return;
     const e=sky.bodies.Earth, x=vec(e.prime), y=vec(e.pole);
     earth.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,x.clone().cross(y)));
     earth.scale.y*=6356.752/6378.137;

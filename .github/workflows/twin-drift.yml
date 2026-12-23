@@ -1,0 +1,33 @@
+name: Check Earth Twin for changes
+on:
+  schedule:
+    - cron: '27 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compare shared files and the Point Nemo router without running upstream code
+        run: |
+          peer="$RUNNER_TEMP/earth-twin"
+          git init -q "$peer"
+          git -C "$peer" remote add origin https://github.com/uwarring82/earth-twin.git
+          pin=$(node -p "require('./docs/earth-routes.json').commit")
+          [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+          git -C "$peer" fetch -q --depth=1 origin main "$pin"
+          git -C "$peer" show FETCH_HEAD:data/links.json | cmp docs/links.json -
+          git -C "$peer" show FETCH_HEAD:data/twin-layers.json | cmp docs/layers.json -
+          for module in display-scale twin-layers; do
+            git -C "$peer" show FETCH_HEAD:src/$module.mjs | cmp "explorer/$module.mjs" -
+          done
+          # The page list, photos, parser and link builder precede the grid code.
+          for rev in FETCH_HEAD "$pin"; do
+            git -C "$peer" show "$rev":src/nemo-data.js | sed -n '/const pages=/,/function nearest(/p' > "$RUNNER_TEMP/$rev.routes"
+            test -s "$RUNNER_TEMP/$rev.routes"
+          done
+          diff -u "$RUNNER_TEMP/$pin.routes" "$RUNNER_TEMP/FETCH_HEAD.routes"

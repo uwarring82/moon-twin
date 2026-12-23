@@ -318,6 +318,20 @@ class KnowledgeTests(unittest.TestCase):
         for url in urls:
             self.assertIn(url, self.outputs["llms.txt"].decode())
 
+    def test_comparisons_have_independent_review_histories(self):
+        pair = json.loads((knowledge.ROOT / "docs/layers.json").read_text())["pairs"][0]
+        pair["review_status"] = dict(state="human-review-pending", reviewer=None, date=None)
+        entry = f'[`{pair["id"]}`]'
+        self.assertIn(entry, knowledge.review_queue([], [pair]).decode())
+        pair["review_status"]["state"] = "human-reviewed"
+        with self.assertRaises(ValueError):
+            knowledge.review_queue([], [pair])
+        pair["review_status"].update(reviewer="Test reviewer", date="2026-03-19")
+        self.assertNotIn(entry, knowledge.review_queue([], [pair]).decode())
+        pair["review_status"]["state"] = "reviewed"
+        with self.assertRaises(ValueError):
+            knowledge.review_queue([], [pair])
+
     def test_pending_claims_are_unambiguous_and_exhibits_come_first(self):
         queue = self.outputs[knowledge.QUEUE].decode()
         linked, other = queue.split("## Other claims")

@@ -16,7 +16,7 @@
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7"
+      "sha256": "dc383e6fe53cd8fd4881038d77ff87e925c9450cf440e95793182b5dc5697d47"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -3240,7 +3240,7 @@
           "paragraphs": [
             "Illustrative display choice, in relative brightness units, independent of landing site. Neither scale represents human vision; no observer, pupil or adaptation model is introduced. Off remains the original rendering path. On entry the existing automatic gain is frozen (and resumes on exit); cameraExposure is bypassed with fixed exposure E = 1. Both scales capture the same unclipped scene-linear RGB signal into a half-float linear render target. Reference white W = 1 relative brightness unit and dimensionless log strength k = 100 are fixed across the pair. For each channel x = max(0, E L) / W: Linear is min(1, x); Logarithmic is min(1, ln(1 + k x) / ln(1 + k)). Zero and negative inputs map to zero without an epsilon pedestal; x ≥ 1 clips to white in both scales. Display sRGB encoding follows the curve. The constants are chosen for a readable shadow/midtone comparison, not measured or calibrated to an instrument. The formula and shared JS/GLSL constants and known grey-ramp regression provide direct numerical verification.",
             "Scope: all rendered surface materials, including custom soil/shadow shaders, unlit markers, equipment, foil/panel environment reflections and the isolated inspector, pass through the same compositor. Environment maps remain linear lighting inputs. Transparent edges are unpremultiplied before mapping and composited over the separately rendered sky; the sky is not mapped. Viewpoint, UTC and physical lighting are not changed by the control. Archive images and instrument readings are untouched. Scene integration; matched desktop/phone views and default-restoration check. Open: no radiometric calibration or measured basis for W or k; per-channel highlight clipping can alter colour. Half-float precision, antialiased edge composition, mobile render-target support and shadow readability need browser review. These scales do not validate material albedo or shadow illumination.",
-            "The Earth and Moon comparisons reuse the same linear and logarithmic functions on one dimensionless input between 0 and 1 (slider in percent of reference white). The demonstration prints each output to three decimal places and assigns its rounded value times 255 to each CSS colour channel on a separate swatch. CSS code values are illustrative. No scene pixels are sampled, no luminance calibration is implied and the external human vision prototype is independent. See the mapping checks and interactive test."
+            "The Earth and Moon comparisons reuse the same linear and logarithmic functions on one dimensionless input between 0 and 1 (slider in percent of reference white). The demonstration prints the curve output y (relative light) to three decimals. The swatches follow the same output order as the scene. Apply the sRGB transfer function after the curve, then multiply by 255 and round to the nearest integer for each CSS channel. The encoded value is 12.92y for y ≤ 0.0031308 and 1.055y1/2.4 − 0.055 above that threshold. For input 0.05 the linear and logarithmic codes are 63 and 167, respectively. CSS code values are illustrative. No scene pixels are sampled, no luminance calibration is implied and the external human vision prototype is independent. See the mapping checks and interactive test."
           ],
           "parameters": [],
           "links": [
@@ -3285,6 +3285,15 @@
               "path": "explorer/twin-layers.mjs"
             },
             {
+              "href": "../explorer/display-comparison.js",
+              "label": "scene",
+              "path": "explorer/display-comparison.js"
+            },
+            {
+              "href": "https://www.w3.org/TR/css-color-4/#color-conversion-code",
+              "label": "sRGB transfer function"
+            },
+            {
               "href": "../tools/check_twin_layers.mjs",
               "label": "mapping checks",
               "path": "tools/check_twin_layers.mjs"
@@ -3296,7 +3305,9 @@
             }
           ],
           "id": "optics:c6c3324e330c",
-          "source_ids": [],
+          "source_ids": [
+            "url-4387146ea575156e4000"
+          ],
           "repository_links": [
             "explorer/display-scale.mjs",
             "tools/check_display_scale.mjs",
@@ -3306,6 +3317,7 @@
             "docs/layers.html",
             "explorer/display-scale.mjs",
             "explorer/twin-layers.mjs",
+            "explorer/display-comparison.js",
             "tools/check_twin_layers.mjs",
             "tools/smoke_browser.mjs"
           ]
@@ -4010,6 +4022,15 @@
           "path": "explorer/twin-layers.mjs"
         },
         {
+          "href": "../explorer/display-comparison.js",
+          "label": "scene",
+          "path": "explorer/display-comparison.js"
+        },
+        {
+          "href": "https://www.w3.org/TR/css-color-4/#color-conversion-code",
+          "label": "sRGB transfer function"
+        },
+        {
           "href": "../tools/check_twin_layers.mjs",
           "label": "mapping checks",
           "path": "tools/check_twin_layers.mjs"
@@ -4151,6 +4172,7 @@
         "url-32497bf6ec9c90a66c34",
         "url-33c4875aa74627ced84b",
         "url-3e697617dfd5aa18d69f",
+        "url-4387146ea575156e4000",
         "url-4790c0d651068c36b49f",
         "url-60c3e5fb9bc58bc5e0b3",
         "url-6c687e0921388ee80fc1",
