@@ -23,7 +23,9 @@ Choose a mission on the [welcome page](https://uwarring82.github.io/moon-twin/#l
 | [Chandrayaan-3](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3) | Walk or fly around Vikram’s mapped position on terrain surveyed before landing. |
 | [Luna 17](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17) | Fly over Mare Imbrium. The regional survey cannot resolve the rover or its tracks. |
 
-The three sites beyond Apollo 11 show surveyed terrain, a cyan lander marker and a sky calculated at the selected site and UTC. Their lander positions lack independent absolute registration. Detailed equipment, mission history and soil experiments remain specific to Apollo 11.
+The three sites beyond Apollo 11 show surveyed terrain, a cyan lander marker and a sky calculated at the selected site and UTC. Their lander positions lack independent absolute registration. Select the marker or a vehicle thumbnail to rotate and zoom the six lander and rover illustrations. **All mission records** opens 17 source-linked exhibits. The [illustrated field guide](docs/mission-artifacts.html) also works without JavaScript. The illustrations are independent of the observing clock and have no surveyed pose or common scale. Apollo 11 retains the reconstruction linked to historical states and the soil experiments.
+
+Try [Yutu-2’s radar layers](surface.html?site=change-4&artifact=radar), [Pragyan’s sulfur spectrum](surface.html?site=chandrayaan-3&artifact=libs) and [the Lunokhod 1 reflector](surface.html?site=luna-17&artifact=reflector). Use `&artifact=rover&view=model` on any of these three site URLs to open the rover directly. For provenance and regeneration see [mission records](docs/missions.md#robotic-surface-archives).
 
 ## Development direction
 

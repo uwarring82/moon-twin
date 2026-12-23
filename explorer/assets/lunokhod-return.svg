@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Laser echo from Lunokhod 1 on 22 April 2010</title>
+  <desc id="description">The Apache Point Observatory team detected a laser return from the rover's retroreflector 270 nanoseconds later than predicted. Zero marks the predicted arrival. The axis shows the difference in round-trip times.</desc>
+  <!-- data/sites/luna-17/evidence/l17-murphy-2011-reflector.json, first-return.
+       Relative time scale x = 50 + 1 ns⁻¹ × (observed − predicted). -->
+  <rect width="400" height="300" fill="#151e20"/>
+  <g fill="#f6f4ec">
+    <text x="20" y="25" fill="#e8ad66" font-size="13" font-weight="bold" letter-spacing="1.5">LUNOKHOD 1  ·  22 APRIL 2010</text>
+    <text x="19" y="52" font-size="24" font-weight="bold">Apache Point laser echo</text>
+    <g font-size="16" font-weight="bold">
+      <text x="50" y="93" fill="#b9e3df" text-anchor="middle">Predicted</text>
+      <text x="320" y="93" fill="#e8ad66" text-anchor="middle">Measured</text>
+    </g>
+    <path d="M50 104V175" stroke="#b9e3df" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M320 104V175" stroke="#e8ad66" stroke-width="2"/>
+    <path d="M55 136H110M260 136H315" stroke="#e8ad66" stroke-width="1.5"/>
+    <path d="M54 136 64 132V140ZM316 136 306 132V140Z" fill="#e8ad66"/>
+    <text x="185" y="145" font-size="33" font-weight="bold" text-anchor="middle" fill="#e8ad66">+270 ns</text>
+    <path d="M25 175H375" stroke="#b0c6c6" stroke-width="1.6"/>
+    <path d="M75 175v5M100 175v5M125 175v5M175 175v5M200 175v5M225 175v5M275 175v5M300 175v5M325 175v5" stroke="#92aaa9"/>
+    <path d="M50 175v10M150 175v10M250 175v10M350 175v10" stroke="#b0c6c6" stroke-width="1.5"/>
+    <circle cx="50" cy="175" r="6" fill="#151e20" stroke="#b9e3df" stroke-width="2.5"/>
+    <circle cx="320" cy="175" r="6.5" fill="#e8ad66"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="50" y="204">0</text>
+      <text x="150" y="204">100</text>
+      <text x="250" y="204">200</text>
+      <text x="350" y="204">300</text>
+      <text x="200" y="232" fill="#b9e3df">Round-trip time relative to the</text>
+      <text x="200" y="251" fill="#b9e3df">predicted return (nanoseconds)</text>
+    </g>
+    <path d="M20 270H380" stroke="#466065"/>
+    <text x="20" y="289" font-size="13" fill="#bdcecd">Murphy et al. (2011)  ·  Icarus 211, 1103–1108, §1</text>
+  </g>
+</svg>

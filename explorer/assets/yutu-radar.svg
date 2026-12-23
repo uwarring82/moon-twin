@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Yutu-2 radar interpretation during the first two lunar days</title>
+  <desc id="description">Li and colleagues inferred regolith from the surface to 12 m, coarser debris with rocks from 12 to 24 m, and alternating fine and coarse layers from 24 to 40 m. Depth conversion assumes constant radar wave speed below the measured range. The textures are schematic. The radar did not resolve deeper material.</desc>
+  <!-- data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json
+       three-units, velocity-assumption, below-40m. Depth scale y = 74 + 3.5 m⁻¹ × depth. -->
+  <defs>
+    <pattern id="grains" width="17" height="13" patternUnits="userSpaceOnUse" fill="#c1dfdb">
+      <circle cx="3" cy="3" r="1.2"/>
+      <circle cx="10" cy="6" r=".9"/>
+      <circle cx="5" cy="10" r=".8"/>
+      <circle cx="15" cy="11" r="1.1"/>
+    </pattern>
+    <pattern id="rocks" width="46" height="30" patternUnits="userSpaceOnUse" fill="#f2bc7d">
+      <path d="M3 9 8 3 16 6 18 12 7 14ZM25 20 30 13 38 14 42 21 38 25 29 26Z"/>
+      <path d="M24 7 27 3 32 5 31 8 26 9ZM9 24 11 19 18 18 21 22 17 26Z" opacity=".6"/>
+      <circle cx="40" cy="6" r="1.6"/>
+      <circle cx="3" cy="21" r="1.3"/>
+    </pattern>
+    <pattern id="bands" width="24" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 4H24" stroke="#abd3ce" stroke-width="4"/>
+      <path d="M0 10H24" stroke="#abd3ce" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#151e20"/>
+  <g fill="#f6f4ec">
+    <text x="20" y="25" fill="#e8ad66" font-size="13" font-weight="bold" letter-spacing="1.5">YUTU-2  ·  FIRST TWO LUNAR DAYS</text>
+    <text x="19" y="52" font-size="24" font-weight="bold">Layers inferred from radar</text>
+    <g transform="translate(67 74)">
+      <rect width="100" height="42" fill="#365859"/>
+      <rect width="100" height="42" fill="url(#grains)"/>
+      <rect y="42" width="100" height="42" fill="#614630"/>
+      <rect y="42" width="100" height="42" fill="url(#rocks)"/>
+      <rect y="84" width="100" height="56" fill="#294144"/>
+      <rect y="84" width="100" height="56" fill="url(#bands)"/>
+      <path d="M-9 0H107M-9 42H107M-9 84H107" stroke="#e1ebe6" stroke-width="1.5"/>
+      <path d="M-9 140H107" stroke="#e1ebe6" stroke-width="1.5" stroke-dasharray="4 3"/>
+    </g>
+    <g font-size="16" text-anchor="end" fill="#b9e3df">
+      <text x="52" y="79">0 m</text>
+      <text x="52" y="121">12 m</text>
+      <text x="52" y="163">24 m</text>
+      <text x="52" y="219">40 m</text>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="185" y="101">Lunar regolith</text>
+      <text x="185" y="134">Coarser debris</text>
+      <text x="185" y="182">Alternating layers</text>
+    </g>
+    <g font-size="16">
+      <text x="185" y="152">with embedded rocks</text>
+      <text x="185" y="201">of fine and coarse debris</text>
+    </g>
+    <g font-size="15" fill="#b9e3df">
+      <text x="20" y="240">Depths assume constant radar wave speed.</text>
+      <text x="20" y="258">Deeper material remains unresolved.</text>
+    </g>
+    <path d="M20 270H380" stroke="#466065"/>
+    <text x="20" y="289" font-size="13" fill="#bdcecd">Li et al. (2020)  ·  Science Advances 6, eaay6898</text>
+  </g>
+</svg>

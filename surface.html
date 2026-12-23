@@ -243,7 +243,7 @@
         </div>
         <section id="scene-fallback" class="scene-fallback" aria-labelledby="fallback-title">
           <div class="fallback-copy">
-            <noscript><p>The 3D explorer needs JavaScript. <a href="docs/sites.html">View all four landing sites and their sources</a>. The static reference on this page covers Apollo 11. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
+            <noscript><p>The 3D explorer needs JavaScript. <a href="docs/sites.html">View all four landing sites and their sources</a>. <a href="docs/mission-artifacts.html">Read the three robotic mission archives</a>. The static reference on this page covers Apollo 11. You can continue through the reading routes and inspect the <a href="data/sites/apollo11/site.json">mapped positions and source attributes as JSON</a>.</p></noscript>
             <p class="eyebrow">Apollo 11 · reading and evidence</p>
             <h1 id="fallback-title">Explore Tranquility Base without the 3D view</h1>
             <p id="status" role="status">The site plan, historical summaries and sources below let you inspect the reconstruction without entering the scene.</p>
@@ -327,7 +327,9 @@
       const resources = manifest.resources.filter(resource => resource.site === selectedSite);
       const count = resources.reduce((total, resource) => total + resource.claim_ids.length, 0);
       const summary = document.createElement('p');
-      summary.textContent = count + ' reviewed claims for this site.';
+      summary.textContent = selectedSite === 'apollo11'
+        ? count + ' reviewed claims for this site.'
+        : count + ' source-linked claims. Language models drafted and cross-checked these summaries. Independent human review is pending.';
       const list = document.createElement('ul');
       for (const resource of resources) {
         const item = document.createElement('li');
@@ -337,12 +339,24 @@
         item.append(link);
         list.append(item);
       }
-      knowledgePanel.replaceChildren(summary, list);
+      knowledgePanel.prepend(summary, list);
     }).catch(() => {
       const status = document.createElement('p');
       status.textContent = 'Reviewed claim counts are unavailable. Use the reading links below.';
       knowledgePanel.prepend(status);
     });
+    if (selectedSite !== 'apollo11') {
+      const evidence = document.getElementById('scene-evidence');
+      evidence.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          evidence.open = false;
+          evidence.querySelector('summary').focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!evidence.contains(event.target)) evidence.open = false;
+      });
+    }
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
         event.preventDefault();

@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "fb071734d49db433dff487a032a2a3ac838b73a58f2282c8f11dc81ef4011680"
+      "sha256": "92be230f6dc897970cba4ec3161c17cb71682644cc7feded5c6ede6bf86a996f"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "2e288070dbde498e750a4a0204fafd858af74167c96a38126efc6145a0da4f6c"
+      "sha256": "6344456880c708c3933c736cf753d55532e487344ccf18a4e31ac41cf2052c60"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -696,6 +696,100 @@
           ]
         },
         {
+          "title": "Lander and rover illustrations in the mission archive",
+          "paragraphs": [
+            "The inspection views depict each unloaded lander with ramps extended and each rover in a separate display. The camera fits each vehicle individually in dimensionless units. The 32° vertical field of view, relative geometry, solar panel angles, gold and metal finishes and studio lighting are display choices. Reference photographs constrain the silhouette and major components. The illustrations have no registered position, observation time, common scale or calibrated reflectance. The cyan marker remains a lander annotation at any selected UTC. Terrain, lighting calculations and rover trajectories are independent of this archive.",
+            "For Chang’e 4 see Yutu-2’s view of the ramps and Yang et al., Extended Data Fig. 4. For Vikram and Pragyan see the ISRO deployment and component diagrams. For Luna 17 see the LROC platform and ramp views, Lavochkin photograph in Murphy, Fig. 18 and museum replica. Detailed geometry, flight configuration and pose remain unverified. Landers · Rovers · Viewer · Record and geometry tests · Browser checks.",
+            "The radar graphic shows inferred depth divisions at 12 and 24 m down to the 40 m limit in Li et al. (2020). Its patterns illustrate texture only. Depth conversion depends on the assumed wave velocity. The Lunokhod timing diagram shows the 270 ns round-trip residual for 22 April 2010 relative to the predicted return in Murphy et al. (2011), §1. Neither diagram simulates a signal or modifies the surface model."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "mission-artifacts.html",
+              "label": "inspection views",
+              "path": "docs/mission-artifacts.html"
+            },
+            {
+              "href": "https://www.planetary.org/space-images/view-of-change-4-lander-from-1",
+              "label": "Yutu-2’s view of the ramps"
+            },
+            {
+              "href": "https://www.nature.com/articles/s41550-021-01530-w",
+              "label": "Yang et al., Extended Data Fig. 4"
+            },
+            {
+              "href": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+              "label": "ISRO deployment and component diagrams"
+            },
+            {
+              "href": "https://lroc.im-ldi.com/images/402",
+              "label": "LROC platform and ramp views"
+            },
+            {
+              "href": "https://arxiv.org/pdf/1309.6294#page=14",
+              "label": "Lavochkin photograph in Murphy, Fig. 18"
+            },
+            {
+              "href": "https://commons.wikimedia.org/wiki/File:Lunokhod_1_moon_rover_(MMA_2011)_(1).JPG",
+              "label": "museum replica"
+            },
+            {
+              "href": "../explorer/lander-exhibits.mjs",
+              "label": "Landers",
+              "path": "explorer/lander-exhibits.mjs"
+            },
+            {
+              "href": "../explorer/rover-exhibits.mjs",
+              "label": "Rovers",
+              "path": "explorer/rover-exhibits.mjs"
+            },
+            {
+              "href": "../explorer/mission-model.js",
+              "label": "Viewer",
+              "path": "explorer/mission-model.js"
+            },
+            {
+              "href": "../tools/check_mission_artifacts.mjs",
+              "label": "Record and geometry tests",
+              "path": "tools/check_mission_artifacts.mjs"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "Browser checks",
+              "path": "tools/smoke_browser.mjs"
+            },
+            {
+              "href": "../knowledge/entities/change4-terrain.html#ce4-shallow-radar-units",
+              "label": "Li et al. (2020)",
+              "path": "knowledge/entities/change4-terrain.html#ce4-shallow-radar-units"
+            },
+            {
+              "href": "../knowledge/entities/luna17-rover.html#l17-reflector-recovery",
+              "label": "Lunokhod timing diagram",
+              "path": "knowledge/entities/luna17-rover.html#l17-reflector-recovery"
+            }
+          ],
+          "id": "terrain:c685be5b9440",
+          "source_ids": [
+            "chandrayaan-3-reflector",
+            "l17-murphy-2013-llr-review",
+            "luna-17-rover",
+            "url-7e67d9e05ae727fa5dd3",
+            "url-91fb425a62c48969a319",
+            "url-a286694d273964872134"
+          ],
+          "repository_links": [
+            "docs/mission-artifacts.html",
+            "explorer/lander-exhibits.mjs",
+            "explorer/rover-exhibits.mjs",
+            "explorer/mission-model.js",
+            "tools/check_mission_artifacts.mjs",
+            "tools/smoke_browser.mjs",
+            "knowledge/entities/change4-terrain.html#ce4-shallow-radar-units",
+            "knowledge/entities/luna17-rover.html#l17-reflector-recovery"
+          ]
+        },
+        {
           "title": "Additional explorer terrain and annotations · illustrative presentation",
           "paragraphs": [
             "The grid entries specify inclusive posts, north-first rows, east-positive columns, metre spacing and 0.1 m/count heights relative to each anchor. Close/regional grids are 5/20 m for Chang'e 4 and 3/5 m for Vikram; Luna 17 uses only 60 m resampled posts from about 59 m SLDEM2015 source sampling. The NAC DTM products and their image dates are documented above: Chang'e 4 uses 2019-02-01 imagery; Vikram uses 2023-07-03 imagery before landing. SLDEM2015 is a 2015 combined product, not a single dated acquisition. Bundled grids have zero no-data posts; Vikram is bounded at ±660 m to exclude source gaps beginning near 680 m. No terrain is extended beyond the regional grid. The existing 150 m edge-difference blend and curvature −(east²+south²)/(2 × 1,737,400 m) are reused, with no Apollo mound repair or Apollo height offset. Both new NAC grids already share the site datum; Luna needs no join. Ground and rendering share the triangle interpolation. A uniform gray Lambert material (sRGB 0x888888, dimensionless display choice) is illustrative, without Apollo textures, fine relief or equipment. Cyan equipment points come only from the selected site.json, raised 2 m for visibility and drawn at 8 pixels; neither offset nor size describes hardware. Checks: terrain implementation, renderer, synthetic layout, height, Apollo fallback and mesh-budget regression, four-site desktop/phone smoke. The terrain vertex count is bounded by Apollo's; direct Sun and Earth light use the Apollo scene’s 2.5 intensity multiplier without its adaptive gain, the optional display comparison applies here with exposure 1, display pixel ratio is capped at 1.5, with no ground shadow pass or fine-detail shaders, and drawing occurs only on changes. Open: phone frame-time and browser appearance checks, joins against actual binary grids, measured reflectance, registration, and terrain uncertainty. No accuracy is inferred from sampling or visual detail."
@@ -931,6 +1025,70 @@
           "path": "tools/check_site_frames.mjs"
         },
         {
+          "href": "mission-artifacts.html",
+          "label": "inspection views",
+          "path": "docs/mission-artifacts.html"
+        },
+        {
+          "href": "https://www.planetary.org/space-images/view-of-change-4-lander-from-1",
+          "label": "Yutu-2’s view of the ramps"
+        },
+        {
+          "href": "https://www.nature.com/articles/s41550-021-01530-w",
+          "label": "Yang et al., Extended Data Fig. 4"
+        },
+        {
+          "href": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+          "label": "ISRO deployment and component diagrams"
+        },
+        {
+          "href": "https://lroc.im-ldi.com/images/402",
+          "label": "LROC platform and ramp views"
+        },
+        {
+          "href": "https://arxiv.org/pdf/1309.6294#page=14",
+          "label": "Lavochkin photograph in Murphy, Fig. 18"
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Lunokhod_1_moon_rover_(MMA_2011)_(1).JPG",
+          "label": "museum replica"
+        },
+        {
+          "href": "../explorer/lander-exhibits.mjs",
+          "label": "Landers",
+          "path": "explorer/lander-exhibits.mjs"
+        },
+        {
+          "href": "../explorer/rover-exhibits.mjs",
+          "label": "Rovers",
+          "path": "explorer/rover-exhibits.mjs"
+        },
+        {
+          "href": "../explorer/mission-model.js",
+          "label": "Viewer",
+          "path": "explorer/mission-model.js"
+        },
+        {
+          "href": "../tools/check_mission_artifacts.mjs",
+          "label": "Record and geometry tests",
+          "path": "tools/check_mission_artifacts.mjs"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "Browser checks",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "../knowledge/entities/change4-terrain.html#ce4-shallow-radar-units",
+          "label": "Li et al. (2020)",
+          "path": "knowledge/entities/change4-terrain.html#ce4-shallow-radar-units"
+        },
+        {
+          "href": "../knowledge/entities/luna17-rover.html#l17-reflector-recovery",
+          "label": "Lunokhod timing diagram",
+          "path": "knowledge/entities/luna17-rover.html#l17-reflector-recovery"
+        },
+        {
           "href": "../data/terrain/grids.json",
           "label": "grid entries",
           "path": "data/terrain/grids.json"
@@ -999,8 +1157,11 @@
         "body-jpl",
         "ce4-robinson-2019-lroc-first-look",
         "ch3-lroc-2023-landing-site",
+        "chandrayaan-3-reflector",
         "gm-de440",
+        "l17-murphy-2013-llr-review",
         "lola",
+        "luna-17-rover",
         "moon-facts",
         "nac-a11",
         "nac-a11-mosaic",
@@ -1009,7 +1170,10 @@
         "url-1eb3ba40342e861ed34c",
         "url-4355f9d26764d7789ce6",
         "url-7c950666590815220009",
-        "url-9184dfd3c9cfb80280ed"
+        "url-7e67d9e05ae727fa5dd3",
+        "url-9184dfd3c9cfb80280ed",
+        "url-91fb425a62c48969a319",
+        "url-a286694d273964872134"
       ]
     },
     {

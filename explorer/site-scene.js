@@ -35,6 +35,20 @@ export async function makeSiteScene(canvas,id,site,settings) {
   canvas.dataset.equipmentVisible=site.equipment.map(point=>point.id).join(',');
   canvas.dataset.terrainTriangles=indices.length/3;
   canvas.dataset.apolloLayers='off';
+  // Project the same annotation as the cyan point. Never assign the rover
+  // an invented position, or let a label obscure the navigation controls.
+  const label=document.querySelector('#lander-label');
+  const anchor=new T.Vector3().fromBufferAttribute(points.attributes.position,0);
+  const projected=new T.Vector3();
+  function positionLabel() {
+    projected.copy(anchor).project(camera);
+    const left=(projected.x+1)*canvas.clientWidth/2, top=(1-projected.y)*canvas.clientHeight/2;
+    const inside=Math.abs(projected.z)<=1 && left>76 && left<canvas.clientWidth-76 &&
+      top>document.querySelector('#site-limit-summary').offsetHeight+80 && top<canvas.clientHeight-64;
+    label.style.visibility=inside?'visible':'hidden';
+    label.style.left=left+'px';
+    label.style.top=top+'px';
+  }
   let sky,dirty=true,heading=0,pitch=0,mode='fly',height=settings.height;
   const held=new Set(), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   function orient() {
@@ -109,7 +123,7 @@ export async function makeSiteScene(canvas,id,site,settings) {
     if(!dirty || !sky) return;
     renderer.clear();
     drawSky(renderer,camera,sky,height,sky.starVisibility);
-    renderer.clearDepth(); renderComparison(scene,camera,displayScale); dirty=false;
+    renderer.clearDepth(); renderComparison(scene,camera,displayScale); positionLabel(); dirty=false;
   });
   start();
   return {

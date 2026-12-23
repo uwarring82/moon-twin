@@ -10,6 +10,7 @@ $('main').innerHTML=`
   <section class="site-view" aria-label="Surface view">
     <canvas id="space" tabindex="0" aria-label="Lunar terrain. Drag to look, use WASD to move, E and Q to change flight height."></canvas>
     <p id="site-limit-summary"></p>
+    <button id="lander-label" hidden></button>
     <div class="site-motion" role="group" aria-label="Move">
       <button data-key="KeyW" aria-label="Forward">↑</button><button data-key="KeyA" aria-label="Left">←</button><button data-key="KeyS" aria-label="Back">↓</button><button data-key="KeyD" aria-label="Right">→</button>
       <button data-key="KeyE" aria-label="Ascend">+</button><button data-key="KeyQ" aria-label="Descend">−</button>
@@ -19,6 +20,13 @@ $('main').innerHTML=`
     <p class="eyebrow"><span class="orange-dot"></span>Surface explorer</p>
     <h1 id="site-title" tabindex="-1"></h1>
     <p id="status" role="status">Loading terrain…</p>
+    <section id="mission-launch" hidden aria-labelledby="archive-title">
+      <h2 id="archive-title">Inspect in 3D</h2>
+      <div class="vehicle-pair"></div>
+      <p></p>
+      <button id="browse-artifacts"></button>
+    </section>
+    <a class="archive-guide" href="docs/mission-artifacts.html#${id}">Photographs and records without 3D →</a>
     <div class="site-actions">
       <div class="site-row">
         <label>Travel <select id="site-travel"><option value="fly">Fly</option></select></label>
@@ -39,6 +47,10 @@ $('main').innerHTML=`
     <a href="docs/sites.html">Landing sites and sources →</a>
   </section>`;
 $('#site-title').textContent=$('.product').textContent;
+// The reading route also survives a failed gallery or graphics import.
+import('./mission-archive.js').then(({mountArchive})=>mountArchive(id)).catch(()=>{
+  $('.archive-guide').textContent='Open mission photographs and records →';
+});
 try {
   const site=await loadSite(id);
   document.title=site.title+' · Moon Twin';

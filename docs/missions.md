@@ -2,6 +2,20 @@
 
 Two tables answer different historical questions. The first is a discovery index of 123 missions and payloads listed by NASA, including flybys, orbiters and unsuccessful attempts. The second contains 96 entries from the NSSDCA surface catalogue, including 18 with unknown positions. A single flight can leave several objects on the Moon. The Apollo 13 S-IVB entry records a booster impact during a mission whose crew returned to Earth. [Mission index](../data/missions/missions.csv) · [Surface events](../data/missions/surface-events.csv)
 
+## Robotic surface archives
+
+The [illustrated guide](mission-artifacts.html) and the site explorer read the same catalogues. Each record links the local image to its source, credit, terms, byte count and hash. Spacecraft images, terrestrial replicas, instrument records and explanatory drawings are identified separately. These displays do not extend the terrain registration or reconstruct a dated rover path.
+
+| Site | Records | Examples |
+| --- | --- | --- |
+| [Chang’e 4](../data/originals/change-4-artifacts.json) | 5 | Yutu-2 panorama, wheel observations and radar interpretation |
+| [Chandrayaan-3](../data/originals/chandrayaan-3-artifacts.json) | 8 | Vikram, Pragyan, ChaSTE, ILSA, LIBS and the hop |
+| [Luna 17](../data/originals/luna-17-artifacts.json) | 4 | Landing platform, Lunokhod replica, soil probe evidence and laser return |
+
+The 78 linked claims across the three site collections were drafted and cross-checked with language models. Independent human review is pending. Read the underlying passages and the limits attached to each claim. The vehicle illustrations are qualitative, with no tier upgrade or metrological validation implied.
+
+After editing a catalogue or its sources, update the image inventory and run `python3 -B tools/build_mission_guide.py`, `python3 -B tools/build_knowledge.py`, then `python3 -B tools/build_metadata.py`. Check with `node --test tools/check_mission_artifacts.mjs` and the publication suite.
+
 ## Using the records
 
 - The mission index retains NASA’s reported operator, table year, activity type, broad outcome where classified, and a reference. Repeated unnamed Luna attempts have the source’s launch label. Use individual mission reports for precise dates. The source table’s arrival column mixes different milestones and contains date errors, including the year of Ranger 6’s impact. [NASA mission table](https://science.nasa.gov/moon/missions/) · [Ranger 6 mission record](https://science.nasa.gov/mission/ranger-6/)

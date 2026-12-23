@@ -366,6 +366,32 @@ async function openSiteMenu(id) {
   })()`),'site menu fits the viewport');
 }
 
+async function checkMissionArchive(id,mobile) {
+  const catalog=JSON.parse(await readFile(new URL('../data/originals/'+id+'-artifacts.json',import.meta.url),'utf8'));
+  const epoch=await run("new URL(location.href).searchParams.get('time')");
+  await until(()=>run("document.querySelector('#lander-label')?.checkVisibility({visibilityProperty:true})"),'interactive landing marker');
+  await run("document.querySelector('#lander-label').click()");
+  for(const [index,item] of catalog.artifacts.entries()) {
+    if(index) await run("document.querySelector('#archive-next').click()");
+    if(item.modelNote) {
+      await run("document.querySelector('#show-model').click()");
+      await until(()=>run(`document.querySelector('#record-model canvas')?.dataset.vehicle==='${item.id}' &&
+        document.querySelector('#record-model canvas').checkVisibility()`),'turntable '+id+' '+item.id);
+      assert.equal(await run("new URL(location.href).searchParams.get('view')"),'model');
+      await run("document.querySelector('[data-turn=left]').click(); document.querySelector('[data-turn=reset]').click()");
+      await retainViewport(id+'-'+item.id+(mobile?'-phone':'-desktop'));
+      await run("document.querySelector('#show-image').click()");
+    }
+    await run("document.querySelector('#record-original img').decode()");
+    assert.equal(await run("document.querySelector('#record-original img').getAttribute('src')"),item.media.path);
+    assert.equal(await run("document.querySelector('#record-title').textContent"),item.title);
+    assert.equal(await run("new URL(location.href).searchParams.get('artifact')"),item.id);
+    assert(await run("document.querySelector('.archive-content').scrollWidth<=document.querySelector('#mission-archive').clientWidth"));
+  }
+  await pressEscape();
+  await until(()=>run("!document.querySelector('#mission-archive').open && !new URL(location.href).searchParams.has('artifact')"),'close archive');
+  assert.equal(await run("new URL(location.href).searchParams.get('time')"),epoch);
+}
 async function checkRendererFallback() {
   const path='surface.html?mode=replay&time=1969-07-21T18:00:00Z';
   const blockedContext=await command('Page.addScriptToEvaluateOnNewDocument',{source:`
@@ -418,6 +444,11 @@ async function checkRendererFallback() {
       await visit('surface.html?site=luna-17');
       await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'regional fallback');
       assert(await run("document.querySelector('#status').checkVisibility() && document.querySelector('#status').getBoundingClientRect().left>=0"));
+      await until(()=>run("!!document.querySelector('#browse-artifacts')?.checkVisibility()"),'records without WebGL');
+      await run("document.querySelector('#browse-artifacts').click()");
+      await until(()=>run("document.querySelector('#record-original img')?.naturalWidth>0"),'local photograph without WebGL');
+      assert(await run("document.querySelector('#record-links a[href*=luna17]').checkVisibility()"));
+      await run("document.querySelector('#archive-close').click()");
       await openSiteMenu('luna-17');
       await followLink('#site-switch a[href="docs/sites.html"]','docs/sites.html');
       await checkLandingLinks('main');
@@ -636,6 +667,7 @@ async function checkSite() {
         await run("document.querySelector('#site-start').click()");
         await run("{const c=document.querySelector('#display-scale');c.value='logarithmic';c.dispatchEvent(new Event('change'));}");
         assert.equal(await run("document.querySelector('#space').dataset.displayScale"),'logarithmic','display comparison reaches this site');
+        await checkMissionArchive(id,mobile);
         if(id==='chandrayaan-3') assert(await run("document.querySelector('#site-limits').textContent.includes('before landing')"));
       }
       await retainScene(id+(mobile?'-phone':'-desktop'));
@@ -646,6 +678,11 @@ async function checkSite() {
       }
     }
   }
+  await visit('docs/mission-artifacts.html');
+  await checkReadingPage('mission-artifacts','Mission artifacts');
+  await followLink('#luna-17-rover a[href*="view=model"]','surface.html');
+  await until(()=>run("document.querySelector('#record-model canvas')?.dataset.vehicle==='rover'"),'direct rover link');
+  await run("document.querySelector('#archive-close').click()");
   await metrics(1040,700);
   await visit('docs/apollo11.html');
   await followLink('a[href="apollo11-equipment.html"]','docs/apollo11-equipment.html');
