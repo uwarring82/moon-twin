@@ -1,0 +1,43 @@
+{
+  "source_id": "ch3-tungathurthi-2026-ohrc-dem",
+  "citation": "Tungathurthi, C. (2026). Geodetically Anchored 0.30 m Digital Elevation Model of the Chandrayaan-3 Vikram Landing Site from Chandrayaan-2 OHRC Stereo Imagery. arXiv:2602.14993v1.",
+  "doi": "10.48550/arXiv.2602.14993",
+  "url": "https://arxiv.org/pdf/2602.14993",
+  "publisher": "arXiv",
+  "product": "preprint",
+  "evidence_class": "preprint",
+  "retrieved_at_utc": "2026-12-16T18:17:17Z",
+  "retrieved_sha256": "785851035c7783cebf7653b52a4b1dcfabec7a02b97a10e1dd1730279442f6e2",
+  "retrieved_bytes": 18191420,
+  "rights_note": "CC BY 4.0 (per OpenAlex record for the arXiv copy)",
+  "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+  "catalogue": {
+    "category": "terrain",
+    "evidence": "analysis",
+    "coverage_and_use": "Open OHRC stereo DEM of the Vikram site with slope statistics.",
+    "limitation": "Single-author preprint, not peer reviewed; images are post-landing (April 2024); about 30 m horizontal accuracy."
+  },
+  "excerpts": [
+    {
+      "id": "dem-accuracy",
+      "topic": "pre-landing terrain",
+      "locator": "Abstract",
+      "quote": "Geodetic alignment to an LROC NAC stereo DEM (M. R. Henriksen et al. 2017) achieves ∼30 m horizontal accuracy. Pixel-wise validation against the same surface at 3 m resolution confirms negligible vertical bias (median ∆z = +0.28 m) and robust dispersion (NMAD = 2.88 m).",
+      "supports": "The open OHRC DEM has about 30 m horizontal accuracy against an LROC NAC DEM."
+    },
+    {
+      "id": "slopes-250m",
+      "topic": "site terrain",
+      "locator": "Section 4.1",
+      "quote": "Within the 250 m lander buffer, the mean slope decreases to 3.10◦ and the 95th percentile slope to 7.24◦ , indicating that the immediate landing zone is statistically flatter than the broader site.",
+      "supports": "Mean slope within 250 m of Vikram is 3.10 degrees."
+    },
+    {
+      "id": "lola-fail",
+      "topic": "landing point",
+      "locator": "Section 5.2",
+      "quote": "post-alignment verification revealed that the LOLA alignment failed to constrain horizontal position. The Vikram lander feature, which could be located in the DEM by visual inspection, moved from 5.97 km to 7.78 km from ISRO’s announced coordinates ( Indian Space Research Organisation 2023) after alignment — the procedure made horizontal positioning worse.",
+      "supports": "Direct LOLA alignment failed to constrain the DEM horizontally."
+    }
+  ]
+}

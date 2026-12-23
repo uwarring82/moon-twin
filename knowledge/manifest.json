@@ -1,13 +1,34 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:519f03251f6ae0bc6b024c7b880a3ae58e870eb3121b9f4e2f73480b3cfc9759",
-  "reviewed_against": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+  "snapshot_id": "sha256:676541ccc029884e195ce34e353c1012e0d2abbf8e321a2053e826fd98480ed6",
+  "reviewed_against": [
+    "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+    "db265cd6a73c766c51ef8e8aa4eb68419fd29709"
+  ],
+  "documents": {
+    "apollo11": {
+      "reviewed_against": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "scope": "Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability."
+    },
+    "chandrayaan-3": {
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
+    },
+    "change-4": {
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
+    },
+    "luna-17": {
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly."
+    }
+  },
   "reviewed_against_meaning": "Scientific source review baseline; not a claim that this commit contains the generated knowledge files. The input hashes identify actual reviewed and producer bytes.",
-  "scope": "Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.",
-  "coverage_note": "This reviewed Apollo 11 subset is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.",
+  "scope": "apollo11: Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.\nchandrayaan-3: Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.\nchange-4: Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.\nluna-17: Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.",
   "counts": {
-    "entities": 6,
-    "claims": 21
+    "entities": 24,
+    "claims": 99
   },
   "generator": "tools/build_knowledge.py",
   "producer_dependencies": [
@@ -38,16 +59,228 @@
       "sha256": "5707c276a7dc5bcd1f82a83e4c743bfc6c655b2ecaf20435741576a87e31a86f"
     },
     {
+      "path": "data/knowledge/chandrayaan-3.json",
+      "sha256": "afbcfb84036e7e7faa0aabc07d959b0d855dc29e2acb77bcaa1c705ba50b7908"
+    },
+    {
+      "path": "data/knowledge/change-4.json",
+      "sha256": "12581f7695938b869cd9834a85e63b19311c41003a49916bcff6f7fc632eb69e"
+    },
+    {
       "path": "data/knowledge/context.jsonld",
       "sha256": "d9adbc1ed2ffc7b473d0d806e544346c3351e6b883c8e675f51428343b9e991b"
+    },
+    {
+      "path": "data/knowledge/luna-17.json",
+      "sha256": "5522f017e42870a7310b7e28d550b597827e18110a675237f4cfe57b07cf9f07"
     },
     {
       "path": "data/missions/artifacts.json",
       "sha256": "f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134"
     },
     {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-cascioli-2025-lra-orbit-determination.json",
+      "sha256": "f3225b0b10b743a4092200807ddf7518960ce0910cea893558de081c39225ba8"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json",
+      "sha256": "8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2026-hop-twilight.json",
+      "sha256": "4e40342f6c31d5ff63afd2bf20b29d22fa5eb346cea9d811a3abcb9ea342559a"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-iau-2024-statio-shiv-shakti.json",
+      "sha256": "574d737f90a40e30f2f288720333c6cba1f4566ad20c2ce52357892a71b5e105"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+      "sha256": "4a1bd23daea62d3750d97f551acc7cd2f08e992294751c6adb70dabf8e2ee8b7"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-rambha-early.json",
+      "sha256": "c061d302adcc90454c5b9de07e2cd0c3b1cfafc90f9ca48d4b99f5e3a72b9949"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+      "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
+      "sha256": "036f483713cbc9a942caa3ae6d8df462a6f5746057df2803adb87c1d605e7ef3"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-karanam-2023-landing-site-context.json",
+      "sha256": "ae579406dbb30444556a89acb2664ed52d98f8d63db29299008d112df2b25514"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-kumar-2026-powered-descent.json",
+      "sha256": "317a10f1ea00202fc6c35f0de5ddffcf4ff787982f27a9bee7c8131c560a807e"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+      "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-manju-2025-rambha-plasma.json",
+      "sha256": "de57296cd464f082b1d75199d886bd9fb6acda391384cc8186b91a9558cfccb4"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+      "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-onodera-2025-ilsa-reanalysis.json",
+      "sha256": "bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+      "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-renju-2026-chaste-layering.json",
+      "sha256": "acd64c2e9ac56b15b8ee3ed73bbfb895213d742f360df05b9383df1f9a2fcc6e"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+      "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-sun-2024-lra-first-ranging.json",
+      "sha256": "4d848802fee0f7e0d9f68fb5a2598f2c3ed472449ab36eda1b59c0d086b2ae70"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-tungathurthi-2026-ohrc-dem.json",
+      "sha256": "57cf33d79a923afd400cdbc676dde74865aff2929f3e15f5a2c838b8638907aa"
+    },
+    {
+      "path": "data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+      "sha256": "ed988b36b4035619ad15f957fd3cc1a31449417d5a2cee1b832f7ec4f35881cc"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+      "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+      "sha256": "cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-ding-2022-locomotion.json",
+      "sha256": "4e7aa9294f58e3ebf5463d36c9252838a0f1d066521d96035e4c0efddb0556cb"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+      "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+      "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+      "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-li-2019-vnis-mantle.json",
+      "sha256": "dffcbe68ba9d98c2a27ffa450f9f1e618910c32ab2c2aaa1a7a431d8f8a2adf2"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+      "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+      "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-liu-2019-landing-position.json",
+      "sha256": "31fc5b803ee25f2645c3efd4aaf9a2d257593dfabba44b8b9bacec0f2d8d41c4"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+      "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-first-look.json",
+      "sha256": "3d4770fb4f751e627443405c586c60e912391c60c876c3c301f9c301e644ed5c"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+      "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-zeng-2021-vnis-21days.json",
+      "sha256": "9410246143d396cdc57cb1bb81d9a3e15d6b6ee2a3665f948075ebedaaa097f5"
+    },
+    {
+      "path": "data/sites/change-4/evidence/ce4-zhang-2020-lnd-dose.json",
+      "sha256": "14e073e95a681b8ac702a2c3675113773231e9eb5f499e1922328b81bedd24a0"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-abdrakhimov-2009-rifma.json",
+      "sha256": "46533129979cee78e0afb11cf263d3f2c596450b04c466ffa7d24ee35e4bd6af"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-basilevsky-2012-craters.json",
+      "sha256": "a818c17c3645ce7175c3b7e33cd50df2c619b14ef235f5af6b26b19ee36b15c1"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-basilevsky-2015-geology.json",
+      "sha256": "d2ddb355002a6a2a52590d8a28a51ba934d0d667e93cb014494f2c53bda24eb9"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-basilevsky-2021-track-strength.json",
+      "sha256": "61afd0ddb08122677f5779c55988c3892e8181d7151bacbf11c85ec1738e2a49"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-gusakova-2012-traverse.json",
+      "sha256": "71f53051c36700362700be946fb1535445c313a1039f3678db49066deec8fbf2"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-johnson-1971-penetrometer.json",
+      "sha256": "aa25a9935a24049bece304ed00c581c0ea55511cc44c5f7fa9436cf5f26ee03f"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-karachevtseva-2017-traverse.json",
+      "sha256": "815613456946e9fe6197f67010e81636b6c5036b8216f25266c31dd85fd37af2"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-karachevtseva-dlr-traverse.json",
+      "sha256": "2ace2e994b141aacda39edbaf76e48ad63ed5cd790bdabe4bcabca4f5fabeb95"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-karimova-2026-review.json",
+      "sha256": "466a656bcfbeabd2da4a7fe5851d0187bb8e30a5821575f5436b8f5689b313e0"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-kozlova-2014-panoramas.json",
+      "sha256": "9263e4267eb8b8361dd197fd3c04eb6a4fa9d1b51df9a89994cd435d3c95a5ed"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-lroc-2016-coordinates.json",
+      "sha256": "4f2e8bebea1a24a1c44af389c83e37e9b4701b83e3218e9b95e68ff292e524a6"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-murphy-2011-reflector.json",
+      "sha256": "ce605d7b18a0ee84ae8ae70bbf8963dc17bf45eb7fcf94f70419e72bedd3745f"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-murphy-2013-llr-review.json",
+      "sha256": "ef82153ab32ee94900ae3de2b06b496442c4b059ebf6c89f1a7467cd3d4a9a84"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-plescia-2010-site-context.json",
+      "sha256": "de302815daf275f44fc9f73e258d55a925bd6aa38dcfc4adb50339abce3eebac"
+    },
+    {
+      "path": "data/sites/luna-17/evidence/l17-slyuta-2014-soil.json",
+      "sha256": "cf2a4721226023069e687b53e5cbeb0b9024232bc00218fe406b76e9349f21ec"
+    },
+    {
       "path": "data/sources.tsv",
-      "sha256": "c920c81e4239df9a97d37863e46ab81ed85dc27bb8768f2d712bbd3afda820d8"
+      "sha256": "fb071734d49db433dff487a032a2a3ac838b73a58f2282c8f11dc81ef4011680"
     },
     {
       "path": "data/terrain/grids.json",
@@ -79,11 +312,11 @@
     },
     {
       "path": "tools/build_knowledge.py",
-      "sha256": "585d599c53267ec6817c423945790e1bcf7f29c84759219a2514c8eaa2438b1b"
+      "sha256": "566b32cc715176929252e432ac272636cb1c2e8a734d0a1ac6dce39c9d8b158c"
     },
     {
       "path": "tools/build_metadata.py",
-      "sha256": "5e2bee86c2016ae0864913f79091b486ab8754b02efba3cc1ec12a139a40e470"
+      "sha256": "2aa29cb5d559c1fb40a7823e35d92305a0083201684c1ba6f75ce2be9a7b925d"
     },
     {
       "path": "tools/check_fair.py",
@@ -97,6 +330,7 @@
   "resources": [
     {
       "id": "apollo11-eagle",
+      "site": "apollo11",
       "name": "Eagle lunar module",
       "description": "Time-dependent landed and departed states, the available rendered geometry and limits of the adopted event boundaries.",
       "claim_ids": [
@@ -110,6 +344,7 @@
     },
     {
       "id": "apollo11-flag",
+      "site": "apollo11",
       "name": "Apollo 11 flag",
       "description": "Historical presence, supported standing interval and unresolved post-ascent pose of the flag at Tranquility Base.",
       "claim_ids": [
@@ -123,6 +358,7 @@
     },
     {
       "id": "apollo11-observations",
+      "site": "apollo11",
       "name": "Spacecraft observation context",
       "description": "Upstream and archived spacecraft measurements, their coverage and quality policies, and their separation from lunar-surface inference.",
       "claim_ids": [
@@ -137,6 +373,7 @@
     },
     {
       "id": "apollo11-surface-gauges",
+      "site": "apollo11",
       "name": "Modeled surface gauges",
       "description": "Definitions and unresolved calibration of the illustrative thermal and equivalent argon momentum-flux displays.",
       "claim_ids": [
@@ -149,6 +386,7 @@
     },
     {
       "id": "apollo11-terrain",
+      "site": "apollo11",
       "name": "Tranquility Base terrain and visitor marks",
       "description": "Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.",
       "claim_ids": [
@@ -164,6 +402,7 @@
     },
     {
       "id": "apollo11-validation",
+      "site": "apollo11",
       "name": "Apollo 11 model comparisons",
       "description": "Declared comparison gates, reference ancestry and the distinction between reproducible residuals and established physical accuracy.",
       "claim_ids": [
@@ -175,6 +414,282 @@
       "html": "knowledge/entities/apollo11-validation.html",
       "json": "knowledge/entities/apollo11-validation.json",
       "markdown": "knowledge/entities/apollo11-validation.md"
+    },
+    {
+      "id": "chandrayaan3-lander",
+      "site": "chandrayaan-3",
+      "name": "Vikram lander",
+      "description": "Landing point, descent, hop and retroreflector.",
+      "claim_ids": [
+        "ch3-first-laser-return",
+        "ch3-lander-hop",
+        "ch3-landing-coordinates",
+        "ch3-laser-success-rates",
+        "ch3-powered-descent"
+      ],
+      "html": "knowledge/entities/chandrayaan3-lander.html",
+      "json": "knowledge/entities/chandrayaan3-lander.json",
+      "markdown": "knowledge/entities/chandrayaan3-lander.md"
+    },
+    {
+      "id": "chandrayaan3-observations",
+      "site": "chandrayaan-3",
+      "name": "Chandrayaan-3 observations",
+      "description": "Temperature, plasma and seismic measurements.",
+      "claim_ids": [
+        "ch3-chaste-diviner-peak",
+        "ch3-chaste-sensor-profile",
+        "ch3-diurnal-temperature-model",
+        "ch3-ilsa-candidate-reanalysis",
+        "ch3-rambha-plasma-estimates"
+      ],
+      "html": "knowledge/entities/chandrayaan3-observations.html",
+      "json": "knowledge/entities/chandrayaan3-observations.json",
+      "markdown": "knowledge/entities/chandrayaan3-observations.md"
+    },
+    {
+      "id": "chandrayaan3-rover",
+      "site": "chandrayaan-3",
+      "name": "Pragyan rover",
+      "description": "Traverse and elemental analysis.",
+      "claim_ids": [
+        "ch3-apxs-highland-composition",
+        "ch3-apxs-oxide-means",
+        "ch3-apxs-traverse-sampling",
+        "ch3-libs-elements",
+        "ch3-sulfur-abundance"
+      ],
+      "html": "knowledge/entities/chandrayaan3-rover.html",
+      "json": "knowledge/entities/chandrayaan3-rover.json",
+      "markdown": "knowledge/entities/chandrayaan3-rover.md"
+    },
+    {
+      "id": "chandrayaan3-surface-mechanics",
+      "site": "chandrayaan-3",
+      "name": "Chandrayaan-3 soil properties",
+      "description": "Thermal and mechanical regolith properties.",
+      "claim_ids": [
+        "ch3-chaste-conductivity-estimates",
+        "ch3-density-and-cohesion",
+        "ch3-hop-erosion",
+        "ch3-post-hop-conductivity"
+      ],
+      "html": "knowledge/entities/chandrayaan3-surface-mechanics.html",
+      "json": "knowledge/entities/chandrayaan3-surface-mechanics.json",
+      "markdown": "knowledge/entities/chandrayaan3-surface-mechanics.md"
+    },
+    {
+      "id": "chandrayaan3-terrain",
+      "site": "chandrayaan-3",
+      "name": "Chandrayaan-3 terrain",
+      "description": "Site geology and pre-landing terrain.",
+      "claim_ids": [
+        "ch3-ohrc-buffer-slopes",
+        "ch3-primary-area-composition",
+        "ch3-primary-area-slopes"
+      ],
+      "html": "knowledge/entities/chandrayaan3-terrain.html",
+      "json": "knowledge/entities/chandrayaan3-terrain.json",
+      "markdown": "knowledge/entities/chandrayaan3-terrain.md"
+    },
+    {
+      "id": "chandrayaan3-validation",
+      "site": "chandrayaan-3",
+      "name": "Chandrayaan-3 limits",
+      "description": "Disagreements, missing data and what is not known.",
+      "claim_ids": [
+        "ch3-isotope-gap",
+        "ch3-site-registration",
+        "ch3-touchdown-time-disagreement",
+        "ch3-traverse-and-primary-data",
+        "ch3-traverse-length-disagreement"
+      ],
+      "html": "knowledge/entities/chandrayaan3-validation.html",
+      "json": "knowledge/entities/chandrayaan3-validation.json",
+      "markdown": "knowledge/entities/chandrayaan3-validation.md"
+    },
+    {
+      "id": "change4-lander",
+      "site": "change-4",
+      "name": "Chang'e 4 lander",
+      "description": "Landing position and descent.",
+      "claim_ids": [
+        "ce4-descent-hover",
+        "ce4-lander-coordinates",
+        "ce4-touchdown-setting"
+      ],
+      "html": "knowledge/entities/change4-lander.html",
+      "json": "knowledge/entities/change4-lander.json",
+      "markdown": "knowledge/entities/change4-lander.md"
+    },
+    {
+      "id": "change4-observations",
+      "site": "change-4",
+      "name": "Chang'e 4 observations",
+      "description": "Spectra, radar and radiation measurements.",
+      "claim_ids": [
+        "ce4-absorbed-dose-rates",
+        "ce4-dose-equivalent",
+        "ce4-olivine-norite-composition",
+        "ce4-spectral-origin-disagreement",
+        "ce4-vnis-minerals-and-chemistry"
+      ],
+      "html": "knowledge/entities/change4-observations.html",
+      "json": "knowledge/entities/change4-observations.json",
+      "markdown": "knowledge/entities/change4-observations.md"
+    },
+    {
+      "id": "change4-rover",
+      "site": "change-4",
+      "name": "Yutu-2 rover",
+      "description": "Traverse and tracks.",
+      "claim_ids": [
+        "ce4-march-2022-traverse",
+        "ce4-orbital-track-distances"
+      ],
+      "html": "knowledge/entities/change4-rover.html",
+      "json": "knowledge/entities/change4-rover.json",
+      "markdown": "knowledge/entities/change4-rover.md"
+    },
+    {
+      "id": "change4-surface-mechanics",
+      "site": "change-4",
+      "name": "Chang'e 4 surface mechanics",
+      "description": "Regolith properties and wheel-soil behaviour.",
+      "claim_ids": [
+        "ce4-bearing-capacity",
+        "ce4-friction-and-cohesion",
+        "ce4-wheel-slip-and-soil"
+      ],
+      "html": "knowledge/entities/change4-surface-mechanics.html",
+      "json": "knowledge/entities/change4-surface-mechanics.json",
+      "markdown": "knowledge/entities/change4-surface-mechanics.md"
+    },
+    {
+      "id": "change4-terrain",
+      "site": "change-4",
+      "name": "Von Kármán terrain",
+      "description": "Site geology and subsurface layering.",
+      "claim_ids": [
+        "ce4-crater-basalt-setting",
+        "ce4-deep-radar-reflectors",
+        "ce4-mare-age-abstract",
+        "ce4-radar-loss-tangent",
+        "ce4-regolith-thickness-abstract",
+        "ce4-shallow-density-models",
+        "ce4-shallow-radar-units",
+        "ce4-surface-origin-disagreement"
+      ],
+      "html": "knowledge/entities/change4-terrain.html",
+      "json": "knowledge/entities/change4-terrain.json",
+      "markdown": "knowledge/entities/change4-terrain.md"
+    },
+    {
+      "id": "change4-validation",
+      "site": "change-4",
+      "name": "Chang'e 4 limits",
+      "description": "Disagreements, missing data and what is not known.",
+      "claim_ids": [
+        "ce4-radar-depth-limits",
+        "ce4-registration-limit",
+        "ce4-unresolved-tracks"
+      ],
+      "html": "knowledge/entities/change4-validation.html",
+      "json": "knowledge/entities/change4-validation.json",
+      "markdown": "knowledge/entities/change4-validation.md"
+    },
+    {
+      "id": "luna17-lander",
+      "site": "luna-17",
+      "name": "Luna 17 lander",
+      "description": "Landing position.",
+      "claim_ids": [
+        "l17-lander-position",
+        "l17-landing-and-deployment"
+      ],
+      "html": "knowledge/entities/luna17-lander.html",
+      "json": "knowledge/entities/luna17-lander.json",
+      "markdown": "knowledge/entities/luna17-lander.md"
+    },
+    {
+      "id": "luna17-observations",
+      "site": "luna-17",
+      "name": "Lunokhod 1 observations",
+      "description": "Composition and other instruments.",
+      "claim_ids": [
+        "l17-elemental-composition",
+        "l17-oxide-composition"
+      ],
+      "html": "knowledge/entities/luna17-observations.html",
+      "json": "knowledge/entities/luna17-observations.json",
+      "markdown": "knowledge/entities/luna17-observations.md"
+    },
+    {
+      "id": "luna17-rover",
+      "site": "luna-17",
+      "name": "Lunokhod 1",
+      "description": "Traverse, position and laser reflector.",
+      "claim_ids": [
+        "l17-reflector-brightness",
+        "l17-reflector-position-solution",
+        "l17-reflector-recovery",
+        "l17-traverse-lengths",
+        "l17-wheel-slip"
+      ],
+      "html": "knowledge/entities/luna17-rover.html",
+      "json": "knowledge/entities/luna17-rover.json",
+      "markdown": "knowledge/entities/luna17-rover.md"
+    },
+    {
+      "id": "luna17-surface-mechanics",
+      "site": "luna-17",
+      "name": "Lunokhod 1 soil mechanics",
+      "description": "Penetrometer and track behaviour.",
+      "claim_ids": [
+        "l17-bearing-capacity",
+        "l17-bearing-range-2026-review",
+        "l17-exposed-soil",
+        "l17-penetrometer-first-values",
+        "l17-penetrometer-geometry",
+        "l17-probe-coverage",
+        "l17-rut-derived-strength",
+        "l17-shallow-ruts-near-lander",
+        "l17-shear-resistance",
+        "l17-strength-on-slopes"
+      ],
+      "html": "knowledge/entities/luna17-surface-mechanics.html",
+      "json": "knowledge/entities/luna17-surface-mechanics.json",
+      "markdown": "knowledge/entities/luna17-surface-mechanics.md"
+    },
+    {
+      "id": "luna17-terrain",
+      "site": "luna-17",
+      "name": "Mare Imbrium terrain",
+      "description": "Site geology.",
+      "claim_ids": [
+        "l17-crater-visibility-and-shape",
+        "l17-lava-age-disagreement",
+        "l17-regolith-thickness",
+        "l17-stereo-terrain-products",
+        "l17-traverse-relief"
+      ],
+      "html": "knowledge/entities/luna17-terrain.html",
+      "json": "knowledge/entities/luna17-terrain.json",
+      "markdown": "knowledge/entities/luna17-terrain.md"
+    },
+    {
+      "id": "luna17-validation",
+      "site": "luna-17",
+      "name": "Luna 17 limits",
+      "description": "Disagreements, missing data and what is not known.",
+      "claim_ids": [
+        "l17-primary-records-missing",
+        "l17-registration-unknown",
+        "l17-track-gaps"
+      ],
+      "html": "knowledge/entities/luna17-validation.html",
+      "json": "knowledge/entities/luna17-validation.json",
+      "markdown": "knowledge/entities/luna17-validation.md"
     }
   ],
   "outputs": [
@@ -184,99 +699,315 @@
     },
     {
       "path": "knowledge/entities/apollo11-eagle.html",
-      "sha256": "3f6655e49b044ecd399b1ba9ea4af19e43e0995543ee89ed2b3a62dc901cd474"
+      "sha256": "315d856973c223d28cef79d12ad730e3f344bc06851f775b96b9b1c4e5098c21"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.json",
-      "sha256": "d98b23a964ed19e6f128618029a562f3c59ce514f5efeb966886767e0df43116"
+      "sha256": "055b0bd1e9d916f393a1893ba751b28eb6aa412456dd6636361271255dda1bec"
     },
     {
       "path": "knowledge/entities/apollo11-eagle.md",
-      "sha256": "287e3f33894a7a3508182fb70f704a43c4cb2ef84594faf4bd7da7e5dae309ac"
+      "sha256": "58f1b6f912708f7a945369085bd27b3df3d0fd6c3682abe403067b92782393f0"
     },
     {
       "path": "knowledge/entities/apollo11-flag.html",
-      "sha256": "4922a98c3fb81d5b2b808b1964d5e0eae464f149126691317ec34da7e937732b"
+      "sha256": "088c299ef3bc6f2e3bc346c7a7143154463ee7f1b09871003fbacdc168728f4b"
     },
     {
       "path": "knowledge/entities/apollo11-flag.json",
-      "sha256": "0d0f7828522f7443134c9b4d4cfbe31c3f049ca23fbc2cfe747e342ebd86a2aa"
+      "sha256": "1b5fcaf84c69b4301b43c4f1a73842e07fd274c2687b2c9e321b5bd0665dba54"
     },
     {
       "path": "knowledge/entities/apollo11-flag.md",
-      "sha256": "a2ce4f02de72f399a404a05d1eb75cee8f052c62e272ea39b41a429e9a9c4362"
+      "sha256": "8c16423289617205a5701ee6d93276511ffca1552fc8813dc2821f5a33ae3f4f"
     },
     {
       "path": "knowledge/entities/apollo11-observations.html",
-      "sha256": "20d52115aaccc784fc6f3bafeee4385990eba28b14e22c93cdaa5acc9ba2a156"
+      "sha256": "de59a559b087d420fa929cb23c3e67a1e955cbc4e5325fd5245d9b66ac9b5715"
     },
     {
       "path": "knowledge/entities/apollo11-observations.json",
-      "sha256": "830f75c5e93126cdd42bb45cbf000bb55514758417a3af251a992558216d4ceb"
+      "sha256": "c3d0ebca227c7785e3db0ab8a1ed8c09e6d60513f1a2f05f647f0bf398b78355"
     },
     {
       "path": "knowledge/entities/apollo11-observations.md",
-      "sha256": "9d55500be369f13296b0195d510dc661a1a6843cca3d2ebd291e046de15a2a50"
+      "sha256": "73d5b71693481e6b07500c5cc2f56edac72480751c2a4d88411d939225c30468"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.html",
-      "sha256": "63b6b8b11cbbbff84e47613aa23838f957a23ffd9f78bee1b16715823e2a6e9b"
+      "sha256": "7ecd49867dcbf99124ade5f6924545021cc4769957380ee5ccd5a3ceafa1836f"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.json",
-      "sha256": "13319f989cb03320812dbeeb4406d39b81458464976848783786def0642d3c7a"
+      "sha256": "5b24bc0da1108fd732526f7cf03973b01a2159361d37df356265a4bede59c157"
     },
     {
       "path": "knowledge/entities/apollo11-surface-gauges.md",
-      "sha256": "91893134ebf72174b5e30b2e4861e6774991b6676ac8077fd9019c00a8492a68"
+      "sha256": "a7f1384822a113e2075f8038cf5cf2e4e9eb52a1689b0f18a05b52c9717a066b"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.html",
-      "sha256": "72ded0f398bc21b450c50ec2f43b9501b9b7abfb59dbc5bcd145268d0a826e3b"
+      "sha256": "bbb270a9a131a43910f355e6bc1d2c352e19845a9aea06969f0de3e7955a4740"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.json",
-      "sha256": "159fe17a7eb05a3853bb1e411207365d8c5eed06a9fb02f335e1f70372841b33"
+      "sha256": "2c0aa8f67fb369e329d5888f9612693f86bbe60b7b46f6aca51e2ab5be517ab9"
     },
     {
       "path": "knowledge/entities/apollo11-terrain.md",
-      "sha256": "b8e7e40aa32b02efcbaa695caf1a10445a2160a57c00c70e45a04b4ab18f31ed"
+      "sha256": "f925f7b173975a24c64020c818d9d72b73c9964d30e6594a6909e634237cbc27"
     },
     {
       "path": "knowledge/entities/apollo11-validation.html",
-      "sha256": "e9d3326f6f9f25d8a62f16506f7b24c988cbd2eb7936f5fe616cf48ddc815a4e"
+      "sha256": "a1e70cdf7099cf7ef27caaf19282d06994feba5dc2113c584d6ada32c21be9fa"
     },
     {
       "path": "knowledge/entities/apollo11-validation.json",
-      "sha256": "1f19b417937747816761410ec12fb1cccae412455829338be0c07d23364d8876"
+      "sha256": "aeebe47532b8f90aa7584ef10a0ea3a0d59d229c028635748c52575d67e86a0a"
     },
     {
       "path": "knowledge/entities/apollo11-validation.md",
-      "sha256": "4fccb9f8a4746b9ef0d0056f7ff645104f3bb253125b307802ee1a49a3a49ad4"
+      "sha256": "9079cba4fd1f8029cc0e2b81952e6e9cf2e0ac53ceb474f42846939acd960007"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-lander.html",
+      "sha256": "2406d3d00224fb5aace47212df07f8e86947fb7e4ea67c244232c42fc954cbba"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-lander.json",
+      "sha256": "25b64d9e8a669dd4277444e35f44166ec25965cd8f7c3e75eb2d2e923d17b081"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-lander.md",
+      "sha256": "e7bc03fa3b43ec7174c262ad1c7db6eda33e1a105ecf06a5179afbeaff23b6de"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-observations.html",
+      "sha256": "528ad0c3125b4d8ff6cd06f50c58aec6653c4d8612c438c9d2e23d2f2b63061f"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-observations.json",
+      "sha256": "08d0f22c513f57441b738a854e1e038c0d17a1118c10dbf543cfa31b639a8e95"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-observations.md",
+      "sha256": "97795f6ad71229a848a4e6b049b30414b98cba9b018c36f37a3ddb027f5fcd62"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-rover.html",
+      "sha256": "426d1711b7c06c60aa0472bd105860ef48ab09aa77c48162dca68ca125060cf6"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-rover.json",
+      "sha256": "a914a3718b29c4592a28788b67317d5742c44dcd2b004ef463d6c301d22da99b"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-rover.md",
+      "sha256": "be6f3172d46e5707f2953b94a94a01ded3e251fbcb25886f57ac2290947881e3"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-surface-mechanics.html",
+      "sha256": "dfdecb0f72bb00478e0d5cb0420b5e0af71f09f34d7f6861fed0cdebeb452b36"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-surface-mechanics.json",
+      "sha256": "dd30e780f47ee3dca2f78a4300629a2ddf647e062d9f9ac2972ee900e6dc3a3b"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-surface-mechanics.md",
+      "sha256": "c419280383ca92931fbe83302a7891710fc25112f4902ff7a24856dadbd273c4"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-terrain.html",
+      "sha256": "a97515b9c105d32562ed5c310cc84478e45d485cdcd0071e395a4c7153bf07e4"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-terrain.json",
+      "sha256": "902c43d82871121234af48ac609fb00d765a4b784e308a95947deb3c41e0df42"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-terrain.md",
+      "sha256": "2d05edf57261da291bb42695bdaaec1b98581b6ed41b7536fed37cf844f5a90a"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-validation.html",
+      "sha256": "4165738ed95f137d1859978969b14e5a6b91d681f1e33b4374a7724a3500a1bb"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-validation.json",
+      "sha256": "1eb98e5adfca0f8dbcf9fdbb2fabfc68e46897871059622c66918dda5d87a066"
+    },
+    {
+      "path": "knowledge/entities/chandrayaan3-validation.md",
+      "sha256": "0711c92647969746c8f79d1deca6dcea9eed3f94c1063f16825618bc0ba4eb6d"
+    },
+    {
+      "path": "knowledge/entities/change4-lander.html",
+      "sha256": "c5e08633b361f9608b27fd03fc2b09b2791947ae6d2694af04d1c8888db5da59"
+    },
+    {
+      "path": "knowledge/entities/change4-lander.json",
+      "sha256": "c5cf3da95f3845c9d34f898d78a1c8ac908e86c8c30d16986c036799871f75a4"
+    },
+    {
+      "path": "knowledge/entities/change4-lander.md",
+      "sha256": "009a94f961f3c9d59e2f6eb4643ae30e3a69d120afcfe101dcc55cc0b49fe724"
+    },
+    {
+      "path": "knowledge/entities/change4-observations.html",
+      "sha256": "791effa30921b712289121cc42c04898bc064df18d5fe8f114bf38578ab8b275"
+    },
+    {
+      "path": "knowledge/entities/change4-observations.json",
+      "sha256": "d791ca4283c76eaa8550dcd5a00e4b54b96d978cba63ac499812554bc4ac75cc"
+    },
+    {
+      "path": "knowledge/entities/change4-observations.md",
+      "sha256": "25b5d359d91255af01f6babf18c877e84aa5df995ae300cb8cb3ac829e4d4233"
+    },
+    {
+      "path": "knowledge/entities/change4-rover.html",
+      "sha256": "fa1e87b5afd3b12b7f82ee619dd35d1ddb1d8e7cdb7b198612814183050e417c"
+    },
+    {
+      "path": "knowledge/entities/change4-rover.json",
+      "sha256": "aaae2529888db2a81aa353b76ef3fe0cb2f0900d25fcdc0b310d98c2e9d35f95"
+    },
+    {
+      "path": "knowledge/entities/change4-rover.md",
+      "sha256": "21ced6411591f04c9c1d1cd54a18d6ad82822e14954e413d2fc58168b42d7080"
+    },
+    {
+      "path": "knowledge/entities/change4-surface-mechanics.html",
+      "sha256": "f230d18e5549d2381f0a7a1eb3dfe99d277d73b1751b16b872664c037fa4291c"
+    },
+    {
+      "path": "knowledge/entities/change4-surface-mechanics.json",
+      "sha256": "2f1677c2e06d2dfcefa638334eacaf0b3d9b36978cd45879fc03791c888abd62"
+    },
+    {
+      "path": "knowledge/entities/change4-surface-mechanics.md",
+      "sha256": "3e62ff4add78bddc85ea9edc973358a3d3593c85c4e857e90455757c7d186463"
+    },
+    {
+      "path": "knowledge/entities/change4-terrain.html",
+      "sha256": "2ef60faf7359efa7a51f73d720e7574e24cc7db8860e9dbe6c7daac4644c5f3d"
+    },
+    {
+      "path": "knowledge/entities/change4-terrain.json",
+      "sha256": "a5d846ed4454f097fdffc4afb2956cf09ff856d25beff50deedeeae796631d8e"
+    },
+    {
+      "path": "knowledge/entities/change4-terrain.md",
+      "sha256": "fa13216c24dd5566269b255da27f089747fe5e7563178a9307c7b1c6b1e735ed"
+    },
+    {
+      "path": "knowledge/entities/change4-validation.html",
+      "sha256": "c64b8c82c58671cc1f112c9d5d84f57ac22556541baa871b57f025ff9b1a3c8d"
+    },
+    {
+      "path": "knowledge/entities/change4-validation.json",
+      "sha256": "4ce7a4db9e4c1222026e6699c1a4f0b1ff76cd9e5c47dfe2b0d25f10ffd1b59d"
+    },
+    {
+      "path": "knowledge/entities/change4-validation.md",
+      "sha256": "1f1196471024a9ae4829b4dfd6fde9ba57929b6823246cf4aa4ea932046a899a"
+    },
+    {
+      "path": "knowledge/entities/luna17-lander.html",
+      "sha256": "e09d84f34ac41c00546a9d8bc698dec5f239e600ac749d943f6f478558530647"
+    },
+    {
+      "path": "knowledge/entities/luna17-lander.json",
+      "sha256": "253ccb4f3e8e0c5f747b4a19d7f9c2cad639e452b571331905056b1f13aa2724"
+    },
+    {
+      "path": "knowledge/entities/luna17-lander.md",
+      "sha256": "a49458fd17c89dac005778f78c2f596817ee2c0cbeccf9f14da90f9ce2744f89"
+    },
+    {
+      "path": "knowledge/entities/luna17-observations.html",
+      "sha256": "2a91bab7a28bea151581031ce43ac895df76d1c7b6931f2cfe30da6fe6ccb147"
+    },
+    {
+      "path": "knowledge/entities/luna17-observations.json",
+      "sha256": "b0c99e835dd16aa8cc97248a804de2476297a47fd4869858263cd8e840a19ca4"
+    },
+    {
+      "path": "knowledge/entities/luna17-observations.md",
+      "sha256": "b0a92da7cbfa90b3cacb49e5f068ffb20f05cbe33259d6b63a3c51bfc32eafda"
+    },
+    {
+      "path": "knowledge/entities/luna17-rover.html",
+      "sha256": "70051a1603853b400d6b1704ce3ff95228d08cd5d64a48d0e23f6757db481e1f"
+    },
+    {
+      "path": "knowledge/entities/luna17-rover.json",
+      "sha256": "f284f469141ed349a0fa2bd636802f6424648970331036176dd4dd46c7329eb5"
+    },
+    {
+      "path": "knowledge/entities/luna17-rover.md",
+      "sha256": "569d30f7b29af9ddd9a1b26311fbd3a654efee02f80e149d6c834a312b75445d"
+    },
+    {
+      "path": "knowledge/entities/luna17-surface-mechanics.html",
+      "sha256": "381bfa67b096be6b687a5f058c22ecce5c39557e2995654c4f45888ce5511026"
+    },
+    {
+      "path": "knowledge/entities/luna17-surface-mechanics.json",
+      "sha256": "689bae4242c5b9437128ecbbc70c3e2ed3d69ad11b0c1fd04babe184c66ca856"
+    },
+    {
+      "path": "knowledge/entities/luna17-surface-mechanics.md",
+      "sha256": "9ce12be0a35f6f8a29718841f4747d994b46a793ac302ed6f2f35eab3090c911"
+    },
+    {
+      "path": "knowledge/entities/luna17-terrain.html",
+      "sha256": "2f2cac157c8ed5e7b4e8ac454102408314c34b13540fac91d77ce9aad3f0e6f2"
+    },
+    {
+      "path": "knowledge/entities/luna17-terrain.json",
+      "sha256": "6475f6fe807be7c8f4e52b0a0dff48f3265339da25bbcf61112c2e8e2f916486"
+    },
+    {
+      "path": "knowledge/entities/luna17-terrain.md",
+      "sha256": "7faafbfcb388bdec9115d9e1e1e1eb864238507ed2cdc908a67271c4c02a81c6"
+    },
+    {
+      "path": "knowledge/entities/luna17-validation.html",
+      "sha256": "fe6f5ce5662b7558171ef34243eda312f8b6d2502c0cb859369dea13c04ea218"
+    },
+    {
+      "path": "knowledge/entities/luna17-validation.json",
+      "sha256": "3f651fe570cd824e95ba9c6d31f784dc27a54b7da3bdc0b9b0d543e2a61e0383"
+    },
+    {
+      "path": "knowledge/entities/luna17-validation.md",
+      "sha256": "77597366be385c6849e6b900ec20005cf46d67c695d372ed51959bb900a2ad1f"
     },
     {
       "path": "knowledge/graph.jsonld",
-      "sha256": "279dec74f26148b24982dd51207e64b2c987c0ba633b051ac338c9874dd4893d"
+      "sha256": "5ba887b21b6eb9b9022980986281b36f45fd73601115ef8fc60dd990c374facc"
     },
     {
       "path": "knowledge/index.html",
-      "sha256": "388a7edf76ce7f130d74c04f09fe9402914b48d5243095d7ced2a4f931770bcd"
+      "sha256": "e121e0bd2ef1948228af842f69c25fc9236978753eba4b07237e458bce6c12c9"
     },
     {
       "path": "knowledge/search-index.json",
-      "sha256": "ece252685a7672f587ffabb317bd0a4063e8e32d0588cb2e1302e051784fdf3d"
+      "sha256": "117f55781463c7ccfdfb9c066c5d4c28fe5c965b4c2a7af215a125d2eaae168a"
     },
     {
       "path": "knowledge/vocabulary.html",
-      "sha256": "0cd0f2ad95738947db9beb5d6a5055dd868d9fc6a58bd85e8d6c8a7f2f5b3f83"
+      "sha256": "3c1b973cb3c6055d4ce0d3b281ed1720b1bcde5dcc405684d0c454ddd4469060"
     },
     {
       "path": "llms.txt",
-      "sha256": "f5993ff777f29be11f5c16f7609bab446922e2a59df4500bc48222120ed5a1ac"
+      "sha256": "5f8a157989a2c49e608160b691c282d78c8f40480f096c637f9b95a265cf1742"
     },
     {
       "path": "sitemap.xml",
-      "sha256": "290ba483acb714c16a0b6393eab572d7879090888db5ea0ae3714a98c1508144"
+      "sha256": "6047eac8caa88bcb01322213da2a307d5e8c6b183909ee28c93a82a220e0a08d"
     }
   ],
   "graph": "knowledge/graph.jsonld",

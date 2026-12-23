@@ -1,0 +1,808 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:676541ccc029884e195ce34e353c1012e0d2abbf8e321a2053e826fd98480ed6",
+  "entity": {
+    "id": "change4-terrain",
+    "name": "Von Kármán terrain",
+    "aliases": [
+      "von kármán terrain"
+    ],
+    "description": "Site geology and subsurface layering."
+  },
+  "claims": [
+    {
+      "id": "ce4-crater-basalt-setting",
+      "entity_id": "change4-terrain",
+      "title": "Von Kármán crater and basalt fill",
+      "statement": "Chisenga et al. describe Von Kármán as a pre-Nectarian crater ~186 km in diameter within the South Pole-Aitken Basin and report mare basalt filling around 3.6 Ga in the Imbrian period. They interpret the high-density anomaly ending at the edge of the landing site as suggesting feldspathic crust overlain by considerable mare basalt.",
+      "keywords": [
+        "Von Kármán",
+        "basalt",
+        "crust",
+        "density",
+        "South Pole-Aitken"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The diameter and fill age are approximate, and the crustal configuration is an interpretation of the anomaly."
+      },
+      "limitations": [
+        "The anomaly excerpt does not quantify the basalt thickness at the site."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "The Von Kármán Crater is a pre-Nectarian crater with a diameter of ~186 km [1] within the largest known impact structure on the farside of the Moon, the South Pole-Aitken (SPA) Basin (Figure 1) [2].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports",
+          "citation": "Chisenga C, Yan J, Zhao J, Deng Q, Barriot J-P. (2019). Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region. Sensors 19, 4445.",
+          "excerpt_locator": "Section 1, paragraph 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "source_urls": [
+            {
+              "id": "ce4-chisenga-2019-geology",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6832371/fullTextXML",
+              "title": "Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "Subsequently, the Von Kármán Crater was filled with mare basalt around 3.6 Ga in the Imbrian period [2,5,6].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports",
+          "citation": "Chisenga C, Yan J, Zhao J, Deng Q, Barriot J-P. (2019). Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region. Sensors 19, 4445.",
+          "excerpt_locator": "Section 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "source_urls": [
+            {
+              "id": "ce4-chisenga-2019-geology",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6832371/fullTextXML",
+              "title": "Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "61c49907f6a793ab364641b5d976c7cd4908c39e9dad98d668e5dae17d005ee1",
+          "excerpt": "The high-density anomaly ends on the edge of the Chang’E-4 landing site (red star on Figure 4), which suggests that the landing site is directly above the feldspathic crust, overlain by considerable amount of mare basalt [13].",
+          "source_ids": [
+            "ce4-chisenga-2019-geology"
+          ],
+          "relation": "supports",
+          "citation": "Chisenga C, Yan J, Zhao J, Deng Q, Barriot J-P. (2019). Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region. Sensors 19, 4445.",
+          "excerpt_locator": "Section 3, results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-chisenga-2019-geology.json",
+          "source_urls": [
+            {
+              "id": "ce4-chisenga-2019-geology",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6832371/fullTextXML",
+              "title": "Density Structure of the Von Kármán Crater in the Northwestern South Pole-Aitken Basin: Initial Subsurface Interpretation of the Chang’E-4 Landing Site Region"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-surface-origin-disagreement",
+        "ce4-deep-radar-reflectors"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-crater-basalt-setting"
+    },
+    {
+      "id": "ce4-deep-radar-reflectors",
+      "entity_id": "change4-terrain",
+      "title": "Deep reflectors and interpreted lava layers",
+      "statement": "Lai et al. report reflectors A through E at 51.8 ± 1.1 m, 63.2 ± 1.2 m, 96.2 ± 3.2 m, 130.2 ± 3.7 m, and 225.8 ± 5.5 m, respectively. They interpret the radargram as evidence of multiple lava-infilling events that produced 12, 33, 34, and 96 m-thick lava layers.",
+      "keywords": [
+        "radar",
+        "reflectors",
+        "depth",
+        "lava",
+        "infilling"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The reflector depths have quoted uncertainties, but the excerpt provides no separate uncertainties for the lava-layer thicknesses."
+      },
+      "limitations": [
+        "The lava interpretation is based on the radargram.",
+        "The top of the CH-1 signal is saturated."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The prominent and continuous subsurface reflectors A–E at depths of (A) 51.8 ± 1.1 m, (B) 63.2 ± 1.2 m, (C) 96.2 ± 3.2 m, (D) 130.2 ± 3.7 m, and (E) 225.8 ± 5.5 m can be observed both in the processed radar image and aggregated data traces displayed in terms of signal strength (dB, yellow line) (Fig. 1a).",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports",
+          "citation": "Lai J, Xu Y, Bugiolacchi R, Meng X, Xiao L, et al. (2020). First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside. Nature Communications 11, 3426.",
+          "excerpt_locator": "Results, Fig. 1a",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "source_urls": [
+            {
+              "id": "ce4-lai-2020-lpr-deep",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7347897/fullTextXML",
+              "title": "First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The radargram provides direct evidence of multiple lava-infilling events having occurred within the VK crater, resulting in 12, 33, 34, and 96 m-thick lava layers at the CE-4 site.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports",
+          "citation": "Lai J, Xu Y, Bugiolacchi R, Meng X, Xiao L, et al. (2020). First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside. Nature Communications 11, 3426.",
+          "excerpt_locator": "Discussion, final paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "source_urls": [
+            {
+              "id": "ce4-lai-2020-lpr-deep",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7347897/fullTextXML",
+              "title": "First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "The penetrating depth of LPR CH-1 can reach up to ~330 m (Supplementary Note 2 and Supplementary Fig. 2), although the top section of the radar signals becomes saturated due to the strong coupling effects from the electromagnetic interaction with the metal in the rover.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "qualifies",
+          "citation": "Lai J, Xu Y, Bugiolacchi R, Meng X, Xiao L, et al. (2020). First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside. Nature Communications 11, 3426.",
+          "excerpt_locator": "Results, lunar-penetrating radar",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "source_urls": [
+            {
+              "id": "ce4-lai-2020-lpr-deep",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7347897/fullTextXML",
+              "title": "First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-radar-depth-limits",
+        "ce4-radar-loss-tangent"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-deep-radar-reflectors"
+    },
+    {
+      "id": "ce4-mare-age-abstract",
+      "entity_id": "change4-terrain",
+      "title": "Mare basalt ages as reported",
+      "statement": "A 2018 EPSC conference abstract by Huang et al. gives an absolute model age of 3.6 Ga (+.09, -.2) for the mare unit within Von Kármán crater. Ding et al. (2024) separately refer to local basalt that erupted 390 million years ago. The excerpts do not establish whether both refer to the same unit, and the two ages are recorded without resolution.",
+      "keywords": [
+        "mare",
+        "basalt",
+        "age",
+        "conference abstract"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The abstract prints the bounds as +.09 and -.2; no uncertainty is quoted for the 390 million year figure."
+      },
+      "limitations": [
+        "The 3.6 Ga value comes from a conference abstract; the journal paper was not retrieved."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961",
+          "excerpt": "The absolute model age of the mare unit within Von Kármán crater is 3.6 Ga (+.09, -.2)",
+          "source_ids": [
+            "ce4-huang-2018-epsc-abstract"
+          ],
+          "relation": "supports",
+          "citation": "Huang, J. et al. (2018). Geological Characteristics of Von Kármán Crater, Northwestern South Pole-Aitken Basin: Chang'E-4 Landing Site Region. EPSC Abstracts 12, EPSC2018-377 (conference abstract).",
+          "excerpt_locator": "Section 4, Summary and Conclusions",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "source_urls": [
+            {
+              "id": "ce4-huang-2018-epsc-abstract",
+              "url": "https://meetingorganizer.copernicus.org/EPSC2018/EPSC2018-377.pdf",
+              "title": "EPSC 2018 conference abstract EPSC2018-377"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "The regolith of the CE-4 site was mainly produced by in-situ weathering of the local basalt that erupted 390 million years ago27,45, although a certain amount of impact-ejected materials had contributed to the region from Finsen, Zhinyu, and other craters.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies",
+          "citation": "Ding L, Zhou R, Yu T, et al. (2024). Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin. Nature Communications 15, 2098.",
+          "excerpt_locator": "Discussion / Results, regolith origin",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2024-terramechanics",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11258293/fullTextXML",
+              "title": "Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-crater-basalt-setting",
+        "ce4-surface-origin-disagreement"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-mare-age-abstract"
+    },
+    {
+      "id": "ce4-radar-loss-tangent",
+      "entity_id": "change4-terrain",
+      "title": "Loss tangent estimates by source and correction",
+      "statement": "Li et al. estimate tanδ = (5 ± 2) × 10−3 and argue it appears to preclude an intact, dense lava flow in the shallow sequence, which they say would yield tanδ >10−2. Lai et al. report tanδ = 0.0060 ± 0.0001 for R2, tanδ = 0.0051 ± 0.0001 for R3, and tanδ = 0.0041 ± 0.0001 for R4.",
+      "keywords": [
+        "radar",
+        "loss tangent",
+        "correction",
+        "lava",
+        "penetration"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each estimate has a quoted uncertainty, and Lai et al.’s estimates vary with the correction used."
+      },
+      "limitations": [
+        "Li et al.’s inference about dense lava applies to the sequence they analyzed, not to all depths."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "for the CE-4 landing site, was estimated to be tanδ = (5 ± 2) × 10−3; this value appears to preclude an intact, dense lava flow layer in this sequence, because such a material would increase the loss tangent (tanδ >10−2) and prevent deep penetration (21).",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results, loss tangent",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "4ca78947b902ca955235bcb4276526aca802e43d7fffc378ee479f208c179d50",
+          "excerpt": "For R2 correction, tanδ = 0.0060 ± 0.0001; for R3 correction, tanδ = 0.0051 ± 0.0001; for R4 correction, tanδ = 0.0041 ± 0.0001.",
+          "source_ids": [
+            "ce4-lai-2020-lpr-deep"
+          ],
+          "relation": "supports",
+          "citation": "Lai J, Xu Y, Bugiolacchi R, Meng X, Xiao L, et al. (2020). First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside. Nature Communications 11, 3426.",
+          "excerpt_locator": "Simulation / loss tangent results",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lai-2020-lpr-deep.json",
+          "source_urls": [
+            {
+              "id": "ce4-lai-2020-lpr-deep",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7347897/fullTextXML",
+              "title": "First look by the Yutu-2 rover at the deep subsurface structure at the lunar farside"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units",
+        "ce4-deep-radar-reflectors"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-radar-loss-tangent"
+    },
+    {
+      "id": "ce4-regolith-thickness-abstract",
+      "entity_id": "change4-terrain",
+      "title": "Pre-landing regolith thickness estimate",
+      "statement": "A 2018 EPSC conference abstract by Huang et al. estimates regolith about 2.5 m to 7.5 m thick in the landing area. Li et al.'s later radar interpretation instead assigns a Unit 1 of up to 12 m to lunar regolith; the two are not merged here.",
+      "keywords": [
+        "regolith",
+        "thickness",
+        "conference abstract"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The abstract gives a range without a stated uncertainty."
+      },
+      "limitations": [
+        "This is a conference abstract; the journal paper was not retrieved."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "a57fe389334d84f53e5437b67a9d123c793275cb1ae265a3e0be68ae19b0e961",
+          "excerpt": "The thickness of the regolith is estimated to be ~2.5 m to 7.5 m in the landing area",
+          "source_ids": [
+            "ce4-huang-2018-epsc-abstract"
+          ],
+          "relation": "supports",
+          "citation": "Huang, J. et al. (2018). Geological Characteristics of Von Kármán Crater, Northwestern South Pole-Aitken Basin: Chang'E-4 Landing Site Region. EPSC Abstracts 12, EPSC2018-377 (conference abstract).",
+          "excerpt_locator": "Section 4, Summary and Conclusions",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-huang-2018-epsc-abstract.json",
+          "source_urls": [
+            {
+              "id": "ce4-huang-2018-epsc-abstract",
+              "url": "https://meetingorganizer.copernicus.org/EPSC2018/EPSC2018-377.pdf",
+              "title": "EPSC 2018 conference abstract EPSC2018-377"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "The subsurface can be divided into three units: Unit 1 (up to 12 m) consists of lunar regolith, unit 2 (depth range, 12 to 24 m) consists of coarser materials with embedded rocks, and unit 3 (depth range, 24 to 40 m) contains alternating layers of coarse and fine materials.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results / Conclusions summary",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-regolith-thickness-abstract"
+    },
+    {
+      "id": "ce4-shallow-density-models",
+      "entity_id": "change4-terrain",
+      "title": "Two shallow density model estimates",
+      "statement": "Li et al. report that two models reach different asymptotic densities at about 5.8 m depth: 1.90 ± 0.08 g/cm3 and 1.67 ± 0.07 g/cm3, respectively.",
+      "keywords": [
+        "density",
+        "radar",
+        "models",
+        "depth",
+        "regolith"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Each asymptotic value has its own quoted uncertainty, and the depth is approximate."
+      },
+      "limitations": [
+        "The densities depend on the model used."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Applying two different models (22, 23), we obtained two slightly different trends reaching the asymptotic values 1.90 ± 0.08 g/cm3 (22) and 1.67 ± 0.07 g/cm3 (23) at about 5.8 m depth.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results, density",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-shallow-radar-units"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-shallow-density-models"
+    },
+    {
+      "id": "ce4-shallow-radar-units",
+      "entity_id": "change4-terrain",
+      "title": "Three shallow radar units",
+      "statement": "Li et al. interpret Unit 1 (up to 12 m) as lunar regolith, Unit 2 (12 to 24 m) as coarser material with embedded rocks, and Unit 3 (24 to 40 m) as alternating coarse and fine layers.",
+      "keywords": [
+        "radar",
+        "layering",
+        "regolith",
+        "rocks",
+        "depth"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The quoted intervals have no stated error bounds, and the analysis assumes radar velocity does not appreciably change with depth or vary across the section."
+      },
+      "limitations": [
+        "The shallow analysis does not establish material properties at the base of the ejecta."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "The subsurface can be divided into three units: Unit 1 (up to 12 m) consists of lunar regolith, unit 2 (depth range, 12 to 24 m) consists of coarser materials with embedded rocks, and unit 3 (depth range, 24 to 40 m) contains alternating layers of coarse and fine materials.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "supports",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results / Conclusions summary",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Given the lack of any other information, we assumed that this velocity does not appreciably change with depth and that it does not vary across the entire radar section.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Results, velocity analysis",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "09f70f3d29f523eae53e9bf98c2c689bc9cec4013b0515e0fca32f14cac5b854",
+          "excerpt": "Last, the lack of a detectable radar signal below 40 m does not allow us to make any definite conclusion about the properties of the materials at the base of the ejecta, although we can speculate that the granular materials extend beneath such a depth; accordingly, the upper contact of the mare basal layer must be deeper than 40 m.",
+          "source_ids": [
+            "ce4-li-2020-lpr-layering"
+          ],
+          "relation": "qualifies",
+          "citation": "Li C, Su Y, Pettinelli E, Xing S, Ding C, Liu J, et al. (2020). The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar. Science Advances 6, eaay6898.",
+          "excerpt_locator": "Discussion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-li-2020-lpr-layering.json",
+          "source_urls": [
+            {
+              "id": "ce4-li-2020-lpr-layering",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7043921/fullTextXML",
+              "title": "The Moon’s farside shallow subsurface structure unveiled by Chang’E-4 Lunar Penetrating Radar"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-radar-depth-limits",
+        "ce4-shallow-density-models"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-shallow-radar-units"
+    },
+    {
+      "id": "ce4-surface-origin-disagreement",
+      "entity_id": "change4-terrain",
+      "title": "Different interpretations of surface material origin",
+      "statement": "Di et al. and Lin et al. attribute the explored surface material mainly to Finsen, with possible contributions from Alder, rather than to underlying mare basalt. Ding et al. instead attribute site regolith mainly to in-situ weathering of local basalt that erupted 390 million years ago, with contributions from Finsen, Zhinyu, and other craters.",
+      "keywords": [
+        "regolith",
+        "provenance",
+        "Finsen",
+        "Alder",
+        "Zhinyu",
+        "basalt"
+      ],
+      "evidence_type": "historical-reconstruction",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts do not give numerical fractions for the contributions of the proposed sources."
+      },
+      "limitations": [
+        "The sources describe explored surface material or site regolith and do not establish that they refer to the same material at the same scale."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a",
+          "excerpt": "This superimposition relationship indicates that the surface material explored by the Yutu-2 rover should be lunar deep interior material excavated from the nearby Finsen crater with possible contributions from Alder crater, not the underlying mare basalt (Di et al., 2019).",
+          "source_ids": [
+            "ce4-di-2022-traverse-mapping"
+          ],
+          "relation": "supports",
+          "citation": "Di K, Liu Z, Wan W, Gou S, Yu T, Wang J, et al. (2022). Applications of photogrammetry and remote sensing technologies in Chang’e-4 mission. Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci. XLIII-B3-2022, 1053.",
+          "excerpt_locator": "Section 3.4",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "source_urls": [
+            {
+              "id": "ce4-di-2022-traverse-mapping",
+              "url": "https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1053/2022/isprs-archives-XLIII-B3-2022-1053-2022.pdf",
+              "title": "Applications of photogrammetry and remote sensing technologies in Chang’e-4 mission"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "50d7e6db9114c456c38dad351c819c5dc66fbd51dc7fcc609ed48d6886ef8136",
+          "excerpt": "These surface materials were delivered mainly from the neighboring Finsen crater, with possible additional contributions from Alder crater, but not from the underlying mare basalts.",
+          "source_ids": [
+            "ce4-lin-2020-vnis-olivine-norite"
+          ],
+          "relation": "supports",
+          "citation": "Lin H, He Z, Yang W, Lin Y, Xu R, Zhang C, et al. (2020). Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool. National Science Review 7, 913-920.",
+          "excerpt_locator": "Discussion, conclusion",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lin-2020-vnis-olivine-norite.json",
+          "source_urls": [
+            {
+              "id": "ce4-lin-2020-vnis-olivine-norite",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8288882/fullTextXML",
+              "title": "Olivine-norite rock detected by the lunar rover Yutu-2 likely crystallized from the SPA-impact melt pool"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "458a95cba5e67ab296673277214a5f1e97e1b6393690941d0a49091bf3b7ed6b",
+          "excerpt": "The regolith of the CE-4 site was mainly produced by in-situ weathering of the local basalt that erupted 390 million years ago27,45, although a certain amount of impact-ejected materials had contributed to the region from Finsen, Zhinyu, and other craters.",
+          "source_ids": [
+            "ce4-ding-2024-terramechanics"
+          ],
+          "relation": "qualifies",
+          "citation": "Ding L, Zhou R, Yu T, et al. (2024). Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin. Nature Communications 15, 2098.",
+          "excerpt_locator": "Discussion / Results, regolith origin",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-ding-2024-terramechanics.json",
+          "source_urls": [
+            {
+              "id": "ce4-ding-2024-terramechanics",
+              "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11258293/fullTextXML",
+              "title": "Lunar rock investigation and tri-aspect characterization of lunar farside regolith by a digital twin"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-spectral-origin-disagreement",
+        "ce4-crater-basalt-setting"
+      ],
+      "entity_name": "Von Kármán terrain",
+      "aliases": [
+        "von kármán terrain"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-surface-origin-disagreement"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

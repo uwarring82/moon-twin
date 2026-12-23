@@ -1,0 +1,215 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:676541ccc029884e195ce34e353c1012e0d2abbf8e321a2053e826fd98480ed6",
+  "entity": {
+    "id": "change4-rover",
+    "name": "Yutu-2 rover",
+    "aliases": [
+      "yutu-2 rover"
+    ],
+    "description": "Traverse and tracks."
+  },
+  "claims": [
+    {
+      "id": "ce4-march-2022-traverse",
+      "entity_id": "change4-rover",
+      "title": "Traverse total as of March 2022",
+      "statement": "Di et al. report that Yutu-2 had traversed 1087.1 m as of 9 March 2022. The LROC estimate of 502 meters is a track-based lower limit through the earlier date of 18 Oct 2020.",
+      "keywords": [
+        "Yutu-2",
+        "traverse",
+        "distance",
+        "mapping",
+        "tracks"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Di et al.’s excerpt does not quote an uncertainty for the traverse total."
+      },
+      "limitations": [
+        "The excerpts do not provide a comparison at a shared cutoff date."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a",
+          "excerpt": "As of 9 March 2022, the rover Yutu-2 (Jade Rabbit-2) had traversed 1087.1 m",
+          "source_ids": [
+            "ce4-di-2022-traverse-mapping"
+          ],
+          "relation": "supports",
+          "citation": "Di K, Liu Z, Wan W, Gou S, Yu T, Wang J, et al. (2022). Applications of photogrammetry and remote sensing technologies in Chang’e-4 mission. Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci. XLIII-B3-2022, 1053.",
+          "excerpt_locator": "Section 2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json",
+          "source_urls": [
+            {
+              "id": "ce4-di-2022-traverse-mapping",
+              "url": "https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1053/2022/isprs-archives-XLIII-B3-2022-1053-2022.pdf",
+              "title": "Applications of photogrammetry and remote sensing technologies in Chang’e-4 mission"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "qualifies",
+          "citation": "Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, traverse paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "source_urls": [
+            {
+              "id": "ce4-lroc-2020-rover-tracks",
+              "url": "https://lroc.im-ldi.com/images/1168",
+              "title": "LROC featured image 1168 (NAC M1357657468LR)"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-orbital-track-distances",
+        "ce4-unresolved-tracks"
+      ],
+      "entity_name": "Yutu-2 rover",
+      "aliases": [
+        "yutu-2 rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-rover.html#ce4-march-2022-traverse"
+    },
+    {
+      "id": "ce4-orbital-track-distances",
+      "entity_id": "change4-rover",
+      "title": "Traverse distances estimated from orbital tracks",
+      "statement": "Robinson’s June 2019 LROC post reports 186 meters from the rover tracks. The 2020 LROC product estimates 502 meters through 18 Oct 2020 and treats it as a lower limit because Yutu-2 may have backtracked.",
+      "keywords": [
+        "Yutu-2",
+        "traverse",
+        "tracks",
+        "LROC",
+        "backtracking"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "change-4",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "No numerical error bounds are quoted, and possible backtracking makes the later estimate a lower limit."
+      },
+      "limitations": [
+        "The estimates cover different dates.",
+        "Some track portions are only faintly visible."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "LROC has now imaged the site five times (since the landing) and observed Yutu-2 to have traveled a total of 186 meters (distance measured using the rover tracks).",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "supports",
+          "citation": "Robinson M. (27 June 2019). LROC post 1109, Yutu-2 traverse and landing site as of 3 June 2019. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, paragraph 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "source_urls": [
+            {
+              "id": "ce4-robinson-2019-lroc-rover-june",
+              "url": "https://lroc.im-ldi.com/images/1109",
+              "title": "LROC featured image 1109 (NAC M1314237625L)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02",
+          "excerpt": "Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.",
+          "source_ids": [
+            "ce4-lroc-2020-rover-tracks"
+          ],
+          "relation": "supports",
+          "citation": "Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, traverse paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json",
+          "source_urls": [
+            {
+              "id": "ce4-lroc-2020-rover-tracks",
+              "url": "https://lroc.im-ldi.com/images/1168",
+              "title": "LROC featured image 1168 (NAC M1357657468LR)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d",
+          "excerpt": "If you squint, portions of the rover tracks are visible as a dark path in the images from April, May, and possibly June.",
+          "source_ids": [
+            "ce4-robinson-2019-lroc-rover-june"
+          ],
+          "relation": "qualifies",
+          "citation": "Robinson M. (27 June 2019). LROC post 1109, Yutu-2 traverse and landing site as of 3 June 2019. NASA/GSFC/Arizona State University.",
+          "excerpt_locator": "Body text, paragraph 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json",
+          "source_urls": [
+            {
+              "id": "ce4-robinson-2019-lroc-rover-june",
+              "url": "https://lroc.im-ldi.com/images/1109",
+              "title": "LROC featured image 1109 (NAC M1314237625L)"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ce4-march-2022-traverse",
+        "ce4-unresolved-tracks"
+      ],
+      "entity_name": "Yutu-2 rover",
+      "aliases": [
+        "yutu-2 rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-rover.html#ce4-orbital-track-distances"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

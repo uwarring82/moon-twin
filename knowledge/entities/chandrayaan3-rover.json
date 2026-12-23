@@ -1,0 +1,629 @@
+{
+  "schema_version": "0.1.0",
+  "snapshot_id": "sha256:676541ccc029884e195ce34e353c1012e0d2abbf8e321a2053e826fd98480ed6",
+  "entity": {
+    "id": "chandrayaan3-rover",
+    "name": "Pragyan rover",
+    "aliases": [
+      "pragyan rover"
+    ],
+    "description": "Traverse and elemental analysis."
+  },
+  "claims": [
+    {
+      "id": "ch3-apxs-highland-composition",
+      "entity_id": "chandrayaan3-rover",
+      "title": "Anorthosite and mafic enrichment",
+      "statement": "Vadawale et al. describe the terrain sampled by 23 APXS measurements as fairly uniform and primarily ferroan anorthosite, while relatively high magnesium with respect to calcium suggests further mafic material. Ray et al. report Al2O3 = 26.1 ± 1.41 wt%, FeO+MgO = 14.4 ± 0.67 wt%, and Mg# (70), compared with global FHT averages of Al2O3 = 29.6 ± 0.6 wt%, FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5. Ray et al. interpret the enrichment as evidence of impact-driven mixing and excavation rather than a direct representation of the primary flotation crust.",
+      "keywords": [
+        "APXS",
+        "anorthosite",
+        "magnesium",
+        "mafic",
+        "highlands"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "Ray et al. quote ± values for oxide abundances but give no uncertainty for Mg# in the excerpt."
+      },
+      "limitations": [
+        "The APXS observations sample discrete points along the rover traverse.",
+        "The proposed origin of the enrichment is an interpretation."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "ed988b36b4035619ad15f957fd3cc1a31449417d5a2cee1b832f7ec4f35881cc",
+          "excerpt": "The 23 measurements in the vicinity of the Chandrayaan-3 landing site show that the local lunar terrain in this region is fairly uniform and primarily composed of ferroan anorthosite (FAN), a product of the lunar magma ocean (LMO) crystallization.",
+          "source_ids": [
+            "ch3-vadawale-2024-apxs-elements"
+          ],
+          "relation": "supports",
+          "citation": "Vadawale, S. V. et al. (2024). Chandrayaan-3 APXS elemental abundance measurements at lunar high latitude. Nature 633, 327–331.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "source_urls": [
+            {
+              "id": "ch3-vadawale-2024-apxs-elements",
+              "url": "https://www.nature.com/articles/s41586-024-07870-7",
+              "title": "journal article (abstract page)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "ed988b36b4035619ad15f957fd3cc1a31449417d5a2cee1b832f7ec4f35881cc",
+          "excerpt": "However, observation of relatively higher magnesium abundance with respect to calcium in APXS measurements suggests the mixing of further mafic material.",
+          "source_ids": [
+            "ch3-vadawale-2024-apxs-elements"
+          ],
+          "relation": "supports",
+          "citation": "Vadawale, S. V. et al. (2024). Chandrayaan-3 APXS elemental abundance measurements at lunar high latitude. Nature 633, 327–331.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-vadawale-2024-apxs-elements.json",
+          "source_urls": [
+            {
+              "id": "ch3-vadawale-2024-apxs-elements",
+              "url": "https://www.nature.com/articles/s41586-024-07870-7",
+              "title": "journal article (abstract page)"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The Chandrayaan-3 soils are less feldspathic (Al2O3 = 26.1 ± 1.41 wt%), more maﬁc (FeO+MgO = 14.4 ± 0.67 wt%), and exhibit elevated Mg# (70) compared with global FHT averages (Al2O3 = 29.6 ± 0.6 wt%; FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5).",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The elevated Mg# and maﬁc enrichment at the landing site point toward impact-driven mixing and excavation processes, rather than directly representing the composition of the primary ﬂotation crust.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Abstract",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Methods, APXS measurements",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-traverse-sampling",
+        "ch3-primary-area-composition"
+      ],
+      "entity_name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-highland-composition"
+    },
+    {
+      "id": "ch3-apxs-oxide-means",
+      "entity_id": "chandrayaan3-rover",
+      "title": "APXS mean oxide abundances",
+      "statement": "Ray et al. tabulate mean abundances from the APXS site data (wt%): SiO2 43.3 ± 2.03, TiO2 0.282 ± 0.056, Al2O3 26.1 ± 1.41, FeO 6.3 ± 0.32, MnO 0.095 ± 0.013, MgO 8.1 ± 0.59, CaO 14.8 ± 0.78, Na2O 0.264 ± 0.056, K2O 0.046 ± 0.007 and Cr2O3 0.123 ± 0.029. The same table gives feldspathic highland terrane means of SiO2 44.24, Al2O3 29.6, FeO 3.82, MgO 4.33 and CaO 16.8 wt%.",
+      "keywords": [
+        "APXS",
+        "oxides",
+        "abundance",
+        "highland"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpts do not define what the ± values represent."
+      },
+      "limitations": [
+        "The highland terrane column is taken from a cited reference, not measured by Chandrayaan-3."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/4/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "SiO2 wt% 43.3 2.03 44.24 0.2 TiO2 wt% 0.282 0.056 0.184 0.02 Al2O3 wt% 26.1 1.41 29.6 0.6 FeO wt% 6.3 0.32 3.82 0.18 MnO wt% 0.095 0.013 0.061 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Table 1 (columns: oxide, unit, site mean, ±, feldspathic highland terrane mean, ±)",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/5/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "MgO wt% 8.1 0.59 4.33 0.57 CaO wt% 14.8 0.78 16.8 0.3 Na2O wt% 0.264 0.056 0.343 0.01 K2O wt% 0.046 0.007 0.028 0.004 Cr2O3 wt% 0.123 0.029 0.080 0.005",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Table 1 (columns: oxide, unit, site mean, ±, feldspathic highland terrane mean, ±)",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Methods, APXS measurements",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/6/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "typical composition of the surface of the feldspathic highland terrane given by ref. no.10.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "qualifies",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Table 1 note",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-highland-composition"
+      ],
+      "entity_name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-oxide-means"
+    },
+    {
+      "id": "ch3-apxs-traverse-sampling",
+      "entity_id": "chandrayaan3-rover",
+      "title": "APXS sampling along Pragyan's traverse",
+      "statement": "Ray et al. report APXS measurements at 23 discrete points along a traverse of ~103 m. The APXS field of view on the lunar surface varied from 90 to 150 mm depending on viewing distance. ISRO's note places the 23 measurements within 50 m of the landing site, with about 20 minutes to about 3 hours per location and about 31 hours in total.",
+      "keywords": [
+        "Pragyan",
+        "traverse",
+        "APXS",
+        "sampling",
+        "footprint"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The traverse length is approximate, and the field of view is given as a range rather than for each point."
+      },
+      "limitations": [
+        "The samples are discrete, and the excerpts do not give their coordinates."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The measurements were acquired at a total of 23 discrete points along the rover traverse of ~103 m16.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Methods, APXS measurements",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "31206c16e8e0de565c9401cd548f7f816ea232315548c3f4389c3308dc8e516d",
+          "excerpt": "The APXS ﬁeld of view on the Lunar surface varied from 90 to 150 mm16, depending on the viewing distance.",
+          "source_ids": [
+            "ch3-ray-2026-apxs-highland"
+          ],
+          "relation": "supports",
+          "citation": "Ray, D., Sinha, R. K., Vadawale, S. V., Shanmugam, M. & Bhardwaj, A. (2026). Chandrayaan-3 APXS measurements reveal Lunar highland compositional diversity and meteorite connections. npj Space Exploration 2, 25.",
+          "excerpt_locator": "Methods, APXS measurements",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-ray-2026-apxs-highland.json",
+          "source_urls": [
+            {
+              "id": "ch3-ray-2026-apxs-highland",
+              "url": "https://www.nature.com/articles/s44453-026-00041-0.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The analysis from 23 measurements at different locations within 50-metre of the Chandrayaan-3 landing site – Shiv Shakti point – showed that the lunar regolith is uniform in elemental composition",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports",
+          "citation": "Indian Space Research Organisation (2024). PRL-built APXS on Pragyan Rover of Chandrayaan-3 made the First Elemental Abundance Measurements of Lunar Soil in the South Polar Region of the Moon. ISRO note, 21 August 2024.",
+          "excerpt_locator": "Page 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2024-apxs-note",
+              "url": "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf",
+              "title": "ISRO APXS results note"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/2/quote",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The observation time at each location varied from about 20 minutes (minimum) to about 3 hours (maximum), depending on the mission requirement plan; with a total observation duration of about 31 hours over the mission period of 10 days.",
+          "source_ids": [
+            "ch3-isro-2024-apxs-note"
+          ],
+          "relation": "supports",
+          "citation": "Indian Space Research Organisation (2024). PRL-built APXS on Pragyan Rover of Chandrayaan-3 made the First Elemental Abundance Measurements of Lunar Soil in the South Polar Region of the Moon. ISRO note, 21 August 2024.",
+          "excerpt_locator": "Page 2",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2024-apxs-note",
+              "url": "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf",
+              "title": "ISRO APXS results note"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-apxs-highland-composition",
+        "ch3-sulfur-abundance",
+        "ch3-traverse-and-primary-data"
+      ],
+      "entity_name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-traverse-sampling"
+    },
+    {
+      "id": "ch3-libs-elements",
+      "entity_id": "chandrayaan3-rover",
+      "title": "LIBS elemental detections",
+      "statement": "ISRO reports an unambiguous in-situ detection of Sulphur (S) with LIBS. Its preliminary analysis lists Aluminum (Al), Sulphur (S), Calcium (Ca), Iron (Fe), Chromium (Cr), and Titanium (Ti), with further measurements revealing manganese (Mn), silicon (Si), and oxygen (O). ISRO says investigation of Hydrogen was underway.",
+      "keywords": [
+        "LIBS",
+        "sulfur",
+        "elements",
+        "hydrogen",
+        "detection"
+      ],
+      "evidence_type": "observation",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The report calls the initial elemental analysis preliminary and does not report a hydrogen detection."
+      },
+      "limitations": [
+        "The excerpts report elemental presence, not quantitative LIBS abundances."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "4a1bd23daea62d3750d97f551acc7cd2f08e992294751c6adb70dabf8e2ee8b7",
+          "excerpt": "These in-situ measurements confirm the presence of Sulphur (S) in the region unambiguously, something that was not feasible by the instruments onboard the orbiters.",
+          "source_ids": [
+            "ch3-isro-2023-libs-sulfur"
+          ],
+          "relation": "supports",
+          "citation": "ISRO (2023). LIBS confirms the presence of Sulphur (S) on the lunar surface through unambiguous in-situ measurements. 28 August 2023.",
+          "excerpt_locator": "Paragraph 1",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2023-libs-sulfur",
+              "url": "https://www.isro.gov.in/LIBSResults.html",
+              "title": "ISRO web statement"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "4a1bd23daea62d3750d97f551acc7cd2f08e992294751c6adb70dabf8e2ee8b7",
+          "excerpt": "Preliminary analyses, graphically represented, have unveiled the presence of Aluminum (Al), Sulphur (S), Calcium (Ca), Iron (Fe), Chromium (Cr), and Titanium (Ti) on the lunar surface. Further measurements have revealed the presence of manganese (Mn), silicon (Si), and oxygen (O). Thorough investigation regarding the presence of Hydrogen is underway.",
+          "source_ids": [
+            "ch3-isro-2023-libs-sulfur"
+          ],
+          "relation": "supports",
+          "citation": "ISRO (2023). LIBS confirms the presence of Sulphur (S) on the lunar surface through unambiguous in-situ measurements. 28 August 2023.",
+          "excerpt_locator": "Paragraph 3",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2023-libs-sulfur",
+              "url": "https://www.isro.gov.in/LIBSResults.html",
+              "title": "ISRO web statement"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-sulfur-abundance",
+        "ch3-apxs-highland-composition"
+      ],
+      "entity_name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-libs-elements"
+    },
+    {
+      "id": "ch3-sulfur-abundance",
+      "entity_id": "chandrayaan3-rover",
+      "title": "Sulfur abundance along the traverse",
+      "statement": "Sinha et al. report S abundances of 900-1400 ppm along the Pragyan traverse, with a mean of 1200 ppm. They quote a landing-site mean of 1200 ± 200 ppm, higher than the reported highland-soil values for Apollo 16 (290-900 ppm) and Luna 20 (800 ppm).",
+      "keywords": [
+        "sulfur",
+        "abundance",
+        "Pragyan",
+        "Apollo",
+        "highlands"
+      ],
+      "evidence_type": "computed",
+      "assessment": "source-linked",
+      "applicability": {
+        "site": "chandrayaan-3",
+        "valid_from": null,
+        "valid_until": null,
+        "time_basis": "unspecified",
+        "modes": [
+          "replay",
+          "now",
+          "sandbox"
+        ],
+        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+      },
+      "uncertainty": {
+        "status": "unknown",
+        "note": "The excerpt quotes ± 200 ppm for the landing-site mean without specifying what that uncertainty represents."
+      },
+      "limitations": [
+        "The abundance comparison does not establish sulfur origin.",
+        "APXS did not perform isotope-level measurements."
+      ],
+      "evidence": [
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "the S content (mean abundance: 1200 ± 200 ppm) in the landing site is higher relative to the highland soils from Apollo 16 (290-900 ppm) and Luna 20 (800 ppm) landing sites.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports",
+          "citation": "Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth & Environment 6, 321.",
+          "excerpt_locator": "Discussion of Fig. 4",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "source_urls": [
+            {
+              "id": "ch3-sinha-2025-volatiles-sulfur",
+              "url": "https://www.nature.com/articles/s43247-025-02305-1.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/1/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "The S content measured along the Pragyan traverse path ranges between 900-1400 ppm (mean abundance: 1200 ppm), which is approximately 200-400 ppm higher than what would be contributed by Type I CC meteorites.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "supports",
+          "citation": "Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth & Environment 6, 321.",
+          "excerpt_locator": "Discussion of Fig. 4",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "source_urls": [
+            {
+              "id": "ch3-sinha-2025-volatiles-sulfur",
+              "url": "https://www.nature.com/articles/s43247-025-02305-1.pdf",
+              "title": "journal article"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/3/quote",
+          "sha256": "f21e788aa9f47fe0b59bede90c54f299c6fa8b15a2bce20efeedd0eed0bbe621",
+          "excerpt": "However, the APXS experiment aboard the Chandrayaan-3 mission did not perform isotope-level measurements; therefore, this scenario cannot be examined.",
+          "source_ids": [
+            "ch3-sinha-2025-volatiles-sulfur"
+          ],
+          "relation": "qualifies",
+          "citation": "Sinha, R. K. et al. (2025). Primitive lunar mantle materials at the Chandrayaan-3 landing site. Communications Earth & Environment 6, 321.",
+          "excerpt_locator": "Discussion, solar-wind implantation alternative",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-sinha-2025-volatiles-sulfur.json",
+          "source_urls": [
+            {
+              "id": "ch3-sinha-2025-volatiles-sulfur",
+              "url": "https://www.nature.com/articles/s43247-025-02305-1.pdf",
+              "title": "journal article"
+            }
+          ]
+        }
+      ],
+      "related_claims": [
+        "ch3-libs-elements",
+        "ch3-isotope-gap"
+      ],
+      "entity_name": "Pragyan rover",
+      "aliases": [
+        "pragyan rover"
+      ],
+      "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-sulfur-abundance"
+    }
+  ],
+  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+}

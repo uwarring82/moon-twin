@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yutu-2 rover · Moon Twin</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+<link rel="describedby" href="../../llms.txt"><link rel="alternate" type="text/markdown" href="change4-rover.md">
+<style>.knowledge code,.knowledge a,.knowledge blockquote{overflow-wrap:anywhere}.knowledge blockquote{margin:1rem 0;padding-left:1rem;border-left:2px solid currentColor}.knowledge section{margin:2rem 0}.knowledge dd{margin-bottom:.8rem}.knowledge .evidence{font-size:.92em}.knowledge nav a{display:inline-block;margin-right:1rem}</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
+<nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
+<main id="main" class="reading-page knowledge"><h1>Yutu-2 rover</h1><p>Traverse and tracks.</p><p>This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<p><a href="change4-rover.json">Structured records</a> · <a href="change4-rover.md" download>Markdown download</a></p>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:676541ccc029884e195ce34e353c1012e0d2abbf8e321a2053e826fd98480ed6</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<nav aria-label="Claims"><a href="#ce4-march-2022-traverse">Traverse total as of March 2022</a> <a href="#ce4-orbital-track-distances">Traverse distances estimated from orbital tracks</a></nav>
+<section id="ce4-march-2022-traverse"><h2>Traverse total as of March 2022</h2><p>Di et al. report that Yutu-2 had traversed 1087.1 m as of 9 March 2022. The LROC estimate of 502 meters is a track-based lower limit through the earlier date of 18 Oct 2020.</p>
+<p><strong>computed</strong> · source-linked</p>
+<div id="ce4-march-2022-traverse-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. Di et al.’s excerpt does not quote an uncertainty for the traverse total.</p>
+<h3>Limitations</h3><ul><li>The excerpts do not provide a comparison at a shared cutoff date.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ce4-march-2022-traverse-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json">data/sites/change-4/evidence/ce4-di-2022-traverse-mapping.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>As of 9 March 2022, the rover Yutu-2 (Jade Rabbit-2) had traversed 1087.1 m</blockquote>
+<p>Di K, Liu Z, Wan W, Gou S, Yu T, Wang J, et al. (2022). Applications of photogrammetry and remote sensing technologies in Chang’e-4 mission. Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci. XLIII-B3-2022, 1053. · Section 2</p>
+<p>Underlying sources: <a href="https://isprs-archives.copernicus.org/articles/XLIII-B3-2022/1053/2022/isprs-archives-XLIII-B3-2022-1053-2022.pdf">ce4-di-2022-traverse-mapping</a></p>
+<details><summary>Byte identity</summary><code>cd43859d1bf277d97f81f00d18f0860e7b7ac34b10ea2b63af08104ac8eaca1a</code></details></div>
+<div id="ce4-march-2022-traverse-evidence-2"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json">data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.</blockquote>
+<p>Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University. · Body text, traverse paragraph</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1168">ce4-lroc-2020-rover-tracks</a></p>
+<details><summary>Byte identity</summary><code>c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02</code></details></div>
+</div></section>
+<section id="ce4-orbital-track-distances"><h2>Traverse distances estimated from orbital tracks</h2><p>Robinson’s June 2019 LROC post reports 186 meters from the rover tracks. The 2020 LROC product estimates 502 meters through 18 Oct 2020 and treats it as a lower limit because Yutu-2 may have backtracked.</p>
+<p><strong>computed</strong> · source-linked</p>
+<div id="ce4-orbital-track-distances-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
+<p>Uncertainty: <strong>unknown</strong>. No numerical error bounds are quoted, and possible backtracking makes the later estimate a lower limit.</p>
+<h3>Limitations</h3><ul><li>The estimates cover different dates.</li><li>Some track portions are only faintly visible.</li></ul>
+<h3>Evidence records</h3><div class="evidence">
+<div id="ce4-orbital-track-distances-evidence-1"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json">data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>LROC has now imaged the site five times (since the landing) and observed Yutu-2 to have traveled a total of 186 meters (distance measured using the rover tracks).</blockquote>
+<p>Robinson M. (27 June 2019). LROC post 1109, Yutu-2 traverse and landing site as of 3 June 2019. NASA/GSFC/Arizona State University. · Body text, paragraph 1</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1109">ce4-robinson-2019-lroc-rover-june</a></p>
+<details><summary>Byte identity</summary><code>51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d</code></details></div>
+<div id="ce4-orbital-track-distances-evidence-2"><p>supports: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json">data/sites/change-4/evidence/ce4-lroc-2020-rover-tracks.json</a><br>json-pointer: <code>/excerpts/0/quote</code></p>
+<blockquote>Since its landing and through 18 Oct 2020, the rover has traveled 502 meters estimated from the tracks. The rover may have back tracked in some cases so consider this value to be a lower limit.</blockquote>
+<p>Robinson M. (1 December 2020). LROC post 1168, Yutu-2 tracks and refined lander coordinates, image of 18 October 2020. NASA/GSFC/Arizona State University. · Body text, traverse paragraph</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1168">ce4-lroc-2020-rover-tracks</a></p>
+<details><summary>Byte identity</summary><code>c05f4eefe1fc3937fdfe63899115d869be31d1537b8509ce7623687569302b02</code></details></div>
+<div id="ce4-orbital-track-distances-evidence-3"><p>qualifies: <a href="https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json">data/sites/change-4/evidence/ce4-robinson-2019-lroc-rover-june.json</a><br>json-pointer: <code>/excerpts/1/quote</code></p>
+<blockquote>If you squint, portions of the rover tracks are visible as a dark path in the images from April, May, and possibly June.</blockquote>
+<p>Robinson M. (27 June 2019). LROC post 1109, Yutu-2 traverse and landing site as of 3 June 2019. NASA/GSFC/Arizona State University. · Body text, paragraph 1</p>
+<p>Underlying sources: <a href="https://lroc.im-ldi.com/images/1109">ce4-robinson-2019-lroc-rover-june</a></p>
+<details><summary>Byte identity</summary><code>51d1c6f258caf39d643d9cb799c5e239b5adb356b7ec3cfcf3ffcc8107236e1d</code></details></div>
+</div></section></main>
+<footer><span>Moon Twin · Evidence access prototype</span><a href="../../docs/reuse.html">Sources and reuse</a></footer></body></html>

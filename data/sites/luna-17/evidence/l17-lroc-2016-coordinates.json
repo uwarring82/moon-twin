@@ -1,0 +1,64 @@
+{
+  "source_id": "l17-lroc-2016-coordinates",
+  "citation": "LROC Science Operations Team (2016). LROC Coordinates of Robotic Spacecraft (Coordinates of Lunar Anthropogenic Targets), 28 July 2016. Arizona State University.",
+  "doi": null,
+  "url": "https://lroc.im-ldi.com/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf",
+  "publisher": "Arizona State University, LROC",
+  "product": "2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf",
+  "evidence_class": "mission-data-product",
+  "retrieved_at_utc": "2026-12-16T18:17:22Z",
+  "retrieved_sha256": "6da538d85410bf318e566b07183b90e284949f871eae09a7f2925d2d5cd8f456",
+  "retrieved_bytes": 69170,
+  "rights_note": "no reuse licence stated; short quotation only",
+  "rights_url": "",
+  "catalogue": {
+    "category": "position",
+    "evidence": "reference",
+    "coverage_and_use": "Mean Earth coordinates and elevations of the Luna 17 lander and Lunokhod 1 from NAC images.",
+    "limitation": "The table gives a single uncertainty in metres per object without defining it; orbit uncertainty is stated as 15 m."
+  },
+  "excerpts": [
+    {
+      "id": "frame",
+      "topic": "coordinates",
+      "locator": "Introductory text",
+      "quote": "The following table lists latitude and longitude coordinates in the mean Earth/polar axis (ME) coordinate system",
+      "supports": "Coordinates are in the mean Earth/polar axis frame."
+    },
+    {
+      "id": "method",
+      "topic": "coordinates",
+      "locator": "Introductory text",
+      "quote": "The LRO spacecraft position was provided by the latest cross-over corrected spacecraft positioning kernels provided by the LRO LOLA team, with an orbital position uncertainty of ±15 m.",
+      "supports": "The orbit solution behind the coordinates has a stated position uncertainty of 15 m."
+    },
+    {
+      "id": "luna17-lat-lon",
+      "topic": "lander coordinates",
+      "locator": "Table, Latitude, Longitude and object lists (column extraction)",
+      "quote": "Surveyor 1 Surveyor 3 Surveyor 5 Surveyor 6 Surveyor 7 Luna 16 Luna 17 Lunokhod 1 Luna 20 Luna 21 Lunokhod 2 Luna 23 Luna 24 Chang'e 3 Yutu Rover Ranger 6 Ranger 7 Ranger 8 Ranger 9 A13 SIVB A14 SIVB A15 SIVB A16 SIVB A17 SIVB GRAIL-A GRAIL-B LADEE",
+      "supports": "Row order of the object column; Luna 17 is row 7 and Lunokhod 1 row 8 of the value columns."
+    },
+    {
+      "id": "latitudes",
+      "topic": "lander coordinates",
+      "locator": "Table, column Mean Observed Lat",
+      "quote": "-2.4745 -3.0162 1.4551 0.4742 -40.9812 -0.5137 38.23764 38.3150 3.7863 25.9994 25.8323 12.6667 12.7142 44.1214 44.1208",
+      "supports": "Rows 7 and 8 give latitude 38.23764 N for Luna 17 and 38.3150 N for Lunokhod 1."
+    },
+    {
+      "id": "longitudes",
+      "topic": "lander coordinates",
+      "locator": "Table, column Mean Observed Lon",
+      "quote": "316.6602 336.5820 23.1943 358.5725 348.4873 56.3638 324.99837 324.9919 56.6242 30.4076 30.9222 62.1511 62.2129 340.4883 340.4878",
+      "supports": "Rows 7 and 8 give east longitude 324.99837 for Luna 17 and 324.9919 for Lunokhod 1."
+    },
+    {
+      "id": "elev-uncert",
+      "topic": "lander coordinates",
+      "locator": "Table, columns Elevation (m) and Uncertainty (m)",
+      "quote": "-1889 -1433 -2052 -757 81 -2452 -2471 -2471 -1780 -2680 -2761 -3668 -3670 -2630 -2630 5.6 2.6 11.9 6.7 3.5 3.7 0.5 3.8 4.3 13.4 7.5 3.0",
+      "supports": "Rows 7 and 8 give elevation -2471 m for both, with uncertainty 0.5 m (Luna 17) and 3.8 m (Lunokhod 1)."
+    }
+  ]
+}
