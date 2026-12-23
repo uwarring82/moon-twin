@@ -2,19 +2,21 @@
 
 Site geology and pre-landing terrain.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Terrain slopes near the lander
 
 Claim ID: ch3-ohrc-buffer-slopes
 
+Independent human review is pending.
+
 Tungathurthi reports a mean slope of 3.10◦ and a 95th percentile slope of 7.24◦ within the 250 m lander buffer. The preprint describes this buffer as flatter than the broader site.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives no uncertainty for these slope statistics; the 95th percentile describes the slope distribution.
@@ -48,10 +50,12 @@ Related claim IDs: ch3-primary-area-slopes, ch3-site-registration
 
 Claim ID: ch3-primary-area-composition
 
+Independent human review is pending.
+
 Karanam et al. describe the primary landing region as having typical highland soil characteristics and report Mg (4.3 to 5.2 wt.%), Fe (4.2 to 4.9 wt.%), Ca (10-11 wt.%), and Ti (0.25-0.35wt.%).
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives compositional ranges but does not specify how they were determined.
@@ -84,10 +88,12 @@ Related claim IDs: ch3-primary-area-slopes, ch3-apxs-highland-composition
 
 Claim ID: ch3-primary-area-slopes
 
+Independent human review is pending.
+
 Karanam et al. place the primary landing site studied at 69.367621˚S, 32.348126 ̊E and report slopes less than 4˚ in about 78% of the landing area, with an average elevation variation of about 169m. These statistics describe a primary landing area, not the touchdown point that Kumar et al. report at 69.373560◦ S and 32.319750◦ E.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The area fraction and elevation variation are approximate, and the excerpts give no uncertainty intervals for them.

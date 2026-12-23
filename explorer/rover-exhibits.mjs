@@ -60,7 +60,10 @@ function parts() {
   function finish() {
     const batches=new Map(), exhibit=new T.Group();
     root.updateMatrixWorld(true);
+    // Keep the extents of the real wheel assemblies after batching.
+    exhibit.userData.parts=[];
     root.traverse(mesh=>{
+      if(mesh.name) exhibit.userData.parts.push({name:mesh.name,bounds:new T.Box3().setFromObject(mesh)});
       if(!mesh.isMesh) return;
       const key=mesh.geometry.id+'-'+mesh.material.id;
       if(!batches.has(key)) batches.set(key,[]);
@@ -106,6 +109,7 @@ function wheels({root,box,rod,add},kind) {
     const x=track*sign, hinge=x-sign*(w*.5+.058);
     for(const z of zs) {
       const hub=group(root,x,r,z);
+      hub.name='drive-wheel';
       if(!wire) add(hub,drum,compact?steel:dark,0,0,0).rotation.z=halfPi;
       for(const s of sides) {
         add(hub,rim,silver,w*s*.5,0,0).rotation.y=halfPi;
@@ -280,6 +284,7 @@ function lunokhod(p) {
   // https://media.suub.uni-bremen.de/bitstream/elib/453/1/00103022-1.pdf#page=18
   box(root,ivory,-.394,.362,.828,.137,.262,.024).rotation.x=.332;
   const tail=group(root,0,.129,-1.15);
+  tail.name='measuring-wheel';
   rod(tail,steel,.023,[-.144,0,0],[.144,0,0]);
   add(tail,new T.TorusGeometry(.098,.014,6,24),steel,0,0,0).rotation.y=halfPi;
   for(let j=0;j<12;j++) {

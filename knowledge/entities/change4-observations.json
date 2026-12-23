@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
   "entity": {
     "id": "change4-observations",
     "name": "Chang'e 4 observations",
@@ -34,7 +34,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -111,13 +111,41 @@
       "related_claims": [
         "ce4-dose-equivalent"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Chang'e 4 observations",
       "aliases": [
         "chang'e 4 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-absorbed-dose-rates"
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-absorbed-dose-rates",
+      "artifacts": [
+        {
+          "site": "change-4",
+          "id": "lander",
+          "title": "Chang’e 4 lander",
+          "label": "Chang’e 4",
+          "kind": "Surface photograph",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=lander",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#change-4-lander",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/change4-pcam.png",
+          "alt": "A gold-clad lander seen across the pale lunar soil by Yutu-2’s panoramic camera.",
+          "source": "https://commons.wikimedia.org/wiki/File:ChangE-4_-_PCAM.png",
+          "credit": "CNSA / Siyu Zhang / Kevin M. Gill",
+          "rights": "CC BY 2.0",
+          "terms": "https://creativecommons.org/licenses/by/2.0/",
+          "claim_ids": [
+            "ce4-absorbed-dose-rates",
+            "ce4-descent-hover"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     },
     {
       "id": "ce4-dose-equivalent",
@@ -143,7 +171,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -241,12 +269,18 @@
       "related_claims": [
         "ce4-absorbed-dose-rates"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Chang'e 4 observations",
       "aliases": [
         "chang'e 4 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-dose-equivalent"
     },
     {
@@ -273,7 +307,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -309,12 +343,18 @@
         "ce4-spectral-origin-disagreement",
         "ce4-vnis-minerals-and-chemistry"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Chang'e 4 observations",
       "aliases": [
         "chang'e 4 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-olivine-norite-composition"
     },
     {
@@ -342,7 +382,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -463,12 +503,18 @@
         "ce4-vnis-minerals-and-chemistry",
         "ce4-surface-origin-disagreement"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Chang'e 4 observations",
       "aliases": [
         "chang'e 4 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-spectral-origin-disagreement"
     },
     {
@@ -496,7 +542,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -574,14 +620,20 @@
         "ce4-spectral-origin-disagreement",
         "ce4-olivine-norite-composition"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Chang'e 4 observations",
       "aliases": [
         "chang'e 4 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-vnis-minerals-and-chemistry"
     }
   ],
-  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
 }

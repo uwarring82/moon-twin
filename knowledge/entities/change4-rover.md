@@ -2,19 +2,21 @@
 
 Traverse and tracks.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Traverse total as of March 2022
 
 Claim ID: ce4-march-2022-traverse
 
+Independent human review is pending.
+
 Di et al. report that Yutu-2 had traversed 1087.1 m as of 9 March 2022. The LROC estimate of 502 meters is a track-based lower limit through the earlier date of 18 Oct 2020.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Di et al.’s excerpt does not quote an uncertainty for the traverse total.
@@ -42,10 +44,12 @@ Related claim IDs: ce4-orbital-track-distances, ce4-unresolved-tracks
 
 Claim ID: ce4-orbital-track-distances
 
+Independent human review is pending.
+
 Robinson’s June 2019 LROC post reports 186 meters from the rover tracks. The 2020 LROC product estimates 502 meters through 18 Oct 2020 and treats it as a lower limit because Yutu-2 may have backtracked.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; No numerical error bounds are quoted, and possible backtracking makes the later estimate a lower limit.

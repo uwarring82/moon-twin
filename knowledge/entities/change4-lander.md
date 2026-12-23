@@ -2,19 +2,21 @@
 
 Landing position and descent.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Hover and southwest descent maneuver
 
 Claim ID: ce4-descent-hover
 
+Independent human review is pending.
+
 Liu et al. reconstruct a hover for ~13 s at 99 m above the lunar surface, followed by movement of 12 m to the southwest across a crater with a diameter of 25 m. The altitude decreased to 30 m and the velocity changed to ~1.5 m/s.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The hover duration and velocity are quoted as approximate, and the excerpt gives no maneuver-specific error bounds.
@@ -37,10 +39,12 @@ Related claim IDs: ce4-touchdown-setting, ce4-lander-coordinates
 
 Claim ID: ce4-lander-coordinates
 
+Independent human review is pending.
+
 Liu et al. report 177.5991°E, 45.4446°S with an elevation of −5935 m. Robinson’s 2019 LROC product gives 45.4561°S, 177.5885°E, and the 2020 LROC refinement gives 45.4562°S, 177.5885 °E with an uncertainty of 13 meters (95% confidence interval).
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Liu et al. report horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ), respectively, whereas the refined LROC product quotes a confidence interval.
@@ -78,10 +82,12 @@ Related claim IDs: ce4-registration-limit, ce4-descent-hover
 
 Claim ID: ce4-touchdown-setting
 
+Independent human review is pending.
+
 Liu et al. interpret the LCAM and PCAM images as showing touchdown on a gentle slope of a degraded crater, 8.35 m from the rim of a 25 m crater to the north. The lander was surrounded by 5 craters with diameters of 10.21~25.00 m and depths of 1.21~3.03 m.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives no uncertainty for the rim distance or crater dimensions.

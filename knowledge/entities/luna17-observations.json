@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
   "entity": {
     "id": "luna17-observations",
     "name": "Lunokhod 1 observations",
@@ -34,7 +34,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -92,12 +92,18 @@
         "l17-oxide-composition",
         "l17-primary-records-missing"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Lunokhod 1 observations",
       "aliases": [
         "lunokhod 1 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-observations.html#l17-elemental-composition"
     },
     {
@@ -124,7 +130,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -203,14 +209,20 @@
         "l17-elemental-composition",
         "l17-primary-records-missing"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Lunokhod 1 observations",
       "aliases": [
         "lunokhod 1 observations"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-observations.html#l17-oxide-composition"
     }
   ],
-  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
 }

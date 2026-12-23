@@ -2,19 +2,21 @@
 
 Landing position.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Reported lander coordinates
 
 Claim ID: l17-lander-position
 
+Independent human review is pending.
+
 The LROC team lists Luna 17 at latitude 38.23764 and longitude 324.99837 in the mean Earth/polar axis (ME) coordinate system. Basilevsky et al. (2015) give 38.24°N, 35.00°W, and Abdrakhimov gives the approximate location as 38°17' N, -35°00' W, as printed.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; LROC quotes an orbital position uncertainty of ±15 m for the spacecraft positioning kernels, not an absolute uncertainty for the lander coordinates.
@@ -67,10 +69,12 @@ Related claim IDs: l17-landing-and-deployment, l17-registration-unknown
 
 Claim ID: l17-landing-and-deployment
 
+Independent human review is pending.
+
 Plescia et al. report that Luna 17 launched on 10 November 1970, landed on 17 November in northwest Mare Imbrium south of Promontory Heraclides, and deployed Lunokhod 1. Abdrakhimov also dates the deployment to November 17, 1970, and describes the location as the western side of Mare Imbrium.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts give dates but not event times.

@@ -2,19 +2,21 @@
 
 Penetrometer and track behaviour.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Reported bearing-capacity ranges
 
 Claim ID: l17-bearing-capacity
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) report PROP bearing capacities of 0.04 to 1.44 kg/cm2, with a modal value close to 0.45 kg/cm2. Slyuta reports 19.6-98 kPa along the route and 2-3 kPa in the top 1 cm, while Basilevsky et al. (2021) report 19.6-98.1 kPa at up to 50 mm penetration and a most frequent class of 0.255–0.465 kg/cm2 (25.5–46.5 kPa).
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Basilevsky et al. (2015) cite estimated measurement accuracies of 5–10% of the measured values.
@@ -58,10 +60,12 @@ Related claim IDs: l17-shear-resistance, l17-rut-derived-strength, l17-probe-cov
 
 Claim ID: l17-bearing-range-2026-review
 
+Independent human review is pending.
+
 A secondary source, the 2026 review by Karimova et al., cites Basilevsky (2021) for penetration resistance of approximately 0.2 to 2.5 kg/cm2 from more than five hundred Lunokhod 1 penetrometer measurements. This range differs numerically from the 0.04 to 1.44 kg/cm2 bearing capacity that Basilevsky et al. (2015) report; the excerpts do not establish that the two are equivalent quantities, and they are not merged.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The review gives an approximate range without uncertainty or depth.
@@ -89,10 +93,12 @@ Related claim IDs: l17-bearing-capacity, l17-penetrometer-first-values
 
 Claim ID: l17-exposed-soil
 
+Independent human review is pending.
+
 Slyuta reports that turning in place removed 8–10 cm of soil. The exposed soil had a bearing capacity of 100 kPa and rotational shear resistance of 6 kPa.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives no uncertainties for the exposed-soil strength values.
@@ -115,10 +121,12 @@ Related claim IDs: l17-bearing-capacity, l17-shear-resistance
 
 Claim ID: l17-penetrometer-first-values
 
+Independent human review is pending.
+
 Johnson and Carrier quote the conclusions presented by Soviet representatives in May 1971: bearing strength from 0.2 to 1.0 kg/cm2 depending on terrain (most frequent 0.34 kg/cm2) and rotational shear from 0.02 to 0.09 kg/cm2 (most frequent 0.048 kg/cm2). The same list gives a fine-grained soil layer at least 50 - 100 mm thick.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The report prints rotational shear 'strain'; Johnson and Carrier infer that shear strength is meant.
@@ -161,10 +169,12 @@ Related claim IDs: l17-bearing-capacity, l17-shear-resistance
 
 Claim ID: l17-penetrometer-geometry
 
+Independent human review is pending.
+
 Johnson and Carrier tabulate the Lunokhod 1 penetrometer as having a 5.0 cm cone base diameter, 4.4 cm cone height, 60° cone angle and 7.0 cm vane diameter, with a penetration effort in excess of 20 kg, 10.0 cm maximum penetration depth and vane rotation up to 90°.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The table gives no tolerances.
@@ -192,10 +202,12 @@ Related claim IDs: l17-probe-coverage
 
 Claim ID: l17-probe-coverage
 
+Independent human review is pending.
+
 Basilevsky et al. (2021) report PrOP measurements every 15-30 m along the Lunokhod 1 route and 537 cycles in all. Slyuta reports 327 measurements of mechanical properties with the rover's cone-vane penetrometer along 5224 m of the route.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts do not establish whether the two accounts use identical criteria for counting a measurement or cycle.
@@ -228,10 +240,12 @@ Related claim IDs: l17-bearing-capacity, l17-primary-records-missing
 
 Claim ID: l17-rut-derived-strength
 
+Independent human review is pending.
+
 Basilevsky et al. (2021) report Lunokhod 1 rut depths of 9–49 mm (mean 24 mm) and infer strength of 9.8–23.4 kPa (mean 16.9 kPa). The same study reports a higher PrOP range of 19.6-98.1 kPa at up to 50 mm penetration, though the ranges overlap.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts give ranges and means but no uncertainty for the rut-based estimate.
@@ -269,10 +283,12 @@ Related claim IDs: l17-bearing-capacity, l17-shallow-ruts-near-lander
 
 Claim ID: l17-shallow-ruts-near-lander
 
+Independent human review is pending.
+
 Basilevsky et al. (2021) report the shallowest ruts and highest inferred compressive strength within 10–20 m of the Luna 17 and Luna 21 landing platforms. They attribute this pattern to engine exhaust removing the loosest upper soil.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt attributes the pattern to exhaust but does not quantify the amount of soil removed.
@@ -296,10 +312,12 @@ Related claim IDs: l17-rut-derived-strength, l17-landing-and-deployment
 
 Claim ID: l17-shear-resistance
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) report shear strength between 0.02 and 0.1 kg/cm2, with a modal value close to 0.05 kg/cm2, while Slyuta reports rotational shear resistance of 2-9 kPa. Basilevsky et al. (2021) report a most frequent in-situ cohesion class of 3.95–5.95 kPa with frequency 0.6.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Basilevsky et al. (2015) cite estimated measurement accuracies of 5–10% of the measured values.
@@ -342,10 +360,12 @@ Related claim IDs: l17-bearing-capacity, l17-strength-on-slopes, l17-exposed-soi
 
 Claim ID: l17-strength-on-slopes
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) report that regolith bearing capacity and shear strength decreased by a factor of 3–4 as surface slope increased from ∼2 to 12°.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Measurement accuracies are estimated at 5–10% of the measured values, with no separate uncertainty given for the factor of decrease.

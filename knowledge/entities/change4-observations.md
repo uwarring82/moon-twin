@@ -2,19 +2,21 @@
 
 Spectra, radar and radiation measurements.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Total absorbed and neutral particle dose rates
 
 Claim ID: ce4-absorbed-dose-rates
 
+Independent human review is pending.
+
 Zhang et al. report an average total absorbed dose rate in silicon of 13.2 ± 1 μGy/hour and a neutral particle dose rate of 3.1 ± 0.5 μGy/hour.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Both rates have quoted uncertainties, and Zhang et al. state that the shielding provided by the lander is unknown to them.
@@ -47,10 +49,12 @@ Related claim IDs: ce4-dose-equivalent
 
 Claim ID: ce4-dose-equivalent
 
+Independent human review is pending.
+
 Zhang et al. report an average quality factor of 〈Q〉 = 4.3 ± 0.7 and an LND average dose equivalent of 1369 μSv/day on the lunar surface. They observed no SPE in the reported period and note that such events can increase the dose by orders of magnitude behind only thin shielding.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The quality factor has a quoted uncertainty, but the dose-equivalent excerpt does not give one and Zhang et al. do not know the lander shielding.
@@ -88,10 +92,12 @@ Related claim IDs: ce4-absorbed-dose-rates
 
 Claim ID: ce4-olivine-norite-composition
 
+Independent human review is pending.
+
 Lin et al. report that the rock may consist of 38.1 ± 5.4% low-Ca pyroxene, 13.9 ± 5.1% olivine and 48.0 ± 3.1% plagioclase, and refer to it as olivine-norite.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Each mineral proportion has a quoted uncertainty, and the composition is presented as possible rather than definitive.
@@ -114,10 +120,12 @@ Related claim IDs: ce4-spectral-origin-disagreement, ce4-vnis-minerals-and-chemi
 
 Claim ID: ce4-spectral-origin-disagreement
 
+Independent human review is pending.
+
 Li et al. interpret initial VNIS observations as low-calcium (ortho)pyroxene and olivine that may originate from the mantle, and suggest transport by the impact that formed the nearby 72-km-diameter Finsen crater. Lin et al. favor differentiated impact-melt-pond rocks over original lower crust or mantle for the analyzed regolith and boulder. Zeng et al. report that no olivine-rich materials with low–medium Mg # were found at the site and suggest a non-mantle source while not ruling out a lower-crust contribution.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The source interpretations differ, and Zeng et al. caution that space weathering may cause olivine content to be underestimated.
@@ -160,10 +168,12 @@ Related claim IDs: ce4-olivine-norite-composition, ce4-vnis-minerals-and-chemist
 
 Claim ID: ce4-vnis-minerals-and-chemistry
 
+Independent human review is pending.
+
 Zeng et al. report that plagioclase and pyroxene dominate, with little olivine, and that 50 of 86 observations show higher LCP than HCP in pyroxene. They estimate 7.42–18.82 wt% FeO and 1.48–2.1 wt% TiO2, with a low-medium Mg number (Mg # ~ 55).
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The chemical contents are quoted as ranges, the Mg number is approximate, and olivine content may be underestimated because of space weathering.

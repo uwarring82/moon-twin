@@ -1,4 +1,4 @@
-"""Build a small, reviewed evidence graph and readable resources offline.
+"""Build a source-linked evidence graph and readable resources offline.
 
 Authoritative records -> curated claims -> knowledge exports -> FAIR metadata.
 Never read generated metadata as scientific input or infer support from a URL.
@@ -14,9 +14,10 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import re
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 from check_fair import validate_schema
+from review_status import PENDING, note, summary, validate_review
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://uwarring82.github.io/moon-twin/"
@@ -25,10 +26,14 @@ CLAIMS = "data/knowledge/apollo11.json"  # Existing regression fixture.
 CLAIM_DIR = "data/knowledge"
 SCHEMA = "schemas/knowledge-claim.schema.json"
 CONTEXT = "data/knowledge/context.jsonld"
-PRODUCERS = ("tools/build_knowledge.py", "tools/check_fair.py",
+GUIDE = "docs/mission-artifacts.html"
+QUEUE = "knowledge/review-queue.md"
+ARTIFACT_SCHEMA = "schemas/mission-artifacts.schema.json"
+LAYERS = {"guide": "docs/layers.html", "contract": "docs/layers.json"}
+PRODUCERS = ("tools/review_status.py", "tools/build_knowledge.py", "tools/check_fair.py",
              "tools/build_metadata.py", "tools/query_knowledge.py")
 COVERAGE = (
-    "This reviewed lunar-site collection is a resource-retrieval prototype. "
+    "Each claim has a separate human review status. Keep it with the claim when citing it. "
     "No match means no matching indexed claim, not that a proposition is false. "
     "The index is not live telemetry, an independently validated answer system, "
     "or a complete account of the Moon."
@@ -183,7 +188,7 @@ def load_documents(root=ROOT):
             identifiers.add(item["id"])
         documents[path.stem] = document
     if not documents:
-        raise ValueError("No reviewed claim documents")
+        raise ValueError("No claim documents")
     return documents
 
 
@@ -196,6 +201,7 @@ def validate(document, root=ROOT, site=None):
     if len(entities) != len(document["entities"]) or len(claims) != len(document["claims"]):
         raise ValueError("Duplicate entity or claim identifier")
     for claim in document["claims"]:
+        validate_review(claim, document["scope"])
         if claim["entity_id"] not in entities:
             raise ValueError("Unknown claim entity: " + claim["id"])
         if set(claim["related_claims"]) - claims.keys():
@@ -232,7 +238,7 @@ def validate(document, root=ROOT, site=None):
             if not excerpt.strip() or excerpt not in selected:
                 raise ValueError("Excerpt is not present at the pinned locator: " + claim["id"] + " / " + evidence["path"])
     if set(entities) != {claim["entity_id"] for claim in document["claims"]}:
-        raise ValueError("Each published entity must have a reviewed claim")
+        raise ValueError("Each published entity must have a claim")
     return catalogue
 
 
@@ -245,6 +251,7 @@ def enrich(document, catalogue, root=ROOT):
     result = []
     for original in sorted(document["claims"], key=lambda item: item["id"]):
         claim = copy.deepcopy(original)
+        claim["review_note"] = note(claim)
         entity = entities[claim["entity_id"]]
         claim["entity_name"], claim["aliases"] = entity["name"], list(entity["aliases"])
         claim["reviewed_against"] = document["reviewed_against"]
@@ -256,7 +263,7 @@ def enrich(document, catalogue, root=ROOT):
                 record, excerpt_row = details
                 evidence["citation"] = record["citation"]
                 evidence["excerpt_locator"] = excerpt_row["locator"]
-            evidence["url"] = source_url(evidence["path"], document["reviewed_against"])
+            evidence["url"] = source_url(evidence["path"], evidence.get("source_commit", document["reviewed_against"]))
             evidence["source_urls"] = [
                 {"id": identifier, "url": catalogue[identifier]["url"], "title": catalogue[identifier]["product"]}
                 for identifier in evidence["source_ids"]
@@ -294,6 +301,8 @@ def graph_export(document, claims, catalogue, context, snapshot):
                              for related in claim["related_claims"]],
             "keywords": claim["keywords"], "knowledgeSnapshot": snapshot,
             "reviewedAgainst": claim["reviewed_against"],
+            "reviewStatus": claim["review_status"]["state"], "reviewNote": claim["review_note"],
+            "reviewer": claim["review_status"]["reviewer"], "reviewDate": claim["review_status"]["date"],
         }
         graph.append(node)
         graph.append({
@@ -353,11 +362,11 @@ def page(title, content, depth=1, markdown=None):
 
 def entity_markdown(entity, claims, snapshot, reviewed_against):
     text = [f"# {entity['name']}", "", entity["description"], "",
-            COVERAGE, "", f"Knowledge snapshot: {snapshot}", f"Review baseline: {reviewed_against}", ""]
+            COVERAGE, "", f"Knowledge snapshot: {snapshot}", f"Default source revision: {reviewed_against}", ""]
     for claim in claims:
         scope = claim["applicability"]
         text.extend([f"## {claim['title']}", "", f"Claim ID: {claim['id']}", "",
-                     claim["statement"], "", f"Evidence: {claim['evidence_type']}; assessment: {claim['assessment']}.",
+                     claim["review_note"], "", claim["statement"], "", f"Evidence: {claim['evidence_type']}; assessment: {claim['assessment']}.",
                      f"Applicability: {scope['time_basis']}; {scope['note']}",
                      f"Interval: {scope['valid_from'] or 'not specified'} to {scope['valid_until'] or 'not specified'}; specified end is exclusive.",
                      f"Modes: {', '.join(scope['modes'])}.",
@@ -391,6 +400,7 @@ def entity_html(entity, claims, snapshot):
         scope = claim["applicability"]
         content.extend([
             f'<section id="{esc(claim["id"])}"><h2>{esc(claim["title"])}</h2><p>{esc(claim["statement"])}</p>',
+            f'<p>{esc(claim["review_note"])}</p>',
             f'<p><strong>{esc(claim["evidence_type"])}</strong> · {esc(claim["assessment"])}</p>',
             f'<div id="{esc(claim["id"])}-scope"><h3>Applicability</h3><p>{esc(scope["note"])}</p>',
             f'<p>{esc(scope["time_basis"])} · {esc(", ".join(scope["modes"]))}<br>From {esc(scope["valid_from"] or "not specified")} to {esc(scope["valid_until"] or "not specified")}; specified end is exclusive.</p></div>',
@@ -411,24 +421,97 @@ def entity_html(entity, claims, snapshot):
     return page(entity["name"], "\n".join(content), depth=2, markdown=entity["id"] + ".md")
 
 
+def index_exhibits(root, paths, claims):
+    """Join exhibits to verified claim URLs. Keep media provenance with the image."""
+    by_id = {claim["id"]: claim for claim in claims}
+    exhibits = []
+    if not paths:
+        return exhibits
+    schema = json.loads(repository_file(ARTIFACT_SCHEMA, root).read_text(encoding="utf-8"))
+    seen = set()
+    for path in paths:
+        catalogue = json.loads(repository_file(path, root).read_text(encoding="utf-8"))
+        validate_schema(catalogue, schema)
+        site = catalogue["site"]
+        if path != f"data/originals/{site}-artifacts.json":
+            raise ValueError(f"Catalogue site mismatch in {path}")
+        for item in catalogue["artifacts"]:
+            key, media = item["id"], item["media"]
+            if (site, key) in seen:
+                raise ValueError(f"Duplicate exhibit in {path}#{key}")
+            seen.add((site, key))
+            links = []
+            for link in item["evidence"]:
+                claim = by_id.get(link["href"].partition("#")[2])
+                if not claim or claim["applicability"]["site"] != site or claim["url"] != BASE + link["href"]:
+                    raise ValueError(f'Unresolved exhibit claim in {path}#{key}: {link["href"]}')
+                links.append(claim)
+            if not links:
+                raise ValueError(f"No linked claim in {path}#{key}")
+            exhibit = {
+                "site": site, "id": key, "title": item["title"], "label": item["label"], "kind": item["kind"],
+                "url": BASE + "surface.html?" + urlencode({"site": site, "artifact": key}),
+                "guide_url": BASE + GUIDE + "#" + site + "-" + key,
+                "image": BASE + media["path"], "alt": item["alt"], "source": media["source"],
+                "credit": media["credit"], "rights": media["rights"], "terms": media["terms"],
+                "claim_ids": [claim["id"] for claim in links], "review_summary": summary(links),
+            }
+            exhibits.append(exhibit)
+            for claim in links:
+                claim.setdefault("artifacts", []).append(exhibit)
+    return exhibits
+
+
+def review_queue(claims):
+    pending = [claim for claim in claims if claim["review_status"]["state"] == PENDING]
+    lines = ["# Claims awaiting independent human review", "",
+             "Check each statement, its limitations and any linked exhibit text against the original sources. "
+             "Each claim links to excerpts and locators. After checking, "
+             "[record the review](../docs/knowledge-access.md#versioning-drift-and-source-review) "
+             "in the corresponding JSON file. Regenerate this list with "
+             "`python3 -B tools/build_knowledge.py`.", ""]
+    for linked, title in ((True, "Exhibit claims"), (False, "Other claims")):
+        group = [c for c in pending if bool(c.get("artifacts")) == linked]
+        lines.extend([f"## {title} ({len(group)})", ""])
+        last_site = None
+        for claim in group:
+            site = claim["applicability"]["site"]
+            if last_site != site:
+                lines.extend([f"### {site}", "", f"[Claim records](../data/knowledge/{site}.json) · [Exhibit text and images](../data/originals/{site}-artifacts.json)", ""])
+                last_site = site
+            sources = {s["id"]: s["url"] for e in claim["evidence"] for s in e["source_urls"]}
+            links = [f"[Evidence in this revision](entities/{claim['entity_id']}.md)"]
+            links.extend(f"[{key}]({url})" for key, url in sources.items())
+            exhibits = [f'[{a["title"]}]({a["guide_url"]})' for a in claim.get("artifacts", [])]
+            lines.extend([f'- [ ] [`{claim["id"]}`]({claim["url"]}) {claim["statement"]}',
+                          "  " + " · ".join(exhibits + links), ""])
+    return "\n".join(lines).encode("utf-8")
+
+
 def build(root=ROOT):
     documents = load_documents(root)
     catalogue = load_catalogue(root)
     document = {
         "entities": [entity for doc in documents.values() for entity in doc["entities"]],
         "claims": [claim for doc in documents.values() for claim in doc["claims"]],
-        "scope": "\n".join(site + ": " + doc["scope"] for site, doc in documents.items()),
+        "scope": "\n".join(site + ": " + doc["scope"] + " " + summary(doc["claims"]) for site, doc in documents.items()),
         "reviewed_against": sorted({doc["reviewed_against"] for doc in documents.values()}),
     }
     context = json.loads(repository_file(CONTEXT, root).read_text(encoding="utf-8"))
     dependencies = {SCHEMA, CONTEXT, "data/sources.tsv", *PRODUCERS}
     dependencies.update(CLAIM_DIR + "/" + site + ".json" for site in documents)
     dependencies.update(evidence["path"] for claim in document["claims"] for evidence in claim["evidence"])
+    catalogues = sorted(path.relative_to(root).as_posix()
+                        for path in (root / "data/originals").glob("*-artifacts.json"))
+    if catalogues:
+        dependencies.add(ARTIFACT_SCHEMA)
+        dependencies.update(catalogues)
     inputs = [{"path": path, "sha256": digest(repository_file(path, root))} for path in sorted(dependencies)]
     snapshot = "sha256:" + hashlib.sha256(encoded(inputs)).hexdigest()
     claims = [claim for doc in documents.values() for claim in enrich(doc, catalogue, root)]
+    exhibits = index_exhibits(root, catalogues, claims)
     resources = []
-    outputs = {}
+    outputs = {QUEUE: review_queue(claims)}
     for entity in sorted(document["entities"], key=lambda item: item["id"]):
         selected = [claim for claim in claims if claim["entity_id"] == entity["id"]]
         site = selected[0]["applicability"]["site"]
@@ -452,6 +535,7 @@ def build(root=ROOT):
         links += "<h2>" + esc(site) + "</h2><ul>" + "".join(f'<li><a href="entities/{esc(row["id"])}.html">{esc(row["name"])}</a> — {esc(row["description"])}</li>' for row in resources if row["site"] == site) + "</ul>"
     overview = f"""<p>Find a supported statement, its historical or model scope, and the evidence and limitations that travel with it.</p>
 <p>{esc(document['scope'])}</p><p>{esc(COVERAGE)}</p>
+<p><a href="../{GUIDE}">Explore mission images and records</a> · <a href="review-queue.md" download>Download the human review queue (Markdown)</a> · <a href="../docs/layers.html">Moon and Earth layers</a></p>
 {links}
 <h2>Use these resources</h2><p>The pages are readable without WebGL or JavaScript. They also have structured JSON and Markdown representations. The first offline query tool returns matching records, not generated answers.</p>
 <p>For an overview of demonstrated comparisons and unresolved accuracy, read the <a href="../docs/model-status.html">state of the model</a>. The explorer's <a href="../surface.html#scene-evidence">Evidence &amp; access menu</a> also links these records when the 3D view is unavailable.</p>
@@ -464,12 +548,12 @@ def build(root=ROOT):
 <li><a href="../llms.txt">Compact agent navigation</a></li>
 <li><a href="../ro-crate-metadata.json">Repository research metadata</a></li>
 <li><a href="vocabulary.html">Vocabulary and evidence semantics</a></li>
-</ul><p>Snapshot: <code>{esc(snapshot)}</code>. Review baseline: <code>{esc(', '.join(document['reviewed_against']))}</code>. Input changes require review; the manifest does not claim that its review baseline contains these later generated pages.</p>
+</ul><p>Snapshot: <code>{esc(snapshot)}</code>. Default source revision: <code>{esc(', '.join(document['reviewed_against']))}</code>. Individual evidence links can specify a different source revision. Revision identifiers carry no human review status.</p>
 <p><a href="{REPOSITORY}/issues/11">Implementation roadmap</a> · <a href="{REPOSITORY}/blob/main/docs/knowledge-access.md">Architecture and reproduction</a></p>
 """
     outputs["knowledge/index.html"] = page("Explore the evidence", overview).encode("utf-8")
     terms = context["@context"]
-    vocabulary = "<p>These terms describe reviewed claims and their support. They do not assign a universal confidence score or promote citations into independent validation.</p>"
+    vocabulary = "<p>These terms describe claims and their support. They do not assign a universal confidence score or promote citations into independent validation.</p>"
     vocabulary += "<dl>" + "".join(
         f'<dt id="{esc(key)}"><code>{esc(key)}</code></dt><dd>{esc(value if isinstance(value, str) else value["@id"])}</dd>'
         for key, value in terms.items() if not key.startswith("@")) + "</dl>"
@@ -477,14 +561,25 @@ def build(root=ROOT):
     outputs["knowledge/vocabulary.html"] = page("Knowledge vocabulary", vocabulary).encode("utf-8")
     llms = [
         "# Moon Twin", "", "> A scientific prototype with dated evidence, reconstructed historical states and explicitly scoped model outputs.",
-        "", "This file is generated from the reviewed knowledge slice. It is an optional navigation aid, not a crawler guarantee.",
+        "", "Each claim carries a human review status. Keep it with the claim when quoting or summarizing.",
         "", "## Evidence access", "",
-        f"- [Knowledge entry]({BASE}knowledge/index.html): reviewed claims and limitations.",
-        f"- [Manifest]({BASE}knowledge/manifest.json): coverage, review baseline, snapshot identity and exact input hashes.",
+        f"- [Knowledge entry]({BASE}knowledge/index.html): claims, review status and limitations.",
+        f"- [Manifest]({BASE}knowledge/manifest.json): coverage, source revisions, snapshot identity and exact input hashes.",
         f"- [JSON-LD graph]({BASE}knowledge/graph.jsonld): claims, entities and qualified evidence links.",
         f"- [Retrieval index]({BASE}knowledge/search-index.json): bounded offline lexical lookup.",
-        "", "## Topics", "",
+        f"- [Human review queue]({BASE}{QUEUE})", "",
+        "## Moon and Earth layers", "",
+        f"- [Human perception, technical and cultural layers]({BASE}{LAYERS['guide']})",
+        f"- [Layer definitions]({BASE}{LAYERS['contract']})",
+        "", "## Mission archive", "",
+        f"- [Field guide]({BASE}{GUIDE})",
+        f"- [Catalogue schema]({BASE}{ARTIFACT_SCHEMA})",
     ]
+    llms.extend(f"- [{path.rsplit('/', 1)[-1]}]({BASE}{path})" for path in catalogues)
+    llms.extend(f"- [{a['site']} · {a['title']}]({a['url']})" for a in exhibits)
+    llms.extend(["", "## Review status", ""])
+    llms.extend(f"- {site} · {summary(doc['claims'])}" for site, doc in documents.items())
+    llms.extend(["", "## Topics", ""])
     llms.extend(f"- [{row['name']}]({BASE}{row['markdown']}): {row['description']}" for row in resources)
     llms.extend(["", "## Interpretation", "", COVERAGE,
                  "Keep measured, reconstructed, computed and illustrative content distinct. A passed regression is not independent physical validation. Historical presence does not establish current pose.",
@@ -496,6 +591,8 @@ def build(root=ROOT):
     outputs["llms.txt"] = "\n".join(llms).encode("utf-8")
     sitemap_paths = ["index.html", "knowledge/index.html", "knowledge/vocabulary.html",
                      "docs/model-guide.html", "docs/model-status.html", "docs/apollo11.html", "docs/assumptions.html",
+                     GUIDE, QUEUE, ARTIFACT_SCHEMA, *LAYERS.values(), *catalogues,
+                     *[a["url"][len(BASE):] for a in exhibits],
                      *[row["html"] for row in resources]]
     outputs["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -504,10 +601,14 @@ def build(root=ROOT):
     manifest = {
         "schema_version": "0.1.0", "snapshot_id": snapshot,
         "reviewed_against": document["reviewed_against"],
-        "documents": {site: {"reviewed_against": doc["reviewed_against"], "scope": doc["scope"]}
+        "documents": {site: {"reviewed_against": doc["reviewed_against"], "scope": doc["scope"],
+                             "review_summary": summary(doc["claims"])}
                       for site, doc in documents.items()},
-        "reviewed_against_meaning": "Scientific source review baseline; not a claim that this commit contains the generated knowledge files. The input hashes identify actual reviewed and producer bytes.",
+        "reviewed_against_meaning": "Default source revision only. Evidence may override it with source_commit. Each claim records its human review status separately.",
         "scope": document["scope"], "coverage_note": COVERAGE,
+        "review_queue": QUEUE, "layers": LAYERS,
+        "mission_archive": {"guide": GUIDE, "catalogues": catalogues,
+                            "schema": ARTIFACT_SCHEMA, "artifacts": exhibits},
         "counts": {"entities": len(resources), "claims": len(claims)},
         "generator": "tools/build_knowledge.py", "producer_dependencies": list(PRODUCERS),
         "inputs": inputs, "resources": resources,

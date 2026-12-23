@@ -2,14 +2,52 @@
 
 > A scientific prototype with dated evidence, reconstructed historical states and explicitly scoped model outputs.
 
-This file is generated from the reviewed knowledge slice. It is an optional navigation aid, not a crawler guarantee.
+Each claim carries a human review status. Keep it with the claim when quoting or summarizing.
 
 ## Evidence access
 
-- [Knowledge entry](https://uwarring82.github.io/moon-twin/knowledge/index.html): reviewed claims and limitations.
-- [Manifest](https://uwarring82.github.io/moon-twin/knowledge/manifest.json): coverage, review baseline, snapshot identity and exact input hashes.
+- [Knowledge entry](https://uwarring82.github.io/moon-twin/knowledge/index.html): claims, review status and limitations.
+- [Manifest](https://uwarring82.github.io/moon-twin/knowledge/manifest.json): coverage, source revisions, snapshot identity and exact input hashes.
 - [JSON-LD graph](https://uwarring82.github.io/moon-twin/knowledge/graph.jsonld): claims, entities and qualified evidence links.
 - [Retrieval index](https://uwarring82.github.io/moon-twin/knowledge/search-index.json): bounded offline lexical lookup.
+- [Human review queue](https://uwarring82.github.io/moon-twin/knowledge/review-queue.md)
+
+## Moon and Earth layers
+
+- [Human perception, technical and cultural layers](https://uwarring82.github.io/moon-twin/docs/layers.html)
+- [Layer definitions](https://uwarring82.github.io/moon-twin/docs/layers.json)
+
+## Mission archive
+
+- [Field guide](https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html)
+- [Catalogue schema](https://uwarring82.github.io/moon-twin/schemas/mission-artifacts.schema.json)
+- [chandrayaan-3-artifacts.json](https://uwarring82.github.io/moon-twin/data/originals/chandrayaan-3-artifacts.json)
+- [change-4-artifacts.json](https://uwarring82.github.io/moon-twin/data/originals/change-4-artifacts.json)
+- [luna-17-artifacts.json](https://uwarring82.github.io/moon-twin/data/originals/luna-17-artifacts.json)
+- [chandrayaan-3 · Vikram from the rover](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=lander)
+- [chandrayaan-3 · Pragyan rolls out](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=rover)
+- [chandrayaan-3 · Heat beneath the surface](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=chaste)
+- [chandrayaan-3 · Vibrations from Pragyan’s wheels](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=ilsa)
+- [chandrayaan-3 · Sulfur in a flash of light](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=libs)
+- [chandrayaan-3 · The ramp before and after](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=hop)
+- [chandrayaan-3 · A target for an orbiting laser](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=reflector)
+- [chandrayaan-3 · A shadow inside a halo](https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=orbit)
+- [change-4 · Chang’e 4 lander](https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=lander)
+- [change-4 · Yutu-2 leaves the lander](https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=rover)
+- [change-4 · What sticks to a wheel?](https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=wheels)
+- [change-4 · Beneath the rover](https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=radar)
+- [change-4 · A two-pixel lander](https://uwarring82.github.io/moon-twin/surface.html?site=change-4&artifact=orbit)
+- [luna-17 · The empty landing platform](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=lander)
+- [luna-17 · Eight wheels and a solar lid](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=rover)
+- [luna-17 · How firmly did the soil hold?](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=soil)
+- [luna-17 · Finding the reflector again](https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=reflector)
+
+## Review status
+
+- apollo11 · Human review status was not recorded.
+- chandrayaan-3 · Language models drafted and cross-checked these summaries. Independent human review is pending.
+- change-4 · Language models drafted and cross-checked these summaries. Independent human review is pending.
+- luna-17 · Language models drafted and cross-checked these summaries. Independent human review is pending.
 
 ## Topics
 
@@ -40,7 +78,7 @@ This file is generated from the reviewed knowledge slice. It is an optional navi
 
 ## Interpretation
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 Keep measured, reconstructed, computed and illustrative content distinct. A passed regression is not independent physical validation. Historical presence does not establish current pose.
 
 ## Further reading

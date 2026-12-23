@@ -69,6 +69,39 @@ function interval(axis, v) {
   return lo;
 }
 
+// Maximum height (m) of the rendered terrain above a line of sight.
+// The difference is linear on each triangle. Its extrema are at the ends
+// or where the segment crosses a grid line or the cell diagonal u + v = 1.
+export function terrainObstruction({x,z,ground},eye,target) {
+  const dx=target.x-eye.x, dy=target.y-eye.y, dz=target.z-eye.z;
+  const above=t=>ground(eye.x+t*dx,eye.z+t*dz)-(eye.y+t*dy);
+  const cuts=[0,1];
+  function crossings(axis,start,delta) {
+    if(delta===0) return;
+    for(const p of axis) {
+      const t=(p-start)/delta;
+      if(t>0 && t<1) cuts.push(t);
+    }
+  }
+  crossings(x,eye.x,dx);
+  crossings(z,eye.z,dz);
+  cuts.sort((a,b)=>a-b);
+  let peak=above(0);
+  for(let k=1;k<cuts.length;k++) {
+    const a=cuts[k-1], b=cuts[k];
+    if(a===b) continue;
+    peak=Math.max(peak,above(b));
+    const mid=(a+b)/2;
+    const i=interval(x,eye.x+mid*dx), j=interval(z,eye.z+mid*dz);
+    const w=x[i+1]-x[i], h=z[j+1]-z[j];
+    const slope=dx/w+dz/h;
+    if(slope===0) continue;
+    const t=(1-(eye.x-x[i])/w-(eye.z-z[j])/h)/slope;
+    if(a<t && t<b) peak=Math.max(peak,above(t));
+  }
+  return peak;
+}
+
 export async function loadTerrain(siteId='apollo11') {
   const apollo=!['change-4','chandrayaan-3','luna-17'].includes(siteId);
   const {grids} = await (await readFile('grids.json')).json();

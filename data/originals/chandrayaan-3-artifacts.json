@@ -24,7 +24,7 @@
       },
       "alt": "Pragyan photographs Vikram on the horizon, with a long shadow extending to the right.",
       "story": "Pragyan turned its navigation cameras back towards Vikram. Close to the ground, two of the lander’s experiments measured very different things. ChaSTE followed temperature with depth, while ILSA picked up vibrations from the moving rover.",
-      "note": "This photograph predates the lander’s short hop. The terrain survey predates the entire landing.",
+      "note": "Vikram landed at 12:34 UTC on 23 August 2023. Pragyan took this photograph before the hop. The terrain survey predates the landing.",
       "evidence": [
         {
           "label": "Landing position",
@@ -33,6 +33,10 @@
         {
           "label": "The later hop",
           "href": "knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop"
+        },
+        {
+          "label": "Touchdown time and conflicting report",
+          "href": "knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement"
         }
       ],
       "links": [
@@ -41,7 +45,7 @@
           "href": "https://www.isro.gov.in/Chandrayaan3_Details.html"
         }
       ],
-      "modelNote": "Rotate Vikram to the side to see how the ramp reaches past the landing legs. On the opposite side, the body carries solar panels.",
+      "modelNote": "Rotate Vikram to see how the ramp reaches past the landing legs. Look for solar panels on three sides of the body.",
       "modelContext": "After releasing Pragyan, Vikram made a short hop. Compare the two ramp images to see the change in the ground beneath it."
     },
     {
@@ -62,8 +66,8 @@
         "retrieved_utc": "2026-12-23T15:46:44Z"
       },
       "alt": "Pragyan’s gold body, ridged wheels and upright solar panel, seen from Vikram.",
-      "story": "Pragyan carried an X-ray spectrometer called APXS. At 23 stops, the team sampled patches of lunar soil roughly the size of a hand. The chemistry was fairly uniform across the route.",
-      "note": "Reports put the traverse at about 101 or 103 m. The excerpts do not locate the individual sampling stops.",
+      "story": "Pragyan carried an X-ray spectrometer called APXS. At 23 stops, the team sampled patches of lunar soil roughly the size of a hand. The chemistry was fairly uniform across these samples.",
+      "note": "Reports put the traverse at about 101 m or 103 m. The excerpts do not locate the individual sampling stops.",
       "evidence": [
         {
           "label": "APXS sampling",
@@ -72,6 +76,10 @@
         {
           "label": "Two route estimates",
           "href": "knowledge/entities/chandrayaan3-validation.html#ch3-traverse-length-disagreement"
+        },
+        {
+          "label": "Composition of the soil samples",
+          "href": "knowledge/entities/chandrayaan3-rover.html#ch3-apxs-highland-composition"
         }
       ],
       "links": [
@@ -101,8 +109,8 @@
         "retrieved_utc": "2026-12-23T15:47:29Z"
       },
       "alt": "ISRO temperature profile, with temperature decreasing sharply down to about 80 mm below the surface.",
-      "story": "Start at zero on the vertical axis and follow the curve down. Ten sensors along a probe recorded how quickly the soil cooled with depth. A few centimetres separated sunlit soil from much cooler material.",
-      "note": "This is one local profile during penetration. The temperature difference also changes over the lunar day.",
+      "story": "Find zero depth on the vertical axis. Two of the ten plotted points lie above this level. Follow the curve down to see how temperature fell with depth as the probe entered the soil.",
+      "note": "The plot uses degrees Celsius. The papers use kelvin. A temperature difference of 85 K equals a difference of 85 °C. The size of the drop varies over the lunar day.",
       "evidence": [
         {
           "label": "Differences by time of day",
@@ -117,6 +125,12 @@
         {
           "label": "Probe location on Vikram",
           "href": "https://www.isro.gov.in/media_isro/image/index/Chandrayaan3/R_img1.jpeg.webp"
+        }
+      ],
+      "image_readings": [
+        {
+          "text": "Two of the ten plotted points",
+          "locator": "Blue markers above zero on the depth axis compared with all blue markers."
         }
       ]
     },
@@ -138,7 +152,7 @@
         "retrieved_utc": "2026-12-23T15:47:29Z"
       },
       "alt": "An acceleration trace broadens for the interval ISRO marks as rover movement.",
-      "story": "The Moon’s near-vacuum offers no air path for the sound of the rover. The ground does carry vibrations. Vikram’s seismometer recorded a train of them while Pragyan was moving.",
+      "story": "Vikram’s seismometer recorded vibrations travelling through the ground as Pragyan moved. Find the bracket marking rover movement on the trace dated 25 August 2023.",
       "note": "This example has a known human-made source. Identifying natural events in the remaining signals is a separate problem.",
       "evidence": [
         {
@@ -150,6 +164,12 @@
         {
           "label": "ILSA and ChaSTE in place",
           "href": "https://www.isro.gov.in/media_isro/image/index/Chandrayaan3/R_img1.jpeg.webp"
+        }
+      ],
+      "image_readings": [
+        {
+          "text": "25 August 2023",
+          "locator": "ISRO plot title, “ILSA Response For Rover Movement on 2023-08-25”."
         }
       ]
     },
@@ -183,7 +203,13 @@
           "href": "knowledge/entities/chandrayaan3-validation.html#ch3-isotope-gap"
         }
       ],
-      "links": []
+      "links": [],
+      "image_readings": [
+        {
+          "text": "500.95 and 555.88 nm",
+          "locator": "ISRO spectrum, red arrows marked S II (500.95) and S II (555.88) above the wavelength axis in nm."
+        }
+      ]
     },
     {
       "id": "hop",
@@ -203,8 +229,8 @@
         "retrieved_utc": "2026-12-23T15:46:19Z"
       },
       "alt": "Two ISRO frames compare the extended ramp and the soil underneath before and after the hop.",
-      "story": "Look at the patch of ground beyond the ramp. Vikram briefly fired its engines and landed again roughly half a metre to the northwest. The plume disturbed the layer that had insulated the soil below.",
-      "note": "The displacement comes from the mission analysis. The paired frames alone do not measure it.",
+      "story": "Compare the soil beyond the ramp before and after the hop. ISRO’s first announcement described a rise of about 40 cm and a horizontal displacement of 30–40 cm. Durga Prasad and colleagues later estimated about 50 cm to the northwest.",
+      "note": "The two displacement estimates differ. These camera views show disturbed soil but cannot resolve the difference on their own.",
       "evidence": [
         {
           "label": "Hop displacement",
@@ -219,6 +245,14 @@
         {
           "label": "Front camera comparison",
           "href": "https://www.isro.gov.in/media_isro/image/index/Chandrayaan3/hoprampimg2.png.webp"
+        },
+        {
+          "label": "Initial ISRO report quoted by PTI",
+          "href": "https://www.business-standard.com/india-news/vikram-lander-makes-soft-landing-successfully-undergoes-hop-test-isro-123090400288_1.html"
+        },
+        {
+          "label": "Later ISRO summary",
+          "href": "https://www.isro.gov.in/Chandrayaan_3Hop_Experiment_Reveals.html"
         }
       ]
     },
@@ -286,7 +320,7 @@
       },
       "alt": "The box marks the landing area with a dark shadow surrounded by brighter ground.",
       "story": "Four days after touchdown, LRO captured Vikram’s shadow against an unusually bright patch of soil. The LROC team attributes that halo to the exhaust plume interacting with fine grains.",
-      "note": "Frame M1447750764LR covers 1,738 m across. This later image is kept separate from the pre-landing elevation grid.",
+      "note": "LROC’s published view from M1447750764LR spans 1,738 m. This width refers to the published image only. The terrain grid comes from a survey before landing.",
       "evidence": [
         {
           "label": "Position and control",

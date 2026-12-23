@@ -27,6 +27,7 @@ const chrome = spawn(executable, ['--headless', '--no-first-run', '--disable-syn
 
 let socket, fatal, counter = 0;
 const pausedRequests = [];
+const requestedAssets = new Set();
 const waiting = new Map(), errors = [];
 chrome.on('error', error => { fatal = error; });
 async function until(get, description, milliseconds = 60000) {
@@ -369,8 +370,26 @@ async function openSiteMenu(id) {
 async function checkMissionArchive(id,mobile) {
   const catalog=JSON.parse(await readFile(new URL('../data/originals/'+id+'-artifacts.json',import.meta.url),'utf8'));
   const epoch=await run("new URL(location.href).searchParams.get('time')");
+  const manifest=JSON.parse(await readFile(new URL('../knowledge/manifest.json',import.meta.url),'utf8'));
+  const paths=catalog.artifacts.map(item=>item.media.path);
+  const previews=paths.map(path=>path.replace(/\.[a-z]+$/,'-thumb.webp'));
+  const vehiclePreviews=previews.filter((_,i)=>catalog.artifacts[i].modelNote);
+  const requested=path=>requestedAssets.has(new URL(path,base).href);
+  async function checkPreviews(selector,expected) {
+    const sources=await run(`Promise.all([...document.querySelectorAll('${selector} img')].map(async img=>{
+      await img.decode();
+      return img.getAttribute('src');
+    }))`);
+    assert.deepEqual(sources,expected,id+' decoded previews in '+selector);
+  }
   await until(()=>run("document.querySelector('#lander-label')?.checkVisibility({visibilityProperty:true})"),'interactive landing marker');
+  await checkPreviews('.vehicle-pair',vehiclePreviews);
+  assert.equal(await run("document.querySelector('#archive-strip').childElementCount"),0);
+  assert.deepEqual(previews.filter(requested),vehiclePreviews,id+' requests only the launch thumbnails');
+  assert.deepEqual(paths.filter(requested),[],id+' loads no originals before inspection');
   await run("document.querySelector('#lander-label').click()");
+  await checkPreviews('#archive-strip',previews);
+  assert.deepEqual(paths.filter(requested),[],id+' opening a model loads no originals');
   for(const [index,item] of catalog.artifacts.entries()) {
     if(index) await run("document.querySelector('#archive-next').click()");
     if(item.modelNote) {
@@ -384,7 +403,32 @@ async function checkMissionArchive(id,mobile) {
     }
     await run("document.querySelector('#record-original img').decode()");
     assert.equal(await run("document.querySelector('#record-original img').getAttribute('src')"),item.media.path);
+    assert.deepEqual(paths.filter(requested),paths.slice(0,index+1),id+' requests only inspected images');
     assert.equal(await run("document.querySelector('#record-title').textContent"),item.title);
+    const exhibit=manifest.mission_archive.artifacts.find(r=>r.site===id && r.id===item.id);
+    assert.equal(await run("document.querySelector('#record-status').textContent"),exhibit.review_summary);
+    assert.equal(await run("document.querySelectorAll('.twin-layers').length"),1);
+    if(!index){
+      const cross=await run(`(() => {
+        const panel=document.querySelector('.twin-layers');
+        panel.open=true;
+        const select=panel.querySelector('select');
+        select.value='light';
+        select.dispatchEvent(new Event('change'));
+        const range=panel.querySelector('input');
+        range.value=50;
+        range.dispatchEvent(new Event('input'));
+        const output=panel.querySelector('output').textContent;
+        const mapping=[...panel.querySelectorAll('.twin-scale span')].map(s=>s.textContent);
+        const fits=panel.scrollWidth<=panel.clientWidth+1;
+        select.value='names';
+        select.dispatchEvent(new Event('change'));
+        panel.open=false;
+        return [output,mapping,fits,panel.querySelector('.twin-cross').href];
+      })()`);
+      assert.deepEqual(cross,['Input 50% of reference white',['Linear 0.500','Logarithmic 0.852'],true,
+        'https://uwarring82.github.io/earth-twin/#place/point-nemo/atv']);
+    }
     assert.equal(await run("new URL(location.href).searchParams.get('artifact')"),item.id);
     assert(await run("document.querySelector('.archive-content').scrollWidth<=document.querySelector('#mission-archive').clientWidth"));
   }
@@ -570,6 +614,8 @@ async function checkSite() {
     if (waiting.has(message.id)) {waiting.get(message.id)(message); waiting.delete(message.id);}
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
     if (message.method === 'Fetch.requestPaused') pausedRequests.push(message.params);
+    if (message.method === 'Network.requestWillBeSent' && message.params.request.url.includes('/explorer/assets/'))
+      requestedAssets.add(message.params.request.url);
     if (message.method === 'Network.responseReceived') {
       const {url,status} = message.params.response;
       if (url.startsWith(base.href) && status >= 400) errors.push(status + ' ' + url);
@@ -645,6 +691,7 @@ async function checkSite() {
     const route=mobile ? [...landingSites].reverse() : landingSites;
     for(const [index,id] of route.entries()) {
       const selector=index ? '#site-switch' : '#landing-sites';
+      requestedAssets.clear();
       await followLink(`${selector} a[href*="?site=${id}"]`,'surface.html');
       await until(()=>run("document.body.dataset.sceneState==='ready' && document.querySelector('#status').hidden"),'site '+id);
       assert(await run('document.documentElement.scrollWidth<=innerWidth'),'site layout fits viewport');
@@ -680,6 +727,10 @@ async function checkSite() {
   }
   await visit('docs/mission-artifacts.html');
   await checkReadingPage('mission-artifacts','Mission artifacts');
+  await followLink('a[href="layers.html"]','docs/layers.html');
+  await checkReadingPage('layers','From the Moon to Point Nemo');
+  assert.equal(await run("document.querySelectorAll('.pair a[href*=\"point-nemo\"]').length"),6);
+  await visit('docs/mission-artifacts.html');
   await followLink('#luna-17-rover a[href*="view=model"]','surface.html');
   await until(()=>run("document.querySelector('#record-model canvas')?.dataset.vehicle==='rover'"),'direct rover link');
   await run("document.querySelector('#archive-close').click()");

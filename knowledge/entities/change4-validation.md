@@ -2,19 +2,21 @@
 
 Disagreements, missing data and what is not known.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Shallow and deep radar results have different limits
 
 Claim ID: ce4-radar-depth-limits
 
+Independent human review is pending.
+
 Li et al. report no detectable signal below 40 m in their shallow analysis, leaving the properties at the base of the ejecta undetermined; they infer that the upper contact of the mare basal layer is deeper than 40 m. Lai et al. report that CH-1 can reach up to ~330 m but that its top section is saturated by coupling with metal in the rover.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The shallow analysis does not give an exact basal-contact depth, and the deep analysis quotes an approximate maximum penetration.
@@ -48,10 +50,12 @@ Related claim IDs: ce4-shallow-radar-units, ce4-deep-radar-reflectors, ce4-radar
 
 Claim ID: ce4-registration-limit
 
+Independent human review is pending.
+
 Liu et al. report deviations of 226 m in latitude and 348 m in longitude, totaling 415 m, between two sets of terrain data on the lunar farside. These offsets are distinct from Liu et al.’s horizontal and vertical RMS errors of 0.7 m (1δ) and 1.0 m (1δ) and LROC’s refined position uncertainty of 13 meters (95% confidence interval). The excerpts do not establish a registration transformation between the published lander solutions.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The terrain-data offsets and the quoted position uncertainties describe different quantities.
@@ -84,10 +88,12 @@ Related claim IDs: ce4-lander-coordinates
 
 Claim ID: ce4-unresolved-tracks
 
+Independent human review is pending.
+
 Robinson describes only portions of a dark track path visible in April, May, and possibly June imagery; the 2020 LROC product notes possible backtracking and treats its 502 meters estimate through 18 Oct 2020 as a lower limit. The excerpts do not resolve the complete track history or provide the primary track imagery or a segment-by-segment trace.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Visibility in June is described as possible, and the extent of any backtracking is not given.

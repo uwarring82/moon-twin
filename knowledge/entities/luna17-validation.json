@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
   "entity": {
     "id": "luna17-validation",
     "name": "Luna 17 limits",
@@ -34,7 +34,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -114,12 +114,18 @@
         "l17-probe-coverage",
         "l17-oxide-composition"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Luna 17 limits",
       "aliases": [
         "luna 17 limits"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-primary-records-missing"
     },
     {
@@ -146,7 +152,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -267,13 +273,42 @@
         "l17-reflector-position-solution",
         "l17-track-gaps"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Luna 17 limits",
       "aliases": [
         "luna 17 limits"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-registration-unknown"
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-registration-unknown",
+      "artifacts": [
+        {
+          "site": "luna-17",
+          "id": "reflector",
+          "title": "Finding the reflector again",
+          "label": "Reflector",
+          "kind": "Laser ranging · 22 Apr 2010",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=reflector",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#luna-17-reflector",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/lunokhod-return.svg",
+          "alt": "The observed round-trip laser return arrived 270 nanoseconds after the predicted arrival.",
+          "source": "https://arxiv.org/abs/1009.5720",
+          "credit": "Moon Twin after Murphy et al. (2011)",
+          "rights": "Project illustration",
+          "terms": "docs/reuse.html",
+          "claim_ids": [
+            "l17-reflector-recovery",
+            "l17-registration-unknown",
+            "l17-reflector-position-solution"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     },
     {
       "id": "l17-track-gaps",
@@ -299,7 +334,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -377,14 +412,42 @@
         "l17-traverse-lengths",
         "l17-registration-unknown"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Luna 17 limits",
       "aliases": [
         "luna 17 limits"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-track-gaps"
+      "document_scope": "Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-track-gaps",
+      "artifacts": [
+        {
+          "site": "luna-17",
+          "id": "rover",
+          "title": "Eight wheels and a solar lid",
+          "label": "Lunokhod 1",
+          "kind": "Museum replica · Moscow",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=luna-17&artifact=rover",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#luna-17-rover",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/lunokhod-museum.jpg",
+          "alt": "Museum model of Lunokhod 1 with the circular lid raised and a small rectangular reflector in front.",
+          "source": "https://commons.wikimedia.org/wiki/File:Lunokhod_1_moon_rover_(MMA_2011)_(1).JPG",
+          "credit": "Armael · Memorial Museum of Astronautics",
+          "rights": "CC0 1.0",
+          "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "claim_ids": [
+            "l17-traverse-lengths",
+            "l17-track-gaps"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     }
   ],
-  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
 }

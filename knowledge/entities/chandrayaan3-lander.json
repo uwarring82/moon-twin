@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_id": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+  "snapshot_id": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
   "entity": {
     "id": "chandrayaan3-lander",
     "name": "Vikram lander",
@@ -34,7 +34,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -112,19 +112,47 @@
         "ch3-laser-success-rates",
         "ch3-site-registration"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Vikram lander",
       "aliases": [
         "vikram lander"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-first-laser-return"
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-first-laser-return",
+      "artifacts": [
+        {
+          "site": "chandrayaan-3",
+          "id": "reflector",
+          "title": "A target for an orbiting laser",
+          "label": "Reflector",
+          "kind": "Engineering illustration · ISRO",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=reflector",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#chandrayaan-3-reflector",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/ch3-reflector.webp",
+          "alt": "Vikram engineering view with the laser retroreflector array marked LRA on the upper deck.",
+          "source": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+          "credit": "Department of Space / ISRO",
+          "rights": "ISRO website policy",
+          "terms": "https://www.isro.gov.in/Website_Policy.html",
+          "claim_ids": [
+            "ch3-first-laser-return",
+            "ch3-site-registration"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     },
     {
       "id": "ch3-lander-hop",
       "entity_id": "chandrayaan3-lander",
       "title": "Hop timing and displacement",
-      "statement": "Durga Prasad et al. report that the hop occurred on 2023 September 2, at around 21:20 UTC, corresponding to ∼4 PM at local LT. They report a displacement of nearly ∼50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E.",
+      "statement": "ISRO’s 4 September 2023 announcement, quoted by the Press Trust of India, described a rise of about 40 cm and a horizontal displacement of 30–40 cm. Durga Prasad et al. date the hop to 2 September 2023 at around 21:20 UTC (about 4 PM local lunar time). They estimate a displacement of about 50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E. ISRO’s May 2026 summary also gives about 50 cm without specifying the direction.",
       "keywords": [
         "hop",
         "timing",
@@ -144,14 +172,15 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "The hop time and displacement are approximate, and the excerpt gives no positional uncertainty for the coordinates."
+        "note": "The initial and later estimates of displacement differ. The sources do not resolve this difference or give an uncertainty for the post-hop position."
       },
       "limitations": [
-        "The reported displacement is not derived here from coordinates published by different sources."
+        "The reported displacement is not derived here from coordinates published by different sources.",
+        "The vertical rise and the distance between the two touchdown points are distinct measurements."
       ],
       "evidence": [
         {
@@ -195,6 +224,50 @@
               "title": "journal article"
             }
           ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "8bd83dd0087ee05a328485d1451963a42c99504b7963358953e98bf7efe39f78",
+          "excerpt": "elevated itself by about 40 cm as expected and landed safely at a distance of 30-40 cm away",
+          "source_ids": [
+            "ch3-isro-2023-hop"
+          ],
+          "relation": "qualifies",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f",
+          "citation": "Press Trust of India (4 September 2023). Vikram lander makes soft-landing, successfully undergoes hop test: Isro. Business Standard, quoting the ISRO mission update.",
+          "excerpt_locator": "ISRO mission update quoted in the article",
+          "url": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2023-hop",
+              "url": "https://www.business-standard.com/india-news/vikram-lander-makes-soft-landing-successfully-undergoes-hop-test-isro-123090400288_1.html",
+              "title": "ISRO hop announcement quoted by PTI"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "e9cbcfcef396f431a934bfeb4ad4e670368f950becfb1e71230e5cb72176c643",
+          "excerpt": "Vikram lander reignited its engines to perform a \"hop\" (~50 cm)",
+          "source_ids": [
+            "ch3-isro-2026-hop"
+          ],
+          "relation": "qualifies",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f",
+          "citation": "Indian Space Research Organisation (18 May 2026). Chandrayaan-3 \"Hop\" Experiment Reveals Hidden Lunar Secrets: Scientists Uncover Regolith Heterogeneity at Moon’s South Pole.",
+          "excerpt_locator": "Opening paragraph",
+          "url": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+          "source_urls": [
+            {
+              "id": "ch3-isro-2026-hop",
+              "url": "https://www.isro.gov.in/Chandrayaan_3Hop_Experiment_Reveals.html",
+              "title": "ISRO hop science summary"
+            }
+          ]
         }
       ],
       "related_claims": [
@@ -203,19 +276,68 @@
         "ch3-hop-erosion",
         "ch3-post-hop-conductivity"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Vikram lander",
       "aliases": [
         "vikram lander"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop"
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop",
+      "artifacts": [
+        {
+          "site": "chandrayaan-3",
+          "id": "lander",
+          "title": "Vikram from the rover",
+          "label": "Vikram",
+          "kind": "Surface photograph · 30 Aug 2023",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=lander",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#chandrayaan-3-lander",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/ch3-lander.webp",
+          "alt": "Pragyan photographs Vikram on the horizon, with a long shadow extending to the right.",
+          "source": "https://www.isro.gov.in/chandrayaan3_gallery.html",
+          "credit": "Department of Space / ISRO",
+          "rights": "ISRO website policy",
+          "terms": "https://www.isro.gov.in/Website_Policy.html",
+          "claim_ids": [
+            "ch3-landing-coordinates",
+            "ch3-lander-hop",
+            "ch3-touchdown-time-disagreement"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        },
+        {
+          "site": "chandrayaan-3",
+          "id": "hop",
+          "title": "The ramp before and after",
+          "label": "Hop",
+          "kind": "Lander camera · Aug–Sep 2023",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=hop",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#chandrayaan-3-hop",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/ch3-hop.webp",
+          "alt": "Two ISRO frames compare the extended ramp and the soil underneath before and after the hop.",
+          "source": "https://www.isro.gov.in/chandrayaan3_gallery.html",
+          "credit": "Department of Space / ISRO",
+          "rights": "ISRO website policy",
+          "terms": "https://www.isro.gov.in/Website_Policy.html",
+          "claim_ids": [
+            "ch3-lander-hop",
+            "ch3-hop-erosion"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     },
     {
       "id": "ch3-landing-coordinates",
       "entity_id": "chandrayaan3-lander",
       "title": "Reported landing coordinates",
-      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East.",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023. Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East. LROC acquired an oblique view four days after touchdown. The published image from M1447750764LR spans 1738 m. The LROC team attributes the bright halo around Vikram to the exhaust plume interacting with fine-grained soil.",
       "keywords": [
         "touchdown",
         "coordinates",
@@ -235,7 +357,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -243,7 +365,8 @@
       },
       "limitations": [
         "The IAU feature center is not identified as a touchdown estimate.",
-        "The LROC caption alone supplies the elevation."
+        "The LROC caption alone supplies the elevation.",
+        "The image width applies to the published view only. For the conflicting times in the literature see the separate touchdown time claim."
       ],
       "evidence": [
         {
@@ -272,7 +395,7 @@
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
           "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
-          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023",
           "source_ids": [
             "ch3-mathew-2025-chaste-conductivity"
           ],
@@ -350,20 +473,112 @@
               "title": "ISRO APXS results note"
             }
           ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+          "excerpt": "LROC acquired this oblique view (42° slew angle) of the lander four days later. The bright halo around the vehicle resulted from the rocket plume interacting with the fine-grained regolith (soil).",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports",
+          "citation": "Robinson, M. (2023). Chandrayaan-3 Landing Site. LROC image post 1314, NASA/GSFC/Arizona State University, 5 September 2023. NAC M1447750764LR.",
+          "excerpt_locator": "Body text",
+          "url": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "source_urls": [
+            {
+              "id": "ch3-lroc-2023-landing-site",
+              "url": "https://lroc.im-ldi.com/images/1314",
+              "title": "LROC post 1314, NAC M1447750764LR"
+            }
+          ]
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "2bd80f307f08a38cb0045a9e0420ab1bb80a72f739ef102b535cfcf73312d489",
+          "excerpt": "The image is 1738 meters wide, M1447750764LR",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f",
+          "citation": "Robinson, M. (2023). Chandrayaan-3 Landing Site. LROC image post 1314, NASA/GSFC/Arizona State University, 5 September 2023. NAC M1447750764LR.",
+          "excerpt_locator": "First image caption",
+          "url": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+          "source_urls": [
+            {
+              "id": "ch3-lroc-2023-landing-site",
+              "url": "https://lroc.im-ldi.com/images/1314",
+              "title": "LROC post 1314, NAC M1447750764LR"
+            }
+          ]
         }
       ],
       "related_claims": [
         "ch3-site-registration",
         "ch3-lander-hop",
-        "ch3-primary-area-slopes"
+        "ch3-primary-area-slopes",
+        "ch3-touchdown-time-disagreement"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Vikram lander",
       "aliases": [
         "vikram lander"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates"
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
+      "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates",
+      "artifacts": [
+        {
+          "site": "chandrayaan-3",
+          "id": "lander",
+          "title": "Vikram from the rover",
+          "label": "Vikram",
+          "kind": "Surface photograph · 30 Aug 2023",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=lander",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#chandrayaan-3-lander",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/ch3-lander.webp",
+          "alt": "Pragyan photographs Vikram on the horizon, with a long shadow extending to the right.",
+          "source": "https://www.isro.gov.in/chandrayaan3_gallery.html",
+          "credit": "Department of Space / ISRO",
+          "rights": "ISRO website policy",
+          "terms": "https://www.isro.gov.in/Website_Policy.html",
+          "claim_ids": [
+            "ch3-landing-coordinates",
+            "ch3-lander-hop",
+            "ch3-touchdown-time-disagreement"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        },
+        {
+          "site": "chandrayaan-3",
+          "id": "orbit",
+          "title": "A shadow inside a halo",
+          "label": "From orbit",
+          "kind": "Orbital image · Aug 2023",
+          "url": "https://uwarring82.github.io/moon-twin/surface.html?site=chandrayaan-3&artifact=orbit",
+          "guide_url": "https://uwarring82.github.io/moon-twin/docs/mission-artifacts.html#chandrayaan-3-orbit",
+          "image": "https://uwarring82.github.io/moon-twin/explorer/assets/ch3-orbit.png",
+          "alt": "The box marks the landing area with a dark shadow surrounded by brighter ground.",
+          "source": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
+          "credit": "NASA/GSFC/Arizona State University",
+          "rights": "NASA media guidelines",
+          "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "claim_ids": [
+            "ch3-landing-coordinates"
+          ],
+          "review_summary": "Language models drafted and cross-checked these summaries. Independent human review is pending."
+        }
+      ]
     },
     {
       "id": "ch3-laser-success-rates",
@@ -389,7 +604,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -424,12 +639,18 @@
       "related_claims": [
         "ch3-first-laser-return"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Vikram lander",
       "aliases": [
         "vikram lander"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-laser-success-rates"
     },
     {
@@ -456,7 +677,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -534,14 +755,20 @@
         "ch3-landing-coordinates",
         "ch3-traverse-and-primary-data"
       ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      },
+      "review_note": "Independent human review is pending.",
       "entity_name": "Vikram lander",
       "aliases": [
         "vikram lander"
       ],
       "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+      "document_scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
       "url": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-powered-descent"
     }
   ],
-  "coverage_note": "This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
+  "coverage_note": "Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon."
 }

@@ -2,19 +2,21 @@
 
 Temperature, plasma and seismic measurements.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## ChaSTE peak temperature and Diviner comparison
 
 Claim ID: ch3-chaste-diviner-peak
 
+Independent human review is pending.
+
 Durga Prasad et al. report a ChaSTE peak surface temperature of 355 K ( ± 0.5 K), higher than the Diviner observation of 330 K ( ± 3 K) for the landing site. They note that ChaSTE is a point observation, while Diviner has a resolution of ~240 m per pixel.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The quoted uncertainties are ± 0.5 K for ChaSTE and ± 3 K for Diviner.
@@ -42,10 +44,12 @@ Related claim IDs: ch3-chaste-sensor-profile, ch3-diurnal-temperature-model
 
 Claim ID: ch3-chaste-sensor-profile
 
-Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K).
+Independent human review is pending.
+
+Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K). The kelvin and degree Celsius have equal step sizes, so a temperature difference of 85 K equals 85 °C.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The exact placement of S1 relative to the surface is unresolved, and the S2-to-S10 differences are approximate.
@@ -78,10 +82,12 @@ Related claim IDs: ch3-chaste-diviner-peak, ch3-diurnal-temperature-model
 
 Claim ID: ch3-diurnal-temperature-model
 
+Independent human review is pending.
+
 Durga Prasad et al. report a modeled peak surface temperature of 355 K ± 5 K at local noon and a nighttime temperature converging to 105 ± 5 K. They report a peak of ~320 K ± 1 K from the housekeeping sensor beneath the lander, and a modeled noon peak for 0° slope of ~332 K ± 5 K, which they describe as consistent with it.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The modeled values have quoted uncertainties of ± 5 K.
@@ -111,10 +117,12 @@ Related claim IDs: ch3-chaste-diviner-peak, ch3-chaste-sensor-profile
 
 Claim ID: ch3-ilsa-candidate-reanalysis
 
+Independent human review is pending.
+
 Onodera and Kawamura analyzed about 100 natural moonquake candidates supplied by the ILSA team, mainly in the frequency domain. They found no positive evidence for naturally driven moonquakes or impacts among those candidates and report that artificially driven thermal moonquakes are more likely to be detectable than other event types.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The candidate count is approximate, and the excerpts give no event-by-event confidence values.
@@ -147,10 +155,12 @@ Related claim IDs: ch3-traverse-and-primary-data
 
 Claim ID: ch3-rambha-plasma-estimates
 
+Independent human review is pending.
+
 ISRO's initial early-daytime assessment gives a number density of approximately 5 to 30 million electrons per cubic meter. Manju et al. report daytime observations from 2023 August 24 to 2023 September 2 at 2 m above the surface, giving mean electron density of 380–600/cc and mean electron temperature of 3000–8000 K.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts give different density estimates but no uncertainty intervals or explanation for the difference.

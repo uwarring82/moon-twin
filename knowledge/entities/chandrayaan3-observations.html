@@ -7,13 +7,14 @@
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
 <nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
-<main id="main" class="reading-page knowledge"><h1>Chandrayaan-3 observations</h1><p>Temperature, plasma and seismic measurements.</p><p>This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<main id="main" class="reading-page knowledge"><h1>Chandrayaan-3 observations</h1><p>Temperature, plasma and seismic measurements.</p><p>Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
 <p><a href="chandrayaan3-observations.json">Structured records</a> · <a href="chandrayaan3-observations.md" download>Markdown download</a></p>
-<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
 <nav aria-label="Claims"><a href="#ch3-chaste-diviner-peak">ChaSTE peak temperature and Diviner comparison</a> <a href="#ch3-chaste-sensor-profile">ChaSTE temperatures by sensor</a> <a href="#ch3-diurnal-temperature-model">Modeled noon and nighttime temperatures</a> <a href="#ch3-ilsa-candidate-reanalysis">Seismic candidate reanalysis</a> <a href="#ch3-rambha-plasma-estimates">Early and published plasma estimates</a></nav>
 <section id="ch3-chaste-diviner-peak"><h2>ChaSTE peak temperature and Diviner comparison</h2><p>Durga Prasad et al. report a ChaSTE peak surface temperature of 355 K ( ± 0.5 K), higher than the Diviner observation of 330 K ( ± 3 K) for the landing site. They note that ChaSTE is a point observation, while Diviner has a resolution of ~240 m per pixel.</p>
+<p>Independent human review is pending.</p>
 <p><strong>observation</strong> · source-linked</p>
-<div id="ch3-chaste-diviner-peak-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<div id="ch3-chaste-diviner-peak-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
 <p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
 <p>Uncertainty: <strong>unknown</strong>. The quoted uncertainties are ± 0.5 K for ChaSTE and ± 3 K for Diviner.</p>
 <h3>Limitations</h3><ul><li>The two observations represent different spatial scales.</li></ul>
@@ -29,9 +30,10 @@
 <p>Underlying sources: <a href="https://www.nature.com/articles/s43247-025-02114-6.pdf">ch3-durgaprasad-2025-chaste-temperature</a></p>
 <details><summary>Byte identity</summary><code>8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003</code></details></div>
 </div></section>
-<section id="ch3-chaste-sensor-profile"><h2>ChaSTE temperatures by sensor</h2><p>Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K).</p>
+<section id="ch3-chaste-sensor-profile"><h2>ChaSTE temperatures by sensor</h2><p>Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K). The kelvin and degree Celsius have equal step sizes, so a temperature difference of 85 K equals 85 °C.</p>
+<p>Independent human review is pending.</p>
 <p><strong>observation</strong> · source-linked</p>
-<div id="ch3-chaste-sensor-profile-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<div id="ch3-chaste-sensor-profile-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
 <p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
 <p>Uncertainty: <strong>unknown</strong>. The exact placement of S1 relative to the surface is unresolved, and the S2-to-S10 differences are approximate.</p>
 <h3>Limitations</h3><ul><li>The S1 peak and the reported surface peak are distinct quoted values.</li></ul>
@@ -53,8 +55,9 @@
 <details><summary>Byte identity</summary><code>8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003</code></details></div>
 </div></section>
 <section id="ch3-diurnal-temperature-model"><h2>Modeled noon and nighttime temperatures</h2><p>Durga Prasad et al. report a modeled peak surface temperature of 355 K ± 5 K at local noon and a nighttime temperature converging to 105 ± 5 K. They report a peak of ~320 K ± 1 K from the housekeeping sensor beneath the lander, and a modeled noon peak for 0° slope of ~332 K ± 5 K, which they describe as consistent with it.</p>
+<p>Independent human review is pending.</p>
 <p><strong>computed</strong> · source-linked</p>
-<div id="ch3-diurnal-temperature-model-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<div id="ch3-diurnal-temperature-model-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
 <p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
 <p>Uncertainty: <strong>unknown</strong>. The modeled values have quoted uncertainties of ± 5 K.</p>
 <h3>Limitations</h3><ul><li>The nighttime value is a model result, not a nighttime observation established by the excerpt.</li><li>The 0° slope condition is stated only for the model value.</li><li>The quoted ± ranges of the ~320 K and ~332 K values do not overlap, and the excerpt does not explain the basis for calling them consistent.</li></ul>
@@ -71,8 +74,9 @@
 <details><summary>Byte identity</summary><code>8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003</code></details></div>
 </div></section>
 <section id="ch3-ilsa-candidate-reanalysis"><h2>Seismic candidate reanalysis</h2><p>Onodera and Kawamura analyzed about 100 natural moonquake candidates supplied by the ILSA team, mainly in the frequency domain. They found no positive evidence for naturally driven moonquakes or impacts among those candidates and report that artificially driven thermal moonquakes are more likely to be detectable than other event types.</p>
+<p>Independent human review is pending.</p>
 <p><strong>computed</strong> · source-linked</p>
-<div id="ch3-ilsa-candidate-reanalysis-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<div id="ch3-ilsa-candidate-reanalysis-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
 <p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
 <p>Uncertainty: <strong>unknown</strong>. The candidate count is approximate, and the excerpts give no event-by-event confidence values.</p>
 <h3>Limitations</h3><ul><li>The result concerns the analyzed candidates and does not rule out natural moonquakes or impacts.</li></ul>
@@ -94,8 +98,9 @@
 <details><summary>Byte identity</summary><code>bf2f203faf066c15e68586589e210e3ddfcdb93e49db65d531b24341cf7aba38</code></details></div>
 </div></section>
 <section id="ch3-rambha-plasma-estimates"><h2>Early and published plasma estimates</h2><p>ISRO&#x27;s initial early-daytime assessment gives a number density of approximately 5 to 30 million electrons per cubic meter. Manju et al. report daytime observations from 2023 August 24 to 2023 September 2 at 2 m above the surface, giving mean electron density of 380–600/cc and mean electron temperature of 3000–8000 K.</p>
+<p>Independent human review is pending.</p>
 <p><strong>computed</strong> · source-linked</p>
-<div id="ch3-rambha-plasma-estimates-scope"><h3>Applicability</h3><p>Reviewed summary of the cited publications; no validity interval or current condition is asserted.</p>
+<div id="ch3-rambha-plasma-estimates-scope"><h3>Applicability</h3><p>No validity interval or current condition is asserted.</p>
 <p>unspecified · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
 <p>Uncertainty: <strong>unknown</strong>. The excerpts give different density estimates but no uncertainty intervals or explanation for the difference.</p>
 <h3>Limitations</h3><ul><li>The early assessment and the published daytime means are not established to cover the same interval or use the same averaging method.</li></ul>

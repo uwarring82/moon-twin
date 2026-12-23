@@ -7,11 +7,12 @@
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="brand" href="../../index.html">Moon Twin</a>
 <nav aria-label="Main"><a href="../../index.html">Welcome</a><a href="../../knowledge/index.html">Knowledge</a><a href="../../docs/sites.html">Landing sites</a></nav></header>
-<main id="main" class="reading-page knowledge"><h1>Tranquility Base terrain and visitor marks</h1><p>Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.</p><p>This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
+<main id="main" class="reading-page knowledge"><h1>Tranquility Base terrain and visitor marks</h1><p>Survey sampling, height references and image dates, with synthetic rocks and visitor disturbances distinguished from measured terrain.</p><p>Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.</p>
 <p><a href="apollo11-terrain.json">Structured records</a> · <a href="apollo11-terrain.md" download>Markdown download</a></p>
-<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
+<details class="technical"><summary>Version and interpretation</summary><p>Knowledge snapshot: <code>sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34</code>. This identifies the input and producer bytes. Review baseline and hashes are in the <a href="../manifest.json">manifest</a>.</p><p>Evidence type, assessment, physical uncertainty and historical applicability are separate. A limitation is part of the record.</p></details>
 <nav aria-label="Claims"><a href="#a11-orbital-imagery-time">Orbital imagery is a later reference survey</a> <a href="#a11-rocks-illustrative">Generated rocks are illustrative</a> <a href="#a11-sandbox-footprints">Visitor marks belong to Sandbox</a> <a href="#a11-terrain-datums">Local and global height references differ</a> <a href="#a11-terrain-sampling">Close survey sampling does not resolve bootprints</a></nav>
 <section id="a11-orbital-imagery-time"><h2>Orbital imagery is a later reference survey</h2><p>The orbital texture is an optional later reference survey, disabled by default in Historical replay. Enabling it does not make the image an observation of the selected UTC, and the navigation map remains a modern reference.</p>
+<p>Human review status was not recorded.</p>
 <p><strong>observation</strong> · source-linked</p>
 <div id="a11-orbital-imagery-time-scope"><h3>Applicability</h3><p>This describes product selection across scene epochs. Per-pixel acquisition times are incomplete, so no artificial validity interval is assigned.</p>
 <p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
@@ -28,6 +29,7 @@
 <details><summary>Byte identity</summary><code>f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134</code></details></div>
 </div></section>
 <section id="a11-rocks-illustrative"><h2>Generated rocks are illustrative</h2><p>The scattered procedural rocks are synthetic display objects. Their shapes and positions do not form a measured rock inventory of Tranquility Base.</p>
+<p>Human review status was not recorded.</p>
 <p><strong>illustrative</strong> · implementation-documented</p>
 <div id="a11-rocks-illustrative-scope"><h3>Applicability</h3><p>Applies to the procedural rock population, not to the underlying survey products or separately reconstructed equipment.</p>
 <p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
@@ -42,6 +44,7 @@
 <details><summary>Byte identity</summary><code>d759100e704d6523b632fc1b95c01b9b3a85b211e235356d930897ded610d5a6</code></details></div>
 </div></section>
 <section id="a11-sandbox-footprints"><h2>Visitor marks belong to Sandbox</h2><p>Visitor footprints, dust and their terrain deformation belong to Sandbox interaction time, independent of historical UTC. They are hidden outside Sandbox and are not reconstructed astronaut tracks.</p>
+<p>Human review status was not recorded.</p>
 <p><strong>illustrative</strong> · implementation-documented</p>
 <div id="a11-sandbox-footprints-scope"><h3>Applicability</h3><p>This capability statement covers all modes: the marks are active in Sandbox and hidden in replay and Now.</p>
 <p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
@@ -56,6 +59,7 @@
 <details><summary>Byte identity</summary><code>f41f3ecc958c252b5942d7df9afd3a611601fc762a80555777a9231d70090134</code></details></div>
 </div></section>
 <section id="a11-terrain-datums"><h2>Local and global height references differ</h2><p>The close survey uses the Eagle centre sample as its height zero; the global LOLA grid uses a lunar reference sphere. Adding a coarse global height to every local height would introduce an unmeasured vertical tie.</p>
+<p>Human review status was not recorded.</p>
 <p><strong>observation</strong> · source-linked</p>
 <div id="a11-terrain-datums-scope"><h3>Applicability</h3><p>Interpret heights with the datum declared by the requested product; no new global-to-local registration is claimed.</p>
 <p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>
@@ -76,6 +80,7 @@
 <details><summary>Byte identity</summary><code>09754cc3ce4e2417321ead7b653e103c86cf34162eb4adfb469d32b1531ff37a</code></details></div>
 </div></section>
 <section id="a11-terrain-sampling"><h2>Close survey sampling does not resolve bootprints</h2><p>The close Apollo 11 terrain survey covers 512 by 512 metres using 2-metre elevation posts. Its finer 0.5-metre orbital image pixels do not establish elevation detail at that finer spacing.</p>
+<p>Human review status was not recorded.</p>
 <p><strong>observation</strong> · source-linked</p>
 <div id="a11-terrain-sampling-scope"><h3>Applicability</h3><p>Survey-derived sampling at the inspected revision; this is not a map of individually measured 1969 foot impressions.</p>
 <p>model-capability · replay, now, sandbox<br>From not specified to not specified; specified end is exclusive.</p></div>

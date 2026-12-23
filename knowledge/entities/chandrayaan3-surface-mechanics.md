@@ -2,19 +2,21 @@
 
 Thermal and mechanical regolith properties.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Different ChaSTE conductivity estimates at depth
 
 Claim ID: ch3-chaste-conductivity-estimates
 
+Independent human review is pending.
+
 Mathew et al. report two active-heating estimates at 80 mm of 0.0115 ± 0.0008 and 0.0124 ± 0.0009 W m−1 K−1, respectively. Renju et al. instead report ∼0.02 W m−1 K−1 at ∼8 cm, compared with ∼0.004 W m−1 K−1 at ∼4 cm, which they interpret as evidence of layering.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Mathew et al. report an overall conductivity uncertainty of 7.5% (with a confidence level 95% and coverage factor 2), while Renju et al. quote approximate values.
@@ -47,10 +49,12 @@ Related claim IDs: ch3-post-hop-conductivity, ch3-density-and-cohesion
 
 Claim ID: ch3-density-and-cohesion
 
+Independent human review is pending.
+
 Mathew et al. derive an average packing density of 1940 ± 10 kg m−3 from penetration motor current. Durga Prasad et al. report bulk density between 750 and 1600 kg m−3 and cohesion ranging from 300 to 1600 Pa, derived from penetration motor current and thermal modeling.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Mathew et al. quote ± 10 kg m−3, while Durga Prasad et al. report ranges that describe vertical variability.
@@ -83,10 +87,12 @@ Related claim IDs: ch3-chaste-conductivity-estimates, ch3-post-hop-conductivity,
 
 Claim ID: ch3-hop-erosion
 
+Independent human review is pending.
+
 Durga Prasad et al. attribute removal of the uppermost 3 cm of regolith to the engine firing. They report that the firing exposed and slightly compacted underlying material.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives no uncertainty for the removed thickness and describes the compaction qualitatively.
@@ -114,10 +120,12 @@ Related claim IDs: ch3-lander-hop, ch3-post-hop-conductivity, ch3-density-and-co
 
 Claim ID: ch3-post-hop-conductivity
 
+Independent human review is pending.
+
 Durga Prasad et al. report two layers within the top 6.5 cm at the post-hop site from in situ observations and cooling-curve analysis. They give bulk thermal conductivity of 2.01 × 10−2 W m−1 K−1 for the upper layer (0–3 cm) and 1–1.2 × 10−2 W m−1 K−1 for the lower layer (3–6.5 cm).
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The lower-layer conductivity is given as a range, and the excerpt gives no uncertainty interval for the upper-layer value.

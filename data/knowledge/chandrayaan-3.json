@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-  "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+  "scope": "Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
   "entities": [
     {
       "id": "chandrayaan3-lander",
@@ -57,7 +57,7 @@
       "id": "ch3-landing-coordinates",
       "entity_id": "chandrayaan3-lander",
       "title": "Reported landing coordinates",
-      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East.",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023. Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East. LROC acquired an oblique view four days after touchdown. The published image from M1447750764LR spans 1738 m. The LROC team attributes the bright halo around Vikram to the exhaust plume interacting with fine-grained soil.",
       "keywords": [
         "touchdown",
         "coordinates",
@@ -77,7 +77,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -85,7 +85,8 @@
       },
       "limitations": [
         "The IAU feature center is not identified as a touchdown estimate.",
-        "The LROC caption alone supplies the elevation."
+        "The LROC caption alone supplies the elevation.",
+        "The image width applies to the published view only. For the conflicting times in the literature see the separate touchdown time claim."
       ],
       "evidence": [
         {
@@ -104,7 +105,7 @@
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
           "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
-          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023",
           "source_ids": [
             "ch3-mathew-2025-chaste-conductivity"
           ],
@@ -142,13 +143,42 @@
             "ch3-isro-2024-apxs-note"
           ],
           "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+          "excerpt": "LROC acquired this oblique view (42° slew angle) of the lander four days later. The bright halo around the vehicle resulted from the rocket plume interacting with the fine-grained regolith (soil).",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "2bd80f307f08a38cb0045a9e0420ab1bb80a72f739ef102b535cfcf73312d489",
+          "excerpt": "The image is 1738 meters wide, M1447750764LR",
+          "source_ids": [
+            "ch3-lroc-2023-landing-site"
+          ],
+          "relation": "supports",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f"
         }
       ],
       "related_claims": [
         "ch3-site-registration",
         "ch3-lander-hop",
-        "ch3-primary-area-slopes"
-      ]
+        "ch3-primary-area-slopes",
+        "ch3-touchdown-time-disagreement"
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-powered-descent",
@@ -174,7 +204,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -221,13 +251,18 @@
       "related_claims": [
         "ch3-landing-coordinates",
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-lander-hop",
       "entity_id": "chandrayaan3-lander",
       "title": "Hop timing and displacement",
-      "statement": "Durga Prasad et al. report that the hop occurred on 2023 September 2, at around 21:20 UTC, corresponding to ∼4 PM at local LT. They report a displacement of nearly ∼50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E.",
+      "statement": "ISRO’s 4 September 2023 announcement, quoted by the Press Trust of India, described a rise of about 40 cm and a horizontal displacement of 30–40 cm. Durga Prasad et al. date the hop to 2 September 2023 at around 21:20 UTC (about 4 PM local lunar time). They estimate a displacement of about 50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E. ISRO’s May 2026 summary also gives about 50 cm without specifying the direction.",
       "keywords": [
         "hop",
         "timing",
@@ -247,14 +282,15 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
-        "note": "The hop time and displacement are approximate, and the excerpt gives no positional uncertainty for the coordinates."
+        "note": "The initial and later estimates of displacement differ. The sources do not resolve this difference or give an uncertainty for the post-hop position."
       },
       "limitations": [
-        "The reported displacement is not derived here from coordinates published by different sources."
+        "The reported displacement is not derived here from coordinates published by different sources.",
+        "The vertical rise and the distance between the two touchdown points are distinct measurements."
       ],
       "evidence": [
         {
@@ -278,6 +314,30 @@
             "ch3-durgaprasad-2026-hop-twilight"
           ],
           "relation": "supports"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "8bd83dd0087ee05a328485d1451963a42c99504b7963358953e98bf7efe39f78",
+          "excerpt": "elevated itself by about 40 cm as expected and landed safely at a distance of 30-40 cm away",
+          "source_ids": [
+            "ch3-isro-2023-hop"
+          ],
+          "relation": "qualifies",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f"
+        },
+        {
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+          "kind": "json-pointer",
+          "locator": "/excerpts/0/quote",
+          "sha256": "e9cbcfcef396f431a934bfeb4ad4e670368f950becfb1e71230e5cb72176c643",
+          "excerpt": "Vikram lander reignited its engines to perform a \"hop\" (~50 cm)",
+          "source_ids": [
+            "ch3-isro-2026-hop"
+          ],
+          "relation": "qualifies",
+          "source_commit": "f8383d65087c1370ed67b9ac400cd97f3d9c4e5f"
         }
       ],
       "related_claims": [
@@ -285,7 +345,12 @@
         "ch3-site-registration",
         "ch3-hop-erosion",
         "ch3-post-hop-conductivity"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-first-laser-return",
@@ -311,7 +376,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -358,7 +423,12 @@
       "related_claims": [
         "ch3-laser-success-rates",
         "ch3-site-registration"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-laser-success-rates",
@@ -384,7 +454,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -408,7 +478,12 @@
       ],
       "related_claims": [
         "ch3-first-laser-return"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-apxs-traverse-sampling",
@@ -434,7 +509,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -493,7 +568,12 @@
         "ch3-apxs-highland-composition",
         "ch3-sulfur-abundance",
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-libs-elements",
@@ -519,7 +599,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -555,7 +635,12 @@
       "related_claims": [
         "ch3-sulfur-abundance",
         "ch3-apxs-highland-composition"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-apxs-highland-composition",
@@ -581,7 +666,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -651,7 +736,12 @@
       "related_claims": [
         "ch3-apxs-traverse-sampling",
         "ch3-primary-area-composition"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-sulfur-abundance",
@@ -677,7 +767,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -725,7 +815,12 @@
       "related_claims": [
         "ch3-libs-elements",
         "ch3-isotope-gap"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-primary-area-slopes",
@@ -751,7 +846,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -799,7 +894,12 @@
         "ch3-landing-coordinates",
         "ch3-primary-area-composition",
         "ch3-ohrc-buffer-slopes"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-primary-area-composition",
@@ -825,7 +925,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -872,7 +972,12 @@
       "related_claims": [
         "ch3-primary-area-slopes",
         "ch3-apxs-highland-composition"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-ohrc-buffer-slopes",
@@ -898,7 +1003,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -946,7 +1051,12 @@
       "related_claims": [
         "ch3-primary-area-slopes",
         "ch3-site-registration"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-chaste-diviner-peak",
@@ -972,7 +1082,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1008,13 +1118,18 @@
       "related_claims": [
         "ch3-chaste-sensor-profile",
         "ch3-diurnal-temperature-model"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-chaste-sensor-profile",
       "entity_id": "chandrayaan3-observations",
       "title": "ChaSTE temperatures by sensor",
-      "statement": "Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K).",
+      "statement": "Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K). The kelvin and degree Celsius have equal step sizes, so a temperature difference of 85 K equals 85 °C.",
       "keywords": [
         "ChaSTE",
         "sensors",
@@ -1034,7 +1149,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1081,7 +1196,12 @@
       "related_claims": [
         "ch3-chaste-diviner-peak",
         "ch3-diurnal-temperature-model"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-diurnal-temperature-model",
@@ -1107,7 +1227,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1145,7 +1265,12 @@
       "related_claims": [
         "ch3-chaste-diviner-peak",
         "ch3-chaste-sensor-profile"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-rambha-plasma-estimates",
@@ -1171,7 +1296,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1217,7 +1342,12 @@
       ],
       "related_claims": [
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-ilsa-candidate-reanalysis",
@@ -1243,7 +1373,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1289,7 +1419,12 @@
       ],
       "related_claims": [
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-chaste-conductivity-estimates",
@@ -1315,7 +1450,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1362,7 +1497,12 @@
       "related_claims": [
         "ch3-post-hop-conductivity",
         "ch3-density-and-cohesion"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-density-and-cohesion",
@@ -1388,7 +1528,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1436,7 +1576,12 @@
         "ch3-chaste-conductivity-estimates",
         "ch3-post-hop-conductivity",
         "ch3-hop-erosion"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-post-hop-conductivity",
@@ -1462,7 +1607,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1500,7 +1645,12 @@
         "ch3-lander-hop",
         "ch3-hop-erosion",
         "ch3-chaste-conductivity-estimates"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-hop-erosion",
@@ -1526,7 +1676,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1563,7 +1713,12 @@
         "ch3-lander-hop",
         "ch3-post-hop-conductivity",
         "ch3-density-and-cohesion"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-site-registration",
@@ -1589,7 +1744,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1673,7 +1828,12 @@
         "ch3-first-laser-return",
         "ch3-ohrc-buffer-slopes",
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-traverse-and-primary-data",
@@ -1699,7 +1859,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1782,7 +1942,12 @@
         "ch3-powered-descent",
         "ch3-ilsa-candidate-reanalysis",
         "ch3-site-registration"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-isotope-gap",
@@ -1808,7 +1973,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1855,19 +2020,26 @@
       "related_claims": [
         "ch3-sulfur-abundance",
         "ch3-libs-elements"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-touchdown-time-disagreement",
       "entity_id": "chandrayaan3-validation",
       "title": "Touchdown time differs between papers",
-      "statement": "Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. and Iyer et al. give 12:34 UTC. ISRO's APXS note gives 18.04 Indian time. The disagreement is recorded without resolution here.",
+      "statement": "Vikram landed on 23 August 2023 at 12:34 UTC. ISRO’s APXS note gives 18:04 Indian Standard Time (UTC+05:30). Subtracting five hours and thirty minutes gives 12:34 UTC, in agreement with Durga Prasad et al. and Iyer et al. The 14:34 UTC value printed by Mathew et al. is a two-hour outlier.",
       "keywords": [
         "touchdown",
         "time",
         "UTC",
         "disagreement",
-        "Vikram"
+        "Vikram",
+        "land",
+        "landing"
       ],
       "evidence_type": "historical-reconstruction",
       "assessment": "source-linked",
@@ -1881,24 +2053,24 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
         "note": "None of the quoted excerpts gives a timing uncertainty."
       },
       "limitations": [
-        "No mission data product with the touchdown time is packaged."
+        "Times are given to the minute. The sources do not explain why Mathew et al. give a different time."
       ],
       "evidence": [
         {
-          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
-          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
-          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
           "source_ids": [
-            "ch3-mathew-2025-chaste-conductivity"
+            "ch3-isro-2024-apxs-note"
           ],
           "relation": "supports"
         },
@@ -1925,20 +2097,25 @@
           "relation": "supports"
         },
         {
-          "path": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+          "path": "data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
           "kind": "json-pointer",
           "locator": "/excerpts/3/quote",
-          "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
-          "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+          "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+          "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
           "source_ids": [
-            "ch3-isro-2024-apxs-note"
+            "ch3-mathew-2025-chaste-conductivity"
           ],
           "relation": "qualifies"
         }
       ],
       "related_claims": [
         "ch3-landing-coordinates"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-traverse-length-disagreement",
@@ -1963,7 +2140,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -2021,7 +2198,12 @@
       "related_claims": [
         "ch3-apxs-traverse-sampling",
         "ch3-traverse-and-primary-data"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ch3-apxs-oxide-means",
@@ -2046,7 +2228,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -2103,7 +2285,12 @@
       ],
       "related_claims": [
         "ch3-apxs-highland-composition"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     }
   ]
 }

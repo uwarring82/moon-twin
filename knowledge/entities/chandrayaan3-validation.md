@@ -2,19 +2,21 @@
 
 Disagreements, missing data and what is not known.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## APXS data cannot test the sulfur implantation alternative
 
 Claim ID: ch3-isotope-gap
 
+Independent human review is pending.
+
 Sinha et al. report a mean S abundance of 1200 ± 200 ppm at the landing site, but state that APXS did not perform isotope-level measurements. They therefore could not examine the ³²S implantation alternative with those APXS data.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The quoted ± 200 ppm concerns elemental abundance and does not constrain isotope composition.
@@ -47,10 +49,12 @@ Related claim IDs: ch3-sulfur-abundance, ch3-libs-elements
 
 Claim ID: ch3-site-registration
 
+Independent human review is pending.
+
 Sun et al. give an initial array position of 69.3724° S, 32.3207° E, whereas Cascioli et al. list CH3 LROC and fitted positions of (32.31870, −69.37400) and (32.31832, −69.37391), respectively, in longitude E and latitude order. Tungathurthi reports ∼30 m horizontal accuracy for alignment to an LROC NAC stereo DEM, but a separate LOLA alignment moved the mapped lander feature from 5.97 km to 7.78 km from ISRO's announced coordinates. The excerpts do not establish a common registration for the reported touchdown, hop, array, and terrain positions.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The ∼30 m accuracy applies to the reported DEM alignment and is not a shared positional uncertainty for the other products.
@@ -99,25 +103,27 @@ Related claim IDs: ch3-landing-coordinates, ch3-lander-hop, ch3-first-laser-retu
 
 Claim ID: ch3-touchdown-time-disagreement
 
-Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. and Iyer et al. give 12:34 UTC. ISRO's APXS note gives 18.04 Indian time. The disagreement is recorded without resolution here.
+Independent human review is pending.
+
+Vikram landed on 23 August 2023 at 12:34 UTC. ISRO’s APXS note gives 18:04 Indian Standard Time (UTC+05:30). Subtracting five hours and thirty minutes gives 12:34 UTC, in agreement with Durga Prasad et al. and Iyer et al. The 14:34 UTC value printed by Mathew et al. is a two-hour outlier.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; None of the quoted excerpts gives a timing uncertainty.
 
 ### Limitations
 
-- No mission data product with the touchdown time is packaged.
+- Times are given to the minute. The sources do not explain why Mathew et al. give a different time.
 
 ### Evidence records
 
-- supports: [data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json](https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json); json-pointer: /excerpts/3/quote.
-  SHA-256: 40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987
-  Excerpt: The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.
-  Citation: Mathew, N. et al. (2025). Thermal conductivity of high latitude lunar regolith measured by Chandra’s Surface Thermophysical Experiment (ChaSTE) onboard Chandrayaan 3 lander. Scientific Reports 15, 7535.; excerpt locator: In-situ conductivity estimation section
-  Source ch3-mathew-2025-chaste-conductivity: [journal article](https://www.nature.com/articles/s41598-025-91866-4.pdf)
+- supports: [data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json](https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json); json-pointer: /excerpts/3/quote.
+  SHA-256: 99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb
+  Excerpt: The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).
+  Citation: Indian Space Research Organisation (2024). PRL-built APXS on Pragyan Rover of Chandrayaan-3 made the First Elemental Abundance Measurements of Lunar Soil in the South Polar Region of the Moon. ISRO note, 21 August 2024.; excerpt locator: Page 1
+  Source ch3-isro-2024-apxs-note: [ISRO APXS results note](https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf)
 - supports: [data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json](https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-durgaprasad-2025-chaste-temperature.json); json-pointer: /excerpts/6/quote.
   SHA-256: 8203595511b7cfd19ec926640cb203a61ea69a20c11edcd6ca3efd413eaba003
   Excerpt: successful touch down at 12:34 UTC
@@ -128,11 +134,11 @@ Uncertainty: unknown; None of the quoted excerpts gives a timing uncertainty.
   Excerpt: THE Chandrayaan-3 Lander landed successfully near to the south pole1,2 of the moon on 23 August 2023 at 12:34 h UTC.
   Citation: Iyer, K. V., Alurkar, M. S., Prashar, A. K., Suresh, K. & Amitabh (2025). Path tracing of the Chandrayaan-3 Rover from OHRC images. Current Science 128(6), 558-561.; excerpt locator: Page 558, Introduction
   Source ch3-iyer-2025-rover-path: [journal general article](https://www.currentscience.ac.in/Volumes/128/06/0558.pdf)
-- qualifies: [data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json](https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json); json-pointer: /excerpts/3/quote.
-  SHA-256: 99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb
-  Excerpt: The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).
-  Citation: Indian Space Research Organisation (2024). PRL-built APXS on Pragyan Rover of Chandrayaan-3 made the First Elemental Abundance Measurements of Lunar Soil in the South Polar Region of the Moon. ISRO note, 21 August 2024.; excerpt locator: Page 1
-  Source ch3-isro-2024-apxs-note: [ISRO APXS results note](https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf)
+- qualifies: [data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json](https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json); json-pointer: /excerpts/3/quote.
+  SHA-256: 40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987
+  Excerpt: The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.
+  Citation: Mathew, N. et al. (2025). Thermal conductivity of high latitude lunar regolith measured by Chandra’s Surface Thermophysical Experiment (ChaSTE) onboard Chandrayaan 3 lander. Scientific Reports 15, 7535.; excerpt locator: In-situ conductivity estimation section
+  Source ch3-mathew-2025-chaste-conductivity: [journal article](https://www.nature.com/articles/s41598-025-91866-4.pdf)
 
 Related claim IDs: ch3-landing-coordinates
 
@@ -140,10 +146,12 @@ Related claim IDs: ch3-landing-coordinates
 
 Claim ID: ch3-traverse-and-primary-data
 
+Independent human review is pending.
+
 Ray et al. report 23 APXS points on a traverse of ~103 m (Iyer et al. give approximately 101 m), but the excerpts give neither APXS point coordinates nor a continuous track, so the traverse cannot be reconstructed here. Kumar et al. describe realized flight traces without supplying the underlying flight time series in the excerpts, and Onodera and Kawamura describe analyzing about 100 natural moonquake candidates without supplying the candidate waveforms here. Iyer et al. state that their Table 2 lists coordinates of commanded in-place turns, with positional accuracy within 1 m; those coordinates are not packaged here.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The track geometry, flight time series, and candidate waveforms are unknown from the supplied excerpts.
@@ -192,10 +200,12 @@ Related claim IDs: ch3-apxs-traverse-sampling, ch3-powered-descent, ch3-ilsa-can
 
 Claim ID: ch3-traverse-length-disagreement
 
+Independent human review is pending.
+
 ISRO's August 2024 APXS note gives about 103 meters and Ray et al. give ~103 m for Pragyan's traverse, whereas Iyer et al. (2025) give approximately 101 m and base their path plot on the mobility commands uploaded to the rover. The two figures are recorded without resolution here.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; None of the excerpts states an uncertainty for either path length.

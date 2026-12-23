@@ -2,19 +2,21 @@
 
 Site geology.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Crater counts vary between images
 
 Claim ID: l17-crater-visibility-and-shape
 
+Independent human review is pending.
+
 Basilevsky et al. (2012) mapped 127 craters at SEA = 5.3° but identified only 67 in an image of the same area at SEA = 46.3°. They report crater depth-to-diameter ratios (for craters 72-345 m across) from ~0.14 for the most prominent craters to ~0.02 for the least prominent.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The depth-to-diameter endpoints are approximate, and the excerpt gives no count uncertainties.
@@ -47,10 +49,12 @@ Related claim IDs: l17-stereo-terrain-products, l17-regolith-thickness
 
 Claim ID: l17-lava-age-disagreement
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) place the landing site within the Eratosthenian lava unit based on remote sensing and locate it ∼75 km SE of Promontorium Heraclides. Plescia et al. describe the mare lavas crossed by Lunokhod 1 as Imbrian-aged.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The distance is approximate, and the excerpts do not reconcile the age assignments.
@@ -78,10 +82,12 @@ Related claim IDs: l17-landing-and-deployment, l17-regolith-thickness
 
 Claim ID: l17-regolith-thickness
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) estimate a typical regolith thickness of ∼4–6 m in the Lunokhod 1 area from the presence of rock fragments in the ejecta of fresh craters that penetrated to the rocky basement.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The ∼4–6 m thickness is an indirect estimate; no error is quoted.
@@ -104,10 +110,12 @@ Related claim IDs: l17-crater-visibility-and-shape, l17-lava-age-disagreement
 
 Claim ID: l17-stereo-terrain-products
 
+Independent human review is pending.
+
 For images M150749234 and M150756018, Basilevsky et al. (2012) report a DTM with 0.5 m horizontal resolution and 0.5 m vertical accuracy. Gusakova et al. used a DEM and orthoimage derived from stereo images, quoting a spatial resolution of 0.5 m/pixel, whereas Kozlova et al. report a DEM with a grid size of 1 m.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The quoted 0.5 m vertical accuracy applies to the DTM described by Basilevsky et al. (2012).
@@ -140,10 +148,12 @@ Related claim IDs: l17-traverse-relief, l17-registration-unknown
 
 Claim ID: l17-traverse-relief
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) report an altitude range of ∼50 m in the area and not more than ∼25 m along the entire route, with slopes typically less than ∼10° at a baseline of ∼2 m. Gusakova et al. give traverse profile elevations from -2488.4 m to -2462.3 m.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Basilevsky et al. give approximate values, and Gusakova et al. do not quote errors for the profile endpoints in the excerpt.

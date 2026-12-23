@@ -191,6 +191,33 @@ class RetrievalTests(unittest.TestCase):
                 retrieval.load_index(path)
 
 
+class MissionQuestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = retrieval.load_index(retrieval.DEFAULT_INDEX)
+
+    def test_distance_and_touchdown(self):
+        for question, identifier in [
+            ("How far did Lunokhod 1 travel?", "l17-traverse-lengths"),
+            ("When did Vikram land?", "ch3-touchdown-time-disagreement"),
+        ]:
+            with self.subTest(question=question):
+                result = retrieval.search(self.index, question, limit=1)
+                claim = result["results"][0]
+                self.assertEqual(claim["id"], identifier)
+                self.assertIn("review_status", claim)
+                self.assertNotIn("reviewed summaries", result["context"]["scope"].lower())
+
+    def test_photograph_returns_exhibit_with_source_and_filtered_claim(self):
+        question = "photograph of Yutu-2"
+        result = retrieval.search(self.index, question, limit=1)
+        item = result["artifact_results"][0]
+        self.assertIn("site=change-4&artifact=rover", item["url"])
+        self.assertTrue(item["source"].startswith("https://"))
+        self.assertIn(result["results"][0]["id"], item["claim_ids"])
+        self.assertEqual(retrieval.search(self.index, question, entity="apollo11-flag")["artifact_results"], [])
+
+
 class DevelopmentQuestionTests(unittest.TestCase):
     """Curated development examples: these results are not held-out accuracy."""
 

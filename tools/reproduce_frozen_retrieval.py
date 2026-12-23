@@ -45,6 +45,10 @@ REVIEW_PREPARATION_PATHS = HUMAN_PACKET_PATHS + (
 )
 DIRECTORY = "evals/retrieval-v1/"
 RESULT = DIRECTORY + "results.json"
+# Keep the preregistered implementation byte-identical while the live
+# retriever evolves. Replay always reads the original Git object under its
+# original name. Require a second exact copy at the archival path.
+ARCHIVE = {"tools/query_knowledge.py": "tools/frozen/query_knowledge_v1.py"}
 # Only these maintained corpus records may differ from the original baseline.
 LIVE_CORPUS = {"knowledge/search-index.json", "knowledge/manifest.json",
                "data/knowledge/apollo11.json"}
@@ -76,7 +80,8 @@ def frozen_files(root, freeze=FREEZE, reviewed=REVIEWED):
         files[path] = content
     # Compare against pinned Git objects, not a mutable manifest's hash alone.
     for path, content in files.items():
-        if path not in LIVE_CORPUS and (root / path).read_bytes() != content:
+        current = root / ARCHIVE.get(path, path)
+        if path not in LIVE_CORPUS and (not current.is_file() or current.read_bytes() != content):
             raise ValueError("Current frozen input changed: " + path)
     result = git(root, "show", reviewed + ":" + RESULT)
     if (root / RESULT).read_bytes() != result:

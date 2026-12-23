@@ -54,6 +54,7 @@ function workshop() {
   // In local coordinates the cells face up.
   function array(g,x,y,z,w,d,tilt) {
     const wing=frame(g,x,y,z);
+    wing.name='solar-array';
     wing.rotation.z=tilt;
     box(wing,silver,0,0,0,w,.04,d);
     box(wing,0x243760,0,.022,0,w-.035,.008,d-.035);
@@ -71,7 +72,10 @@ function workshop() {
   }
   function finish() {
     root.updateMatrixWorld();
+    // Record named assemblies before flattening them into one draw call.
+    root.userData.parts=[];
     root.traverse(m=>{
+      if(m.name) root.userData.parts.push({name:m.name,bounds:new T.Box3().setFromObject(m)});
       if(!m.isMesh) return;
       const geo=m.geometry.applyMatrix4(m.matrixWorld);
       const {position,normal}=geo.attributes, offset=positions.length/3;
@@ -132,6 +136,7 @@ function change4({root,frame,box,drum,bar,blanket,array,bell}) {
     bar(root,steel,[x,.9,.94],[x,.52,1.8],.026);
     box(root,steel,x,.52,1.65,.21,.054,.48);
     const rail=frame(root,x,.525,1.88);
+    rail.name='ramp-rail';
     rail.rotation.x=.52;
     box(rail,silver,0,0,.5,.21,.038,1.04);
     for(const t of signs) {
@@ -193,6 +198,7 @@ function vikram({root,frame,box,drum,ball,bar,blanket,array,bell}) {
   array(back,0,0,0,1.09,1.69,-1.25);
   // Hinged rover bay and the lighter extension at its foot.
   const ramp=frame(root,0,.94,1.02);
+  ramp.name='ramp';
   ramp.rotation.x=.465;
   for(let i=0;i<2;i++) {
     box(ramp,i?steel:graphite,0,0,.5+i,.91,.05,.99);
@@ -234,6 +240,7 @@ function luna17({root,frame,box,drum,ball,bar,bell}) {
     const end=frame(root,0,1.27,s*1.33);
     end.rotation.y=s<0?Math.PI:0;
     const ramps=frame(end,0,0,0);
+    ramps.name='ramp-set';
     ramps.rotation.x=.417;
     for(const t of signs) {
       const x=.77*t;

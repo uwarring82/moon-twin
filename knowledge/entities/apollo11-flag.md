@@ -2,14 +2,16 @@
 
 Historical presence, supported standing interval and unresolved post-ascent pose of the flag at Tranquility Base.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: 02f212b3bf788b5d4d3770867a567c5d5101ce89
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## The flag was left on the Moon
 
 Claim ID: a11-flag-left-behind
+
+Human review status was not recorded.
 
 The Apollo 11 flag was left on the Moon when the astronauts departed. Historical presence does not establish its later pose or fabric condition.
 
@@ -41,6 +43,8 @@ Related claim IDs: a11-flag-pose-unresolved, a11-flag-standing-interval
 
 Claim ID: a11-flag-pose-unresolved
 
+Human review status was not recorded.
+
 Aldrin reported that the flag toppled during liftoff, but the ascent film does not independently record the fall. Moon Twin hides the upright mesh after ascent because the subsequent pose is unresolved, not because the flag was removed.
 
 Evidence: historical-reconstruction; assessment: accuracy-indeterminate.
@@ -69,6 +73,8 @@ Related claim IDs: a11-flag-left-behind, a11-event-time-precision
 ## Standing flag in the supported pre-ascent interval
 
 Claim ID: a11-flag-standing-interval
+
+Human review status was not recorded.
 
 Moon Twin permits an upright flag reconstruction from the station time of AS11-40-5874, which shows the flag standing, until ascent. Photographs support a standing flag, but its orientation changed overnight and the fixed modeled pose is approximate.
 

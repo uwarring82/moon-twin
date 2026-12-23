@@ -2,19 +2,21 @@
 
 Traverse and elemental analysis.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Anorthosite and mafic enrichment
 
 Claim ID: ch3-apxs-highland-composition
 
+Independent human review is pending.
+
 Vadawale et al. describe the terrain sampled by 23 APXS measurements as fairly uniform and primarily ferroan anorthosite, while relatively high magnesium with respect to calcium suggests further mafic material. Ray et al. report Al2O3 = 26.1 ± 1.41 wt%, FeO+MgO = 14.4 ± 0.67 wt%, and Mg# (70), compared with global FHT averages of Al2O3 = 29.6 ± 0.6 wt%, FeO+MgO = 8.15 ± 0.59 wt%, and Mg# 65.5. Ray et al. interpret the enrichment as evidence of impact-driven mixing and excavation rather than a direct representation of the primary flotation crust.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Ray et al. quote ± values for oxide abundances but give no uncertainty for Mg# in the excerpt.
@@ -58,10 +60,12 @@ Related claim IDs: ch3-apxs-traverse-sampling, ch3-primary-area-composition
 
 Claim ID: ch3-apxs-oxide-means
 
+Independent human review is pending.
+
 Ray et al. tabulate mean abundances from the APXS site data (wt%): SiO2 43.3 ± 2.03, TiO2 0.282 ± 0.056, Al2O3 26.1 ± 1.41, FeO 6.3 ± 0.32, MnO 0.095 ± 0.013, MgO 8.1 ± 0.59, CaO 14.8 ± 0.78, Na2O 0.264 ± 0.056, K2O 0.046 ± 0.007 and Cr2O3 0.123 ± 0.029. The same table gives feldspathic highland terrane means of SiO2 44.24, Al2O3 29.6, FeO 3.82, MgO 4.33 and CaO 16.8 wt%.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts do not define what the ± values represent.
@@ -99,10 +103,12 @@ Related claim IDs: ch3-apxs-highland-composition
 
 Claim ID: ch3-apxs-traverse-sampling
 
+Independent human review is pending.
+
 Ray et al. report APXS measurements at 23 discrete points along a traverse of ~103 m. The APXS field of view on the lunar surface varied from 90 to 150 mm depending on viewing distance. ISRO's note places the 23 measurements within 50 m of the landing site, with about 20 minutes to about 3 hours per location and about 31 hours in total.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The traverse length is approximate, and the field of view is given as a range rather than for each point.
@@ -140,10 +146,12 @@ Related claim IDs: ch3-apxs-highland-composition, ch3-sulfur-abundance, ch3-trav
 
 Claim ID: ch3-libs-elements
 
+Independent human review is pending.
+
 ISRO reports an unambiguous in-situ detection of Sulphur (S) with LIBS. Its preliminary analysis lists Aluminum (Al), Sulphur (S), Calcium (Ca), Iron (Fe), Chromium (Cr), and Titanium (Ti), with further measurements revealing manganese (Mn), silicon (Si), and oxygen (O). ISRO says investigation of Hydrogen was underway.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The report calls the initial elemental analysis preliminary and does not report a hydrogen detection.
@@ -171,10 +179,12 @@ Related claim IDs: ch3-sulfur-abundance, ch3-apxs-highland-composition
 
 Claim ID: ch3-sulfur-abundance
 
+Independent human review is pending.
+
 Sinha et al. report S abundances of 900-1400 ppm along the Pragyan traverse, with a mean of 1200 ppm. They quote a landing-site mean of 1200 ± 200 ppm, higher than the reported highland-soil values for Apollo 16 (290-900 ppm) and Luna 20 (800 ppm).
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt quotes ± 200 ppm for the landing-site mean without specifying what that uncertainty represents.

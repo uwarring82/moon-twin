@@ -235,6 +235,7 @@ def source_export(paths, catalogue, assets):
             continue
         if is_implementation and (path.startswith("explorer/vendor/") or Path(path).name.startswith("check_") or
                                   Path(path).name in {"build_metadata.py", "build_knowledge.py", "query_knowledge.py",
+                                                     "build_mission_guide.py", "build_mission_gallery.py",
                                                      "smoke_browser.mjs", "record_tour.mjs"}):
             continue
         inputs.add(path)

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {loadTerrain} from './terrain.js';
+import {loadTerrain,terrainObstruction} from './terrain.js';
 import {makeSky} from './sky.js';
 import {makeDisplayComparison,displayComparisonSupported} from './display-comparison.js';
 
@@ -43,9 +43,16 @@ export async function makeSiteScene(canvas,id,site,settings) {
   function positionLabel() {
     projected.copy(anchor).project(camera);
     const left=(projected.x+1)*canvas.clientWidth/2, top=(1-projected.y)*canvas.clientHeight/2;
+    const minTop=document.querySelector('#site-limit-summary').offsetHeight+80;
     const inside=Math.abs(projected.z)<=1 && left>76 && left<canvas.clientWidth-76 &&
-      top>document.querySelector('#site-limit-summary').offsetHeight+80 && top<canvas.clientHeight-64;
-    label.style.visibility=inside?'visible':'hidden';
+      top>minTop && top<canvas.clientHeight-64;
+    const obscured=inside && terrainObstruction(terrain,camera.position,anchor)>0;
+    if(label.dataset.obscured!==String(obscured)) {
+      label.dataset.obscured=String(obscured);
+      if(obscured) label.setAttribute('aria-description','Behind terrain');
+      else label.removeAttribute('aria-description');
+    }
+    label.style.visibility=inside && (!obscured || top>minTop+20)?'visible':'hidden';
     label.style.left=left+'px';
     label.style.top=top+'px';
   }

@@ -2,19 +2,21 @@
 
 Traverse, position and laser reflector.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Reflector brightness depends on illumination
 
 Claim ID: l17-reflector-brightness
 
+Independent human review is pending.
+
 Murphy et al. report that the Lunokhod 1 reflector is approximately four times as bright as Lunokhod 2's when both are in the dark. When the Lunokhod 1 reflector is illuminated, its brightness is comparable to that of Lunokhod 2's in the dark.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The ratio is approximate, and the illuminated comparison is qualitative.
@@ -37,10 +39,12 @@ Related claim IDs: l17-reflector-recovery
 
 Claim ID: l17-reflector-position-solution
 
+Independent human review is pending.
+
 Using all 13 observations, Murphy et al. obtained a position solution with one-sigma east, north and vertical errors of (0.026, 0.030, 0.025) meters, respectively. Murphy's 2013 review says the position was off from the earlier working estimate by 5 km and from the LRO-provided coordinates by 100 m, and that it has since been refined to the centimeter level.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The directional errors are one-sigma errors of the ranging solution.
@@ -68,10 +72,12 @@ Related claim IDs: l17-reflector-recovery, l17-registration-unknown
 
 Claim ID: l17-reflector-recovery
 
-Murphy et al. report that orbital images identified Lunokhod 1 in March of 2010 with coordinate uncertainties of about 100 m. The first favorable observation, on 2010 April 22, yielded a laser return 270 ns later than predicted; Plescia et al. report that the recovery used the LROC team's coordinates.
+Independent human review is pending.
+
+Murphy et al. report that orbital images identified Lunokhod 1 in March of 2010 with coordinate uncertainties of about 100 m. The first favorable observation, on 2010 April 22, yielded a laser return 270 ns later than predicted. Plescia et al. report that the recovery used the LROC team's coordinates. The 270 ns round-trip delay corresponds to about 40 m of additional one-way range, calculated by multiplying the delay by the speed of light and dividing by two.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Murphy et al. quote about 100 m for the image-derived coordinates and do not quote an uncertainty on the 270 ns offset in the excerpt.
@@ -79,6 +85,7 @@ Uncertainty: unknown; Murphy et al. quote about 100 m for the image-derived coor
 ### Limitations
 
 - The timing offset is relative to the prediction for that observation.
+- The range difference is smaller than the approximate position uncertainty from imagery. A line-of-sight range difference alone cannot determine a position in three dimensions.
 
 ### Evidence records
 
@@ -104,10 +111,12 @@ Related claim IDs: l17-reflector-position-solution, l17-registration-unknown
 
 Claim ID: l17-traverse-lengths
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) give 9436 m for the route, Gusakova et al. give 9.5 km for the tracks identified in the orthoimage, and Karachevtseva et al. give 9.9 km for the entire traverse during 11 lunar days; Basilevsky et al. (2021) also quote 9.9 km. Plescia et al. give 10540 m over 322 days, whereas Abdrakhimov gives about 9 kilometers over 10 months. Johnson and Carrier cite an announcement of a 9200 meter closed-loop traverse during 6 months of lunar operations. A DLR-hosted conference paper by Karachevtseva et al. gives approx. 9.5 km as measured in the GIS, which differs from the 9.9 km in the later Karachevtseva et al. source.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Karachevtseva et al. report that their GIS result differs from mission-era measurements by ∼0.5 km.
@@ -165,10 +174,12 @@ Related claim IDs: l17-track-gaps, l17-traverse-relief
 
 Claim ID: l17-wheel-slip
 
+Independent human review is pending.
+
 Slyuta reports slip of the drive wheels of 0-15% on level sections, increasing to 20-30% on crater slopes. Slyuta also reports that traction gave the rover confident movement on slopes up to 20 degrees.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives ranges and a slope value but no uncertainties; the 20 degrees is not presented as a measured capability limit.

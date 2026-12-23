@@ -2,19 +2,21 @@
 
 Regolith properties and wheel-soil behaviour.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Wheel sinkage and bearing capacity
 
 Claim ID: ce4-bearing-capacity
 
+Independent human review is pending.
+
 Ding et al. (2024) estimate a bearing capacity of approximately 4 kPa with an average wheel sinkage of 8 mm along the rover’s trace. Ding et al. (2022) compare the regolith’s bearing properties to dry sand and sandy loam on Earth and report greater bearing strength than identified during the Apollo missions.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The bearing capacity is approximate, and the excerpts give no confidence interval or numerical margin for the Apollo comparison.
@@ -42,10 +44,12 @@ Related claim IDs: ce4-friction-and-cohesion, ce4-wheel-slip-and-soil
 
 Claim ID: ce4-friction-and-cohesion
 
+Independent human review is pending.
+
 Ding et al. (2024) estimate an internal friction angle of 21.5°−42.0° and associated cohesion of 520-3154 Pa at the Chang’E-4 operational site.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The parameters are reported as ranges without a stated confidence level in the excerpt.
@@ -73,10 +77,12 @@ Related claim IDs: ce4-wheel-slip-and-soil, ce4-bearing-capacity
 
 Claim ID: ce4-wheel-slip-and-soil
 
+Independent human review is pending.
+
 Ding et al. (2022) report varying degrees of mild slip and skid, which they interpret as indicating relatively flat terrain at large scales with scattered local gentle slopes. They interpret cloddy soil sticking to the wheels as evidence of greater cohesion than encountered at other lunar landing sites.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpt gives no numerical slip, skid, slope, or cohesion values for these observations.

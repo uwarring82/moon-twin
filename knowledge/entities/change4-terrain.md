@@ -2,19 +2,21 @@
 
 Site geology and subsurface layering.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Von Kármán crater and basalt fill
 
 Claim ID: ce4-crater-basalt-setting
 
+Independent human review is pending.
+
 Chisenga et al. describe Von Kármán as a pre-Nectarian crater ~186 km in diameter within the South Pole-Aitken Basin and report mare basalt filling around 3.6 Ga in the Imbrian period. They interpret the high-density anomaly ending at the edge of the landing site as suggesting feldspathic crust overlain by considerable mare basalt.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The diameter and fill age are approximate, and the crustal configuration is an interpretation of the anomaly.
@@ -47,10 +49,12 @@ Related claim IDs: ce4-surface-origin-disagreement, ce4-deep-radar-reflectors
 
 Claim ID: ce4-deep-radar-reflectors
 
+Independent human review is pending.
+
 Lai et al. report reflectors A through E at 51.8 ± 1.1 m, 63.2 ± 1.2 m, 96.2 ± 3.2 m, 130.2 ± 3.7 m, and 225.8 ± 5.5 m, respectively. They interpret the radargram as evidence of multiple lava-infilling events that produced 12, 33, 34, and 96 m-thick lava layers.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The reflector depths have quoted uncertainties, but the excerpt provides no separate uncertainties for the lava-layer thicknesses.
@@ -84,10 +88,12 @@ Related claim IDs: ce4-radar-depth-limits, ce4-radar-loss-tangent
 
 Claim ID: ce4-mare-age-abstract
 
+Independent human review is pending.
+
 A 2018 EPSC conference abstract by Huang et al. gives an absolute model age of 3.6 Ga (+.09, -.2) for the mare unit within Von Kármán crater. Ding et al. (2024) separately refer to local basalt that erupted 390 million years ago. The excerpts do not establish whether both refer to the same unit, and the two ages are recorded without resolution.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The abstract prints the bounds as +.09 and -.2; no uncertainty is quoted for the 390 million year figure.
@@ -115,10 +121,12 @@ Related claim IDs: ce4-crater-basalt-setting, ce4-surface-origin-disagreement
 
 Claim ID: ce4-radar-loss-tangent
 
+Independent human review is pending.
+
 Li et al. estimate tanδ = (5 ± 2) × 10−3 and argue it appears to preclude an intact, dense lava flow in the shallow sequence, which they say would yield tanδ >10−2. Lai et al. report tanδ = 0.0060 ± 0.0001 for R2, tanδ = 0.0051 ± 0.0001 for R3, and tanδ = 0.0041 ± 0.0001 for R4.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Each estimate has a quoted uncertainty, and Lai et al.’s estimates vary with the correction used.
@@ -151,10 +159,12 @@ Related claim IDs: ce4-shallow-radar-units, ce4-deep-radar-reflectors
 
 Claim ID: ce4-regolith-thickness-abstract
 
+Independent human review is pending.
+
 A 2018 EPSC conference abstract by Huang et al. estimates regolith about 2.5 m to 7.5 m thick in the landing area. Li et al.'s later radar interpretation instead assigns a Unit 1 of up to 12 m to lunar regolith; the two are not merged here.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The abstract gives a range without a stated uncertainty.
@@ -182,10 +192,12 @@ Related claim IDs: ce4-shallow-radar-units
 
 Claim ID: ce4-shallow-density-models
 
+Independent human review is pending.
+
 Li et al. report that two models reach different asymptotic densities at about 5.8 m depth: 1.90 ± 0.08 g/cm3 and 1.67 ± 0.07 g/cm3, respectively.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Each asymptotic value has its own quoted uncertainty, and the depth is approximate.
@@ -208,10 +220,12 @@ Related claim IDs: ce4-shallow-radar-units
 
 Claim ID: ce4-shallow-radar-units
 
+Independent human review is pending.
+
 Li et al. interpret Unit 1 (up to 12 m) as lunar regolith, Unit 2 (12 to 24 m) as coarser material with embedded rocks, and Unit 3 (24 to 40 m) as alternating coarse and fine layers.
 
 Evidence: computed; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The quoted intervals have no stated error bounds, and the analysis assumes radar velocity does not appreciably change with depth or vary across the section.
@@ -244,10 +258,12 @@ Related claim IDs: ce4-radar-depth-limits, ce4-shallow-density-models
 
 Claim ID: ce4-surface-origin-disagreement
 
+Independent human review is pending.
+
 Di et al. and Lin et al. attribute the explored surface material mainly to Finsen, with possible contributions from Alder, rather than to underlying mare basalt. Ding et al. instead attribute site regolith mainly to in-situ weathering of local basalt that erupted 390 million years ago, with contributions from Finsen, Zhinyu, and other craters.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts do not give numerical fractions for the contributions of the proposed sources.

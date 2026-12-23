@@ -81,15 +81,22 @@
     "validUntil": {
       "@id": "mt:validUntil",
       "@type": "xsd:dateTime"
-    }
+    },
+    "reviewStatus": "mt:reviewStatus",
+    "reviewer": "schema:reviewedBy",
+    "reviewDate": {
+      "@id": "mt:reviewDate",
+      "@type": "xsd:date"
+    },
+    "reviewNote": "mt:reviewNote"
   },
   "@graph": [
     {
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/manifest.json",
       "@type": "Dataset",
       "name": "Moon Twin knowledge access v0.1",
-      "description": "apollo11: Curated Apollo 11 access layer over existing repository evidence. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability.\nchandrayaan-3: Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.\nchange-4: Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.\nluna-17: Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "description": "apollo11: Curated Apollo 11 access layer over existing repository evidence. Claims identify source passages. Each claim records its human review status separately. Unknown state is retained explicitly. Applicability distinguishes scene history, spacecraft observation coverage and current model capability. Human review status was not recorded.\nchandrayaan-3: Curated Chandrayaan-3 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly. Language models drafted and cross-checked these summaries. Independent human review is pending.\nchange-4: Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly. Language models drafted and cross-checked these summaries. Independent human review is pending.\nluna-17: Curated Luna 17 / Lunokhod 1 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly. Language models drafted and cross-checked these summaries. Independent human review is pending.",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": [
         "02f212b3bf788b5d4d3770867a567c5d5101ce89",
         "db265cd6a73c766c51ef8e8aa4eb68419fd29709"
@@ -482,8 +489,12 @@
         "NMS",
         "surface inventory"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "implementationEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-argon-not-ambient-pressure-evidence-1"
       ],
@@ -544,7 +555,7 @@
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html",
       "locatorKind": "text",
       "locator": "",
-      "sha256": "6344456880c708c3933c736cf753d55532e487344ccf18a4e31ac41cf2052c60",
+      "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
       "excerpt": "The equivalent momentum-flux dial represents argon alone and scales directly with the assumed inventory; it is not an ambient pressure measurement.",
       "cites": [
         "https://doi.org/10.1002/2015GL064120"
@@ -582,8 +593,12 @@
         "observation coverage",
         "archive"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-artemis-replay-coverage-evidence-2"
@@ -681,8 +696,12 @@
         "predeclared",
         "contact tolerance"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-original-60s-gate-evidence-2"
@@ -767,8 +786,12 @@
         "Horizons",
         "error budget"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-physical-accuracy-unknown-evidence-2",
@@ -866,8 +889,12 @@
         "Horizons",
         "peak"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b002-separate-5s-gate-evidence-3"
@@ -970,8 +997,12 @@
         "AS11-40-5952",
         "same image"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-validation.html#a11-b008-conditional-diagnostic-evidence-2",
@@ -1083,8 +1114,12 @@
         "after ascent",
         "remaining hardware"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-after-ascent-evidence-2"
@@ -1180,8 +1215,12 @@
         "touchdown",
         "complete vehicle"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-eagle-landed-geometry-evidence-1"
       ],
@@ -1261,8 +1300,12 @@
         "ignition",
         "departure proxy"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-eagle.html#a11-event-time-precision-evidence-2"
@@ -1349,8 +1392,12 @@
         "NOAA",
         "ARTEMIS"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "implementationEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-feeds-not-surface-calibration-evidence-3"
@@ -1444,8 +1491,12 @@
         "presence",
         "Apollo 11"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-left-behind-evidence-2"
@@ -1527,8 +1578,12 @@
         "current condition",
         "today"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-pose-unresolved-evidence-1"
       ],
@@ -1607,8 +1662,12 @@
         "deployment",
         "historical replay"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-flag.html#a11-flag-standing-interval-evidence-2",
@@ -1725,8 +1784,12 @@
         "missing",
         "uncertainty"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "implementationEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-quality-and-age-evidence-2",
@@ -1788,7 +1851,7 @@
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html",
       "locatorKind": "text",
       "locator": "",
-      "sha256": "6344456880c708c3933c736cf753d55532e487344ccf18a4e31ac41cf2052c60",
+      "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
       "excerpt": "Current observation age expires after 900 s, independently of retrieval time.",
       "cites": [],
       "sourceIdentifier": []
@@ -1840,8 +1903,12 @@
         "upstream",
         "local measurement"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-observations.html#a11-noaa-upstream-context-evidence-1"
       ],
@@ -1923,8 +1990,12 @@
         "reference overlay",
         "texture"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-orbital-imagery-time-evidence-1"
       ],
@@ -2011,8 +2082,12 @@
         "measured",
         "appearance"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "implementationEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-rocks-illustrative-evidence-2"
@@ -2086,8 +2161,12 @@
         "visitor marks",
         "historical replay"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "implementationEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-sandbox-footprints-evidence-1"
       ],
@@ -2164,8 +2243,12 @@
         "gauge",
         "Kelvin"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "qualifyingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-surface-gauges.html#a11-temperature-accuracy-unknown-evidence-2"
@@ -2262,8 +2345,12 @@
         "global",
         "local"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-datums-evidence-1"
       ],
@@ -2370,8 +2457,12 @@
         "bootprint",
         "survey"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "02f212b3bf788b5d4d3770867a567c5d5101ce89",
+      "reviewStatus": "not-recorded",
+      "reviewNote": "Human review status was not recorded.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/apollo11-terrain.html#a11-terrain-sampling-evidence-1"
       ],
@@ -2452,8 +2543,12 @@
         "mafic",
         "highlands"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-highland-composition-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-highland-composition-evidence-2",
@@ -2476,7 +2571,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -2582,8 +2677,12 @@
         "abundance",
         "highland"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-oxide-means-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-oxide-means-evidence-2"
@@ -2605,7 +2704,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -2698,8 +2797,12 @@
         "sampling",
         "footprint"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-traverse-sampling-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-apxs-traverse-sampling-evidence-2",
@@ -2719,7 +2822,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -2811,8 +2914,12 @@
         "depth",
         "layering"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-chaste-conductivity-estimates-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-chaste-conductivity-estimates-evidence-2"
@@ -2833,7 +2940,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -2909,8 +3016,12 @@
         "surface",
         "resolution"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-chaste-diviner-peak-evidence-1"
       ],
@@ -2930,7 +3041,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -2969,7 +3080,7 @@
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-chaste-sensor-profile",
       "@type": "Claim",
       "name": "ChaSTE temperatures by sensor",
-      "statement": "Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K).",
+      "statement": "Durga Prasad et al. report differences between S2 and the bottommost sensor S10 of nearly 85 K, 80 K and 55 K at 9:42 LT, 12:00 LT and 15:00 LT, respectively. With effective probe penetration around 100 ± 3 mm, the authors place S1 just above or on the surface and report its peak of ~365 K (±0.5 K) at local noon (12 h Lunar Local Time (LT)), distinct from their reported peak surface temperature of 355 K ( ± 0.5 K). The kelvin and degree Celsius have equal step sizes, so a temperature difference of 85 K equals 85 °C.",
       "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html",
       "evidenceType": "observation",
       "assessment": "source-linked",
@@ -2990,8 +3101,12 @@
         "regolith",
         "temperature"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-chaste-sensor-profile-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-chaste-sensor-profile-evidence-2"
@@ -3012,7 +3127,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3089,8 +3204,12 @@
         "penetration",
         "motor"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-density-and-cohesion-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-density-and-cohesion-evidence-2",
@@ -3109,7 +3228,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3187,8 +3306,12 @@
         "nighttime",
         "slope"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-diurnal-temperature-model-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-diurnal-temperature-model-evidence-2"
@@ -3206,7 +3329,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3266,8 +3389,12 @@
         "LOLA",
         "corner-cubes"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-first-laser-return-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-first-laser-return-evidence-2",
@@ -3286,7 +3413,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3363,8 +3490,12 @@
         "engine",
         "compaction"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-hop-erosion-evidence-1"
       ],
@@ -3384,7 +3515,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3443,8 +3574,12 @@
         "impacts",
         "detectability"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-ilsa-candidate-reanalysis-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-ilsa-candidate-reanalysis-evidence-2",
@@ -3463,7 +3598,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3539,8 +3674,12 @@
         "solar-wind",
         "origin"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-isotope-gap-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-isotope-gap-evidence-2",
@@ -3559,7 +3698,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3614,16 +3753,17 @@
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop",
       "@type": "Claim",
       "name": "Hop timing and displacement",
-      "statement": "Durga Prasad et al. report that the hop occurred on 2023 September 2, at around 21:20 UTC, corresponding to ∼4 PM at local LT. They report a displacement of nearly ∼50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E.",
+      "statement": "ISRO’s 4 September 2023 announcement, quoted by the Press Trust of India, described a rise of about 40 cm and a horizontal displacement of 30–40 cm. Durga Prasad et al. date the hop to 2 September 2023 at around 21:20 UTC (about 4 PM local lunar time). They estimate a displacement of about 50 cm northwest and give the post-hop coordinates as −69.373464°S, 32.319811°E. ISRO’s May 2026 summary also gives about 50 cm without specifying the direction.",
       "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html",
       "evidenceType": "historical-reconstruction",
       "assessment": "source-linked",
       "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-scope",
       "limitations": [
-        "The reported displacement is not derived here from coordinates published by different sources."
+        "The reported displacement is not derived here from coordinates published by different sources.",
+        "The vertical rise and the distance between the two touchdown points are distinct measurements."
       ],
       "uncertaintyStatus": "unknown",
-      "uncertaintyNote": "The hop time and displacement are approximate, and the excerpt gives no positional uncertainty for the coordinates.",
+      "uncertaintyNote": "The initial and later estimates of displacement differ. The sources do not resolve this difference or give an uncertainty for the post-hop position.",
       "relatedClaim": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-site-registration",
@@ -3637,11 +3777,19 @@
         "northwest",
         "coordinates"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-2"
+      ],
+      "qualifyingEvidence": [
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-3",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-4"
       ]
     },
     {
@@ -3656,7 +3804,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3692,24 +3840,58 @@
       ]
     },
     {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-3",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+      "locatorKind": "json-pointer",
+      "locator": "/excerpts/0/quote",
+      "sha256": "8bd83dd0087ee05a328485d1451963a42c99504b7963358953e98bf7efe39f78",
+      "excerpt": "elevated itself by about 40 cm as expected and landed safely at a distance of 30-40 cm away",
+      "cites": [
+        "https://www.business-standard.com/india-news/vikram-lander-makes-soft-landing-successfully-undergoes-hop-test-isro-123090400288_1.html"
+      ],
+      "sourceIdentifier": [
+        "ch3-isro-2023-hop"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop-evidence-4",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+      "locatorKind": "json-pointer",
+      "locator": "/excerpts/0/quote",
+      "sha256": "e9cbcfcef396f431a934bfeb4ad4e670368f950becfb1e71230e5cb72176c643",
+      "excerpt": "Vikram lander reignited its engines to perform a \"hop\" (~50 cm)",
+      "cites": [
+        "https://www.isro.gov.in/Chandrayaan_3Hop_Experiment_Reveals.html"
+      ],
+      "sourceIdentifier": [
+        "ch3-isro-2026-hop"
+      ]
+    },
+    {
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates",
       "@type": "Claim",
       "name": "Reported landing coordinates",
-      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023; Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East.",
+      "statement": "Kumar et al. report touchdown at 69.373560◦ S, 32.319750◦ E on August 23rd, 2023. Mathew et al. give 69.373 ° S, 32.319 ° E on August 23, 2023. The LROC caption gives 69.3741°S, 32.32°E, 532 m elevation. The IAU lists a feature center at -69.37 ° latitude and 32.32 ° longitude and gives the WKT string POINT (32.31985 -69.37345). ISRO's August 2024 APXS note gives 69.37° South and 32.35° East. LROC acquired an oblique view four days after touchdown. The published image from M1447750764LR spans 1738 m. The LROC team attributes the bright halo around Vikram to the exhaust plume interacting with fine-grained soil.",
       "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html",
       "evidenceType": "historical-reconstruction",
       "assessment": "source-linked",
       "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-scope",
       "limitations": [
         "The IAU feature center is not identified as a touchdown estimate.",
-        "The LROC caption alone supplies the elevation."
+        "The LROC caption alone supplies the elevation.",
+        "The image width applies to the published view only. For the conflicting times in the literature see the separate touchdown time claim."
       ],
       "uncertaintyStatus": "unknown",
       "uncertaintyNote": "The excerpts give different coordinates without positional uncertainties or a common registration.",
       "relatedClaim": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-site-registration",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-lander-hop",
-        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-primary-area-slopes"
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-primary-area-slopes",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement"
       ],
       "keywords": [
         "touchdown",
@@ -3718,14 +3900,20 @@
         "LROC",
         "nomenclature"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-2",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-3",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-4",
-        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-5"
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-5",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-6",
+        "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-7"
       ]
     },
     {
@@ -3740,7 +3928,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3767,7 +3955,7 @@
       "locatorKind": "json-pointer",
       "locator": "/excerpts/3/quote",
       "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
-      "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+      "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023",
       "cites": [
         "https://www.nature.com/articles/s41598-025-91866-4.pdf"
       ],
@@ -3824,6 +4012,38 @@
       ]
     },
     {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-6",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
+      "locatorKind": "json-pointer",
+      "locator": "/excerpts/0/quote",
+      "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
+      "excerpt": "LROC acquired this oblique view (42° slew angle) of the lander four days later. The bright halo around the vehicle resulted from the rocket plume interacting with the fine-grained regolith (soil).",
+      "cites": [
+        "https://lroc.im-ldi.com/images/1314"
+      ],
+      "sourceIdentifier": [
+        "ch3-lroc-2023-landing-site"
+      ]
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-landing-coordinates-evidence-7",
+      "@type": "EvidenceRecord",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+      "locatorKind": "json-pointer",
+      "locator": "/excerpts/0/quote",
+      "sha256": "2bd80f307f08a38cb0045a9e0420ab1bb80a72f739ef102b535cfcf73312d489",
+      "excerpt": "The image is 1738 meters wide, M1447750764LR",
+      "cites": [
+        "https://lroc.im-ldi.com/images/1314"
+      ],
+      "sourceIdentifier": [
+        "ch3-lroc-2023-landing-site"
+      ]
+    },
+    {
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-laser-success-rates",
       "@type": "Claim",
       "name": "Daytime and nighttime ranging success",
@@ -3847,8 +4067,12 @@
         "nighttime",
         "ranging"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-laser-success-rates-evidence-1"
       ]
@@ -3865,7 +4089,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3909,8 +4133,12 @@
         "hydrogen",
         "detection"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-libs-elements-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-libs-elements-evidence-2"
@@ -3928,7 +4156,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -3989,8 +4217,12 @@
         "buffer",
         "terrain"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-ohrc-buffer-slopes-evidence-1"
       ],
@@ -4011,7 +4243,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4089,8 +4321,12 @@
         "cooling",
         "regolith"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-surface-mechanics.html#ch3-post-hop-conductivity-evidence-1"
       ],
@@ -4110,7 +4346,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4170,8 +4406,12 @@
         "retargeting",
         "hazards"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-powered-descent-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-lander.html#ch3-powered-descent-evidence-2"
@@ -4192,7 +4432,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4268,8 +4508,12 @@
         "calcium",
         "titanium"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-primary-area-composition-evidence-1"
       ],
@@ -4290,7 +4534,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4367,8 +4611,12 @@
         "landing",
         "geomorphology"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-primary-area-slopes-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-terrain.html#ch3-primary-area-slopes-evidence-2"
@@ -4389,7 +4637,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4464,8 +4712,12 @@
         "density",
         "temperature"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-rambha-plasma-estimates-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-observations.html#ch3-rambha-plasma-estimates-evidence-2",
@@ -4484,7 +4736,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4564,8 +4816,12 @@
         "retroreflector",
         "terrain"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-site-registration-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-site-registration-evidence-2",
@@ -4589,7 +4845,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4714,8 +4970,12 @@
         "Apollo",
         "highlands"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-sulfur-abundance-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-rover.html#ch3-sulfur-abundance-evidence-2"
@@ -4736,7 +4996,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -4791,13 +5051,13 @@
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement",
       "@type": "Claim",
       "name": "Touchdown time differs between papers",
-      "statement": "Mathew et al. give the soft landing on August 23, 2023 at 14:34 UTC, whereas Durga Prasad et al. and Iyer et al. give 12:34 UTC. ISRO's APXS note gives 18.04 Indian time. The disagreement is recorded without resolution here.",
+      "statement": "Vikram landed on 23 August 2023 at 12:34 UTC. ISRO’s APXS note gives 18:04 Indian Standard Time (UTC+05:30). Subtracting five hours and thirty minutes gives 12:34 UTC, in agreement with Durga Prasad et al. and Iyer et al. The 14:34 UTC value printed by Mathew et al. is a two-hour outlier.",
       "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html",
       "evidenceType": "historical-reconstruction",
       "assessment": "source-linked",
       "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement-scope",
       "limitations": [
-        "No mission data product with the touchdown time is packaged."
+        "Times are given to the minute. The sources do not explain why Mathew et al. give a different time."
       ],
       "uncertaintyStatus": "unknown",
       "uncertaintyNote": "None of the quoted excerpts gives a timing uncertainty.",
@@ -4809,10 +5069,16 @@
         "time",
         "UTC",
         "disagreement",
-        "Vikram"
+        "Vikram",
+        "land",
+        "landing"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement-evidence-2",
@@ -4834,23 +5100,23 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement-evidence-1",
       "@type": "EvidenceRecord",
-      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
-      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
       "locatorKind": "json-pointer",
       "locator": "/excerpts/3/quote",
-      "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
-      "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
+      "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
+      "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
       "cites": [
-        "https://www.nature.com/articles/s41598-025-91866-4.pdf"
+        "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf"
       ],
       "sourceIdentifier": [
-        "ch3-mathew-2025-chaste-conductivity"
+        "ch3-isro-2024-apxs-note"
       ]
     },
     {
@@ -4888,17 +5154,17 @@
     {
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-touchdown-time-disagreement-evidence-4",
       "@type": "EvidenceRecord",
-      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
-      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
+      "record": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-mathew-2025-chaste-conductivity.json",
       "locatorKind": "json-pointer",
       "locator": "/excerpts/3/quote",
-      "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
-      "excerpt": "The Vikram Lander of the Chandrayaan-3 mission made the historic Moon landing on the 23rd August 2023 at 18.04 Indian time at the 69.37-degree South latitude and 32.35-degree East longitude (Shiv Shakti point).",
+      "sha256": "40b19c1044f1a0a41c52008f131e5a104216321a9c9252023c4125284f458987",
+      "excerpt": "The Chandrayaan 3 lander soft landed on the Moon’s surface (Fig. 6) at 69.373 ° S, 32.319 ° E on August 23, 2023, at 14:34 UTC.",
       "cites": [
-        "https://www.isro.gov.in/media_isro/pdf/APXS_CH3.pdf"
+        "https://www.nature.com/articles/s41598-025-91866-4.pdf"
       ],
       "sourceIdentifier": [
-        "ch3-isro-2024-apxs-note"
+        "ch3-mathew-2025-chaste-conductivity"
       ]
     },
     {
@@ -4929,8 +5195,12 @@
         "waveforms",
         "coordinates"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-traverse-and-primary-data-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-traverse-and-primary-data-evidence-2",
@@ -4954,7 +5224,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5077,8 +5347,12 @@
         "conflict",
         "Pragyan"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-traverse-length-disagreement-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/chandrayaan3-validation.html#ch3-traverse-length-disagreement-evidence-2",
@@ -5100,7 +5374,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5191,8 +5465,12 @@
         "silicon",
         "neutral particles"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-absorbed-dose-rates-evidence-1"
       ],
@@ -5213,7 +5491,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5289,8 +5567,12 @@
         "wheels",
         "Apollo"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-bearing-capacity-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-bearing-capacity-evidence-2"
@@ -5308,7 +5590,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5368,8 +5650,12 @@
         "density",
         "South Pole-Aitken"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-crater-basalt-setting-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-crater-basalt-setting-evidence-2",
@@ -5388,7 +5674,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5465,8 +5751,12 @@
         "lava",
         "infilling"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-deep-radar-reflectors-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-deep-radar-reflectors-evidence-2"
@@ -5487,7 +5777,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5563,8 +5853,12 @@
         "velocity",
         "crater"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-lander.html#ce4-descent-hover-evidence-1"
       ]
@@ -5581,7 +5875,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5624,8 +5918,12 @@
         "radiation",
         "shielding"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-dose-equivalent-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-dose-equivalent-evidence-2"
@@ -5647,7 +5945,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5739,8 +6037,12 @@
         "terramechanics",
         "homogeneity"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-friction-and-cohesion-evidence-1"
       ],
@@ -5760,7 +6062,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5819,8 +6121,12 @@
         "elevation",
         "LROC"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-lander.html#ce4-lander-coordinates-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-lander.html#ce4-lander-coordinates-evidence-2",
@@ -5842,7 +6148,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -5934,8 +6240,12 @@
         "mapping",
         "tracks"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-rover.html#ce4-march-2022-traverse-evidence-1"
       ],
@@ -5955,7 +6265,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6014,8 +6324,12 @@
         "age",
         "conference abstract"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-mare-age-abstract-evidence-1"
       ],
@@ -6035,7 +6349,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6095,8 +6409,12 @@
         "olivine",
         "plagioclase"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-olivine-norite-composition-evidence-1"
       ]
@@ -6113,7 +6431,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6156,10 +6474,16 @@
         "traverse",
         "tracks",
         "LROC",
-        "backtracking"
+        "backtracking",
+        "travel",
+        "distance"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-rover.html#ce4-orbital-track-distances-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-rover.html#ce4-orbital-track-distances-evidence-2"
@@ -6180,7 +6504,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6258,8 +6582,12 @@
         "ejecta",
         "basal contact"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-radar-depth-limits-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-radar-depth-limits-evidence-2"
@@ -6280,7 +6608,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6356,8 +6684,12 @@
         "lava",
         "penetration"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-radar-loss-tangent-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-radar-loss-tangent-evidence-2"
@@ -6378,7 +6710,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6453,8 +6785,12 @@
         "RMS",
         "LROC"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-registration-limit-evidence-1"
       ],
@@ -6475,7 +6811,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6548,8 +6884,12 @@
         "thickness",
         "conference abstract"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-regolith-thickness-abstract-evidence-1"
       ],
@@ -6569,7 +6909,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6628,8 +6968,12 @@
         "depth",
         "regolith"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-shallow-density-models-evidence-1"
       ]
@@ -6646,7 +6990,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6690,8 +7034,12 @@
         "rocks",
         "depth"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-shallow-radar-units-evidence-1"
       ],
@@ -6712,7 +7060,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6790,8 +7138,12 @@
         "impact melt",
         "lower crust"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-spectral-origin-disagreement-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-spectral-origin-disagreement-evidence-2"
@@ -6814,7 +7166,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -6923,8 +7275,12 @@
         "Zhinyu",
         "basalt"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-surface-origin-disagreement-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-terrain.html#ce4-surface-origin-disagreement-evidence-2"
@@ -6945,7 +7301,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7020,8 +7376,12 @@
         "rim",
         "imagery"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-lander.html#ce4-touchdown-setting-evidence-1"
       ]
@@ -7038,7 +7398,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7082,8 +7442,12 @@
         "imagery",
         "traverse"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-unresolved-tracks-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-validation.html#ce4-unresolved-tracks-evidence-2"
@@ -7101,7 +7465,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7162,8 +7526,12 @@
         "FeO",
         "TiO2"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-vnis-minerals-and-chemistry-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-observations.html#ce4-vnis-minerals-and-chemistry-evidence-2"
@@ -7184,7 +7552,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7260,8 +7628,12 @@
         "slopes",
         "cohesion"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-wheel-slip-and-soil-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/change4-surface-mechanics.html#ce4-wheel-slip-and-soil-evidence-2"
@@ -7279,7 +7651,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7341,8 +7713,12 @@
         "penetration",
         "regolith"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-bearing-capacity-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-bearing-capacity-evidence-2",
@@ -7365,7 +7741,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7472,8 +7848,12 @@
         "review",
         "secondary"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-bearing-range-2026-review-evidence-1"
       ],
@@ -7493,7 +7873,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7553,8 +7933,12 @@
         "depth",
         "diameter"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-crater-visibility-and-shape-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-crater-visibility-and-shape-evidence-2",
@@ -7573,7 +7957,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7650,8 +8034,12 @@
         "regolith",
         "stations"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-observations.html#l17-elemental-composition-evidence-1"
       ],
@@ -7671,7 +8059,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7731,8 +8119,12 @@
         "bearing",
         "shear"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-exposed-soil-evidence-1"
       ]
@@ -7749,7 +8141,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7793,8 +8185,12 @@
         "longitude",
         "coordinates"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-lander.html#l17-lander-position-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-lander.html#l17-lander-position-evidence-2",
@@ -7819,7 +8215,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -7959,8 +8355,12 @@
         "chronology",
         "mare"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-lander.html#l17-landing-and-deployment-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-lander.html#l17-landing-and-deployment-evidence-2"
@@ -7978,7 +8378,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8038,8 +8438,12 @@
         "age",
         "disagreement"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-lava-age-disagreement-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-lava-age-disagreement-evidence-2"
@@ -8057,7 +8461,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8118,8 +8522,12 @@
         "regolith",
         "statistics"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-observations.html#l17-oxide-composition-evidence-1"
       ],
@@ -8140,7 +8548,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8216,8 +8624,12 @@
         "1971",
         "preliminary"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-penetrometer-first-values-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-penetrometer-first-values-evidence-2",
@@ -8240,7 +8652,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8347,8 +8759,12 @@
         "vane",
         "dimensions"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-penetrometer-geometry-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-penetrometer-geometry-evidence-2"
@@ -8366,7 +8782,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8428,8 +8844,12 @@
         "readings",
         "archives"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-primary-records-missing-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-primary-records-missing-evidence-2",
@@ -8448,7 +8868,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8524,8 +8944,12 @@
         "cycles",
         "coverage"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-probe-coverage-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-probe-coverage-evidence-2",
@@ -8544,7 +8968,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8619,8 +9043,12 @@
         "ranging",
         "comparison"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-brightness-evidence-1"
       ]
@@ -8637,7 +9065,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8681,8 +9109,12 @@
         "precision",
         "offsets"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-position-solution-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-position-solution-evidence-2"
@@ -8700,7 +9132,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8739,13 +9171,14 @@
       "@id": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-recovery",
       "@type": "Claim",
       "name": "Orbital identification and laser recovery",
-      "statement": "Murphy et al. report that orbital images identified Lunokhod 1 in March of 2010 with coordinate uncertainties of about 100 m. The first favorable observation, on 2010 April 22, yielded a laser return 270 ns later than predicted; Plescia et al. report that the recovery used the LROC team's coordinates.",
+      "statement": "Murphy et al. report that orbital images identified Lunokhod 1 in March of 2010 with coordinate uncertainties of about 100 m. The first favorable observation, on 2010 April 22, yielded a laser return 270 ns later than predicted. Plescia et al. report that the recovery used the LROC team's coordinates. The 270 ns round-trip delay corresponds to about 40 m of additional one-way range, calculated by multiplying the delay by the speed of light and dividing by two.",
       "about": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html",
       "evidenceType": "historical-reconstruction",
       "assessment": "source-linked",
       "scope": "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-recovery-scope",
       "limitations": [
-        "The timing offset is relative to the prediction for that observation."
+        "The timing offset is relative to the prediction for that observation.",
+        "The range difference is smaller than the approximate position uncertainty from imagery. A line-of-sight range difference alone cannot determine a position in three dimensions."
       ],
       "uncertaintyStatus": "unknown",
       "uncertaintyNote": "Murphy et al. quote about 100 m for the image-derived coordinates and do not quote an uncertainty on the 270 ns offset in the excerpt.",
@@ -8760,8 +9193,12 @@
         "ranging",
         "timing"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-recovery-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-reflector-recovery-evidence-2",
@@ -8780,7 +9217,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8857,8 +9294,12 @@
         "ranging",
         "uncertainty"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-registration-unknown-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-registration-unknown-evidence-2",
@@ -8881,7 +9322,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -8989,8 +9430,12 @@
         "ejecta",
         "basement"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-regolith-thickness-evidence-1"
       ]
@@ -9007,7 +9452,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9051,8 +9496,12 @@
         "probe",
         "comparison"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-rut-derived-strength-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-rut-derived-strength-evidence-2"
@@ -9074,7 +9523,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9167,8 +9616,12 @@
         "soil",
         "strength"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-shallow-ruts-near-lander-evidence-1"
       ]
@@ -9185,7 +9638,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9230,8 +9683,12 @@
         "regolith",
         "frequency"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-shear-resistance-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-shear-resistance-evidence-2",
@@ -9254,7 +9711,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9362,8 +9819,12 @@
         "grid",
         "resolution"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-stereo-terrain-products-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-stereo-terrain-products-evidence-2",
@@ -9382,7 +9843,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9459,8 +9920,12 @@
         "shear",
         "strength"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-strength-on-slopes-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-surface-mechanics.html#l17-strength-on-slopes-evidence-2",
@@ -9479,7 +9944,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9555,8 +10020,12 @@
         "gaps",
         "visibility"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-track-gaps-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-validation.html#l17-track-gaps-evidence-2",
@@ -9575,7 +10044,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9649,10 +10118,16 @@
         "distance",
         "duration",
         "mapping",
-        "disagreement"
+        "disagreement",
+        "travel",
+        "far"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-traverse-lengths-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-traverse-lengths-evidence-2",
@@ -9676,7 +10151,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9833,8 +10308,12 @@
         "slope",
         "baseline"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-traverse-relief-evidence-1",
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-terrain.html#l17-traverse-relief-evidence-2"
@@ -9852,7 +10331,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -9912,8 +10391,12 @@
         "slopes",
         "craters"
       ],
-      "knowledgeSnapshot": "sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d",
+      "knowledgeSnapshot": "sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34",
       "reviewedAgainst": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
+      "reviewStatus": "human-review-pending",
+      "reviewNote": "Independent human review is pending.",
+      "reviewer": null,
+      "reviewDate": null,
       "supportingEvidence": [
         "https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-wheel-slip-evidence-1"
       ]
@@ -9930,7 +10413,7 @@
         "now",
         "sandbox"
       ],
-      "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted.",
+      "note": "No validity interval or current condition is asserted.",
       "boundsMeaning": "Specified intervals are start-inclusive/end-exclusive. Null bounds are not evidence of an observed state at every time; interpret timeBasis and note."
     },
     {
@@ -10013,6 +10496,13 @@
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-iau-2024-statio-shiv-shakti.json"
     },
     {
+      "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+      "@type": "CreativeWork",
+      "name": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json",
+      "sha256": "8bd83dd0087ee05a328485d1451963a42c99504b7963358953e98bf7efe39f78",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2023-hop.json"
+    },
+    {
       "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
       "@type": "CreativeWork",
       "name": "data/sites/chandrayaan-3/evidence/ch3-isro-2023-libs-sulfur.json",
@@ -10032,6 +10522,13 @@
       "name": "data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json",
       "sha256": "99d3a16729f63ebfdbcc19c7df9095a87b836fdfa56f517c20bfb9555c421aeb",
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-isro-2024-apxs-note.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+      "@type": "CreativeWork",
+      "name": "data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json",
+      "sha256": "e9cbcfcef396f431a934bfeb4ad4e670368f950becfb1e71230e5cb72176c643",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-isro-2026-hop.json"
     },
     {
       "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-iyer-2025-rover-path.json",
@@ -10060,6 +10557,13 @@
       "name": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json",
       "sha256": "3b9b29390f2aa358709648a975959b4199e158e754397008868894f016687821",
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/db265cd6a73c766c51ef8e8aa4eb68419fd29709/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-landing-site.json"
+    },
+    {
+      "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+      "@type": "CreativeWork",
+      "name": "data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json",
+      "sha256": "2bd80f307f08a38cb0045a9e0420ab1bb80a72f739ef102b535cfcf73312d489",
+      "versionUrl": "https://github.com/uwarring82/moon-twin/blob/f8383d65087c1370ed67b9ac400cd97f3d9c4e5f/data/sites/chandrayaan-3/evidence/ch3-lroc-2023-width.json"
     },
     {
       "@id": "https://uwarring82.github.io/moon-twin/data/sites/chandrayaan-3/evidence/ch3-manju-2025-rambha-plasma.json",
@@ -10352,7 +10856,7 @@
       "@id": "https://uwarring82.github.io/moon-twin/docs/assumptions.html",
       "@type": "CreativeWork",
       "name": "docs/assumptions.html",
-      "sha256": "6344456880c708c3933c736cf753d55532e487344ccf18a4e31ac41cf2052c60",
+      "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7",
       "versionUrl": "https://github.com/uwarring82/moon-twin/blob/02f212b3bf788b5d4d3770867a567c5d5101ce89/docs/assumptions.html"
     },
     {
@@ -10719,6 +11223,15 @@
       "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
     },
     {
+      "@id": "https://www.business-standard.com/india-news/vikram-lander-makes-soft-landing-successfully-undergoes-hop-test-isro-123090400288_1.html",
+      "@type": "CreativeWork",
+      "name": "ISRO hop announcement quoted by PTI",
+      "sourceIdentifier": [
+        "ch3-isro-2023-hop"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
       "@id": "https://www.currentscience.ac.in/Volumes/128/06/0558.pdf",
       "@type": "CreativeWork",
       "name": "journal general article",
@@ -10814,6 +11327,15 @@
       "name": "ISRO web statement",
       "sourceIdentifier": [
         "ch3-isro-2023-rambha-early"
+      ],
+      "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
+    },
+    {
+      "@id": "https://www.isro.gov.in/Chandrayaan_3Hop_Experiment_Reveals.html",
+      "@type": "CreativeWork",
+      "name": "ISRO hop science summary",
+      "sourceIdentifier": [
+        "ch3-isro-2026-hop"
       ],
       "note": "Catalogued source; support is qualified by each evidence record. Upstream readability and rights are not inferred."
     },

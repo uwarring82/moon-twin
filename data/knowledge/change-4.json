@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "reviewed_against": "db265cd6a73c766c51ef8e8aa4eb68419fd29709",
-  "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims are reviewed summaries with exact source locators, not new measurements or independent validation. Unknown state is stated explicitly.",
+  "scope": "Curated Chang'e 4 / Yutu-2 access layer over packaged short excerpts from primary sources. Claims identify source passages. Each claim records its human review status separately. Unknown state is stated explicitly.",
   "entities": [
     {
       "id": "change4-lander",
@@ -76,7 +76,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -134,7 +134,12 @@
       "related_claims": [
         "ce4-registration-limit",
         "ce4-descent-hover"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-descent-hover",
@@ -160,7 +165,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -185,7 +190,12 @@
       "related_claims": [
         "ce4-touchdown-setting",
         "ce4-lander-coordinates"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-touchdown-setting",
@@ -211,7 +221,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -235,7 +245,12 @@
       ],
       "related_claims": [
         "ce4-descent-hover"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-orbital-track-distances",
@@ -247,7 +262,9 @@
         "traverse",
         "tracks",
         "LROC",
-        "backtracking"
+        "backtracking",
+        "travel",
+        "distance"
       ],
       "evidence_type": "computed",
       "assessment": "source-linked",
@@ -261,7 +278,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -309,7 +326,12 @@
       "related_claims": [
         "ce4-march-2022-traverse",
         "ce4-unresolved-tracks"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-march-2022-traverse",
@@ -335,7 +357,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -371,7 +393,12 @@
       "related_claims": [
         "ce4-orbital-track-distances",
         "ce4-unresolved-tracks"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-crater-basalt-setting",
@@ -397,7 +424,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -444,7 +471,12 @@
       "related_claims": [
         "ce4-surface-origin-disagreement",
         "ce4-deep-radar-reflectors"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-surface-origin-disagreement",
@@ -471,7 +503,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -518,7 +550,12 @@
       "related_claims": [
         "ce4-spectral-origin-disagreement",
         "ce4-crater-basalt-setting"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-shallow-radar-units",
@@ -544,7 +581,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -591,7 +628,12 @@
       "related_claims": [
         "ce4-radar-depth-limits",
         "ce4-shallow-density-models"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-deep-radar-reflectors",
@@ -617,7 +659,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -665,7 +707,12 @@
       "related_claims": [
         "ce4-radar-depth-limits",
         "ce4-radar-loss-tangent"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-radar-loss-tangent",
@@ -691,7 +738,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -738,7 +785,12 @@
       "related_claims": [
         "ce4-shallow-radar-units",
         "ce4-deep-radar-reflectors"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-shallow-density-models",
@@ -764,7 +816,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -788,7 +840,12 @@
       ],
       "related_claims": [
         "ce4-shallow-radar-units"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-spectral-origin-disagreement",
@@ -815,7 +872,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -885,7 +942,12 @@
         "ce4-olivine-norite-composition",
         "ce4-vnis-minerals-and-chemistry",
         "ce4-surface-origin-disagreement"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-olivine-norite-composition",
@@ -911,7 +973,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -936,7 +998,12 @@
       "related_claims": [
         "ce4-spectral-origin-disagreement",
         "ce4-vnis-minerals-and-chemistry"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-vnis-minerals-and-chemistry",
@@ -963,7 +1030,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1010,7 +1077,12 @@
       "related_claims": [
         "ce4-spectral-origin-disagreement",
         "ce4-olivine-norite-composition"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-absorbed-dose-rates",
@@ -1036,7 +1108,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1082,7 +1154,12 @@
       ],
       "related_claims": [
         "ce4-dose-equivalent"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-dose-equivalent",
@@ -1108,7 +1185,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1165,7 +1242,12 @@
       ],
       "related_claims": [
         "ce4-absorbed-dose-rates"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-wheel-slip-and-soil",
@@ -1191,7 +1273,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1227,7 +1309,12 @@
       "related_claims": [
         "ce4-friction-and-cohesion",
         "ce4-bearing-capacity"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-friction-and-cohesion",
@@ -1253,7 +1340,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1289,7 +1376,12 @@
       "related_claims": [
         "ce4-wheel-slip-and-soil",
         "ce4-bearing-capacity"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-bearing-capacity",
@@ -1315,7 +1407,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1351,7 +1443,12 @@
       "related_claims": [
         "ce4-friction-and-cohesion",
         "ce4-wheel-slip-and-soil"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-registration-limit",
@@ -1377,7 +1474,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1423,7 +1520,12 @@
       ],
       "related_claims": [
         "ce4-lander-coordinates"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-unresolved-tracks",
@@ -1449,7 +1551,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1485,7 +1587,12 @@
       "related_claims": [
         "ce4-orbital-track-distances",
         "ce4-march-2022-traverse"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-radar-depth-limits",
@@ -1511,7 +1618,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1560,7 +1667,12 @@
         "ce4-shallow-radar-units",
         "ce4-deep-radar-reflectors",
         "ce4-radar-loss-tangent"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-regolith-thickness-abstract",
@@ -1584,7 +1696,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1619,7 +1731,12 @@
       ],
       "related_claims": [
         "ce4-shallow-radar-units"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     },
     {
       "id": "ce4-mare-age-abstract",
@@ -1644,7 +1761,7 @@
           "now",
           "sandbox"
         ],
-        "note": "Reviewed summary of the cited publications; no validity interval or current condition is asserted."
+        "note": "No validity interval or current condition is asserted."
       },
       "uncertainty": {
         "status": "unknown",
@@ -1680,7 +1797,12 @@
       "related_claims": [
         "ce4-crater-basalt-setting",
         "ce4-surface-origin-disagreement"
-      ]
+      ],
+      "review_status": {
+        "state": "human-review-pending",
+        "reviewer": null,
+        "date": null
+      }
     }
   ]
 }

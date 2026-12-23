@@ -1,3 +1,6 @@
+import {reviews,twinData} from './mission-context.mjs';
+import {twinLayers} from './twin-layers.mjs';
+
 // Documents and photos stay readable when the terrain or WebGL fails.
 const $=selector=>document.querySelector(selector);
 function link(label,href) {
@@ -8,7 +11,7 @@ function link(label,href) {
 }
 function picture(item) {
   const img=new Image();
-  img.src=item.media.path;
+  img.src=item.media.path.replace(/\.(?:jpg|png|webp|svg)$/,'-thumb.webp');
   img.alt='';
   return img;
 }
@@ -58,6 +61,8 @@ export async function mountArchive(site) {
         <h2 id="record-title" aria-live="polite"></h2>
         <p id="record-text"></p>
         <p id="record-note"></p>
+        <p id="record-status"></p>
+        <div id="record-layers"></div>
         <nav id="record-links" aria-label="Sources and evidence"></nav>
       </article>
     </div>
@@ -98,7 +103,10 @@ export async function mountArchive(site) {
     credit.replaceChildren(m.credit,' · ',link(m.rights,m.terms),' · ',link('Full image ↗',m.path));
     if(unavailable && isVehicle(item)) credit.append(' · 3D unavailable');
     setURL(item.id,illustrate);
-    if(!illustrate) return;
+    if(!illustrate) {
+      if(image.firstChild.getAttribute('src')!==m.path) image.firstChild.src=m.path;
+      return;
+    }
     try {
       if(!turntable) {
         const {makeTurntable}=await import('./mission-model.js');
@@ -108,17 +116,31 @@ export async function mountArchive(site) {
       canvas.setAttribute('aria-label','Rotate the '+item.label+' illustration');
       turntable.show(item.id);
       canvas.dataset.vehicle=item.id;
-    } catch {fallback();}
+    } catch(error) {
+      console.warn('Cannot display 3D illustration for '+site+' / '+item.id,error);
+      if(request===revision) fallback();
+    }
   }
 
   function show(index,wantModel=false) {
     current=(index+items.length)%items.length;
     const item=items[current];
+    if(!strip.childElementCount) buildStrip();
     if(!dialog.open) dialog.showModal();
     $('#archive-count').textContent=(current+1)+' / '+items.length;
     image.href=item.media.path;
-    image.firstChild.src=item.media.path;
     image.firstChild.alt=item.alt;
+    $('#record-status').textContent=reviews[site][item.id];
+    $('#record-layers').replaceChildren(twinLayers(twinData,'moon',site,item.id,moon=>{
+      if(moon.site===site) show(items.findIndex(entry=>entry.id===moon.artifact));
+      else {
+        const url=new URL(location.href);
+        url.searchParams.set('site',moon.site);
+        url.searchParams.set('artifact',moon.artifact);
+        url.searchParams.delete('view');
+        location.assign(url);
+      }
+    }));
     const links=$('#record-links');
     links.replaceChildren(link(item.media.download?'Image source ↗':'Source paper ↗',item.media.source));
     for(const entry of [...item.links,...item.evidence]) links.append(link(entry.label,entry.href));
@@ -137,11 +159,13 @@ export async function mountArchive(site) {
   $('#show-model').onclick=()=>showView(true);
   for(const button of dialog.querySelectorAll('[data-turn]')) button.onclick=()=>turntable?.adjust(button.dataset.turn);
   dialog.addEventListener('close',()=>{revision++;setURL(null);});
-  for(const [i,item] of items.entries()) {
-    const button=document.createElement('button');
-    button.append(picture(item),item.label);
-    button.onclick=()=>show(i);
-    strip.append(button);
+  function buildStrip() {
+    for(const [i,item] of items.entries()) {
+      const button=document.createElement('button');
+      button.append(picture(item),item.label);
+      button.onclick=()=>show(i);
+      strip.append(button);
+    }
   }
 
   const launch=$('#mission-launch');

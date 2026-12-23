@@ -2,19 +2,21 @@
 
 Composition and other instruments.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Elemental composition from rover XRF
 
 Claim ID: l17-elemental-composition
 
+Independent human review is pending.
+
 Abdrakhimov reports about 15 XRF measurements and describes the mare regolith composition as nearly constant: 20±3 - 22±2 wt.% Si, 9±1 - 12±1 wt.% Fe, 7±1 - 8±1 wt.% Al, <4 wt.% Ti, and <1 wt.% K. Basilevsky et al. (2015) instead summarize composition in mass % of oxides and report that only four stations had measurements of sufficient duration for good statistics.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Abdrakhimov quotes ± terms for Si, Fe and Al but does not define their statistical meaning in the excerpt.
@@ -43,10 +45,12 @@ Related claim IDs: l17-oxide-composition, l17-primary-records-missing
 
 Claim ID: l17-oxide-composition
 
+Independent human review is pending.
+
 Basilevsky et al. (2015) report results recalculated in mass % of oxides at four stations: SiO2 36.4 to 51.4%, FeO 10.3 to 16.7%, CaO 8.4 to 12.6%, and Al2O3 11.3 to 18.9%. Abdrakhimov describes the elemental composition as nearly constant, using elemental wt.% rather than oxide mass %.
 
 Evidence: observation; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Basilevsky et al. say the differences from returned samples could partly reflect low measurement accuracy, especially for Lunokhod 1, but may also represent real compositional variation.

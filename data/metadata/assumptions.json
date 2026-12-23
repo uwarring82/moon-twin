@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "generated_by": {
     "path": "tools/build_metadata.py",
-    "sha256": "2aa29cb5d559c1fb40a7823e35d92305a0083201684c1ba6f75ce2be9a7b925d"
+    "sha256": "5ac6bce36c015ddf75d0d75f60e51b0b73161a0a6aac25da9bbbe129c735c10c"
   },
   "inputs": [
     {
@@ -12,11 +12,11 @@
     },
     {
       "path": "data/sources.tsv",
-      "sha256": "92be230f6dc897970cba4ec3161c17cb71682644cc7feded5c6ede6bf86a996f"
+      "sha256": "dcc5dc7e0247a495ce75a228836cafe2f05b138f606ee82137286bde93c927fe"
     },
     {
       "path": "docs/assumptions.html",
-      "sha256": "6344456880c708c3933c736cf753d55532e487344ccf18a4e31ac41cf2052c60"
+      "sha256": "1aad39ca2f52f480df3a63275702d0d50b7e5879b0f29bfab2b773324e8c49e7"
     }
   ],
   "scope": "Structured index of the maintained prose. Section links provide context, not evidence that every linked test verifies every claim. Unmarked numerical prose is not automatically parsed into physical parameters.",
@@ -839,6 +839,44 @@
           ]
         },
         {
+          "title": "When terrain hides a landing marker",
+          "paragraphs": [
+            "At Chang’e 4, Chandrayaan-3 and Luna 17, a dashed label reading “Behind terrain” marks a blocked view of the cyan point. The viewer aims the sight line from the camera to the centre of the marker, 2 m above the local surface. Walk mode places the eye 1.65 m above ground at the two NAC sites. Fly uses the current camera height at all three sites. These heights are display choices. The terrain calculation compares surface height with the straight sight line at the endpoints and every triangle edge it crosses. Both heights vary linearly within each triangle, so any positive excess in metres means terrain blocks the centre of the marker.",
+            "For example, from 141 m east and 141 m south of the Chang’e 4 marker in Walk mode, the rendered surface rises about 1.11 m above this line. The regression check reproduces this result from the NAC_DTM_CHANGE4 grid, then verifies a clear view from 200 m higher. This test concerns the marker alone. Actual hardware visibility remains uncertain because relief below the grid spacing and the alignment of terrain with the landing coordinates have yet to be verified against surface observations. The sky controls still use the geometric horizon."
+          ],
+          "parameters": [],
+          "links": [
+            {
+              "href": "../explorer/site-scene.js",
+              "label": "viewer",
+              "path": "explorer/site-scene.js"
+            },
+            {
+              "href": "../explorer/terrain.js",
+              "label": "terrain calculation",
+              "path": "explorer/terrain.js"
+            },
+            {
+              "href": "../tools/check_mission_scene.mjs",
+              "label": "regression check",
+              "path": "tools/check_mission_scene.mjs"
+            },
+            {
+              "href": "../data/terrain/grids.json",
+              "label": "NAC_DTM_CHANGE4 grid",
+              "path": "data/terrain/grids.json"
+            }
+          ],
+          "id": "terrain:a88eb8c8e83f",
+          "source_ids": [],
+          "repository_links": [
+            "explorer/site-scene.js",
+            "explorer/terrain.js",
+            "tools/check_mission_scene.mjs",
+            "data/terrain/grids.json"
+          ]
+        },
+        {
           "title": "Chang'e 4 · lander position against the terrain orthoimages",
           "paragraphs": [
             "Measured inputs: the two 1.4 m orthoimages of LROC NAC_DTM_CHANGE4 (images M1303619844 and M1303640934 of 2019-02-01, after the 3 January 2019 landing; PDS label: equirectangular, radius 1,737,400 m) and the cited lander position used as the scene anchor (LROC image 1100). The product readme gives a 1.09 m RMS elevation difference to LOLA. Model choices: the lander was picked by eye by an AI session, with an assigned uncertainty of 2 pixels (2.8 m) on each axis. Result: the pick minus the cited position is 1.9 m west and 1.0 m north in one image, 1.2 m east and 0.9 m south in the other (distances 2.1 m and 1.5 m). Scope: a consistency check of the anchor against this terrain product, not an independent absolute validation: the cited position may derive from the same images, and both orthoimages share the one terrain model. Absolute registration stays unvalidated. Code and checks: tool, record with window hashes and picks, tests. Open: a second person's pick; independently published positions and their reference frames; the same check for Chandrayaan-3, whose terrain model predates the landing, and for Luna 17, which has no NAC terrain model in the archive query of 2026-12-16."
@@ -1117,6 +1155,26 @@
           "href": "#display-comparison",
           "label": "display comparison",
           "path": "docs/assumptions.html#display-comparison"
+        },
+        {
+          "href": "../explorer/site-scene.js",
+          "label": "viewer",
+          "path": "explorer/site-scene.js"
+        },
+        {
+          "href": "../explorer/terrain.js",
+          "label": "terrain calculation",
+          "path": "explorer/terrain.js"
+        },
+        {
+          "href": "../tools/check_mission_scene.mjs",
+          "label": "regression check",
+          "path": "tools/check_mission_scene.mjs"
+        },
+        {
+          "href": "../data/terrain/grids.json",
+          "label": "NAC_DTM_CHANGE4 grid",
+          "path": "data/terrain/grids.json"
         },
         {
           "href": "https://lroc.im-ldi.com/images/1100",
@@ -3181,7 +3239,8 @@
           "title": "Optional Linear / Logarithmic display comparison",
           "paragraphs": [
             "Illustrative display choice, in relative brightness units, independent of landing site. Neither scale represents human vision; no observer, pupil or adaptation model is introduced. Off remains the original rendering path. On entry the existing automatic gain is frozen (and resumes on exit); cameraExposure is bypassed with fixed exposure E = 1. Both scales capture the same unclipped scene-linear RGB signal into a half-float linear render target. Reference white W = 1 relative brightness unit and dimensionless log strength k = 100 are fixed across the pair. For each channel x = max(0, E L) / W: Linear is min(1, x); Logarithmic is min(1, ln(1 + k x) / ln(1 + k)). Zero and negative inputs map to zero without an epsilon pedestal; x ≥ 1 clips to white in both scales. Display sRGB encoding follows the curve. The constants are chosen for a readable shadow/midtone comparison, not measured or calibrated to an instrument. The formula and shared JS/GLSL constants and known grey-ramp regression provide direct numerical verification.",
-            "Scope: all rendered surface materials, including custom soil/shadow shaders, unlit markers, equipment, foil/panel environment reflections and the isolated inspector, pass through the same compositor. Environment maps remain linear lighting inputs. Transparent edges are unpremultiplied before mapping and composited over the separately rendered sky; the sky is not mapped. Viewpoint, UTC and physical lighting are not changed by the control. Archive images and instrument readings are untouched. Scene integration; matched desktop/phone views and default-restoration check. Open: no radiometric calibration or measured basis for W or k; per-channel highlight clipping can alter colour. Half-float precision, antialiased edge composition, mobile render-target support and shadow readability need browser review. These scales do not validate material albedo or shadow illumination."
+            "Scope: all rendered surface materials, including custom soil/shadow shaders, unlit markers, equipment, foil/panel environment reflections and the isolated inspector, pass through the same compositor. Environment maps remain linear lighting inputs. Transparent edges are unpremultiplied before mapping and composited over the separately rendered sky; the sky is not mapped. Viewpoint, UTC and physical lighting are not changed by the control. Archive images and instrument readings are untouched. Scene integration; matched desktop/phone views and default-restoration check. Open: no radiometric calibration or measured basis for W or k; per-channel highlight clipping can alter colour. Half-float precision, antialiased edge composition, mobile render-target support and shadow readability need browser review. These scales do not validate material albedo or shadow illumination.",
+            "The Earth and Moon comparisons reuse the same linear and logarithmic functions on one dimensionless input between 0 and 1 (slider in percent of reference white). The demonstration prints each output to three decimal places and assigns its rounded value times 255 to each CSS colour channel on a separate swatch. CSS code values are illustrative. No scene pixels are sampled, no luminance calibration is implied and the external human vision prototype is independent. See the mapping checks and interactive test."
           ],
           "parameters": [],
           "links": [
@@ -3209,6 +3268,31 @@
               "href": "../tools/smoke_browser.mjs",
               "label": "matched desktop/phone views and default-restoration check",
               "path": "tools/smoke_browser.mjs"
+            },
+            {
+              "href": "layers.html",
+              "label": "Earth and Moon comparisons",
+              "path": "docs/layers.html"
+            },
+            {
+              "href": "../explorer/display-scale.mjs",
+              "label": "linear and logarithmic functions",
+              "path": "explorer/display-scale.mjs"
+            },
+            {
+              "href": "../explorer/twin-layers.mjs",
+              "label": "demonstration",
+              "path": "explorer/twin-layers.mjs"
+            },
+            {
+              "href": "../tools/check_twin_layers.mjs",
+              "label": "mapping checks",
+              "path": "tools/check_twin_layers.mjs"
+            },
+            {
+              "href": "../tools/smoke_browser.mjs",
+              "label": "interactive test",
+              "path": "tools/smoke_browser.mjs"
             }
           ],
           "id": "optics:c6c3324e330c",
@@ -3218,6 +3302,11 @@
             "tools/check_display_scale.mjs",
             "explorer/display-comparison.js",
             "explorer/scene.js",
+            "tools/smoke_browser.mjs",
+            "docs/layers.html",
+            "explorer/display-scale.mjs",
+            "explorer/twin-layers.mjs",
+            "tools/check_twin_layers.mjs",
             "tools/smoke_browser.mjs"
           ]
         },
@@ -3903,6 +3992,31 @@
         {
           "href": "../tools/smoke_browser.mjs",
           "label": "matched desktop/phone views and default-restoration check",
+          "path": "tools/smoke_browser.mjs"
+        },
+        {
+          "href": "layers.html",
+          "label": "Earth and Moon comparisons",
+          "path": "docs/layers.html"
+        },
+        {
+          "href": "../explorer/display-scale.mjs",
+          "label": "linear and logarithmic functions",
+          "path": "explorer/display-scale.mjs"
+        },
+        {
+          "href": "../explorer/twin-layers.mjs",
+          "label": "demonstration",
+          "path": "explorer/twin-layers.mjs"
+        },
+        {
+          "href": "../tools/check_twin_layers.mjs",
+          "label": "mapping checks",
+          "path": "tools/check_twin_layers.mjs"
+        },
+        {
+          "href": "../tools/smoke_browser.mjs",
+          "label": "interactive test",
           "path": "tools/smoke_browser.mjs"
         },
         {

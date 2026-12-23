@@ -2,19 +2,21 @@
 
 Disagreements, missing data and what is not known.
 
-This reviewed lunar-site collection is a resource-retrieval prototype. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
+Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:5d524ab978f27d2c3211d30e0bfa554dc230eb540c0e0af7f5dbc39c4ce6c60d
-Review baseline: db265cd6a73c766c51ef8e8aa4eb68419fd29709
+Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Default source revision: db265cd6a73c766c51ef8e8aa4eb68419fd29709
 
 ## Lost metadata; primary readings not packaged
 
 Claim ID: l17-primary-records-missing
 
+Independent human review is pending.
+
 Kozlova et al. report that supplementary information, including timing information and exterior orientation parameters, was lost. The excerpts give a count of 537 PrOP cycles and composition ranges from four stations, but do not supply the individual PrOP readings or station-resolved composition measurements.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The excerpts do not establish which primary instrument records survive outside the quoted material.
@@ -48,10 +50,12 @@ Related claim IDs: l17-registration-unknown, l17-probe-coverage, l17-oxide-compo
 
 Claim ID: l17-registration-unknown
 
+Independent human review is pending.
+
 The LROC coordinate table uses the mean Earth/polar axis (ME) system and quotes ±15 m orbital position uncertainty, while Murphy et al. quote one-sigma ranging solution errors of (0.026, 0.030, 0.025) meters in east, north and vertical. The excerpts do not provide a registration transform or residuals linking the orbital products, traverse map and laser-ranging solution.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; The uncertainty of alignment between the products is not stated in the excerpts.
@@ -94,10 +98,12 @@ Related claim IDs: l17-lander-position, l17-reflector-position-solution, l17-tra
 
 Claim ID: l17-track-gaps
 
+Independent human review is pending.
+
 Gusakova et al. identified about 99% of the wheel tracks in their orthoimage. A DLR-hosted conference paper by Karachevtseva et al. likewise reports about 99% of the traverse identified and says about 1% (150 m) could not be identified because those parts were in shadow in the image used; it adds that in other places the rover perhaps left no footprints. The excerpts do not say where the unidentified segments lie.
 
 Evidence: historical-reconstruction; assessment: source-linked.
-Applicability: unspecified; Reviewed summary of the cited publications; no validity interval or current condition is asserted.
+Applicability: unspecified; No validity interval or current condition is asserted.
 Interval: not specified to not specified; specified end is exclusive.
 Modes: replay, now, sandbox.
 Uncertainty: unknown; Coverage figures are approximate; the stated 1% and 150 m do not match exactly (150 m is about 1.6% of 9.5 km), and gap locations are not given.

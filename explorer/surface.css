@@ -377,6 +377,9 @@ body:not([data-scene-state="ready"]) :is(.site-view, .site-actions) { display:no
 }
 #lander-label::after { content:''; position:absolute; width:1px; background:#94dde2; top:100%; left:50%; height:14px; }
 #lander-label:hover { background:#234348; }
+#lander-label[data-obscured=true] { border-style:dashed; opacity:.82; }
+#lander-label[data-obscured=true]::before { content:'Behind terrain'; display:block; font-size:.75rem; }
+#lander-label[data-obscured=true]::after { display:none; }
 #mission-launch h2 { margin:16px 0 10px; font-size:.9rem; }
 .vehicle-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .vehicle-pair button { padding:0 0 6px; overflow:hidden; font-weight:550; }
@@ -447,3 +450,17 @@ body:has(#mission-archive[open]) { overflow:hidden; }
   .archive-display { min-height:320px; }
   .archive-content { overflow:auto; }
 }
+
+#record-status { font-size:.85rem; line-height:1.45; color:#57584f; margin-bottom:13px; }
+.archive-story .twin-layers { --twin-bg:var(--paper); border-top:1px solid var(--line); padding:4px 0; color:#863717; }
+.archive-story .twin-layers > div > p { color:var(--ink); }
+.twin-layers { text-align:left; overflow-wrap:anywhere; }
+.twin-layers summary { cursor:pointer; padding:10px 0; font-weight:600; }
+.twin-layers select { display:block; font:inherit; font-size:.94rem; box-sizing:border-box; width:100%; min-width:0; color:inherit; background:var(--twin-bg); border:1px solid currentColor; border-radius:5px; padding:9px 5px; margin:.3rem 0 1rem; }
+.twin-layers a,.twin-layers button { display:block; color:inherit; font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:3px; margin:.75rem 0; padding:0; background:none; border:none; text-align:left; cursor:pointer; }
+.twin-layers a.twin-cross { font-weight:650; }
+.twin-layers p { font-size:.92rem; line-height:1.55; margin:8px 0 14px; }
+.twin-scale { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; background:#172029; color:#f8f6ea; padding:12px; border-radius:4px; font-size:.81rem; font-variant-numeric:tabular-nums; }
+.twin-scale span { border-top:26px solid; padding-top:5px; }
+.twin-scale input,.twin-scale output,.twin-scale p { grid-column:1 / -1; margin:0; width:100%; }
+.twin-scale p { color:#c6d6e0; font-size:.83rem; margin-top:.4rem; }
