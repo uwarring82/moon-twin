@@ -51,7 +51,11 @@ python3 tools/import_missions.py /tmp/moon-missions.html /tmp/moon-sites.html --
 
 The [six comparisons](layers.html) pair records by a question. The [pair list](layers.json) is separate from the [UTC solar links](links.json). Each entry specifies a lunar site and artifact, a Point Nemo record, an interpretive question, the limits of the comparison and its public sources. The two explorers read local copies. Only following an external link contacts the other project. The display control uses the existing lunar linear and logarithmic scales on swatches. The human vision research prototype remains separate.
 
-To add a comparison, use a unique pair ID and existing destinations. Update both builds and check that each side lands on the partner record. Keep the measurement sources with the instruments, and attribute traditions and names to their own sources. A comparison is an invitation to inspect evidence and carries no review status of its own.
+To add a comparison, use a unique pair ID and existing destinations. Update both builds and check that each side lands on the partner record. Keep the measurement sources with the instruments, and attribute traditions and names to their own sources. Each comparison has its own `review_status` and two `find` entries. Give each a CSS selector and a short excerpt from the linked record. Both sites test those passages in the browser. Version 2 uses `theme` for the editorial group. Companion repositories are listed separately in [neighbours](../data/neighbours.json).
+
+[Point Nemo routes](earth-routes.json) records the Earth Twin revision, file identity and accepted records. Set `EARTH_TWIN_DIR` to an Earth Twin checkout containing that commit and run `node --test tools/check_twin_layers.mjs`. CI fetches this revision for every pull request. A separate weekly check compares shared files and route definitions with the other project's main branch. Review any change before updating the pin.
+
+Cross-site links open in a new tab so the source remains available for comparison. They keep `noopener noreferrer` to isolate the two windows. Close a finished comparison tab before opening another. Links directly to an exhibit defer the surface scene until the exhibit is closed.
 
 ## Standalone gallery
 

@@ -10,17 +10,29 @@ REVIEWED = "human-reviewed"
 UNKNOWN = "not-recorded"
 
 
-def validate_review(claim, scope):
-    """Keep provenance separate from time applicability and source revisions."""
+def validate_status(claim):
+    """Use one state, reviewer and calendar date for any reviewable item."""
     status = claim["review_status"]
     state, reviewer, day = status["state"], status["reviewer"], status["date"]
-    if state == UNKNOWN and claim["applicability"]["site"] != "apollo11":
-        raise ValueError("Only legacy Apollo 11 claims may lack a recorded review status")
+    if state not in (PENDING, REVIEWED, UNKNOWN):
+        raise ValueError("Unknown review status for " + claim["id"])
     if state == REVIEWED:
         if not reviewer or not reviewer.strip() or not day or date.fromisoformat(day).isoformat() != day:
             raise ValueError("Human review requires a reviewer and calendar date for " + claim["id"])
     elif reviewer is not None or day is not None:
         raise ValueError("Unexpected reviewer or date for " + claim["id"])
+
+
+def editorial_note(item):
+    validate_status(item)
+    return ("Language models drafted this text. " if item["review_status"]["state"] == PENDING else "") + note(item)
+
+
+def validate_review(claim, scope):
+    """Keep provenance separate from time applicability and source revisions."""
+    validate_status(claim)
+    if claim["review_status"]["state"] == UNKNOWN and claim["applicability"]["site"] != "apollo11":
+        raise ValueError("Only legacy Apollo 11 claims may lack a recorded review status")
     # The old claims asserted review in two prose fields. Generate these
     # descriptions instead, even for sites with a mixture of review states.
     prose = [scope, claim["applicability"]["note"], claim["title"], claim["statement"],

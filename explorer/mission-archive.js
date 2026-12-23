@@ -169,6 +169,7 @@ export async function mountArchive(site) {
   }
 
   const launch=$('#mission-launch');
+  dialog.addEventListener('beforetoggle',()=>{ $('#artifact-notice').hidden=true; });
   launch.querySelector('p').textContent=catalog.lead;
   const buttons=launch.querySelector('.vehicle-pair');
   for(const [i,item] of items.entries()) {
@@ -189,6 +190,13 @@ export async function mountArchive(site) {
   marker.onclick=()=>show(0,true);
   marker.hidden=false;
   const url=new URL(location.href);
-  const index=items.findIndex(item=>item.id===url.searchParams.get('artifact'));
-  if(index!==-1) show(index,url.searchParams.get('view')==='model');
+  if(url.searchParams.has('artifact')) {
+    const index=items.findIndex(item=>item.id===url.searchParams.get('artifact'));
+    if(index!==-1) show(index,url.searchParams.get('view')==='model');
+    else {
+      setURL(null);
+      $('#artifact-notice').hidden=false;
+    }
+  }
+  return dialog;
 }

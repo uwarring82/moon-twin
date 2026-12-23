@@ -4,7 +4,7 @@ Survey sampling, height references and image dates, with synthetic rocks and vis
 
 Each claim has a separate human review status. Keep it with the claim when citing it. No match means no matching indexed claim, not that a proposition is false. The index is not live telemetry, an independently validated answer system, or a complete account of the Moon.
 
-Knowledge snapshot: sha256:91cee802279069400581d5a608ce56b3faa4d4319542cc55a4d175e702cdbc34
+Knowledge snapshot: sha256:0d7de915a99474ede3cdabcb1d6b7d3f115dc53eec2f097c7e802f19896abf92
 Default source revision: 02f212b3bf788b5d4d3770867a567c5d5101ce89
 
 ## Orbital imagery is a later reference survey

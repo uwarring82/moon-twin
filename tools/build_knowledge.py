@@ -17,7 +17,7 @@ import re
 from urllib.parse import quote, urlencode, urlsplit
 
 from check_fair import validate_schema
-from review_status import PENDING, note, summary, validate_review
+from review_status import PENDING, note, summary, validate_review, validate_status
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://uwarring82.github.io/moon-twin/"
@@ -462,9 +462,9 @@ def index_exhibits(root, paths, claims):
     return exhibits
 
 
-def review_queue(claims):
+def review_queue(claims, pairs):
     pending = [claim for claim in claims if claim["review_status"]["state"] == PENDING]
-    lines = ["# Claims awaiting independent human review", "",
+    lines = ["# Independent human review queue", "",
              "Check each statement, its limitations and any linked exhibit text against the original sources. "
              "Each claim links to excerpts and locators. After checking, "
              "[record the review](../docs/knowledge-access.md#versioning-drift-and-source-review) "
@@ -485,6 +485,18 @@ def review_queue(claims):
             exhibits = [f'[{a["title"]}]({a["guide_url"]})' for a in claim.get("artifacts", [])]
             lines.extend([f'- [ ] [`{claim["id"]}`]({claim["url"]}) {claim["statement"]}',
                           "  " + " · ".join(exhibits + links), ""])
+    comparisons = []
+    for pair in pairs:
+        validate_status(pair)
+        if pair["review_status"]["state"] == PENDING:
+            comparisons.append(pair)
+    lines.extend([f"## Editorial comparisons ({len(comparisons)})", "",
+                  "Check the prompt against both records and their sources. Record the reviewer and date "
+                  "on the [pair](../docs/layers.json) independently of the linked lunar claims.", ""])
+    for pair in comparisons:
+        sources = " · ".join(f'[{src["label"]}]({src["url"]})' for src in pair["sources"])
+        lines.extend([f'- [ ] [`{pair["id"]}`]({BASE}{LAYERS["guide"]}#{pair["id"]}) '
+                      f'{pair["question"]} {pair["body"]}', "  " + sources, ""])
     return "\n".join(lines).encode("utf-8")
 
 
@@ -503,7 +515,10 @@ def build(root=ROOT):
     dependencies.update(evidence["path"] for claim in document["claims"] for evidence in claim["evidence"])
     catalogues = sorted(path.relative_to(root).as_posix()
                         for path in (root / "data/originals").glob("*-artifacts.json"))
+    pairs = []
     if catalogues:
+        dependencies.add(LAYERS["contract"])
+        pairs = json.loads(repository_file(LAYERS["contract"], root).read_text(encoding="utf-8"))["pairs"]
         dependencies.add(ARTIFACT_SCHEMA)
         dependencies.update(catalogues)
     inputs = [{"path": path, "sha256": digest(repository_file(path, root))} for path in sorted(dependencies)]
@@ -511,7 +526,7 @@ def build(root=ROOT):
     claims = [claim for doc in documents.values() for claim in enrich(doc, catalogue, root)]
     exhibits = index_exhibits(root, catalogues, claims)
     resources = []
-    outputs = {QUEUE: review_queue(claims)}
+    outputs = {QUEUE: review_queue(claims, pairs)}
     for entity in sorted(document["entities"], key=lambda item: item["id"]):
         selected = [claim for claim in claims if claim["entity_id"] == entity["id"]]
         site = selected[0]["applicability"]["site"]
@@ -535,7 +550,7 @@ def build(root=ROOT):
         links += "<h2>" + esc(site) + "</h2><ul>" + "".join(f'<li><a href="entities/{esc(row["id"])}.html">{esc(row["name"])}</a> — {esc(row["description"])}</li>' for row in resources if row["site"] == site) + "</ul>"
     overview = f"""<p>Find a supported statement, its historical or model scope, and the evidence and limitations that travel with it.</p>
 <p>{esc(document['scope'])}</p><p>{esc(COVERAGE)}</p>
-<p><a href="../{GUIDE}">Explore mission images and records</a> · <a href="review-queue.md" download>Download the human review queue (Markdown)</a> · <a href="../docs/layers.html">Moon and Earth layers</a></p>
+<p><a href="../{GUIDE}">Explore mission images and records</a> · <a href="review-queue.md" download>Download the human review queue (Markdown)</a> · <a href="../docs/layers.html">Earth–Moon comparisons</a></p>
 {links}
 <h2>Use these resources</h2><p>The pages are readable without WebGL or JavaScript. They also have structured JSON and Markdown representations. The first offline query tool returns matching records, not generated answers.</p>
 <p>For an overview of demonstrated comparisons and unresolved accuracy, read the <a href="../docs/model-status.html">state of the model</a>. The explorer's <a href="../surface.html#scene-evidence">Evidence &amp; access menu</a> also links these records when the 3D view is unavailable.</p>
@@ -568,9 +583,11 @@ def build(root=ROOT):
         f"- [JSON-LD graph]({BASE}knowledge/graph.jsonld): claims, entities and qualified evidence links.",
         f"- [Retrieval index]({BASE}knowledge/search-index.json): bounded offline lexical lookup.",
         f"- [Human review queue]({BASE}{QUEUE})", "",
-        "## Moon and Earth layers", "",
-        f"- [Human perception, technical and cultural layers]({BASE}{LAYERS['guide']})",
-        f"- [Layer definitions]({BASE}{LAYERS['contract']})",
+        "## Earth–Moon comparisons", "",
+        "These editorial themes are separate from the companion research repositories. "
+        "Each pair has its own review_status, independent of the records it links.", "",
+        f"- [Compare perception, instruments and cultural names]({BASE}{LAYERS['guide']})",
+        f"- [Editorial themes and pairs]({BASE}{LAYERS['contract']})",
         "", "## Mission archive", "",
         f"- [Field guide]({BASE}{GUIDE})",
         f"- [Catalogue schema]({BASE}{ARTIFACT_SCHEMA})",
@@ -607,6 +624,9 @@ def build(root=ROOT):
         "reviewed_against_meaning": "Default source revision only. Evidence may override it with source_commit. Each claim records its human review status separately.",
         "scope": document["scope"], "coverage_note": COVERAGE,
         "review_queue": QUEUE, "layers": LAYERS,
+        "comparisons": [{"id": pair["id"], "theme": pair["theme"],
+                         "url": BASE + LAYERS["guide"] + "#" + pair["id"],
+                         "review_status": pair["review_status"]} for pair in pairs],
         "mission_archive": {"guide": GUIDE, "catalogues": catalogues,
                             "schema": ARTIFACT_SCHEMA, "artifacts": exhibits},
         "counts": {"entities": len(resources), "claims": len(claims)},

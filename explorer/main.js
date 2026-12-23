@@ -569,7 +569,11 @@ window.addEventListener('moon:set-utc',event=>{
 });
 if(aimOnEntry) pointAtTarget();
 if(featureOnEntry && mappedFeature(siteData,featureOnEntry)) chooseReference(featureOnEntry);
-if(artifactOnEntry&&!openInspection(artifactOnEntry,{focus:false})) syncInspectionURL(null);
+if(artifactOnEntry!==null&&!openInspection(artifactOnEntry,{focus:false})) {
+  syncInspectionURL(null);
+  if(artifactView(artifactOnEntry)) $('#artifact-notice span').textContent='The requested artifact model could not load.';
+  $('#artifact-notice').hidden=false;
+}
 resize();
 let previous, lastHud = -Infinity, hudPending = true;
 function frame(now) {

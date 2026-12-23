@@ -1,4 +1,4 @@
-# Claims awaiting independent human review
+# Independent human review queue
 
 Check each statement, its limitations and any linked exhibit text against the original sources. Each claim links to excerpts and locators. After checking, [record the review](../docs/knowledge-access.md#versioning-drift-and-source-review) in the corresponding JSON file. Regenerate this list with `python3 -B tools/build_knowledge.py`.
 
@@ -263,3 +263,25 @@ Check each statement, its limitations and any linked exhibit text against the or
 
 - [ ] [`l17-wheel-slip`](https://uwarring82.github.io/moon-twin/knowledge/entities/luna17-rover.html#l17-wheel-slip) Slyuta reports slip of the drive wheels of 0-15% on level sections, increasing to 20-30% on crater slopes. Slyuta also reports that traction gave the rover confident movement on slopes up to 20 degrees.
   [Evidence in this revision](entities/luna17-rover.md) · [l17-slyuta-2014-soil](https://doi.org/10.7868/S0320930X14050053)
+
+## Editorial comparisons (6)
+
+Check the prompt against both records and their sources. Record the reviewer and date on the [pair](../docs/layers.json) independently of the linked lunar claims.
+
+- [ ] [`bright-spots`](https://uwarring82.github.io/moon-twin/docs/layers.html#bright-spots) What made that bright spot? Find the lander between the arrows in the orbital photograph. Now count the bright spots in the reentry photograph. NASA identifies reflections in the aircraft window. What would you have counted as debris without the caption? Zoom enlarges the pixels already there.
+  [NASA · LROC image](https://science.nasa.gov/resource/first-look-change-4/) · [NASA · Figure 5](https://orbitaldebris.jsc.nasa.gov/quarterly-news/pdfs/ODQNv13i1.pdf#page=4)
+
+- [ ] [`light`](https://uwarring82.github.io/moon-twin/docs/layers.html#light) Which swatch looks brighter? Find Vikram’s shadow in the orbital photograph, then face the setting Sun in the simulated ocean view. Open the comparison slider in either explorer. At 5% input, which swatch looks brighter? Move to 100%. What happens to the difference? The photograph and ocean view stay fixed.
+  [LROC · Vikram image](https://lroc.im-ldi.com/images/1314) · [Human Vision Model · separate research prototype](https://github.com/uwarring82/human-vision-model)
+
+- [ ] [`temperature`](https://uwarring82.github.io/moon-twin/docs/layers.html#temperature) Where is zero depth? Find the two ChaSTE points above the local surface. On the ascending Argo profile, select the shallowest sample and read its pressure. The probe records temperature along a shaft. The float’s depth is inferred from pressure. Neither curve can tell us the temperature below its last sample.
+  [ISRO · ChaSTE plot](https://www.isro.gov.in/Ch3_first_observation_ChaSTE_Vikram_Lander.html) · [Argo · cycle 125 (NetCDF)](https://data-argo.ifremer.fr/dac/aoml/5903961/profiles/D5903961_125.nc)
+
+- [ ] [`depth`](https://uwarring82.github.io/moon-twin/docs/layers.html#depth) What lies under the surface? Pick a seafloor cell and read its depth. Now read the three bands in the Yutu-2 schematic from top to bottom. Which band alternates between coarse and fine material? The ocean grid describes a boundary. The lunar bands show one interpretation of the radar measurements below the surface.
+  [Li et al. · radar](https://doi.org/10.1126/sciadv.aay6898) · [NOAA · ETOPO 2022](https://doi.org/10.25921/fd45-gt74)
+
+- [ ] [`position`](https://uwarring82.github.io/moon-twin/docs/layers.html#position) How do we locate a distant instrument? Find the delay between the predicted and detected laser return from Lunokhod. A single range constrains distance along the line of sight. At sea, compare the profile time with the Argos position fix. Which came first? Can either timestamp tell you when the float sampled the deepest water?
+  [Murphy et al. · laser ranging](https://arxiv.org/abs/1009.5720) · [Argo · ocean observations](https://doi.org/10.17882/42182)
+
+- [ ] [`names`](https://uwarring82.github.io/moon-twin/docs/layers.html#names) Who travels in a name? Point Nemo takes its name from Captain Nemo, Jules Verne’s fictional submariner. ESA named its first cargo vehicle after the author, who also wrote From the Earth to the Moon. In Chinese tradition the Jade Rabbit keeps the Moon goddess Chang’e company. Which companion travels beside the lander in the panorama?
+  [NOAA · Captain Nemo](https://oceanservice.noaa.gov/facts/nemo.html) · [ESA · Jules Verne](https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/low-earth-orbit/international-space-station/atv/atv-1-jules-verne) · [CNSA · Yutu-2](https://www.cnsa.gov.cn/english/n6465652/n6465653/c6805105/content.html)

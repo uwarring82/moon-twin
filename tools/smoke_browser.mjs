@@ -371,6 +371,7 @@ async function checkMissionArchive(id,mobile) {
   const catalog=JSON.parse(await readFile(new URL('../data/originals/'+id+'-artifacts.json',import.meta.url),'utf8'));
   const epoch=await run("new URL(location.href).searchParams.get('time')");
   const manifest=JSON.parse(await readFile(new URL('../knowledge/manifest.json',import.meta.url),'utf8'));
+  const comparisons=JSON.parse(await readFile(new URL('../docs/layers.json',import.meta.url),'utf8'));
   const paths=catalog.artifacts.map(item=>item.media.path);
   const previews=paths.map(path=>path.replace(/\.[a-z]+$/,'-thumb.webp'));
   const vehiclePreviews=previews.filter((_,i)=>catalog.artifacts[i].modelNote);
@@ -405,6 +406,12 @@ async function checkMissionArchive(id,mobile) {
     assert.equal(await run("document.querySelector('#record-original img').getAttribute('src')"),item.media.path);
     assert.deepEqual(paths.filter(requested),paths.slice(0,index+1),id+' requests only inspected images');
     assert.equal(await run("document.querySelector('#record-title').textContent"),item.title);
+    const comparison=comparisons.pairs.find(p=>p.moon.site===id && p.moon.artifact===item.id);
+    if(comparison) {
+      const {selector,text}=comparison.moon.find;
+      assert.ok((await run('document.querySelector('+JSON.stringify(selector)+').innerText')).includes(text));
+      assert.equal(await run("document.querySelector('.twin-layers select').value"),comparison.id);
+    }
     const exhibit=manifest.mission_archive.artifacts.find(r=>r.site===id && r.id===item.id);
     assert.equal(await run("document.querySelector('#record-status').textContent"),exhibit.review_summary);
     assert.equal(await run("document.querySelectorAll('.twin-layers').length"),1);
@@ -416,17 +423,22 @@ async function checkMissionArchive(id,mobile) {
         select.value='light';
         select.dispatchEvent(new Event('change'));
         const range=panel.querySelector('input');
+        const colours=()=>[...panel.querySelectorAll('.twin-scale span')].map(s=>getComputedStyle(s).borderTopColor);
+        const initial=colours();
         range.value=50;
         range.dispatchEvent(new Event('input'));
         const output=panel.querySelector('output').textContent;
         const mapping=[...panel.querySelectorAll('.twin-scale span')].map(s=>s.textContent);
-        const fits=panel.scrollWidth<=panel.clientWidth+1;
+        const fits=panel.scrollWidth<=panel.clientWidth+1 &&
+          [...panel.querySelectorAll('input,button,a')].every(el=>el.getBoundingClientRect().height>=24);
+        const encoded=colours();
         select.value='names';
         select.dispatchEvent(new Event('change'));
         panel.open=false;
-        return [output,mapping,fits,panel.querySelector('.twin-cross').href];
+        return [initial,encoded,output,mapping,fits,panel.querySelector('.twin-cross').href];
       })()`);
-      assert.deepEqual(cross,['Input 50% of reference white',['Linear 0.500','Logarithmic 0.852'],true,
+      assert.deepEqual(cross,[['rgb(63, 63, 63)','rgb(167, 167, 167)'],
+        ['rgb(188, 188, 188)','rgb(238, 238, 238)'],'Input 50% of reference white',['Linear 0.500','Logarithmic 0.852'],true,
         'https://uwarring82.github.io/earth-twin/#place/point-nemo/atv']);
     }
     assert.equal(await run("new URL(location.href).searchParams.get('artifact')"),item.id);
@@ -435,6 +447,29 @@ async function checkMissionArchive(id,mobile) {
   await pressEscape();
   await until(()=>run("!document.querySelector('#mission-archive').open && !new URL(location.href).searchParams.has('artifact')"),'close archive');
   assert.equal(await run("new URL(location.href).searchParams.get('time')"),epoch);
+}
+async function checkArchiveRoute(site,artifact,expectedState='ready') {
+  requestedAssets.clear();
+  await visit('surface.html?site='+site+'&artifact='+artifact+'&time=2026-12-22T11:00Z');
+  await until(()=>run("document.body.dataset.sceneState==='deferred' && document.querySelector('#record-original img')?.naturalWidth>0"),'direct archive before terrain');
+  assert.equal(await run("new URL(location.href).searchParams.get('artifact')"),artifact);
+  const requested=path=>requestedAssets.has(new URL(path,base).href);
+  for(const path of ['docs/terrain.png','explorer/site-scene.js','explorer/ephemeris.mjs',
+    'explorer/vendor/three.module.min.js','explorer/assets/earth.webp',
+    'explorer/assets/earth-cloud-reference.webp','explorer/assets/milchstrasse.webp']) {
+    assert(!requested(path),'direct link to '+site+' fetched '+path+' before closing the archive');
+  }
+  assert(![...requestedAssets].some(url=>url.includes('/data/terrain/')));
+  await pressEscape();
+  await until(()=>run("document.body.dataset.sceneState==='"+expectedState+"'"),site+' after closing a direct record');
+  assert.equal(await run("new URL(location.href).searchParams.has('artifact')"),false);
+  assert.equal(await run("Date.parse(new URL(location.href).searchParams.get('time'))"),Date.parse('2026-12-22T11:00Z'));
+  if(expectedState==='ready') {
+    assert(requested('explorer/assets/milchstrasse.webp'));
+    for(const file of ['earth.webp','earth-cloud-reference.webp']) {
+      assert.equal(requested('explorer/assets/'+file),site!=='change-4',site+' sky texture '+file);
+    }
+  }
 }
 async function checkRendererFallback() {
   const path='surface.html?mode=replay&time=1969-07-21T18:00:00Z';
@@ -485,8 +520,7 @@ async function checkRendererFallback() {
       await followLink('#scene-fallback a[href="docs/apollo11-site.html"]','docs/apollo11-site.html');
       await until(()=>run("document.querySelectorAll('#site-plan [data-feature]').length===94"),'2D map without WebGL');
       assert.equal(await run("document.querySelectorAll('#equipment-rows tr').length"),8);
-      await visit('surface.html?site=luna-17');
-      await until(()=>run("document.body.dataset.sceneState==='unavailable'"),'regional fallback');
+      await checkArchiveRoute('luna-17','reflector','unavailable');
       assert(await run("document.querySelector('#status').checkVisibility() && document.querySelector('#status').getBoundingClientRect().left>=0"));
       await until(()=>run("!!document.querySelector('#browse-artifacts')?.checkVisibility()"),'records without WebGL');
       await run("document.querySelector('#browse-artifacts').click()");
@@ -614,7 +648,7 @@ async function checkSite() {
     if (waiting.has(message.id)) {waiting.get(message.id)(message); waiting.delete(message.id);}
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
     if (message.method === 'Fetch.requestPaused') pausedRequests.push(message.params);
-    if (message.method === 'Network.requestWillBeSent' && message.params.request.url.includes('/explorer/assets/'))
+    if (message.method === 'Network.requestWillBeSent' && message.params.request.url.startsWith(base.href))
       requestedAssets.add(message.params.request.url);
     if (message.method === 'Network.responseReceived') {
       const {url,status} = message.params.response;
@@ -684,6 +718,13 @@ async function checkSite() {
   await checkSceneStartupAccess();
   for(const [width,height,mobile] of [[1280,800,false],[390,844,true]]) {
     await metrics(width,height,mobile);
+    await checkArchiveRoute('change-4','orbit');
+    await checkArchiveRoute('chandrayaan-3','chaste');
+    await visit('surface.html?site=luna-17&artifact=unknown&view=model');
+    await until(()=>run("document.body.dataset.sceneState==='ready' && document.querySelector('#artifact-notice').checkVisibility()"),'unknown mission record notice');
+    assert(await run("!document.querySelector('#mission-archive').open && !new URL(location.href).searchParams.has('artifact') && !new URL(location.href).searchParams.has('view')"));
+    await run("document.querySelector('#artifact-notice button').click()");
+    assert(await run("document.querySelector('#artifact-notice').hidden"));
     await visit('index.html');
     await run("document.querySelector('header a[href=\"#landing-sites\"]').click()");
     await checkLandingLinks('#landing-sites');

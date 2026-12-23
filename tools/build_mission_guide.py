@@ -1,6 +1,6 @@
 """Generate the script-free companion to the three mission galleries."""
 import argparse
-from review_status import summary
+from review_status import summary, editorial_note
 from html import escape
 import json
 from pathlib import Path
@@ -204,7 +204,7 @@ def layers_page():
       <p class="location">Moon Twin × Earth Twin</p>
       <h1>From the Moon to Point Nemo</h1>
       <p class="lede">How do you recognise a lander in a handful of pixels, or find a drifting instrument in the Pacific? Open both records side by side and decide what each can tell you.</p>
-      <p>Choose “Compare” in either explorer to change the question. Try the brightness slider under Human perception. It uses the <a href="assumptions.html#display-comparison">lunar display scales</a> on separate colour samples. The photographs keep their original values.</p>
+      <p>Choose “Compare” in either explorer to change the question. Try the brightness slider under Human perception. It uses the <a href="assumptions.html#display-comparison">lunar display scales</a> on separate colour samples. The swatches use sRGB encoding after the brightness curve. The photographs keep their original values.</p>
       <p>""" + escape(LAYERS["scope"]) + """ See <a href="../knowledge/index.html">claim status and sources</a> for the lunar records.</p>
     </section>
 """]
@@ -215,16 +215,17 @@ def layers_page():
         item = next(artifact for artifact in entries if artifact["id"] == key)
         media = item["media"]
         image = str(Path(media["path"]).with_suffix("")) + "-thumb.webp"
-        question_body = pair["body"].replace("scale below", "scale in either explorer")
+        question_body = pair["body"]
         sources = " · ".join(f'<a href="{url(s["url"])}">{escape(s["label"])}</a>' for s in pair["sources"])
         content.append(f"""    <section id="{escape(pair['id'])}" class="pair">
       <figure><img src="{url(image)}" alt="{escape(item['alt'])}" loading="lazy">
         <figcaption>{escape(media['credit'])} · <a href="{url(media['source'])}">Source</a> · <a href="{url(media['terms'])}">{escape(media['rights'])}</a> · resized</figcaption>
       </figure>
       <div>
-        <p class="location">{escape(LAYERS['layers'][pair['layer']])}</p>
+        <p class="location">{escape(LAYERS['themes'][pair['theme']])}</p>
         <h2>{escape(pair['question'])}</h2>
         <p>{escape(question_body)}</p>
+        <p class="sources">{escape(editorial_note(pair))}</p>
         <nav aria-label="{escape(pair['question'])}">
           <a href="../surface.html?site={site}&amp;artifact={key}">Moon · {escape(moon['label'])} ↗</a>
           <a href="https://uwarring82.github.io/earth-twin/#place/point-nemo/{earth['record']}">Earth · {escape(earth['label'])} ↗</a>

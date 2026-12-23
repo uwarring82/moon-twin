@@ -11,6 +11,10 @@
 </head>
 <body data-scene-state="pending">
   <p id="requestedTime" role="status" hidden>The requested time could not be shown.</p>
+  <div id="artifact-notice" hidden>
+    <span role="status">The requested artifact was not found at this site.</span>
+    <button type="button" aria-label="Dismiss artifact notice">×</button>
+  </div>
   <a class="skip-link" href="#evidence-summary">Skip to evidence and reading routes</a>
   <header class="masthead">
     <a class="brand" href="index.html" aria-label="Moon Twin home"><i class="moon-mark" aria-hidden="true"></i><span>Moon Twin</span></a>
@@ -257,7 +261,7 @@
             </nav>
             <p>The plan follows LROC’s mapped equipment, EVA routes and photograph stations. It needs JavaScript but no WebGL. The historical guides, evidence menu, transcripts and static reference below also work with JavaScript off.</p>
             <figure class="fallback-map">
-              <a href="docs/terrain.png"><img src="docs/terrain.png" width="1705" height="720" alt="Static terrain reference: a global LOLA height map locates Apollo 11, and a 512 metre LROC patch shows heights relative to Eagle, marked at the centre. North is up and east is right."></a>
+              <a href="docs/terrain.png" aria-label="Static terrain reference: a global LOLA height map locates Apollo 11, and a 512 metre LROC patch shows heights relative to Eagle, marked at the centre. North is up and east is right."><noscript><img src="docs/terrain.png" width="1705" height="720" alt=""></noscript></a>
               <figcaption>Modern terrain reference, independent of the selected scene time. Colors represent height. <a href="docs/model-guide.html#terrain">Sampling, sources and limitations</a> · <a href="data/terrain/grids.json">Grid metadata</a>.</figcaption>
             </figure>
           </div>
@@ -312,6 +316,8 @@
     const current = links.find(link => new URL(link.href).searchParams.get('site') === requested) || apollo;
     current.setAttribute('aria-current', 'page');
     const selectedSite = new URL(current.href).searchParams.get('site');
+    const artifactNotice = document.getElementById('artifact-notice');
+    artifactNotice.querySelector('button').onclick = () => { artifactNotice.hidden = true; };
     const knowledgePanel = document.getElementById('site-knowledge');
     if (selectedSite !== 'apollo11') {
       const sheet = document.querySelector('#scene-evidence .evidence-sheet');
@@ -386,6 +392,12 @@
         document.getElementById('status').textContent = 'This landing site could not load. Reload or choose another site.';
       });
     } else {
+      // Avoid preloading the Apollo fallback illustration on robotic-site links.
+      const map = document.querySelector('.fallback-map a');
+      const reference = new Image(1705,720);
+      reference.alt = '';
+      reference.src = map.href;
+      map.append(reference);
       import("./explorer/originals-panel.js");
     const loadStatus = document.getElementById('status');
     const fallback = document.getElementById('scene-fallback');
